@@ -36,3 +36,11 @@ Short answer: possible, but a long-term maintenance job. Cheaper routes exist: (
 - https://developer.android.com/media/grow/media-projection
 - https://developer.android.com/develop/background-work/services/fgs/service-types
 - https://www.anslation.com/remote/guides/share-screen-on-phone
+
+## Gemini's answer compared (29 Nov 2026)
+
+Irvan pasted a Gemini answer with three options. Checked against the sources in the page:
+
+- WebView + native WebRTC bridge: matches route C. WebView has no getDisplayMedia (MDN compat data, verified). Effort estimate is our judgment only.
+- Fork GeckoView with a "display-capture delegate": unverified. Firefox for Android does not support getDisplayMedia (verified, MDN compat data); we found only a user idea (Mozilla Connect), no existing capture code or delegate. Bug 1550895 is a disabled flaky test ("frequently fails on geckoview"), not proof either way.
+- Custom Chromium build: matches route A.
