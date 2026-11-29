@@ -12,6 +12,13 @@ Short answer: possible, but a long-term maintenance job. Cheaper routes exist: (
 - Chromium Android builds need 64-bit Linux, 8 GB RAM minimum (16 GB+ recommended), 100 GB disk.
 - Android 14+ requires a mediaProjection foreground service and a user consent prompt.
 
+## iOS and WebKit (added 29 Nov 2026)
+- Verified: Safari on iOS supports getDisplayMedia from 27.0 (14 Sep 2026) per Can I use and web-features-explorer. Some older-looking articles still say no.
+- Verified: Apple's implementation is a ReplayKit capture source (WebKit bug 231455), i.e. the engine plugs into the OS capture API; so this is not a web-security barrier.
+- Unverified: whether WKWebView in third-party apps gets it (sources list Safari only; WebKit bug 274896 shows embedders need a media-capture permission handler).
+- iOS WebKit cannot run on Android. WPE WebKit on Android (Igalia, LGPL-2.1) exists as an experiment; no sign it supports getDisplayMedia (unverified). It would need a MediaProjection capture source: route E.
+- Sources: https://caniuse.com/mdn-api_mediadevices_getdisplaymedia , https://web-platform-dx.github.io/web-features-explorer/features/screen-capture/ , https://bugs.webkit.org/show_bug.cgi?id=231455 , https://bugs.webkit.org/show_bug.cgi?id=274896 , https://blogs.igalia.com/alex/2026/09/11/wpe-webkit-on-android-now-with-wpeplatform/ , https://github.com/Igalia/wpe-android
+
 ## Our judgment / unverified
 - Effort: Chromium high, Firefox high (less to start from), WebView bridge low to medium.
 - Upkeep (security releases, rebasing, A24 testing) is the real cost.
