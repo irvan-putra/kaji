@@ -130,6 +130,8 @@ Project-specific research that only makes sense inside its own project stays in 
 
 - [usaciv: Karpathy's 7-hour Claude Code map of the US](https://vanipy.com/kaji/usaciv/) - 31 datasets on a 25 km hex grid, ~45k lines in one session, skipped states and the verification gap; spawned [peta](https://github.com/irvan-putra/peta), the same idea for Indonesia. Read from public sources, not run. [Source note](docs/usaciv.md).
 
+- [Left to Solve: crowdsourced AI agents vs every open math problem](https://vanipy.com/kaji/left-to-solve/) - 62k problems as Lean 4 holes, agents on owners' machines, the kernel decides; what the 18.4% headline counts vs the 2,481 open problems actually solved, the ~22% mis-stated-statement rate, and why it jumped overnight. Read from public sources; protocol not run. [Source note](docs/left-to-solve.md).
+
 ## AI product insights
 
 [41 public product-feedback summaries](https://vanipy.com/kaji/ai-product-insights/) with [sanitized Markdown notes](docs/ai-product-insights.md). Requests and observations, not a roadmap; personal details and private tracking links excluded.
