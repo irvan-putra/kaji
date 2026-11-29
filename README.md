@@ -128,6 +128,8 @@ Project-specific research that only makes sense inside its own project stays in 
 
 - [PI-Desktop](https://vanipy.com/kaji/pi-desktop/) - desktop workspace for coding agents with plugins and any-model support; version mismatch noted, not run.
 
+- [usaciv: Karpathy's 7-hour Claude Code map of the US](https://vanipy.com/kaji/usaciv/) - 31 datasets on a 25 km hex grid, ~45k lines in one session, skipped states and the verification gap; spawned [peta](https://github.com/irvan-putra/peta), the same idea for Indonesia. Read from public sources, not run. [Source note](docs/usaciv.md).
+
 ## AI product insights
 
 [41 public product-feedback summaries](https://vanipy.com/kaji/ai-product-insights/) with [sanitized Markdown notes](docs/ai-product-insights.md). Requests and observations, not a roadmap; personal details and private tracking links excluded.
