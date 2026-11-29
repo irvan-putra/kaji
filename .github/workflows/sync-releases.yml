@@ -1,0 +1,44 @@
+name: sync cards from releases
+# Manual. Run after an app release:
+#   gh workflow run sync-releases.yml -R irvan-putra/kaji -f apply=true
+# Default is a dry run. It writes only to this repo with the built-in token
+# (no other repo, no extra secret). A push made with the built-in token does
+# not start other workflows, so the last step starts the Pages deploy itself.
+on:
+  workflow_dispatch:
+    inputs:
+      apply: { description: "write and push (false = dry run)", type: boolean, default: false }
+      only: { description: "optional comma-separated app names", type: string, default: "" }
+permissions:
+  contents: write
+  actions: write
+concurrency: sync-releases
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APPLY: ${{ inputs.apply }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          args=""
+          [ "$APPLY" = "true" ] && args="--apply"
+          python3 tools/sync_releases.py $args --only "$ONLY"
+      - name: commit, push, deploy
+        if: ${{ inputs.apply }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name irvan-putra
+            git config user.email irvan.putra@gmail.com
+            git add -A
+            git commit -m "Gallery: sync cards from latest releases"
+            git push
+            gh workflow run deploy-indomie-pages.yml --ref main
+          fi
