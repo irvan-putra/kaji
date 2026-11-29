@@ -103,6 +103,7 @@ Project-specific research that only makes sense inside its own project stays in 
 
 - [IDSW community noticeboard](https://vanipy.com/kaji/noticeboard/) - 20 deduplicated job, tool and service leads with verification labels, price discrepancies and private contacts excluded. [Source note](docs/idsw-noticeboard.md).
 
+- [Forking a phone browser to allow screen sharing](https://vanipy.com/kaji/mobile-screen-share/) - why Android browsers lack getDisplayMedia, what Chromium already has, four routes from a private fork to a Bidik WebView bridge, verified vs judgment labelled. [Research note](docs/mobile-browser-screen-share.md).
 - [Remote Browser](https://vanipy.com/kaji/remotebrowser/) - open-source browser fleet, API/SDK use, VM requirements, optional LLM harness, production safety and AGPL limits. [Research note](docs/remotebrowser.md).
 
 - [PingPolls: a conversation, a choice and a timing signal](https://vanipy.com/kaji/pingpolls/)
