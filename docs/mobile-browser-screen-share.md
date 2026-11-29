@@ -1,0 +1,31 @@
+# Forking a phone browser to allow screen sharing
+
+Checked 29 November 2026. Research only, nothing built or compiled. Page: https://vanipy.com/kaji/mobile-screen-share/
+
+Short answer: possible, but a long-term maintenance job. Cheaper routes exist: (D) keep the web button and wait for upstream, (C) have Bidik's own WebView bridge to its existing recorder.
+
+## Verified
+- Chrome, Firefox and Samsung Internet on Android do not offer getDisplayMedia to web pages.
+- Chromium issue 40418135 (2015) is still open; a 2015 patch was never merged.
+- Chromium has Android MediaProjection capture code (ScreenCapture.java) and a 9 Jun 2025 commit (ecfee30, bug 352187279) initialising it in desktop_capturer_android. Whether it is wired to getDisplayMedia is unverified.
+- Firefox's getDisplayMedia web-platform tests are disabled on Android (bug 1550895); a Mozilla Connect idea (6 Aug 2026) requests it.
+- Chromium Android builds need 64-bit Linux, 8 GB RAM minimum (16 GB+ recommended), 100 GB disk.
+- Android 14+ requires a mediaProjection foreground service and a user consent prompt.
+
+## Our judgment / unverified
+- Effort: Chromium high, Firefox high (less to start from), WebView bridge low to medium.
+- Upkeep (security releases, rebasing, A24 testing) is the real cost.
+- Unverified: Samsung Internet source, licence and trademark terms, Gecko build setup, Galaxy A24 Android version.
+
+## Sources
+- https://issuetracker.google.com/issues/40418135
+- https://codereview.chromium.org/1140113002/
+- https://github.com/chromium/chromium/commit/ecfee30b6e135e3cf275eef8a25ab5bd4b9dd9b3
+- https://chromium.googlesource.com/chromium/src/+/8c6cff65cbe641a213c46a086fd7efb939b0e355/media/capture/content/android/java/src/org/chromium/media/ScreenCapture.java
+- https://groups.google.com/a/chromium.org/g/blink-dev/c/jdCVfxAUFLc/m/lXSB41fJBgAJ
+- https://github.com/chromium/chromium/blob/main/docs/android_build_instructions.md
+- https://raw.githubusercontent.com/mozilla-firefox/firefox/main/testing/web-platform/meta/screen-capture/getdisplaymedia.https.html.ini
+- https://connect.mozilla.org/t5/ideas/implement-webrtc-screen-sharing-getdisplaymedia-on-firefox-for/idi-p/134080
+- https://developer.android.com/media/grow/media-projection
+- https://developer.android.com/develop/background-work/services/fgs/service-types
+- https://www.anslation.com/remote/guides/share-screen-on-phone
