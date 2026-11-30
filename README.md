@@ -70,6 +70,8 @@ This repo also includes illustrations alongside the Android-update, application-
 - [Showing an edit conflict as branches](docs/conflict-resolution-ui-idea.md) - an unbuilt, untested UI idea; sync and merge behavior remain open.
 - [Crypto in Indonesia: supervision, seller tax and wallet design](docs/crypto-in-indonesia-regulation-tax-wallet-choice.md) - dated summary of official texts, not financial, legal or tax advice.
 - [Bank counts and listed bank tickers in Indonesia](docs/2026-11-17-jumlah-bank-indonesia.md) - dated counts, 48 listing candidates and KBMI thresholds; listing coverage and per-bank capital figures remain unverified.
+
+- [AI trading, herding and forced model diversity (a Fed speech and one idea)](docs/2026-11-30-ai-trading-herding-fed-speech.md) - what Governor Barr's 16 Nov 2026 speech says about similar AI trading models, collusion and concentration, kept apart from Irvan's own idea of forcing models to differ, with the oil break-up and browser-choice analogies checked; the speech's footnoted studies and the idea itself are unverified.
 - [Valuing banks with public data](docs/menilai-valuasi-bank-dengan-data-publik.md) - a proposed method, public-source checks and open modeling limits; no valuation or field study was run.
 - [Mother's maiden name in bank services](docs/nama-ibu-kandung-layanan-bank.md) - what checked OJK texts say about digital authentication and SLIK; mandatory-field status and exceptions remain unverified.
 - [Measuring the economy independently](docs/mengukur-ekonomi-independen.md) - a proposed research protocol; fieldwork has not been run and example figures remain unverified.
