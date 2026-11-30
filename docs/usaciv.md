@@ -32,4 +32,4 @@ Read 29 Nov 2026. Published page: https://vanipy.com/kaji/usaciv/
 
 ## Spawned work
 
-- irvan-putra/peta — the same idea for Indonesia: https://github.com/irvan-putra/peta · https://vanipy.com/peta/ (v0: 38 provinces, population/area/density lenses, dated sources).
+- irvan-putra/bendang — the same idea for Indonesia: https://github.com/irvan-putra/bendang · https://vanipy.com/bendang/ (v0: 38 provinces, population/area/density lenses, dated sources).
