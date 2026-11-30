@@ -58,7 +58,7 @@
 
 ## Already forks or previously decided
 
-unggun is the Obtainium fork, animate is a fork with an upstream PR open, encore is the chatmail/core fork carrying our fix. saku's KeePass-ecosystem direction is recorded above.
+unggun is the Obtainium fork, bayang is a fork with an upstream PR open, senyap is the chatmail/core fork carrying our fix. saku's KeePass-ecosystem direction is recorded above.
 
 ## Content, research and idea repos (19)
 
