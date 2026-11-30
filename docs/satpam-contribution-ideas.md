@@ -1,15 +1,15 @@
 ---
-id: pythonid-bot-contribution-ideas
+id: satpam-contribution-ideas
 type: research-note
 ---
-# PythonID-bot contribution ideas (source note)
+# satpam contribution ideas (source note)
 
 Written 24 Nov 2026. Source note for the review page at
-https://vanipy.com/kaji/pythonid-bot/review/ .
+https://vanipy.com/kaji/satpam/review/ .
 
 ## What this is
 
-PythonID-bot is Rezha Julio's Telegram moderation bot for the PythonID community:
+satpam is Irvan's private fork of PythonID-bot, Rezha Julio's Telegram moderation bot for the PythonID community:
 profile-photo and username checks, captcha for new members, layered anti-spam
 (duplicate detection, bio-bait, contact cards, guest-bot blocking) and a
 monitor-only AI spam classifier. Python 3.11+, aiogram 3, SQLModel, MIT licensed.
