@@ -4,7 +4,7 @@ type: research-note
 ---
 # AI trading, herding and forced model diversity (a Fed speech and one idea)
 
-Research note, 30 November 2026. It starts from a Federal Reserve speech Irvan came across and reacted to. His reaction is recorded below as his own thinking, kept apart from what the speech says.
+Research note, 30 November 2026. It starts from a Federal Reserve speech Irvan came across and reacted to. His reaction is recorded below as his own thinking, kept apart from what the speech says. Rendered page: https://vanipy.com/kaji/ai-trading/
 
 ## The speech (read directly, 30 November 2026)
 
