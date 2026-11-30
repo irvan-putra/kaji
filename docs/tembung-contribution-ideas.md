@@ -1,11 +1,11 @@
 ---
-id: pelokalan-contribution-ideas
+id: tembung-contribution-ideas
 type: research-note
 ---
-# Pelokalan contribution ideas (source note)
+# tembung contribution ideas (source note)
 
 Written 24 Nov 2026. Source note for the review page at
-https://vanipy.com/kaji/pelokalan/review/ .
+https://vanipy.com/kaji/tembung/review/ .
 
 ## What this is
 
@@ -26,7 +26,7 @@ wording is approved, and any pull request will disclose the AI assistance.
 ## How the ideas were grounded
 
 Checked against the source at commit `d565b6f` (24 Nov 2026), on the fork
-https://github.com/irvan-putra/pelokalan :
+https://github.com/irvan-putra/tembung :
 
 - `go build`, `go vet` and all 20 package test suites pass.
 - No CI workflow (`.github/` absent), no CONTRIBUTING.md, no SECURITY.md.
