@@ -44,7 +44,7 @@ This repo also includes illustrations alongside the Android-update, application-
 
 - [Secrets: OpenBao hosting options and a leak recovery plan](https://vanipy.com/kaji/secrets/hosting-recovery/) - first-pass follow-up research: vendor-advertised price floors explicitly not qualified as recommendations, seal-method-dependent unseal tradeoffs, and a generic leaked-secret recovery checklist grounded in GitHub's remediation guidance; no setup, signup, spend or real inventory.
 
-- [Pelokalan: contribution ideas (review)](https://vanipy.com/kaji/pelokalan/review/) - 19 grounded contribution candidates for Herpiko's gettext translation editor (CI, tests, a public progress badge, an AI-draft reviewer badge and more), each with effort, risk and whether maintainer buy-in is needed first; an options page, nothing built or proposed upstream. [Source note](docs/pelokalan-contribution-ideas.md).
+- [tembung: contribution ideas (review)](https://vanipy.com/kaji/tembung/review/) - 19 grounded contribution candidates for Herpiko's gettext translation editor (CI, tests, a public progress badge, an AI-draft reviewer badge and more), each with effort, risk and whether maintainer buy-in is needed first; an options page, nothing built or proposed upstream. [Source note](docs/tembung-contribution-ideas.md).
 
 - [satpam: contribution ideas (review)](https://vanipy.com/kaji/satpam/review/) - 9 grounded contribution candidates for the private fork of Rezha's Telegram moderation bot (coverage lift, a CI coverage gate, a contributor guide and more), each with effort, risk and whether maintainer buy-in is needed first; an options page, nothing committed. The repo is private, so the page stays high-level. [Source note](docs/satpam-contribution-ideas.md).
 
