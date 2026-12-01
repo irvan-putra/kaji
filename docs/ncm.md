@@ -64,7 +64,6 @@ Irvan's group (the buildclub.ai Jakarta chat) described NCM like this, in Indone
 
   - **Why the memory framing is plausible.** In ordinary decoding, each new token needs a pass through the model, and for one text this is usually limited by how fast weights and cached attention data can be read from GPU memory, not by arithmetic. Fewer passes should mean fewer reads. This is general background knowledge, not something this paper tests, so treat it as a plausible reading of why the speedup exists.
   - **The catch we would watch.** The speed comparison is with diffusion models at small size. Whether the same gain holds against a well-tuned token-by-token model with a KV cache and speculative decoding, at billions of parameters, is not shown in what we read.
-  - **"Kaka" and agent environments.** The chat linked NCM to a thread about agent-driven development environments. Nothing in the paper or repo mentions coding agents or IDEs. Any link between them is the chat's own inference.
 
 ## Unverified
 
