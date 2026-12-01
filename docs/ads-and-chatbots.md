@@ -14,7 +14,7 @@ Now, with chatbots actually becoming a place for advertising, there is a princip
 
 ## Meta Muse and Stripe Link
 
-Meta Muse seems okay with this arrangement? Their partnership with Stripe Link, to get a commission for each transaction from the chatbot, seems to be working. (This is my impression, not checked.)
+Meta Muse seems okay with this arrangement? Their partnership with Stripe Link, to get a commission for each transaction from the chatbot, seems to be working. (The "seems to be working" part is my impression. Stripe's own announcement, [Stripe helps Muse, Meta's new personal AI agent, shop across the internet with Link](https://stripe.com/newsroom/news/stripe-helps-meta-muse-shop-with-link) (8 Sep 2026), confirms that Meta integrated Link's wallet for agents with Muse for US consumers, with the user approving each purchase total in the chat. It says nothing about a commission, and a press release does not show that the arrangement works at scale.)
 
 ## Something to read
 
@@ -32,7 +32,7 @@ Notes on [Agentic Commerce and Cart Construction](https://stratechery.com/2026/a
 - **Consumer is different from enterprise.** Agents in enterprise are about automation of existing needs; he sees consumer agent spending as economically expansionary.
 ## Where the article meets this essay
 
-Added 1 Dec 2026 after reading the article. Thompson's worry about a partner whose recommendations might be incentivized by a third party is the same principal-agent problem as this essay's main point: the user wants the best use of their money, while the party paying for the chatbot wants to influence them. Two differences are worth noting. First, Thompson's way out is to keep ads out of the conversation and show them in a separate place such as Instagram; this essay does not say that. Second, the "seems to be working" impression about Meta Muse and Stripe Link above is stronger than the article: Thompson says the Muse business model is not obvious and that its transactions are often blocked. He mentions Link only for Black Friday data, and the article does not describe a Meta and Stripe Link commission partnership, so that part of the impression stays unverified.
+Added 1 Dec 2026 after reading the article. Thompson's worry about a partner whose recommendations might be incentivized by a third party is the same principal-agent problem as this essay's main point: the user wants the best use of their money, while the party paying for the chatbot wants to influence them. Two differences are worth noting. First, Thompson's way out is to keep ads out of the conversation and show them in a separate place such as Instagram; this essay does not say that. Second, the Meta Muse and Stripe Link point needs separating. The existence of the integration is confirmed by Stripe's [announcement](https://stripe.com/newsroom/news/stripe-helps-meta-muse-shop-with-link). The commission part comes from Thompson, who says Zuckerberg wants a meaningful percentage of Muse transactions; the announcement does not mention one. Whether it works is another question: Thompson says the Muse business model is not obvious and that its transactions are often blocked. So the integration is sourced, the commission is Thompson's claim, and "seems to be working" stays my impression.
 
 ## What marketing is for
 
