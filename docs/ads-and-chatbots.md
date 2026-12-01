@@ -20,6 +20,20 @@ Meta Muse seems okay with this arrangement? Their partnership with Stripe Link, 
 
 Someone wrote about it: [Agentic Commerce and Cart Construction](https://stratechery.com/2026/agentic-commerce-and-cart-construction/) (Stratechery, 2026).
 
+## What the Stratechery article argues
+
+Notes on [Agentic Commerce and Cart Construction](https://stratechery.com/2026/agentic-commerce-and-cart-construction/) by Ben Thompson (Stratechery, 30 Nov 2026). These are Thompson's claims as I read them, not mine. He discloses that Stratechery is presented by Stripe.
+
+- **Definitions focus on the wrong thing.** He starts from Black Friday figures posted by Stripe's chief economist (agentic spend up 95% on the previous Friday, shoppers up 49%, a third of them buying with an agent for the first time) and Eric Seufert's three kinds of third-party agentic commerce (hard, soft and agentic discovery). He says these are over-focused on the transaction, which he sees as the least compelling part.
+- **The real job is cart construction.** His example is his producer Jim filling a cart at B&H while Thompson only clicked buy, and the same workflow with Claude for studio monitors, where his requirements were themselves an output of the agent's work. He counts his many project purchases as agentic in spirit even though he clicked "buy" every time.
+- **Partner, not purchaser.** The agent you want to buy with is the one that helped you work out the solution. He calls today's shopping agents, such as Amazon's Alexa for Shopping, a "V1" that moves the old model onto the new medium, like early banner ads.
+- **The business model is not obvious.** He says Zuckerberg wants a meaningful percentage of Muse transactions, but that Muse transactions are being blocked often and that transactions are not the culmination anyway. Amazon's ads inside Alexa for Shopping seem reasonable to him for an agent that only transacts, but for a trusted partner he does not want to wonder whether recommendations are incentivized by a third party. Charging both the user and the purchases could work, but limits the market to people willing to pay.
+- **His answer is ads outside the conversation.** He expects ads, but not inside the agent or mid-conversation. He argues Meta is the company placed to use what an agent learns about you, and that Instagram is the right place to show it. He calls Muse's launch promise not to share conversations with Meta's ad systems a mistake.
+- **Consumer is different from enterprise.** Agents in enterprise are about automation of existing needs; he sees consumer agent spending as economically expansionary.
+## Where the article meets this essay
+
+Added 1 Dec 2026 after reading the article. Thompson's worry about a partner whose recommendations might be incentivized by a third party is the same principal-agent problem as this essay's main point: the user wants the best use of their money, while the party paying for the chatbot wants to influence them. Two differences are worth noting. First, Thompson's way out is to keep ads out of the conversation and show them in a separate place such as Instagram; this essay does not say that. Second, the "seems to be working" impression about Meta Muse and Stripe Link above is stronger than the article: Thompson says the Muse business model is not obvious and that its transactions are often blocked. He mentions Link only for Black Friday data, and the article does not describe a Meta and Stripe Link commission partnership, so that part of the impression stays unverified.
+
 ## What marketing is for
 
 I think Yoga explained (but I am not exactly sure about his exact words) that marketing is ideally about the discovery of a proper match between customer and supplier, but maybe it is just corrupted: the supplier wants to sell bad products or services, and the customer just wants to buy at the least cost.
