@@ -25,3 +25,5 @@ Someone wrote about it: [Agentic Commerce and Cart Construction](https://stratec
 I think Yoga explained (but I am not exactly sure about his exact words) that marketing is ideally about the discovery of a proper match between customer and supplier, but maybe it is just corrupted: the supplier wants to sell bad products or services, and the customer just wants to buy at the least cost.
 
 Update, 1 Dec 2026: I asked Yoga. He is no longer sure of his exact words either, but he agrees the concept is right.
+
+Related idea, 1 Dec 2026: Yoga suggested that customers bargaining collectively could be one answer, for example through Customer Commons' "My Terms" work (IEEE 7012). In short, a customer's software agent points to a standard set of terms, mainly about personal data and privacy, and the seller's agent accepts one, instead of the customer accepting the seller's contract; negotiating individual terms is outside the standard. Overview: [My Terms Overview from IIW 40](https://customercommons.org/2025/04/18/my-terms-overview-from-iiw-40/) (Customer Commons, 18 Apr 2025).
