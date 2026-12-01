@@ -34,7 +34,7 @@ Notes on [Agentic Commerce and Cart Construction](https://stratechery.com/2026/a
 
 Added 1 Dec 2026 after reading the article. Thompson's worry about a partner whose recommendations might be incentivized by a third party is the same principal-agent problem as this essay's main point: the user wants the best use of their money, while the party paying for the chatbot wants to influence them. Two differences are worth noting. First, Thompson's way out is to keep ads out of the conversation and show them in a separate place such as Instagram; this essay does not say that. Second, the Meta Muse and Stripe Link point needs three labels. The integration is announced by Stripe ([release](https://stripe.com/newsroom/news/stripe-helps-meta-muse-shop-with-link)). The usage figures and the plan to take a fee from businesses are Zuckerberg's claims as reported by [Fortune](https://fortune.com/2026/10/22/mark-zuckerberg-meta-muse-stripe-credit-limit-shopping/). Whether it is a proven business model is still open: Thompson says it is not obvious and that Muse transactions are often blocked. So "seems to be working" stays my impression, now supported by usage claims but not settled.
 
-Where I differ from Thompson (my opinion): yes, Muse gets blocked, but I read that as just a transition thing, like internet ads in the early days, when it was all about filling pages and misclicks.
+Where I differ from Thompson (my opinion): yes, Muse gets blocked, but I read that as just a transition thing, like internet ads in the early days, when it was all about filling pages and misclicks. Marketing should ideally be about getting the proper fit, decreasing buyer remorse, and building trust over time.
 
 ## What marketing is for
 
