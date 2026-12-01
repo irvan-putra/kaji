@@ -1,6 +1,6 @@
 # Who does the chatbot work for? Notes on internet advertising and agentic commerce
 
-Markdown copy of https://vanipy.com/kaji/ads-and-chatbots/ . Irvan's own words (1 Dec 2026), lightly corrected for obvious typos only. An opinion, not research: the Meta Muse / Stripe Link claim is his impression and unverified, and he is not sure of Yoga's exact words.
+Markdown copy of https://vanipy.com/kaji/ads-and-chatbots/ . Irvan's own words (1 Dec 2026), lightly corrected for obvious typos only. An opinion, not research: the Meta Muse / Stripe Link claim is his impression and unverified, and the line attributed to Yoga is not a confirmed quote: Irvan asked Yoga afterwards, and neither is sure of the exact words, though Yoga agrees with the concept.
 
 ## Pay per view, pay per conversion
 
@@ -23,3 +23,5 @@ Someone wrote about it: [Agentic Commerce and Cart Construction](https://stratec
 ## What marketing is for
 
 I think Yoga explained (but I am not exactly sure about his exact words) that marketing is ideally about the discovery of a proper match between customer and supplier, but maybe it is just corrupted: the supplier wants to sell bad products or services, and the customer just wants to buy at the least cost.
+
+Update, 1 Dec 2026: I asked Yoga. He is no longer sure of his exact words either, but he agrees the concept is right.
