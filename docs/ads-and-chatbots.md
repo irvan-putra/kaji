@@ -1,0 +1,25 @@
+# Who does the chatbot work for? Notes on internet advertising and agentic commerce
+
+Markdown copy of https://vanipy.com/kaji/ads-and-chatbots/ . Irvan's own words (1 Dec 2026), lightly corrected for obvious typos only. An opinion, not research: the Meta Muse / Stripe Link claim is his impression and unverified, and he is not sure of Yoga's exact words.
+
+## Pay per view, pay per conversion
+
+I have been thinking: initial internet advertising isn't really interesting, because it is just pay per view or pay per click, and a lot of fraud happens because of it. It is easy to automate digital visits.
+
+It works better when pay per conversion happens, because it is harder to fake. It may not be good for derivative signals, though, because fraud with paying actual customers who leave good reviews does happen in ecommerce.
+
+## Chatbots as advertising space
+
+Now, with chatbots actually becoming a place for advertising, there is a principal-agent problem. The end user of the chatbot wants the best use of their money, but the advertisers paying the chatbot actually want to influence the customer candidates.
+
+## Meta Muse and Stripe Link
+
+Meta Muse seems okay with this arrangement? Their partnership with Stripe Link, to get a commission for each transaction from the chatbot, seems to be working. (This is my impression, not checked.)
+
+## Something to read
+
+Someone wrote about it: [Agentic Commerce and Cart Construction](https://stratechery.com/2026/agentic-commerce-and-cart-construction/) (Stratechery, 2026).
+
+## What marketing is for
+
+I think Yoga explained (but I am not exactly sure about his exact words) that marketing is ideally about the discovery of a proper match between customer and supplier, but maybe it is just corrupted: the supplier wants to sell bad products or services, and the customer just wants to buy at the least cost.
