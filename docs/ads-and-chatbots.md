@@ -67,3 +67,11 @@ Related reading I was pointed to: Ben Thompson's [Data Factories](https://strate
 - The one I am most interested in is the Spritely Institute's [Goblins](https://spritely.institute/goblins/), which its site calls a distributed object programming environment where objects can live anywhere on the network.
 
 It all feels like the Mastodon / ActivityPub / Fediverse world now.
+
+## A web of trust for recommendations (speculation)
+
+This is my speculation, not something I have checked. The Mastodon / ActivityPub / Fediverse world may open a unique opportunity for a web of trust for commerce recommendations. Whether the Fediverse itself is the vehicle is another discussion.
+
+I would be tempted to ask for and accept recommendations from fellow humans. Reviews could be identifiable to my friends, pseudonymous to friends of friends (a Chatham House rule kind of thing), and anonymous to the public. I may also help recommend my friends' businesses, or even just fellow club members I have met or worked with.
+
+In this world, chatbots would initially be subsidized by governments or associations to promote commerce, but I would be incentivized to run my own chatbots for extra opinions, not just the generic one.
