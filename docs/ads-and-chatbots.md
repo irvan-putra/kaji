@@ -18,7 +18,7 @@ Meta Muse seems okay with this arrangement? Their partnership with Stripe Link, 
 
 ## Something to read
 
-Someone wrote about it: [Agentic Commerce and Cart Construction](https://stratechery.com/2026/agentic-commerce-and-cart-construction/) (Stratechery, 2026).
+Ben Thompson wrote about this on Stratechery: [Agentic Commerce and Cart Construction](https://stratechery.com/2026/agentic-commerce-and-cart-construction/) (30 Nov 2026). My notes on what he argues, and where I differ, are in the sections below. Stratechery may be partly behind a subscription.
 
 ## What the Stratechery article argues
 
