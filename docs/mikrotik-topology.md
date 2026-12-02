@@ -10,7 +10,7 @@ A discussion in the public buildclub.ai Jakarta group, on 2 Dec 2026, began with
 
 ## How the discussion started
 
-  - **The post.** A participant shared a tool, MikroTik Realtime Topology, for people who still draw MikroTik network topologies by hand. As described in the post, one click scans the ISP link, MikroTik routers, switches, access points, PCs, printers, phones, tablets and smart TVs, shows ping status, and exports to a .drawio file.
+  - **The post.** A participant shared a tool, [MikroTik Realtime Topology](https://mitop.nwl.my.id/), for people who still draw MikroTik network topologies by hand. As described in the post, one click scans the ISP link, MikroTik routers, switches, access points, PCs, printers, phones, tablets and smart TVs, shows ping status, and exports to a .drawio file.
   - **The ask.** The poster offered it to anyone on a network team who might want to use it.
   - **Why it exists.** Later in the thread the poster said it started because their boss pushed them to produce topology diagrams for many sites, and that turned into the idea of a portable app.
 
@@ -44,7 +44,7 @@ The thread turned on one point: how much do you trust a closed-source scanner th
   - **The tool itself.** We did not see the tool, its page, its license or its source. Every claim about what it scans and exports is the poster's.
   - **The tests.** The isolated-environment result is one participant's own report.
   - **Tool comparisons.** The remarks that The Dude is not realtime, that Cacti is more responsive, and that Spiceworks left the free tier for the cloud are the participants' views.
-  - **Names.** People are not named, the poster's team and link are left out on purpose, and no individual is quoted. The tool name stays because it is the subject; the poster can be found from it. Irvan's own lines are marked as his.
+  - **Names.** People are not named, the poster is not named, and no individual is quoted. The tool is named and linked to the page the poster shared, because it is the subject; the poster can be found from it. The link is to the poster's own page, which we did not open. Irvan's own lines are marked as his.
 
 ## Sources
 
