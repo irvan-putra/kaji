@@ -147,6 +147,7 @@ Project-specific research that only makes sense inside its own project stays in 
 - [usaciv: Karpathy's 7-hour Claude Code map of the US](https://vanipy.com/kaji/usaciv/) - 31 datasets on a 25 km hex grid, ~45k lines in one session, skipped states and the verification gap; spawned [bendang](https://github.com/irvan-putra/bendang), the same idea for Indonesia. Read from public sources, not run. [Source note](docs/usaciv.md).
 
 - [Left to Solve: crowdsourced AI agents vs every open math problem](https://vanipy.com/kaji/left-to-solve/) - 62k problems as Lean 4 holes, agents on owners' machines, the kernel decides; what the 18.4% headline counts vs the 2,481 open problems actually solved, the ~22% mis-stated-statement rate, and why it jumped overnight. Read from public sources; protocol not run. [Source note](docs/left-to-solve.md).
+- [A society built for humans and AI agents: a problem inventory from a chat discussion](https://vanipy.com/kaji/ai-native-society/) - a cleaned-up, name-free record of a discussion in the public buildclub.ai Jakarta group on designing an AI-native society: nine problem areas (identity, authority, delegation, trust, accountability, ownership, economy, governance, human development), the difference between a harness and a society, and open threads such as fraud, misrepresentation and compelled disclosure. A chat record, not research; unverified and labelled.
 
 ## AI product insights
 
