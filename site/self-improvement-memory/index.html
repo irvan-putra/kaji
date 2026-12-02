@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Self-Improvement Memory: did Google figure out recursive learning? The paper, read | kaji</title><style>*{box-sizing:border-box}body{overflow-wrap:anywhere;margin:0;background:#f4f1eb;color:#202b29;font:17px/1.65 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:44px 32px 100px}nav{font-size:14px;margin-bottom:35px}a{color:#156c60;overflow-wrap:anywhere}h1{font:600 clamp(32px,5vw,56px)/1.12 Georgia,serif;max-width:900px;margin:0 0 30px}h2{font:500 30px/1.25 Georgia,serif;margin:65px 0 25px}p{max-width:950px}table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px;background:#fffdf8}th,td{overflow-wrap:anywhere;min-width:0;text-align:left;vertical-align:top;padding:18px;border-bottom:1px solid #d9dfda}th{background:#dfece6;font-size:13px;text-transform:uppercase;letter-spacing:.04em}ul{padding-left:24px}li{margin:8px 0}footer{border-top:1px solid #bbc8c0;margin-top:50px;padding-top:20px;font-size:14px}@media(max-width:650px){main{padding:26px 18px 70px}body{font-size:16px}h2{font-size:28px;margin-top:48px}table,tbody,tr,td{display:block;width:100%!important}thead{display:none}table{background:transparent}tr{background:#fffdf8;border:1px solid #d9dfda;border-radius:12px;margin:0 0 18px;padding:8px 16px}td{border:0;padding:10px 0;font-size:15px}td:before{content:attr(data-label);display:block;color:#597269;font:600 11px/1.5 system-ui;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}td:first-child{font-size:21px}}code{font-size:.9em}h3{font-size:21px;margin-top:36px}.callout{padding:22px;background:#e1ece6;border-radius:14px}h2 .permalink{margin-left:.55rem;padding:0 .4rem;border:1px solid transparent;border-radius:5px;background:none;color:#7d877f;font:inherit;font-size:.9rem;line-height:1.4;cursor:pointer;vertical-align:middle}h2 .permalink:hover,h2 .permalink:focus-visible{border-color:#156c60;color:#156c60}</style><main><nav><a href="../">Kaji</a> / Research · 2 Dec 2026</nav>
+<h1>Self-Improvement Memory: did Google figure out recursive learning? The paper, read</h1>
+<p>The question, from a member of the buildclub.ai Jakarta chat: speaking of Gemini, their latest paper says they already know how to do recursive learning, right? With "self improvement memory" as the hint. Short answer: the paper is real and the words "recursive self-improvement" and "self-improvement memory" are really in its title, but it does not claim a model that improves itself. It claims something narrower and still interesting: a memory system that lets an automatic improvement loop keep working after the benchmark or the model underneath it changes, with modest measured gains.</p>
+<div class="callout"><b>Proven vs not.</b> This is a desk review. Nothing was installed or run, and no number was repeated. Everything comes from the paper (arXiv 2611.18856, HTML version, read on 2 Dec 2026). All scores and statistics are the authors' own. The chat question is paraphrased, not quoted, and the person who asked it is not named here. Our own reasoning is marked as ours. Open items are under "Unverified".</div>
+<h2 id="what-it-is">What the paper is<button class="permalink" type="button" data-section="what-it-is" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+<ul>
+<li><b>The name.</b> "Self-Improvement Memory Enables Continual Recursive Self-Improvement", arXiv 2611.18856, November 2026. Authors are from Google Cloud AI, Google DeepMind and The Pennsylvania State University; the first author's work was done during a Google internship.</li>
+<li><b>Not a Gemini product announcement.</b> It is a research preprint about a method, tested on benchmarks. Nothing in it says the method ships in Gemini or any product. The Gemini models appear inside the experiments as test subjects (one of them does the proposing and scoring), not as a released feature.</li>
+<li><b>The one-line pitch.</b> When an AI agent's "harness" (the prompts, tools and control flow wrapped around a model) is improved automatically, the improvement history explains why each change was made. Keep that history in a structured memory, and the next round of improvement, on a new benchmark or a new model, goes better than starting from the harness alone.</li>
+</ul>
+<h2 id="what-rsi-means">What "recursive self-improvement" means in this paper<button class="permalink" type="button" data-section="what-rsi-means" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+<ul>
+<li><b>The thing being improved is the harness, not the model.</b> An LLM agent is a policy model plus a harness that manages its context, tools and execution. Recursive self-improvement (RSI) here is a loop: an LLM "proposer" suggests edits to the harness, the edited harness runs benchmark tasks, a "selector" keeps or rejects each edit, and this repeats for a fixed number of rounds.</li>
+<li><b>The model's weights never change.</b> Every experiment keeps the policy model frozen. Nothing in the paper trains, fine-tunes or otherwise rewrites the model itself. This is the single biggest gap between the title and the science-fiction reading of "recursive self-improvement".</li>
+<li><b>So "recursive" means: the system improves the thing it runs inside.</b> The agent's own scaffolding gets edited by LLMs, round after round, using execution feedback. Impressive engineering, but a much smaller claim than a model redesigning its own intelligence.</li>
+</ul>
+<h2 id="the-problem">The problem it solves: improvement forgets<button class="permalink" type="button" data-section="the-problem" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+<ul>
+<li><b>Harness optimization usually happens in one fixed setting:</b> one model, one benchmark. When either changes, the team has to decide which parts of the evolved harness to keep, but the harness alone does not say why each edit was made or how it tested.</li>
+<li><b>The paper's own examples of this going wrong.</b> A harness evolved for Claude Opus 5.5 scores 68.41 when first run with Gemini 3.8 Flash, below Gemini's unevolved seed harness at 73.89. A text-classification harness starts its new benchmark at 72.92, below the seed's 75.72. An evolved harness can be worse than nothing when the setting changes.</li>
+<li><b>The new setting they define.</b> "Continual Recursive Self-Improvement" (CRSI): keep the optimization loop running across a benchmark change (cross-dataset) or a model change (cross-model), as long as the harness still runs. The question is whether the <i>experience</i> from the first round of optimization should come along too.</li>
+</ul>
+<h2 id="what-sim-is">What Self-Improvement Memory (SIM) is<button class="permalink" type="button" data-section="what-sim-is" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+<ul>
+<li><b>Memory for the optimizer, not for the agent.</b> SIM is not the agent remembering facts about its tasks. It is a record kept for the proposer and selector, about the improvement process itself.</li>
+<li><b>Organized by problem.</b> Edits are grouped under the recurring harness problem they address (their example: "premature completion"). Each entry stores every attempt against that problem: the change and its rationale, the outcome predicted before testing, the outcome observed after testing, and the context (domain, benchmark, model, round). Failed and rejected-looking results stay in the record.</li>
+<li><b>Read in full, every round.</b> The proposer gets the whole SIM in its system prompt and the selector reads the same record; no retrieval, no truncation. New attempts are appended to the problem they cite, or open a new entry.</li>
+<li><b>What it is compared against.</b> Starting target optimization from the same evolved harness with no memory (Harness Transfer), with only the list of diagnosed problems (Problem-Only Memory), or with the full record (Full SIM); plus a Cold Start from the seed harness. Same tasks, models, round counts and candidate budgets for all.</li>
+</ul>
+<h2 id="numbers">The authors' own numbers<button class="permalink" type="button" data-section="numbers" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+<p>All from the paper, not repeated by us. Four domains: coding (Terminal-Bench 2.1 to Terminal-Bench 4), text classification (3 source datasets to 8 target datasets), agentic workspace tasks (Harvey LAB to JobBench/GDPval/APEX-Agents), and engineering design (EngDesign to Frontier-Eng). Each run is 10 rounds, 5 candidate edits proposed per round.</p>
+<table><thead><tr><th>Experiment</th><th>Setup</th><th>Result, per the paper</th></tr></thead><tbody>
+<tr><td data-label="Experiment">Cross-dataset continuation</td><td data-label="Setup">Same model (Gemini 3.8 Flash), benchmark changes; six settings across the four domains</td><td data-label="Result, per the paper">Full SIM finishes highest in all six, 2.43 to 4.35 points above harness-only continuation, 0.20 to 6.06 above problem-only memory</td></tr>
+<tr><td data-label="Experiment">Cross-model continuation</td><td data-label="Setup">Harness evolved with Claude Opus 5.5, then optimization continues with Gemini 3.8 Flash on the same benchmark</td><td data-label="Result, per the paper">The Opus harness starts below Gemini's seed in every domain. Full SIM finishes highest in all four, 3.60 to 11.33 points above harness-only. Biggest case: workspace tasks, 68.41 start, 84.75 with SIM versus 73.42 without</td></tr>
+<tr><td data-label="Experiment">Ten paired coding runs</td><td data-label="Setup">Ten independently evolved coding harnesses, each continued twice with matched budgets, once with SIM and once without</td><td data-label="Result, per the paper">SIM wins 9 of 10 pairs. Mean final score 21.70 with SIM versus 19.33 without, from a shared 18.36 start. Mean advantage 2.36 points, p=0.003</td></tr>
+<tr><td data-label="Experiment">Across Gemini generations</td><td data-label="Setup">Carry harness plus SIM from Gemini 2.5 Flash through 3.5 Flash, 3.8 Flash and 4 Argon on Terminal-Bench 2.1, versus re-optimizing from scratch each time</td><td data-label="Result, per the paper">Continuation wins on 3.5 Flash (76.8 vs 73.3) and 3.8 Flash (90.5 vs 88.9), but loses on the newest, 4 Argon (94.8 vs 95.6)</td></tr>
+<tr><td data-label="Experiment">One harness, three models</td><td data-label="Setup">Build a single classification harness to serve Grok 4.20, Claude Opus 5.5 and Gemini 3.8 Flash at once</td><td data-label="Result, per the paper">A "unified synthesis" using feedback from all three models matches separately evolved per-model harnesses (75.24 vs 75.20 held-out) and beats the shared seed (73.28)</td></tr>
+</tbody></table>
+<p>The ten paired coding runs, Table 3 of the paper (held-out Terminal-Bench 4 score after 10 target rounds; delta is SIM minus no SIM):</p>
+<table><thead><tr><th>Run</th><th>Start</th><th>No SIM</th><th>SIM</th><th>Delta</th></tr></thead><tbody>
+<tr><td data-label="Run">1</td><td data-label="Start">18.18</td><td data-label="No SIM">20.61</td><td data-label="SIM">22.42</td><td data-label="Delta">+1.81</td></tr>
+<tr><td data-label="Run">2</td><td data-label="Start">16.97</td><td data-label="No SIM">17.58</td><td data-label="SIM">19.39</td><td data-label="Delta">+1.81</td></tr>
+<tr><td data-label="Run">3</td><td data-label="Start">17.58</td><td data-label="No SIM">20.00</td><td data-label="SIM">20.61</td><td data-label="Delta">+0.61</td></tr>
+<tr><td data-label="Run">4</td><td data-label="Start">18.18</td><td data-label="No SIM">18.18</td><td data-label="SIM">23.64</td><td data-label="Delta">+5.46</td></tr>
+<tr><td data-label="Run">5</td><td data-label="Start">17.58</td><td data-label="No SIM">18.79</td><td data-label="SIM">20.61</td><td data-label="Delta">+1.82</td></tr>
+<tr><td data-label="Run">6</td><td data-label="Start">19.39</td><td data-label="No SIM">20.00</td><td data-label="SIM">23.64</td><td data-label="Delta">+3.64</td></tr>
+<tr><td data-label="Run">7</td><td data-label="Start">18.79</td><td data-label="No SIM">20.00</td><td data-label="SIM">21.82</td><td data-label="Delta">+1.82</td></tr>
+<tr><td data-label="Run">8</td><td data-label="Start">18.18</td><td data-label="No SIM">20.00</td><td data-label="SIM">19.39</td><td data-label="Delta">-0.61</td></tr>
+<tr><td data-label="Run">9</td><td data-label="Start">19.39</td><td data-label="No SIM">18.18</td><td data-label="SIM">23.03</td><td data-label="Delta">+4.85</td></tr>
+<tr><td data-label="Run">10</td><td data-label="Start">19.39</td><td data-label="No SIM">20.00</td><td data-label="SIM">22.42</td><td data-label="Delta">+2.42</td></tr>
+<tr><td data-label="Run">Mean</td><td data-label="Start">18.36</td><td data-label="No SIM">19.33</td><td data-label="SIM">21.70</td><td data-label="Delta">+2.36</td></tr>
+</tbody></table>
+<h2 id="claim-checked">"They already know how to do recursive learning", checked against the paper<button class="permalink" type="button" data-section="claim-checked" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+<p>The chat question, paraphrased: Google's latest paper says they already know how to do recursive learning / self-improvement memory. Broken into the claims someone might take away from the title:</p>
+<table><thead><tr><th>What someone might take away</th><th>What the paper actually says</th><th>Verdict</th></tr></thead><tbody>
+<tr><td data-label="What someone might take away">Google has a paper on recursive self-improvement and self-improvement memory</td><td data-label="What the paper actually says">Yes. Those are the title's own words, from Google Cloud AI and Google DeepMind authors (with Penn State)</td><td data-label="Verdict">True</td></tr>
+<tr><td data-label="What someone might take away">The model improves itself</td><td data-label="What the paper actually says">The loop improves the harness around the model. Policy weights are frozen in every experiment</td><td data-label="Verdict">Not what the paper says</td></tr>
+<tr><td data-label="What someone might take away">They know how to keep an improvement loop going</td><td data-label="What the paper actually says">With SIM, continued optimization after a benchmark or model change beats continuing from the harness alone, in all six cross-dataset and all four cross-model settings tested, and in 9 of 10 paired coding runs</td><td data-label="Verdict">Fair, for this loop and these benchmarks</td></tr>
+<tr><td data-label="What someone might take away">So recursive learning is solved</td><td data-label="What the paper actually says">Gains are a few points, not runaway growth. One of four generation-to-generation continuations got worse. Outside coding, each condition was run once. The paper's own limitations section says more repeated runs and longer chains are future work</td><td data-label="Verdict">Not claimed by the paper</td></tr>
+<tr><td data-label="What someone might take away">Gemini now has self-improvement memory</td><td data-label="What the paper actually says">Nothing in the paper describes a shipped feature. Gemini models appear as experiment subjects</td><td data-label="Verdict">Not in the paper</td></tr>
+</tbody></table>
+<h2 id="our-reasoning">Our reasoning (not from the paper)<button class="permalink" type="button" data-section="our-reasoning" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+<ul>
+<li><b>Why the idea matters even at small effect sizes.</b> The expensive part of harness optimization is re-learning what was already tried. A record of "what was tried, why, and what happened" is exactly what a fresh optimization run lacks, and the case studies show the difference concretely: with SIM, the optimizer keeps an inherited completion check and revises it for the new benchmark; without it, the same run tightens the check, breaks it, repairs it twice, and credits the inherited mechanism to its own first round.</li>
+<li><b>Why "recursive" still deserves care.</b> The loop's ceiling is the proposer and selector models, which are also frozen. Nothing here compounds intelligence; it compounds bookkeeping. The honest headline would be "a lab notebook makes auto-tuning transfer better".</li>
+<li><b>The catch we would watch.</b> The workspace benchmark is scored by an LLM judge (Gemini 3.8 Flash), the same model family that benefits most in the cross-model experiments. The paper flags judge bias itself. And every domain except coding rests on a single run per condition, so the cross-domain margins (up to 11.33 points) are much less certain than the 2.36-point coding average.</li>
+</ul>
+<h2 id="unverified">Unverified<button class="permalink" type="button" data-section="unverified" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+<ul>
+<li>Every number above. They are the authors' and nothing was run or reproduced.</li>
+<li>The appendices (benchmark details, SIM prompts, ablations, extra case studies) beyond what the main text quotes. Only the main text, tables and appendix A's related-work opening were read.</li>
+<li>Whether code or data for SIM is public. We did not find a linked repository in what we read.</li>
+<li>Whether any of this ships in a Google product. Nothing in the paper says so.</li>
+<li>Peer review status. The paper is an arXiv preprint; we did not look for a published version.</li>
+<li>How SIM behaves over many successive transitions. The longest chain tested is four Gemini generations, and its last link regressed.</li>
+</ul>
+<h2 id="sources">Sources<button class="permalink" type="button" data-section="sources" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2611.18856">https://arxiv.org/abs/2611.18856</a> - Self-Improvement Memory Enables Continual Recursive Self-Improvement, abstract page.</li>
+<li><a href="https://arxiv.org/html/2611.18856v1">https://arxiv.org/html/2611.18856v1</a> - the same paper in HTML: method (sections 3.1 to 3.3), experiments (4.1 to 4.4), Tables 1 to 3, conclusion, limitations, ethics statement.</li>
+<li><a href="https://huggingface.co/papers/2611.18856">https://huggingface.co/papers/2611.18856</a> - the listing Irvan shared.</li>
+<li>The chat question: a message Irvan relayed from a buildclub.ai Jakarta group chat on 2 Dec 2026. Paraphrased, with no names.</li>
+</ul>
+<p>Related Kaji notes: <a href="https://vanipy.com/kaji/ncm/">NCM</a> (another buildclub.ai Jakarta question, checked the same way) and <a href="https://vanipy.com/kaji/models/">models</a>.</p></main><p class="ai-disclosure" style="font:12px/1.5 system-ui,sans-serif;text-align:center;padding:12px 16px;margin:20px auto;max-width:70ch">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
+<script>
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest(".permalink");
+  if (!button) return;
+  const original = button.textContent;
+  const url = location.origin + location.pathname + "#" + button.dataset.section;
+  try {
+    await navigator.clipboard.writeText(url);
+    button.textContent = "Copied";
+  } catch {
+    button.textContent = "Copy failed";
+  }
+  window.setTimeout(() => { button.textContent = original; }, 1600);
+});
+</script>
+</html>
