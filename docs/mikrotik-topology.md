@@ -28,7 +28,7 @@ Two participants named what they use or used for the same job. The first column 
 | Tool | What the group said | What public sources say |
 | --- | --- | --- |
 | [The Dude](https://mikrotik.com/thedude.php) | Two participants use it. One said it is not realtime. | MikroTik's own page lists The Dude Client under "Legacy Tools" and describes it as scanning subnets, drawing a map and alerting on service problems. Whether it is "not realtime" was not checked. |
-| [Cacti](https://www.cacti.net/) | One said it responds better than The Dude. | Cacti is a graphing tool built on RRDtool, released under the GNU GPL v2. The comparison of responsiveness was not checked. |
+| [Cacti](https://github.com/Cacti/cacti) | One said it responds better than The Dude. | Cacti is a graphing tool built on RRDtool, released under the GNU GPL v2. The comparison of responsiveness was not checked. |
 | [Spiceworks](https://www.spiceworks.com/) | One used it while it was free and stopped when it moved to the cloud. | A Spiceworks community thread is titled "Network Monitor End-of-Life". We did not read the thread in full, so the cloud move is the participant's account. |
 | [PRTG](https://www.paessler.com/prtg) | One said it is about the only one they use now. | Paessler says PRTG has a free edition with 100 sensors, and about ten sensors per device is typical. Our arithmetic from that: roughly ten devices. |
 
