@@ -29,8 +29,8 @@ Two participants named what they use or used for the same job. The first column 
 | --- | --- | --- |
 | [The Dude](https://citraweb.com/artikel_lihat.php?id=172) | Two participants use it. One said it is not realtime. | MikroTik's own page lists The Dude Client under "Legacy Tools" and describes it as scanning subnets, drawing a map and alerting on service problems. Whether it is "not realtime" was not checked. |
 | [Cacti](https://github.com/Cacti/cacti) | One said it responds better than The Dude. | Cacti is a graphing tool built on RRDtool, released under the GNU GPL v2. The comparison of responsiveness was not checked. |
-| [Spiceworks](https://www.spiceworks.com/) | One used it while it was free and stopped when it moved to the cloud. | A Spiceworks community thread is titled "Network Monitor End-of-Life". We did not read the thread in full, so the cloud move is the participant's account. |
-| [PRTG](https://www.paessler.com/prtg) | One said it is about the only one they use now. | Paessler says PRTG has a free edition with 100 sensors, and about ten sensors per device is typical. Our arithmetic from that: roughly ten devices. |
+| [Spiceworks](https://community.spiceworks.com/t/network-monitor-end-of-life-connectivity-dashboard-suggested-replacement/970797) | One used it while it was free and stopped when it moved to the cloud. | A Spiceworks community thread is titled "Network Monitor End-of-Life". We did not read the thread in full, so the cloud move is the participant's account. |
+| [PRTG](https://prtg.cmedia.net.id/help/introduction_monitoring_with_prtg.htm) | One said it is about the only one they use now. | Paessler says PRTG has a free edition with 100 sensors, and about ten sensors per device is typical. Our arithmetic from that: roughly ten devices. |
 
 ## The trust question
 
