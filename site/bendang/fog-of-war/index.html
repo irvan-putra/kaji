@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bendang: fog of war (draft rule)</title><style>
+:root{font-family:system-ui,sans-serif;color:#202c30;background:#f6f5ef;line-height:1.55}body{max-width:980px;margin:auto;padding:24px}h1{font:2.1rem/1.15 Georgia,serif}h2{font-size:1.35rem;margin-top:2.2rem}h3{font-size:1.05rem;margin-top:1.4rem}a{color:#176b60}.card{background:white;border:1px solid #cbd8d1;border-radius:14px;padding:18px;margin:16px 0}.tag{color:#176b60;font-size:.85rem;font-weight:700}.note{border-left:4px solid #b98642;padding:12px 18px;background:#fff8e8}.choice{display:flex;gap:12px;font-weight:600;align-items:start;margin:8px 0}.choice input{width:22px;height:22px;flex:none;margin-top:3px}button{font:inherit;padding:10px 14px;border:1px solid #176b60;border-radius:8px;background:#176b60;color:white;cursor:pointer}textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;min-height:110px}.muted{font-size:.9rem;color:#596967}table{border-collapse:collapse;width:100%;font-size:.86rem;margin:10px 0}th,td{border:1px solid #cbd8d1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eef3ee}.scroll{overflow-x:auto}footer{font-size:.85rem;margin-top:32px;color:#596967}@media(max-width:620px){body{padding:14px}h1{font-size:1.7rem}}
+</style></head><body>
+<nav><a href="../../">Kaji</a> / bendang review</nav><p class="tag">DRAFT RULE FOR YOUR PICK · NOTHING BELOW IS BUILT · AI-WRITTEN</p><h1>bendang: fog of war</h1>
+<p>Backlog item 7. Today the whole map is visible from the first turn: all terrain, every realm's sites and the dated map marks. This page proposes what fog would hide and what lifts it. <b>Design setting</b> means my choice, not a record. Nothing is built until you say so.</p>
+<div class="card"><h2 style="margin-top:0">What is in the game now (v0.9.280)</h2>
+<ul><li>Terrain, rivers and the hex grid are all drawn for the whole archipelago at once. There is no fog or explored state in the code.</li>
+<li>Trading calls (v0.9.263) list the nearest other-realm sites and dated map marks, from your first town, with no knowledge needed.</li>
+<li>The Settle and expedition options name documented sites; the map data lenses (population, area, density, Money) show every province.</li></ul></div>
+<h2>The rule I propose</h2>
+<div class="card">
+<p><b>1. Three states per hex.</b> Unknown (dark, no terrain shown), Seen (terrain drawn, no sites or other realms' marks), Known (everything shown). Your first town makes its own hex and the ring around it Known, and the next ring Seen.</p>
+<p><b>2. What lifts the fog, with no dice.</b> Each is a fixed rule:</p>
+<table><tr><th>Source</th><th>Effect (design setting)</th></tr>
+<tr><td>A new settlement</td><td>Its hex and one ring Known, two rings Seen</td></tr>
+<tr><td>An expedition or trading call</td><td>Every hex on the planner route Seen, the target and its ring Known</td></tr>
+<tr><td>A documented dated event card for a place</td><td>That place Known when the card is answered (a record of contact)</td></tr>
+<tr><td>Tech (era steps)</td><td>Every 25 tech adds one ring of Seen around each town; at 100 the coast of your own island is Known</td></tr>
+<tr><td>A neighbor realm that exists</td><td>Its capital hex is Seen when your border hexes are within 8 hexes (about 200 km)</td></tr></table>
+<p><b>3. Options follow knowledge.</b> A trading call or an expedition can only target a Known place. A button for an unknown place does not appear; the Outfit button's reason line says "No known place in reach" when nothing is Known. Every disabled button keeps its plain reason.</p>
+<p><b>4. Data lenses.</b> The data lenses (population, Money and so on) stay whole: they are modern statistics, not what a realm knows. In game mode over fog they show a thin grey outline instead of fill for unknown provinces, so the lens is not a back door.</p>
+<p><b>5. Where it is off.</b> Not from 1945 (the modern era shows the whole map; the nation knows its own coasts), and never in the fictional era. Existing saves open with the fog already lifted for what they have settled.</p>
+<p><b>6. Phone first.</b> Dark hexes are a flat tone, no animation, and tapping a hex still only repeats an option button.</p></div>
+<h2>Your picks</h2>
+<div class="card"><p>1. Three states (Unknown, Seen, Known) as drafted, or two (Unknown and Known) for simplicity?<br>
+2. Is the table of what lifts the fog right, in particular: tech lifting rings, and a documented event card revealing a place?<br>
+3. Fog ends at 1945 as drafted, or later (for example at the Republic's declaration on 17 August 1945)?<br>
+4. Should fog be a game setting the player can turn off at the start (the realm picker), so a player who just wants the map is not blocked? My suggestion: yes.</p></div>
+<h2>What it would cost to build</h2>
+<p>Medium to large: a per-hex knowledge array saved with the game, drawing three tones, filtering the settle, expedition and trading-call target lists, the lens outline, a selftest that no unknown place is offered, and parity with the headless core. The rule has no randomness.</p>
+<footer>AI-written, 4 Dec 2026. Code facts from bendang v0.9.280 (github.com/irvan-putra/bendang). Nothing on this page is built.</footer></body></html>
