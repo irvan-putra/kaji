@@ -83,7 +83,7 @@ The shared page's source list also carried these links. Not all are cited in the
 
 ## Archived copy of the shared Claude artifact (transcribed from screenshots)
 
-An AI-generated Claude artifact, "Defisit diversitas eksplorasi intelektual Indonesia: uji data" (https://claude.ai/artifact/X3wUYY6wsdK2Z7Cf4Ft3Pg), shared by Christoforus Yoga Haryanto. It needs a Claude sign-in, so the page carries a copy typed from Irvan's phone screenshots (4 Dec 2026), with its source links. Nothing in it was checked. The full text is on the live page: https://vanipy.com/kaji/indonesian-writing-variety/#claude-artifact
+An AI-generated Claude artifact, "Defisit diversitas eksplorasi intelektual Indonesia: uji data" (https://claude.ai/artifact/X3wUYY6wsdK2Z7Cf4Ft3Pg), shared by Christoforus Yoga Haryanto. It needs a Claude sign-in, so the page carries a copy typed from Irvan's phone screenshots (4 Dec 2026), with its source links. Nothing in it was checked. The full text is on the live page: https://vanipy.com/kaji/indonesian-writing-variety/#claude-artifact . On 5 Dec 2026 a journal-style PDF conversion of the artifact (made by Claude at Christoforus Yoga Haryanto's request) was archived beside the page as claude-artifact.pdf; the transcription was corrected against it (Hukum 4,1%; Purnell page range 355-387; OECD 2025 report link added; remaining differences listed on the page).
 
 ## Our recreation of the artifact's charts
 
