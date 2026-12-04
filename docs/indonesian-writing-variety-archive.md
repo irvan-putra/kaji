@@ -2,7 +2,7 @@
 
 Markdown copy of https://vanipy.com/kaji/indonesian-writing-variety-archive/ . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
 
-**Archived copy of an AI-generated answer.** Full text of a shared ChatGPT conversation (Indonesian), copied 4 Dec 2026. Original: https://chatgpt.com/s/t_6b12becc6684819190d099ddf492b5ee . The member who shared it said in the public buildclub.ai Jakarta group that copying is fine and called it public domain; name left out. Claims not checked. Source icons are replaced by numbered links.
+**Archived copy of an AI-generated answer.** Full text of a shared ChatGPT conversation (Indonesian), copied 4 Dec 2026. Original: https://chatgpt.com/s/t_6b12becc6684819190d099ddf492b5ee . Shared by Christoforus Yoga Haryanto, who said in the public buildclub.ai Jakarta group that copying is fine and called it public domain. He agreed to be named on this page. Claims not checked. Source icons are replaced by numbered links.
 
 ## The answer, as shared
 
@@ -108,3 +108,4 @@ If you want, I can:
 
 - Original: https://chatgpt.com/s/t_6b12becc6684819190d099ddf492b5ee , copied 4 Dec 2026.
 - Context and English summary: https://vanipy.com/kaji/indonesian-writing-variety/
+- Shared by Christoforus Yoga Haryanto; he agreed to be named on this page. The main note still calls him an unnamed member.
