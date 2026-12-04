@@ -45,6 +45,8 @@ The places listed as nearby power bank rental spots in the Kilat Power "Nearby s
 
 This is not Kilat Power. From four screenshots of the ReCharge app's "Sewa & Pengembalian" list searched "Jogja", sent by Irvan on 4 Dec 2026. Name, hours and address as shown; cut-off text left cut; power bank counts left out. Same names appear as several entries (kept apart by list position); the list may continue past the last screenshot.
 
+**Near the PyJogja venue (highlighted rows 11, 14, 18):** the 10 Tahun PyJogja Conference on Sat 5 Dec 2026 is at Garuda Spark Innovation Hub, Gedung Transformasi Digital, Jl. Magelang No.6, Kutu Patran, Sinduadi, Mlati, Sleman (https://luma.com/zxru86nc). Jogja City Mall is at Jl. Magelang KM 6 No. 18, Kutu Patran, Sinduadi, Mlati (https://www.jogjacitymall.com/contact-us): same road, same village. Inference: probably the closest ReCharge place in this list, distance not measured. Rows 11 and 18 are cut off after the village, so the match is by street and number only. Row 14 is cut off before the number, so it is a likely match, not a sure one. Directions from the venue to the mall: https://www.google.com/maps/dir/?api=1&origin=Garuda+Spark+Innovation+Hub+Yogyakarta&destination=Jogja+City+Mall+Yogyakarta
+
 | # | Place | Hours | Address as shown (cut off by the app) | Note |
 | --- | --- | --- | --- | --- |
 | 1 | Ta Wan: Plaza Malioboro | 09:00-23:00 | Malioboro Mall lantai 3 unit L3… |  |
@@ -57,14 +59,14 @@ This is not Kilat Power. From four screenshots of the ReCharge app's "Sewa & Pen
 | 8 | Malioboro Mall Yogyak… | 10:00-23:00 | Mataram St No.31, Suryatmaj… | First of three entries with this name |
 | 9 | Xing Fu Tang - Terban | 09:00-23:00 | Jalan Candrakirana No. 23, Ter… |  |
 | 10 | Ppang: Pakuwon Mall J… | 09:00-23:00 | Pakuwon Mall Jogja, Jl. Ring Ro… |  |
-| 11 | Jogja City Mall - Foodc… | 00:00-23:00 | Jl. Magelang No.6 No.18, Kutu … |  |
+| 11 | Jogja City Mall - Foodc… | 00:00-23:00 | Jl. Magelang No.6 No.18, Kutu … | **Near the venue** (inference). Address cut off after the village. |
 | 12 | Malioboro Mall Yogyak… | 10:00-23:00 | Mataram St No.31, Suryatmaj… | Second of three entries with this name |
 | 13 | RS. Bethesda - Yogyak… | 09:00-23:00 | Jl. Jend. Sudirman No.70, Kota… | Second of two entries with this name; different picture (tall machine) |
-| 14 | MAGIC PHOTO - JOGJA … | 10:00-23:00 | Lantai 1, Jl. Magelang No.6 No…. |  |
+| 14 | MAGIC PHOTO - JOGJA … | 10:00-23:00 | Lantai 1, Jl. Magelang No.6 No…. | **Near the venue** (inference). Address cut off before the number, so the match is uncertain. |
 | 15 | Galeria Mall - Yogyakar… | 00:00-00:00 | jl. Jend. Sudirman No.99-101, … | Second entry with this name; hours as shown |
 | 16 | Malioboro Mall Yogyak… | 10:00-23:00 | Mataram St No.31, Suryatmaj… | Third of three entries with this name |
 | 17 | Imperial Kitchen & Dim… | 09:00-23:00 | Pakuwon Mall Jogja, Jl. Ring Ro… |  |
-| 18 | Jogja City Mall - Eskala… | 00:00-23:00 | Jl. Magelang No.6 No.18, Kutu … |  |
+| 18 | Jogja City Mall - Eskala… | 00:00-23:00 | Jl. Magelang No.6 No.18, Kutu … | **Near the venue** (inference). Address cut off after the village. |
 | 19 | Xing Fu Tang - Plaza A… | 09:00-23:00 | Ambarukmo Plaza, Jl. Laksda Adisucipto No.80, A… |  |
 
 ## Is anything in Jogja?
