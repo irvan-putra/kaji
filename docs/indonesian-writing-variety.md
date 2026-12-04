@@ -73,6 +73,6 @@ The shared page's source list also carried these links. Not all are cited in the
 
 ## Sources
 
-- The chat: a discussion in the public buildclub.ai Jakarta group, 4 Dec 2026, 19:52 to 20:28 WIB, relayed by Irvan. The other member is paraphrased and unnamed; Irvan's lines are as written, one name elided. No link, because the chat is not a web page.
+- The chat: a discussion in the public buildclub.ai Jakarta group, 4 Dec 2026, 19:52 to 20:28 WIB, relayed by Irvan. The other member, Christoforus Yoga Haryanto (named with his agreement), is paraphrased; Irvan's lines are as written, one name elided. No link, because the chat is not a web page.
 - The shared ChatGPT conversation: https://chatgpt.com/s/t_6b12becc6684819190d099ddf492b5ee (in Indonesian; AI-generated). Fetched and link-extracted 4 Dec 2026.
 - Related Kaji notes from the same group: [an AI-native society problem inventory](https://vanipy.com/kaji/ai-native-society/), [NCM](https://vanipy.com/kaji/ncm/) and [Self-Improvement Memory](https://vanipy.com/kaji/self-improvement-memory/).
