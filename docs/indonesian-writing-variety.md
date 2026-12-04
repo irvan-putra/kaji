@@ -81,6 +81,14 @@ The shared page's source list also carried these links. Not all are cited in the
 - ["Diam-Diam Merugikan: Situasi Hak Cipta Sastra di Indonesia"](https://www.academia.edu/166246691/Diam_Diam_Merugikan_Situasi_Hak_Cipta_Sastra_di_Indonesia) (Academia.edu)
 - ["Global Book Title Output by Language"](https://www.academia.edu/170077652/Global_Book_Title_Output_by_Language_Estimated_average_annual_production_by_country_and_languag_Recent_evidence_principally_2019_2023) (Academia.edu)
 
+## Archived copy of the shared Claude artifact (transcribed from screenshots)
+
+An AI-generated Claude artifact, "Defisit diversitas eksplorasi intelektual Indonesia: uji data" (https://claude.ai/artifact/X3wUYY6wsdK2Z7Cf4Ft3Pg), shared by Christoforus Yoga Haryanto. It needs a Claude sign-in, so the page carries a copy typed from Irvan's phone screenshots (4 Dec 2026), with its source links. Nothing in it was checked. The full text is on the live page: https://vanipy.com/kaji/indonesian-writing-variety/#claude-artifact
+
+## Our recreation of the artifact's charts
+
+Seven charts redrawn from public data (OpenAlex, UNESCO UIS, Harvard Atlas of Economic Complexity, World Bank), fetched 4 Dec 2026, each with its source, query and any difference from the screenshot values: https://vanipy.com/kaji/indonesian-writing-variety/#claude-recreation
+
 ## Unverified
 
 - Every claim in the ChatGPT answer, including all numbers quoted above. We summarized the answer and copied its links; we did not read the cited studies.
