@@ -41,9 +41,35 @@ The places listed as nearby power bank rental spots in the Kilat Power "Nearby s
 - The list may continue past the first and last screenshots, and a few places may be skipped between screenshots.
 - Names are as displayed, including Chinese characters (医院 hospital, 公寓 apartment). The Fork Padel logo reads "CORK PADEL".
 
+## ReCharge in Jogja: 19 entries (a different brand)
+
+This is not Kilat Power. From four screenshots of the ReCharge app's "Sewa & Pengembalian" list searched "Jogja", sent by Irvan on 4 Dec 2026. Name, hours and address as shown; cut-off text left cut; power bank counts left out. Same names appear as several entries (kept apart by list position); the list may continue past the last screenshot.
+
+| # | Place | Hours | Address as shown (cut off by the app) | Note |
+| --- | --- | --- | --- | --- |
+| 1 | Ta Wan: Plaza Malioboro | 09:00-23:00 | Malioboro Mall lantai 3 unit L3… |  |
+| 2 | Teman Lama Jogja - Me… | 09:00-23:00 | Jl. Suroto No.5A, Kotabaru, Kec… | Shown as closed (Tutup) when the screenshot was taken |
+| 3 | Sellie Coffee Malioboro… | 10:00-22:00 | Sosromenduran, Gedong Teng… |  |
+| 4 | Galeria Mall - Yogyakar… | 00:00-23:00 | Jl. Jend. Sudirman No.99-101, … | Photo shows a black machine |
+| 5 | Krisna Oleh-Oleh Nusa… | 10:00-22:00 | Mall Malioboro Jl. Mataram No… |  |
+| 6 | Ta Wan: Pakuwon Mall … | 09:00-23:00 | Jl. Ring Road Utara, Kaliwaru, C… |  |
+| 7 | RS. Bethesda -Yogyaka… | 09:00-23:00 | Jl. Jend. Sudirman No.70, Kota… | First of two entries with this name |
+| 8 | Malioboro Mall Yogyak… | 10:00-23:00 | Mataram St No.31, Suryatmaj… | First of three entries with this name |
+| 9 | Xing Fu Tang - Terban | 09:00-23:00 | Jalan Candrakirana No. 23, Ter… |  |
+| 10 | Ppang: Pakuwon Mall J… | 09:00-23:00 | Pakuwon Mall Jogja, Jl. Ring Ro… |  |
+| 11 | Jogja City Mall - Foodc… | 00:00-23:00 | Jl. Magelang No.6 No.18, Kutu … |  |
+| 12 | Malioboro Mall Yogyak… | 10:00-23:00 | Mataram St No.31, Suryatmaj… | Second of three entries with this name |
+| 13 | RS. Bethesda - Yogyak… | 09:00-23:00 | Jl. Jend. Sudirman No.70, Kota… | Second of two entries with this name; different picture (tall machine) |
+| 14 | MAGIC PHOTO - JOGJA … | 10:00-23:00 | Lantai 1, Jl. Magelang No.6 No…. |  |
+| 15 | Galeria Mall - Yogyakar… | 00:00-00:00 | jl. Jend. Sudirman No.99-101, … | Second entry with this name; hours as shown |
+| 16 | Malioboro Mall Yogyak… | 10:00-23:00 | Mataram St No.31, Suryatmaj… | Third of three entries with this name |
+| 17 | Imperial Kitchen & Dim… | 09:00-23:00 | Pakuwon Mall Jogja, Jl. Ring Ro… |  |
+| 18 | Jogja City Mall - Eskala… | 00:00-23:00 | Jl. Magelang No.6 No.18, Kutu … |  |
+| 19 | Xing Fu Tang - Plaza A… | 09:00-23:00 | Ambarukmo Plaza, Jl. Laksda Adisucipto No.80, A… |  |
+
 ## Is anything in Jogja?
 
-Not found. On 4 Dec 2026 a web search for Kilat Power with Jogja, Yogyakarta or Sleman found no location, tenant page or news. Public pages show Greater Jakarta only: jobs in Jakarta, Tangerang and PIK 2, a tenant page at Teraskota BSD (https://mallteraskota.com/tenants/kilatpower) and a page at Antasari Place (https://antasariplace.com/retails/powerbank-kilat/). Unverified: no results is not proof; the app could show Jogja places with the phone's location there, which was not tested.
+Kilat Power: not found. ReCharge (a different brand): yes, see above. On 4 Dec 2026 a web search for Kilat Power with Jogja, Yogyakarta or Sleman found no location, tenant page or news. Public pages show Greater Jakarta only: jobs in Jakarta, Tangerang and PIK 2, a tenant page at Teraskota BSD (https://mallteraskota.com/tenants/kilatpower) and a page at Antasari Place (https://antasariplace.com/retails/powerbank-kilat/). Unverified: no results is not proof; the app could show Jogja places with the phone's location there, which was not tested.
 
 ## Source
 
