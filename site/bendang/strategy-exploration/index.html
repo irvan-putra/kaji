@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bendang: the strategy exploration</title><style>
 :root{font-family:system-ui,sans-serif;color:#202c30;background:#f6f5ef;line-height:1.55}body{max-width:980px;margin:auto;padding:24px}h1{font:2.1rem/1.15 Georgia,serif}h2{font-size:1.35rem;margin-top:2.2rem}a{color:#176b60}.card{background:white;border:1px solid #cbd8d1;border-radius:14px;padding:18px;margin:16px 0}.tag{color:#176b60;font-size:.85rem;font-weight:700}.note{border-left:4px solid #b98642;padding:12px 18px;background:#fff8e8}footer{font-size:.85rem;margin-top:32px;color:#596967}@media(max-width:620px){body{padding:14px}h1{font-size:1.7rem}}
 </style></head><body>
-<nav><a href="../../">Kaji</a> / bendang review</nav><p class="tag">ANALYSIS + YOUR PICKS · NOTHING BELOW IS BUILT · AI-WRITTEN</p><h1>bendang: more strategy, less choose-your-own-adventure</h1>
+<nav><a href="../../">Kaji</a> / bendang review</nav><p class="tag">ANALYSIS, YOUR ANSWERS AND NEW PICKS · NOTHING BELOW IS BUILT · AI-WRITTEN</p><h1>bendang: more strategy, less choose-your-own-adventure</h1>
 <p>The last item on the backlog, in your words: explore how to make the game more strategic rather than choose-your-own-adventure. This page is analysis, not a build plan; the picks at the end decide what, if anything, becomes one.</p>
 <h2>What already carries across turns (checked in the code)</h2><div class="card">
 <p>The game already keeps real state: the budget with its documented split, public support, strength with its decay and upkeep, fear, greed, the ledger, technology, food/production/gold/happiness yields, holdings and cities, pressure, and the six endings with their gates. Choices already touch these, and every decline already has a named cost. So the bones of a strategy game exist.</p></div>
@@ -25,8 +25,33 @@
 <p>Before building any of the above, run automated playthroughs (the seeded sim we already use for checks) under a few simple bot policies, and report which choices dominate. Strategy games reveal their flat spots in simulation faster than in reading. The findings would sharpen whichever direction you pick.</p></div>
 <h2>How these meet the items already drafted</h2><div class="card">
 <p>Rivals (item 10) supplies the opposition. Conquest gating (item 8) adds the long-range commitment. HYDE (item 9) and the regency level (item 11) are data, not strategy, so they are neutral here. None of the directions above is blocked by them, and none blocks them.</p></div>
+<h2>Your answers (4 Dec, 12:26) and what changes</h2><div class="card">
+<ul>
+<li><b>Directions:</b> "cheapest first, but I want to try everything". So all five, in cost order (below).</li>
+<li><b>Direction C:</b> "I am okay with removing that rule". Recorded as your explicit word: hidden fate is no longer absolute, so qualitative progress toward endings may be shown. Design setting, labeled on Details when built: the player sees a word-level hint (for example "the harbors are filling") and never the numbers, gates or fate mechanics.</li>
+<li><b>Extra steer:</b> "need more pawns moving on board, just like expeditions". Drafted below as a pawn set.</li></ul></div>
+<h2>Order and cost (estimates, analysis)</h2><div class="card"><div class="scroll"><table>
+<tr><th>#</th><th>Direction</th><th>Effort</th><th>Why here</th></tr>
+<tr><td>1</td><td>E. Simulation probe</td><td>Small. No player-facing change; bot runs on the existing seeded sim, one report.</td><td>Cheapest, and it shows which of the others matter most.</td></tr>
+<tr><td>2</td><td>D. Deeper cards, same count</td><td>Small to medium. An audit of every card for a second cost, then text and number edits (numbers need your approval).</td><td>Least new machinery; the probe tells which cards are flat.</td></tr>
+<tr><td>3</td><td>C. Ending paths</td><td>Small to medium. One quiet hint line per ending, driven by gates that already exist.</td><td>Now allowed, and it makes every later direction readable as progress.</td></tr>
+<tr><td>4</td><td>B. Player-set stances</td><td>Medium. Two to four stances at era boundaries, each changing which cards surface; stays coarse, no sliders.</td><td>Gives a course to steer. Needs the card audit first.</td></tr>
+<tr><td>5</td><td>A. Compounding development</td><td>Large. New persistent state per holding, map readability work, and it lines up with the regency level.</td><td>Most invasive; best built on the regency data of item 11.</td></tr></table></div>
+<p>Each direction ships as its own version with its own picks page first, as with the other items. Nothing starts until you pick a direction to open.</p></div>
+<h2>Pawns: more things you send out and watch move (draft)</h2><div class="card">
+<p>Today the only unit you send is the expedition, one at a time. The draft adds pawn types that follow the same rules: sent by a button (the map only duplicates buttons), deterministic (a fixed arrival date from distance and an era speed, no random timers), shown on the map while moving, and each with a named cost and gain.</p>
+<div class="scroll"><table>
+<tr><th>Pawn</th><th>Sent to</th><th>Does on arrival (design settings, to be drafted per pick)</th><th>Eras</th></tr>
+<tr><td>Envoy</td><td>a rival's capital</td><td>opens a documented relation (trade terms, or a conflict card's second option), costs money</td><td>all, once rivals exist</td></tr>
+<tr><td>Caravan</td><td>a town you hold or a documented site by land</td><td>carries food or goods between regions; the route follows the road and rail layers where they exist</td><td>early to modern</td></tr>
+<tr><td>Fleet</td><td>a harbor or a strait</td><td>sea trade and escort; the speed follows the sea routes already in the data</td><td>all</td></tr>
+<tr><td>Settlers</td><td>an empty hex in range</td><td>found a town (replaces the instant founding button with a trip you can watch)</td><td>early to colonial</td></tr>
+<tr><td>Army</td><td>a rival town or a claim (modern era)</td><td>takes part in a conflict card or a claim; costs strength upkeep while out</td><td>colonial onward</td></tr></table></div>
+<p>Limits so the phone stays readable (design settings): at most four pawns out at once, one marker style per type, and a pawn's trip is one line in the card text, not a log. Build order if you want it: envoy and caravan first (reuse the call and route code), fleet next, settlers and army last, because they touch founding and conflict.</p>
+<p>Judgment (analysis): pawns are the right answer to "short-range consequences", because a pawn you send has a result later that you wait for, which is the compounding the page opens with. They also depend on rivals (envoys, armies) and the regency data (where a caravan may go), so I suggest they come after C and B.</p></div>
 <h2>Your picks</h2>
-<div class="card"><p>1. Which directions to explore, and in what order? My read: E (the probe) first because it is cheap and tells us where the flat spots are, then A or B depending on what it finds. But it is your call, including "none yet".</p>
-<p>2. On direction C: does showing qualitative ending progress violate your hidden-fate rule, or is it allowed if the numbers and gates stay invisible?</p>
-<p>3. Any direction I missed that you had in mind when you said this?</p></div>
-<footer>AI-written analysis, 4 Dec 2026. Code facts from bendang v0.9.282 (github.com/irvan-putra/bendang). Judgments labeled analysis are mine, not findings. Related drafts: <a href="../rivals/">rivals</a>, <a href="../conquest-gating/">conquest gating</a>, <a href="../full-game-layer/">the full game layer</a>. Nothing on this page is built.</footer></body></html>
+<div class="card">
+<p>1. The order above (E, D, C, B, A), or a different order? Where do pawns go: after B as suggested, or earlier?</p>
+<p>2. Pawn set: keep all five types, or start with envoy, caravan and fleet?</p>
+<p>3. Direction C hint style: one quiet line per ending as drafted, or something on the map?</p></div>
+<footer>AI-written analysis, 4 Dec 2026. Code facts from bendang v0.9.285 (github.com/irvan-putra/bendang). Judgments labeled analysis are mine, not findings. Related drafts: <a href="../rivals/">rivals</a>, <a href="../conquest-gating/">conquest gating</a>, <a href="../full-game-layer/">the full game layer</a>. Nothing on this page is built.</footer></body></html>
