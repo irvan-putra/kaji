@@ -6,16 +6,33 @@ Kaji / Research · 4 Dec 2026
 
 On 4 Dec 2026, in the public buildclub.ai Jakarta group, a chat about being too tired to check AI answers turned into a long-standing claim of Irvan's: Indonesia's emergency is not reading but writing. Another member pushed back on part of it. In their view, Indonesia lacks neither books nor writing; what is scarce is variety. They linked a longer explanation, a shared ChatGPT conversation, and Irvan answered with an idea of his own: an Indonesian literacy dashboard whose metrics would include how varied Indonesian writing is. This note records the discussion, summarizes the shared answer (translated from Indonesian), and lists every link the shared page cites or surfaces.
 
-**Proven vs not.** This page records a chat and summarizes an AI answer; it is not research. The other member's lines are paraphrased and their name is left out: publishing someone's chat words needs their consent, and only Irvan consented, so only his lines appear as written (one name elided). The ChatGPT answer is AI-generated and carries ChatGPT's own note that it can make mistakes. We translated and summarized it and copied its links, but did not check its claims against the studies it cites. Comments that are ours are marked as ours.
+**Proven vs not.** This page records a chat and summarizes an AI answer; it is not research. Christoforus Yoga Haryanto agreed to be named and quoted, so his lines appear as written, with English glosses; Irvan's too (one name elided). Nobody else is quoted. The ChatGPT answer is AI-generated and carries ChatGPT's own note that it can make mistakes. We translated and summarized it and copied its links, but did not check its claims against the studies it cites. Comments that are ours are marked as ours.
 
 ## The discussion
 
-- **The opening (paraphrased).** Another member said they were still too tired to check AI answers, and admitted that these days they write far less than they read.
+- **Christoforus Yoga Haryanto, 19:52, as written:**
+  > Masih terlalu lelah buat meriksa jawaban AI (jujur, udah jarang nulis ketimbang baca 😂)
+  >
+  > (Still too tired to check AI answers (honestly, I write less these days than I read 😂))
 - **Irvan's standing claim, 20:03, as written:** "dari dulu aku selalu menganggap Indonesia bukan darurat membaca, tapi darurat menulis, tapi aku sendiri pun tidak serajin kamu 😆" (For a long time I have seen Indonesia as having not a reading emergency but a writing emergency, though I myself am not as diligent a writer as you 😆)
-- **The member's counter (paraphrased, 20:21).** Honestly, in their view, Indonesia lacks neither books nor writing; a great many papers come out of Indonesia. What is lacking is variety. Writing in Indonesia tends to feel homogeneous compared with writing in English, with the exception of regional and local-language literature, which is distinctly Indonesian.
-- **The link and a wider worry (paraphrased, 20:24).** They linked the longer explanation below and added that the impact may reach beyond writing, into what gets made and built, product engineering included.
+- **Christoforus Yoga Haryanto, 20:21, as written:**
+  > Honestly ... IMHO... di Indo ga kurang buku, ga kurang tulisan juga (banyak banget paper dari indo).... yang kurang justru variasinya. Kadang kerasa tulisan yang ada di indo cenderung homogen daripada dalam bahasa inggris misalnya (dengan perkecualian karya sastra daerah/bahasa lokal yang memang khas indo)
+  >
+  > (Honestly ... IMHO ... Indonesia lacks neither books nor writing (a great many papers come out of Indonesia) .... what is lacking is variety. Writing in Indonesia sometimes feels more homogeneous than writing in English, for example (with the exception of regional literature and local languages, which are distinctly Indonesian).)
+- **Christoforus Yoga Haryanto, 20:24, as written:**
+  > Penjelasan lebih lengkap: [ChatGPT link] / (dan mungkin ini juga dampaknya ga cuma ke tulisan tapi sampai ke apa yang dibuat/dibangun, apa saja product engineeringnya dst)
+  >
+  > (A fuller explanation: [ChatGPT link] (and maybe the impact reaches not only writing but also what gets made and built, product engineering and so on))
 - **Irvan's answer, 20:26, as written (name elided):** "ya itu kan kurang menulis [...], yang nulis yang itu-itu saja 😆" (well, that is the writing shortage: the ones who write are the same few people 😆)
 - **Irvan's idea, 20:28, as written:** "mungkin di era AI bisa kita buat meterannya ya, dashboard literasi Indonesia, salah satu metriknya adalah seberapa variatif tulisan di Indonesia 🤔 soalnya aku lagi bimbang mengenai meetup Jakarta di perpustakaan, ditanya gunanya AI buat literasi 😆" (maybe in the AI era we could build a meter for it: an Indonesian literacy dashboard, one of its metrics being how varied Indonesian writing is 🤔 the context is that I am weighing the Jakarta meetup at the library, where I was asked what AI is good for literacy 😆)
+- **Christoforus Yoga Haryanto, 20:46, as written:**
+  > Btw supaya ga jadi broken link, share chatgpt boleh dicopy, soalnya gw periodically clean up shared links.
+  >
+  > (By the way, so it does not become a broken link, the shared ChatGPT page may be copied, because I periodically clean up shared links.)
+- **Christoforus Yoga Haryanto, 20:47, as written:**
+  > I mean contentnya juga gapapa ... hasil karya AI juga itu 🤣 / Public domain.
+  >
+  > (I mean the content is fine too ... it is AI work anyway 🤣 Public domain.)
 
 ## What the shared ChatGPT answer argues
 
@@ -68,11 +85,11 @@ The shared page's source list also carried these links. Not all are cited in the
 
 - Every claim in the ChatGPT answer, including all numbers quoted above. We summarized the answer and copied its links; we did not read the cited studies.
 - Whether the answer's citations actually support its claims. ChatGPT answers can cite sources loosely, and the page itself warns it can make mistakes.
-- Whether the paraphrase of the member's messages keeps their intent. The wording is ours; only the meaning was carried over.
+- Whether our English glosses keep the tone of the chat lines.
 - Anything said in the group outside the excerpt relayed to this page.
 
 ## Sources
 
-- The chat: a discussion in the public buildclub.ai Jakarta group, 4 Dec 2026, 19:52 to 20:28 WIB, relayed by Irvan. The other member, Christoforus Yoga Haryanto (named with his agreement), is paraphrased; Irvan's lines are as written, one name elided. No link, because the chat is not a web page.
+- The chat: a discussion in the public buildclub.ai Jakarta group, 4 Dec 2026, 19:52 to 20:28 WIB, relayed by Irvan. Christoforus Yoga Haryanto (named and quoted with his agreement) and Irvan are quoted as written, one name elided. No link, because the chat is not a web page.
 - The shared ChatGPT conversation: https://chatgpt.com/s/t_6b12becc6684819190d099ddf492b5ee (in Indonesian; AI-generated). Fetched and link-extracted 4 Dec 2026.
 - Related Kaji notes from the same group: [an AI-native society problem inventory](https://vanipy.com/kaji/ai-native-society/), [NCM](https://vanipy.com/kaji/ncm/) and [Self-Improvement Memory](https://vanipy.com/kaji/self-improvement-memory/).
