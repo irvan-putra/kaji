@@ -12,11 +12,13 @@ Data bahkan menunjukkan bahwa Indonesia bukan negara yang kekurangan produksi tu
 
 - Menurut IKAPI, lebih dari 122.000 judul buku diterbitkan sepanjang 2025, dengan sekitar 5.000 entitas penerbit.
 
-[source 1: foto.bisnis.com
-- Publikasi ilmiah Indonesia meningkat hampir sepuluh kali lipat, dari 5.463 pada 2013 menjadi 54.404 pada 2021, berdasarkan data SciVal.](https://foto.bisnis.com/view/20260509/1972728/distribusi-jadi-kendala-serapan-pasar-buku-nasional-belum-optimal-meski-judul-terbit-meningkat)
+[source 1: foto.bisnis.com](https://foto.bisnis.com/view/20260509/1972728/distribusi-jadi-kendala-serapan-pasar-buku-nasional-belum-optimal-meski-judul-terbit-meningkat)
 
-[source 2: DOI
-- Dalam rentang tiga tahun setelah penerapan SINTA, Indonesia berubah dari salah satu produsen artikel ilmiah terendah menjadi produsen terbesar di Asia Tenggara.](https://doi.org/10.1016/J.JOITMC.2025.100505)
+- Publikasi ilmiah Indonesia meningkat hampir sepuluh kali lipat, dari 5.463 pada 2013 menjadi 54.404 pada 2021, berdasarkan data SciVal.
+
+[source 2: DOI](https://doi.org/10.1016/J.JOITMC.2025.100505)
+
+- Dalam rentang tiga tahun setelah penerapan SINTA, Indonesia berubah dari salah satu produsen artikel ilmiah terendah menjadi produsen terbesar di Asia Tenggara.
 
 [source 3: ideas.repec.org](https://ideas.repec.org/a/eee/respol/v52y2023i5s0048733323000379.html)
 
