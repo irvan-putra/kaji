@@ -1,6 +1,6 @@
-# Kilat Power Locations
+# Power Bank Rental Locations
 
-Markdown copy of https://vanipy.com/kaji/kilat-power-locations/ . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+Markdown copy of https://vanipy.com/kaji/power-bank-rental-locations/ . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
 
 Kaji / Reference · 4 Dec 2026
 
