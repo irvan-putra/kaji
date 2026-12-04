@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bendang: the regency level (research)</title><style>
+:root{font-family:system-ui,sans-serif;color:#202c30;background:#f6f5ef;line-height:1.55}body{max-width:980px;margin:auto;padding:24px}h1{font:2.1rem/1.15 Georgia,serif}h2{font-size:1.35rem;margin-top:2.2rem}h3{font-size:1.05rem;margin-top:1.4rem}a{color:#176b60}.card{background:white;border:1px solid #cbd8d1;border-radius:14px;padding:18px;margin:16px 0}.tag{color:#176b60;font-size:.85rem;font-weight:700}.note{border-left:4px solid #b98642;padding:12px 18px;background:#fff8e8}.choice{display:flex;gap:12px;font-weight:600;align-items:start;margin:8px 0}.choice input{width:22px;height:22px;flex:none;margin-top:3px}button{font:inherit;padding:10px 14px;border:1px solid #176b60;border-radius:8px;background:#176b60;color:white;cursor:pointer}textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;min-height:110px}.muted{font-size:.9rem;color:#596967}table{border-collapse:collapse;width:100%;font-size:.86rem;margin:10px 0}th,td{border:1px solid #cbd8d1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eef3ee}.scroll{overflow-x:auto}footer{font-size:.85rem;margin-top:32px;color:#596967}@media(max-width:620px){body{padding:14px}h1{font-size:1.7rem}}
+</style></head><body>
+<nav><a href="../../">Kaji</a> / bendang review</nav><p class="tag">RESEARCH AND A DRAFT MAPPING FOR YOUR PICK · NOTHING BELOW IS BUILT · AI-WRITTEN</p><h1>bendang: the regency level</h1>
+<p>Backlog item 11. The game reads modern statistics at province level (38 provinces) and terrain at hex level (25 km). Indonesia's regencies and cities (kabupaten and kota, about 514 of them) sit between the two. This page proposes what a regency level would add and what it costs. <b>Estimate</b> marks unverified figures.</p>
+<h2>What is in the game now (v0.9.282)</h2><div class="card">
+<ul>
+<li>Province boundaries come from the GeoJson-Indonesia-38-Provinsi dataset (MIT, original source Badan Informasi Geospasial), credited in the README.</li>
+<li>Province statistics (population, area, density, PDRB) feed the map lenses and the gold yield; the new crop, college and manufacturing data (item 6) is also province-level.</li>
+<li>Hexes carry terrain only; a hex knows its province, not its regency.</li>
+</ul></div>
+<h2>What a regency level could add</h2><div class="card">
+<p><b>(a) A finer lens layer.</b> Regency boundaries on the map, with regency-level population and PDRB lenses where province lenses sit today. Java especially gains: province lenses flatten Jakarta against West Java's farmland, and a regency lens shows the real texture. No gameplay change.</p>
+<p><b>(b) A finer data key.</b> Each hex learns its regency (centroid lookup at build time). Modern yields can then read regency figures instead of province averages where BPS publishes them, and the Details tables can name the regency a settlement sits in.</p>
+<p><b>(c) A gameplay level.</b> Settlements, claims (item 8) and yields all keyed to regencies. This is the full version and it changes balance everywhere; it belongs with the full game layer (item 12), not on its own.</p></div>
+<div class="note"><b>Cost warning.</b> About 514 polygons is roughly 13 times the province count. Raw boundary data runs to several megabytes (estimate); simplified for the phone it must stay near the size of the current province file or the page slows down. Simplification also eats small islands, so the rule would be: simplify hard, keep the province layer as the fallback, and never let a regency line change what the hex map says.</div>
+<h2>Sources</h2><div class="card">
+<ul>
+<li><b>Boundaries:</b> Badan Informasi Geospasial publishes the official regency boundaries; several repackaged GeoJSON sets exist (the same style as the 38-province set already used). The exact set and license need verifying before use; a one-time download with your OK, same pattern as before.</li>
+<li><b>Statistics:</b> BPS publishes regency-level population and PDRB. Per your rule there are no routine BPS reads; one approved read, or the figures stay province-level and the regency level is boundaries-only.</li>
+<li><b>History:</b> regency boundaries are modern; they mean nothing for Srivijaya. The regency layer would be a modern lens, like the province statistics, labeled with its year.</li>
+</ul></div>
+<h2>Your picks</h2>
+<div class="card"><p>1. Scope: <b>(a)</b> lens layer only (my suggestion: real gain, contained cost), <b>(b)</b> lenses plus the hex-to-regency data key, <b>(c)</b> the full gameplay level, folded into item 12 instead.</p>
+<p>2. Statistics: province-level figures kept, or one approved BPS read for regency population and PDRB?</p>
+<p>3. The simplification budget: hard simplification with the province layer as fallback, as drafted?</p></div>
+<h2>What it would cost to build</h2>
+<p>Medium for (a): verify and download a boundary set, simplify it, add the regency paths and one or two lenses, Details text, visual checks on the phone. Add medium for (b): the hex-to-regency key at build time and the data reads. Option (c) is large and belongs to item 12.</p>
+<footer>AI-written, 4 Dec 2026. Code facts from bendang v0.9.282 (github.com/irvan-putra/bendang); boundary source as credited in the bendang README. Nothing on this page is built.</footer></body></html>
