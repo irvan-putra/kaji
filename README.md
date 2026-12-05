@@ -159,6 +159,8 @@ Project-specific research that only makes sense inside its own project stays in 
 
 - [It: agent-built pages on every screen you own, two-way](https://vanipy.com/kaji/it/) - a desk review of Aaryan Kapoor's It: a local program that lets a coding agent put a live page on any paired screen and brings taps back into the conversation, with the loop, the local/network design, the agent skill's contract and safety rules, and the source-available It License 1.1 (personal forking fine; no code into Daya or Denyut; skill and docs freely copyable). Read from the repository and docs, not run. [Source note](docs/it.md).
 
+- [The Loop Is the Product: an AI Engineer talk, checked](https://vanipy.com/kaji/loop-is-the-product/) - Roland Gavrilescu (Introspection, ex-xAI agent infra) lays out a three-idea blueprint for auto research: the loop is the product (an OpenClaw car-buying loop, OODA loops, signals and verifiers), system distillation is the moat (agent recipes in git: failures become judges and evals, repeated behavior becomes skills, the maker's taste encoded in evals), and valued work per watt (value first, economics second; Cursor and Cognition as the pattern). Read from the YouTube auto-transcript Irvan shared, cross-checked with two public write-ups, with a transcript-corrections table and the unverified items; nothing was run. [Source note](docs/loop-is-the-product.md).
+
 ## AI product insights
 
 [41 public product-feedback summaries](https://vanipy.com/kaji/ai-product-insights/) with [sanitized Markdown notes](docs/ai-product-insights.md). Requests and observations, not a roadmap; personal details and private tracking links excluded.
