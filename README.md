@@ -161,6 +161,8 @@ Project-specific research that only makes sense inside its own project stays in 
 
 - [The Loop Is the Product: an AI Engineer talk, checked](https://vanipy.com/kaji/loop-is-the-product/) - Roland Gavrilescu (Introspection, ex-xAI agent infra) lays out a three-idea blueprint for auto research: the loop is the product (an OpenClaw car-buying loop, OODA loops, signals and verifiers), system distillation is the moat (agent recipes in git: failures become judges and evals, repeated behavior becomes skills, the maker's taste encoded in evals), and valued work per watt (value first, economics second; Cursor and Cognition as the pattern). Read from the YouTube auto-transcript Irvan shared, cross-checked with two public write-ups, with a transcript-corrections table and the unverified items; nothing was run. [Source note](docs/loop-is-the-product.md).
 
+- [AI startup hiring round-up (Build Club, Q2 2026), checked in December](https://vanipy.com/kaji/hiring-roundup-build-club/) - the 13 leads in a 23 Apr 2026 LinkedIn round-up of AI startup roles, each checked against the company's own jobs page on 5 Dec 2026: Exa, Heidi, Lovable and mostly Bland still open, the rest not confirmed, Haast's board now sales and marketing only. Contact names and commenters left out; nothing applied to.
+
 ## AI product insights
 
 [41 public product-feedback summaries](https://vanipy.com/kaji/ai-product-insights/) with [sanitized Markdown notes](docs/ai-product-insights.md). Requests and observations, not a roadmap; personal details and private tracking links excluded.
