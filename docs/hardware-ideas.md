@@ -34,6 +34,8 @@ Irvan added this on 6 Dec: Bret Victor, [A Brief Rant on the Future of Interacti
 
 The brainstorm that came out of this link has its own page: [AI companions for the hand](../grip-companions/), Instinct's ideas, at Irvan's request, for AI companion products that use all four grips. Brainstorm only; nothing bought or built.
 
+The leather lanyard-wallet (a tether and shirt-pocket carry for badge, keys, money and possibly the phone) has its own page: [A leather lanyard-wallet](../leather-lanyard/). Idea stage; nothing bought.
+
 ## Adding another idea
 
 This page lists only ideas Irvan has actually floated. New hardware ideas get a row and a link here.
