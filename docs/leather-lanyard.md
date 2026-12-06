@@ -2,7 +2,7 @@
 [Kaji](../) / [Hardware ideas](../hardware-ideas/) / leather lanyard-wallet
 # A leather lanyard-wallet: starting leatherwork and design options
 
-Irvan's ask on 6 Dec 2026: he carries a badge and keys on a lanyard that does not suit a wallet, wants to learn leatherwork and make one that carries money, cards, a small notebook and pen and possibly his Samsung Galaxy A24, carried "more like pocketwatch" (tether to a belt loop) and also in a shirt pocket like the device in *Her*. Idea stage, nothing bought.
+Irvan's ask on 6 Dec 2026: he carries a badge and keys on a lanyard that does not suit a wallet, wants to learn leatherwork and make one that carries money, cards and possibly his Samsung Galaxy A24, carried "more like pocketwatch" (tether to a belt loop) and also in a shirt pocket like the device in *Her*. Idea stage, nothing bought.
 
 Live page with the pick cards and the "Copy my review as text" button: https://vanipy.com/kaji/leather-lanyard/
 
