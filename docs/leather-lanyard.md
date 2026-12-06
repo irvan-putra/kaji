@@ -8,6 +8,8 @@ Evening addition: he asked whether he can just customize his existing waterproof
 
 His reference for the wallet, in his words "yeah something like this": a [Samsung A24 flip wallet leather case, CASEME (Blibli, Setara7 Store)](https://www.blibli.com/p/samsung-a24-4g-flip-wallet-leather-case-cover-sarung-dompet-caseme/ps--SES-70755-00435). The listing shows no specs; CaseMe's own store describes its A24 wallet case as 2 card slots, 1 cash pocket, magnetic closure, kickstand, PU leather ([casemecover.com](https://www.casemecover.com/product/caseme-samsung-galaxy-a24-4g-wallet-suede-leather-case)) — exact match unverified, Blibli price not captured, case thickness not published. So the wallet may be the phone case itself; with the case on, the phone is roughly twice as thick and pouch fit is unknown. The leather DIY version (TPU shell fixed to a stitched leather cover) is noted on the page as general craft practice, unverified for his tools.
 
+Notes-and-pen steer (his words): "the notes will be just a part i put inside the wallet, just need place to hang the pen inside the wallet" — the notes are an insert inside the wallet (loose sheets or a thin refillable pad, not a bound notebook) and the pen hangs on a loop inside the wallet, capped, since a pen tip is a sharp object against the pouch's TPU film. Grip mapping and pick cards updated to match.
+
 Live page with the pick cards and the "Copy my review as text" button: https://vanipy.com/kaji/leather-lanyard/
 
 ## Starter costs (single listings seen 6 Dec 2026, not at checkout)
