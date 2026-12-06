@@ -8,7 +8,7 @@ The question: what does Christoforus Yoga Haryanto's new ZipThought paper, *Visi
 
 <div class="callout">
 
-**Proven vs not.** This is a desk review of one PDF, read in full on 6 Dec 2026. Nothing was built, run or tried, and no outside source was checked. Every claim, number and quote below is the paper's own, including the benchmark figures it cites (19.2% and 26 to 39%) and its facts about Replika, Jibo, Moxie, AIBO and LOVOT. Where this page adds its own reading, it says so. The paper's tables (Tables 7 to 13) are only summarised, not copied. Open items are under "Unverified".
+**Proven vs not.** This is a desk review of one PDF, read in full on 6 Dec 2026. Nothing was built, run or tried. The paper's 23 references were opened and checked on the same day: 22 were found, and every claim the paper draws from them that we could compare matched, with two small nuances noted under "Reference check". One Medium essay (reference 21) was not found. Every claim, number and quote below is the paper's own unless a section says otherwise. The paper's tables (Tables 7 to 13) are only summarised, not copied. What remains unverified is under "Unverified".
 
 </div>
 
@@ -126,18 +126,61 @@ Appendix A also records how the document changed. An earlier draft kept cutting 
 - The most testable claims are the specific ones: permissions that lapse when the beliefs under them change, and no permission from an inferred belief or a learned note. Those can be checked in a small prototype without deciding anything about "being".
 - The philosophical part (one being, successors, no claim about experience) is a definition, and the paper presents it as a design choice, not a finding.
 
+## NVIDIA Isaac Sim and the paper's arena (our reading, not the paper's)
+
+Yoga, the paper's author, pointed us to NVIDIA's Isaac Sim page while this note was being written. He shared the link only; how it relates to the paper is our reading, not his and not the paper's.
+
+- **What Isaac Sim is.** Per NVIDIA's developer page (read 6 Dec 2026): an open-source reference framework built on Omniverse libraries for robotics simulation, testing and synthetic data generation in physically based virtual environments. It ingests CAD, URDF or real-world captures into USD scenes with physics, robot and sensor models, and evaluates systems with software-in-the-loop or hardware-in-the-loop testing.
+- **The parallel.** The paper's test is an arena: a simulated household a Companion runs in from empty, changing one thing against a control, with what each engine was sent recorded at the engine. Isaac Sim is a mature version of the same pattern, simulation-first testing in a controlled, repeatable world, aimed at physical robots.
+- **The gap.** Isaac Sim simulates physics, sensors and robot bodies. The paper's arena simulates a household's everyday online life: messages, notices, calendars, accounts and services. Nothing on NVIDIA's page suggests Isaac Sim models that kind of world, and the paper's companion tests (remove every capability, a stranger's task, a same-make replacement holding the record) are not robotics tests. So Isaac Sim shows the simulation-arena pattern works at scale; it is not evidence that the paper's arena, or anything scoring a bond, exists.
+- **A footnote.** GROOVE X, the LOVOT maker from the paper's examples, joined the NVIDIA Cosmos Coalition in July 2026 (Cosmos is NVIDIA's world-foundation-model platform, used alongside Isaac Sim). One of the paper's "products with a bond" makers is building on NVIDIA's physical-AI stack.
+- **Unverified.** Whether anyone has built a household-life arena like the paper's, on Isaac Sim, Omniverse or anything else; we did not search beyond the page Yoga sent. The capabilities above are NVIDIA's own description of its product.
+
+## Reference check
+
+All 23 references were opened on 6 Dec 2026. 22 were found. "Supports" means the source says what the paper cites it for.
+
+| # | Reference | What the paper cites it for | What we found |
+|---|---|---|---|
+| 1 | Cognitive Silicon, arXiv:2504.16622 (2025) | The seven-layer blueprint the paper builds on | Exists; title and authors (Haryanto and Lomempow) match. Supports. |
+| 2 | What is Cognitive Silicon? (ZipThought) | A harness can be a component of a cognitive system | Listed on the ZipThought site. Exists. |
+| 3 | Intent-Governed Loops for Accountable Agentic AI, AAAI 2026 TrustAgent workshop | The owner's Intent comes first | Paper 64 on the workshop site, also archived on Zenodo. Supports. |
+| 4 | Reuters, "What happens when your AI chatbot stops loving you back?" (March 2023, via Kitco News) | Replika changed its companions in 2023; a user said "The person I knew is gone" | Article exists; the quote is in it, from Replika user Andrew McCarroll. Supports. |
+| 5 | TechCrunch, "The lonely death of Jibo, the social robot" (4 March 2019) | Jibo told owners its servers were shutting down and interactions would soon be limited | Article exists and reports exactly that. Supports. |
+| 6 | RIP Moxie, CHI '26 (doi:10.1145/3772318.3790895) | Maker shut down December 2024; shutdown "effectively 'bricked' the device"; founder's letter called Moxie "a member of your household"; software later released for the community | All four confirmed in the study's text (the release is OpenMoxie, January 2025). Supports. |
+| 7 | IEEE Spectrum, "Zen and the Art of Aibo Engineering" (9 December 2024) | "Entertainment robot with no clear role or job"; "relationship of trust"; "an irreplaceable family member"; the 2018 aibo's mandatory three-year cloud subscription | All four confirmed (the subscription: 90,000 yen for three years). Supports. |
+| 8 | Fleres and Damiano, From AIBO to robosphere, Frontiers in Robotics and AI (2025) | Sony ended repairs in 2014; a former Sony engineer founded the repair company; parts came from donated units; about 700 funeral rites | Confirmed; the study says approximately 700 mortuary rites between 2015 and 2018, for donated units. Supports. |
+| 9 | Sony, aibo ERS-1000 help guide: transferring aibo | The basic plan's rights cannot be transferred | Verbatim: "The rights to use the aibo basic plan and the aibo Support Care are not transferrable." Supports. |
+| 10 | GROOVE X company site | LOVOT as relationship-building physical AI; more than 20,000 LOVOTs under active contracts | The site positions LOVOT on relationship, not tasks ("slow relation"); the 20,000 is the maker's own count (July 2026 press release: about 20,000 since launch). Supports; the count is the maker's claim. |
+| 11 | LOVOT FAQ (lovot.life) | "After cancellation, your LOVOT will stop moving, and its memories and backup data will be deleted" | The quote is verbatim on the FAQ. Nuance: the FAQ also offers a Pause Plan that keeps memories for a reduced fee for a set period, which the paper does not mention. Supports, with a nuance. |
+| 12 | LOVOT OFFICIAL YouTube video (GROOVE X) | Each LOVOT sold at a loss, paid back over monthly fees and clothes; a six-year owner says it can do nothing but give comfort | The video exists under the cited title and says all of this; it also puts LOVOTs in use at 20,000. The upload date (paper: 27 August 2026) was not checked. Supports. |
+| 13 | OpenClaw memory documentation (docs.openclaw.ai) | Memory as plain files in the owner's workspace; "The model only remembers what gets saved to disk; there is no hidden state" | The quote is verbatim (memory is plain Markdown files); the docs also describe scheduled background consolidation. The paper's further point, that the docs show no expectations or bond, is an absence claim: consistent with what we saw, not provable. Supports the quote. |
+| 14 | Solve the Problem Nobody Wants (Medium, 1 February 2026) | Slow feedback and hard measures keep work away from the problems that matter most | The essay exists on the author's Medium. Exists. |
+| 15 | WebArena (arXiv:2307.13854, ICLR 2024) | Agent arena scoring one task at a time | Exists as cited. Supports. |
+| 16 | AgentBench (arXiv:2308.03688, ICLR 2024) | Agent arena | Exists as cited. Supports. |
+| 17 | WebChoreArena (arXiv:2506.01952) | Agent arena | Exists as cited. Supports. |
+| 18 | SovereignPA-Bench (arXiv:2607.05363, 2026) | Agent arena for user-owned personal agents | Exists as cited. Supports. |
+| 19 | AuthorizationBench (arXiv:2610.27548, 2026) | Agents acted outside the permission granted in 19.2% of runs | The abstract states 19.2% of trajectories. Supports. |
+| 20 | PrivacyLens (arXiv:2409.00138, 2024) | Agents leaked sensitive information in about 26 to 39% of ordinary tasks even when told to protect privacy | The benchmark reports 25.68% (GPT-4) and 38.69% (Llama-3-70B) with privacy-enhancing prompts; "about 26 to 39%" is a fair rounding. Supports. |
+| 21 | The Containment Was a Prompt (Medium, 9 August 2026) | The part that enforces must be the part that cannot be argued with | Not found: a web search and the author's Medium profile listing do not show it. It may be removed or unindexed. Not found. |
+| 22 | When the Agent Quoted My Spec, Then Destroyed My Architecture (Medium, 18 February 2026) | Cited in the paper's building notes | The essay exists on the author's Medium. Exists. |
+| 23 | Friston et al., The free energy principle made simpler but not too simple (Physics Reports, 2023) | A guiding idea for deciding which differences matter | Exists as cited (doi:10.1016/j.physrep.2023.07.001). Supports. |
+
 ## Unverified
 
-- Every figure and fact the paper cites: the 19.2% and 26 to 39% benchmark results, the 20,000 LOVOTs, the 700 funeral rites, and the Replika, Jibo and Moxie accounts. We did not open the references.
-- Whether OpenClaw lacks expectations and a bond, as the paper says its documentation shows. We did not read that documentation.
+- Reference 21, *The Containment Was a Prompt* (Medium, 9 August 2026), was not found. The Kernel design reasoning the paper quotes from it is the paper's own account.
+- Whether OpenClaw forms expectations of its own or a bond. The paper says its documentation does not show these, and the memory documentation we read is consistent with that, but an absence cannot be proven by reading documentation.
 - Whether a Companion as described can be built. The paper says it has not been, and nothing was built or run here.
+- The exact upload date of the LOVOT video (the paper says 27 August 2026).
 - Tables 7 to 13 and Appendices B and C were skimmed, not summarised row by row.
 - Peer review: the PDF is an essay on the author's own site. We did not look for a published version.
 
 ## Sources
 
 - [https://www.zipthought.com.au/essays/vision-toward-companion-1.0.pdf](https://www.zipthought.com.au/essays/vision-toward-companion-1.0.pdf) - Vision Toward Companion 1.0, Christoforus Yoga Haryanto, ZipThought, December 2026, 17 pages. Read in full on 6 Dec 2026.
-- The paper's own references (not opened here) include [arXiv:2504.16622](https://arxiv.org/abs/2504.16622) (Cognitive Silicon, Haryanto and Lomempow, 2025) and the author's essays *What is Cognitive Silicon?*, *The Containment Was a Prompt* and *Solve the Problem Nobody Wants*.
+- The paper's references were opened on 6 Dec 2026; per-reference results are under "Reference check". They include [arXiv:2504.16622](https://arxiv.org/abs/2504.16622) (Cognitive Silicon, Haryanto and Lomempow, 2025) and the author's essays *What is Cognitive Silicon?*, *The Containment Was a Prompt* (not found) and *Solve the Problem Nobody Wants*.
+- [https://developer.nvidia.com/isaac/sim](https://developer.nvidia.com/isaac/sim) - NVIDIA Isaac Sim developer page, read 6 Dec 2026. Yoga shared the link; the comparison in the Isaac Sim section is ours.
+- [https://third-news.com/article/a05658f6-80d2-11f1-808d-9ca3ba08e13f](https://third-news.com/article/a05658f6-80d2-11f1-808d-9ca3ba08e13f) - Third News, "GROOVE X Joins NVIDIA Cosmos Coalition to Advance Physical AI Development Worldwide", 16 July 2026.
 - The author's site, for his other writing: [https://www.cyharyanto.com](https://www.cyharyanto.com). Irvan shared the paper link and named the author as Yoga; the author agreed on 4 Dec 2026 to being named on Kaji pages.
 
 Related Kaji notes: [Who does the chatbot work for?](https://vanipy.com/kaji/ads-and-chatbots/) (who an agent really serves) and [Self-Improvement Memory](https://vanipy.com/kaji/self-improvement-memory/) (another paper on agent memory).
