@@ -20,6 +20,8 @@ This repo also includes illustrations alongside the Android-update, application-
 
 ## Notes
 
+- [16 Million Web Servers on One CPU Core: a Better Stack video, summarized](https://vanipy.com/kaji/16m-servers/) - a summary of a Better Stack video: running 16 million web servers on one CPU core by fixing three limits in turn (ports with IPv6 AnyIP, process memory with 16-byte guests in one process, the Linux kernel with user-space TCP/IP via smoltcp, DPDK and AF_XDP). The text was checked against the video transcript; the six diagrams are Gemini-generated, not video frames; nothing was run and the numbers are the video's claims. [Source note](docs/16m-servers.md).
+
 - [So Good They Can't Ignore You: a 2015 reading note](https://vanipy.com/kaji/so-good/) - Irvan's own note on Cal Newport's book (rules: don't follow your passion, career capital, turn down a promotion, think small act big), written in 2015 for his old site and moved here unchanged except for layout. [Source note](docs/so-good-they-cant-ignore-you.md).
 
 - [Five conflict modes: the Thomas-Kilmann model, explained](https://vanipy.com/kaji/conflict-modes/) - the five modes on assertiveness and cooperativeness, with the questionnaire itself left out (commercial) and the when-to-use hints in Sanggup labeled as our own teaching judgment. [Source note](docs/conflict-modes.md).
