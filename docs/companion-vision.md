@@ -8,7 +8,7 @@ The question: what does Christoforus Yoga Haryanto's new ZipThought paper, *Visi
 
 <div class="callout">
 
-**Proven vs not.** This is a desk review of one PDF, read in full on 6 Dec 2026. Nothing was built, run or tried. The paper's 23 references were opened and checked on the same day: 22 were found, and every claim the paper draws from them that we could compare matched, with two small nuances noted under "Reference check". One Medium essay (reference 21) was not found. Every claim, number and quote below is the paper's own unless a section says otherwise. The paper's tables (Tables 7 to 13) are only summarised, not copied. What remains unverified is under "Unverified".
+**Proven vs not.** This is a desk review of one PDF, read in full on 6 Dec 2026. Nothing was built, run or tried. The paper's 23 references were opened and checked on the same day: all 23 were found, and every claim the paper draws from them that we could compare matched, with two small nuances noted under "Reference check". Reference 21 was first not found; Yoga then sent the link and it was read the same day. Every claim, number and quote below is the paper's own unless a section says otherwise. The paper's tables (Tables 7 to 13) are only summarised, not copied. What remains unverified is under "Unverified".
 
 </div>
 
@@ -138,7 +138,7 @@ Yoga, the paper's author, pointed us to NVIDIA's Isaac Sim page while this note 
 
 ## Reference check
 
-All 23 references were opened on 6 Dec 2026. 22 were found. "Supports" means the source says what the paper cites it for.
+All 23 references were opened on 6 Dec 2026. 22 were found at first; reference 21 was found later the same day from a link Yoga sent. "Supports" means the source says what the paper cites it for.
 
 | # | Reference | What the paper cites it for | What we found |
 |---|---|---|---|
@@ -162,13 +162,13 @@ All 23 references were opened on 6 Dec 2026. 22 were found. "Supports" means the
 | 18 | SovereignPA-Bench (arXiv:2607.05363, 2026) | Agent arena for user-owned personal agents | Exists as cited. Supports. |
 | 19 | AuthorizationBench (arXiv:2610.27548, 2026) | Agents acted outside the permission granted in 19.2% of runs | The abstract states 19.2% of trajectories. Supports. |
 | 20 | PrivacyLens (arXiv:2409.00138, 2024) | Agents leaked sensitive information in about 26 to 39% of ordinary tasks even when told to protect privacy | The benchmark reports 25.68% (GPT-4) and 38.69% (Llama-3-70B) with privacy-enhancing prompts; "about 26 to 39%" is a fair rounding. Supports. |
-| 21 | The Containment Was a Prompt (Medium, 9 August 2026) | The part that enforces must be the part that cannot be argued with | Not found: a web search and the author's Medium profile listing do not show it. It may be removed or unindexed. Not found. |
+| 21 | The Containment Was a Prompt ([Medium, 9 August 2026](https://medium.com/@cyharyanto/the-containment-was-a-prompt-30b8c735d798)) | The part that enforces must be the part that cannot be argued with | Found, link supplied by Yoga on 6 Dec 2026. Same author as the paper (Christoforus Yoga Haryanto), dated 9 Aug 2026. The post says: "the part that enforces must be the part that cannot be argued with. Deterministic, checkable, outside the model." That is the sentence the paper cites it for. The post argues it for a security agent ("Security Droid", which the author says he has not built), not for a household Companion, so applying it to the Kernel is the paper's own step. The post's July 2026 incident accounts (OpenAI, Hugging Face, Anthropic, UK AISI) are its own claims and were not checked here. **Supports.** |
 | 22 | When the Agent Quoted My Spec, Then Destroyed My Architecture (Medium, 18 February 2026) | Cited in the paper's building notes | The essay exists on the author's Medium. Exists. |
 | 23 | Friston et al., The free energy principle made simpler but not too simple (Physics Reports, 2023) | A guiding idea for deciding which differences matter | Exists as cited (doi:10.1016/j.physrep.2023.07.001). Supports. |
 
 ## Unverified
 
-- Reference 21, *The Containment Was a Prompt* (Medium, 9 August 2026), was not found. The Kernel design reasoning the paper quotes from it is the paper's own account.
+- Reference 21, *The Containment Was a Prompt* ([Medium, 9 August 2026](https://medium.com/@cyharyanto/the-containment-was-a-prompt-30b8c735d798)), was read on 6 Dec 2026 and supports the quoted principle. Still unverified: that the post's design applies to a household Companion (it argues for a security agent the author has not built), and its July 2026 incident accounts, which we did not check.
 - Whether OpenClaw forms expectations of its own or a bond. The paper says its documentation does not show these, and the memory documentation we read is consistent with that, but an absence cannot be proven by reading documentation.
 - Whether a Companion as described can be built. The paper says it has not been, and nothing was built or run here.
 - The exact upload date of the LOVOT video (the paper says 27 August 2026).
@@ -178,7 +178,7 @@ All 23 references were opened on 6 Dec 2026. 22 were found. "Supports" means the
 ## Sources
 
 - [https://www.zipthought.com.au/essays/vision-toward-companion-1.0.pdf](https://www.zipthought.com.au/essays/vision-toward-companion-1.0.pdf) - Vision Toward Companion 1.0, Christoforus Yoga Haryanto, ZipThought, December 2026, 17 pages. Read in full on 6 Dec 2026.
-- The paper's references were opened on 6 Dec 2026; per-reference results are under "Reference check". They include [arXiv:2504.16622](https://arxiv.org/abs/2504.16622) (Cognitive Silicon, Haryanto and Lomempow, 2025) and the author's essays *What is Cognitive Silicon?*, *The Containment Was a Prompt* (not found) and *Solve the Problem Nobody Wants*.
+- The paper's references were opened on 6 Dec 2026; per-reference results are under "Reference check". They include [arXiv:2504.16622](https://arxiv.org/abs/2504.16622) (Cognitive Silicon, Haryanto and Lomempow, 2025) and the author's essays *What is Cognitive Silicon?*, *The Containment Was a Prompt* and *Solve the Problem Nobody Wants*.
 - [https://developer.nvidia.com/isaac/sim](https://developer.nvidia.com/isaac/sim) - NVIDIA Isaac Sim developer page, read 6 Dec 2026. Yoga shared the link; the comparison in the Isaac Sim section is ours.
 - [https://third-news.com/article/a05658f6-80d2-11f1-808d-9ca3ba08e13f](https://third-news.com/article/a05658f6-80d2-11f1-808d-9ca3ba08e13f) - Third News, "GROOVE X Joins NVIDIA Cosmos Coalition to Advance Physical AI Development Worldwide", 16 July 2026.
 - The author's site, for his other writing: [https://www.cyharyanto.com](https://www.cyharyanto.com). Irvan shared the paper link and named the author as Yoga; the author agreed on 4 Dec 2026 to being named on Kaji pages.
