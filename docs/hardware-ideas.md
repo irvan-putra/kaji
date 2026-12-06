@@ -32,6 +32,8 @@ No decision is recorded. Irvan said the egg is "maybe better" than the throwing 
 
 Irvan added this on 6 Dec: Bret Victor, [A Brief Rant on the Future of Interaction Design](https://worrydream.com/ABriefRantOnTheFutureOfInteractionDesign/) (8 Nov 2011). Victor argues that pictures-under-glass visions of the future ignore what hands are good at: hands feel things (weight, texture, how an object responds) and hands manipulate things (the grips we switch between without thinking, like opening a jar). His point is that a tool should be built for human capabilities as well as human needs. Our reading of why it sits here: a ball you hold and throw, or an egg you feel on the bed, are physical objects, and the essay is a reason to start from the hand. That link is our reading, not Irvan's words. The essay's photos are not copied here; read them at the source. Irvan also has the same author's site in his earlier notes on worrydream.com.
 
+The brainstorm that came out of this link has its own page: [AI companions for the hand](../grip-companions/), Instinct's ideas, at Irvan's request, for AI companion products that use all four grips. Brainstorm only; nothing bought or built.
+
 ## Adding another idea
 
 This page lists only ideas Irvan has actually floated. New hardware ideas get a row and a link here.
