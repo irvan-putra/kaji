@@ -2,7 +2,11 @@
 [Kaji](../) / [Hardware ideas](../hardware-ideas/) / leather lanyard-wallet
 # A leather lanyard-wallet: starting leatherwork and design options
 
-Irvan's ask on 6 Dec 2026: he carries a badge and keys on a lanyard that does not suit a wallet, wants to learn leatherwork and make one that carries money, cards and possibly his Samsung Galaxy A24, carried "more like pocketwatch" (tether to a belt loop) and also in a shirt pocket like the device in *Her*. Idea stage, nothing bought.
+Irvan's ask on 6 Dec 2026: he carries a badge and keys on a lanyard that does not suit a wallet, wants to learn leatherwork and make one that carries money, cards, a small notebook and pens, and possibly his Samsung Galaxy A24, carried "more like pocketwatch" (tether to a belt loop) and also in a shirt pocket like the device in *Her*. Idea stage, nothing bought.
+
+Evening addition: he asked whether he can just customize his existing waterproof swim pouch instead, the [ITIWIT XL waterproof pocket, black-orange, ID 8972066](https://www.decathlon.co.id/en-ID/p/xl-waterproof-pocket-black-orange-itiwit-8972066.html) (Rp129,000, IPX8, adjustable drawstring shoulder strap, double clip closure; titled 117 x 235 mm on [Decathlon Malaysia](https://www.decathlon.my/p/xl-waterproof-phone-pocket-117-x-235mm-black-orange-itiwit-8972066.html)), and said "i guess i just need slim enough wallet, pen, and notes to fit with phone together on that lanyard". New page section 3 covers it: the cord is not the seal (the double clip closure is), so swapping the cord or adding clips to it should not affect waterproofing (Instinct's reading, not Decathlon's), but the closure clips and pouch body stay untouched; the pen is the tight and sharp item inside, so it rides on the cord; fit of wallet/notes/pen inside with the A24 (162.1 x 77.6 x 8.3 mm) is an estimate from the outer size, untested; tissue test before any swim ([Decathlon Australia pouch guide](https://www.decathlon.com.au/blogs/waterproof-phone-pouch); TPU film and sharp-object caution from a [sibling UK Itiwit pouch](https://www.decathlon.co.uk/p/waterproof-phone-pouch-large-ipx8/_/R-p-146172)).
+
+His reference for the wallet, in his words "yeah something like this": a [Samsung A24 flip wallet leather case, CASEME (Blibli, Setara7 Store)](https://www.blibli.com/p/samsung-a24-4g-flip-wallet-leather-case-cover-sarung-dompet-caseme/ps--SES-70755-00435). The listing shows no specs; CaseMe's own store describes its A24 wallet case as 2 card slots, 1 cash pocket, magnetic closure, kickstand, PU leather ([casemecover.com](https://www.casemecover.com/product/caseme-samsung-galaxy-a24-4g-wallet-suede-leather-case)) — exact match unverified, Blibli price not captured, case thickness not published. So the wallet may be the phone case itself; with the case on, the phone is roughly twice as thick and pouch fit is unknown. The leather DIY version (TPU shell fixed to a stitched leather cover) is noted on the page as general craft practice, unverified for his tools.
 
 Live page with the pick cards and the "Copy my review as text" button: https://vanipy.com/kaji/leather-lanyard/
 
@@ -21,5 +25,7 @@ Live page with the pick cards and the "Copy my review as text" button: https://v
 ## Open
 
 - No strength ratings found or tested for hooks, tabs, 2 mm leather or snaps. Shirt pocket size, phone case and belt loops not checked. Nothing bought.
+- Swim pouch: inner dimensions and material not published for ID 8972066; drawstring detachability unverified; wallet/notes/pen fit inside with the phone is an estimate, untested.
+- Reference case: Blibli listing has no specs and price not captured; CaseMe brand-store details unverified match; case thickness unpublished; pouch fit with case unknown.
 
 Related: [four-grip companion brainstorm](../grip-companions/).
