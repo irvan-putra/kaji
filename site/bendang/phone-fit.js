@@ -15,7 +15,9 @@
     "table.pf-fit{display:table!important;width:100%!important;table-layout:auto!important;overflow:visible!important;font-size:12px!important}" +
     "table.pf-fit td,table.pf-fit th{padding:4px 3px!important;white-space:normal!important;overflow-wrap:anywhere;min-width:0!important}" +
     "}";
-  var st = document.createElement("style"); st.id = "phone-fit"; st.textContent = css; document.head.appendChild(st);
+  var base = ".permalink{margin-left:.55rem!important;padding:0 .4rem!important;border:1px solid transparent!important;border-radius:5px!important;background:none!important;color:#7d877f!important;font:inherit!important;font-size:.9rem!important;line-height:1.4!important;cursor:pointer;vertical-align:middle;width:auto!important;height:auto!important;min-width:0!important}" +
+    ".permalink:hover,.permalink:focus-visible{border-color:#156c60!important;color:#156c60!important}";
+  var st = document.createElement("style"); st.id = "phone-fit"; st.textContent = base + css; document.head.appendChild(st);
   function fit() {
     if (!window.matchMedia("(max-width:700px)").matches) return;
     document.querySelectorAll("table").forEach(function (t) {
