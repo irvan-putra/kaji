@@ -1,6 +1,6 @@
 # usaciv: Karpathy's 7-hour Claude Code map of the US — source note
 
-Read 29 Nov 2026. Published page: https://vanipy.com/kaji/usaciv/
+Read 29 Nov 2026. Published page: https://vanipy.com/kaji/bendang/usaciv/
 
 ## What was read
 

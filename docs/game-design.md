@@ -1,6 +1,6 @@
 # How to design a game that flows: mechanics, loops and decisions, applied to bendang
 
-Markdown copy of https://vanipy.com/kaji/game-design/ . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+Markdown copy of https://vanipy.com/kaji/bendang/game-design/ . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
 
 Kaji / Research · 2 Dec 2026
 
@@ -109,4 +109,4 @@ Ten changes, grouped by the loop (clocks, decisions, readability, teaching). See
   - The History of Civilization (Game Developer, 2007), the "one more turn" section. [gamedeveloper.com/design/the-history-of-civilization](https://www.gamedeveloper.com/design/the-history-of-civilization)
   - Gameplay loops and other politics: Musings on Civilization, ideology and game development, Historical Games Network, 29 Oct 2021, for the 4X loop description. [historicalgames.net](https://www.historicalgames.net/gameplay-loops-and-other-politics-musings-on-civilization-ideology-and-game-development/)
   - bendang v0.5.18 page source: [github.com/irvan-putra/bendang](https://github.com/irvan-putra/bendang/blob/main/site/index.html). Live: [vanipy.com/bendang/](https://vanipy.com/bendang/)
-  - Related Kaji notes: [terrain data sources](https://vanipy.com/kaji/bendang/map-views-and-interface/#m-data-sources), [usaciv](https://vanipy.com/kaji/usaciv/), [Super Mario Bros. World 1-1](https://vanipy.com/kaji/mario-1-1/).
+  - Related Kaji notes: [terrain data sources](https://vanipy.com/kaji/bendang/map-views-and-interface/#m-data-sources), [usaciv](https://vanipy.com/kaji/bendang/usaciv/), [Super Mario Bros. World 1-1](https://vanipy.com/kaji/mario-1-1/).
