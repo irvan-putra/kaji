@@ -93,6 +93,7 @@ falling it cannot be won, so about 13% of runs of the three careless
 styles (random, mostly-first, mostly-last) never leave it.
 tools/unit_tests.js tests the core pieces directly (card pricing, endings, town loss, fog, claims,
 fertility, merge handover). </li><li>This is analysis of simulated play, not history. </li></ul>
+<ul><li><strong>Tests and the deploy (Irvan, 7 Dec 2026: "we don't block deploys, since it will be easier for you to test in production, this is just a hobby for me").</strong> The golden-path walk (<code>tools/golden_gate_check.js</code>) plays all nine realms and fails while any golden-border choice is disabled or unusable. It runs as its own GitHub check, "Golden-path walk", and a red result never stops the site from publishing. The other unit tests run before every deploy and do block it: they pass today, and a failure there means a rule broke. Either can be changed on request.</li></ul>
 <ul><li>Loaded in that order; the Node test loader reads the order from index.html itself. </li><li>Parity and self-test green. </li></ul>
 <ul><li>The only code that moved beyond the split itself: the date helper <code>dateT</code> (and its <code>DAY</code> constant) now sits in data.js, because the realm tables call it at load time. </li><li>The parity check (same seeded games through the page and through the core, every choice and final state identical) and the self-test across all nine realms pass as before. </li></ul>
 
