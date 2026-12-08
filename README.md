@@ -148,9 +148,15 @@ Project-specific research that only makes sense inside its own project stays in 
 
 - [Intelecto](https://vanipy.com/kaji/intelecto/) - textbook/Reader/LMS ecosystem, in-product AI and unconfirmed external access.
 
-- [Models so far](https://vanipy.com/kaji/models/) - six model references, named download sizes, license caveats and runtime limits.
+- [Models so far](https://vanipy.com/kaji/models/) - ten model references, named download sizes, license caveats and runtime limits, plus on-device/system-model and provider cost-control notes moved in from kemas and denyut on 8 Dec 2026.
 
-- [mobile-agent-testers](https://vanipy.com/kaji/mobile-agent-testers/) - 20 AI testers on 20 phones via GitHub Actions, the author's own results, and how it could test our Android apps. Read from public sources, not run.
+- [Free hosting and storage: what the vendor pages say](https://vanipy.com/kaji/free-hosting/) - one home for the free-tier and price facts researched for tindak, tampung and denyut: always-on VMs, Cloudflare, free databases, GitHub as storage, append-only backup routes (restic, B2 Object Lock, Borg, R2, Oracle retention), Oracle Always Free in detail, paid examples (Hetzner, Biznet, RunPod) and big-cloud intro offers. Dated snapshots from 16-18 Nov 2026; nothing deployed. [Source note](docs/free-hosting.md).
+
+- [webxdc: upgrading an app and keeping its state, and Web Crypto availability](https://vanipy.com/kaji/webxdc/) - what a Delta Chat forum thread reports about replacing a shared app while keeping state (treat a new app file as a new instance; plan export/import), and where `crypto.subtle` works across webxdc clients (feature-detect and fail closed). Reading only, nothing run. [Source note](docs/webxdc.md).
+
+- [What consumer AI subscriptions allow outside their own apps](https://vanipy.com/kaji/consumer-ai-subscriptions/) - Gemini/Antigravity, Claude and Grok/X terms on powering your own app from a chat subscription: no consumer plan found to license embedding, each vendor's sanctioned surface is its own first-party harness, and CLI-wrapping is unsettled for all. Research dated 20 Nov 2026. [Source note](docs/consumer-ai-subscriptions.md).
+
+- [mobile-agent-testers](https://vanipy.com/kaji/mobile-agent-testers/) - 20 AI testers on 20 phones via GitHub Actions, the author's own results, and how it could test our Android apps. Read from public sources, not run. Added 8 Dec 2026: hosted device-testing options (Genymotion, Firebase Test Lab with its 2027 shutdown date, AWS Device Farm) and documented Android-emulator-in-GitHub-Actions setup facts, moved from denyut.
 
 - [e2e](https://vanipy.com/kaji/e2e/) - open-source test framework (web, iOS, Android) with optional agent steps and cache replay; how it pairs with mobile-agent-testers. Read from public sources, not run.
 

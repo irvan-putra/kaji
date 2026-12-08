@@ -44,10 +44,24 @@ The CMU Robotics Institute's [Build Baymax](https://www.cs.cmu.edu/~cga/build-ba
 - The 6 Dec rechecks are single listings, not shop comparisons. Stock, shipping and seller trust were not checked.
 - Which idea to build, if any, is Irvan's choice.
 
+
+## The 17 Nov idea note (moved from kemas)
+
+This note was first written 17 Nov 2026 in the [kemas](https://github.com/irvan-putra/kemas) repo and moved here on 8 Dec 2026, so the page's source is internal to Kaji. The kemas repo keeps only a link. Original text:
+
+> A soft, throwable ball used in a talk or workshop. Whoever holds it speaks, and passing it passes the turn. Any recording or note-taking should only happen with the informed agreement of everyone taking part, announced beforehand, with a clear off switch and a plan for who can see or keep the notes; silent ambient recording is not part of the idea.
+>
+> Two goals, kept separate: turn-taking, which a plain soft ball already does with no electronics; and listening and notes, where the ball only signals who has the floor and any recording is optional, done by a phone or laptop only with participants' informed agreement and privacy safeguards.
+>
+> Options to compare: a plain ball with no electronics (baseline); a ball with a small microcontroller and motion sensor that reports each pass to a phone; a phone-only version (tap the screen to pass the turn).
+>
+> Open questions: whether the electronics add anything over the baseline; parts cost and safety of a throwable device, which need a dated price check before any figures are given.
+
 ## Sources
 
+
 - Irvan's WhatsApp messages with Instinct, 24 Oct (ball idea and cost request), 1 to 2 Dec (egg), 6 Dec (this page request).
-- [kemas idea note: soft talking ball for turn-taking](https://github.com/irvan-putra/kemas/blob/main/docs/research/soft-talking-ball.md)
+- The 17 Nov idea note, moved from kemas into [the section above](#the-17-nov-idea-note-moved-from-kemas); the kemas repo keeps a link.
 - [Kaji: Irvan's hardware ideas overview](../hardware-ideas/)
 - [CMU, Build Baymax](https://www.cs.cmu.edu/~cga/build-baymax/)
 - The Tokopedia listings linked above, read on 6 Dec 2026.
