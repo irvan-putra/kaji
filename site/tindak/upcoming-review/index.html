@@ -1,19 +1,371 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tindak: group upcoming reminders</title><style>
-:root{font-family:system-ui,sans-serif;color:#202c30;background:#f6f5ef;line-height:1.55}body{max-width:900px;margin:auto;padding:24px}h1{font:2.3rem/1.1 Georgia,serif}h2{font-size:1.35rem;margin-top:2rem}a{color:#176b60}.card{background:white;border:1px solid #cbd8d1;border-radius:14px;padding:20px;margin:16px 0}.tag{color:#176b60;font-size:.85rem;font-weight:700}.note{border-left:4px solid #b98642;padding:12px 18px;background:#fff8e8}.choice{display:flex;gap:12px;font-weight:700;align-items:start}.choice input{width:22px;height:22px;flex:none}button{font:inherit;padding:10px 14px;border:1px solid #176b60;border-radius:8px;background:#176b60;color:white;cursor:pointer}.permalink{margin-left:8px;padding:0 7px;background:transparent;color:#176b60}select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px}textarea{min-height:130px}.preview{background:#152630;color:#f8faf9;padding:20px;border-radius:12px;margin:16px 0}.preview details{border-top:1px solid #41515b;padding:10px 0}.preview summary{cursor:pointer;font-weight:700}.muted{font-size:.9rem;color:#596967}.preview .muted{color:#bbc9ce}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{padding:7px 0;border-bottom:1px solid #41515b}footer{font-size:.85rem;margin-top:32px;color:#596967}@media(max-width:620px){body{padding:16px}.grid{grid-template-columns:1fr}h1{font-size:1.9rem}}
-</style></head><body><nav><a href="../../">Kaji</a> / Tindak review</nav><p class="tag">DESIGN REVIEW · NOT AN APP UPDATE</p><h1>Give upcoming reminders smaller groups</h1><p>Twenty-two upcoming reminders are hard to scan as one flat list. Pick a grouping rule, then decide whether groups should collapse. No reminder dates, notifications or data change on this page.</p><p class="note">The examples below are synthetic. They reproduce a 22-row workload without publishing anyone's real reminders, contacts, finances or travel. This is a browser sketch, not an Android widget test.</p>
-<h2 id="grouping">1. Pick one grouping rule<button class="permalink" data-section="grouping" aria-label="Copy link to grouping">#</button></h2>
-<section class="card"><label class="choice"><input type="radio" name="group" value="A. Date groups: Tomorrow, Next 6 days, Following week, Later">A. Date groups <span class="tag">RECOMMENDED START</span></label><p>Tomorrow, Next 6 days, Following week and Later. Show a date and count on each heading, sort every group by due time, and move reminders automatically as days pass.</p><p><b>Why:</b> answers "what needs my attention next?" without assigning a category to each reminder.</p><p><b>Limits:</b> one busy day can still be long. Timezone must match the feed. Overdue reminders belong in a separate overdue group, never hidden in Later. Today stays in its existing section.</p></section>
-<section class="card"><label class="choice"><input type="radio" name="group" value="B. Project or type groups with date labels">B. Project or type groups</label><p>For example: Bills and admin, Events and travel, App checks, Project reviews and Other. Keep the next due date visible on every row and order groups by their earliest reminder.</p><p><b>Why:</b> helps when working on one area at a time.</p><p><b>Limits:</b> needs an explicit category in the feed, plus Other for older or uncategorized rows. No guessing a category from private message text. A reminder may fit several areas, so choose one primary category to avoid duplicates.</p></section>
-<section class="card"><label class="choice"><input type="radio" name="group" value="C. Date first, project label on each row">C. Date first, project label on each row</label><p>Use A's date groups, then add a small optional project label to each reminder. Search and project filters can wait for a separate decision.</p><p><b>Why:</b> preserves a time-first view while making related work recognizable.</p><p><b>Limits:</b> requires category metadata like B and uses more vertical space. Do not nest a second set of collapsible groups on a small widget.</p></section>
-<h2 id="behavior">2. Pick how groups open<button class="permalink" data-section="behavior" aria-label="Copy link to behavior">#</button></h2>
-<section class="card"><label for="collapse">Group behavior</label><select id="collapse"><option value="">Choose one</option><option>All groups open, headings and counts only</option><option>Nearest group open; later groups collapsed</option><option>Remember which groups I open on this device</option></select><p><b>Limits:</b> collapsing is separate from grouping and should not hide counts or overdue items. Android home-screen widgets need supported tap actions; HTML disclosure controls do not prove the native implementation. App and widget should use the same group labels, even if their controls differ.</p></section>
-<h2 id="preview">3. Try a date-group sketch<button class="permalink" data-section="preview" aria-label="Copy link to preview">#</button></h2><p>Tap headings. These 22 made-up rows show the density: 8 tomorrow, 7 over the next 6 days, 4 in the following week and 3 later.</p><div class="preview" id="mock"></div>
-<h2 id="scope">What this does not change<button class="permalink" data-section="scope" aria-label="Copy link to scope">#</button></h2><ul><li>No app change until a choice is returned.</li><li>No changes to due dates, notifications, pairing or encryption.</li><li>No deletion of reminders or stored history. Removing old menu entries is separate work.</li><li>No calendar access, online classification or AI service.</li></ul>
-<h2 id="review">4. Return your review<button class="permalink" data-section="review" aria-label="Copy link to review">#</button></h2><label for="notes">Anything to adjust</label><textarea id="notes" placeholder="Optional notes"></textarea><p><button id="copy">Copy my review as text</button> <span id="status" role="status"></span></p><textarea id="result" readonly aria-label="Review text ready to copy"></textarea><p class="muted">Selections stay in this browser. Nothing is sent. Paste the review into your conversation when ready. A choice covers only the selected design, not unrelated changes.</p><footer>AI-written design review, 29 Nov 2026. Synthetic examples. <a href="https://github.com/irvan-putra/intodo">Tindak source</a> · <a href="https://github.com/irvan-putra/kaji/blob/main/docs/human-review-pages.md">Review-page method</a></footer>
-<script>
-const groups=[['Tomorrow',8],['Next 6 days',7],['Following week',4],['Later',3]];let index=0;const samples=['Review a draft','Check a test build','Renew a service','Plan an event','Try a prototype','Read a proposal','Follow up on a task','Review settings'];document.querySelector('#mock').innerHTML=groups.map(([title,n],i)=>`<details ${i===0?'open':''}><summary>${title} · ${n}</summary>${Array.from({length:n},()=>`<div class="row">${samples[index++%samples.length]}<div class="muted">Example reminder, not personal data</div></div>`).join('')}</details>`).join('');
-const inputs=[...document.querySelectorAll('input,select,#notes')];try{const saved=JSON.parse(localStorage.getItem('tindak-review-v1')||'{}');inputs.forEach((e,i)=>{if(e.type==='radio')e.checked=saved[i]===true;else e.value=saved[i]||''})}catch{}
-function text(){const selected=document.querySelector('input[name=group]:checked');return 'Tindak upcoming reminder review\nGrouping: '+(selected?.value||'Not selected')+'\nGroup behavior: '+(document.querySelector('#collapse').value||'Not selected')+'\nNotes: '+(document.querySelector('#notes').value||'None')+'\nScope: design choice only; no date, notification, pairing or data deletion changes.'}
-function update(){document.querySelector('#result').value=text();try{localStorage.setItem('tindak-review-v1',JSON.stringify(Object.fromEntries(inputs.map((e,i)=>[i,e.type==='radio'?e.checked:e.value]))))}catch{}}
-inputs.forEach(e=>e.addEventListener('input',update));update();document.querySelector('#copy').onclick=async()=>{update();try{await navigator.clipboard.writeText(text());document.querySelector('#status').textContent='Copied.'}catch{document.querySelector('#result').select();document.querySelector('#status').textContent='Select and copy the text below.'}};document.addEventListener('click',async e=>{const b=e.target.closest(".permalink");if(!b)return;const url=new URL(location.href);url.hash=b.dataset.section;try{await navigator.clipboard.writeText(url.href);b.textContent='Copied'}catch{location.hash=b.dataset.section}});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tindak: group upcoming reminders</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2.3rem/1.1 Georgia,
+          serif;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-top: 2rem;
+      }
+      a {
+        color: #176b60;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        padding: 12px 18px;
+        background: #fff8e8;
+      }
+      .choice {
+        display: flex;
+        gap: 12px;
+        font-weight: 700;
+        align-items: start;
+      }
+      .choice input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+      button {
+        font: inherit;
+        padding: 10px 14px;
+        border: 1px solid #176b60;
+        border-radius: 8px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+      }
+      select,
+      textarea {
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+      }
+      textarea {
+        min-height: 130px;
+      }
+      .preview {
+        background: #152630;
+        color: #f8faf9;
+        padding: 20px;
+        border-radius: 12px;
+        margin: 16px 0;
+      }
+      .preview details {
+        border-top: 1px solid #41515b;
+        padding: 10px 0;
+      }
+      .preview summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #596967;
+      }
+      .preview .muted {
+        color: #bbc9ce;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .row {
+        padding: 7px 0;
+        border-bottom: 1px solid #41515b;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../../">Kaji</a> / Tindak review</nav>
+    <p class="tag">DESIGN REVIEW · NOT AN APP UPDATE</p>
+    <h1>Give upcoming reminders smaller groups</h1>
+    <p>
+      Twenty-two upcoming reminders are hard to scan as one flat list. Pick a grouping rule, then
+      decide whether groups should collapse. No reminder dates, notifications or data change on this
+      page.
+    </p>
+    <p class="note">
+      The examples below are synthetic. They reproduce a 22-row workload without publishing anyone's
+      real reminders, contacts, finances or travel. This is a browser sketch, not an Android widget
+      test.
+    </p>
+    <h2 id="grouping">
+      1. Pick one grouping rule<button
+        class="permalink"
+        data-section="grouping"
+        aria-label="Copy link to grouping"
+      >
+        #
+      </button>
+    </h2>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="radio"
+          name="group"
+          value="A. Date groups: Tomorrow, Next 6 days, Following week, Later"
+        />A. Date groups <span class="tag">RECOMMENDED START</span></label
+      >
+      <p>
+        Tomorrow, Next 6 days, Following week and Later. Show a date and count on each heading, sort
+        every group by due time, and move reminders automatically as days pass.
+      </p>
+      <p>
+        <b>Why:</b> answers "what needs my attention next?" without assigning a category to each
+        reminder.
+      </p>
+      <p>
+        <b>Limits:</b> one busy day can still be long. Timezone must match the feed. Overdue
+        reminders belong in a separate overdue group, never hidden in Later. Today stays in its
+        existing section.
+      </p>
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="group" value="B. Project or type groups with date labels" />B.
+        Project or type groups</label
+      >
+      <p>
+        For example: Bills and admin, Events and travel, App checks, Project reviews and Other. Keep
+        the next due date visible on every row and order groups by their earliest reminder.
+      </p>
+      <p><b>Why:</b> helps when working on one area at a time.</p>
+      <p>
+        <b>Limits:</b> needs an explicit category in the feed, plus Other for older or uncategorized
+        rows. No guessing a category from private message text. A reminder may fit several areas, so
+        choose one primary category to avoid duplicates.
+      </p>
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="group" value="C. Date first, project label on each row" />C. Date
+        first, project label on each row</label
+      >
+      <p>
+        Use A's date groups, then add a small optional project label to each reminder. Search and
+        project filters can wait for a separate decision.
+      </p>
+      <p><b>Why:</b> preserves a time-first view while making related work recognizable.</p>
+      <p>
+        <b>Limits:</b> requires category metadata like B and uses more vertical space. Do not nest a
+        second set of collapsible groups on a small widget.
+      </p>
+    </section>
+    <h2 id="behavior">
+      2. Pick how groups open<button
+        class="permalink"
+        data-section="behavior"
+        aria-label="Copy link to behavior"
+      >
+        #
+      </button>
+    </h2>
+    <section class="card">
+      <label for="collapse">Group behavior</label
+      ><select id="collapse">
+        <option value="">Choose one</option>
+        <option>All groups open, headings and counts only</option>
+        <option>Nearest group open; later groups collapsed</option>
+        <option>Remember which groups I open on this device</option>
+      </select>
+      <p>
+        <b>Limits:</b> collapsing is separate from grouping and should not hide counts or overdue
+        items. Android home-screen widgets need supported tap actions; HTML disclosure controls do
+        not prove the native implementation. App and widget should use the same group labels, even
+        if their controls differ.
+      </p>
+    </section>
+    <h2 id="preview">
+      3. Try a date-group sketch<button
+        class="permalink"
+        data-section="preview"
+        aria-label="Copy link to preview"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Tap headings. These 22 made-up rows show the density: 8 tomorrow, 7 over the next 6 days, 4 in
+      the following week and 3 later.
+    </p>
+    <div class="preview" id="mock"></div>
+    <h2 id="scope">
+      What this does not change<button
+        class="permalink"
+        data-section="scope"
+        aria-label="Copy link to scope"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>No app change until a choice is returned.</li>
+      <li>No changes to due dates, notifications, pairing or encryption.</li>
+      <li>
+        No deletion of reminders or stored history. Removing old menu entries is separate work.
+      </li>
+      <li>No calendar access, online classification or AI service.</li>
+    </ul>
+    <h2 id="review">
+      4. Return your review<button
+        class="permalink"
+        data-section="review"
+        aria-label="Copy link to review"
+      >
+        #
+      </button>
+    </h2>
+    <label for="notes">Anything to adjust</label
+    ><textarea id="notes" placeholder="Optional notes"></textarea>
+    <p><button id="copy">Copy my review as text</button> <span id="status" role="status"></span></p>
+    <textarea id="result" readonly aria-label="Review text ready to copy"></textarea>
+    <p class="muted">
+      Selections stay in this browser. Nothing is sent. Paste the review into your conversation when
+      ready. A choice covers only the selected design, not unrelated changes.
+    </p>
+    <footer>
+      AI-written design review, 29 Nov 2026. Synthetic examples.
+      <a href="https://github.com/irvan-putra/intodo">Tindak source</a> ·
+      <a href="https://github.com/irvan-putra/kaji/blob/main/docs/human-review-pages.md"
+        >Review-page method</a
+      >
+    </footer>
+    <script>
+      const groups = [
+        ["Tomorrow", 8],
+        ["Next 6 days", 7],
+        ["Following week", 4],
+        ["Later", 3],
+      ];
+      let index = 0;
+      const samples = [
+        "Review a draft",
+        "Check a test build",
+        "Renew a service",
+        "Plan an event",
+        "Try a prototype",
+        "Read a proposal",
+        "Follow up on a task",
+        "Review settings",
+      ];
+      document.querySelector("#mock").innerHTML = groups
+        .map(
+          ([title, n], i) =>
+            `<details ${i === 0 ? "open" : ""}><summary>${title} · ${n}</summary>${Array.from({ length: n }, () => `<div class="row">${samples[index++ % samples.length]}<div class="muted">Example reminder, not personal data</div></div>`).join("")}</details>`,
+        )
+        .join("");
+      const inputs = [...document.querySelectorAll("input,select,#notes")];
+      try {
+        const saved = JSON.parse(localStorage.getItem("tindak-review-v1") || "{}");
+        inputs.forEach((e, i) => {
+          if (e.type === "radio") e.checked = saved[i] === true;
+          else e.value = saved[i] || "";
+        });
+      } catch {}
+      function text() {
+        const selected = document.querySelector("input[name=group]:checked");
+        return (
+          "Tindak upcoming reminder review\nGrouping: " +
+          (selected?.value || "Not selected") +
+          "\nGroup behavior: " +
+          (document.querySelector("#collapse").value || "Not selected") +
+          "\nNotes: " +
+          (document.querySelector("#notes").value || "None") +
+          "\nScope: design choice only; no date, notification, pairing or data deletion changes."
+        );
+      }
+      function update() {
+        document.querySelector("#result").value = text();
+        try {
+          localStorage.setItem(
+            "tindak-review-v1",
+            JSON.stringify(
+              Object.fromEntries(
+                inputs.map((e, i) => [i, e.type === "radio" ? e.checked : e.value]),
+              ),
+            ),
+          );
+        } catch {}
+      }
+      inputs.forEach((e) => e.addEventListener("input", update));
+      update();
+      document.querySelector("#copy").onclick = async () => {
+        update();
+        try {
+          await navigator.clipboard.writeText(text());
+          document.querySelector("#status").textContent = "Copied.";
+        } catch {
+          document.querySelector("#result").select();
+          document.querySelector("#status").textContent = "Select and copy the text below.";
+        }
+      };
+      document.addEventListener("click", async (e) => {
+        const b = e.target.closest(".permalink");
+        if (!b) return;
+        const url = new URL(location.href);
+        url.hash = b.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url.href);
+          b.textContent = "Copied";
+        } catch {
+          location.hash = b.dataset.section;
+        }
+      });
+    </script>
+  </body>
+</html>
