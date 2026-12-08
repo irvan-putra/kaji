@@ -117,7 +117,7 @@ def notes():
         rel = f.relative_to(root/"site")
         if len(rel.parts) == 1 or rel.parts[0] in ("apk", "web", "assets"):
             continue
-        m = re.search(r"<title>(.*?)</title>", f.read_text(), re.S)
+        m = re.search(r"<title>(.*?)</title\s*>", f.read_text(), re.S)
         if not m: continue
         t = re.sub(r"\s*\|\s*[Kk]aji\s*$", "", html.unescape(m.group(1))).strip()
         out.append((t, str(rel.parent) + "/", created("site/" + str(rel))))
