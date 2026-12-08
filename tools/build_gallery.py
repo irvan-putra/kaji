@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate site/index.html, site/apk/index.html and site/web/index.html from gallery/*.json.
 Run from the repo root: python3 tools/build_gallery.py"""
-import html, json, pathlib, re
+import html, json, pathlib, re, subprocess
+from datetime import datetime, timezone
 root = pathlib.Path(__file__).resolve().parent.parent
 e = lambda s: html.escape(str(s), quote=True)
 CSS = """:root{color-scheme:light dark;--bg:#fafaf7;--fg:#1d1d1b;--mu:#605f58;--card:#fff;--ln:#dcdad0;--ac:#0b6b4f}
@@ -19,7 +20,7 @@ p.lead{color:var(--mu);margin:.3em 0 1em}a{color:var(--ac)}nav a{margin-right:14
 [hidden]{display:none!important}.app-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:560px;margin:12px 0 20px}.app-filter{font:inherit;font-size:.7rem;line-height:1.25;min-height:84px;padding:8px 2px;background:var(--card);color:var(--fg);border:1px solid var(--ln);border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow-wrap:anywhere}.app-filter img,.app-filter .ph{width:44px;height:44px;border-radius:10px}.app-filter[aria-pressed=true],.filter-toolbar .btn[aria-pressed=true]{border:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card))}.app-filter:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.filter-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.filter-toolbar p{margin:0;color:var(--mu);font-size:.85rem}.filter-toolbar .btn{font:inherit;cursor:pointer;background:var(--card);color:var(--ac)}
 .hero{margin:.6em 0 1.2em}.hero img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--ln)}.hero figcaption{color:var(--mu);font-size:.8rem;margin-top:.4em}
 footer{margin-top:2.4em;color:var(--mu);font-size:.85rem}
-ul.index{padding-left:1.2em}ul.index li{margin:5px 0}
+ul.index{padding-left:1.2em}ul.index li{margin:5px 0}ul.index time{color:var(--mu);font-size:.8rem;margin-left:.4em;white-space:nowrap}
 h2 .permalink{margin-left:.55rem;padding:0 .4rem;border:1px solid transparent;border-radius:5px;background:none;color:var(--mu);font:inherit;font-size:.9rem;line-height:1.4;cursor:pointer;vertical-align:middle}
 h2 .permalink:hover,h2 .permalink:focus-visible{border-color:var(--ac);color:var(--ac)}"""
 PERMALINK_JS = """<script>
@@ -91,6 +92,25 @@ def web():
             out += f'<div class="card"><div class="top"><img src="{e(w["icon"])}" alt="{e(w["icon_note"])}" width="64" height="64"><div><h3>{e(w["name"])}</h3><div class="tag">{e(w["tag"])}</div></div></div><p>{e(w["about"])}</p><div>{b}</div></div>'
         out += "</div>"
     return page("kaji web examples", f'Pages, demos and examples made with Instinct (an AI assistant). Links checked {e(d["checked"])} by Instinct (an AI assistant). Proposals and simulations are labeled as such. Numbered app icons identify the linked Android build, not a web version. Web-only projects use category symbols where no project icon exists.', out, "../")
+def created(repo_path):
+    # The first commit that added a page is its creation timestamp. Needs full
+    # git history (the CI staleness check checks out with fetch-depth: 0).
+    try:
+        out = subprocess.run(["git", "log", "--diff-filter=A", "--format=%aI", "--", repo_path],
+                             cwd=root, capture_output=True, text=True, check=True).stdout.split()
+        return out[-1] if out else ""
+    except Exception:
+        return ""
+def _created_key(iso):
+    try:
+        return datetime.fromisoformat(iso)
+    except ValueError:
+        return datetime.min.replace(tzinfo=timezone.utc)
+def _created_html(iso):
+    if not iso: return ""
+    d = datetime.fromisoformat(iso)
+    return f' <time datetime="{e(iso)}">{e(d.strftime("%d %b %Y, %H:%M").lstrip("0"))}</time>'
+def _li(t, u, iso): return f'<li><a href="{e(u)}">{e(t)}</a>{_created_html(iso)}</li>'
 def notes():
     out = []
     for f in sorted((root/"site").rglob("index.html")):
@@ -100,18 +120,21 @@ def notes():
         m = re.search(r"<title>(.*?)</title>", f.read_text(), re.S)
         if not m: continue
         t = re.sub(r"\s*\|\s*[Kk]aji\s*$", "", html.unescape(m.group(1))).strip()
-        out.append((t, str(rel.parent) + "/"))
+        out.append((t, str(rel.parent) + "/", created("site/" + str(rel))))
     out.sort(key=lambda x: x[0].lower())
-    return "".join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in out)
+    out.sort(key=lambda x: _created_key(x[2]), reverse=True)
+    return "".join(_li(t, u, iso) for t, u, iso in out)
 def home():
     hero = '<figure class="hero"><a href="assets/kaji-hero-room.png"><img src="assets/kaji-hero-room.jpg" width="1536" height="1024" alt="AI-generated illustration of a cozy Jakarta home workspace: a desk with a laptop and a Raspberry Pi server, a Baymax plush on a beanbag, alarm clocks, bookshelves and posters"></a><figcaption>AI-generated image (not a photo): an empty room filled in with what an AI assistant knows about Irvan. Tap for the full-size file.</figcaption></figure>'
     body = hero + "<div class='grid'><div class='card'><h3>Apps</h3><p>APK downloads, icons and status for every Android app.</p><div>" + btn("Open", "apk/", True) + "</div></div><div class='card'><h3>Web examples</h3><p>Animate, the cook recipe boxes, Indomie, charts and concept pages.</p><div>" + btn("Open", "web/", True) + "</div></div><div class='card'><h3>Research notes</h3><p>Cross-project notes in the repository.</p><div>" + btn("Read", "https://github.com/irvan-putra/kaji#notes") + "</div></div></div>"
     body += h2p("Notes and pages", "notes-and-pages") + '<ul class="index">' + notes() + "</ul>"
-    body += (h2p("Examples", "examples") + '<ul class="index">'
-             '<li><a href="indomie/">Indomie Mi Goreng: the customizable recipe box</a></li>'
-             '<li><a href="cook/">Kaji cook: customizable recipe boxes</a></li>'
-             '<li><a href="economics-synthetic/">Cash and time: synthetic break-even charts</a></li>'
-             '<li><a href="tumbuh/">Tumbuh&#39;s first page (draft)</a></li></ul>')
+    ex = [("Indomie Mi Goreng: the customizable recipe box", "indomie/"),
+          ("Kaji cook: customizable recipe boxes", "cook/"),
+          ("Cash and time: synthetic break-even charts", "economics-synthetic/"),
+          ("Tumbuh's first page (draft)", "tumbuh/")]
+    ex = [(t, u, created("examples/" + u)) for t, u in ex]
+    ex.sort(key=lambda x: _created_key(x[2]), reverse=True)
+    body += h2p("Examples", "examples") + '<ul class="index">' + "".join(_li(t, u, iso) for t, u, iso in ex) + "</ul>"
     return page("kaji", "Research notes, apps and examples from building personal software. Every note and page is indexed below.", body, "./")
 for p, h in (("site/index.html", home()), ("site/apk/index.html", apps()), ("site/web/index.html", web())):
     f = root/p; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(h)
