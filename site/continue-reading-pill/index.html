@@ -1,56 +1,684 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A 'Continue Reading' pill on the lock screen: Webnovel's Now Bar notification, and how to build one</title><style>*{box-sizing:border-box}body{overflow-wrap:anywhere;margin:0;background:#f4f1eb;color:#202b29;font:17px/1.65 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:44px 32px 100px}nav{font-size:14px;margin-bottom:35px}a{color:#156c60;overflow-wrap:anywhere}h1{font:600 clamp(28px,4.5vw,48px)/1.15 Georgia,serif;max-width:900px;margin:0 0 30px}h2{font:500 30px/1.25 Georgia,serif;margin:65px 0 25px}p{max-width:950px}table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px;background:#fffdf8}th,td{overflow-wrap:anywhere;min-width:0;text-align:left;vertical-align:top;padding:18px;border-bottom:1px solid #d9dfda}th{background:#dfece6;font-size:13px;text-transform:uppercase;letter-spacing:.04em}ul{padding-left:24px}ol{padding-left:24px}li{margin:8px 0}footer{border-top:1px solid #bbc8c0;margin-top:50px;padding-top:20px;font-size:14px}@media(max-width:650px){main{padding:26px 18px 70px}body{font-size:16px}h2{font-size:28px;margin-top:48px}table,tbody,tr,td{display:block;width:100%!important}thead{display:none}table{background:transparent}tr{background:#fffdf8;border:1px solid #d9dfda;border-radius:12px;margin:0 0 18px;padding:8px 16px}td{border:0;padding:10px 0;font-size:15px}td:before{content:attr(data-label);display:block;color:#597269;font:600 11px/1.5 system-ui;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}}code{font-size:.9em}pre{background:#202b29;color:#e8e4da;padding:18px 20px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.5;max-width:950px}pre code{font-size:inherit}h2 .permalink{margin-left:.55rem;padding:0 .4rem;border:1px solid transparent;border-radius:5px;background:none;color:#7d877f;font:inherit;font-size:.9rem;line-height:1.4;cursor:pointer;vertical-align:middle}
-h2 .permalink:hover,h2 .permalink:focus-visible{border-color:#156c60;color:#156c60}
-.mockup{max-width:640px;margin:30px 0}.mockup .frame{background:linear-gradient(160deg,#5c5560,#3e3942 60%,#4a4348);border-radius:22px;padding:34px 18px}.mockup .pill{display:flex;align-items:center;gap:10px;background:#2f2c31;border-radius:999px;padding:10px 14px;color:#f0ede8;box-shadow:0 4px 14px rgba(0,0,0,.35)}.mockup .appicon{width:44px;height:44px;flex:none;border-radius:14px;background:#35c7e8;display:flex;align-items:center;justify-content:center;font:700 24px/1 Georgia,serif;color:#123}.mockup .cover{width:44px;height:44px;flex:none;border-radius:6px;background:linear-gradient(135deg,#7fa8c9,#35566e);display:flex;align-items:flex-end;padding:3px;font-size:7px;color:#dfe9f0;line-height:1.1}.mockup .txt{flex:1;min-width:0;font-size:13px;line-height:1.3}.mockup .txt b{display:block;font-size:14px}.mockup .txt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfcbd0}.mockup .btn{flex:none;background:#c9f5d3;color:#20302a;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}.mockup .chev{flex:none;color:#cfcbd0;font-size:18px;padding:0 2px}.mockup figcaption{font-size:13px;color:#597269;margin-top:10px}
-</style><main><nav><a href="../">Kaji</a> / Research note &middot; 8 Dec 2026</nav><h1>A "Continue Reading" pill on the lock screen: Webnovel's Now Bar notification, and how to build one</h1>
-<p>Research note, 8 Dec 2026. Irvan sent a screenshot of a Webnovel notification on his phone (a Samsung Galaxy A24 on Android 16 / One UI 8.5) and asked how it is made, because it looks useful for some of our apps. The screenshot shows a wide, dark pill: the Webnovel app icon, a book cover thumbnail, the words "Currently" and the book title (truncated), a mint-green "Continue Reading" button, and a downward chevron, floating over the wallpaper gradient. This page identifies what that pill is, explains the ways an app gets one, and says what each route costs for our own apps. The mockup below is our recreation, not the screenshot; the original contains the book's cover art, which we have no rights to republish.</p>
-<figure class="mockup"><div class="frame"><div class="pill"><div class="appicon">W</div><div class="cover">book cover art</div><div class="txt"><b>Currently</b><span>This Game Is Too Realistic</span></div><div class="btn">Continue Reading</div><div class="chev">&#8964;</div></div></div><figcaption>Recreation of the screenshot's layout: app icon, cover art, title text, one action button, expand chevron. Colors and wording approximate.</figcaption></figure>
-<h2 id="what-the-pill-is">What the pill is<button class="permalink" type="button" data-section="what-the-pill-is" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>The pill is Samsung One UI's <strong>Now Bar / Live Notification</strong> surface, showing one of Webnovel's <em>ongoing notifications</em>. Since One UI 7 (2025), Samsung renders qualifying ongoing notifications as a pill: at the bottom of the lock screen and on the always-on display (the Now Bar), as a chip in the status bar, and in a "Live notifications" section at the top of the notification panel. The chevron expands the pill into the full notification. Sources: <a href="https://www.samsung.com/us/support/answer/ANS10002524/">Samsung's notification help page</a>, <a href="https://www.sammobile.com/news/one-ui-7-now-bar-desing-feature/">SamMobile's Now Bar walkthrough</a>, <a href="https://www.androidpolice.com/use-samsungs-now-bar-lock-screen-aod-tutorial/">Android Police's Now Bar tutorial</a>.</p>
-<p>The crop does not show where on screen the pill sits, so we cannot say whether this one was on the lock screen or expanded from the status bar. Both come from the same notification, so it does not change how it is built. What we can say from the layout: one ongoing notification carrying the app icon, a large icon (the cover), title text ("Currently" plus the book title), one action ("Continue Reading"), and no media transport controls (no play/pause), which matters for the next section.</p>
-<h2 id="three-ways-in">Three ways an app gets that pill<button class="permalink" type="button" data-section="three-ways-in" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<table><tr><th>Route</th><th>Who can use it</th><th>How it works</th></tr>
-<tr><td data-label="Route">1. Media session (music, podcast, read-aloud audio)</td><td data-label="Who can use it">Any app, no whitelist, on One UI 7 and later</td><td data-label="How it works">The app plays audio through a media session (AndroidX Media3 <code>MediaSessionService</code>, or the older support-library media session). One UI always surfaces active media sessions in the Now Bar, with the artwork and playback controls. <a href="https://akexorcist.dev/live-notifications-and-now-bar-in-samsung-one-ui-7-as-developer-en/">akexorcist's developer write-up</a> confirms the media exemption from Samsung's whitelist.</td></tr>
-<tr><td data-label="Route">2. Android 16 Live Update (promoted ongoing notification)</td><td data-label="Who can use it">Any app on Android 16+, but gated per device: on One UI 8/8.5, third-party Live Updates reach the Now Bar only when the phone's developer option "Live notifications for all apps" is on (Zomato and Uber Eats use this; the Tomato timer app's <a href="https://github.com/nsh07/Tomato/issues/77">issue #77</a> and <a href="https://documentation.onesignal.com/docs/en/android-live-notifications">OneSignal's docs</a> both document the toggle)</td><td data-label="How it works">The app posts an ongoing notification and asks the system to promote it. Promoted notifications are expanded by default, sit at the top of the drawer and lock screen, and get a status-bar chip. Title, large icon and action buttons are all ordinary notification fields, so "Currently / book title / Continue Reading" fits this exactly. Requirements from <a href="https://developer.android.com/develop/ui/views/notifications/live-update">Android's Live Update docs</a>: an allowed style (Standard, BigText, Call, Progress or Metric), the <code>POST_PROMOTED_NOTIFICATIONS</code> manifest permission, a promotion request, the ongoing flag, a content title, no custom RemoteViews, not a group summary, not colorized, and a channel above minimum importance.</td></tr>
-<tr><td data-label="Route">3. Samsung's own whitelist (One UI 7 path)</td><td data-label="Who can use it">Only apps Samsung picked (Clock, Health, Notes, Voice Recorder, Maps and a few more, by package name)</td><td data-label="How it works">The app declares <code>com.samsung.android.support.ongoing_activity</code> in its manifest and fills <code>android.ongoingActivityNoti.*</code> extras (primary/secondary text, chip color, action set, optional RemoteViews custom style), per <a href="https://akexorcist.dev/live-notifications-and-now-bar-in-samsung-one-ui-7-as-developer-en/">akexorcist's teardown</a>. Not open to general apps.</td></tr></table>
-<h2 id="which-one-webnovel-uses">Which one Webnovel uses: what we could verify<button class="permalink" type="button" data-section="which-one-webnovel-uses" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p><strong>Verified.</strong> Webnovel has an audio read-aloud feature (its Play Store listing on <a href="https://www.appbrain.com/app/webnovel/com.qidian.Int.reader">AppBrain</a>, and a November 2026 user review there complaining about its "online speeching" mode). We downloaded and inspected Webnovel 3.1.2 (an old 2020 build, the only one Aptoide serves): its code contains media-session plumbing (<code>MediaSessionCompat</code>, <code>MediaBrowserServiceCompat</code>, <code>MediaStyle</code>), so Webnovel has carried a media session for its audio for years. That alone would put its audio in the Now Bar with the book cover as artwork, no whitelist needed.</p>
-<p><strong>Not verified.</strong> The pill in the screenshot shows no play/pause control, and its "Continue Reading" button is a custom action, not a media transport control. That shape matches route 2 (a promoted Live Update with a Standard-style notification and one action) better than route 1. Irvan is a developer; if his phone's "Live notifications for all apps" developer option is on, Webnovel's Live Update would appear exactly like this. We could not settle it: we tried to download the current Webnovel build (8.25.0) from APKMirror to inspect its code, and the download is locked to the browser session that created it, so no outside tool can fetch the file. Whether Webnovel's current build requests promotion (<code>POST_PROMOTED_NOTIFICATIONS</code> / <code>setRequestPromotedOngoing</code>) or posts this as a media session with a custom action is unknown. Irvan's screenshot of his Live notifications list (next section) and his Developer options screenshot add two clues against route 2, but do not settle it.</p>
-<p><strong>How to check on the phone itself:</strong> the app-list check and the developer-toggle check are done (next section). To tell whether the pill is the media player, use the section "How to check if the pill is the media player" below.</p>
-<h2 id="phone-evidence">What Irvan's Live notifications screenshot shows<button class="permalink" type="button" data-section="phone-evidence" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>On 8 Dec 2026, 10:29 on his phone, Irvan sent a screenshot of the Galaxy A24's Live notifications settings page (the screen that says live notifications appear on the lock screen, the status bar and at the top of the notification panel). It is a list of apps with one toggle each. We do not republish the image; this is what it shows.</p>
-<ul>
-<li><strong>Listed, all switched on:</strong> Emergency sharing, Google Finance, Google Wallet, Maps, Media player, Radio, Sports from Google. <strong>Voice Recorder</strong> is greyed out with "Tap here to allow notifications for Voice Recorder in Settings", so its app notifications are off.</li>
-<li><strong>Webnovel is not in the list.</strong> The list is in alphabetical order and ends after Voice Recorder, so where a "Webnovel" row would sit (after "V") there is nothing. The top of the page is cropped, so the first rows above Emergency sharing are not visible, but the A to Z order means they cannot hold a "W" app.</li>
-<li>A tip at the bottom says that for an app to show Live notifications, Allow notifications, Lock screen notifications and Show content on Lock screen must all be on in that app's notification settings.</li>
-<li><strong>Media apps appear as one row, "Media player".</strong> Radio is its own row. So any app's media session can be covered by that single row without the app being listed.</li>
-<li>No "all apps" toggle is on this page; it is a Developer options item, covered in the second screenshot below.</li>
-</ul>
-<p>A second screenshot, 10:31, shows Developer options on the same phone: <strong>"Live notifications for all apps" (subtitle "Real Time Notification Test") is switched off</strong>. So at 10:31 the toggle that, per Android Authority, Tomato issue #77 and OneSignal, lets third-party Live Updates reach the Now Bar was off, and the setting for it near "Disable app compatibility policies" and "Disable message sandboxing" is in its default state.</p>
-<p><strong>What this supports.</strong> On this phone, Webnovel is not registered as an app with its own Live notification switch. That makes route 3 (Samsung's whitelist) very unlikely, which we expected anyway. It also weakens route 2 (a promoted Live Update from Webnovel itself) in two ways: Webnovel has no row of its own, though we have not confirmed that Samsung builds this list that way, and the developer toggle that third-party Live Updates need on One UI 8/8.5 is off. If it was also off when the pill appeared, route 2 is hard to square with the pill reaching the Now Bar. It fits route 1 (media session, folded into "Media player") and it fits "the pill was an ordinary ongoing notification that this page does not list".</p>
-<p><strong>What it does not prove.</strong> It does not say which of those two Webnovel uses. We do not know whether the list shows every app that has ever posted a Live notification, or only some, and the "Live notifications for all apps" developer option may change what appears. It does not show when the toggle was last changed, so we cannot say it was off when the pill was posted. It does not rule out route 3 (Samsung's whitelist) as firmly as it rules out route 2, because the whitelist is by package name and we have no way to read it, though Webnovel not being listed like Maps and Voice Recorder counts against it. It does not show the pill itself, so we cannot tell it was active when the screenshot was taken. It does not say that the pill in the earlier screenshot is a Samsung Live notification at all: the "What the pill is" section above is our reading of how it looks, and this evidence makes that reading less certain, not more.</p>
-<p><strong>Where the evidence stands now (8 Dec 2026, after his Media player test).</strong> Facts from his phone: Webnovel has no row in Live notifications; "Live notifications for all apps" is off; the pill stayed with Media player off. Together they point away from route 3 (Samsung's whitelist), route 2 (a third-party Live Update needs that toggle on, per our sources) and route 1 (media session), and toward the pill being an ordinary ongoing notification that Webnovel draws itself (cover as large icon, title text, one action button) and One UI shows in the normal notification area. That is our inference, <strong>not proven</strong>: we have not seen Webnovel's notification record, and we do not know which screen he looked at. The adb check in the next section is what would settle it. If it holds, the page's first reading ("Samsung Now Bar / Live Notification surface") was wrong for this pill, and the building advice for our apps should treat the Live Update and media routes as ways to reach the Now Bar, not as how Webnovel did it.</p>
-<p><strong>Practical lesson for our apps.</strong> Do not count on "my app will get its own row in that list" as proof the pill works. If we want the pill for sure, the safe routes are a real media session (appears under "Media player" on One UI 7 and later) or a Live Update tested on a real Galaxy with the developer option both off and on.</p>
-<h2 id="check-media-player">How to check if the pill is the media player<button class="permalink" type="button" data-section="check-media-player" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Three checks, from easiest to most exact. Each step is marked <strong>verified</strong> (a source or his screenshot confirms it exists on One UI 7/8) or <strong>untested on his phone</strong> (nobody has run it on the Galaxy A24 yet). Webnovel's package name is <code>com.qidian.Int.reader</code> (from its AppBrain listing).</p>
-<ol>
-<li><strong>Look at the pill while it is showing (30 seconds).</strong> A media notification normally has playback controls (play or pause, next, previous) and the app's audio playing. The earlier screenshot has none, only a "Continue Reading" button. Untested: it is a hint only, because a media session can show custom actions in place of transport buttons.</li>
-<li><strong>Turn "Media player" off and see if the pill goes (done: it stayed).</strong> Settings &gt; Lock screen and AOD &gt; Now bar &gt; Live notifications &gt; View more (Samsung's UK help page calls it "See all"; Samsung and Android Police give this path for One UI 7/8). The row <strong>Media player</strong> exists on his phone (verified by his screenshot). Switch it off, bring the pill back (open Webnovel, read a chapter, lock the phone), and look again. If the pill is gone and comes back when you switch Media player on, it is a media-session notification. If it stays, it is not. Caveats: Samsung's guidance says turning this row off removes the Now Bar presentation and not playback, and on some firmware media controls stay in the notification panel. So test the same surface you saw the pill on (lock screen, status bar chip or panel). <strong>Tested on his phone, 8 Dec 2026 (his report, no screenshot):</strong> with Media player switched off, the Webnovel pill was still there. He did not say which surface he looked at (lock screen, status bar or panel), so this is not a full test: Samsung says the row controls the Now Bar presentation and media controls can remain in a panel. Still, it is evidence against the media-session route. Switch it back on afterwards.</li>
-<li><strong>Ask the phone with adb (exact).</strong> Needs USB or wireless debugging on, from the Developer options he already has open. With the pill showing, run <code>adb shell dumpsys media_session</code> and find a block with <code>package=com.qidian.Int.reader</code>. Verified format (Stack Overflow, Home Assistant forum thread and a Pastebin dump from a Samsung phone): the block has <code>active=true</code> and a <code>state=PlaybackState {state=3 ...}</code> line, where 3 means playing and 2 means paused, plus a <code>metadata:</code> line with the title. A Webnovel block means it holds a media session. No Webnovel block means it is not the media route. Then run <code>adb shell dumpsys notification --noredact</code> and find Webnovel's record: a media notification shows <code>android.template=...MediaStyle</code> and an <code>android.mediaSession</code> token in its extras (verified format on Stack Overflow). A promoted Live Update would instead show flag bit 0x40000 (<code>FLAG_PROMOTED_ONGOING</code>, set by the system, Android Developers reference) together with the ongoing flag (0x2), and a non-media template. Android 16 output on a Samsung A24 is <strong>untested</strong>: the field names above come from older versions and the Android reference, so a line may be named a little differently. Do not paste the full notification dump anywhere, it contains the text of all current notifications.</li>
-</ol>
-<p>How to read the results together (adb still not run): a Webnovel media session in <code>media_session</code> with a MediaStyle notification means route 1. No media session, but a promoted ongoing flag, means route 2 (and would be surprising with the developer toggle off). Neither means an ordinary ongoing notification that One UI shows in its normal place, which is also consistent with both screenshots.</p>
-<h2 id="newer-surface">Could a newer Android or Samsung surface explain it?<button class="permalink" type="button" data-section="newer-surface" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Irvan asked whether the pill could be something new. We searched 2026 sources for a Samsung or Google "continue", "resume" or reading surface beyond the three routes above.</p>
-<ul>
-<li><strong>Found, verified from sources: nothing that is a reading or "continue" pill.</strong> One UI 8.5 (built on Android 16 QPR2, first shipped on the Galaxy S26 in Feb 2026) adds Now Nudge, suggestions such as reply text pulled from other apps, and live sports scores you can pin to the Now Bar (<a href="https://www.androidauthority.com/one-ui-8-5-stable-3643086/">Android Authority</a>, <a href="https://sammyguru.com/one-ui-8-5-lets-you-pin-live-sports-scores-to-the-now-bar/">SammyGuru</a>). Neither is an app-supplied "Continue Reading" button.</li>
-<li><strong>Verified: the newest Live Update change is Android 17's "Metric Style"</strong> (three live numbers for timers, health and travel apps, announced at Google I/O in May 2026), expected in One UI 9 (<a href="https://www.androidauthority.com/android-17-live-updates-metric-style-template-3669117/">Android Authority</a>, <a href="https://www.sammobile.com/news/now-bar-one-ui-9-support-three-more-types-third-party-apps/">SamMobile</a>). That is for measured values and does not match a cover, a title and one button. His A24 is on One UI 8.5 per his earlier screenshots, which is not One UI 9.</li>
-<li><strong>Verified: Samsung's own answer on third-party apps.</strong> Samsung Customer Support tells users to open the Live notifications list, and says that if an app does not show up in the list, it may not be possible to use that app with the Now Bar for live notifications on that software version (<a href="https://community.samsung.com/in/conversations/always-on/No-support-of-third-party-apps-in-Now-bar/r2_22658658">Samsung Members thread, 2026</a>). With Webnovel absent from his list, that points away from the pill being a Now Bar live notification at all.</li>
-<li><strong>Guess, not sourced:</strong> a Samsung or Google surface we could not find (for example a feature added by a Webnovel update, a Samsung Good Lock or Routines module, or a rendering of an ordinary notification with a large icon and one action). We found no source for any of these. Absence of a source does not mean it does not exist; Samsung does not publish a full list of what One UI 8.5 can show.</li>
-</ul>
-<p>Net: no newer surface we can source explains the pill. The two screenshots, the Media player test and Samsung's own guidance all make "Now Bar live notification from Webnovel itself" less likely than we first wrote. The checks in the previous section (the adb dumps especially) are still the way to settle it. The "What the pill is" section above reflects the first reading and should be taken as a guess until then.</p>
-<h2 id="building-it">Building the same for our apps<button class="permalink" type="button" data-section="building-it" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p><strong>Native Android, the Live Update way (closest to the screenshot).</strong> One manifest line plus one notification:</p>
-<pre><code>&lt;uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" /&gt;</code></pre>
-<pre><code>val notification = NotificationCompat.Builder(context, channelId)
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>
+    A 'Continue Reading' pill on the lock screen: Webnovel's Now Bar notification, and how to build
+    one</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      overflow-wrap: anywhere;
+      margin: 0;
+      background: #f4f1eb;
+      color: #202b29;
+      font:
+        17px/1.65 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 44px 32px 100px;
+    }
+    nav {
+      font-size: 14px;
+      margin-bottom: 35px;
+    }
+    a {
+      color: #156c60;
+      overflow-wrap: anywhere;
+    }
+    h1 {
+      font:
+        600 clamp(28px, 4.5vw, 48px)/1.15 Georgia,
+        serif;
+      max-width: 900px;
+      margin: 0 0 30px;
+    }
+    h2 {
+      font:
+        500 30px/1.25 Georgia,
+        serif;
+      margin: 65px 0 25px;
+    }
+    p {
+      max-width: 950px;
+    }
+    table {
+      table-layout: fixed;
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 15px;
+      background: #fffdf8;
+    }
+    th,
+    td {
+      overflow-wrap: anywhere;
+      min-width: 0;
+      text-align: left;
+      vertical-align: top;
+      padding: 18px;
+      border-bottom: 1px solid #d9dfda;
+    }
+    th {
+      background: #dfece6;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    ul {
+      padding-left: 24px;
+    }
+    ol {
+      padding-left: 24px;
+    }
+    li {
+      margin: 8px 0;
+    }
+    footer {
+      border-top: 1px solid #bbc8c0;
+      margin-top: 50px;
+      padding-top: 20px;
+      font-size: 14px;
+    }
+    @media (max-width: 650px) {
+      main {
+        padding: 26px 18px 70px;
+      }
+      body {
+        font-size: 16px;
+      }
+      h2 {
+        font-size: 28px;
+        margin-top: 48px;
+      }
+      table,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100% !important;
+      }
+      thead {
+        display: none;
+      }
+      table {
+        background: transparent;
+      }
+      tr {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        margin: 0 0 18px;
+        padding: 8px 16px;
+      }
+      td {
+        border: 0;
+        padding: 10px 0;
+        font-size: 15px;
+      }
+      td:before {
+        content: attr(data-label);
+        display: block;
+        color: #597269;
+        font: 600 11px/1.5 system-ui;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+      }
+    }
+    code {
+      font-size: 0.9em;
+    }
+    pre {
+      background: #202b29;
+      color: #e8e4da;
+      padding: 18px 20px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 950px;
+    }
+    pre code {
+      font-size: inherit;
+    }
+    h2 .permalink {
+      margin-left: 0.55rem;
+      padding: 0 0.4rem;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      background: none;
+      color: #7d877f;
+      font: inherit;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    h2 .permalink:hover,
+    h2 .permalink:focus-visible {
+      border-color: #156c60;
+      color: #156c60;
+    }
+    .mockup {
+      max-width: 640px;
+      margin: 30px 0;
+    }
+    .mockup .frame {
+      background: linear-gradient(160deg, #5c5560, #3e3942 60%, #4a4348);
+      border-radius: 22px;
+      padding: 34px 18px;
+    }
+    .mockup .pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #2f2c31;
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: #f0ede8;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .mockup .appicon {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      border-radius: 14px;
+      background: #35c7e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font:
+        700 24px/1 Georgia,
+        serif;
+      color: #123;
+    }
+    .mockup .cover {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #7fa8c9, #35566e);
+      display: flex;
+      align-items: flex-end;
+      padding: 3px;
+      font-size: 7px;
+      color: #dfe9f0;
+      line-height: 1.1;
+    }
+    .mockup .txt {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    .mockup .txt b {
+      display: block;
+      font-size: 14px;
+    }
+    .mockup .txt span {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #cfcbd0;
+    }
+    .mockup .btn {
+      flex: none;
+      background: #c9f5d3;
+      color: #20302a;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .mockup .chev {
+      flex: none;
+      color: #cfcbd0;
+      font-size: 18px;
+      padding: 0 2px;
+    }
+    .mockup figcaption {
+      font-size: 13px;
+      color: #597269;
+      margin-top: 10px;
+    }
+  </style>
+  <main>
+    <nav><a href="../">Kaji</a> / Research note &middot; 8 Dec 2026</nav>
+    <h1>
+      A "Continue Reading" pill on the lock screen: Webnovel's Now Bar notification, and how to
+      build one
+    </h1>
+    <p>
+      Research note, 8 Dec 2026. Irvan sent a screenshot of a Webnovel notification on his phone (a
+      Samsung Galaxy A24 on Android 16 / One UI 8.5) and asked how it is made, because it looks
+      useful for some of our apps. The screenshot shows a wide, dark pill: the Webnovel app icon, a
+      book cover thumbnail, the words "Currently" and the book title (truncated), a mint-green
+      "Continue Reading" button, and a downward chevron, floating over the wallpaper gradient. This
+      page identifies what that pill is, explains the ways an app gets one, and says what each route
+      costs for our own apps. The mockup below is our recreation, not the screenshot; the original
+      contains the book's cover art, which we have no rights to republish.
+    </p>
+    <figure class="mockup">
+      <div class="frame">
+        <div class="pill">
+          <div class="appicon">W</div>
+          <div class="cover">book cover art</div>
+          <div class="txt"><b>Currently</b><span>This Game Is Too Realistic</span></div>
+          <div class="btn">Continue Reading</div>
+          <div class="chev">&#8964;</div>
+        </div>
+      </div>
+      <figcaption>
+        Recreation of the screenshot's layout: app icon, cover art, title text, one action button,
+        expand chevron. Colors and wording approximate.
+      </figcaption>
+    </figure>
+    <h2 id="what-the-pill-is">
+      What the pill is<button
+        class="permalink"
+        type="button"
+        data-section="what-the-pill-is"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      The pill is Samsung One UI's <strong>Now Bar / Live Notification</strong> surface, showing one
+      of Webnovel's <em>ongoing notifications</em>. Since One UI 7 (2025), Samsung renders
+      qualifying ongoing notifications as a pill: at the bottom of the lock screen and on the
+      always-on display (the Now Bar), as a chip in the status bar, and in a "Live notifications"
+      section at the top of the notification panel. The chevron expands the pill into the full
+      notification. Sources:
+      <a href="https://www.samsung.com/us/support/answer/ANS10002524/"
+        >Samsung's notification help page</a
+      >,
+      <a href="https://www.sammobile.com/news/one-ui-7-now-bar-desing-feature/"
+        >SamMobile's Now Bar walkthrough</a
+      >,
+      <a href="https://www.androidpolice.com/use-samsungs-now-bar-lock-screen-aod-tutorial/"
+        >Android Police's Now Bar tutorial</a
+      >.
+    </p>
+    <p>
+      The crop does not show where on screen the pill sits, so we cannot say whether this one was on
+      the lock screen or expanded from the status bar. Both come from the same notification, so it
+      does not change how it is built. What we can say from the layout: one ongoing notification
+      carrying the app icon, a large icon (the cover), title text ("Currently" plus the book title),
+      one action ("Continue Reading"), and no media transport controls (no play/pause), which
+      matters for the next section.
+    </p>
+    <h2 id="three-ways-in">
+      Three ways an app gets that pill<button
+        class="permalink"
+        type="button"
+        data-section="three-ways-in"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <table>
+      <tr>
+        <th>Route</th>
+        <th>Who can use it</th>
+        <th>How it works</th>
+      </tr>
+      <tr>
+        <td data-label="Route">1. Media session (music, podcast, read-aloud audio)</td>
+        <td data-label="Who can use it">Any app, no whitelist, on One UI 7 and later</td>
+        <td data-label="How it works">
+          The app plays audio through a media session (AndroidX Media3
+          <code>MediaSessionService</code>, or the older support-library media session). One UI
+          always surfaces active media sessions in the Now Bar, with the artwork and playback
+          controls.
+          <a
+            href="https://akexorcist.dev/live-notifications-and-now-bar-in-samsung-one-ui-7-as-developer-en/"
+            >akexorcist's developer write-up</a
+          >
+          confirms the media exemption from Samsung's whitelist.
+        </td>
+      </tr>
+      <tr>
+        <td data-label="Route">2. Android 16 Live Update (promoted ongoing notification)</td>
+        <td data-label="Who can use it">
+          Any app on Android 16+, but gated per device: on One UI 8/8.5, third-party Live Updates
+          reach the Now Bar only when the phone's developer option "Live notifications for all apps"
+          is on (Zomato and Uber Eats use this; the Tomato timer app's
+          <a href="https://github.com/nsh07/Tomato/issues/77">issue #77</a> and
+          <a href="https://documentation.onesignal.com/docs/en/android-live-notifications"
+            >OneSignal's docs</a
+          >
+          both document the toggle)
+        </td>
+        <td data-label="How it works">
+          The app posts an ongoing notification and asks the system to promote it. Promoted
+          notifications are expanded by default, sit at the top of the drawer and lock screen, and
+          get a status-bar chip. Title, large icon and action buttons are all ordinary notification
+          fields, so "Currently / book title / Continue Reading" fits this exactly. Requirements
+          from
+          <a href="https://developer.android.com/develop/ui/views/notifications/live-update"
+            >Android's Live Update docs</a
+          >: an allowed style (Standard, BigText, Call, Progress or Metric), the
+          <code>POST_PROMOTED_NOTIFICATIONS</code> manifest permission, a promotion request, the
+          ongoing flag, a content title, no custom RemoteViews, not a group summary, not colorized,
+          and a channel above minimum importance.
+        </td>
+      </tr>
+      <tr>
+        <td data-label="Route">3. Samsung's own whitelist (One UI 7 path)</td>
+        <td data-label="Who can use it">
+          Only apps Samsung picked (Clock, Health, Notes, Voice Recorder, Maps and a few more, by
+          package name)
+        </td>
+        <td data-label="How it works">
+          The app declares <code>com.samsung.android.support.ongoing_activity</code> in its manifest
+          and fills <code>android.ongoingActivityNoti.*</code> extras (primary/secondary text, chip
+          color, action set, optional RemoteViews custom style), per
+          <a
+            href="https://akexorcist.dev/live-notifications-and-now-bar-in-samsung-one-ui-7-as-developer-en/"
+            >akexorcist's teardown</a
+          >. Not open to general apps.
+        </td>
+      </tr>
+    </table>
+    <h2 id="which-one-webnovel-uses">
+      Which one Webnovel uses: what we could verify<button
+        class="permalink"
+        type="button"
+        data-section="which-one-webnovel-uses"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      <strong>Verified.</strong> Webnovel has an audio read-aloud feature (its Play Store listing on
+      <a href="https://www.appbrain.com/app/webnovel/com.qidian.Int.reader">AppBrain</a>, and a
+      November 2026 user review there complaining about its "online speeching" mode). We downloaded
+      and inspected Webnovel 3.1.2 (an old 2020 build, the only one Aptoide serves): its code
+      contains media-session plumbing (<code>MediaSessionCompat</code>,
+      <code>MediaBrowserServiceCompat</code>, <code>MediaStyle</code>), so Webnovel has carried a
+      media session for its audio for years. That alone would put its audio in the Now Bar with the
+      book cover as artwork, no whitelist needed.
+    </p>
+    <p>
+      <strong>Not verified.</strong> The pill in the screenshot shows no play/pause control, and its
+      "Continue Reading" button is a custom action, not a media transport control. That shape
+      matches route 2 (a promoted Live Update with a Standard-style notification and one action)
+      better than route 1. Irvan is a developer; if his phone's "Live notifications for all apps"
+      developer option is on, Webnovel's Live Update would appear exactly like this. We could not
+      settle it: we tried to download the current Webnovel build (8.25.0) from APKMirror to inspect
+      its code, and the download is locked to the browser session that created it, so no outside
+      tool can fetch the file. Whether Webnovel's current build requests promotion (<code
+        >POST_PROMOTED_NOTIFICATIONS</code
+      >
+      / <code>setRequestPromotedOngoing</code>) or posts this as a media session with a custom
+      action is unknown. Irvan's screenshot of his Live notifications list (next section) and his
+      Developer options screenshot add two clues against route 2, but do not settle it.
+    </p>
+    <p>
+      <strong>How to check on the phone itself:</strong> the app-list check and the developer-toggle
+      check are done (next section). To tell whether the pill is the media player, use the section
+      "How to check if the pill is the media player" below.
+    </p>
+    <h2 id="phone-evidence">
+      What Irvan's Live notifications screenshot shows<button
+        class="permalink"
+        type="button"
+        data-section="phone-evidence"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      On 8 Dec 2026, 10:29 on his phone, Irvan sent a screenshot of the Galaxy A24's Live
+      notifications settings page (the screen that says live notifications appear on the lock
+      screen, the status bar and at the top of the notification panel). It is a list of apps with
+      one toggle each. We do not republish the image; this is what it shows.
+    </p>
+    <ul>
+      <li>
+        <strong>Listed, all switched on:</strong> Emergency sharing, Google Finance, Google Wallet,
+        Maps, Media player, Radio, Sports from Google. <strong>Voice Recorder</strong> is greyed out
+        with "Tap here to allow notifications for Voice Recorder in Settings", so its app
+        notifications are off.
+      </li>
+      <li>
+        <strong>Webnovel is not in the list.</strong> The list is in alphabetical order and ends
+        after Voice Recorder, so where a "Webnovel" row would sit (after "V") there is nothing. The
+        top of the page is cropped, so the first rows above Emergency sharing are not visible, but
+        the A to Z order means they cannot hold a "W" app.
+      </li>
+      <li>
+        A tip at the bottom says that for an app to show Live notifications, Allow notifications,
+        Lock screen notifications and Show content on Lock screen must all be on in that app's
+        notification settings.
+      </li>
+      <li>
+        <strong>Media apps appear as one row, "Media player".</strong> Radio is its own row. So any
+        app's media session can be covered by that single row without the app being listed.
+      </li>
+      <li>
+        No "all apps" toggle is on this page; it is a Developer options item, covered in the second
+        screenshot below.
+      </li>
+    </ul>
+    <p>
+      A second screenshot, 10:31, shows Developer options on the same phone:
+      <strong
+        >"Live notifications for all apps" (subtitle "Real Time Notification Test") is switched
+        off</strong
+      >. So at 10:31 the toggle that, per Android Authority, Tomato issue #77 and OneSignal, lets
+      third-party Live Updates reach the Now Bar was off, and the setting for it near "Disable app
+      compatibility policies" and "Disable message sandboxing" is in its default state.
+    </p>
+    <p>
+      <strong>What this supports.</strong> On this phone, Webnovel is not registered as an app with
+      its own Live notification switch. That makes route 3 (Samsung's whitelist) very unlikely,
+      which we expected anyway. It also weakens route 2 (a promoted Live Update from Webnovel
+      itself) in two ways: Webnovel has no row of its own, though we have not confirmed that Samsung
+      builds this list that way, and the developer toggle that third-party Live Updates need on One
+      UI 8/8.5 is off. If it was also off when the pill appeared, route 2 is hard to square with the
+      pill reaching the Now Bar. It fits route 1 (media session, folded into "Media player") and it
+      fits "the pill was an ordinary ongoing notification that this page does not list".
+    </p>
+    <p>
+      <strong>What it does not prove.</strong> It does not say which of those two Webnovel uses. We
+      do not know whether the list shows every app that has ever posted a Live notification, or only
+      some, and the "Live notifications for all apps" developer option may change what appears. It
+      does not show when the toggle was last changed, so we cannot say it was off when the pill was
+      posted. It does not rule out route 3 (Samsung's whitelist) as firmly as it rules out route 2,
+      because the whitelist is by package name and we have no way to read it, though Webnovel not
+      being listed like Maps and Voice Recorder counts against it. It does not show the pill itself,
+      so we cannot tell it was active when the screenshot was taken. It does not say that the pill
+      in the earlier screenshot is a Samsung Live notification at all: the "What the pill is"
+      section above is our reading of how it looks, and this evidence makes that reading less
+      certain, not more.
+    </p>
+    <p>
+      <strong>Where the evidence stands now (8 Dec 2026, after his Media player test).</strong>
+      Facts from his phone: Webnovel has no row in Live notifications; "Live notifications for all
+      apps" is off; the pill stayed with Media player off. Together they point away from route 3
+      (Samsung's whitelist), route 2 (a third-party Live Update needs that toggle on, per our
+      sources) and route 1 (media session), and toward the pill being an ordinary ongoing
+      notification that Webnovel draws itself (cover as large icon, title text, one action button)
+      and One UI shows in the normal notification area. That is our inference,
+      <strong>not proven</strong>: we have not seen Webnovel's notification record, and we do not
+      know which screen he looked at. The adb check in the next section is what would settle it. If
+      it holds, the page's first reading ("Samsung Now Bar / Live Notification surface") was wrong
+      for this pill, and the building advice for our apps should treat the Live Update and media
+      routes as ways to reach the Now Bar, not as how Webnovel did it.
+    </p>
+    <p>
+      <strong>Practical lesson for our apps.</strong> Do not count on "my app will get its own row
+      in that list" as proof the pill works. If we want the pill for sure, the safe routes are a
+      real media session (appears under "Media player" on One UI 7 and later) or a Live Update
+      tested on a real Galaxy with the developer option both off and on.
+    </p>
+    <h2 id="check-media-player">
+      How to check if the pill is the media player<button
+        class="permalink"
+        type="button"
+        data-section="check-media-player"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Three checks, from easiest to most exact. Each step is marked <strong>verified</strong> (a
+      source or his screenshot confirms it exists on One UI 7/8) or
+      <strong>untested on his phone</strong> (nobody has run it on the Galaxy A24 yet). Webnovel's
+      package name is <code>com.qidian.Int.reader</code> (from its AppBrain listing).
+    </p>
+    <ol>
+      <li>
+        <strong>Look at the pill while it is showing (30 seconds).</strong> A media notification
+        normally has playback controls (play or pause, next, previous) and the app's audio playing.
+        The earlier screenshot has none, only a "Continue Reading" button. Untested: it is a hint
+        only, because a media session can show custom actions in place of transport buttons.
+      </li>
+      <li>
+        <strong>Turn "Media player" off and see if the pill goes (done: it stayed).</strong>
+        Settings &gt; Lock screen and AOD &gt; Now bar &gt; Live notifications &gt; View more
+        (Samsung's UK help page calls it "See all"; Samsung and Android Police give this path for
+        One UI 7/8). The row <strong>Media player</strong> exists on his phone (verified by his
+        screenshot). Switch it off, bring the pill back (open Webnovel, read a chapter, lock the
+        phone), and look again. If the pill is gone and comes back when you switch Media player on,
+        it is a media-session notification. If it stays, it is not. Caveats: Samsung's guidance says
+        turning this row off removes the Now Bar presentation and not playback, and on some firmware
+        media controls stay in the notification panel. So test the same surface you saw the pill on
+        (lock screen, status bar chip or panel).
+        <strong>Tested on his phone, 8 Dec 2026 (his report, no screenshot):</strong> with Media
+        player switched off, the Webnovel pill was still there. He did not say which surface he
+        looked at (lock screen, status bar or panel), so this is not a full test: Samsung says the
+        row controls the Now Bar presentation and media controls can remain in a panel. Still, it is
+        evidence against the media-session route. Switch it back on afterwards.
+      </li>
+      <li>
+        <strong>Ask the phone with adb (exact).</strong> Needs USB or wireless debugging on, from
+        the Developer options he already has open. With the pill showing, run
+        <code>adb shell dumpsys media_session</code> and find a block with
+        <code>package=com.qidian.Int.reader</code>. Verified format (Stack Overflow, Home Assistant
+        forum thread and a Pastebin dump from a Samsung phone): the block has
+        <code>active=true</code> and a <code>state=PlaybackState {state=3 ...}</code> line, where 3
+        means playing and 2 means paused, plus a <code>metadata:</code> line with the title. A
+        Webnovel block means it holds a media session. No Webnovel block means it is not the media
+        route. Then run <code>adb shell dumpsys notification --noredact</code> and find Webnovel's
+        record: a media notification shows <code>android.template=...MediaStyle</code> and an
+        <code>android.mediaSession</code> token in its extras (verified format on Stack Overflow). A
+        promoted Live Update would instead show flag bit 0x40000
+        (<code>FLAG_PROMOTED_ONGOING</code>, set by the system, Android Developers reference)
+        together with the ongoing flag (0x2), and a non-media template. Android 16 output on a
+        Samsung A24 is <strong>untested</strong>: the field names above come from older versions and
+        the Android reference, so a line may be named a little differently. Do not paste the full
+        notification dump anywhere, it contains the text of all current notifications.
+      </li>
+    </ol>
+    <p>
+      How to read the results together (adb still not run): a Webnovel media session in
+      <code>media_session</code> with a MediaStyle notification means route 1. No media session, but
+      a promoted ongoing flag, means route 2 (and would be surprising with the developer toggle
+      off). Neither means an ordinary ongoing notification that One UI shows in its normal place,
+      which is also consistent with both screenshots.
+    </p>
+    <h2 id="newer-surface">
+      Could a newer Android or Samsung surface explain it?<button
+        class="permalink"
+        type="button"
+        data-section="newer-surface"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Irvan asked whether the pill could be something new. We searched 2026 sources for a Samsung or
+      Google "continue", "resume" or reading surface beyond the three routes above.
+    </p>
+    <ul>
+      <li>
+        <strong>Found, verified from sources: nothing that is a reading or "continue" pill.</strong>
+        One UI 8.5 (built on Android 16 QPR2, first shipped on the Galaxy S26 in Feb 2026) adds Now
+        Nudge, suggestions such as reply text pulled from other apps, and live sports scores you can
+        pin to the Now Bar (<a href="https://www.androidauthority.com/one-ui-8-5-stable-3643086/"
+          >Android Authority</a
+        >,
+        <a href="https://sammyguru.com/one-ui-8-5-lets-you-pin-live-sports-scores-to-the-now-bar/"
+          >SammyGuru</a
+        >). Neither is an app-supplied "Continue Reading" button.
+      </li>
+      <li>
+        <strong>Verified: the newest Live Update change is Android 17's "Metric Style"</strong>
+        (three live numbers for timers, health and travel apps, announced at Google I/O in May
+        2026), expected in One UI 9 (<a
+          href="https://www.androidauthority.com/android-17-live-updates-metric-style-template-3669117/"
+          >Android Authority</a
+        >,
+        <a
+          href="https://www.sammobile.com/news/now-bar-one-ui-9-support-three-more-types-third-party-apps/"
+          >SamMobile</a
+        >). That is for measured values and does not match a cover, a title and one button. His A24
+        is on One UI 8.5 per his earlier screenshots, which is not One UI 9.
+      </li>
+      <li>
+        <strong>Verified: Samsung's own answer on third-party apps.</strong> Samsung Customer
+        Support tells users to open the Live notifications list, and says that if an app does not
+        show up in the list, it may not be possible to use that app with the Now Bar for live
+        notifications on that software version (<a
+          href="https://community.samsung.com/in/conversations/always-on/No-support-of-third-party-apps-in-Now-bar/r2_22658658"
+          >Samsung Members thread, 2026</a
+        >). With Webnovel absent from his list, that points away from the pill being a Now Bar live
+        notification at all.
+      </li>
+      <li>
+        <strong>Guess, not sourced:</strong> a Samsung or Google surface we could not find (for
+        example a feature added by a Webnovel update, a Samsung Good Lock or Routines module, or a
+        rendering of an ordinary notification with a large icon and one action). We found no source
+        for any of these. Absence of a source does not mean it does not exist; Samsung does not
+        publish a full list of what One UI 8.5 can show.
+      </li>
+    </ul>
+    <p>
+      Net: no newer surface we can source explains the pill. The two screenshots, the Media player
+      test and Samsung's own guidance all make "Now Bar live notification from Webnovel itself" less
+      likely than we first wrote. The checks in the previous section (the adb dumps especially) are
+      still the way to settle it. The "What the pill is" section above reflects the first reading
+      and should be taken as a guess until then.
+    </p>
+    <h2 id="building-it">
+      Building the same for our apps<button
+        class="permalink"
+        type="button"
+        data-section="building-it"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      <strong>Native Android, the Live Update way (closest to the screenshot).</strong> One manifest
+      line plus one notification:
+    </p>
+    <pre><code>&lt;uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" /&gt;</code></pre>
+    <pre><code>val notification = NotificationCompat.Builder(context, channelId)
     .setSmallIcon(R.drawable.ic_book)
     .setContentTitle("Currently")
     .setContentText(bookTitle)
@@ -59,56 +687,231 @@ h2 .permalink:hover,h2 .permalink:focus-visible{border-color:#156c60;color:#156c
     .setRequestPromotedOngoing(true)    // asks the system to promote it
     .addAction(0, "Continue Reading", openReaderPendingIntent)
     .build()</code></pre>
-<p>Then check at runtime whether promotion actually happened (<code>notification.hasPromotableCharacteristics()</code>, <code>NotificationManager.canPostPromotedNotifications()</code>) and, if the user turned it off, point them to the setting with <code>Settings.ACTION_MANAGE_APP_PROMOTED_NOTIFICATIONS</code>. Expect Samsung users to need the "Live notifications for all apps" developer toggle on some One UI 8/8.5 builds; test on a real Galaxy, not only a Pixel emulator. For a journey with real progress (a download, a timer, a route), use <code>Notification.ProgressStyle</code> with segments and points, per <a href="https://developer.android.com/about/versions/16/features/progress-centric-notifications">Android's progress-centric docs</a>. On devices below Android 16 the same code degrades to an ordinary ongoing notification, so there is no harm in shipping it.</p>
-<p><strong>Native Android, the media way.</strong> If the app genuinely plays audio (read-aloud, music, ambience), a Media3 <code>MediaSessionService</code> gets the Now Bar on One UI 7 already, with no whitelist and no developer toggle, and the artwork slot takes the cover. The trade-off: the system expects real playback, and the buttons are transport controls (play, pause, next), though custom session actions with text labels exist. Faking a media session just to get the pill is against the spirit of the surface and will confuse audio focus; don't.</p>
-<p><strong>Web apps (our static sites).</strong> The one route open to a website is the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Media_Session_API">Media Session API</a>: while an <code>&lt;audio&gt;</code> element is really playing, Chrome on Android posts a media notification, which One UI surfaces in the Now Bar like any other media app. Metadata takes the cover art:</p>
-<pre><code>navigator.mediaSession.metadata = new MediaMetadata({
+    <p>
+      Then check at runtime whether promotion actually happened
+      (<code>notification.hasPromotableCharacteristics()</code>,
+      <code>NotificationManager.canPostPromotedNotifications()</code>) and, if the user turned it
+      off, point them to the setting with
+      <code>Settings.ACTION_MANAGE_APP_PROMOTED_NOTIFICATIONS</code>. Expect Samsung users to need
+      the "Live notifications for all apps" developer toggle on some One UI 8/8.5 builds; test on a
+      real Galaxy, not only a Pixel emulator. For a journey with real progress (a download, a timer,
+      a route), use <code>Notification.ProgressStyle</code> with segments and points, per
+      <a
+        href="https://developer.android.com/about/versions/16/features/progress-centric-notifications"
+        >Android's progress-centric docs</a
+      >. On devices below Android 16 the same code degrades to an ordinary ongoing notification, so
+      there is no harm in shipping it.
+    </p>
+    <p>
+      <strong>Native Android, the media way.</strong> If the app genuinely plays audio (read-aloud,
+      music, ambience), a Media3 <code>MediaSessionService</code> gets the Now Bar on One UI 7
+      already, with no whitelist and no developer toggle, and the artwork slot takes the cover. The
+      trade-off: the system expects real playback, and the buttons are transport controls (play,
+      pause, next), though custom session actions with text labels exist. Faking a media session
+      just to get the pill is against the spirit of the surface and will confuse audio focus; don't.
+    </p>
+    <p>
+      <strong>Web apps (our static sites).</strong> The one route open to a website is the
+      <a href="https://developer.mozilla.org/en-US/docs/Web/API/Media_Session_API"
+        >Media Session API</a
+      >: while an <code>&lt;audio&gt;</code> element is really playing, Chrome on Android posts a
+      media notification, which One UI surfaces in the Now Bar like any other media app. Metadata
+      takes the cover art:
+    </p>
+    <pre><code>navigator.mediaSession.metadata = new MediaMetadata({
   title: chapterTitle,
   artist: bookTitle,
   artwork: [{ src: coverUrl, sizes: "512x512", type: "image/png" }]
 });
 navigator.mediaSession.setActionHandler("play", resume);
 navigator.mediaSession.setActionHandler("pause", pause);</code></pre>
-<p>Three hard limits, from <a href="https://developer.chrome.com/blog/media-session">Chrome's media session write-up</a>: Chrome only requests audio focus (and so only shows the notification) for media at least 5 seconds long; the action set is fixed to media actions (play, pause, seek, next/previous), so a custom "Continue Reading" label is not possible from the web; and with no audio playing there is no notification at all, so a pure "you were reading this" reminder cannot get the pill from a website today. Web push notifications land in the drawer only.</p>
-<p><strong>Before copying the pattern, read Google's usage criteria.</strong> Live Updates are meant for activities that are ongoing, user-initiated and time-sensitive, with a start and an end: navigation, calls, deliveries, rides. The docs explicitly say not to use them as accelerated access to app features, and a "continue reading" prompt is close to that line. Webnovel can get away with it because an active reading or listening session is arguably ongoing; a re-engagement ping hours later is not, and users can demote or revoke the app's Live Updates, or uninstall, when a pill nags. If we add one, tie it to a real session (the reader is open, audio is playing, a download is running) and give it a clear end.</p>
-<h2 id="sources">Sources<button class="permalink" type="button" data-section="sources" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<ul>
-<li><a href="https://developer.android.com/develop/ui/views/notifications/live-update">Create live update notifications</a> and <a href="https://developer.android.com/about/versions/16/features/progress-centric-notifications">Progress-centric notifications</a> (Android Developers): the Live Update requirements, usage criteria and ProgressStyle API.</li>
-<li><a href="https://akexorcist.dev/live-notifications-and-now-bar-in-samsung-one-ui-7-as-developer-en/">Live Notifications and Now Bar in Samsung One UI 7: As developer</a> (akexorcist.dev): the One UI 7 whitelist, the media exemption, the Samsung extras, and the note that One UI 8/8.5 gates third-party Live Updates behind a developer option.</li>
-<li><a href="https://www.androidauthority.com/one-ui-8-live-updates-support-3573794/">One UI 8 will let any app show a Live Notification in Samsung's Now Bar</a> (Android Authority): the "Live notifications for all apps" developer option in the One UI 8 beta.</li>
-<li><a href="https://www.sammobile.com/news/one-ui-8-now-bar-support-food-delivery-app/">Now Bar on One UI 8 gains support for a food delivery app</a> (SamMobile): Zomato as a third-party Now Bar app via Android 16 Live Updates.</li>
-<li><a href="https://github.com/nsh07/Tomato/issues/77">Tomato issue #77: Now Bar on OneUI 8</a>: an open-source app's real experience with the developer-option gate.</li>
-<li><a href="https://documentation.onesignal.com/docs/en/android-live-notifications">Android Live Update notifications</a> (OneSignal): the promotion surfaces, and the same One UI gating caveat.</li>
-<li><a href="https://www.samsung.com/us/support/answer/ANS10002524/">Control notifications on your Galaxy phone or tablet</a> and <a href="https://www.samsung.com/us/support/answer/ANS10004612/">One UI 7 features</a> (Samsung): what Live Notifications and the Now Bar are, and their settings path.</li>
-<li><a href="https://developer.chrome.com/blog/media-session">Customize media notifications and playback controls</a> (Chrome Developers) and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Media_Session_API">Media Session API</a> (MDN): the web route and its limits.</li>
-<li><a href="https://techcabal.com/2026/05/23/samsung-one-ui-8-vs-8-5-vs-9/">TechCabal, One UI 8 vs 8.5 vs 9</a>: One UI 8.5 is built on Android 16 QPR2 and launched 25 Feb 2026.</li>
-<li><a href="https://www.appbrain.com/app/webnovel/com.qidian.Int.reader">WebNovel on AppBrain</a>: current version, developer (Cloudary), and user reviews mentioning the read-aloud feature.</li>
-</ul>
-<h2 id="limits">Limits<button class="permalink" type="button" data-section="limits" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<ul>
-<li>The screenshot's position on screen is cropped away, so "lock screen Now Bar" versus "expanded status-bar chip" is our reading of the layout, not a fact. Both renderings come from the same notification.</li>
-<li>Which of the three routes Webnovel's current build uses is unverified. The current APK (8.25.0) could not be downloaded for inspection (APKMirror's download link is session-locked; other mirrors blocked the fetch); the inspected build was 3.1.2 from 2020, which proves media-session plumbing existed then, not what the current pill uses.</li>
-<li>The Media player test result is his one-line report, not a screenshot, and does not say which surface he checked.</li>
-<li>The two screenshots (Live notifications list, Developer options toggle) are one moment, 10:29 to 10:31 on 8 Dec 2026. The toggle state at the time the pill appeared is not known. The Live notifications screenshot is one list at one moment (10:29, 8 Dec 2026). It shows Webnovel is not a listed app there; it does not show which route Webnovel uses, whether the list shows every app that ever posted, or what the "all apps" developer option does to it. We did not republish the image.</li>
-<li>The phone model and One UI version (Galaxy A24, Android 16 / One UI 8.5) come from Irvan's earlier screenshots, not from a fresh check.</li>
-<li>Whether Samsung still gates third-party Live Updates behind the developer option on the latest One UI 8.5 builds changes with each firmware release; the sources above span the One UI 8 beta through late 2025. Test on a real device before promising the surface.</li>
-<li>The recreated mockup is approximate (colors, fonts, truncation) and deliberately uses placeholder art instead of the book cover.</li>
-<li>Public destinations are source references, not endorsements.</li>
-</ul>
-<footer><a href="../">Kaji</a> &middot; Research note. Public destinations are source references, not endorsements.</footer></main><p class="ai-disclosure" style="font:12px/1.5 system-ui,sans-serif;text-align:center;padding:12px 16px;margin:20px auto;max-width:70ch">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
-<script>
-document.addEventListener("click", async (event) => {
-  const button = event.target.closest(".permalink");
-  if (!button) return;
-  const original = button.textContent;
-  const url = location.origin + location.pathname + "#" + button.dataset.section;
-  try {
-    await navigator.clipboard.writeText(url);
-    button.textContent = "Copied";
-  } catch {
-    button.textContent = "Copy failed";
-  }
-  window.setTimeout(() => { button.textContent = original; }, 1600);
-});
-</script>
+    <p>
+      Three hard limits, from
+      <a href="https://developer.chrome.com/blog/media-session">Chrome's media session write-up</a>:
+      Chrome only requests audio focus (and so only shows the notification) for media at least 5
+      seconds long; the action set is fixed to media actions (play, pause, seek, next/previous), so
+      a custom "Continue Reading" label is not possible from the web; and with no audio playing
+      there is no notification at all, so a pure "you were reading this" reminder cannot get the
+      pill from a website today. Web push notifications land in the drawer only.
+    </p>
+    <p>
+      <strong>Before copying the pattern, read Google's usage criteria.</strong> Live Updates are
+      meant for activities that are ongoing, user-initiated and time-sensitive, with a start and an
+      end: navigation, calls, deliveries, rides. The docs explicitly say not to use them as
+      accelerated access to app features, and a "continue reading" prompt is close to that line.
+      Webnovel can get away with it because an active reading or listening session is arguably
+      ongoing; a re-engagement ping hours later is not, and users can demote or revoke the app's
+      Live Updates, or uninstall, when a pill nags. If we add one, tie it to a real session (the
+      reader is open, audio is playing, a download is running) and give it a clear end.
+    </p>
+    <h2 id="sources">
+      Sources<button
+        class="permalink"
+        type="button"
+        data-section="sources"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        <a href="https://developer.android.com/develop/ui/views/notifications/live-update"
+          >Create live update notifications</a
+        >
+        and
+        <a
+          href="https://developer.android.com/about/versions/16/features/progress-centric-notifications"
+          >Progress-centric notifications</a
+        >
+        (Android Developers): the Live Update requirements, usage criteria and ProgressStyle API.
+      </li>
+      <li>
+        <a
+          href="https://akexorcist.dev/live-notifications-and-now-bar-in-samsung-one-ui-7-as-developer-en/"
+          >Live Notifications and Now Bar in Samsung One UI 7: As developer</a
+        >
+        (akexorcist.dev): the One UI 7 whitelist, the media exemption, the Samsung extras, and the
+        note that One UI 8/8.5 gates third-party Live Updates behind a developer option.
+      </li>
+      <li>
+        <a href="https://www.androidauthority.com/one-ui-8-live-updates-support-3573794/"
+          >One UI 8 will let any app show a Live Notification in Samsung's Now Bar</a
+        >
+        (Android Authority): the "Live notifications for all apps" developer option in the One UI 8
+        beta.
+      </li>
+      <li>
+        <a href="https://www.sammobile.com/news/one-ui-8-now-bar-support-food-delivery-app/"
+          >Now Bar on One UI 8 gains support for a food delivery app</a
+        >
+        (SamMobile): Zomato as a third-party Now Bar app via Android 16 Live Updates.
+      </li>
+      <li>
+        <a href="https://github.com/nsh07/Tomato/issues/77">Tomato issue #77: Now Bar on OneUI 8</a
+        >: an open-source app's real experience with the developer-option gate.
+      </li>
+      <li>
+        <a href="https://documentation.onesignal.com/docs/en/android-live-notifications"
+          >Android Live Update notifications</a
+        >
+        (OneSignal): the promotion surfaces, and the same One UI gating caveat.
+      </li>
+      <li>
+        <a href="https://www.samsung.com/us/support/answer/ANS10002524/"
+          >Control notifications on your Galaxy phone or tablet</a
+        >
+        and
+        <a href="https://www.samsung.com/us/support/answer/ANS10004612/">One UI 7 features</a>
+        (Samsung): what Live Notifications and the Now Bar are, and their settings path.
+      </li>
+      <li>
+        <a href="https://developer.chrome.com/blog/media-session"
+          >Customize media notifications and playback controls</a
+        >
+        (Chrome Developers) and
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Media_Session_API"
+          >Media Session API</a
+        >
+        (MDN): the web route and its limits.
+      </li>
+      <li>
+        <a href="https://techcabal.com/2026/05/23/samsung-one-ui-8-vs-8-5-vs-9/"
+          >TechCabal, One UI 8 vs 8.5 vs 9</a
+        >: One UI 8.5 is built on Android 16 QPR2 and launched 25 Feb 2026.
+      </li>
+      <li>
+        <a href="https://www.appbrain.com/app/webnovel/com.qidian.Int.reader"
+          >WebNovel on AppBrain</a
+        >: current version, developer (Cloudary), and user reviews mentioning the read-aloud
+        feature.
+      </li>
+    </ul>
+    <h2 id="limits">
+      Limits<button
+        class="permalink"
+        type="button"
+        data-section="limits"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        The screenshot's position on screen is cropped away, so "lock screen Now Bar" versus
+        "expanded status-bar chip" is our reading of the layout, not a fact. Both renderings come
+        from the same notification.
+      </li>
+      <li>
+        Which of the three routes Webnovel's current build uses is unverified. The current APK
+        (8.25.0) could not be downloaded for inspection (APKMirror's download link is
+        session-locked; other mirrors blocked the fetch); the inspected build was 3.1.2 from 2020,
+        which proves media-session plumbing existed then, not what the current pill uses.
+      </li>
+      <li>
+        The Media player test result is his one-line report, not a screenshot, and does not say
+        which surface he checked.
+      </li>
+      <li>
+        The two screenshots (Live notifications list, Developer options toggle) are one moment,
+        10:29 to 10:31 on 8 Dec 2026. The toggle state at the time the pill appeared is not known.
+        The Live notifications screenshot is one list at one moment (10:29, 8 Dec 2026). It shows
+        Webnovel is not a listed app there; it does not show which route Webnovel uses, whether the
+        list shows every app that ever posted, or what the "all apps" developer option does to it.
+        We did not republish the image.
+      </li>
+      <li>
+        The phone model and One UI version (Galaxy A24, Android 16 / One UI 8.5) come from Irvan's
+        earlier screenshots, not from a fresh check.
+      </li>
+      <li>
+        Whether Samsung still gates third-party Live Updates behind the developer option on the
+        latest One UI 8.5 builds changes with each firmware release; the sources above span the One
+        UI 8 beta through late 2025. Test on a real device before promising the surface.
+      </li>
+      <li>
+        The recreated mockup is approximate (colors, fonts, truncation) and deliberately uses
+        placeholder art instead of the book cover.
+      </li>
+      <li>Public destinations are source references, not endorsements.</li>
+    </ul>
+    <footer>
+      <a href="../">Kaji</a> &middot; Research note. Public destinations are source references, not
+      endorsements.
+    </footer>
+  </main>
+  <p
+    class="ai-disclosure"
+    style="
+      font:
+        12px/1.5 system-ui,
+        sans-serif;
+      text-align: center;
+      padding: 12px 16px;
+      margin: 20px auto;
+      max-width: 70ch;
+    "
+  >
+    Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+  </p>
+  <script>
+    document.addEventListener("click", async (event) => {
+      const button = event.target.closest(".permalink");
+      if (!button) return;
+      const original = button.textContent;
+      const url = location.origin + location.pathname + "#" + button.dataset.section;
+      try {
+        await navigator.clipboard.writeText(url);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Copy failed";
+      }
+      window.setTimeout(() => {
+        button.textContent = original;
+      }, 1600);
+    });
+  </script>
 </html>

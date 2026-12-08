@@ -1,21 +1,319 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private fork name in Patuh</title><style>
-:root{font-family:system-ui,sans-serif;color:#202c30;background:#f6f5ef;line-height:1.55}body{max-width:900px;margin:auto;padding:24px}h1{font:2.3rem/1.1 Georgia,serif}h2{font-size:1.35rem;margin-top:2rem}a{color:#176b60}.card{background:white;border:1px solid #cbd8d1;border-radius:14px;padding:20px;margin:16px 0}.tag{color:#176b60;font-size:.85rem;font-weight:700}.note{border-left:4px solid #b98642;padding:12px 18px;background:#fff8e8}.choice{display:flex;gap:12px;font-weight:700;align-items:start}.choice input{width:22px;height:22px;flex:none}.big{font-family:Georgia,serif;font-size:1.5rem}button{font:inherit;padding:10px 14px;border:1px solid #176b60;border-radius:8px;background:#176b60;color:white;cursor:pointer}.permalink{margin-left:8px;padding:0 7px;background:transparent;color:#176b60}textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;min-height:130px}.muted{font-size:.9rem;color:#596967}footer{font-size:.85rem;margin-top:32px;color:#596967}@media(max-width:620px){body{padding:16px}h1{font-size:1.9rem}}
-</style></head><body><nav><a href="../../">Kaji</a> / Patuh review</nav><p class="tag">DESIGN REVIEW · NOTHING CHANGED YET</p><h1>Keeping a private fork's upstream name out of Patuh</h1><p>Patuh is public. Its new fork-name check (a fork must not share its upstream's repo name) needs to know each fork's upstream name. For public forks it asks GitHub. The private fork cannot be read that way from the public listing, so today its upstream name is written into the public registry file and into one test. This page is about getting that name out of the current files while the check stays fail-closed (an unreadable upstream is a failure, never a skip). Nothing in Patuh changes until your review comes back.</p>
-<div class="note"><b>Where the name is now.</b> One registry line and one test assertion, both added today. It is not in the published report page, the README or the conventions file. It also remains in older public commits (diffs, and two commit messages); that is the second question below.</div>
-<h2 id="approach">1. How the check learns the private fork's upstream<button class="permalink" data-section="approach" aria-label="Copy link to approach">#</button></h2>
-<section class="card"><label class="choice"><input type="radio" name="approach" value="A">A. Read it live from GitHub at run time <span class="tag">RECOMMENDED</span></label><p><b>How:</b> for a registered private fork, the audit asks GitHub for the fork's parent using the repo secret it already uses for private reads, and compares names. The name is never stored in Patuh.</p><p><b>Limits:</b> works only if that secret can read the private fork. If it cannot, the check fails (still fail-closed) until the secret is fixed. The weekly run needs the secret; a local run without it fails for that fork.</p><p><b>Needs from you:</b> nothing if the secret already covers the fork; otherwise a token with read access to that one repo, added through a secure link (never in chat). I would check this first and tell you.</p></section>
-<section class="card"><label class="choice"><input type="radio" name="approach" value="B">B. Pin a hash of the name</label><p><b>How:</b> store a one-way hash of the lowercase upstream name in the registry; the check hashes the fork's own name and requires it to be different.</p><p><b>Limits:</b> hides the name only casually. It is one short word, so anyone can guess candidates and match the hash. It also cannot notice if the upstream is later renamed or replaced. Works offline with no token.</p><p><b>Needs from you:</b> nothing.</p></section>
-<section class="card"><label class="choice"><input type="radio" name="approach" value="C">C. Keep the name in an Actions secret</label><p><b>How:</b> the name lives in a repository secret that only the audit reads. Nothing in the files.</p><p><b>Limits:</b> a secret nobody can see again is easy to lose or let go stale; the check fails if it is missing, which is correct but noisy. Local runs fail for that fork.</p><p><b>Needs from you:</b> create the secret in the repo settings (or send the name through a secure vault link).</p></section>
-<section class="card"><label class="choice"><input type="radio" name="approach" value="D">D. Treat private forks as "unverified" (not a pass, not a fail) <span class="tag">NOT RECOMMENDED</span></label><p><b>How:</b> private forks show REVIEW and the name check skips them.</p><p><b>Limits:</b> hides everything, but it is not fail-closed, which breaks the rule you set for Patuh. A private fork could share its upstream's name and the audit would stay green.</p><p><b>Needs from you:</b> an explicit exception to the fail-closed rule.</p></section>
-<h2 id="history">2. Older public history<button class="permalink" data-section="history" aria-label="Copy link to history">#</button></h2>
-<section class="card"><label class="choice"><input type="radio" name="history" value="leave">Leave public history as it is <span class="tag">RECOMMENDED</span></label><p>Today's fix removes the name from the current files. Older commits stay readable if someone digs through the history. Nothing is rewritten, so every existing link, commit id and pin stays valid.</p></section>
-<section class="card"><label class="choice"><input type="radio" name="history" value="rewrite">Rewrite Patuh's public history to remove it</label><p>Removes the name from old commits and two commit messages. Changes every commit id after the first affected one, so release-gate pins that use a full commit id would break and need updating, and anyone with a clone would have to re-clone. Copies already fetched or cached elsewhere are not erased. You approve history rewrites case by case, so this needs a clear yes.</p></section>
-<h2 id="review">3. Return your review<button class="permalink" data-section="review" aria-label="Copy link to review">#</button></h2>
-<label for="notes">Adjustments or your own idea</label><textarea id="notes" placeholder="Optional notes, or write your own candidate here"></textarea><p><button id="copy">Copy my review as text</button> <span id="status" role="status"></span></p><textarea id="result" readonly aria-label="Review text ready to copy"></textarea><p class="muted">Selections stay in this browser. Nothing is sent. Paste the review into your conversation when ready. A choice covers only these two decisions; Patuh changes after the pick.</p><footer>AI-written design review, 30 Nov 2026. Based on the Patuh repo at commit c034353, checked 30 Nov 2026. <a href="https://github.com/irvan-putra/kaji/blob/main/docs/human-review-pages.md">Review-page method</a></footer>
-<script>
-const inputs=[...document.querySelectorAll('input,#notes')];try{const saved=JSON.parse(localStorage.getItem('patuh-private-fork-review-v1')||'{}');inputs.forEach((e,i)=>{if(e.type==='radio'||e.type==='checkbox')e.checked=saved[i]===true;else e.value=saved[i]||''})}catch{}
-function pick(n){const s=document.querySelector('input[name='+n+']:checked');return s?s.value:'Not selected'}
-function text(){return 'Patuh private fork review\nApproach: '+pick('approach')+'\nHistory: '+pick('history')+'\nNotes: '+(document.querySelector('#notes').value||'None')+'\nScope: decision only; nothing changes until this comes back.'}
-function update(){document.querySelector('#result').value=text();try{localStorage.setItem('patuh-private-fork-review-v1',JSON.stringify(Object.fromEntries(inputs.map((e,i)=>[i,e.type==='radio'||e.type==='checkbox'?e.checked:e.value]))))}catch{}}
-inputs.forEach(e=>e.addEventListener('input',update));update();document.querySelector('#copy').onclick=async()=>{update();try{await navigator.clipboard.writeText(text());document.querySelector('#status').textContent='Copied.'}catch{document.querySelector('#result').select();document.querySelector('#status').textContent='Select and copy the text below.'}};document.addEventListener('click',async e=>{const b=e.target.closest(".permalink");if(!b)return;const url=new URL(location.href);url.hash=b.dataset.section;try{await navigator.clipboard.writeText(url.href);b.textContent='Copied'}catch{location.hash=b.dataset.section}});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Private fork name in Patuh</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2.3rem/1.1 Georgia,
+          serif;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-top: 2rem;
+      }
+      a {
+        color: #176b60;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        padding: 12px 18px;
+        background: #fff8e8;
+      }
+      .choice {
+        display: flex;
+        gap: 12px;
+        font-weight: 700;
+        align-items: start;
+      }
+      .choice input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+      .big {
+        font-family: Georgia, serif;
+        font-size: 1.5rem;
+      }
+      button {
+        font: inherit;
+        padding: 10px 14px;
+        border: 1px solid #176b60;
+        border-radius: 8px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+      }
+      textarea {
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        min-height: 130px;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #596967;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../../">Kaji</a> / Patuh review</nav>
+    <p class="tag">DESIGN REVIEW · NOTHING CHANGED YET</p>
+    <h1>Keeping a private fork's upstream name out of Patuh</h1>
+    <p>
+      Patuh is public. Its new fork-name check (a fork must not share its upstream's repo name)
+      needs to know each fork's upstream name. For public forks it asks GitHub. The private fork
+      cannot be read that way from the public listing, so today its upstream name is written into
+      the public registry file and into one test. This page is about getting that name out of the
+      current files while the check stays fail-closed (an unreadable upstream is a failure, never a
+      skip). Nothing in Patuh changes until your review comes back.
+    </p>
+    <div class="note">
+      <b>Where the name is now.</b> One registry line and one test assertion, both added today. It
+      is not in the published report page, the README or the conventions file. It also remains in
+      older public commits (diffs, and two commit messages); that is the second question below.
+    </div>
+    <h2 id="approach">
+      1. How the check learns the private fork's upstream<button
+        class="permalink"
+        data-section="approach"
+        aria-label="Copy link to approach"
+      >
+        #
+      </button>
+    </h2>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="approach" value="A" />A. Read it live from GitHub at run time
+        <span class="tag">RECOMMENDED</span></label
+      >
+      <p>
+        <b>How:</b> for a registered private fork, the audit asks GitHub for the fork's parent using
+        the repo secret it already uses for private reads, and compares names. The name is never
+        stored in Patuh.
+      </p>
+      <p>
+        <b>Limits:</b> works only if that secret can read the private fork. If it cannot, the check
+        fails (still fail-closed) until the secret is fixed. The weekly run needs the secret; a
+        local run without it fails for that fork.
+      </p>
+      <p>
+        <b>Needs from you:</b> nothing if the secret already covers the fork; otherwise a token with
+        read access to that one repo, added through a secure link (never in chat). I would check
+        this first and tell you.
+      </p>
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="approach" value="B" />B. Pin a hash of the name</label
+      >
+      <p>
+        <b>How:</b> store a one-way hash of the lowercase upstream name in the registry; the check
+        hashes the fork's own name and requires it to be different.
+      </p>
+      <p>
+        <b>Limits:</b> hides the name only casually. It is one short word, so anyone can guess
+        candidates and match the hash. It also cannot notice if the upstream is later renamed or
+        replaced. Works offline with no token.
+      </p>
+      <p><b>Needs from you:</b> nothing.</p>
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="approach" value="C" />C. Keep the name in an Actions
+        secret</label
+      >
+      <p>
+        <b>How:</b> the name lives in a repository secret that only the audit reads. Nothing in the
+        files.
+      </p>
+      <p>
+        <b>Limits:</b> a secret nobody can see again is easy to lose or let go stale; the check
+        fails if it is missing, which is correct but noisy. Local runs fail for that fork.
+      </p>
+      <p>
+        <b>Needs from you:</b> create the secret in the repo settings (or send the name through a
+        secure vault link).
+      </p>
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="approach" value="D" />D. Treat private forks as "unverified" (not
+        a pass, not a fail) <span class="tag">NOT RECOMMENDED</span></label
+      >
+      <p><b>How:</b> private forks show REVIEW and the name check skips them.</p>
+      <p>
+        <b>Limits:</b> hides everything, but it is not fail-closed, which breaks the rule you set
+        for Patuh. A private fork could share its upstream's name and the audit would stay green.
+      </p>
+      <p><b>Needs from you:</b> an explicit exception to the fail-closed rule.</p>
+    </section>
+    <h2 id="history">
+      2. Older public history<button
+        class="permalink"
+        data-section="history"
+        aria-label="Copy link to history"
+      >
+        #
+      </button>
+    </h2>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="history" value="leave" />Leave public history as it is
+        <span class="tag">RECOMMENDED</span></label
+      >
+      <p>
+        Today's fix removes the name from the current files. Older commits stay readable if someone
+        digs through the history. Nothing is rewritten, so every existing link, commit id and pin
+        stays valid.
+      </p>
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="history" value="rewrite" />Rewrite Patuh's public history to
+        remove it</label
+      >
+      <p>
+        Removes the name from old commits and two commit messages. Changes every commit id after the
+        first affected one, so release-gate pins that use a full commit id would break and need
+        updating, and anyone with a clone would have to re-clone. Copies already fetched or cached
+        elsewhere are not erased. You approve history rewrites case by case, so this needs a clear
+        yes.
+      </p>
+    </section>
+    <h2 id="review">
+      3. Return your review<button
+        class="permalink"
+        data-section="review"
+        aria-label="Copy link to review"
+      >
+        #
+      </button>
+    </h2>
+    <label for="notes">Adjustments or your own idea</label
+    ><textarea id="notes" placeholder="Optional notes, or write your own candidate here"></textarea>
+    <p><button id="copy">Copy my review as text</button> <span id="status" role="status"></span></p>
+    <textarea id="result" readonly aria-label="Review text ready to copy"></textarea>
+    <p class="muted">
+      Selections stay in this browser. Nothing is sent. Paste the review into your conversation when
+      ready. A choice covers only these two decisions; Patuh changes after the pick.
+    </p>
+    <footer>
+      AI-written design review, 30 Nov 2026. Based on the Patuh repo at commit c034353, checked 30
+      Nov 2026.
+      <a href="https://github.com/irvan-putra/kaji/blob/main/docs/human-review-pages.md"
+        >Review-page method</a
+      >
+    </footer>
+    <script>
+      const inputs = [...document.querySelectorAll("input,#notes")];
+      try {
+        const saved = JSON.parse(localStorage.getItem("patuh-private-fork-review-v1") || "{}");
+        inputs.forEach((e, i) => {
+          if (e.type === "radio" || e.type === "checkbox") e.checked = saved[i] === true;
+          else e.value = saved[i] || "";
+        });
+      } catch {}
+      function pick(n) {
+        const s = document.querySelector("input[name=" + n + "]:checked");
+        return s ? s.value : "Not selected";
+      }
+      function text() {
+        return (
+          "Patuh private fork review\nApproach: " +
+          pick("approach") +
+          "\nHistory: " +
+          pick("history") +
+          "\nNotes: " +
+          (document.querySelector("#notes").value || "None") +
+          "\nScope: decision only; nothing changes until this comes back."
+        );
+      }
+      function update() {
+        document.querySelector("#result").value = text();
+        try {
+          localStorage.setItem(
+            "patuh-private-fork-review-v1",
+            JSON.stringify(
+              Object.fromEntries(
+                inputs.map((e, i) => [
+                  i,
+                  e.type === "radio" || e.type === "checkbox" ? e.checked : e.value,
+                ]),
+              ),
+            ),
+          );
+        } catch {}
+      }
+      inputs.forEach((e) => e.addEventListener("input", update));
+      update();
+      document.querySelector("#copy").onclick = async () => {
+        update();
+        try {
+          await navigator.clipboard.writeText(text());
+          document.querySelector("#status").textContent = "Copied.";
+        } catch {
+          document.querySelector("#result").select();
+          document.querySelector("#status").textContent = "Select and copy the text below.";
+        }
+      };
+      document.addEventListener("click", async (e) => {
+        const b = e.target.closest(".permalink");
+        if (!b) return;
+        const url = new URL(location.href);
+        url.hash = b.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url.href);
+          b.textContent = "Copied";
+        } catch {
+          location.hash = b.dataset.section;
+        }
+      });
+    </script>
+  </body>
+</html>

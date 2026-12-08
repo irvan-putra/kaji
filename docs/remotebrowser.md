@@ -1,13 +1,15 @@
 # Remote Browser
 
-Checked21November2026 against source commit b872ef227d815be4ff9e93c7a0e72335fbfbcbb7. Public generic explainer only, no install/runtime test/account activity.
+Checked21November2026 against source commit b872ef227d815be4ff9e93c7a0e72335fbfbcbb7. Public generic
+explainer only, no install/runtime test/account activity.
 
 ## Important distinctions
 
 - Browser fleet versus automation client/model.
 - Dedicated VM design is documented, not audited here; no negligible-overhead guarantee repeated.
 - Local Docker socket quick start is not a production deployment recipe.
-- Harness forwards page/task content to configured model; script verification is explicitly not sandboxing.
+- Harness forwards page/task content to configured model; script verification is explicitly not
+  sandboxing.
 - Production PostgreSQL requirement versus source-development PGlite fallback.
 - VM defaults are2vCPU/4G per browser, not total-host sizing.
 - AGPL network clause is conditional on modified program; no blanket legal conclusion.

@@ -1,137 +1,1031 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free hosting and storage: what the vendor pages say</title><style>*{box-sizing:border-box}body{overflow-wrap:anywhere;margin:0;background:#f4f1eb;color:#202b29;font:17px/1.65 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:44px 32px 100px}nav{font-size:14px;margin-bottom:35px}a{color:#156c60;overflow-wrap:anywhere}h1{font:600 clamp(32px,5vw,56px)/1.12 Georgia,serif;max-width:900px;margin:0 0 30px}h2{font:500 30px/1.25 Georgia,serif;margin:65px 0 25px}p{max-width:950px}table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px;background:#fffdf8}th,td{overflow-wrap:anywhere;min-width:0;text-align:left;vertical-align:top;padding:18px;border-bottom:1px solid #d9dfda}th{background:#dfece6;font-size:13px;text-transform:uppercase;letter-spacing:.04em}ul{padding-left:24px}li{margin:8px 0}footer{border-top:1px solid #bbc8c0;margin-top:50px;padding-top:20px;font-size:14px}@media(max-width:650px){main{padding:26px 18px 70px}body{font-size:16px}h2{font-size:28px;margin-top:48px}table,tbody,tr,td{display:block;width:100%!important}thead{display:none}table{background:transparent}tr{background:#fffdf8;border:1px solid #d9dfda;border-radius:12px;margin:0 0 18px;padding:8px 16px}td{border:0;padding:10px 0;font-size:15px}td:before{content:attr(data-label);display:block;color:#597269;font:600 11px/1.5 system-ui;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}td:first-child{font-size:21px}}code{font-size:.9em}h3{font-size:21px;margin-top:36px}.callout{padding:22px;background:#e1ece6;border-radius:14px}h2 .permalink{margin-left:.55rem;padding:0 .4rem;border:1px solid transparent;border-radius:5px;background:none;color:#7d877f;font:inherit;font-size:.9rem;line-height:1.4;cursor:pointer;vertical-align:middle}h2 .permalink:hover,h2 .permalink:focus-visible{border-color:#156c60;color:#156c60}</style><main><nav><a href="../">Kaji</a> / Research &middot; 8 Dec 2026</nav>
-<h1>Free hosting and storage: what the vendor pages say</h1>
-<p>One home for the free-tier and price facts that were researched separately for <a href="https://github.com/irvan-putra/tindak">tindak</a>, <a href="https://github.com/irvan-putra/tampung">tampung</a> and <a href="https://github.com/irvan-putra/denyut">denyut</a>. Each project keeps only its own decision in its repo and links here.</p>
-<div class="callout"><b>Dated snapshots, nothing run.</b> Vendor pages were read 16-18 Nov 2026 and each section keeps its date. Free tiers, limits and prices change without notice. Nothing was signed up for, deployed or tested, and no accounts were created.</div>
-<h2 id="always-on-vms">Always-on VMs and bot hosting<button class="permalink" type="button" data-section="always-on-vms" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Read 16 Nov 2026. The assumed profile was a small long-running chat bot (IMAP out, SMTP 465/587, small persistent disk, no inbound traffic), about 22.5 MB idle memory in a one-off laptop test.</p>
-<table><thead><tr><th>Option</th><th>What the page said</th><th>Not checked</th></tr></thead><tbody>
-<tr><td data-label="Option">Altare Always Free (altare.gg)</td><td data-label="What the page said">Page read 8 Dec 2026. "Every team starts on the Always Free plan: 6 GB of memory, 150% CPU (one and a half cores) and 10 GB of disk, across up to 4 servers"; the pool is shared and split between servers however you like. Linux sandboxes (Ubuntu, Debian, Alpine) you SSH into, plus templates for web apps, APIs, bots and agents (Node.js, Bun, Python) and game servers (Minecraft, Rust, Garry&#x27;s Mod, TF2, CS:GO, ARK; TeamSpeak and Mumble for voice). "11 regions across three continents", all standard locations included. Free plan also lists 10 GB U3 object storage (5 buckets, no egress fees), 1 GB KV, 10 edge functions with 3M requests a month, Postgres/MySQL/Valkey/Queues, and free domains, DNS and cron. Extra resources are paid in "bolts" (250 bolts = $1, Stripe from $5, or earned by using the service); Altare Plus is $7.99 per team a month, Business $40.</td><td data-label="Not checked">Card requirement at signup, idle or reclaim policy, the named region list, real SSH performance. Email sending is not on the free plan (pricing table: "Email comes with Plus and Business"), so the page&#x27;s chat-bot profile (SMTP out) does not fit Always Free. What "earn bolts by using Altare" requires in practice, and whether a free server stays up without bolts</td></tr>
-<tr><td data-label="Option">Google Cloud free tier</td><td data-label="What the page said">"1 non-preemptible e2-micro VM instance per month" in us-west1, us-central1 or us-east1; "30 GB-months standard persistent disk"; the Free Tier has no end date but can change with 30 days' notice. Outbound TCP 587 and 465 are not restricted; port 25 to external destinations is blocked.</td><td data-label="Not checked">Billing-account and card requirements for the free VM, current egress limits in practice, disk persistence across restarts</td></tr>
-<tr><td data-label="Option">Oracle Cloud Always Free</td><td data-label="What the page said">Arm A1 "equivalent to 2 OCPUs and 12 GB of memory" for Always Free tenancies. Idle Always Free compute may be reclaimed over a 7-day window. "Out of host capacity" means a temporary lack of Always Free shapes.</td><td data-label="Not checked">Card requirement, outbound port rules, current utilization thresholds, whether a quiet bot counts as idle</td></tr>
-<tr><td data-label="Option">Render free web service</td><td data-label="What the page said">Spins down after 15 minutes without inbound traffic; ephemeral filesystem, no persistent disk.</td><td data-label="Not checked">Other Render plan types</td></tr>
-<tr><td data-label="Option">PythonAnywhere free account</td><td data-label="What the page said">Internet access goes through a proxy allowlist over HTTP; paid accounts have no such limit.</td><td data-label="Not checked">Whether any IMAP/SMTP host is on the allowlist</td></tr>
-<tr><td data-label="Option">Fly.io</td><td data-label="What the page said">"New organizations use Pay As You Go pricing." Fly stopped selling plans to new customers in October 2024.</td><td data-label="Not checked">Any specific price; free credit for new accounts</td></tr>
-<tr><td data-label="Option">Vercel</td><td data-label="What the page said">Outbound SMTP is allowed except port 25.</td><td data-label="Not checked">Always-on processes: not described on the page, none verified</td></tr>
-</tbody></table>
-<h2 id="cloudflare">Cloudflare free plan<button class="permalink" type="button" data-section="cloudflare" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Read 16 Nov 2026 from Cloudflare docs. Nothing deployed.</p>
-<ul>
-<li>Workers: 100,000 requests per day, 10 ms CPU per request or cron run, 128 MB memory, 5 Cron Triggers per account. CPU time excludes waiting on I/O, so a small CPU limit alone does not rule out services that mostly wait on the network.</li>
-<li>Outbound TCP from Workers through <code>connect()</code> with a STARTTLS option.</li>
-<li>Durable Objects have a Hibernation WebSocket API that lets an object sleep while clients stay connected; WebSocket message size limit 32 MiB.</li>
-<li>Containers list Free as N/A; they are included in the US$5/month Workers Paid plan.</li>
-<li>Whether a bot holding an outbound mail connection can be kept alive on a Durable Object under Free limits was not tested.</li>
-</ul>
-<h2 id="free-databases">Free databases<button class="permalink" type="button" data-section="free-databases" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Free allowances read 16 Nov 2026 from each provider's official pricing pages.</p>
-<table><thead><tr><th></th><th>Turso</th><th>Neon</th><th>Cloudflare D1</th><th>Firebase Firestore</th></tr></thead><tbody>
-<tr><td data-label="">Free allowance</td><td data-label="Turso">5 GB storage, 500M rows read and 10M rows written per month, 3 GB monthly syncs, 100 databases</td><td data-label="Neon">1 GB storage per project (20 GB total), 100 CU-hours per project per month, 5 GB transfer per project per month, up to 100 projects</td><td data-label="Cloudflare D1">5 GB storage total, 5M rows read and 100K rows written per day, 10 databases, plus 100K Worker requests per day</td><td data-label="Firebase Firestore">1 GiB storage, 50K reads and 20K writes per day, 10 GiB egress per month</td></tr>
-<tr><td data-label="">When idle</td><td data-label="Turso">Idle databases are just stored data</td><td data-label="Neon">Sleeps after 5 minutes, wakes on demand; cannot be disabled</td><td data-label="Cloudflare D1">Scales to zero; no pause</td><td data-label="Firebase Firestore">No pause</td></tr>
-<tr><td data-label="">Model</td><td data-label="Turso">SQLite (libSQL)</td><td data-label="Neon">Postgres</td><td data-label="Cloudflare D1">SQLite at the edge, behind Workers</td><td data-label="Firebase Firestore">Document NoSQL</td></tr>
-</tbody></table>
-<p>Cards: Turso's pricing page says "no credit card required" for the free plan; Firebase's Spark plan says "no payment method needed". Card requirements for Neon and Cloudflare were not rechecked.</p>
-<table><thead><tr><th></th><th>Supabase</th><th>MongoDB Atlas M0</th><th>Upstash Redis</th><th>Qdrant Cloud</th></tr></thead><tbody>
-<tr><td data-label="">Free allowance</td><td data-label="Supabase">500 MB database, 5 GB egress, 1 GB file storage, 2 active projects</td><td data-label="MongoDB Atlas M0">512 MB, shared RAM and vCPU, free forever</td><td data-label="Upstash Redis">250 MB, 500K commands per month, 10 GB bandwidth, 1 database</td><td data-label="Qdrant Cloud">1 GB RAM, 4 GB disk</td></tr>
-<tr><td data-label="">When idle</td><td data-label="Supabase">Paused after 1 week without activity</td><td data-label="MongoDB Atlas M0">No pause</td><td data-label="Upstash Redis">No pause</td><td data-label="Qdrant Cloud">Suspended after 1 week unused, deleted after 4 weeks</td></tr>
-<tr><td data-label="">Model</td><td data-label="Supabase">Postgres with auth and realtime</td><td data-label="MongoDB Atlas M0">Document NoSQL</td><td data-label="Upstash Redis">Redis cache and queue</td><td data-label="Qdrant Cloud">Vector search</td></tr>
-</tbody></table>
-<p>Qdrant explicitly states no credit card is needed for a free cluster.</p>
-<h2 id="github-as-storage">GitHub as storage<button class="permalink" type="button" data-section="github-as-storage" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Read 16 Nov 2026 from GitHub's own pages.</p>
-<ul>
-<li>GitHub blocks ordinary Git files larger than 100 MiB. Repositories should stay small: ideally under 1 GB, under 5 GB strongly recommended. A repository that excessively impacts GitHub's infrastructure can be asked to take corrective action.</li>
-<li>The Acceptable Use Policies cover excessive bandwidth: usage far above similar users can lead to throttled file hosting or a limited account.</li>
-<li>API rate limits: 5,000 requests per hour authenticated, 60 unauthenticated, and a secondary limit of about 500 content-generating requests per hour.</li>
-<li>Everything in a public repo is world-readable. Ciphertext protects content, not metadata: file names, sizes, commit times and history stay visible. Git never forgets: old ciphertext survives in history and forks even after deletion, and rotating a key only protects future commits. Writes need credentials; a token embedded in a public-source app would leak.</li>
-</ul>
-<p>Verdict from the research: workable as an encrypted backup and mirror for small files within policy; poor as a live database.</p>
-<h2 id="append-only-backups">Append-only backup routes<button class="permalink" type="button" data-section="append-only-backups" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Read 18 Nov 2026. Append-only means the backup-writing credential cannot erase or replace previous recovery data. It says nothing about the storage administrator, provider, account closure, a failed disk or a physical attacker. A phone holding both upload and server-admin credentials has defeated the separation. A malicious writer can also fill the space, upload garbage snapshots or falsify timestamps, so quotas, retained-byte counts and restore checks are part of the design.</p>
-<table><thead><tr><th>Option</th><th>What is free</th><th>Enforced against a compromised writer?</th><th>Admin/account limit</th></tr></thead><tbody>
-<tr><td data-label="Option">restic + rest-server <code>--append-only</code></td><td data-label="What is free">Open-source software on storage you already own</td><td data-label="Enforced?">Server rejects modification and deletion of existing backup content through that endpoint</td><td data-label="Admin/account limit">Server admin can still erase it; cleanup credentials must stay separate. Hardware, power and network are not free hosted storage</td></tr>
-<tr><td data-label="Option">Backblaze B2, narrow application key</td><td data-label="What is free">First 10 GB storage advertised always free; signup advertises no card</td><td data-label="Enforced?">Omit <code>deleteFiles</code>, restrict to one private bucket/prefix; old versions must remain discoverable. Add Object Lock for timed retention</td><td data-label="Admin/account limit">Master/account credentials are a separate threat</td></tr>
-<tr><td data-label="Option">B2 Object Lock, compliance mode</td><td data-label="What is free">Lock feature has no extra charge; storage still counts</td><td data-label="Enforced?">Provider rejects changes/deletion of retained versions before expiry; compliance mode cannot ordinarily be removed or shortened</td><td data-label="Admin/account limit">Backblaze's own FAQ says an excessively long mistaken lock may require closing the account; retention is per configured versions, not retroactive</td></tr>
-<tr><td data-label="Option">Borg 1.x <code>borg serve --append-only</code></td><td data-label="What is free">Open-source software</td><td data-label="Enforced?">Preserves low-level segment history against a restricted client</td><td data-label="Admin/account limit">Delete/prune can still change the visible archive set; later compaction can make deletions permanent</td></tr>
-<tr><td data-label="Option">Cloudflare R2 bucket locks</td><td data-label="What is free">10 GB-month Standard storage, 1M Class A and 10M Class B operations monthly</td><td data-label="Enforced?">Bucket policy blocks overwrite/delete while enabled, with writer-only credentials separated from bucket config</td><td data-label="Admin/account limit">An administrator with bucket-config access can remove the rules; R2 activation uses a subscription checkout with usage-based billing beyond allowances</td></tr>
-<tr><td data-label="Option">Oracle Object Storage retention rules</td><td data-label="What is free">Within the separate object-storage allowance</td><td data-label="Enforced?">A locked rule is irreversible after a 14-day lock delay; Oracle says not even tenancy admin or support can delete it, and duration can only increase</td><td data-label="Admin/account limit">Account suspension/closure remain separate threats; locked junk consumes the limited free quota</td></tr>
-</tbody></table>
-<p>B2 details verified 18 Nov 2026 on the current pricing pages: first 10 GB always free, then US$6.95/TB per 30 days billed on byte-hours; egress free up to 3x monthly average stored data, then US$0.01/GB; Class A/B/C API operations free, Class D US$0.004/10,000 after 2,500/day; the caps and alerts documentation says unlimited charges can accrue if no caps are set, and an email alert is not an immediate hard stop. Older help pages and third-party tutorials show different historical prices; use the current main price page.</p>
-<p>restic documents a subtle attack: a compromised client adds garbage snapshots and manipulates timestamps so a count-based retention policy later removes good snapshots. Its guidance prefers <code>--keep-within</code> for append-only cleanup, and even that only protects within the chosen window.</p>
-<h2 id="oracle-always-free">Oracle Always Free, in detail<button class="permalink" type="button" data-section="oracle-always-free" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Read 18 Nov 2026 from Oracle's own pages.</p>
-<table><thead><tr><th>Resource</th><th>Documented allowance</th></tr></thead><tbody>
-<tr><td data-label="Resource">AMD micro compute</td><td data-label="Documented allowance">Up to two VM.Standard.E2.1.Micro VMs, each 1 GB RAM and 1/8 OCPU baseline, burstable</td></tr>
-<tr><td data-label="Resource">Arm A1 compute</td><td data-label="Documented allowance">First 1,500 OCPU-hours and 9,000 GB-hours per month, described as 2 OCPUs and 12 GB RAM total for Always Free. Do not repeat older 4-OCPU/24-GB claims as current fact</td></tr>
-<tr><td data-label="Resource">Boot + block volumes</td><td data-label="Documented allowance">200 GB combined in the home region, plus five combined boot/block volume backups. The page inconsistently mentions 47 GB and 50 GB boot-volume minima; plan around 50 GB</td></tr>
-<tr><td data-label="Resource">Outbound data</td><td data-label="Documented allowance">10 TB per month</td></tr>
-<tr><td data-label="Resource">Object storage, post-trial Always-Free-only account</td><td data-label="Documented allowance">20 GB combined Standard/Infrequent/Archive and 50,000 API requests per month</td></tr>
-</tbody></table>
-<p>Why it should not be the only recovery copy:</p>
-<ul>
-<li><b>Idle compute can be reclaimed.</b> An Always Free instance is deemed idle when, over seven days, 95th-percentile CPU, network and (A1 only) memory utilization all stay below 20%. A quiet backup endpoint may meet the idle criteria precisely because it is efficient. Do not manufacture load to evade this.</li>
-<li><b>Account inactivity texts conflict.</b> The Free Tier FAQ says accounts idle 30 days or more may be treated as abandoned; a promotion-expiry page says free accounts remain active when used within the past 60 days. Treat 30 days as a conservative risk boundary.</li>
-<li><b>Capacity is not guaranteed.</b> Always Free compute must be in the home region, and out-of-host-capacity errors happen. One free account per person.</li>
-<li><b>The trial is not the free tier.</b> The US$300/30-day trial can fund resources that are reclaimed after the promotion; use only explicitly Always Free-eligible resources.</li>
-<li><b>Signup holds a card.</b> Card/contact identity verification can place temporary authorization holds; virtual, single-use, prepaid and PIN-only debit cards are excluded. Oracle says the account is not charged unless upgraded.</li>
-</ul>
-<h2 id="paid-examples">Paid price examples<button class="permalink" type="button" data-section="paid-examples" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Checked 16 Nov 2026, originally for a limited single-user assistant server. Exchange rates dated 13 Nov 2026: 1 EUR = Rp 20,163.71; 1 USD = Rp 18,245. Hosting only: phone, power, data plan, foreign-exchange fees, domain and Indonesian taxes excluded. Tax treatment unverified: Hetzner invoices non-EU countries without VAT, whether Indonesian VAT or self-assessment applies was not verified, and Biznet PPN inclusion is not verified.</p>
-<table><thead><tr><th>Option</th><th>Monthly estimate</th><th>Notes</th></tr></thead><tbody>
-<tr><td data-label="Option">Hetzner CX23 (2 vCPU, 4 GB, 40 GB NVMe, 20 TB traffic)</td><td data-label="Monthly estimate">about Rp 131,000</td><td data-label="Notes">EUR 5.99; worst case with IPv4 at EUR 0.50 is EUR 6.49. Optional backups 20% of server price</td></tr>
-<tr><td data-label="Option">Biznet NEO Lite MS 4.2, Jakarta (2 vCPU, 4 GB, 60 GB)</td><td data-label="Monthly estimate">Rp 139,000 or more</td><td data-label="Notes">List price. Extra disk Rp 1,650/GB/month, snapshots Rp 1,500/GB/month. Shared bandwidth, 600 Mbps international</td></tr>
-<tr><td data-label="Option">Hetzner CAX41 (16 Arm vCPU, 32 GB, 320 GB), for a small model</td><td data-label="Monthly estimate">Rp 837,000-847,000</td><td data-label="Notes">EUR 41.49 plus possible EUR 0.50 IPv4. Model sizing was a guess; speed not measured</td></tr>
-<tr><td data-label="Option">Hetzner GEX45 (24 GB GPU, 64 GB RAM, Helsinki)</td><td data-label="Monthly estimate">about Rp 4.32 million</td><td data-label="Notes">EUR 214/month including IPv4, one-time setup EUR 209. First month EUR 423; first 12 months EUR 2,777</td></tr>
-</tbody></table>
-<p>Hourly cloud GPUs are a surprise-bill risk: they charge by the hour including idle time. For scale, RunPod listed an RTX 4090 at US$0.34-0.89/hour, so a month left on is about Rp 4.5-11.9 million. RunPod describes a 24 GB card as suited to models up to roughly 13 billion parameters, but the real limit depends on quantization and context length.</p>
-<p><img src="hosting-costs-2026-11-16.png" alt="Hosting-cost comparison chart in Rupiah millions, checked 16 November 2026" style="max-width:800px;width:100%;border-radius:12px;margin:20px 0"></p><p style="font-size:14px;color:#597269">Dated 16 Nov 2026 hosting-only estimate. Rp millions; Indonesian tax and card fees are excluded, as are existing phone, power and data costs. Priced for a limited single-user assistant setup. Prices need rechecking before any decision.</p>
-<h2 id="intro-offers">Big-cloud introductory offers<button class="permalink" type="button" data-section="intro-offers" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Read 16 Nov 2026.</p>
-<ul>
-<li>Google Cloud: US$300 credit for new customers, then always-free monthly amounts.</li>
-<li>Microsoft Azure: US$200 credit for 30 days, free monthly amounts of 20+ services for 12 months, and 65+ always-free services.</li>
-<li>AWS: new accounts get US$100 in credits plus up to US$100 more earned by exploring services; the free plan closes on its own 6 months after opening or when credits run out. The old 12-month free tier no longer applies to new accounts.</li>
-</ul>
-<h2 id="unverified">Unverified and not checked<button class="permalink" type="button" data-section="unverified" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<ul>
-<li>No candidate was tested end to end: ports, disk persistence, billing and signup requirements were not all checked for any one option.</li>
-<li>Card and identity requirements were read from pages, not tried, except where a page states "no credit card required".</li>
-<li>All prices and limits are dated snapshots; re-read the vendor page before relying on one.</li>
-</ul>
-<h2 id="sources">Sources<button class="permalink" type="button" data-section="sources" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<ul>
-<li>Altare: <a href="https://altare.gg/">homepage</a> &middot; <a href="https://altare.gg/pricing">pricing</a> (read 8 Dec 2026)</li>
-<li>Google Cloud: <a href="https://docs.cloud.google.com/free/docs/free-cloud-features">free cloud features</a> &middot; <a href="https://docs.cloud.google.com/compute/docs/tutorials/sending-mail">sending mail</a> &middot; <a href="https://cloud.google.com/free">free tier</a></li>
-<li>Oracle: <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Always Free resources</a> &middot; <a href="https://www.oracle.com/cloud/free/">Free Tier FAQ</a> &middot; <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm">OCI Free Tier</a> &middot; <a href="https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-What_Happens_When_the_Promotion_Expires.htm">promotion expiry</a> &middot; <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm">instance termination</a> &middot; <a href="https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingretentionrules.htm">Object Storage retention</a> &middot; <a href="https://docs.oracle.com/en/learn/cloud_free_tier/">signup tutorial</a></li>
-<li>Cloudflare: <a href="https://developers.cloudflare.com/workers/platform/limits/">Workers limits</a> &middot; <a href="https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/">TCP sockets</a> &middot; <a href="https://developers.cloudflare.com/durable-objects/best-practices/websockets/">Durable Objects WebSockets</a> &middot; <a href="https://developers.cloudflare.com/durable-objects/platform/limits/">DO limits</a> &middot; <a href="https://developers.cloudflare.com/containers/platform/pricing/">Containers pricing</a> &middot; <a href="https://developers.cloudflare.com/d1/platform/pricing/">D1 pricing</a> &middot; <a href="https://developers.cloudflare.com/r2/buckets/bucket-locks/">R2 bucket locks</a> &middot; <a href="https://developers.cloudflare.com/r2/pricing/">R2 pricing</a> &middot; <a href="https://developers.cloudflare.com/r2/get-started/">R2 get started</a></li>
-<li>Databases: <a href="https://turso.tech/pricing">Turso</a> &middot; <a href="https://neon.com/faqs/free-plan-limits-and-quotas">Neon</a> &middot; <a href="https://firebase.google.com/pricing">Firebase</a> &middot; <a href="https://supabase.com/pricing">Supabase</a> &middot; <a href="https://www.mongodb.com/pricing">MongoDB Atlas</a> &middot; <a href="https://upstash.com/pricing/redis">Upstash</a> &middot; <a href="https://qdrant.tech/documentation/cloud/create-cluster/">Qdrant</a></li>
-<li>GitHub: <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">large files</a> &middot; <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">acceptable use</a> &middot; <a href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api">API rate limits</a></li>
-<li>Backblaze: <a href="https://www.backblaze.com/cloud-storage/pricing">pricing</a> &middot; <a href="https://www.backblaze.com/cloud-storage">service page</a> &middot; <a href="https://www.backblaze.com/docs/cloud-storage-data-caps-and-alerts">caps and alerts</a> &middot; <a href="https://www.backblaze.com/docs/cloud-storage-create-and-manage-caps-and-alerts">manage caps</a> &middot; <a href="https://www.backblaze.com/docs/cloud-storage-application-keys">application keys</a> &middot; <a href="https://www.backblaze.com/docs/en/cloud-storage-object-lock">Object Lock</a> &middot; <a href="https://www.backblaze.com/docs/cloud-storage-delete-or-cancel-a-backblaze-b2-account">cancel B2</a> &middot; <a href="https://www.backblaze.com/apidocs/b2-upload-file">upload API</a> &middot; <a href="https://www.backblaze.com/apidocs/b2-create-key">create-key</a> &middot; <a href="https://www.backblaze.com/apidocs/b2-hide-file">hide-file</a></li>
-<li>restic: <a href="https://github.com/restic/rest-server">rest-server</a> &middot; <a href="https://restic.readthedocs.io/en/stable/060_forget.html">append-only security</a> &middot; <a href="https://github.com/restic/rest-server/releases">releases</a></li>
-<li>Borg: <a href="https://borgbackup.readthedocs.io/en/stable/usage/serve.html">serve flags</a> &middot; <a href="https://borgbackup.readthedocs.io/en/stable/usage/notes.html">append-only notes</a></li>
-<li>Others: <a href="https://render.com/docs/free">Render free</a> &middot; <a href="https://help.pythonanywhere.com/pages/403ForbiddenError/">PythonAnywhere allowlist</a> &middot; <a href="https://fly.io/docs/about/pricing/">Fly.io pricing</a> &middot; <a href="https://docs.fly.io/about/discontinued-plans">Fly.io discontinued plans</a> &middot; <a href="https://vercel.com/kb/guide/serverless-functions-and-smtp">Vercel SMTP</a> &middot; <a href="https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account">Azure free account</a> &middot; <a href="https://aws.amazon.com/free/">AWS Free Tier</a></li>
-<li>Paid examples: <a href="https://www.hetzner.com/cloud/cost-optimized/">Hetzner cost-optimized</a> &middot; <a href="https://docs.hetzner.com/cloud/billing/faq/">Hetzner billing FAQ</a> &middot; <a href="https://www.hetzner.com/dedicated-rootserver/matrix-gpu/">Hetzner GEX45</a> &middot; <a href="https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/value-added-tax/">Hetzner VAT</a> &middot; <a href="https://kb.biznetgio.com/id_ID/getting-started/getting-started-neo-lite-dan-neo-lite-pro">Biznet NEO Lite</a> &middot; <a href="https://www.biznetgio.com/pricelist">Biznet Gio pricelist</a> &middot; <a href="https://www.runpod.io/gpu-models/rtx-4090">RunPod RTX 4090</a> &middot; <a href="https://pajak.go.id/en/digitaltax">Indonesian digital tax</a> &middot; <a href="https://api.frankfurter.dev/v1/latest?base=EUR&symbols=IDR">exchange rates 13 Nov 2026</a></li>
-</ul>
-<h2 id="project-notes">Project notes that fed this page<button class="permalink" type="button" data-section="project-notes" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Each project keeps its own decision in its repo:</p>
-<ul>
-<li>tindak: <a href="https://github.com/irvan-putra/tindak/blob/main/docs/research/free-hosting-for-an-always-on-chat-bot.md">free hosting for an always-on chat bot</a> &middot; <a href="https://github.com/irvan-putra/tindak/blob/main/docs/research/free-storage-options.md">free storage options</a> &middot; <a href="https://github.com/irvan-putra/tindak/blob/main/docs/research/cloudflare-free-plan-long-lived-bot.md">Cloudflare free plan</a> &middot; <a href="https://github.com/irvan-putra/tindak/blob/main/docs/research/github-storage-limits.md">GitHub storage limits</a></li>
-<li>tampung: <a href="https://github.com/irvan-putra/tampung/blob/main/research/gratis-append-only-backups.md">gratis append-only backup options</a> &middot; <a href="https://github.com/irvan-putra/tampung/blob/main/research/oracle-always-free-backup.md">Oracle Always Free suitability</a></li>
-<li>denyut: <a href="https://github.com/irvan-putra/denyut/blob/main/docs/research/hosting-cost-estimate.md">hosting cost estimate</a></li>
-</ul>
-<footer><a href="../">Kaji</a> &middot; Vendor pages read 16-18 Nov 2026; consolidated 8 Dec 2026. Dated snapshots, not quotes. Nothing deployed.</footer></main><p class="ai-disclosure" style="font:12px/1.5 system-ui,sans-serif;text-align:center;padding:12px 16px;margin:20px auto;max-width:70ch">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
-<script>
-document.addEventListener("click", async (event) => {
-  const button = event.target.closest(".permalink");
-  if (!button) return;
-  const original = button.textContent;
-  const url = location.origin + location.pathname + "#" + button.dataset.section;
-  try {
-    await navigator.clipboard.writeText(url);
-    button.textContent = "Copied";
-  } catch {
-    button.textContent = "Copy failed";
-  }
-  window.setTimeout(() => { button.textContent = original; }, 1600);
-});
-</script>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Free hosting and storage: what the vendor pages say</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      overflow-wrap: anywhere;
+      margin: 0;
+      background: #f4f1eb;
+      color: #202b29;
+      font:
+        17px/1.65 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 44px 32px 100px;
+    }
+    nav {
+      font-size: 14px;
+      margin-bottom: 35px;
+    }
+    a {
+      color: #156c60;
+      overflow-wrap: anywhere;
+    }
+    h1 {
+      font:
+        600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+        serif;
+      max-width: 900px;
+      margin: 0 0 30px;
+    }
+    h2 {
+      font:
+        500 30px/1.25 Georgia,
+        serif;
+      margin: 65px 0 25px;
+    }
+    p {
+      max-width: 950px;
+    }
+    table {
+      table-layout: fixed;
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 15px;
+      background: #fffdf8;
+    }
+    th,
+    td {
+      overflow-wrap: anywhere;
+      min-width: 0;
+      text-align: left;
+      vertical-align: top;
+      padding: 18px;
+      border-bottom: 1px solid #d9dfda;
+    }
+    th {
+      background: #dfece6;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    ul {
+      padding-left: 24px;
+    }
+    li {
+      margin: 8px 0;
+    }
+    footer {
+      border-top: 1px solid #bbc8c0;
+      margin-top: 50px;
+      padding-top: 20px;
+      font-size: 14px;
+    }
+    @media (max-width: 650px) {
+      main {
+        padding: 26px 18px 70px;
+      }
+      body {
+        font-size: 16px;
+      }
+      h2 {
+        font-size: 28px;
+        margin-top: 48px;
+      }
+      table,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100% !important;
+      }
+      thead {
+        display: none;
+      }
+      table {
+        background: transparent;
+      }
+      tr {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        margin: 0 0 18px;
+        padding: 8px 16px;
+      }
+      td {
+        border: 0;
+        padding: 10px 0;
+        font-size: 15px;
+      }
+      td:before {
+        content: attr(data-label);
+        display: block;
+        color: #597269;
+        font: 600 11px/1.5 system-ui;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+      }
+      td:first-child {
+        font-size: 21px;
+      }
+    }
+    code {
+      font-size: 0.9em;
+    }
+    h3 {
+      font-size: 21px;
+      margin-top: 36px;
+    }
+    .callout {
+      padding: 22px;
+      background: #e1ece6;
+      border-radius: 14px;
+    }
+    h2 .permalink {
+      margin-left: 0.55rem;
+      padding: 0 0.4rem;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      background: none;
+      color: #7d877f;
+      font: inherit;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    h2 .permalink:hover,
+    h2 .permalink:focus-visible {
+      border-color: #156c60;
+      color: #156c60;
+    }
+  </style>
+  <main>
+    <nav><a href="../">Kaji</a> / Research &middot; 8 Dec 2026</nav>
+    <h1>Free hosting and storage: what the vendor pages say</h1>
+    <p>
+      One home for the free-tier and price facts that were researched separately for
+      <a href="https://github.com/irvan-putra/tindak">tindak</a>,
+      <a href="https://github.com/irvan-putra/tampung">tampung</a> and
+      <a href="https://github.com/irvan-putra/denyut">denyut</a>. Each project keeps only its own
+      decision in its repo and links here.
+    </p>
+    <div class="callout">
+      <b>Dated snapshots, nothing run.</b> Vendor pages were read 16-18 Nov 2026 and each section
+      keeps its date. Free tiers, limits and prices change without notice. Nothing was signed up
+      for, deployed or tested, and no accounts were created.
+    </div>
+    <h2 id="always-on-vms">
+      Always-on VMs and bot hosting<button
+        class="permalink"
+        type="button"
+        data-section="always-on-vms"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Read 16 Nov 2026. The assumed profile was a small long-running chat bot (IMAP out, SMTP
+      465/587, small persistent disk, no inbound traffic), about 22.5 MB idle memory in a one-off
+      laptop test.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Option</th>
+          <th>What the page said</th>
+          <th>Not checked</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Option">Altare Always Free (altare.gg)</td>
+          <td data-label="What the page said">
+            Page read 8 Dec 2026. "Every team starts on the Always Free plan: 6 GB of memory, 150%
+            CPU (one and a half cores) and 10 GB of disk, across up to 4 servers"; the pool is
+            shared and split between servers however you like. Linux sandboxes (Ubuntu, Debian,
+            Alpine) you SSH into, plus templates for web apps, APIs, bots and agents (Node.js, Bun,
+            Python) and game servers (Minecraft, Rust, Garry&#x27;s Mod, TF2, CS:GO, ARK; TeamSpeak
+            and Mumble for voice). "11 regions across three continents", all standard locations
+            included. Free plan also lists 10 GB U3 object storage (5 buckets, no egress fees), 1 GB
+            KV, 10 edge functions with 3M requests a month, Postgres/MySQL/Valkey/Queues, and free
+            domains, DNS and cron. Extra resources are paid in "bolts" (250 bolts = $1, Stripe from
+            $5, or earned by using the service); Altare Plus is $7.99 per team a month, Business
+            $40.
+          </td>
+          <td data-label="Not checked">
+            Card requirement at signup, idle or reclaim policy, the named region list, real SSH
+            performance. Email sending is not on the free plan (pricing table: "Email comes with
+            Plus and Business"), so the page&#x27;s chat-bot profile (SMTP out) does not fit Always
+            Free. What "earn bolts by using Altare" requires in practice, and whether a free server
+            stays up without bolts
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Option">Google Cloud free tier</td>
+          <td data-label="What the page said">
+            "1 non-preemptible e2-micro VM instance per month" in us-west1, us-central1 or us-east1;
+            "30 GB-months standard persistent disk"; the Free Tier has no end date but can change
+            with 30 days' notice. Outbound TCP 587 and 465 are not restricted; port 25 to external
+            destinations is blocked.
+          </td>
+          <td data-label="Not checked">
+            Billing-account and card requirements for the free VM, current egress limits in
+            practice, disk persistence across restarts
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Option">Oracle Cloud Always Free</td>
+          <td data-label="What the page said">
+            Arm A1 "equivalent to 2 OCPUs and 12 GB of memory" for Always Free tenancies. Idle
+            Always Free compute may be reclaimed over a 7-day window. "Out of host capacity" means a
+            temporary lack of Always Free shapes.
+          </td>
+          <td data-label="Not checked">
+            Card requirement, outbound port rules, current utilization thresholds, whether a quiet
+            bot counts as idle
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Option">Render free web service</td>
+          <td data-label="What the page said">
+            Spins down after 15 minutes without inbound traffic; ephemeral filesystem, no persistent
+            disk.
+          </td>
+          <td data-label="Not checked">Other Render plan types</td>
+        </tr>
+        <tr>
+          <td data-label="Option">PythonAnywhere free account</td>
+          <td data-label="What the page said">
+            Internet access goes through a proxy allowlist over HTTP; paid accounts have no such
+            limit.
+          </td>
+          <td data-label="Not checked">Whether any IMAP/SMTP host is on the allowlist</td>
+        </tr>
+        <tr>
+          <td data-label="Option">Fly.io</td>
+          <td data-label="What the page said">
+            "New organizations use Pay As You Go pricing." Fly stopped selling plans to new
+            customers in October 2024.
+          </td>
+          <td data-label="Not checked">Any specific price; free credit for new accounts</td>
+        </tr>
+        <tr>
+          <td data-label="Option">Vercel</td>
+          <td data-label="What the page said">Outbound SMTP is allowed except port 25.</td>
+          <td data-label="Not checked">
+            Always-on processes: not described on the page, none verified
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="cloudflare">
+      Cloudflare free plan<button
+        class="permalink"
+        type="button"
+        data-section="cloudflare"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>Read 16 Nov 2026 from Cloudflare docs. Nothing deployed.</p>
+    <ul>
+      <li>
+        Workers: 100,000 requests per day, 10 ms CPU per request or cron run, 128 MB memory, 5 Cron
+        Triggers per account. CPU time excludes waiting on I/O, so a small CPU limit alone does not
+        rule out services that mostly wait on the network.
+      </li>
+      <li>Outbound TCP from Workers through <code>connect()</code> with a STARTTLS option.</li>
+      <li>
+        Durable Objects have a Hibernation WebSocket API that lets an object sleep while clients
+        stay connected; WebSocket message size limit 32 MiB.
+      </li>
+      <li>Containers list Free as N/A; they are included in the US$5/month Workers Paid plan.</li>
+      <li>
+        Whether a bot holding an outbound mail connection can be kept alive on a Durable Object
+        under Free limits was not tested.
+      </li>
+    </ul>
+    <h2 id="free-databases">
+      Free databases<button
+        class="permalink"
+        type="button"
+        data-section="free-databases"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>Free allowances read 16 Nov 2026 from each provider's official pricing pages.</p>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Turso</th>
+          <th>Neon</th>
+          <th>Cloudflare D1</th>
+          <th>Firebase Firestore</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="">Free allowance</td>
+          <td data-label="Turso">
+            5 GB storage, 500M rows read and 10M rows written per month, 3 GB monthly syncs, 100
+            databases
+          </td>
+          <td data-label="Neon">
+            1 GB storage per project (20 GB total), 100 CU-hours per project per month, 5 GB
+            transfer per project per month, up to 100 projects
+          </td>
+          <td data-label="Cloudflare D1">
+            5 GB storage total, 5M rows read and 100K rows written per day, 10 databases, plus 100K
+            Worker requests per day
+          </td>
+          <td data-label="Firebase Firestore">
+            1 GiB storage, 50K reads and 20K writes per day, 10 GiB egress per month
+          </td>
+        </tr>
+        <tr>
+          <td data-label="">When idle</td>
+          <td data-label="Turso">Idle databases are just stored data</td>
+          <td data-label="Neon">Sleeps after 5 minutes, wakes on demand; cannot be disabled</td>
+          <td data-label="Cloudflare D1">Scales to zero; no pause</td>
+          <td data-label="Firebase Firestore">No pause</td>
+        </tr>
+        <tr>
+          <td data-label="">Model</td>
+          <td data-label="Turso">SQLite (libSQL)</td>
+          <td data-label="Neon">Postgres</td>
+          <td data-label="Cloudflare D1">SQLite at the edge, behind Workers</td>
+          <td data-label="Firebase Firestore">Document NoSQL</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Cards: Turso's pricing page says "no credit card required" for the free plan; Firebase's Spark
+      plan says "no payment method needed". Card requirements for Neon and Cloudflare were not
+      rechecked.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Supabase</th>
+          <th>MongoDB Atlas M0</th>
+          <th>Upstash Redis</th>
+          <th>Qdrant Cloud</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="">Free allowance</td>
+          <td data-label="Supabase">
+            500 MB database, 5 GB egress, 1 GB file storage, 2 active projects
+          </td>
+          <td data-label="MongoDB Atlas M0">512 MB, shared RAM and vCPU, free forever</td>
+          <td data-label="Upstash Redis">
+            250 MB, 500K commands per month, 10 GB bandwidth, 1 database
+          </td>
+          <td data-label="Qdrant Cloud">1 GB RAM, 4 GB disk</td>
+        </tr>
+        <tr>
+          <td data-label="">When idle</td>
+          <td data-label="Supabase">Paused after 1 week without activity</td>
+          <td data-label="MongoDB Atlas M0">No pause</td>
+          <td data-label="Upstash Redis">No pause</td>
+          <td data-label="Qdrant Cloud">Suspended after 1 week unused, deleted after 4 weeks</td>
+        </tr>
+        <tr>
+          <td data-label="">Model</td>
+          <td data-label="Supabase">Postgres with auth and realtime</td>
+          <td data-label="MongoDB Atlas M0">Document NoSQL</td>
+          <td data-label="Upstash Redis">Redis cache and queue</td>
+          <td data-label="Qdrant Cloud">Vector search</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Qdrant explicitly states no credit card is needed for a free cluster.</p>
+    <h2 id="github-as-storage">
+      GitHub as storage<button
+        class="permalink"
+        type="button"
+        data-section="github-as-storage"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>Read 16 Nov 2026 from GitHub's own pages.</p>
+    <ul>
+      <li>
+        GitHub blocks ordinary Git files larger than 100 MiB. Repositories should stay small:
+        ideally under 1 GB, under 5 GB strongly recommended. A repository that excessively impacts
+        GitHub's infrastructure can be asked to take corrective action.
+      </li>
+      <li>
+        The Acceptable Use Policies cover excessive bandwidth: usage far above similar users can
+        lead to throttled file hosting or a limited account.
+      </li>
+      <li>
+        API rate limits: 5,000 requests per hour authenticated, 60 unauthenticated, and a secondary
+        limit of about 500 content-generating requests per hour.
+      </li>
+      <li>
+        Everything in a public repo is world-readable. Ciphertext protects content, not metadata:
+        file names, sizes, commit times and history stay visible. Git never forgets: old ciphertext
+        survives in history and forks even after deletion, and rotating a key only protects future
+        commits. Writes need credentials; a token embedded in a public-source app would leak.
+      </li>
+    </ul>
+    <p>
+      Verdict from the research: workable as an encrypted backup and mirror for small files within
+      policy; poor as a live database.
+    </p>
+    <h2 id="append-only-backups">
+      Append-only backup routes<button
+        class="permalink"
+        type="button"
+        data-section="append-only-backups"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Read 18 Nov 2026. Append-only means the backup-writing credential cannot erase or replace
+      previous recovery data. It says nothing about the storage administrator, provider, account
+      closure, a failed disk or a physical attacker. A phone holding both upload and server-admin
+      credentials has defeated the separation. A malicious writer can also fill the space, upload
+      garbage snapshots or falsify timestamps, so quotas, retained-byte counts and restore checks
+      are part of the design.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Option</th>
+          <th>What is free</th>
+          <th>Enforced against a compromised writer?</th>
+          <th>Admin/account limit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Option">restic + rest-server <code>--append-only</code></td>
+          <td data-label="What is free">Open-source software on storage you already own</td>
+          <td data-label="Enforced?">
+            Server rejects modification and deletion of existing backup content through that
+            endpoint
+          </td>
+          <td data-label="Admin/account limit">
+            Server admin can still erase it; cleanup credentials must stay separate. Hardware, power
+            and network are not free hosted storage
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Option">Backblaze B2, narrow application key</td>
+          <td data-label="What is free">
+            First 10 GB storage advertised always free; signup advertises no card
+          </td>
+          <td data-label="Enforced?">
+            Omit <code>deleteFiles</code>, restrict to one private bucket/prefix; old versions must
+            remain discoverable. Add Object Lock for timed retention
+          </td>
+          <td data-label="Admin/account limit">Master/account credentials are a separate threat</td>
+        </tr>
+        <tr>
+          <td data-label="Option">B2 Object Lock, compliance mode</td>
+          <td data-label="What is free">Lock feature has no extra charge; storage still counts</td>
+          <td data-label="Enforced?">
+            Provider rejects changes/deletion of retained versions before expiry; compliance mode
+            cannot ordinarily be removed or shortened
+          </td>
+          <td data-label="Admin/account limit">
+            Backblaze's own FAQ says an excessively long mistaken lock may require closing the
+            account; retention is per configured versions, not retroactive
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Option">Borg 1.x <code>borg serve --append-only</code></td>
+          <td data-label="What is free">Open-source software</td>
+          <td data-label="Enforced?">
+            Preserves low-level segment history against a restricted client
+          </td>
+          <td data-label="Admin/account limit">
+            Delete/prune can still change the visible archive set; later compaction can make
+            deletions permanent
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Option">Cloudflare R2 bucket locks</td>
+          <td data-label="What is free">
+            10 GB-month Standard storage, 1M Class A and 10M Class B operations monthly
+          </td>
+          <td data-label="Enforced?">
+            Bucket policy blocks overwrite/delete while enabled, with writer-only credentials
+            separated from bucket config
+          </td>
+          <td data-label="Admin/account limit">
+            An administrator with bucket-config access can remove the rules; R2 activation uses a
+            subscription checkout with usage-based billing beyond allowances
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Option">Oracle Object Storage retention rules</td>
+          <td data-label="What is free">Within the separate object-storage allowance</td>
+          <td data-label="Enforced?">
+            A locked rule is irreversible after a 14-day lock delay; Oracle says not even tenancy
+            admin or support can delete it, and duration can only increase
+          </td>
+          <td data-label="Admin/account limit">
+            Account suspension/closure remain separate threats; locked junk consumes the limited
+            free quota
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      B2 details verified 18 Nov 2026 on the current pricing pages: first 10 GB always free, then
+      US$6.95/TB per 30 days billed on byte-hours; egress free up to 3x monthly average stored data,
+      then US$0.01/GB; Class A/B/C API operations free, Class D US$0.004/10,000 after 2,500/day; the
+      caps and alerts documentation says unlimited charges can accrue if no caps are set, and an
+      email alert is not an immediate hard stop. Older help pages and third-party tutorials show
+      different historical prices; use the current main price page.
+    </p>
+    <p>
+      restic documents a subtle attack: a compromised client adds garbage snapshots and manipulates
+      timestamps so a count-based retention policy later removes good snapshots. Its guidance
+      prefers <code>--keep-within</code> for append-only cleanup, and even that only protects within
+      the chosen window.
+    </p>
+    <h2 id="oracle-always-free">
+      Oracle Always Free, in detail<button
+        class="permalink"
+        type="button"
+        data-section="oracle-always-free"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>Read 18 Nov 2026 from Oracle's own pages.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Resource</th>
+          <th>Documented allowance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Resource">AMD micro compute</td>
+          <td data-label="Documented allowance">
+            Up to two VM.Standard.E2.1.Micro VMs, each 1 GB RAM and 1/8 OCPU baseline, burstable
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Resource">Arm A1 compute</td>
+          <td data-label="Documented allowance">
+            First 1,500 OCPU-hours and 9,000 GB-hours per month, described as 2 OCPUs and 12 GB RAM
+            total for Always Free. Do not repeat older 4-OCPU/24-GB claims as current fact
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Resource">Boot + block volumes</td>
+          <td data-label="Documented allowance">
+            200 GB combined in the home region, plus five combined boot/block volume backups. The
+            page inconsistently mentions 47 GB and 50 GB boot-volume minima; plan around 50 GB
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Resource">Outbound data</td>
+          <td data-label="Documented allowance">10 TB per month</td>
+        </tr>
+        <tr>
+          <td data-label="Resource">Object storage, post-trial Always-Free-only account</td>
+          <td data-label="Documented allowance">
+            20 GB combined Standard/Infrequent/Archive and 50,000 API requests per month
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Why it should not be the only recovery copy:</p>
+    <ul>
+      <li>
+        <b>Idle compute can be reclaimed.</b> An Always Free instance is deemed idle when, over
+        seven days, 95th-percentile CPU, network and (A1 only) memory utilization all stay below
+        20%. A quiet backup endpoint may meet the idle criteria precisely because it is efficient.
+        Do not manufacture load to evade this.
+      </li>
+      <li>
+        <b>Account inactivity texts conflict.</b> The Free Tier FAQ says accounts idle 30 days or
+        more may be treated as abandoned; a promotion-expiry page says free accounts remain active
+        when used within the past 60 days. Treat 30 days as a conservative risk boundary.
+      </li>
+      <li>
+        <b>Capacity is not guaranteed.</b> Always Free compute must be in the home region, and
+        out-of-host-capacity errors happen. One free account per person.
+      </li>
+      <li>
+        <b>The trial is not the free tier.</b> The US$300/30-day trial can fund resources that are
+        reclaimed after the promotion; use only explicitly Always Free-eligible resources.
+      </li>
+      <li>
+        <b>Signup holds a card.</b> Card/contact identity verification can place temporary
+        authorization holds; virtual, single-use, prepaid and PIN-only debit cards are excluded.
+        Oracle says the account is not charged unless upgraded.
+      </li>
+    </ul>
+    <h2 id="paid-examples">
+      Paid price examples<button
+        class="permalink"
+        type="button"
+        data-section="paid-examples"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Checked 16 Nov 2026, originally for a limited single-user assistant server. Exchange rates
+      dated 13 Nov 2026: 1 EUR = Rp 20,163.71; 1 USD = Rp 18,245. Hosting only: phone, power, data
+      plan, foreign-exchange fees, domain and Indonesian taxes excluded. Tax treatment unverified:
+      Hetzner invoices non-EU countries without VAT, whether Indonesian VAT or self-assessment
+      applies was not verified, and Biznet PPN inclusion is not verified.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Option</th>
+          <th>Monthly estimate</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Option">Hetzner CX23 (2 vCPU, 4 GB, 40 GB NVMe, 20 TB traffic)</td>
+          <td data-label="Monthly estimate">about Rp 131,000</td>
+          <td data-label="Notes">
+            EUR 5.99; worst case with IPv4 at EUR 0.50 is EUR 6.49. Optional backups 20% of server
+            price
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Option">Biznet NEO Lite MS 4.2, Jakarta (2 vCPU, 4 GB, 60 GB)</td>
+          <td data-label="Monthly estimate">Rp 139,000 or more</td>
+          <td data-label="Notes">
+            List price. Extra disk Rp 1,650/GB/month, snapshots Rp 1,500/GB/month. Shared bandwidth,
+            600 Mbps international
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Option">Hetzner CAX41 (16 Arm vCPU, 32 GB, 320 GB), for a small model</td>
+          <td data-label="Monthly estimate">Rp 837,000-847,000</td>
+          <td data-label="Notes">
+            EUR 41.49 plus possible EUR 0.50 IPv4. Model sizing was a guess; speed not measured
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Option">Hetzner GEX45 (24 GB GPU, 64 GB RAM, Helsinki)</td>
+          <td data-label="Monthly estimate">about Rp 4.32 million</td>
+          <td data-label="Notes">
+            EUR 214/month including IPv4, one-time setup EUR 209. First month EUR 423; first 12
+            months EUR 2,777
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Hourly cloud GPUs are a surprise-bill risk: they charge by the hour including idle time. For
+      scale, RunPod listed an RTX 4090 at US$0.34-0.89/hour, so a month left on is about Rp 4.5-11.9
+      million. RunPod describes a 24 GB card as suited to models up to roughly 13 billion
+      parameters, but the real limit depends on quantization and context length.
+    </p>
+    <p>
+      <img
+        src="hosting-costs-2026-11-16.png"
+        alt="Hosting-cost comparison chart in Rupiah millions, checked 16 November 2026"
+        style="max-width: 800px; width: 100%; border-radius: 12px; margin: 20px 0"
+      />
+    </p>
+    <p style="font-size: 14px; color: #597269">
+      Dated 16 Nov 2026 hosting-only estimate. Rp millions; Indonesian tax and card fees are
+      excluded, as are existing phone, power and data costs. Priced for a limited single-user
+      assistant setup. Prices need rechecking before any decision.
+    </p>
+    <h2 id="intro-offers">
+      Big-cloud introductory offers<button
+        class="permalink"
+        type="button"
+        data-section="intro-offers"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>Read 16 Nov 2026.</p>
+    <ul>
+      <li>Google Cloud: US$300 credit for new customers, then always-free monthly amounts.</li>
+      <li>
+        Microsoft Azure: US$200 credit for 30 days, free monthly amounts of 20+ services for 12
+        months, and 65+ always-free services.
+      </li>
+      <li>
+        AWS: new accounts get US$100 in credits plus up to US$100 more earned by exploring services;
+        the free plan closes on its own 6 months after opening or when credits run out. The old
+        12-month free tier no longer applies to new accounts.
+      </li>
+    </ul>
+    <h2 id="unverified">
+      Unverified and not checked<button
+        class="permalink"
+        type="button"
+        data-section="unverified"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        No candidate was tested end to end: ports, disk persistence, billing and signup requirements
+        were not all checked for any one option.
+      </li>
+      <li>
+        Card and identity requirements were read from pages, not tried, except where a page states
+        "no credit card required".
+      </li>
+      <li>
+        All prices and limits are dated snapshots; re-read the vendor page before relying on one.
+      </li>
+    </ul>
+    <h2 id="sources">
+      Sources<button
+        class="permalink"
+        type="button"
+        data-section="sources"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        Altare: <a href="https://altare.gg/">homepage</a> &middot;
+        <a href="https://altare.gg/pricing">pricing</a> (read 8 Dec 2026)
+      </li>
+      <li>
+        Google Cloud:
+        <a href="https://docs.cloud.google.com/free/docs/free-cloud-features"
+          >free cloud features</a
+        >
+        &middot;
+        <a href="https://docs.cloud.google.com/compute/docs/tutorials/sending-mail">sending mail</a>
+        &middot; <a href="https://cloud.google.com/free">free tier</a>
+      </li>
+      <li>
+        Oracle:
+        <a
+          href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"
+          >Always Free resources</a
+        >
+        &middot; <a href="https://www.oracle.com/cloud/free/">Free Tier FAQ</a> &middot;
+        <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm">OCI Free Tier</a>
+        &middot;
+        <a
+          href="https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-What_Happens_When_the_Promotion_Expires.htm"
+          >promotion expiry</a
+        >
+        &middot;
+        <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm"
+          >instance termination</a
+        >
+        &middot;
+        <a href="https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingretentionrules.htm"
+          >Object Storage retention</a
+        >
+        &middot; <a href="https://docs.oracle.com/en/learn/cloud_free_tier/">signup tutorial</a>
+      </li>
+      <li>
+        Cloudflare:
+        <a href="https://developers.cloudflare.com/workers/platform/limits/">Workers limits</a>
+        &middot;
+        <a href="https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/"
+          >TCP sockets</a
+        >
+        &middot;
+        <a href="https://developers.cloudflare.com/durable-objects/best-practices/websockets/"
+          >Durable Objects WebSockets</a
+        >
+        &middot;
+        <a href="https://developers.cloudflare.com/durable-objects/platform/limits/">DO limits</a>
+        &middot;
+        <a href="https://developers.cloudflare.com/containers/platform/pricing/"
+          >Containers pricing</a
+        >
+        &middot;
+        <a href="https://developers.cloudflare.com/d1/platform/pricing/">D1 pricing</a> &middot;
+        <a href="https://developers.cloudflare.com/r2/buckets/bucket-locks/">R2 bucket locks</a>
+        &middot; <a href="https://developers.cloudflare.com/r2/pricing/">R2 pricing</a> &middot;
+        <a href="https://developers.cloudflare.com/r2/get-started/">R2 get started</a>
+      </li>
+      <li>
+        Databases: <a href="https://turso.tech/pricing">Turso</a> &middot;
+        <a href="https://neon.com/faqs/free-plan-limits-and-quotas">Neon</a> &middot;
+        <a href="https://firebase.google.com/pricing">Firebase</a> &middot;
+        <a href="https://supabase.com/pricing">Supabase</a> &middot;
+        <a href="https://www.mongodb.com/pricing">MongoDB Atlas</a> &middot;
+        <a href="https://upstash.com/pricing/redis">Upstash</a> &middot;
+        <a href="https://qdrant.tech/documentation/cloud/create-cluster/">Qdrant</a>
+      </li>
+      <li>
+        GitHub:
+        <a
+          href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github"
+          >large files</a
+        >
+        &middot;
+        <a
+          href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies"
+          >acceptable use</a
+        >
+        &middot;
+        <a href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+          >API rate limits</a
+        >
+      </li>
+      <li>
+        Backblaze: <a href="https://www.backblaze.com/cloud-storage/pricing">pricing</a> &middot;
+        <a href="https://www.backblaze.com/cloud-storage">service page</a> &middot;
+        <a href="https://www.backblaze.com/docs/cloud-storage-data-caps-and-alerts"
+          >caps and alerts</a
+        >
+        &middot;
+        <a href="https://www.backblaze.com/docs/cloud-storage-create-and-manage-caps-and-alerts"
+          >manage caps</a
+        >
+        &middot;
+        <a href="https://www.backblaze.com/docs/cloud-storage-application-keys">application keys</a>
+        &middot;
+        <a href="https://www.backblaze.com/docs/en/cloud-storage-object-lock">Object Lock</a>
+        &middot;
+        <a
+          href="https://www.backblaze.com/docs/cloud-storage-delete-or-cancel-a-backblaze-b2-account"
+          >cancel B2</a
+        >
+        &middot; <a href="https://www.backblaze.com/apidocs/b2-upload-file">upload API</a> &middot;
+        <a href="https://www.backblaze.com/apidocs/b2-create-key">create-key</a> &middot;
+        <a href="https://www.backblaze.com/apidocs/b2-hide-file">hide-file</a>
+      </li>
+      <li>
+        restic: <a href="https://github.com/restic/rest-server">rest-server</a> &middot;
+        <a href="https://restic.readthedocs.io/en/stable/060_forget.html">append-only security</a>
+        &middot; <a href="https://github.com/restic/rest-server/releases">releases</a>
+      </li>
+      <li>
+        Borg:
+        <a href="https://borgbackup.readthedocs.io/en/stable/usage/serve.html">serve flags</a>
+        &middot;
+        <a href="https://borgbackup.readthedocs.io/en/stable/usage/notes.html">append-only notes</a>
+      </li>
+      <li>
+        Others: <a href="https://render.com/docs/free">Render free</a> &middot;
+        <a href="https://help.pythonanywhere.com/pages/403ForbiddenError/"
+          >PythonAnywhere allowlist</a
+        >
+        &middot; <a href="https://fly.io/docs/about/pricing/">Fly.io pricing</a> &middot;
+        <a href="https://docs.fly.io/about/discontinued-plans">Fly.io discontinued plans</a>
+        &middot;
+        <a href="https://vercel.com/kb/guide/serverless-functions-and-smtp">Vercel SMTP</a> &middot;
+        <a href="https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account"
+          >Azure free account</a
+        >
+        &middot; <a href="https://aws.amazon.com/free/">AWS Free Tier</a>
+      </li>
+      <li>
+        Paid examples:
+        <a href="https://www.hetzner.com/cloud/cost-optimized/">Hetzner cost-optimized</a> &middot;
+        <a href="https://docs.hetzner.com/cloud/billing/faq/">Hetzner billing FAQ</a> &middot;
+        <a href="https://www.hetzner.com/dedicated-rootserver/matrix-gpu/">Hetzner GEX45</a>
+        &middot;
+        <a
+          href="https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/value-added-tax/"
+          >Hetzner VAT</a
+        >
+        &middot;
+        <a
+          href="https://kb.biznetgio.com/id_ID/getting-started/getting-started-neo-lite-dan-neo-lite-pro"
+          >Biznet NEO Lite</a
+        >
+        &middot; <a href="https://www.biznetgio.com/pricelist">Biznet Gio pricelist</a> &middot;
+        <a href="https://www.runpod.io/gpu-models/rtx-4090">RunPod RTX 4090</a> &middot;
+        <a href="https://pajak.go.id/en/digitaltax">Indonesian digital tax</a> &middot;
+        <a href="https://api.frankfurter.dev/v1/latest?base=EUR&symbols=IDR"
+          >exchange rates 13 Nov 2026</a
+        >
+      </li>
+    </ul>
+    <h2 id="project-notes">
+      Project notes that fed this page<button
+        class="permalink"
+        type="button"
+        data-section="project-notes"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>Each project keeps its own decision in its repo:</p>
+    <ul>
+      <li>
+        tindak:
+        <a
+          href="https://github.com/irvan-putra/tindak/blob/main/docs/research/free-hosting-for-an-always-on-chat-bot.md"
+          >free hosting for an always-on chat bot</a
+        >
+        &middot;
+        <a
+          href="https://github.com/irvan-putra/tindak/blob/main/docs/research/free-storage-options.md"
+          >free storage options</a
+        >
+        &middot;
+        <a
+          href="https://github.com/irvan-putra/tindak/blob/main/docs/research/cloudflare-free-plan-long-lived-bot.md"
+          >Cloudflare free plan</a
+        >
+        &middot;
+        <a
+          href="https://github.com/irvan-putra/tindak/blob/main/docs/research/github-storage-limits.md"
+          >GitHub storage limits</a
+        >
+      </li>
+      <li>
+        tampung:
+        <a
+          href="https://github.com/irvan-putra/tampung/blob/main/research/gratis-append-only-backups.md"
+          >gratis append-only backup options</a
+        >
+        &middot;
+        <a
+          href="https://github.com/irvan-putra/tampung/blob/main/research/oracle-always-free-backup.md"
+          >Oracle Always Free suitability</a
+        >
+      </li>
+      <li>
+        denyut:
+        <a
+          href="https://github.com/irvan-putra/denyut/blob/main/docs/research/hosting-cost-estimate.md"
+          >hosting cost estimate</a
+        >
+      </li>
+    </ul>
+    <footer>
+      <a href="../">Kaji</a> &middot; Vendor pages read 16-18 Nov 2026; consolidated 8 Dec 2026.
+      Dated snapshots, not quotes. Nothing deployed.
+    </footer>
+  </main>
+  <p
+    class="ai-disclosure"
+    style="
+      font:
+        12px/1.5 system-ui,
+        sans-serif;
+      text-align: center;
+      padding: 12px 16px;
+      margin: 20px auto;
+      max-width: 70ch;
+    "
+  >
+    Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+  </p>
+  <script>
+    document.addEventListener("click", async (event) => {
+      const button = event.target.closest(".permalink");
+      if (!button) return;
+      const original = button.textContent;
+      const url = location.origin + location.pathname + "#" + button.dataset.section;
+      try {
+        await navigator.clipboard.writeText(url);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Copy failed";
+      }
+      window.setTimeout(() => {
+        button.textContent = original;
+      }, 1600);
+    });
+  </script>
 </html>

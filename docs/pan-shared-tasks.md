@@ -4,11 +4,18 @@ Checked 2026-11-16. Sources: https://pan.webis.de and https://webis.de/research/
 
 ## What it is
 
-PAN describes itself as "a series of scientific events and shared tasks on digital text forensics and stylometry". Its front page lists tasks per year at CLEF. For 2026: Voight-Kampff Generative AI Authorship Detection, Text Watermarking, Multi-Author Writing Style Analysis, Generative Plagiarism Detection, Reasoning Trajectory Detection. The 2025 list is similar, plus Multilingual Text Detoxification.
+PAN describes itself as "a series of scientific events and shared tasks on digital text forensics
+and stylometry". Its front page lists tasks per year at CLEF. For 2026: Voight-Kampff Generative AI
+Authorship Detection, Text Watermarking, Multi-Author Writing Style Analysis, Generative Plagiarism
+Detection, Reasoning Trajectory Detection. The 2025 list is similar, plus Multilingual Text
+Detoxification.
 
 ## Why it is a useful example
 
-The Webis TIRA page says PAN tasks have been run on TIRA, a platform that hosts shared tasks and takes submitted software instead of only output files. Submitted software is archived so it can be re-run later, including on new datasets. That is the part worth borrowing: a research task shared as a defined problem plus a way to run and compare anyone's attempt, not a loose description.
+The Webis TIRA page says PAN tasks have been run on TIRA, a platform that hosts shared tasks and
+takes submitted software instead of only output files. Submitted software is archived so it can be
+re-run later, including on new datasets. That is the part worth borrowing: a research task shared as
+a defined problem plus a way to run and compare anyone's attempt, not a loose description.
 
 ## Ideas to borrow (our reading, not PAN's claims)
 

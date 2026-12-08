@@ -1,139 +1,435 @@
 # kaji
 
-Research notes from building personal software, written up so they are useful beyond the project they started in.
+Research notes from building personal software, written up so they are useful beyond the project
+they started in.
 
-Each note states when its facts were checked, links the official pages it relied on, and separates what is verified from what is still a proposal. Free tiers, platform rules and fees change without notice, so treat the check dates as part of the content.
+Each note states when its facts were checked, links the official pages it relied on, and separates
+what is verified from what is still a proposal. Free tiers, platform rules and fees change without
+notice, so treat the check dates as part of the content.
 
 ## Recovered examples and visuals
 
-The [`examples/`](examples/README.md) directory keeps three distinct Indomie variants together: the user-selected tabular recipe-box card, the [customizable Tangle recipe box](https://vanipy.com/kaji/indomie/) based on the card's 500 ml recipe, and the separate [400 ml engineering spec](https://vanipy.com/kaji/indomie/instinct/) preserved under its own path. They are distinct versions, not one reconciled recipe. The directory also contains an archived Tumbuh workshop landing-page draft and a conflict-resolution concept. The Tumbuh example is not an active offer; its signup controls are disabled. Conflict screenshots are concepts using invented items and names.
+The [`examples/`](examples/README.md) directory keeps three distinct Indomie variants together: the
+user-selected tabular recipe-box card, the
+[customizable Tangle recipe box](https://vanipy.com/kaji/indomie/) based on the card's 500 ml
+recipe, and the separate [400 ml engineering spec](https://vanipy.com/kaji/indomie/instinct/)
+preserved under its own path. They are distinct versions, not one reconciled recipe. The directory
+also contains an archived Tumbuh workshop landing-page draft and a conflict-resolution concept. The
+Tumbuh example is not an active offer; its signup controls are disabled. Conflict screenshots are
+concepts using invented items and names.
 
-The [synthetic break-even charts](https://vanipy.com/kaji/economics-synthetic/) are a separate public-safe adaptation of an already-public hypothetical example. They are not the original private-valued comparisons.
+The [synthetic break-even charts](https://vanipy.com/kaji/economics-synthetic/) are a separate
+public-safe adaptation of an already-public hypothetical example. They are not the original
+private-valued comparisons.
 
-This repo also includes illustrations alongside the Android-update, application-ID, zero-cash, and conflict-resolution research notes. They are explicitly labeled as illustrations, not product screenshots or measured evidence.
+This repo also includes illustrations alongside the Android-update, application-ID, zero-cash, and
+conflict-resolution research notes. They are explicitly labeled as illustrations, not product
+screenshots or measured evidence.
 
 ## Research index illustration
 
 ![An open blank notebook with blank index cards and tags on a desk.](docs/assets/illustrations/research-index-notebook.jpg)
 
-*Generated illustration for the public research index, not a research record.*
+_Generated illustration for the public research index, not a research record._
 
 ## Notes
 
-- [Unlimited-SVG: an image-to-SVG model, and where it could fit](https://vanipy.com/kaji/unlimited-svg/) - Baidu's open model that redraws an image as editable SVG: what the repo README says (verified) against what was not checked (weights license, demo, paper, quality), what it takes to run (NVIDIA GPU), and a judgment on which of Irvan's projects could use it. Nothing was run.
-- [Arzipku: family documents in your own Google Drive](https://vanipy.com/kaji/arzipku/) - a link note from a public Threads post Irvan shared for Saku and Tampung: Arzipku keeps family-document files in the user's own Google Drive and metadata in the user's own Sheet, with a PIN gate, on-device Tesseract.js OCR and an encrypted offline cache; all app claims are the author's and unverified, with the transfer points for Saku (PIN hash, offline cache, masking) and Tampung (drive.file scope, deletion semantics, plaintext-metadata caveat) labeled as our reading. [Source note](docs/arzipku.md).
-- [16 Million Web Servers on One CPU Core: a Better Stack video, summarized](https://vanipy.com/kaji/16m-servers/) - a summary of a Better Stack video: running 16 million web servers on one CPU core by fixing three limits in turn (ports with IPv6 AnyIP, process memory with 16-byte guests in one process, the Linux kernel with user-space TCP/IP via smoltcp, DPDK and AF_XDP). The text was checked against the video transcript; the six diagrams are Gemini-generated, not video frames; nothing was run and the numbers are the video's claims. [Source note](docs/16m-servers.md).
+- [Unlimited-SVG: an image-to-SVG model, and where it could fit](https://vanipy.com/kaji/unlimited-svg/) -
+  Baidu's open model that redraws an image as editable SVG: what the repo README says (verified)
+  against what was not checked (weights license, demo, paper, quality), what it takes to run (NVIDIA
+  GPU), and a judgment on which of Irvan's projects could use it. Nothing was run.
+- [Arzipku: family documents in your own Google Drive](https://vanipy.com/kaji/arzipku/) - a link
+  note from a public Threads post Irvan shared for Saku and Tampung: Arzipku keeps family-document
+  files in the user's own Google Drive and metadata in the user's own Sheet, with a PIN gate,
+  on-device Tesseract.js OCR and an encrypted offline cache; all app claims are the author's and
+  unverified, with the transfer points for Saku (PIN hash, offline cache, masking) and Tampung
+  (drive.file scope, deletion semantics, plaintext-metadata caveat) labeled as our reading.
+  [Source note](docs/arzipku.md).
+- [16 Million Web Servers on One CPU Core: a Better Stack video, summarized](https://vanipy.com/kaji/16m-servers/) -
+  a summary of a Better Stack video: running 16 million web servers on one CPU core by fixing three
+  limits in turn (ports with IPv6 AnyIP, process memory with 16-byte guests in one process, the
+  Linux kernel with user-space TCP/IP via smoltcp, DPDK and AF_XDP). The text was checked against
+  the video transcript; the six diagrams are Gemini-generated, not video frames; nothing was run and
+  the numbers are the video's claims. [Source note](docs/16m-servers.md).
 
-- [So Good They Can't Ignore You: a 2015 reading note](https://vanipy.com/kaji/so-good/) - Irvan's own note on Cal Newport's book (rules: don't follow your passion, career capital, turn down a promotion, think small act big), written in 2015 for his old site and moved here unchanged except for layout. [Source note](docs/so-good-they-cant-ignore-you.md).
+- [So Good They Can't Ignore You: a 2015 reading note](https://vanipy.com/kaji/so-good/) - Irvan's
+  own note on Cal Newport's book (rules: don't follow your passion, career capital, turn down a
+  promotion, think small act big), written in 2015 for his old site and moved here unchanged except
+  for layout. [Source note](docs/so-good-they-cant-ignore-you.md).
 
-- [Crochet, from PyJogja: a camera that checks your grip, and two places to learn more](https://vanipy.com/kaji/crochet/) - Irvan's first chain from the PyLadies session at PyJogja's 10-year event, the Crochet Field Lab workshop page (21 hand points read in the browser, rules in Python) summarized from its deck, two Instagram accounts, and the Knit and Cro x d'Sanctuary Saki-Ori weaving workshop (11-13 Dec 2026). Others' slides and poster are linked, not re-hosted; the deck's claims are unverified. [Source note](docs/crochet.md).
-- [Five conflict modes: the Thomas-Kilmann model, explained](https://vanipy.com/kaji/conflict-modes/) - the five modes on assertiveness and cooperativeness, with the questionnaire itself left out (commercial) and the when-to-use hints in Sanggup labeled as our own teaching judgment. [Source note](docs/conflict-modes.md).
-- [startup-class/setup: a 2013 EC2 setup script, read](https://vanipy.com/kaji/startup-class-setup/) - what the Startup Engineering MOOC's two-file setup repo installs and in what order, which parts have aged (2013 Ubuntu and Node, curl-to-sh installs, no error stop, no license file so nothing copied), and the reusable habits; read only, not run. [Source note](docs/startup-class-setup.md)
-- [Bend 2: a language that proves its code and runs it in parallel, read](https://vanipy.com/kaji/bend/) - a desk review of bendlang/bend (Bend 2): a Python-shaped, affine, dependent-typed language that compiles to one C file and runs the same code on CPU threads or the GPU, with LAWS.bend proofs for AI-written code; how the parallel call and the fixed task grid work, the authors' own benchmark table, what is admitted unproven (99% AI-written compiler, unverified runtime), and a note that Bend 2 dropped the interaction nets of the older HVM; nothing was installed or run, unverified items listed. [Source note](docs/bend.md).
-- [Sleep tracking with only a phone: what a Galaxy A24 can and cannot tell Kokok](https://vanipy.com/kaji/sleep-tracking/) - a desk review of the Play services Sleep API (what it outputs, its status codes, the deprecated codelab) against own-sensor logging, microphone apps and Health Connect, the phone-versus-polysomnography evidence, and "smart alarm" wake timing with each claim labeled strong, mixed, weak or unproven; ties it to Kokok's rules (estimates never move an alarm later, backup alarms stay independent) and suggests a two-week check on the A24; nothing was run on the phone, and the unverified items are listed. [Source note](docs/sleep-tracking.md).
-- [Vision Toward Companion 1.0: a Companion as one being that learns its owner's life, read](https://vanipy.com/kaji/companion-vision/) - a desk review of Christoforus Yoga Haryanto's ZipThought paper (Dec 2026, 17 pages): a Companion is one particular being with one owner and its own cognition (the language model is only a tool), told apart from a worker by three questions (remove every capability, a stranger's task, a same-make replacement holding its record); the six things that make it one and the six it makes possible, the Kernel/processes design (beliefs with sources, permissions that lapse when their beliefs change, hash-chained record, fork detection), the arena tests, and what the paper leaves open. Every figure is the paper's own; the 23 references were opened and checked (22 found, claims matched, nuances and the one missing reference listed on the page); nothing was built or run, and unverified items are listed. [Source note](docs/companion-vision.md).
-- [NCM (Next-Concept Modeling): writing text a level at a time instead of a token at a time, read](https://vanipy.com/kaji/ncm/) - a desk review of the Stanford/Hazy Research paper behind "NCM" (arXiv 2610.14162, Oct 2026): a multiscale tokenizer turns text into coarse-to-fine levels and a transformer writes one level per step, with the authors' own speed and Sudoku numbers (about 100M-parameter models), a table checking a Jakarta chat group's explanation against the paper (labeled as the group's, with the memory-traffic idea unverified), and the unverified items; nothing was run. [Source note](docs/ncm.md).
-- [Self-Improvement Memory: did Google figure out recursive learning? The paper, read](https://vanipy.com/kaji/self-improvement-memory/) - a desk review of the Google Cloud AI / Google DeepMind / Penn State paper behind "self improvement memory" (arXiv 2611.18856, Nov 2026): recursive self-improvement here means an LLM loop editing an agent's harness around a frozen model, and Self-Improvement Memory is a record of why each edit was made and how it tested, so optimization can continue across a benchmark or model change; the authors' own tables (six cross-dataset and four cross-model settings, ten paired coding runs at +2.36 points, p=0.003, one generation-to-generation regression), a table checking a Jakarta chat group's "they already know recursive learning" reading against the paper, and the unverified items; nothing was run. [Source note](docs/self-improvement-memory.md).
-- [A DIY "chicken egg" for Kokok: a cheap Bluetooth motion beacon for phone-free sleep tracking](https://vanipy.com/kaji/sleep-beacon/) - a desk review of a Kokok equivalent of the Pokémon GO Plus+ puck: ready-made motion beacons versus an ESP32-C3 or nRF52840 DIY board, rupiah prices from Tokopedia listings, battery arithmetic (not measured), a log-and-sync design that keeps Kokok's rules (estimates never move an alarm later, independent backup alarms), and a suggested staged test; nothing was bought or built. [Source note](docs/sleep-beacon.md).
-- [The standup ball: a soft throwable for presentations and daily standups](https://vanipy.com/kaji/standup-ball/) - the DIY Baymax idea from 24 Oct: whoever holds the ball has the floor, optional listening and notes; Rp35-50k plain-ball first try versus a Rp300-450k ESP32 version, plus the consent and throw-safety problems. Idea only, nothing bought or built.
-- [Irvan's hardware ideas: an overview](https://vanipy.com/kaji/hardware-ideas/) - the standup ball and the Kokok chicken-egg sleep beacon side by side, each linking to its own page. Ideas only.
-- [AI companions for the hand: four-grip product brainstorm](https://vanipy.com/kaji/grip-companions/) - Instinct's brainstorm, at Irvan's request, of AI companion products that use all four fundamental grips from Bret Victor's rant (power, precision, hook, scissor), extending the standup ball and Kokok egg ideas with a pebble and a bead strand. Brainstorm only; nothing bought, built or decided. [Source note](docs/grip-companions.md).
-- [A leather lanyard-wallet: starting leatherwork and design options](https://vanipy.com/kaji/leather-lanyard/) - Instinct's write-up, at Irvan's request, of what he needs to start leatherwork (starter set, leather, a first pattern, rough Tokopedia and Väri prices seen 6 Dec 2026) and design picks for a pocketwatch-tether and shirt-pocket carry for badge, keys, money and possibly his phone, with a four-grip mapping. Idea stage; nothing bought. [Source note](docs/leather-lanyard.md).
-- [Neko: a browser or desktop on your server, watched from a phone](https://vanipy.com/kaji/neko/) - a desk review of m1k1o/neko, a self-hosted virtual browser or desktop in Docker streamed over WebRTC: what it is, the ports and server size it needs, why the phone side is its weak spot (open mobile issues, one tap bug on 3.2.0), and three ways it could help check Bidik and server work, with an Android emulator on the server as the closest match; nothing was run, and the unverified items are listed. [Source note](docs/neko.md).
-- [Starting a business from scratch: Ali Abdaal's 8-step video roadmap, read](https://vanipy.com/kaji/start-a-business/) - a desk review of Ali Abdaal's 8-step video roadmap (service business first, sell before you build, price and first client): what it claims, what is only opinion, the video's own promotion, and a labeled suggestion on whether it fits Sanggup (not Cooking; maybe Career and client work). Transcript read to about 36 of 60 minutes; Steps 7 and 8 (closing the sale, making the time) come from a Gemini summary Irvan shared, second-hand and unchecked. [Source note](docs/start-a-business.md).
-- [Power Bank Rental Locations](https://vanipy.com/kaji/power-bank-rental-locations/) - the 24 power bank rental places (all Jakarta) listed on Kilat Power's "Nearby stores" screen, copied from five screenshots with names, hours and addresses as shown (cut-off addresses left cut; distances and borrowable/refundable counts left out), plus a Jogja check that found no Kilat Power place, and 19 entries from Irvan's ReCharge app screenshots searched for Jogja (ReCharge is a different brand). [Source note](docs/power-bank-rental-locations.md).
-- [BoxLite, an agent sandbox with a deploy-and-share feature, compared with Vercel](https://vanipy.com/kaji/boxlite/) - a desk review of BoxLite (Apache-2.0 microVM sandbox runtime plus BoxLite Cloud) against Vercel: its home category is agent code sandboxes, not web hosting; the one overlap is Cloud's deploy (run a server in a box, open a tunnel for a public HTTPS URL, update in place), which lacks Git deploys, previews and a described CDN in the pages read; Vercel Sandbox is the closer peer; prices as listed 4 Dec 2026, nothing run, unverified items listed. [Source note](docs/boxlite-vs-vercel.md).
+- [Crochet, from PyJogja: a camera that checks your grip, and two places to learn more](https://vanipy.com/kaji/crochet/) -
+  Irvan's first chain from the PyLadies session at PyJogja's 10-year event, the Crochet Field Lab
+  workshop page (21 hand points read in the browser, rules in Python) summarized from its deck, two
+  Instagram accounts, and the Knit and Cro x d'Sanctuary Saki-Ori weaving workshop (11-13 Dec 2026).
+  Others' slides and poster are linked, not re-hosted; the deck's claims are unverified.
+  [Source note](docs/crochet.md).
+- [Five conflict modes: the Thomas-Kilmann model, explained](https://vanipy.com/kaji/conflict-modes/) -
+  the five modes on assertiveness and cooperativeness, with the questionnaire itself left out
+  (commercial) and the when-to-use hints in Sanggup labeled as our own teaching judgment.
+  [Source note](docs/conflict-modes.md).
+- [startup-class/setup: a 2013 EC2 setup script, read](https://vanipy.com/kaji/startup-class-setup/) -
+  what the Startup Engineering MOOC's two-file setup repo installs and in what order, which parts
+  have aged (2013 Ubuntu and Node, curl-to-sh installs, no error stop, no license file so nothing
+  copied), and the reusable habits; read only, not run. [Source note](docs/startup-class-setup.md)
+- [Bend 2: a language that proves its code and runs it in parallel, read](https://vanipy.com/kaji/bend/) -
+  a desk review of bendlang/bend (Bend 2): a Python-shaped, affine, dependent-typed language that
+  compiles to one C file and runs the same code on CPU threads or the GPU, with LAWS.bend proofs for
+  AI-written code; how the parallel call and the fixed task grid work, the authors' own benchmark
+  table, what is admitted unproven (99% AI-written compiler, unverified runtime), and a note that
+  Bend 2 dropped the interaction nets of the older HVM; nothing was installed or run, unverified
+  items listed. [Source note](docs/bend.md).
+- [Sleep tracking with only a phone: what a Galaxy A24 can and cannot tell Kokok](https://vanipy.com/kaji/sleep-tracking/) -
+  a desk review of the Play services Sleep API (what it outputs, its status codes, the deprecated
+  codelab) against own-sensor logging, microphone apps and Health Connect, the
+  phone-versus-polysomnography evidence, and "smart alarm" wake timing with each claim labeled
+  strong, mixed, weak or unproven; ties it to Kokok's rules (estimates never move an alarm later,
+  backup alarms stay independent) and suggests a two-week check on the A24; nothing was run on the
+  phone, and the unverified items are listed. [Source note](docs/sleep-tracking.md).
+- [Vision Toward Companion 1.0: a Companion as one being that learns its owner's life, read](https://vanipy.com/kaji/companion-vision/) -
+  a desk review of Christoforus Yoga Haryanto's ZipThought paper (Dec 2026, 17 pages): a Companion
+  is one particular being with one owner and its own cognition (the language model is only a tool),
+  told apart from a worker by three questions (remove every capability, a stranger's task, a
+  same-make replacement holding its record); the six things that make it one and the six it makes
+  possible, the Kernel/processes design (beliefs with sources, permissions that lapse when their
+  beliefs change, hash-chained record, fork detection), the arena tests, and what the paper leaves
+  open. Every figure is the paper's own; the 23 references were opened and checked (22 found, claims
+  matched, nuances and the one missing reference listed on the page); nothing was built or run, and
+  unverified items are listed. [Source note](docs/companion-vision.md).
+- [NCM (Next-Concept Modeling): writing text a level at a time instead of a token at a time, read](https://vanipy.com/kaji/ncm/) -
+  a desk review of the Stanford/Hazy Research paper behind "NCM" (arXiv 2610.14162, Oct 2026): a
+  multiscale tokenizer turns text into coarse-to-fine levels and a transformer writes one level per
+  step, with the authors' own speed and Sudoku numbers (about 100M-parameter models), a table
+  checking a Jakarta chat group's explanation against the paper (labeled as the group's, with the
+  memory-traffic idea unverified), and the unverified items; nothing was run.
+  [Source note](docs/ncm.md).
+- [Self-Improvement Memory: did Google figure out recursive learning? The paper, read](https://vanipy.com/kaji/self-improvement-memory/) -
+  a desk review of the Google Cloud AI / Google DeepMind / Penn State paper behind "self improvement
+  memory" (arXiv 2611.18856, Nov 2026): recursive self-improvement here means an LLM loop editing an
+  agent's harness around a frozen model, and Self-Improvement Memory is a record of why each edit
+  was made and how it tested, so optimization can continue across a benchmark or model change; the
+  authors' own tables (six cross-dataset and four cross-model settings, ten paired coding runs at
+  +2.36 points, p=0.003, one generation-to-generation regression), a table checking a Jakarta chat
+  group's "they already know recursive learning" reading against the paper, and the unverified
+  items; nothing was run. [Source note](docs/self-improvement-memory.md).
+- [A DIY "chicken egg" for Kokok: a cheap Bluetooth motion beacon for phone-free sleep tracking](https://vanipy.com/kaji/sleep-beacon/) -
+  a desk review of a Kokok equivalent of the Pokémon GO Plus+ puck: ready-made motion beacons versus
+  an ESP32-C3 or nRF52840 DIY board, rupiah prices from Tokopedia listings, battery arithmetic (not
+  measured), a log-and-sync design that keeps Kokok's rules (estimates never move an alarm later,
+  independent backup alarms), and a suggested staged test; nothing was bought or built.
+  [Source note](docs/sleep-beacon.md).
+- [The standup ball: a soft throwable for presentations and daily standups](https://vanipy.com/kaji/standup-ball/) -
+  the DIY Baymax idea from 24 Oct: whoever holds the ball has the floor, optional listening and
+  notes; Rp35-50k plain-ball first try versus a Rp300-450k ESP32 version, plus the consent and
+  throw-safety problems. Idea only, nothing bought or built.
+- [Irvan's hardware ideas: an overview](https://vanipy.com/kaji/hardware-ideas/) - the standup ball
+  and the Kokok chicken-egg sleep beacon side by side, each linking to its own page. Ideas only.
+- [AI companions for the hand: four-grip product brainstorm](https://vanipy.com/kaji/grip-companions/) -
+  Instinct's brainstorm, at Irvan's request, of AI companion products that use all four fundamental
+  grips from Bret Victor's rant (power, precision, hook, scissor), extending the standup ball and
+  Kokok egg ideas with a pebble and a bead strand. Brainstorm only; nothing bought, built or
+  decided. [Source note](docs/grip-companions.md).
+- [A leather lanyard-wallet: starting leatherwork and design options](https://vanipy.com/kaji/leather-lanyard/) -
+  Instinct's write-up, at Irvan's request, of what he needs to start leatherwork (starter set,
+  leather, a first pattern, rough Tokopedia and Väri prices seen 6 Dec 2026) and design picks for a
+  pocketwatch-tether and shirt-pocket carry for badge, keys, money and possibly his phone, with a
+  four-grip mapping. Idea stage; nothing bought. [Source note](docs/leather-lanyard.md).
+- [Neko: a browser or desktop on your server, watched from a phone](https://vanipy.com/kaji/neko/) -
+  a desk review of m1k1o/neko, a self-hosted virtual browser or desktop in Docker streamed over
+  WebRTC: what it is, the ports and server size it needs, why the phone side is its weak spot (open
+  mobile issues, one tap bug on 3.2.0), and three ways it could help check Bidik and server work,
+  with an Android emulator on the server as the closest match; nothing was run, and the unverified
+  items are listed. [Source note](docs/neko.md).
+- [Starting a business from scratch: Ali Abdaal's 8-step video roadmap, read](https://vanipy.com/kaji/start-a-business/) -
+  a desk review of Ali Abdaal's 8-step video roadmap (service business first, sell before you build,
+  price and first client): what it claims, what is only opinion, the video's own promotion, and a
+  labeled suggestion on whether it fits Sanggup (not Cooking; maybe Career and client work).
+  Transcript read to about 36 of 60 minutes; Steps 7 and 8 (closing the sale, making the time) come
+  from a Gemini summary Irvan shared, second-hand and unchecked.
+  [Source note](docs/start-a-business.md).
+- [Power Bank Rental Locations](https://vanipy.com/kaji/power-bank-rental-locations/) - the 24 power
+  bank rental places (all Jakarta) listed on Kilat Power's "Nearby stores" screen, copied from five
+  screenshots with names, hours and addresses as shown (cut-off addresses left cut; distances and
+  borrowable/refundable counts left out), plus a Jogja check that found no Kilat Power place, and 19
+  entries from Irvan's ReCharge app screenshots searched for Jogja (ReCharge is a different brand).
+  [Source note](docs/power-bank-rental-locations.md).
+- [BoxLite, an agent sandbox with a deploy-and-share feature, compared with Vercel](https://vanipy.com/kaji/boxlite/) -
+  a desk review of BoxLite (Apache-2.0 microVM sandbox runtime plus BoxLite Cloud) against Vercel:
+  its home category is agent code sandboxes, not web hosting; the one overlap is Cloud's deploy (run
+  a server in a box, open a tunnel for a public HTTPS URL, update in place), which lacks Git
+  deploys, previews and a described CDN in the pages read; Vercel Sandbox is the closer peer; prices
+  as listed 4 Dec 2026, nothing run, unverified items listed.
+  [Source note](docs/boxlite-vs-vercel.md).
 
-- [Seven free developer tools, stashed from a reel](https://vanipy.com/kaji/free-dev-tools/) - a stash of an @algorithmswithpeter Instagram reel Irvan shared: freeCodeCamp, Exercism, Learn Git Branching, Jupyter, tldr pages, Compiler Explorer and Ollama, with links, as possible references for future PythonID sessions. License and "free" claims checked against the project sites and GitHub's license API; tldr's license left unconfirmed. Nothing installed or run. [Source note](docs/free-dev-tools.md).
-- [Who does the chatbot work for? Internet advertising and agentic commerce](https://vanipy.com/kaji/ads-and-chatbots/) - Irvan's own opinion note (typos fixed only): pay per view and click invite fraud, pay per conversion is harder to fake, chatbots as ad space create a principal-agent problem; Meta Muse and Stripe Link is his unverified impression; links the Stratechery piece. [Source note](docs/ads-and-chatbots.md).
-- [Super Mario Bros. World 1-1: how the first level teaches, from Miyamoto's own words](https://vanipy.com/kaji/mario-1-1/) - a desk summary of one IGN Southeast Asia article: the opening screens as a wordless tutorial, the safe-then-fatal gap pair for the B-dash, building later levels first, and the author's points on controls, music and NES limits; Miyamoto's words and the author's framing are kept apart, and the 2015 interview behind it was not read. [Source note](docs/mario-1-1.md).
-- [Real cities and terrain in 3D: Concept Studio OSM, blosm, BlenderGIS and the web routes](https://vanipy.com/kaji/bendang/map-views-interface/#m-osm-to-3d) - a desk review of three Blender plugins that import real map data (what each costs, licenses, API-key rules, where each stops) plus the two free web-native routes (three.js, MapLibre + OpenFreeMap) for an interactive 3D map; nothing was run first-hand. [Source note](docs/osm-to-3d.md).
-- [Long-running work on a phone: progress, pause and a foreground service](https://vanipy.com/kaji/long-running-work/) - the three parts of Bidik's long-running export: a progress block (pass, frames, windowed speed, ETA), pausing decode while the app is in the background, and a data-sync foreground service; what was tested on an emulator, and what is only a diagnosis. [Source note](docs/long-running-work.md).
-- [Rules for Rulers and voting: CGP Grey's playlist, with The Dictator's Handbook behind it](https://vanipy.com/kaji/rules-for-rulers/) - the keys-to-power model from CGP Grey's videos, a short note on the book behind it, Irvan's two reflections quoted in his own words, and a one-line summary of each voting video; the book itself was not read and the link between his thoughts and the model is labeled as our reading. [Source note](docs/rules-for-rulers.md).
-- [Colonial history: how the game frames it](https://vanipy.com/kaji/bendang/conquest-endings/#m-colonial-framing) - the rules for the game's colonial and war content (violence stays facts with no mechanic, disputed points labeled, tuning numbers unverified, hero titles noted as later recognition) and what the first four cards state. [Source note](docs/bendang-colonial-framing.md).
-- [DARVO: deny, attack, reverse victim and offender, explained](https://vanipy.com/kaji/darvo/) - Freyd's 1997 pattern of responses to being held accountable, with the prevalence and awareness findings labeled to the studies Wikipedia cites, and Sanggup's counter labeled as our own teaching judgment. [Source note](docs/darvo.md).
-- [PenGPT: a generative transformer for handwriting and sketches, explained](https://vanipy.com/kaji/pengpt/) - Greydanus's small pen-stroke transformers, with the ablations (data scale, augmentation and context length beat architecture changes), the caption-cone finding and the author's stated limits; summarized from the blog post only, images linked not copied, with an [in-browser demo](https://vanipy.com/kaji/pengpt/demo/) (Apache-2.0 code by Sam Greydanus, weights mirrored from his release; the README describes them as open but ships no separate weights license). [Source note](docs/pengpt.md).
+- [Seven free developer tools, stashed from a reel](https://vanipy.com/kaji/free-dev-tools/) - a
+  stash of an @algorithmswithpeter Instagram reel Irvan shared: freeCodeCamp, Exercism, Learn Git
+  Branching, Jupyter, tldr pages, Compiler Explorer and Ollama, with links, as possible references
+  for future PythonID sessions. License and "free" claims checked against the project sites and
+  GitHub's license API; tldr's license left unconfirmed. Nothing installed or run.
+  [Source note](docs/free-dev-tools.md).
+- [Who does the chatbot work for? Internet advertising and agentic commerce](https://vanipy.com/kaji/ads-and-chatbots/) -
+  Irvan's own opinion note (typos fixed only): pay per view and click invite fraud, pay per
+  conversion is harder to fake, chatbots as ad space create a principal-agent problem; Meta Muse and
+  Stripe Link is his unverified impression; links the Stratechery piece.
+  [Source note](docs/ads-and-chatbots.md).
+- [Super Mario Bros. World 1-1: how the first level teaches, from Miyamoto's own words](https://vanipy.com/kaji/mario-1-1/) -
+  a desk summary of one IGN Southeast Asia article: the opening screens as a wordless tutorial, the
+  safe-then-fatal gap pair for the B-dash, building later levels first, and the author's points on
+  controls, music and NES limits; Miyamoto's words and the author's framing are kept apart, and the
+  2015 interview behind it was not read. [Source note](docs/mario-1-1.md).
+- [Real cities and terrain in 3D: Concept Studio OSM, blosm, BlenderGIS and the web routes](https://vanipy.com/kaji/bendang/map-views-interface/#m-osm-to-3d) -
+  a desk review of three Blender plugins that import real map data (what each costs, licenses,
+  API-key rules, where each stops) plus the two free web-native routes (three.js, MapLibre +
+  OpenFreeMap) for an interactive 3D map; nothing was run first-hand.
+  [Source note](docs/osm-to-3d.md).
+- [Long-running work on a phone: progress, pause and a foreground service](https://vanipy.com/kaji/long-running-work/) -
+  the three parts of Bidik's long-running export: a progress block (pass, frames, windowed speed,
+  ETA), pausing decode while the app is in the background, and a data-sync foreground service; what
+  was tested on an emulator, and what is only a diagnosis. [Source note](docs/long-running-work.md).
+- [Rules for Rulers and voting: CGP Grey's playlist, with The Dictator's Handbook behind it](https://vanipy.com/kaji/rules-for-rulers/) -
+  the keys-to-power model from CGP Grey's videos, a short note on the book behind it, Irvan's two
+  reflections quoted in his own words, and a one-line summary of each voting video; the book itself
+  was not read and the link between his thoughts and the model is labeled as our reading.
+  [Source note](docs/rules-for-rulers.md).
+- [Colonial history: how the game frames it](https://vanipy.com/kaji/bendang/conquest-endings/#m-colonial-framing) -
+  the rules for the game's colonial and war content (violence stays facts with no mechanic, disputed
+  points labeled, tuning numbers unverified, hero titles noted as later recognition) and what the
+  first four cards state. [Source note](docs/bendang-colonial-framing.md).
+- [DARVO: deny, attack, reverse victim and offender, explained](https://vanipy.com/kaji/darvo/) -
+  Freyd's 1997 pattern of responses to being held accountable, with the prevalence and awareness
+  findings labeled to the studies Wikipedia cites, and Sanggup's counter labeled as our own teaching
+  judgment. [Source note](docs/darvo.md).
+- [PenGPT: a generative transformer for handwriting and sketches, explained](https://vanipy.com/kaji/pengpt/) -
+  Greydanus's small pen-stroke transformers, with the ablations (data scale, augmentation and
+  context length beat architecture changes), the caption-cone finding and the author's stated
+  limits; summarized from the blog post only, images linked not copied, with an
+  [in-browser demo](https://vanipy.com/kaji/pengpt/demo/) (Apache-2.0 code by Sam Greydanus, weights
+  mirrored from his release; the README describes them as open but ships no separate weights
+  license). [Source note](docs/pengpt.md).
 
-- [import zerotrust: an IDSW talk, checked](https://vanipy.com/kaji/zero-trust/) - five slide CVEs checked against primary advisories (one identifier mismatch, score-version caveats), the FBI ARTEX FLASH verified, and OpenZiti's network/host/application deployment models with their trust boundaries. [Source note](docs/idsw-zero-trust-talk.md).
-- [Is AI safe? Yes, but: an IDSW keynote, checked](https://vanipy.com/kaji/ai-safety/) - the day-two keynote's references verified (shortcut learning, adversarial examples from pixels to stop signs to sentences, the COMPAS investigation) and its Indonesia-context charts kept to their survey year and population; illustrative numbers and the speaker's framings labeled as such. [Source note](docs/idsw-ai-safety-keynote.md).
-- [from air to packets and back: an IDSW talk, checked](https://vanipy.com/kaji/voice-packets/) - a talk's six-stage voice pipeline explained with an original diagram and every number verified: G.711 at 64 kbit/s, 160-byte payloads in 20 ms packets, 172 bytes with the RTP header, 200 as a minimal IPv4 packet, and why the example is illustrative rather than universal. [Source note](docs/idsw-voice-talk.md).
-- [(Human) Attention is All You Need: an IDSW talk, checked](https://vanipy.com/kaji/attention/) - the day-two attention-and-agents talk's references verified (Kahneman's WYSIATI, Asch 1946, Neff's three elements), its delegation boundary and Notice-Choose-Delegate-Review-Enough loop summarized, demo figures and slide-cited posts labeled as such. [Source note](docs/idsw-attention-talk.md).
-- [Front-End Job is Dying: What I Own as a Design Engineer: an IDSW talk, checked](https://vanipy.com/kaji/frontend-job/) - the design-engineering talk's assembly-versus-judgment argument separated from what verifies: the typed-contract example, the drag-and-drop quality checklist and the virtualization demo check out, while the market framing stays the speaker's position. [Source note](docs/idsw-frontend-job-talk.md).
+- [import zerotrust: an IDSW talk, checked](https://vanipy.com/kaji/zero-trust/) - five slide CVEs
+  checked against primary advisories (one identifier mismatch, score-version caveats), the FBI ARTEX
+  FLASH verified, and OpenZiti's network/host/application deployment models with their trust
+  boundaries. [Source note](docs/idsw-zero-trust-talk.md).
+- [Is AI safe? Yes, but: an IDSW keynote, checked](https://vanipy.com/kaji/ai-safety/) - the day-two
+  keynote's references verified (shortcut learning, adversarial examples from pixels to stop signs
+  to sentences, the COMPAS investigation) and its Indonesia-context charts kept to their survey year
+  and population; illustrative numbers and the speaker's framings labeled as such.
+  [Source note](docs/idsw-ai-safety-keynote.md).
+- [from air to packets and back: an IDSW talk, checked](https://vanipy.com/kaji/voice-packets/) - a
+  talk's six-stage voice pipeline explained with an original diagram and every number verified:
+  G.711 at 64 kbit/s, 160-byte payloads in 20 ms packets, 172 bytes with the RTP header, 200 as a
+  minimal IPv4 packet, and why the example is illustrative rather than universal.
+  [Source note](docs/idsw-voice-talk.md).
+- [(Human) Attention is All You Need: an IDSW talk, checked](https://vanipy.com/kaji/attention/) -
+  the day-two attention-and-agents talk's references verified (Kahneman's WYSIATI, Asch 1946, Neff's
+  three elements), its delegation boundary and Notice-Choose-Delegate-Review-Enough loop summarized,
+  demo figures and slide-cited posts labeled as such. [Source note](docs/idsw-attention-talk.md).
+- [Front-End Job is Dying: What I Own as a Design Engineer: an IDSW talk, checked](https://vanipy.com/kaji/frontend-job/) -
+  the design-engineering talk's assembly-versus-judgment argument separated from what verifies: the
+  typed-contract example, the drag-and-drop quality checklist and the virtualization demo check out,
+  while the market framing stays the speaker's position.
+  [Source note](docs/idsw-frontend-job-talk.md).
 
-- [Automatic layout for transit-style maps](https://vanipy.com/kaji/map-layout/) - options for fewer crossings, fewer bends, line spacing and text clearance on route maps like Tuju's: LOOM/octi (built and run on a bundled example and a toy graph only; parked unless a future test beats the current hand layout on width and readability), the Nöllenburg and Wolff optimization model, libavoid routing and others, with a measure-first plan; stop coordinates scoped to identity and footbridge/road-side decisions, not general geometry (and proximity is not walkability); the measure-first score, an A* walk-link router and a corridor packer are built as developer tools in Tuju (only the build-time score print is active; the map drawn is unchanged and routing/packing are not applied to it), licence compatibility with the AGPL left unresolved. [Source note](docs/automatic-map-layout.md).
+- [Automatic layout for transit-style maps](https://vanipy.com/kaji/map-layout/) - options for fewer
+  crossings, fewer bends, line spacing and text clearance on route maps like Tuju's: LOOM/octi
+  (built and run on a bundled example and a toy graph only; parked unless a future test beats the
+  current hand layout on width and readability), the Nöllenburg and Wolff optimization model,
+  libavoid routing and others, with a measure-first plan; stop coordinates scoped to identity and
+  footbridge/road-side decisions, not general geometry (and proximity is not walkability); the
+  measure-first score, an A* walk-link router and a corridor packer are built as developer tools in
+  Tuju (only the build-time score print is active; the map drawn is unchanged and routing/packing
+  are not applied to it), licence compatibility with the AGPL left unresolved.
+  [Source note](docs/automatic-map-layout.md).
 
-- [Hamming, Levenshtein and the cost of a missing letter](https://vanipy.com/kaji/edit-distance/) - illustrated reading of arXiv2211.12496v1, theorem assumptions and synthetic name-ranking examples; separate design proposal, no implementation claim. [Source note](docs/hamming-levenshtein-reading.md).
+- [Hamming, Levenshtein and the cost of a missing letter](https://vanipy.com/kaji/edit-distance/) -
+  illustrated reading of arXiv2211.12496v1, theorem assumptions and synthetic name-ranking examples;
+  separate design proposal, no implementation claim.
+  [Source note](docs/hamming-levenshtein-reading.md).
 
+- [Fork or keep: repos versus existing open source](https://vanipy.com/kaji/reuse/) - illustrated
+  comparison tables and [source note](docs/fork-or-keep-open-source-comparison.md), with named
+  candidates, four code-inspected followups and unexamined legacy scope labeled; no adoption, fork,
+  license change or integration proof.
 
-- [Fork or keep: repos versus existing open source](https://vanipy.com/kaji/reuse/) - illustrated comparison tables and [source note](docs/fork-or-keep-open-source-comparison.md), with named candidates, four code-inspected followups and unexamined legacy scope labeled; no adoption, fork, license change or integration proof.
+- [Secrets: three jobs, three tools (review)](https://vanipy.com/kaji/secrets/review/) - a design
+  review comparing a phone password vault, OpenBao for app and bot secrets, and SOPS-encrypted repo
+  config, with OpenBao claims linked to its own docs and cost/hosting left unverified; a decision
+  checklist, not an implementation. Nothing is built, installed, moved or paid for; Saku stays
+  parked.
 
-- [Secrets: three jobs, three tools (review)](https://vanipy.com/kaji/secrets/review/) - a design review comparing a phone password vault, OpenBao for app and bot secrets, and SOPS-encrypted repo config, with OpenBao claims linked to its own docs and cost/hosting left unverified; a decision checklist, not an implementation. Nothing is built, installed, moved or paid for; Saku stays parked.
+- [Secrets: OpenBao hosting options and leak recovery](https://vanipy.com/kaji/secrets/hosting-recovery/) -
+  first-pass follow-up research: vendor-advertised price floors explicitly not qualified as
+  recommendations, seal-method-dependent unseal tradeoffs, and a generic leaked-secret recovery
+  checklist grounded in GitHub's remediation guidance; no setup, signup, spend or real inventory.
 
-- [Secrets: OpenBao hosting options and leak recovery](https://vanipy.com/kaji/secrets/hosting-recovery/) - first-pass follow-up research: vendor-advertised price floors explicitly not qualified as recommendations, seal-method-dependent unseal tradeoffs, and a generic leaked-secret recovery checklist grounded in GitHub's remediation guidance; no setup, signup, spend or real inventory.
+- [tembung: contribution ideas (review)](https://vanipy.com/kaji/tembung/review/) - 19 grounded
+  contribution candidates for Herpiko's gettext translation editor (CI, tests, a public progress
+  badge, an AI-draft reviewer badge and more), each with effort, risk and whether maintainer buy-in
+  is needed first; an options page, nothing built or proposed upstream.
+  [Source note](docs/tembung-contribution-ideas.md).
 
-- [tembung: contribution ideas (review)](https://vanipy.com/kaji/tembung/review/) - 19 grounded contribution candidates for Herpiko's gettext translation editor (CI, tests, a public progress badge, an AI-draft reviewer badge and more), each with effort, risk and whether maintainer buy-in is needed first; an options page, nothing built or proposed upstream. [Source note](docs/tembung-contribution-ideas.md).
+- [satpam: contribution ideas (review)](https://vanipy.com/kaji/satpam/review/) - 9 grounded
+  contribution candidates for the private fork of Rezha's Telegram moderation bot (coverage lift, a
+  CI coverage gate, a contributor guide and more), each with effort, risk and whether maintainer
+  buy-in is needed first; an options page, nothing committed. The repo is private, so the page stays
+  high-level. [Source note](docs/satpam-contribution-ideas.md).
 
-- [satpam: contribution ideas (review)](https://vanipy.com/kaji/satpam/review/) - 9 grounded contribution candidates for the private fork of Rezha's Telegram moderation bot (coverage lift, a CI coverage gate, a contributor guide and more), each with effort, risk and whether maintainer buy-in is needed first; an options page, nothing committed. The repo is private, so the page stays high-level. [Source note](docs/satpam-contribution-ideas.md).
+- [Untuk Internal: Bangun Tool Sendiri, Langganan, atau On-premise Opensource? : an IDSW lightning talk, checked](https://vanipy.com/kaji/internal-tools/) -
+  the build-vs-subscribe-vs-self-hosted lightning talk's search destinations and example projects
+  verified (awesome-selfhosted, OpenObserve, Parseable, rustrak, the speaker's central-logs repo),
+  with decision criteria kept as the speaker's heuristics and partly legible slide text marked
+  approximate. [Source note](docs/idsw-internal-tools-talk.md).
 
-- [Untuk Internal: Bangun Tool Sendiri, Langganan, atau On-premise Opensource? : an IDSW lightning talk, checked](https://vanipy.com/kaji/internal-tools/) - the build-vs-subscribe-vs-self-hosted lightning talk's search destinations and example projects verified (awesome-selfhosted, OpenObserve, Parseable, rustrak, the speaker's central-logs repo), with decision criteria kept as the speaker's heuristics and partly legible slide text marked approximate. [Source note](docs/idsw-internal-tools-talk.md).
+- [What Good Mentorship Felt Like to Me as a Junior Engineer: an IDSW lightning talk, checked](https://vanipy.com/kaji/skill-confidence/) -
+  Luthfiyyah Hanifah Amari's four-quadrant skill x confidence framework, its per-quadrant
+  kondisi/solusi detail slides (quadrants 1-3 photographed; quadrant-4 detail not received), the
+  per-skill "not a finish line" close and the lead-role slide, grounded against the Gordon Training
+  four-learning-stages and situational-leadership sources the deck's footer credits; attribution
+  from the closing slide's printed name plus the official agenda, and the slide's "micromanage"
+  wording kept as the speaker's own. [Source note](docs/idsw-skill-confidence-slide.md).
+- [Tokenomics of Testing: an IDSW 2026 talk, checked](https://vanipy.com/kaji/test-tokenomics/) -
+  Ivo's evidence-first test review (four questions before writing or deleting a test, per-read token
+  budgeting), with each big number carrying its source-strength label: the 4,000-tests post readable
+  as satire (marked as one interpretation), the 1.3M figure self-reported, Koc's 417,906 net lines
+  measured with caveats, units kept distinct. [Source note](docs/idsw-test-tokenomics-talk.md).
+- [Everything Has an API If You're Willing to Prompt: an IDSW 2026 talk, checked](https://vanipy.com/kaji/prompt-api/) -
+  Bagas Wastu's reported agent-built dashboard from a workout app's private API, framed as the
+  speaker's account with the authorization boundary (explicit permission covering device, account,
+  data and intended use; token hygiene; fragile private APIs) and deliberately no extraction how-to.
+  [Source note](docs/idsw-prompt-api-talk.md).
+- [The Bugs Were Always There: an IDSW 2026 keynote, checked](https://vanipy.com/kaji/bugs-were-always-there/) -
+  Eko Kurniawan Khannedy's suspicion-to-small-experiment pattern across a balance race, cross-app
+  N+1 calls, cost per completed job and stateless queue positions (position calculation distinct
+  from tickets/sessions; Feistel numbers attributed, unreproduced), with a claim-strength table
+  separating speaker claims, illustrations and checked public sources.
+  [Source note](docs/idsw-eko-keynote.md).
+- [Mentor sign-off without accounts: what we learned building it](https://vanipy.com/kaji/mentor-signoff/) -
+  reusable design decisions from sanggup's cross-device sign-off: link-carried requests with their
+  readability limit stated in the UI, QR as convenience never the only path, hash-derived response
+  codes that record a conversation rather than identity, per-device state with its no-sync cost
+  stated, and the deploy-allowlist incident that proved a green pipeline is not a live page.
+- [IDSW 2026 schedule overview and a learning plan](docs/idsw-2026.md) - the published agenda
+  (checked 2026-11-21, subject to change), a reading of its themes, and a suggested session plan for
+  builders of AI-assisted personal software.
+- [Designing an AI chat composer](docs/designing-an-ai-chat-composer.md) - Sketch Together's video
+  about the AI message-input box: controls, attachments, voice, states, mobile behavior and
+  accessibility. Transcript-based reading, not a music-composition model or tested design rule.
 
-- [What Good Mentorship Felt Like to Me as a Junior Engineer: an IDSW lightning talk, checked](https://vanipy.com/kaji/skill-confidence/) - Luthfiyyah Hanifah Amari's four-quadrant skill x confidence framework, its per-quadrant kondisi/solusi detail slides (quadrants 1-3 photographed; quadrant-4 detail not received), the per-skill "not a finish line" close and the lead-role slide, grounded against the Gordon Training four-learning-stages and situational-leadership sources the deck's footer credits; attribution from the closing slide's printed name plus the official agenda, and the slide's "micromanage" wording kept as the speaker's own. [Source note](docs/idsw-skill-confidence-slide.md).
-- [Tokenomics of Testing: an IDSW 2026 talk, checked](https://vanipy.com/kaji/test-tokenomics/) - Ivo's evidence-first test review (four questions before writing or deleting a test, per-read token budgeting), with each big number carrying its source-strength label: the 4,000-tests post readable as satire (marked as one interpretation), the 1.3M figure self-reported, Koc's 417,906 net lines measured with caveats, units kept distinct. [Source note](docs/idsw-test-tokenomics-talk.md).
-- [Everything Has an API If You're Willing to Prompt: an IDSW 2026 talk, checked](https://vanipy.com/kaji/prompt-api/) - Bagas Wastu's reported agent-built dashboard from a workout app's private API, framed as the speaker's account with the authorization boundary (explicit permission covering device, account, data and intended use; token hygiene; fragile private APIs) and deliberately no extraction how-to. [Source note](docs/idsw-prompt-api-talk.md).
-- [The Bugs Were Always There: an IDSW 2026 keynote, checked](https://vanipy.com/kaji/bugs-were-always-there/) - Eko Kurniawan Khannedy's suspicion-to-small-experiment pattern across a balance race, cross-app N+1 calls, cost per completed job and stateless queue positions (position calculation distinct from tickets/sessions; Feistel numbers attributed, unreproduced), with a claim-strength table separating speaker claims, illustrations and checked public sources. [Source note](docs/idsw-eko-keynote.md).
-- [Mentor sign-off without accounts: what we learned building it](https://vanipy.com/kaji/mentor-signoff/) - reusable design decisions from sanggup's cross-device sign-off: link-carried requests with their readability limit stated in the UI, QR as convenience never the only path, hash-derived response codes that record a conversation rather than identity, per-device state with its no-sync cost stated, and the deploy-allowlist incident that proved a green pipeline is not a live page.
-- [IDSW 2026 schedule overview and a learning plan](docs/idsw-2026.md) - the published agenda (checked 2026-11-21, subject to change), a reading of its themes, and a suggested session plan for builders of AI-assisted personal software.
-- [Designing an AI chat composer](docs/designing-an-ai-chat-composer.md) - Sketch Together's video about the AI message-input box: controls, attachments, voice, states, mobile behavior and accessibility. Transcript-based reading, not a music-composition model or tested design rule.
+- [One review page per decision set](docs/human-review-pages.md) - a reusable method for collecting
+  a person's decisions: one page, limits and non-goals per option, not-proposed items listed with
+  reasons, ticks stored only on the reviewer's device, and narrow interpretation of the reply (an
+  everything-ticked reply is not a blank cheque; money, other people and accounts still need their
+  own approval).
 
-- [One review page per decision set](docs/human-review-pages.md) - a reusable method for collecting a person's decisions: one page, limits and non-goals per option, not-proposed items listed with reasons, ticks stored only on the reviewer's device, and narrow interpretation of the reply (an everything-ticked reply is not a blank cheque; money, other people and accounts still need their own approval).
+- [Legal clearance for a software mascot](docs/mascot-legal-clearance.md) - what clearance can and
+  cannot mean, free searches, official fee tables for Indonesia, US, EU and Madrid, published US
+  opinion prices; Indonesian opinion prices unknown, not legal advice.
 
-- [Legal clearance for a software mascot](docs/mascot-legal-clearance.md) - what clearance can and cannot mean, free searches, official fee tables for Indonesia, US, EU and Madrid, published US opinion prices; Indonesian opinion prices unknown, not legal advice.
+- [Lottie, Rive and Android animation options](docs/lottie-rive-android-animation.md) - in-app
+  motion, mascot tools, authoring costs and documented widget limits; vendor benchmarks attributed,
+  launcher behavior untested. Includes an original decision map.
 
-- [Lottie, Rive and Android animation options](docs/lottie-rive-android-animation.md) - in-app motion, mascot tools, authoring costs and documented widget limits; vendor benchmarks attributed, launcher behavior untested. Includes an original decision map.
+- [Local-first software](docs/local-first-software.md) - source ideals and unvalidated design
+  proposals.
 
-- [Local-first software](docs/local-first-software.md) - source ideals and unvalidated design proposals.
+- [How always-on bots work](docs/always-on-bot-patterns.md) - a 7-minute talk on the agent loop,
+  tools, channels, memory layers, proactive wake-ups and permissions, from a transcript of the
+  audio; the speaker's account, vendor interest noted, nothing verified inside any named product.
+- [Showing an edit conflict as branches](docs/conflict-resolution-ui-idea.md) - an unbuilt, untested
+  UI idea; sync and merge behavior remain open.
+- [Crypto in Indonesia: supervision, seller tax and wallet design](docs/crypto-in-indonesia-regulation-tax-wallet-choice.md) -
+  dated summary of official texts, not financial, legal or tax advice.
+- [Bank counts and listed bank tickers in Indonesia](docs/2026-11-17-jumlah-bank-indonesia.md) -
+  dated counts, 48 listing candidates and KBMI thresholds; listing coverage and per-bank capital
+  figures remain unverified.
 
-- [How always-on bots work](docs/always-on-bot-patterns.md) - a 7-minute talk on the agent loop, tools, channels, memory layers, proactive wake-ups and permissions, from a transcript of the audio; the speaker's account, vendor interest noted, nothing verified inside any named product.
-- [Showing an edit conflict as branches](docs/conflict-resolution-ui-idea.md) - an unbuilt, untested UI idea; sync and merge behavior remain open.
-- [Crypto in Indonesia: supervision, seller tax and wallet design](docs/crypto-in-indonesia-regulation-tax-wallet-choice.md) - dated summary of official texts, not financial, legal or tax advice.
-- [Bank counts and listed bank tickers in Indonesia](docs/2026-11-17-jumlah-bank-indonesia.md) - dated counts, 48 listing candidates and KBMI thresholds; listing coverage and per-bank capital figures remain unverified.
+- [AI trading, herding and forced model diversity (a Fed speech and one idea)](docs/2026-11-30-ai-trading-herding-fed-speech.md) -
+  what Governor Barr's 16 Nov 2026 speech says about similar AI trading models, collusion and
+  concentration, kept apart from Irvan's own idea of forcing models to differ, with the oil break-up
+  and browser-choice analogies checked; the speech's footnoted studies and the idea itself are
+  unverified.
+- [Valuing banks with public data](docs/menilai-valuasi-bank-dengan-data-publik.md) - a proposed
+  method, public-source checks and open modeling limits; no valuation or field study was run.
+- [Mother's maiden name in bank services](docs/nama-ibu-kandung-layanan-bank.md) - what checked OJK
+  texts say about digital authentication and SLIK; mandatory-field status and exceptions remain
+  unverified.
+- [Measuring the economy independently](docs/mengukur-ekonomi-independen.md) - a proposed research
+  protocol; fieldwork has not been run and example figures remain unverified.
+- [BNI Sandbox Tester prototype](docs/prototipe-bni-sandbox-tester.md) - an unexecuted sandbox
+  design and unverified SNAP shortlist; no code or API call was run.
+- [WonderOS items and local-first notes](docs/wonderos-items-and-local-first-notes.md) - a project
+  reading; sync behavior was not checked.
+- [Proving a sync/merge core with Lean and related tools](docs/proving-a-sync-merge-core-with-lean-and-friends.md) -
+  project claims are attributed, not independently verified; no proof or tool test was run.
+- [Receiving payments from Indonesia](docs/receiving-payments-from-indonesia.md) - general provider
+  information, checked 2026-11-16, Payoneer US receiving accounts added 2026-11-24; not financial or
+  tax advice.
+- [Shizuku as an app-update option](docs/shizuku-app-updates.md) - a supplement to the app-update
+  comparison; setup and fit were not tested.
+- [Changing an Android application ID](docs/android-application-id-change.md) - official-docs
+  reading and migration checks; not tested on a device.
+- [The End of Software Copyright](docs/lemley-software-copyright.md) - a critical reading of
+  Lemley's U.S.-focused argument about AI-generated software, authorship, licensing and the limits
+  of its empirical claims.
 
-- [AI trading, herding and forced model diversity (a Fed speech and one idea)](docs/2026-11-30-ai-trading-herding-fed-speech.md) - what Governor Barr's 16 Nov 2026 speech says about similar AI trading models, collusion and concentration, kept apart from Irvan's own idea of forcing models to differ, with the oil break-up and browser-choice analogies checked; the speech's footnoted studies and the idea itself are unverified.
-- [Valuing banks with public data](docs/menilai-valuasi-bank-dengan-data-publik.md) - a proposed method, public-source checks and open modeling limits; no valuation or field study was run.
-- [Mother's maiden name in bank services](docs/nama-ibu-kandung-layanan-bank.md) - what checked OJK texts say about digital authentication and SLIK; mandatory-field status and exceptions remain unverified.
-- [Measuring the economy independently](docs/mengukur-ekonomi-independen.md) - a proposed research protocol; fieldwork has not been run and example figures remain unverified.
-- [BNI Sandbox Tester prototype](docs/prototipe-bni-sandbox-tester.md) - an unexecuted sandbox design and unverified SNAP shortlist; no code or API call was run.
-- [WonderOS items and local-first notes](docs/wonderos-items-and-local-first-notes.md) - a project reading; sync behavior was not checked.
-- [Proving a sync/merge core with Lean and related tools](docs/proving-a-sync-merge-core-with-lean-and-friends.md) - project claims are attributed, not independently verified; no proof or tool test was run.
-- [Receiving payments from Indonesia](docs/receiving-payments-from-indonesia.md) - general provider information, checked 2026-11-16, Payoneer US receiving accounts added 2026-11-24; not financial or tax advice.
-- [Shizuku as an app-update option](docs/shizuku-app-updates.md) - a supplement to the app-update comparison; setup and fit were not tested.
-- [Changing an Android application ID](docs/android-application-id-change.md) - official-docs reading and migration checks; not tested on a device.
-- [The End of Software Copyright](docs/lemley-software-copyright.md) - a critical reading of Lemley's U.S.-focused argument about AI-generated software, authorship, licensing and the limits of its empirical claims.
+- [PAN as a model for sharing research tasks](docs/pan-shared-tasks.md) - what Webis's PAN
+  shared-task series and TIRA do (defined tasks, submitted software that can be re-run), and what a
+  small project could borrow.
 
-- [PAN as a model for sharing research tasks](docs/pan-shared-tasks.md) - what Webis's PAN shared-task series and TIRA do (defined tasks, submitted software that can be re-run), and what a small project could borrow.
+- [Android home-screen widgets: which views are allowed, and how taps work in lists](docs/android-home-screen-widget-view-and-tap-constraints.md) -
+  Android documentation summary; runtime behavior was not tested.
+- [Android app updates without the APK hunt](docs/android-app-updates.md) - the signing-key and
+  prompt rules behind every update route, and five routes compared: in-app updater, Obtainium, own
+  F-Droid repo, Google Play tracks, and manual APKs.
+- [Mihon's keep-alive progress notification for batch update checks](https://vanipy.com/kaji/update-progress-notification/) -
+  how Mihon (the Tachiyomi fork) keeps a long library update visible and alive: a WorkManager worker
+  promoted to a foreground service, one cached ongoing notification with a determinate progress bar,
+  updates throttled to 500 ms and posted before and after each item, a cancel action, and
+  unconditional cleanup; with which halves transfer to Unggun (the notification is straightforward,
+  the foreground-service promotion needs native glue).
+  [Source note](docs/mihon-update-progress-notification.md).
+- [How To Make (almost) Anything 2026](docs/htmaa-2026.md) - lecture and recitation summaries, a
+  Hacker News discussion, and explicit coverage limits.
+- [How Freebuff says its ad-funded coding agent is paid for](docs/freebuff-ad-funded-ai-tools.md) -
+  company claims on ads, usage limits and paid plans; no evidence of actual cost coverage.
+- [Zero-cash break-even method](docs/zero-cash-break-even.md) - a reusable way to price small offers
+  when the real input is time, not cash: cash break-even vs economic break-even, with imputed labor,
+  scenario discipline and fee verification.
 
-- [Android home-screen widgets: which views are allowed, and how taps work in lists](docs/android-home-screen-widget-view-and-tap-constraints.md) - Android documentation summary; runtime behavior was not tested.
-- [Android app updates without the APK hunt](docs/android-app-updates.md) - the signing-key and prompt rules behind every update route, and five routes compared: in-app updater, Obtainium, own F-Droid repo, Google Play tracks, and manual APKs.
-- [Mihon's keep-alive progress notification for batch update checks](https://vanipy.com/kaji/update-progress-notification/) - how Mihon (the Tachiyomi fork) keeps a long library update visible and alive: a WorkManager worker promoted to a foreground service, one cached ongoing notification with a determinate progress bar, updates throttled to 500 ms and posted before and after each item, a cancel action, and unconditional cleanup; with which halves transfer to Unggun (the notification is straightforward, the foreground-service promotion needs native glue). [Source note](docs/mihon-update-progress-notification.md).
-- [How To Make (almost) Anything 2026](docs/htmaa-2026.md) - lecture and recitation summaries, a Hacker News discussion, and explicit coverage limits.
-- [How Freebuff says its ad-funded coding agent is paid for](docs/freebuff-ad-funded-ai-tools.md) - company claims on ads, usage limits and paid plans; no evidence of actual cost coverage.
-- [Zero-cash break-even method](docs/zero-cash-break-even.md) - a reusable way to price small offers when the real input is time, not cash: cash break-even vs economic break-even, with imputed labor, scenario discipline and fee verification.
+- [What it would take to create .jakarta](docs/jakarta-tld.md) - the ICANN path for a city TLD,
+  current .jakarta status, costs, government support rules, and the .amsterdam precedent.
+- [Jakarta Smart City feasibility sketch for .jakarta](docs/jakarta-smart-city-feasibility.md) -
+  indicative Rupiah fee conversions and a proposal outline, with BLUD authority, procurement path,
+  demand, and costs left for proper study and review.
+- [Synthesia: a falling-notes piano practice tool](docs/synthesia-piano-practice-tool.md) - what its
+  About page says: falling notes, standard MIDI/MusicXML songs, and a donations-to-paid history;
+  company claims not independently verified.
+- [Repo Exchange: a public catalogue of GitHub repos ranked by star growth](docs/repoexchange.md) -
+  what repoexchange.web.id's public pages offer (24H/7D/30D star-growth leaderboard, editor's picks,
+  reviewed submissions); no RSS or newsletter at check time, figures not cross-checked.
 
-- [What it would take to create .jakarta](docs/jakarta-tld.md) - the ICANN path for a city TLD, current .jakarta status, costs, government support rules, and the .amsterdam precedent.
-- [Jakarta Smart City feasibility sketch for .jakarta](docs/jakarta-smart-city-feasibility.md) - indicative Rupiah fee conversions and a proposal outline, with BLUD authority, procurement path, demand, and costs left for proper study and review.
-- [Synthesia: a falling-notes piano practice tool](docs/synthesia-piano-practice-tool.md) - what its About page says: falling notes, standard MIDI/MusicXML songs, and a donations-to-paid history; company claims not independently verified.
-- [Repo Exchange: a public catalogue of GitHub repos ranked by star growth](docs/repoexchange.md) - what repoexchange.web.id's public pages offer (24H/7D/30D star-growth leaderboard, editor's picks, reviewed submissions); no RSS or newsletter at check time, figures not cross-checked.
+Project-specific research that only makes sense inside its own project stays in that project's
+repository instead.
 
-Project-specific research that only makes sense inside its own project stays in that project's repository instead.
+- [NEO App and Excellent: app hosting and managed email](https://vanipy.com/kaji/cloud-and-email/) -
+  a public-source service guide, category distinctions, advertised commercial terms and questions
+  before choosing. [Source note](docs/cloud-and-email.md).
 
-- [NEO App and Excellent: app hosting and managed email](https://vanipy.com/kaji/cloud-and-email/) - a public-source service guide, category distinctions, advertised commercial terms and questions before choosing. [Source note](docs/cloud-and-email.md).
+- [Midtrans agent skills and receiving customer payments](https://vanipy.com/kaji/midtrans/) - beta
+  integration guidance, Payment Link versus app checkout, individual merchant requirements, dated
+  fees and payout limits. [Source note](docs/midtrans.md).
 
-- [Midtrans agent skills and receiving customer payments](https://vanipy.com/kaji/midtrans/) - beta integration guidance, Payment Link versus app checkout, individual merchant requirements, dated fees and payout limits. [Source note](docs/midtrans.md).
+- [IDSW community noticeboard](https://vanipy.com/kaji/noticeboard/) - 20 deduplicated job, tool and
+  service leads with verification labels, price discrepancies and private contacts excluded.
+  [Source note](docs/idsw-noticeboard.md).
 
-- [IDSW community noticeboard](https://vanipy.com/kaji/noticeboard/) - 20 deduplicated job, tool and service leads with verification labels, price discrepancies and private contacts excluded. [Source note](docs/idsw-noticeboard.md).
-
-- [Forking a phone browser to allow screen sharing](https://vanipy.com/kaji/mobile-screen-share/) - why Android browsers lack getDisplayMedia, what Chromium already has, four routes from a private fork to a Bidik WebView bridge, verified vs judgment labelled. [Research note](docs/mobile-browser-screen-share.md).
-- [Remote Browser](https://vanipy.com/kaji/remotebrowser/) - open-source browser fleet, API/SDK use, VM requirements, optional LLM harness, production safety and AGPL limits. [Research note](docs/remotebrowser.md).
+- [Forking a phone browser to allow screen sharing](https://vanipy.com/kaji/mobile-screen-share/) -
+  why Android browsers lack getDisplayMedia, what Chromium already has, four routes from a private
+  fork to a Bidik WebView bridge, verified vs judgment labelled.
+  [Research note](docs/mobile-browser-screen-share.md).
+- [Remote Browser](https://vanipy.com/kaji/remotebrowser/) - open-source browser fleet, API/SDK use,
+  VM requirements, optional LLM harness, production safety and AGPL limits.
+  [Research note](docs/remotebrowser.md).
 
 - [PingPolls: a conversation, a choice and a timing signal](https://vanipy.com/kaji/pingpolls/)
 - [Dukkung: one creator page for tips, sales and memberships](https://vanipy.com/kaji/dukkung/)
@@ -142,48 +438,136 @@ Project-specific research that only makes sense inside its own project stays in 
 - [YukYuk: AI media tools, credits and visibility choices](https://vanipy.com/kaji/yukyuk/)
 - [Genesis: schema and GCP infrastructure in one workspace](https://vanipy.com/kaji/genesis/)
 
-- [CodingTool.dev](https://vanipy.com/kaji/codingtool/) - utilities, examples and local/hybrid/server processing limits.
+- [CodingTool.dev](https://vanipy.com/kaji/codingtool/) - utilities, examples and
+  local/hybrid/server processing limits.
 
-- [Laras Router](https://vanipy.com/kaji/larasrouter/) - model API compatibility, QRIS wallet, token rates and billing/data boundaries.
+- [Laras Router](https://vanipy.com/kaji/larasrouter/) - model API compatibility, QRIS wallet, token
+  rates and billing/data boundaries.
 
-- [InfoTech Jakarta](https://vanipy.com/kaji/infotech-jakarta/) - public event feed/calendar, verify actual event with organizers.
+- [InfoTech Jakarta](https://vanipy.com/kaji/infotech-jakarta/) - public event feed/calendar, verify
+  actual event with organizers.
 
-- [Intelecto](https://vanipy.com/kaji/intelecto/) - textbook/Reader/LMS ecosystem, in-product AI and unconfirmed external access.
+- [Intelecto](https://vanipy.com/kaji/intelecto/) - textbook/Reader/LMS ecosystem, in-product AI and
+  unconfirmed external access.
 
-- [Models so far](https://vanipy.com/kaji/models/) - ten model references, named download sizes, license caveats and runtime limits, plus on-device/system-model and provider cost-control notes moved in from kemas and denyut on 8 Dec 2026.
+- [Models so far](https://vanipy.com/kaji/models/) - ten model references, named download sizes,
+  license caveats and runtime limits, plus on-device/system-model and provider cost-control notes
+  moved in from kemas and denyut on 8 Dec 2026.
 
-- [Free hosting and storage: what the vendor pages say](https://vanipy.com/kaji/free-hosting/) - one home for the free-tier and price facts researched for tindak, tampung and denyut: always-on VMs, Cloudflare, free databases, GitHub as storage, append-only backup routes (restic, B2 Object Lock, Borg, R2, Oracle retention), Oracle Always Free in detail, paid examples (Hetzner, Biznet, RunPod) and big-cloud intro offers. Dated snapshots from 16-18 Nov 2026; nothing deployed. [Source note](docs/free-hosting.md).
+- [Free hosting and storage: what the vendor pages say](https://vanipy.com/kaji/free-hosting/) - one
+  home for the free-tier and price facts researched for tindak, tampung and denyut: always-on VMs,
+  Cloudflare, free databases, GitHub as storage, append-only backup routes (restic, B2 Object Lock,
+  Borg, R2, Oracle retention), Oracle Always Free in detail, paid examples (Hetzner, Biznet, RunPod)
+  and big-cloud intro offers. Dated snapshots from 16-18 Nov 2026; nothing deployed.
+  [Source note](docs/free-hosting.md).
 
-- [webxdc: upgrading an app and keeping its state, and Web Crypto availability](https://vanipy.com/kaji/webxdc/) - what a Delta Chat forum thread reports about replacing a shared app while keeping state (treat a new app file as a new instance; plan export/import), and where `crypto.subtle` works across webxdc clients (feature-detect and fail closed). Reading only, nothing run. [Source note](docs/webxdc.md).
+- [webxdc: upgrading an app and keeping its state, and Web Crypto availability](https://vanipy.com/kaji/webxdc/) -
+  what a Delta Chat forum thread reports about replacing a shared app while keeping state (treat a
+  new app file as a new instance; plan export/import), and where `crypto.subtle` works across webxdc
+  clients (feature-detect and fail closed). Reading only, nothing run.
+  [Source note](docs/webxdc.md).
 
-- [What consumer AI subscriptions allow outside their own apps](https://vanipy.com/kaji/consumer-ai-subscriptions/) - Gemini/Antigravity, Claude and Grok/X terms on powering your own app from a chat subscription: no consumer plan found to license embedding, each vendor's sanctioned surface is its own first-party harness, and CLI-wrapping is unsettled for all. Research dated 20 Nov 2026. [Source note](docs/consumer-ai-subscriptions.md).
+- [What consumer AI subscriptions allow outside their own apps](https://vanipy.com/kaji/consumer-ai-subscriptions/) -
+  Gemini/Antigravity, Claude and Grok/X terms on powering your own app from a chat subscription: no
+  consumer plan found to license embedding, each vendor's sanctioned surface is its own first-party
+  harness, and CLI-wrapping is unsettled for all. Research dated 20 Nov 2026.
+  [Source note](docs/consumer-ai-subscriptions.md).
 
-- [mobile-agent-testers](https://vanipy.com/kaji/mobile-agent-testers/) - 20 AI testers on 20 phones via GitHub Actions, the author's own results, and how it could test our Android apps. Read from public sources, not run. Added 8 Dec 2026: hosted device-testing options (Genymotion, Firebase Test Lab with its 2027 shutdown date, AWS Device Farm) and documented Android-emulator-in-GitHub-Actions setup facts, moved from denyut.
+- [mobile-agent-testers](https://vanipy.com/kaji/mobile-agent-testers/) - 20 AI testers on 20 phones
+  via GitHub Actions, the author's own results, and how it could test our Android apps. Read from
+  public sources, not run. Added 8 Dec 2026: hosted device-testing options (Genymotion, Firebase
+  Test Lab with its 2027 shutdown date, AWS Device Farm) and documented
+  Android-emulator-in-GitHub-Actions setup facts, moved from denyut.
 
-- [e2e](https://vanipy.com/kaji/e2e/) - open-source test framework (web, iOS, Android) with optional agent steps and cache replay; how it pairs with mobile-agent-testers. Read from public sources, not run.
+- [e2e](https://vanipy.com/kaji/e2e/) - open-source test framework (web, iOS, Android) with optional
+  agent steps and cache replay; how it pairs with mobile-agent-testers. Read from public sources,
+  not run.
 
-- [PI-Desktop](https://vanipy.com/kaji/pi-desktop/) - desktop workspace for coding agents with plugins and any-model support; version mismatch noted, not run.
+- [PI-Desktop](https://vanipy.com/kaji/pi-desktop/) - desktop workspace for coding agents with
+  plugins and any-model support; version mismatch noted, not run.
 
-- [usaciv: Karpathy's 7-hour Claude Code map of the US](https://vanipy.com/kaji/bendang/usaciv/) - 31 datasets on a 25 km hex grid, ~45k lines in one session, skipped states and the verification gap; spawned [bendang](https://github.com/irvan-putra/bendang), the same idea for Indonesia. Read from public sources, not run. [Source note](docs/usaciv.md).
+- [usaciv: Karpathy's 7-hour Claude Code map of the US](https://vanipy.com/kaji/bendang/usaciv/) -
+  31 datasets on a 25 km hex grid, ~45k lines in one session, skipped states and the verification
+  gap; spawned [bendang](https://github.com/irvan-putra/bendang), the same idea for Indonesia. Read
+  from public sources, not run. [Source note](docs/usaciv.md).
 
-- [Left to Solve: crowdsourced AI agents vs every open math problem](https://vanipy.com/kaji/left-to-solve/) - 62k problems as Lean 4 holes, agents on owners' machines, the kernel decides; what the 18.4% headline counts vs the 2,481 open problems actually solved, the ~22% mis-stated-statement rate, and why it jumped overnight. Read from public sources; protocol not run. [Source note](docs/left-to-solve.md).
-- [A MikroTik topology scanner in a chat: the discussion, and the tools people already use](https://vanipy.com/kaji/mikrotik-topology/) - a name-free, translated record of a discussion in the public buildclub.ai Jakarta group about a closed-source tool that scans a MikroTik network and exports a diagram: what it claims, the trust hesitation (closed source versus an isolated, read-only test), and the monitoring tools people already use (The Dude, Cacti, Spiceworks, PRTG) set beside what their public pages say. Nothing was run and the tool was not inspected; the poster is not named. [Source note](docs/mikrotik-topology.md).
-- [Plenty of books, short on variety? A buildclub.ai Jakarta discussion on Indonesian writing](https://vanipy.com/kaji/indonesian-writing-variety/) - a 4 Dec 2026 group chat (the other member, Christoforus Yoga Haryanto, named and quoted with his agreement, as are Irvan's lines) plus the shared ChatGPT answer it linked, translated from Indonesian, with the full original text archived at the bottom: the "writing emergency" versus "variety shortage" disagreement, the answer's seven homogenization mechanisms with the studies it cites, its intellectual-diversity-deficit closing, and Irvan's idea of an Indonesian literacy dashboard with a variety metric. None of the answer's claims were checked against its sources. [Source note](docs/indonesian-writing-variety.md).
-- [Archived copy: the shared ChatGPT answer on Indonesian writing variety](https://vanipy.com/kaji/indonesian-writing-variety/#archive) - merged into the note above: full Indonesian text of the shared ChatGPT conversation, copied 4 Dec 2026 with the permission of Christoforus Yoga Haryanto, who is named and quoted on the page, source links kept, claims unchecked. Also archives a Claude artifact shared by him (transcribed from screenshots) and redraws its charts from public data (OpenAlex, World Bank, UNESCO UIS, Atlas of Economic Complexity).
-- [A society built for humans and AI agents: a problem inventory from a chat discussion](https://vanipy.com/kaji/ai-native-society/) - a cleaned-up, name-free record of a discussion in the public buildclub.ai Jakarta group on designing an AI-native society: nine problem areas (identity, authority, delegation, trust, accountability, ownership, economy, governance, human development), the difference between a harness and a society, and open threads such as fraud, misrepresentation and compelled disclosure. A chat record, not research; unverified and labelled.
-- [How to design a game that flows: mechanics, loops and decisions](https://vanipy.com/kaji/bendang/game-design/) - the MDA framework, Daniel Cook's loops and arcs, Sid Meier's interesting decisions and Dormans's feedback loops, read from public sources, then a look at why bendang v0.5.18 does not flow (no long clock, build choices without tradeoffs, hard-to-read turns left) and ten ordered changes to try. Our reading of bendang is from its page source, not a play-test; numbers are starting guesses. [Source note](docs/game-design.md).
+- [Left to Solve: crowdsourced AI agents vs every open math problem](https://vanipy.com/kaji/left-to-solve/) -
+  62k problems as Lean 4 holes, agents on owners' machines, the kernel decides; what the 18.4%
+  headline counts vs the 2,481 open problems actually solved, the ~22% mis-stated-statement rate,
+  and why it jumped overnight. Read from public sources; protocol not run.
+  [Source note](docs/left-to-solve.md).
+- [A MikroTik topology scanner in a chat: the discussion, and the tools people already use](https://vanipy.com/kaji/mikrotik-topology/) -
+  a name-free, translated record of a discussion in the public buildclub.ai Jakarta group about a
+  closed-source tool that scans a MikroTik network and exports a diagram: what it claims, the trust
+  hesitation (closed source versus an isolated, read-only test), and the monitoring tools people
+  already use (The Dude, Cacti, Spiceworks, PRTG) set beside what their public pages say. Nothing
+  was run and the tool was not inspected; the poster is not named.
+  [Source note](docs/mikrotik-topology.md).
+- [Plenty of books, short on variety? A buildclub.ai Jakarta discussion on Indonesian writing](https://vanipy.com/kaji/indonesian-writing-variety/) -
+  a 4 Dec 2026 group chat (the other member, Christoforus Yoga Haryanto, named and quoted with his
+  agreement, as are Irvan's lines) plus the shared ChatGPT answer it linked, translated from
+  Indonesian, with the full original text archived at the bottom: the "writing emergency" versus
+  "variety shortage" disagreement, the answer's seven homogenization mechanisms with the studies it
+  cites, its intellectual-diversity-deficit closing, and Irvan's idea of an Indonesian literacy
+  dashboard with a variety metric. None of the answer's claims were checked against its sources.
+  [Source note](docs/indonesian-writing-variety.md).
+- [Archived copy: the shared ChatGPT answer on Indonesian writing variety](https://vanipy.com/kaji/indonesian-writing-variety/#archive) -
+  merged into the note above: full Indonesian text of the shared ChatGPT conversation, copied 4 Dec
+  2026 with the permission of Christoforus Yoga Haryanto, who is named and quoted on the page,
+  source links kept, claims unchecked. Also archives a Claude artifact shared by him (transcribed
+  from screenshots) and redraws its charts from public data (OpenAlex, World Bank, UNESCO UIS, Atlas
+  of Economic Complexity).
+- [A society built for humans and AI agents: a problem inventory from a chat discussion](https://vanipy.com/kaji/ai-native-society/) -
+  a cleaned-up, name-free record of a discussion in the public buildclub.ai Jakarta group on
+  designing an AI-native society: nine problem areas (identity, authority, delegation, trust,
+  accountability, ownership, economy, governance, human development), the difference between a
+  harness and a society, and open threads such as fraud, misrepresentation and compelled disclosure.
+  A chat record, not research; unverified and labelled.
+- [How to design a game that flows: mechanics, loops and decisions](https://vanipy.com/kaji/bendang/game-design/) -
+  the MDA framework, Daniel Cook's loops and arcs, Sid Meier's interesting decisions and Dormans's
+  feedback loops, read from public sources, then a look at why bendang v0.5.18 does not flow (no
+  long clock, build choices without tradeoffs, hard-to-read turns left) and ten ordered changes to
+  try. Our reading of bendang is from its page source, not a play-test; numbers are starting
+  guesses. [Source note](docs/game-design.md).
 
-- [It: agent-built pages on every screen you own, two-way](https://vanipy.com/kaji/it/) - a desk review of Aaryan Kapoor's It: a local program that lets a coding agent put a live page on any paired screen and brings taps back into the conversation, with the loop, the local/network design, the agent skill's contract and safety rules, and the source-available It License 1.1 (personal forking fine; no code into Daya or Denyut; skill and docs freely copyable). Read from the repository and docs, not run. [Source note](docs/it.md).
+- [It: agent-built pages on every screen you own, two-way](https://vanipy.com/kaji/it/) - a desk
+  review of Aaryan Kapoor's It: a local program that lets a coding agent put a live page on any
+  paired screen and brings taps back into the conversation, with the loop, the local/network design,
+  the agent skill's contract and safety rules, and the source-available It License 1.1 (personal
+  forking fine; no code into Daya or Denyut; skill and docs freely copyable). Read from the
+  repository and docs, not run. [Source note](docs/it.md).
 
-- [The Loop Is the Product: an AI Engineer talk, checked](https://vanipy.com/kaji/loop-is-the-product/) - Roland Gavrilescu (Introspection, ex-xAI agent infra) lays out a three-idea blueprint for auto research: the loop is the product (an OpenClaw car-buying loop, OODA loops, signals and verifiers), system distillation is the moat (agent recipes in git: failures become judges and evals, repeated behavior becomes skills, the maker's taste encoded in evals), and valued work per watt (value first, economics second; Cursor and Cognition as the pattern). Read from the YouTube auto-transcript Irvan shared, cross-checked with two public write-ups, with a transcript-corrections table and the unverified items; nothing was run. [Source note](docs/loop-is-the-product.md).
+- [The Loop Is the Product: an AI Engineer talk, checked](https://vanipy.com/kaji/loop-is-the-product/) -
+  Roland Gavrilescu (Introspection, ex-xAI agent infra) lays out a three-idea blueprint for auto
+  research: the loop is the product (an OpenClaw car-buying loop, OODA loops, signals and
+  verifiers), system distillation is the moat (agent recipes in git: failures become judges and
+  evals, repeated behavior becomes skills, the maker's taste encoded in evals), and valued work per
+  watt (value first, economics second; Cursor and Cognition as the pattern). Read from the YouTube
+  auto-transcript Irvan shared, cross-checked with two public write-ups, with a
+  transcript-corrections table and the unverified items; nothing was run.
+  [Source note](docs/loop-is-the-product.md).
 
-- [AI startup hiring round-up, Build Club Q2 2026, checked in December](https://vanipy.com/kaji/hiring-roundup-build-club/) - the 13 leads in a 23 Apr 2026 LinkedIn round-up of AI startup roles, each checked against the company's own jobs page on 5 Dec 2026: Exa, Heidi, Lovable and mostly Bland still open, the rest not confirmed, Haast's board now sales and marketing only. Contact names and commenters left out; nothing applied to.
+- [AI startup hiring round-up, Build Club Q2 2026, checked in December](https://vanipy.com/kaji/hiring-roundup-build-club/) -
+  the 13 leads in a 23 Apr 2026 LinkedIn round-up of AI startup roles, each checked against the
+  company's own jobs page on 5 Dec 2026: Exa, Heidi, Lovable and mostly Bland still open, the rest
+  not confirmed, Haast's board now sales and marketing only. Contact names and commenters left out;
+  nothing applied to.
 
-- [Camera lag in three.js: smoothing, stutter and input delay, and how to fix each](https://vanipy.com/kaji/threejs-camera-lag/) - the three things "camera lag" usually means in a three.js scene (a smooth-follow trail tuned wrong, stutter from per-frame work, and input delay), with the standard fix for each: MathUtils.damp with a clock delta instead of fixed-factor lerp, no allocations in the render loop, pixel-ratio caps, controls.update() once per frame with damping, what to measure before tuning, a cinematic flythrough camera section (keyframes vs one curve, using the fantasi repo's camera code as the example) and a generic third-person game follow camera (raycast collision, zoom, lock-on). A reference note from the official three.js docs, checked 5 Dec 2026; snippets are patterns, not run against a specific app. [Source note](docs/threejs-camera-lag.md).
+- [Camera lag in three.js: smoothing, stutter and input delay, and how to fix each](https://vanipy.com/kaji/threejs-camera-lag/) -
+  the three things "camera lag" usually means in a three.js scene (a smooth-follow trail tuned
+  wrong, stutter from per-frame work, and input delay), with the standard fix for each:
+  MathUtils.damp with a clock delta instead of fixed-factor lerp, no allocations in the render loop,
+  pixel-ratio caps, controls.update() once per frame with damping, what to measure before tuning, a
+  cinematic flythrough camera section (keyframes vs one curve, using the fantasi repo's camera code
+  as the example) and a generic third-person game follow camera (raycast collision, zoom, lock-on).
+  A reference note from the official three.js docs, checked 5 Dec 2026; snippets are patterns, not
+  run against a specific app. [Source note](docs/threejs-camera-lag.md).
 
 ## AI product insights
 
-[41 public product-feedback summaries](https://vanipy.com/kaji/ai-product-insights/) with [sanitized Markdown notes](docs/ai-product-insights.md). Requests and observations, not a roadmap; personal details and private tracking links excluded.
+[41 public product-feedback summaries](https://vanipy.com/kaji/ai-product-insights/) with
+[sanitized Markdown notes](docs/ai-product-insights.md). Requests and observations, not a roadmap;
+personal details and private tracking links excluded.
 
 ---
 

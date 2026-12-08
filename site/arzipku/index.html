@@ -1,58 +1,318 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Arzipku, a family-documents app that keeps files in the user's own Google Drive: the public Threads post and its privacy policy, read as a note for Saku and Tampung. Claims are the author's, unverified."><title>Arzipku: family documents in your own Google Drive</title><style>
-:root{font-family:system-ui,sans-serif;color:#202c30;background:#f6f5ef;line-height:1.55}body{max-width:760px;margin:auto;padding:24px}h1{font:2rem/1.15 Georgia,serif}a{color:#176b60}.tag{color:#176b60;font-size:.85rem;font-weight:700}.card{background:white;border:1px solid #cbd8d1;border-radius:14px;padding:18px;margin:16px 0}.card h2{margin-top:0;font:1.3rem/1.3 Georgia,serif}.muted{font-size:.9rem;color:#596967}footer{font-size:.85rem;margin-top:32px;color:#596967}@media(max-width:620px){body{padding:14px}h1{font-size:1.6rem}}
-h2 .permalink{margin-left:.55rem;padding:0 .4rem;border:1px solid transparent;border-radius:5px;background:none;color:#7d877f;font:inherit;font-size:.9rem;line-height:1.4;cursor:pointer;vertical-align:middle}h2 .permalink:hover,h2 .permalink:focus-visible{border-color:#156c60;color:#156c60}</style></head><body>
-<nav><a href="../">Kaji</a> / arzipku</nav>
-<p class="tag">LINK NOTE · FROM A PUBLIC THREADS POST, 5 DEC 2026</p>
-<h1>Arzipku: family documents in your own Google Drive</h1>
-<p>Irvan shared a public Threads post by @malik_drajat (<a href="https://www.threads.com/share/BBNYWzD-tu">thread link</a>, posted around 5 December 2026) with the note that it looks interesting for <a href="https://github.com/irvan-putra/saku">Saku</a> and <a href="https://github.com/irvan-putra/tampung">Tampung</a>. This page paraphrases the post and the app's privacy policy; everything about the app is the author's own claim, not independently verified. Commenters are left unnamed.</p>
-<div class="card"><h2 id="what-the-post-says">What the post says<button class="permalink" type="button" data-section="what-the-post-says" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>The problem: KTP, KK, passports, driving licences, vehicle registration, other documents. Everyone has them, yet when one is needed, people still hunt for it. Arzipku is the author's answer: one place for family documents, with these claims:</p>
-<ul>
-<li>Files stay in the user's own Google Drive, not on the app's server.</li>
-<li>The app is locked with a PIN.</li>
-<li>A photo of a document becomes a PDF, and filling in the details is helped by OCR.</li>
-<li>Expiry dates show up on the home screen, and documents can be searched by name, category or number.</li>
-</ul>
-<p>In a follow-up the author says Arzipku is not monetized: a personal project whose main cost is the domain and hosting, since documents live in the user's Drive. On Indonesia's personal-data-protection law (UU PDP), the author describes the design as data-minimal: no document server, no analytics, no ads, OCR on the device. The post had about 44 thousand views when shared.</p></div>
-<div class="card"><h2 id="where-the-data-lives">Where the data lives, per the privacy policy<button class="permalink" type="button" data-section="where-the-data-lives" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>The <a href="https://arzipku.my.id/privasi">privacy policy</a> (effective 4 December 2026, read 8 December 2026) spells out the storage layout:</p>
-<ul>
-<li>Document files go into an <code>Arzipku</code> folder in the user's Google Drive; metadata (name, category, owner, optional document number, dates, notes) goes into a Google Sheet named <code>Arzipku - Data</code> in the same account. Arzipku says it runs no server that stores document data.</li>
-<li>It asks only for the <code>drive.file</code> scope, which limits it to files it created or opened; it cannot see the rest of the user's Drive.</li>
-<li>The Google token is kept in memory only and is gone when the page closes.</li>
-<li>The offline copy on the device is stored encrypted (AES-GCM), and the PIN is stored as a PBKDF2 hash.</li>
-<li>No analytics, ads, tracking or cloud OCR; no selling or sharing of document data; it never asks for the Google password.</li>
-<li>Deletion: removed documents sit in an in-app trash for 30 days before cleanup. Deleting the vault deletes the <code>Arzipku</code> folder and the Sheet; signing out clears the PIN and local copies but leaves the Drive files. Copies the user made outside Arzipku are not cleaned up.</li>
-</ul>
-<p>The policy is also honest about the weak point: metadata in the Sheet is plaintext. The document number is optional, and anyone with access to that Sheet can read it; the app only masks the number in its own screens.</p></div>
-<div class="card"><h2 id="on-device-ocr">On-device OCR<button class="permalink" type="button" data-section="on-device-ocr" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Asked in the comments whether the OCR uses an LLM, the author says no: it is Tesseract.js 6 with the Indonesian and English models, running in the browser through WASM on the device. No API call, and document images are not sent to a server. The raw text is then parsed by the app into suggested names, numbers and dates. Because it is classic OCR, tilted or blurry photos can defeat it (the comment trails off there).</p></div>
-<div class="card"><h2 id="the-security-question">The security question in the comments<button class="permalink" type="button" data-section="the-security-question" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>One commenter challenged the author: if even the state cannot keep citizens' data from leaking, what can an individual promise, and would they accept being sued over a leak? The author's answer is architectural rather than legal: there is no document server of his that could leak, because files live in the user's Drive, metadata in the user's Sheet, OCR runs on the device and the offline cache is encrypted. The residual risk sits with the user's Google account and device, so two-factor authentication and a screen lock still matter.</p></div>
-<div class="card"><h2 id="what-this-suggests-for-saku">What this suggests for Saku<button class="permalink" type="button" data-section="what-this-suggests-for-saku" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Saku is the parked local-first password manager. Arzipku is a working reference for the pieces Saku will need if it grows a real vault: a PIN gate where the PIN is stored only as a PBKDF2 hash, an AES-GCM-encrypted offline cache, secrets (the Google token) held in memory rather than on disk, and masking of sensitive numbers in the UI even where the underlying store is plaintext. The masking split is worth copying deliberately: what the app hides on screen and what the storage actually protects are different things, and the policy says so plainly.</p></div>
-<div class="card"><h2 id="what-this-suggests-for-tampung">What this suggests for Tampung<button class="permalink" type="button" data-section="what-this-suggests-for-tampung" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<p>Tampung is the Google Drive backup experiment. Arzipku shows the user-owned-Drive pattern in production shape: one app folder for files, a user-owned Sheet for metadata, the narrow <code>drive.file</code> scope, and an in-memory token. Its deletion story (30-day trash, explicit vault deletion, sign-out that leaves Drive data alone) is a contrast with Tampung's append-only default, where the app stops at a storage budget instead of erasing history; both are worth keeping as named options. The plaintext-metadata caveat also carries over directly to any Tampung metadata kept in user-visible files. And the privacy policy itself is a compact template for explaining a no-server design.</p></div>
-<h2 id="unverified-and-sources">Unverified and sources<button class="permalink" type="button" data-section="unverified-and-sources" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-<ul>
-<li>Everything above about Arzipku is the author's own description from the Threads post, its comments and the privacy policy. The app was not installed, tested or audited for this note, and no independent security review is known.</li>
-<li>Sources: the <a href="https://www.threads.com/share/BBNYWzD-tu">Threads post</a> by @malik_drajat (around 5 Dec 2026), <a href="https://arzipku.my.id/">arzipku.my.id</a> and its <a href="https://arzipku.my.id/privasi">privacy policy</a>, all read 8 December 2026.</li>
-<li>Screenshots of the post are not republished here; commenters are unnamed. The Saku and Tampung sections are our reading of what transfers, not the author's claims.</li>
-</ul>
-<footer>Public page on purpose: Irvan shared the post as a research note for Saku and Tampung (8 Dec 2026).<br>Built with AI assistance. Not everything by Irvan.</footer>
-<script>
-document.addEventListener("click", async (event) => {
-  const button = event.target.closest(".permalink");
-  if (!button) return;
-  const original = button.textContent;
-  const url = location.origin + location.pathname + "#" + button.dataset.section;
-  try {
-    await navigator.clipboard.writeText(url);
-    button.textContent = "Copied";
-  } catch {
-    button.textContent = "Copy failed";
-  }
-  window.setTimeout(() => { button.textContent = original; }, 1600);
-});
-</script>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Arzipku, a family-documents app that keeps files in the user's own Google Drive: the public Threads post and its privacy policy, read as a note for Saku and Tampung. Claims are the author's, unverified."
+    />
+    <title>Arzipku: family documents in your own Google Drive</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2rem/1.15 Georgia,
+          serif;
+      }
+      a {
+        color: #176b60;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 18px;
+        margin: 16px 0;
+      }
+      .card h2 {
+        margin-top: 0;
+        font:
+          1.3rem/1.3 Georgia,
+          serif;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #596967;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 14px;
+        }
+        h1 {
+          font-size: 1.6rem;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / arzipku</nav>
+    <p class="tag">LINK NOTE · FROM A PUBLIC THREADS POST, 5 DEC 2026</p>
+    <h1>Arzipku: family documents in your own Google Drive</h1>
+    <p>
+      Irvan shared a public Threads post by @malik_drajat (<a
+        href="https://www.threads.com/share/BBNYWzD-tu"
+        >thread link</a
+      >, posted around 5 December 2026) with the note that it looks interesting for
+      <a href="https://github.com/irvan-putra/saku">Saku</a> and
+      <a href="https://github.com/irvan-putra/tampung">Tampung</a>. This page paraphrases the post
+      and the app's privacy policy; everything about the app is the author's own claim, not
+      independently verified. Commenters are left unnamed.
+    </p>
+    <div class="card">
+      <h2 id="what-the-post-says">
+        What the post says<button
+          class="permalink"
+          type="button"
+          data-section="what-the-post-says"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The problem: KTP, KK, passports, driving licences, vehicle registration, other documents.
+        Everyone has them, yet when one is needed, people still hunt for it. Arzipku is the author's
+        answer: one place for family documents, with these claims:
+      </p>
+      <ul>
+        <li>Files stay in the user's own Google Drive, not on the app's server.</li>
+        <li>The app is locked with a PIN.</li>
+        <li>A photo of a document becomes a PDF, and filling in the details is helped by OCR.</li>
+        <li>
+          Expiry dates show up on the home screen, and documents can be searched by name, category
+          or number.
+        </li>
+      </ul>
+      <p>
+        In a follow-up the author says Arzipku is not monetized: a personal project whose main cost
+        is the domain and hosting, since documents live in the user's Drive. On Indonesia's
+        personal-data-protection law (UU PDP), the author describes the design as data-minimal: no
+        document server, no analytics, no ads, OCR on the device. The post had about 44 thousand
+        views when shared.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="where-the-data-lives">
+        Where the data lives, per the privacy policy<button
+          class="permalink"
+          type="button"
+          data-section="where-the-data-lives"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The <a href="https://arzipku.my.id/privasi">privacy policy</a> (effective 4 December 2026,
+        read 8 December 2026) spells out the storage layout:
+      </p>
+      <ul>
+        <li>
+          Document files go into an <code>Arzipku</code> folder in the user's Google Drive; metadata
+          (name, category, owner, optional document number, dates, notes) goes into a Google Sheet
+          named <code>Arzipku - Data</code> in the same account. Arzipku says it runs no server that
+          stores document data.
+        </li>
+        <li>
+          It asks only for the <code>drive.file</code> scope, which limits it to files it created or
+          opened; it cannot see the rest of the user's Drive.
+        </li>
+        <li>The Google token is kept in memory only and is gone when the page closes.</li>
+        <li>
+          The offline copy on the device is stored encrypted (AES-GCM), and the PIN is stored as a
+          PBKDF2 hash.
+        </li>
+        <li>
+          No analytics, ads, tracking or cloud OCR; no selling or sharing of document data; it never
+          asks for the Google password.
+        </li>
+        <li>
+          Deletion: removed documents sit in an in-app trash for 30 days before cleanup. Deleting
+          the vault deletes the <code>Arzipku</code> folder and the Sheet; signing out clears the
+          PIN and local copies but leaves the Drive files. Copies the user made outside Arzipku are
+          not cleaned up.
+        </li>
+      </ul>
+      <p>
+        The policy is also honest about the weak point: metadata in the Sheet is plaintext. The
+        document number is optional, and anyone with access to that Sheet can read it; the app only
+        masks the number in its own screens.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="on-device-ocr">
+        On-device OCR<button
+          class="permalink"
+          type="button"
+          data-section="on-device-ocr"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Asked in the comments whether the OCR uses an LLM, the author says no: it is Tesseract.js 6
+        with the Indonesian and English models, running in the browser through WASM on the device.
+        No API call, and document images are not sent to a server. The raw text is then parsed by
+        the app into suggested names, numbers and dates. Because it is classic OCR, tilted or blurry
+        photos can defeat it (the comment trails off there).
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="the-security-question">
+        The security question in the comments<button
+          class="permalink"
+          type="button"
+          data-section="the-security-question"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One commenter challenged the author: if even the state cannot keep citizens' data from
+        leaking, what can an individual promise, and would they accept being sued over a leak? The
+        author's answer is architectural rather than legal: there is no document server of his that
+        could leak, because files live in the user's Drive, metadata in the user's Sheet, OCR runs
+        on the device and the offline cache is encrypted. The residual risk sits with the user's
+        Google account and device, so two-factor authentication and a screen lock still matter.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="what-this-suggests-for-saku">
+        What this suggests for Saku<button
+          class="permalink"
+          type="button"
+          data-section="what-this-suggests-for-saku"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Saku is the parked local-first password manager. Arzipku is a working reference for the
+        pieces Saku will need if it grows a real vault: a PIN gate where the PIN is stored only as a
+        PBKDF2 hash, an AES-GCM-encrypted offline cache, secrets (the Google token) held in memory
+        rather than on disk, and masking of sensitive numbers in the UI even where the underlying
+        store is plaintext. The masking split is worth copying deliberately: what the app hides on
+        screen and what the storage actually protects are different things, and the policy says so
+        plainly.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="what-this-suggests-for-tampung">
+        What this suggests for Tampung<button
+          class="permalink"
+          type="button"
+          data-section="what-this-suggests-for-tampung"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Tampung is the Google Drive backup experiment. Arzipku shows the user-owned-Drive pattern in
+        production shape: one app folder for files, a user-owned Sheet for metadata, the narrow
+        <code>drive.file</code> scope, and an in-memory token. Its deletion story (30-day trash,
+        explicit vault deletion, sign-out that leaves Drive data alone) is a contrast with Tampung's
+        append-only default, where the app stops at a storage budget instead of erasing history;
+        both are worth keeping as named options. The plaintext-metadata caveat also carries over
+        directly to any Tampung metadata kept in user-visible files. And the privacy policy itself
+        is a compact template for explaining a no-server design.
+      </p>
+    </div>
+    <h2 id="unverified-and-sources">
+      Unverified and sources<button
+        class="permalink"
+        type="button"
+        data-section="unverified-and-sources"
+        aria-label="Copy link to this section"
+        title="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        Everything above about Arzipku is the author's own description from the Threads post, its
+        comments and the privacy policy. The app was not installed, tested or audited for this note,
+        and no independent security review is known.
+      </li>
+      <li>
+        Sources: the <a href="https://www.threads.com/share/BBNYWzD-tu">Threads post</a> by
+        @malik_drajat (around 5 Dec 2026), <a href="https://arzipku.my.id/">arzipku.my.id</a> and
+        its <a href="https://arzipku.my.id/privasi">privacy policy</a>, all read 8 December 2026.
+      </li>
+      <li>
+        Screenshots of the post are not republished here; commenters are unnamed. The Saku and
+        Tampung sections are our reading of what transfers, not the author's claims.
+      </li>
+    </ul>
+    <footer>
+      Public page on purpose: Irvan shared the post as a research note for Saku and Tampung (8 Dec
+      2026).<br />Built with AI assistance. Not everything by Irvan.
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url = location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
