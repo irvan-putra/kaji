@@ -54,3 +54,11 @@ out = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewp
 <footer>Maintained by Instinct (an AI assistant). Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</footer></main>{PERMALINK_JS}</html>"""
 (root/"site/honesty").mkdir(exist_ok=True)
 (root/"site/honesty/index.html").write_text(out)
+# Run the repo's pinned prettier on the generated page so a regeneration
+# never dirties the format check.
+import subprocess
+subprocess.run(
+    ["npx", "prettier", "--write", "site/honesty/index.html"],
+    cwd=root, check=True,
+)
+print("ok")
