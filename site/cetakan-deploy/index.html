@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>cetakan: a deploy for things that are not static files</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2.2rem/1.15 Georgia,
+          serif;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-top: 2rem;
+      }
+      h3 {
+        font-size: 1.05rem;
+        margin: 1.2rem 0 0.3rem;
+      }
+      a {
+        color: #176b60;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        padding: 12px 18px;
+        background: #fff8e8;
+        margin: 16px 0;
+      }
+      .choice {
+        display: flex;
+        gap: 12px;
+        font-weight: 700;
+        align-items: start;
+      }
+      .choice input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+      button {
+        font: inherit;
+        padding: 10px 14px;
+        border: 1px solid #176b60;
+        border-radius: 8px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+      }
+      .optnote {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 12px;
+        padding: 8px 10px;
+        border: 1px solid #cbd8d1;
+        border-radius: 8px;
+        font: inherit;
+        font-size: 0.9rem;
+        background: #fbfaf6;
+      }
+      textarea {
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        min-height: 130px;
+      }
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        margin: 12px 0;
+        background: white;
+      }
+      .tbl th,
+      .tbl td {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .tbl th {
+        background: #eef4f0;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #596967;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / cetakan deploy review</nav>
+    <p class="tag">
+      DESIGN REVIEW · NOTHING CHANGES YET · VENDOR PAGES READ 9 DEC 2026
+    </p>
+    <h1>cetakan: a deploy for things that are not static files</h1>
+
+    <p>
+      cetakan's README has a line under "What it does not include":
+      <i>A deploy for anything but static files.</i> Irvan quoted it on 9 Dec
+      2026 and asked how to plug that gap. This page is the answer: the four
+      shapes a non-static deploy takes, what each one would put inside the
+      template, what the person using the template has to bring, what it costs,
+      and where it locks you in.
+    </p>
+    <p>
+      Nothing is built yet. No account was created, no card added, nothing
+      deployed. Prices and free-tier rules are the vendor pages as read on 9 Dec
+      2026, in USD unless stated; the older vendor facts recorded for other
+      projects stay on <a href="../free-hosting/">Free hosting and storage</a>,
+      and this page only restates what it needs.
+    </p>
+
+    <div class="note">
+      <b>Short answer.</b> Ship a container image as the default way out of
+      "static only", and a scheduled GitHub Actions job as the small second
+      example. Both cost nothing, need no account and no card, and name no
+      vendor. Document a Cloudflare Worker recipe instead of shipping one, and
+      do not ship Fly, Render or Railway config files. Details and the prices
+      are below; the picks are at the bottom.
+    </div>
+
+    <h2 id="four-shapes">
+      Four shapes of "not static", and they are not interchangeable<button
+        type="button"
+        class="permalink"
+        data-section="four-shapes"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      "A deploy for anything but static files" is four different problems
+      wearing one sentence. The right path depends on which one the code has.
+    </p>
+    <div class="scroll">
+      <table class="tbl">
+        <tbody>
+          <tr>
+            <th>What the code does</th>
+            <th>What it needs</th>
+            <th>Path that fits</th>
+          </tr>
+          <tr>
+            <td>A server that stays up: an API, a bot, a socket, a game</td>
+            <td>A process that keeps running</td>
+            <td>A container on a host you rent or own</td>
+          </tr>
+          <tr>
+            <td>A request handler: a form, a webhook, a small JSON API</td>
+            <td>Code that runs per request and can scale to zero</td>
+            <td>Serverless or edge, or the same container</td>
+          </tr>
+          <tr>
+            <td>A scheduled job: a daily check, a sync, a digest</td>
+            <td>A clock and a place to run</td>
+            <td>GitHub Actions, or a cron on the host</td>
+          </tr>
+          <tr>
+            <td>Data that outlives the process</td>
+            <td>A volume or a database</td>
+            <td>Not a deploy path on its own; a decision below</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="option-a-container">
+      Option A: a container image, run anywhere<button
+        type="button"
+        class="permalink"
+        data-section="option-a-container"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      One Dockerfile, one compose file, and a tiny server with no dependencies.
+      It is the only path that can prove itself inside the template's own CI
+      without an account anywhere.
+    </p>
+    <h3>What the template would ship</h3>
+    <ul>
+      <li>
+        <code>server/index.js</code>: plain Node, <code>node:http</code>, two
+        routes. <code>GET /health</code> answers <code>{"ok":true}</code>;
+        <code>POST /api/echo</code> returns the JSON it was given. No npm
+        dependency, so the site still has none.
+      </li>
+      <li>
+        <code>Dockerfile</code>: <code>node:22-alpine</code> (the same major as
+        the rest of the template's tooling), non-root, the server copied in,
+        port 8080.
+      </li>
+      <li><code>compose.yaml</code>: one service, one port, a healthcheck.</li>
+      <li>
+        <code>.github/workflows/image.yml</code>: builds the image, starts it,
+        waits for <code>/health</code>, fails if it is not 200, and pushes to
+        <code>ghcr.io</code> on main and on tags. The push uses the built-in
+        <code>GITHUB_TOKEN</code>, so there is no secret to add.
+      </li>
+      <li>A README section: build it, run it, where to put it.</li>
+    </ul>
+    <h3>What the template user provides</h3>
+    <p>
+      A machine with Docker. A small VPS: DigitalOcean lists $4/month for 512
+      MiB and $6/month for 1 GiB; the Hetzner CX23 worked out to about Rp
+      131,000/month on the
+      <a href="../free-hosting/">free-hosting page</a>. A spare PC on the same
+      desk works too, and a free Oracle Ampere A1 instance is possible but
+      fragile (idle accounts may be reclaimed after 30 days). A domain is
+      optional.
+    </p>
+    <h3>Cost, lock-in, limits</h3>
+    <ul>
+      <li>
+        <b>Cost:</b> $0 on a machine you already have; $4 to $6 a month for a
+        VPS; egress is whatever the host charges.
+      </li>
+      <li>
+        <b>Lock-in:</b> none worth naming. An OCI image and a compose file run
+        on any host, and nothing in the repo names a vendor.
+      </li>
+      <li>
+        <b>Limits:</b> you own TLS, patching, backups and uptime. CI can prove
+        the image builds, starts and answers; it cannot prove the host stays up.
+        A Docker build adds about a minute to every CI run, and the server code
+        joins the existing 100% coverage rule.
+      </li>
+    </ul>
+
+    <h2 id="option-b-paas">
+      Option B: a PaaS blueprint<button
+        type="button"
+        class="permalink"
+        data-section="option-b-paas"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      The same image, handed to a platform that runs it for you. The work moves
+      from "keep a machine alive" to "keep an account inside its limits".
+    </p>
+    <div class="scroll">
+      <table class="tbl">
+        <tbody>
+          <tr>
+            <th>Host</th>
+            <th>Free tier</th>
+            <th>What it costs past that</th>
+            <th>Card</th>
+          </tr>
+          <tr>
+            <td>Fly.io</td>
+            <td>$1 of credit, no card, up to 3 machines</td>
+            <td>
+              $5 of usage a month once a card is added, then billed. Smallest
+              always-on machine $2.19/month (256 MB), 512 MB $3.69/month
+            </td>
+            <td>Yes, for any organization</td>
+          </tr>
+          <tr>
+            <td>Render</td>
+            <td>
+              512 MB web service, sleeps after 15 minutes idle, about a minute
+              to wake
+            </td>
+            <td>Paid compute plans, billed per second</td>
+            <td>For paid plans</td>
+          </tr>
+          <tr>
+            <td>Railway</td>
+            <td>
+              $0 plan with $5 of usage credits every month, no card, 1 project,
+              3 services, 0.5 GB RAM each, sleeps after 5 to 10 minutes idle
+            </td>
+            <td>
+              Hobby is $5 minimum with a card, usage past the credits billed
+            </td>
+            <td>Free: no. Hobby: yes</td>
+          </tr>
+          <tr>
+            <td>NEO App (Indonesia)</td>
+            <td>None</td>
+            <td>From Rp50/hour, top-up from Rp100,000, no monthly contract</td>
+            <td>Prepaid balance</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>What the template would ship</h3>
+    <p>
+      One vendor file (<code>fly.toml</code>, <code>render.yaml</code> or
+      <code>railway.json</code>) pointing at the same Dockerfile, plus the steps
+      in a deploy doc. Each file carries the vendor's app name and region and
+      has to be edited before it works.
+    </p>
+    <h3>Cost, lock-in, limits</h3>
+    <ul>
+      <li>
+        <b>Cost:</b> the table above. The honest version: the free tiers are for
+        trying, not for a service someone depends on.
+      </li>
+      <li>
+        <b>Lock-in:</b> the config file is the vendor's; the image is not.
+        Moving hosts means deleting one file.
+      </li>
+      <li>
+        <b>Limits:</b> free instances sleep, so a bot or a webhook that must
+        answer instantly does not fit them. Usage billing is the thing to watch:
+        Fly and Railway both bill past the included amount, and the only hard
+        stop I found documented on a pricing page was Cloudflare's (below).
+        Whether the others have an equivalent was not checked.
+      </li>
+    </ul>
+
+    <h2 id="option-c-serverless">
+      Option C: serverless and edge<button
+        type="button"
+        class="permalink"
+        data-section="option-c-serverless"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Code that runs per request and then stops. Nothing to keep alive, and the
+      free allowances are large enough for a template's demo.
+    </p>
+    <div class="scroll">
+      <table class="tbl">
+        <tbody>
+          <tr>
+            <th>Host</th>
+            <th>Free allowance</th>
+            <th>Paid</th>
+            <th>Notes</th>
+          </tr>
+          <tr>
+            <td>Cloudflare Workers (Pages Functions run on the same plans)</td>
+            <td>100,000 requests a day, 10 ms CPU per request</td>
+            <td>
+              $5/month minimum, 10 million requests included, +$0.30 per
+              million, 30 million CPU-ms included
+            </td>
+            <td>
+              Spending limit documented, and it can stop new invocations.
+              Requests for static assets are free and unlimited
+            </td>
+          </tr>
+          <tr>
+            <td>Deno Deploy</td>
+            <td>1 million requests a month, 20 GiB egress, 10 CPU-hours</td>
+            <td>Pro $20/month</td>
+            <td>
+              TypeScript first, no Node compatibility layer needed for small
+              handlers
+            </td>
+          </tr>
+          <tr>
+            <td>Google Cloud Run</td>
+            <td>
+              2 million requests and 180,000 vCPU-seconds a month, then billed
+            </td>
+            <td>Per vCPU-second and GiB-second</td>
+            <td>
+              Runs the same container image, scales to zero. Needs a Google
+              Cloud billing account, so a card
+            </td>
+          </tr>
+          <tr>
+            <td>Cloudflare Containers</td>
+            <td>None. Included in the $5/month Workers Paid plan</td>
+            <td>
+              25 GiB-hours, 375 vCPU-minutes and 200 GB-hours a month included,
+              billed per 10 ms running
+            </td>
+            <td>For a container that needs the edge network; usage billed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>What the template would ship</h3>
+    <ul>
+      <li>
+        <code>worker/index.js</code> and <code>wrangler.toml</code>, or
+        <code>functions/api/hello.js</code> sitting next to the static site.
+      </li>
+      <li>
+        A deploy workflow that only does anything when
+        <code>CLOUDFLARE_API_TOKEN</code> is set, so the template's checks stay
+        green for someone who never deploys it.
+      </li>
+      <li>
+        <code>wrangler deploy --dry-run</code> in the checks, which validates
+        the worker without an account.
+      </li>
+    </ul>
+    <h3>Cost, lock-in, limits</h3>
+    <ul>
+      <li><b>Cost:</b> $0 on the free plan inside 100,000 requests a day.</li>
+      <li>
+        <b>Lock-in:</b> the Workers runtime and wrangler. It is JavaScript, but
+        not Node: no filesystem, no native modules, 10 ms of CPU per request on
+        the free plan.
+      </li>
+      <li>
+        <b>Limits:</b> no long-running process, and moving the whole site to
+        Workers means leaving GitHub Pages for the static part too.
+      </li>
+    </ul>
+
+    <h2 id="option-d-actions">
+      Option D: GitHub Actions as the job runner<button
+        type="button"
+        class="permalink"
+        data-section="option-d-actions"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      For the half of "not static" that is a clock rather than a server. The
+      repository already has Actions wired up, so this is the smallest thing
+      that can be added.
+    </p>
+    <h3>What the template would ship</h3>
+    <ul>
+      <li>
+        <code>.github/workflows/job.yml</code> with <code>schedule</code> and
+        <code>workflow_dispatch</code>, running <code>jobs/daily.js</code>.
+      </li>
+      <li>
+        The job writes its result into the repo (a JSON file) or an artifact, so
+        the next run and the person can both read it.
+      </li>
+      <li>A README line saying what it cannot do: answer a request.</li>
+    </ul>
+    <h3>Cost, lock-in, limits</h3>
+    <ul>
+      <li>
+        <b>Cost:</b> $0 on a public repo, where standard GitHub-hosted runners
+        are free. A private repo draws on the plan's included minutes, then
+        bills.
+      </li>
+      <li><b>Lock-in:</b> none. A cron line and a Node script.</li>
+      <li>
+        <b>Limits:</b> a job stops at 6 hours; cron cannot run more often than
+        every 5 minutes; scheduled workflows are disabled after 60 days without
+        repository activity; runs can start late when GitHub is busy. No inbound
+        HTTP, so it cannot serve anything.
+      </li>
+    </ul>
+
+    <h2 id="side-by-side">
+      Side by side<button
+        type="button"
+        class="permalink"
+        data-section="side-by-side"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <div class="scroll">
+      <table class="tbl">
+        <tbody>
+          <tr>
+            <th>Path</th>
+            <th>Ships in the template</th>
+            <th>You provide</th>
+            <th>Cost</th>
+            <th>Card</th>
+            <th>Lock-in</th>
+            <th>Main limit</th>
+          </tr>
+          <tr>
+            <td>A. Container</td>
+            <td>Dockerfile, compose.yaml, server/, image workflow</td>
+            <td>A host with Docker</td>
+            <td>$0 on your own machine; $4 to $6/month for a VPS</td>
+            <td>No</td>
+            <td>None</td>
+            <td>You run it: TLS, patching, backups</td>
+          </tr>
+          <tr>
+            <td>B. PaaS</td>
+            <td>One vendor config file, plus steps in a doc</td>
+            <td>An account, an app name</td>
+            <td>
+              Fly $2.19 to $3.69/month always-on; Railway $5 credits a month
+              then billed; Render free sleeps
+            </td>
+            <td>Fly yes; Railway Free no</td>
+            <td>The config file</td>
+            <td>Free tiers sleep; usage billing past the included amount</td>
+          </tr>
+          <tr>
+            <td>C. Workers</td>
+            <td>worker/ and wrangler.toml, deploy opt-in</td>
+            <td>A Cloudflare account and a token, only to deploy</td>
+            <td>$0 to 100,000 requests a day; $5/month paid</td>
+            <td>No on the free plan</td>
+            <td>Runtime and wrangler</td>
+            <td>10 ms CPU per request, no Node APIs, no long process</td>
+          </tr>
+          <tr>
+            <td>C2. Cloud Run</td>
+            <td>The same container image</td>
+            <td>A Google Cloud billing account</td>
+            <td>
+              Free tier 2 million requests and 180,000 vCPU-seconds a month,
+              then billed
+            </td>
+            <td>Yes</td>
+            <td>GCP service config</td>
+            <td>Cold starts; usage billing</td>
+          </tr>
+          <tr>
+            <td>D. Actions job</td>
+            <td>job.yml and jobs/daily.js</td>
+            <td>Nothing</td>
+            <td>$0 on a public repo</td>
+            <td>No</td>
+            <td>None</td>
+            <td>
+              6 hours a job, no inbound HTTP, disabled after 60 quiet days
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="what-i-would-ship">
+      What I would ship, and what it costs the template<button
+        type="button"
+        class="permalink"
+        data-section="what-i-would-ship"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <ol>
+      <li>
+        <b>A container as the default.</b> It is the only path that proves
+        itself in CI with no account anywhere, it covers a server and a bot, and
+        it names no vendor. One Dockerfile, one compose file, one workflow that
+        builds the image and curls <code>/health</code>.
+      </li>
+      <li>
+        <b>The scheduled job as the second, smaller example.</b> A daily check
+        needs no server, costs nothing on a public repo, and is the way most of
+        the work in these repos already runs.
+      </li>
+      <li>
+        <b>Workers documented, not shipped.</b> It is the right answer for
+        someone who wants one endpoint beside the static site and no server, but
+        shipping it puts a Cloudflare token and a second runtime in every copy
+        of the template.
+      </li>
+      <li>
+        <b>No PaaS config files.</b> Each one is a vendor's file to keep
+        current, and the container already runs there. A deploy doc with the
+        commands and the prices covers it without the upkeep.
+      </li>
+      <li>
+        <b>GitHub Pages stays the default for the site.</b> Nothing here moves
+        the demo.
+      </li>
+    </ol>
+    <p>
+      <b>What that costs the template:</b> a Docker build of about a minute in
+      CI, one more file under the 100% coverage rule, a <code>server/</code>
+      folder that Pages ignores, and a README that says "a deploy for a server
+      or a job, if you want one" instead of "not included".
+    </p>
+
+    <h2 id="free-versus-billed">
+      What is free, and what is billed<button
+        type="button"
+        class="permalink"
+        data-section="free-versus-billed"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Free here means one of two different things, and the difference matters
+      more than the price.
+    </p>
+    <ul>
+      <li>
+        <b>Free and staying free for this use:</b> Actions minutes on a public
+        repo, the container registry for public images, GitHub Pages hosting (1
+        GB site, 100 GB a month of soft bandwidth), the Workers free plan inside
+        100,000 requests a day, and Deno Deploy's free plan inside 1 million
+        requests a month.
+      </li>
+      <li>
+        <b>A free tier that can turn into a bill:</b> Fly past $5 of usage a
+        month, Railway Hobby past its credits, Cloud Run past its free tier,
+        Workers Paid past 10 million requests, Cloudflare Containers, and any
+        VPS.
+      </li>
+      <li>
+        <b>Prepaid, so the bill stops when the balance does:</b> NEO App's
+        Rp50/hour with a Rp100,000 top-up. For someone who does not want a
+        surprise invoice, this shape is worth more than a slightly cheaper
+        usage-billed one.
+      </li>
+      <li>
+        <b>Where a hard stop is documented:</b> Cloudflare's Workers spending
+        limit. Fly, Railway, Render and Cloud Run document usage and included
+        amounts; whether each has an equivalent hard cap was not checked, so
+        treat "it cannot run away" as unverified on those four.
+      </li>
+    </ul>
+
+    <h2 id="not-checked">
+      What this page does not claim<button
+        type="button"
+        class="permalink"
+        data-section="not-checked"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>No account was created, no card added, nothing deployed or run.</li>
+      <li>
+        Whether Cloudflare's free plan asks for a card during signup was not
+        tested. The docs say a new account is on the free plan by default.
+      </li>
+      <li>
+        Prices are the vendor pages read on 9 Dec 2026. The rupiah figures come
+        from the older exchange rates on the free-hosting page and were not
+        refreshed.
+      </li>
+      <li>
+        Render's paid prices were not extracted, only its free-instance facts.
+        Koyeb, Vercel, Netlify and Supabase were not checked at all.
+      </li>
+      <li>
+        Free tiers are the thing most likely to have changed since this page was
+        written. The check date is at the top for that reason.
+      </li>
+    </ul>
+
+    <h2 id="your-decisions">
+      Your decisions<button
+        type="button"
+        class="permalink"
+        data-section="your-decisions"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+
+    <h3>1. What cetakan ships for "not static"</h3>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="ship" value="Container only" />A. A container
+        only <span class="tag">RECOMMENDED</span></label
+      >
+      <p>
+        Dockerfile, compose.yaml, a tiny server, an image workflow that builds
+        it and curls /health, and a README section. One runtime, no vendor, no
+        account to prove it works.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="ship"
+        data-opt="Container only"
+        placeholder="Your note for this option"
+        aria-label="Your note for container only"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="radio"
+          name="ship"
+          value="Container plus scheduled job"
+        />B. Container plus a scheduled Actions job</label
+      >
+      <p>
+        A adds a second example: a workflow with a cron schedule and a small
+        Node script, for work that is a clock rather than a server. Free on a
+        public repo, no inbound HTTP.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="ship"
+        data-opt="Container plus scheduled job"
+        placeholder="Your note for this option"
+        aria-label="Your note for container plus scheduled job"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="ship" value="Workers only" />C. A Cloudflare
+        Worker only</label
+      >
+      <p>
+        One deploy serves the site and the endpoints. Free inside 100,000
+        requests a day, but every user of the template needs a Cloudflare
+        account and token to deploy, and the site leaves GitHub Pages.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="ship"
+        data-opt="Workers only"
+        placeholder="Your note for this option"
+        aria-label="Your note for workers only"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="ship" value="Container plus Workers" />D.
+        Container plus a Worker</label
+      >
+      <p>
+        Both runtimes, both checked in CI. The most complete answer and the most
+        to keep green: two extra sets of code, one of them needing a token
+        before it can deploy.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="ship"
+        data-opt="Container plus Workers"
+        placeholder="Your note for this option"
+        aria-label="Your note for container plus workers"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="ship" value="Docs only, nothing shipped" />E.
+        Docs only, nothing shipped</label
+      >
+      <p>
+        cetakan documents the paths and stays static. The README line becomes
+        "here is how, in your own repo", and the template carries no server code
+        at all.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="ship"
+        data-opt="Docs only, nothing shipped"
+        placeholder="Your note for this option"
+        aria-label="Your note for docs only"
+      />
+    </section>
+
+    <h3>2. How the paid hosts are covered</h3>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="radio"
+          name="hosts"
+          value="One deploy doc, no vendor files"
+        />A. One deploy doc with the recipes, no vendor files
+        <span class="tag">RECOMMENDED</span></label
+      >
+      <p>
+        Fly, Render, Railway, Cloud Run and a VPS, each with its commands, price
+        and what happens at the limit. Nothing vendor-specific in the repo, so
+        nothing to keep current.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="hosts"
+        data-opt="One deploy doc, no vendor files"
+        placeholder="Your note for this option"
+        aria-label="Your note for one deploy doc"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="hosts" value="Also ship fly.toml" />B. Also
+        ship a fly.toml</label
+      >
+      <p>
+        Fly is the closest to "docker push and it runs", and the file is short.
+        The user still edits the app name, and Fly needs a card.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="hosts"
+        data-opt="Also ship fly.toml"
+        placeholder="Your note for this option"
+        aria-label="Your note for fly.toml"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="hosts" value="Also ship render.yaml" />C.
+        Also ship a render.yaml</label
+      >
+      <p>
+        Render's blueprint is a readable YAML and its free instance needs no
+        card. The free instance sleeps after 15 minutes, so it is a demo, not a
+        service.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="hosts"
+        data-opt="Also ship render.yaml"
+        placeholder="Your note for this option"
+        aria-label="Your note for render.yaml"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input type="radio" name="hosts" value="Leave paid hosts out" />D.
+        Leave paid hosts out entirely</label
+      >
+      <p>
+        Only free paths appear anywhere in the template. Fewer pages to keep
+        true, and less chance of someone following a recipe into a bill.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="hosts"
+        data-opt="Leave paid hosts out"
+        placeholder="Your note for this option"
+        aria-label="Your note for leaving paid hosts out"
+      />
+    </section>
+
+    <h3>3. What the shipped server does</h3>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="radio"
+          name="example"
+          value="Health and echo, stateless"
+        />A. /health and one JSON endpoint, stateless
+        <span class="tag">RECOMMENDED</span></label
+      >
+      <p>
+        Enough to prove a real server runs, with nothing to store and nothing to
+        migrate. The smallest thing that can be at 100% coverage.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="example"
+        data-opt="Health and echo, stateless"
+        placeholder="Your note for this option"
+        aria-label="Your note for health and echo"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="radio"
+          name="example"
+          value="Also a SQLite file on a volume"
+        />B. Also a SQLite file on a volume</label
+      >
+      <p>
+        Shows the data half too: a counter that survives a restart, one file to
+        back up. More moving parts, and the volume is the host's job.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="example"
+        data-opt="Also a SQLite file on a volume"
+        placeholder="Your note for this option"
+        aria-label="Your note for sqlite"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="radio"
+          name="example"
+          value="Also wire the demo page to it"
+        />C. Also wire the demo page to it</label
+      >
+      <p>
+        The page gets a button that calls the endpoint, so the published demo
+        shows the server working. Needs CORS and a second URL in the page.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="example"
+        data-opt="Also wire the demo page to it"
+        placeholder="Your note for this option"
+        aria-label="Your note for wiring the demo page"
+      />
+    </section>
+
+    <h3>4. Rules I would build into it</h3>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="checkbox"
+          data-t="Every shipped path must cost $0 and need no card to try"
+        />
+        Every shipped path must cost $0 and need no card to try</label
+      >
+      <p>
+        The template's promise is that a new repo works from the first push.
+        Anything that needs a card breaks that promise for someone who does not
+        have one.
+      </p>
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="checkbox"
+          data-t="No usage-billed service as the default path"
+        />
+        No usage-billed service as the default path</label
+      >
+      <p>
+        Usage billing is the shape that surprises people. It can be documented,
+        never defaulted to.
+      </p>
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="checkbox"
+          data-t="Every paid recipe states its price, what happens at the limit, and how to stop it"
+        />
+        Every paid recipe states its price, what happens at the limit, and how
+        to stop it</label
+      >
+      <p>
+        A price without the limit and the off switch is half a fact. The deploy
+        doc carries all three or the recipe does not go in.
+      </p>
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="checkbox"
+          data-t="Keep GitHub Pages for the static site by default"
+        />
+        Keep GitHub Pages for the static site by default</label
+      >
+      <p>
+        No second account for the part that already works, and the demo keeps
+        deploying the way it does now.
+      </p>
+    </section>
+
+    <h3>5. Anything else</h3>
+    <p>
+      <textarea
+        id="notes"
+        placeholder="Anything you want to add, change or rule out"
+        aria-label="Overall notes"
+      ></textarea>
+    </p>
+
+    <p>
+      <button type="button" id="copy">Copy my review as text</button>
+      <span class="muted" id="status"></span>
+    </p>
+    <p>
+      <textarea
+        id="result"
+        readonly
+        aria-label="Your review as text"
+      ></textarea>
+    </p>
+
+    <footer>
+      <p>
+        Sources, read 9 Dec 2026:
+        <a href="https://developers.cloudflare.com/workers/platform/pricing/"
+          >Cloudflare Workers pricing</a
+        >,
+        <a href="https://developers.cloudflare.com/containers/pricing/"
+          >Cloudflare Containers pricing</a
+        >,
+        <a href="https://fly.io/docs/about/pricing/">Fly.io resource pricing</a
+        >, <a href="https://render.com/docs/free">Render free instances</a>,
+        <a href="https://railway.com/pricing">Railway pricing</a>,
+        <a href="https://deno.com/deploy/pricing">Deno Deploy pricing</a>,
+        <a href="https://cloud.google.com/run/pricing">Cloud Run pricing</a>,
+        <a href="https://docs.github.com/en/actions/reference/limits"
+          >GitHub Actions limits</a
+        >,
+        <a
+          href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+          >GitHub Pages limits</a
+        >,
+        <a href="https://www.digitalocean.com/pricing/droplets"
+          >DigitalOcean Droplets</a
+        >, <a href="https://www.oracle.com/cloud/free/">Oracle Always Free</a>,
+        <a href="https://neoapp.id/">NEO App</a>. The repository side is
+        <a href="https://github.com/irvan-putra/cetakan">irvan-putra/cetakan</a
+        >.
+      </p>
+      <p>
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+
+    <script>
+      const inputs = [...document.querySelectorAll("input,textarea")];
+      const KEY = "cetakan-deploy-review-v1";
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+        inputs.forEach((e, i) => {
+          if (e.type === "radio" || e.type === "checkbox")
+            e.checked = saved[i] === true;
+          else e.value = saved[i] || "";
+        });
+      } catch {}
+
+      function pick(name) {
+        const s = document.querySelector("input[name=" + name + "]:checked");
+        return s ? s.value : "Not selected";
+      }
+      function noteFor(name) {
+        const sel = pick(name);
+        const e = document.querySelector(
+          'input.optnote[data-for="' +
+            name +
+            '"][data-opt="' +
+            sel.replace(/"/g, '\\"') +
+            '"]',
+        );
+        const v = e ? e.value.trim() : "";
+        return v ? "\n  note: " + v : "";
+      }
+      function rules() {
+        const on = [...document.querySelectorAll("input[data-t]")]
+          .filter((e) => e.checked)
+          .map((e) => "- " + e.dataset.t);
+        return on.length ? on.join("\n") : "- (none ticked)";
+      }
+      function text() {
+        const notes = document.querySelector("#notes").value.trim();
+        return (
+          "cetakan deploy review (9 Dec 2026)\n" +
+          "What ships: " +
+          pick("ship") +
+          noteFor("ship") +
+          "\nPaid hosts: " +
+          pick("hosts") +
+          noteFor("hosts") +
+          "\nServer example: " +
+          pick("example") +
+          noteFor("example") +
+          "\nRules:\n" +
+          rules() +
+          "\nNotes: " +
+          (notes || "None") +
+          "\nNothing changes until this comes back."
+        );
+      }
+      function update() {
+        document.querySelector("#result").value = text();
+        try {
+          localStorage.setItem(
+            KEY,
+            JSON.stringify(
+              Object.fromEntries(
+                inputs.map((e, i) => [
+                  i,
+                  e.type === "radio" || e.type === "checkbox"
+                    ? e.checked
+                    : e.value,
+                ]),
+              ),
+            ),
+          );
+        } catch {}
+      }
+      inputs.forEach((e) => e.addEventListener("input", update));
+      update();
+      document.querySelector("#copy").onclick = async () => {
+        update();
+        try {
+          await navigator.clipboard.writeText(text());
+          document.querySelector("#status").textContent = "Copied.";
+        } catch {
+          document.querySelector("#result").select();
+          document.querySelector("#status").textContent =
+            "Select and copy the text below.";
+        }
+      };
+      document.addEventListener("click", async (e) => {
+        const b = e.target.closest(".permalink");
+        if (!b) return;
+        const url = new URL(location.href);
+        url.hash = b.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url.href);
+          b.textContent = "Copied";
+        } catch {
+          location.hash = b.dataset.section;
+        }
+      });
+    </script>
+  </body>
+</html>
