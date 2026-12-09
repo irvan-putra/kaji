@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      OWASP Agent Control Standard: a Guardian that approves an agent's actions
+    </title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2.3rem/1.1 Georgia,
+          serif;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-top: 2rem;
+      }
+      a {
+        color: #176b60;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        padding: 12px 18px;
+        background: #fff8e8;
+        margin: 16px 0;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      td,
+      th {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef2ec;
+      }
+      code {
+        font-size: 0.85em;
+        background: #eef2ec;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+        table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 9 Dec 2026</nav>
+    <p class="tag">RESEARCH NOTE</p>
+    <h1>
+      OWASP Agent Control Standard: a Guardian that approves an agent's actions
+    </h1>
+    <p>
+      You sent
+      <a href="https://github.com/GenAI-Security-Project/agent-control-standard"
+        >GenAI-Security-Project/agent-control-standard</a
+      >
+      with "add this into a Kaji page and check if this is useful for Bendang"
+      (9 Dec 2026). This page says what the standard is, how it works, and
+      whether Bendang can use it. Short answer: it is not useful for the Bendang
+      game itself, and only loosely useful for how Bendang is built.
+    </p>
+    <div class="note">
+      <b>Proven vs not.</b> The repository was read at commit 367fc14 (9 Dec
+      2026): the README in full, <code>docs/about.md</code>,
+      <code>project.owasp.yaml</code>, <code>version.txt</code> and the file
+      list of <code>specification/v0.1.0</code>. Claims about what ACS does are
+      the project's own, attributed to it. Nothing was run: no Guardian was
+      started, no schema was fetched and validated, and the specification text
+      itself was not read end to end. The "useful for Bendang" part is our
+      judgment from Bendang's code and roadmap, marked as such.
+    </div>
+
+    <h2 id="what-it-is">
+      1. What it is<button
+        type="button"
+        class="permalink"
+        data-section="what-it-is"
+        aria-label="Copy link to what it is"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      ACS is an open wire specification from the OWASP GenAI Security Project
+      (licensed Apache 2.0 for code and CC BY-SA 4.0 for docs). It lets a
+      separate <b>Guardian Agent</b> inspect what an AI agent (the
+      <b>Observed Agent</b>) is about to do and permit, deny or change that
+      action before it happens, over an authenticated channel, with an audit
+      trail that can be rebuilt afterwards. The current release is 0.1.6,
+      implementing specification v0.1.0 (v0.2.0 is planned). Its stated mission:
+      give enterprises runtime control over AI agents.
+    </p>
+
+    <h2 id="how-it-works">
+      2. How it works<button
+        type="button"
+        class="permalink"
+        data-section="how-it-works"
+        aria-label="Copy link to how it works"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        <b>Hooks.</b> The agent stops at defined points and asks first. The spec
+        defines 19 native hooks (tool call request and result, session start and
+        end, turn start and end, knowledge retrieval, memory read and write,
+        skill load, subagent start and stop, and more), sent as JSON-RPC 2.0.
+      </li>
+      <li>
+        <b>Five dispositions.</b> The Guardian answers each hook with
+        <code>allow</code>, <code>deny</code>, <code>modify</code> (rewrite the
+        arguments, for example cap a query at 100 rows), <code>ask</code> (route
+        to a human, agent or service approver) or <code>defer</code>.
+      </li>
+      <li>
+        <b>Deterministic first.</b> A rules engine such as OPA/Rego or Cedar
+        always decides first. An optional LLM layer can be consulted only for
+        what the rules cannot settle, never sees the policy source, and its
+        answer must clear the rules layer again.
+      </li>
+      <li>
+        <b>Three pillars.</b> Instrument (hooks and dispositions), Trace
+        (OpenTelemetry spans and OCSF events) and Inspect (an AgBOM, a live
+        inventory of an agent's models, tools and dependencies, as CycloneDX,
+        SPDX or SWID). ACS-Core is the mandatory baseline; the rest are profiles
+        a deployment declares.
+      </li>
+    </ul>
+
+    <h2 id="what-ships">
+      3. What ships in release 0.1.6<button
+        type="button"
+        class="permalink"
+        data-section="what-ships"
+        aria-label="Copy link to what ships in release 0.1.6"
+      >
+        #
+      </button>
+    </h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Part</th>
+          <th>What the README says it gives you</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ACS lab using FinBot</td>
+          <td>
+            Seven guided modules that attack a finance agent with ACS off, then
+            on. Docker, recorded model answers, no model key.
+          </td>
+        </tr>
+        <tr>
+          <td>TypeScript Guardian (AGT)</td>
+          <td>
+            Runs Microsoft's Agent Governance Toolkit policies behind the ACS
+            wire, with shims for Claude Code and OpenCode. Needs
+            <code>bun</code>.
+          </td>
+        </tr>
+        <tr>
+          <td>Go Guardian, Python example Guardian</td>
+          <td>
+            Same AGT policies in Go (answers match the TypeScript one on 49
+            recorded sessions, per the README); a small teaching Guardian in
+            Python.
+          </td>
+        </tr>
+        <tr>
+          <td>Adapters and gateway</td>
+          <td>
+            Claude Code, Codex, Cursor and NVIDIA NAT connected through each
+            host's own hook config; a gateway for OpenAI Responses API clients
+            you cannot modify (off by default).
+          </td>
+        </tr>
+        <tr>
+          <td><code>acs-verify</code></td>
+          <td>
+            Checks a session transcript offline: audit chain, decision
+            signatures, request binding.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="limits">
+      4. The project's own stated limits<button
+        type="button"
+        class="permalink"
+        data-section="limits"
+        aria-label="Copy link to the project's own stated limits"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      To its credit, the README puts its gaps above the fold. Quoted in
+      substance, not as our finding:
+    </p>
+    <ul>
+      <li>
+        The wire proves integrity, not identity: messages are signed with a
+        shared HMAC secret, so anyone holding it can sign as either side, and
+        the replay store is in memory, so a restart forgets it.
+      </li>
+      <li>
+        The TypeScript Guardian defaults to a fail-open posture
+        (<code>proceed</code>): if it crashes or is unreachable, the agent
+        carries on ungoverned. The project has decided the default will become
+        deny; set <code>ACS_ON_DECISION_FAILURE=deny</code> today.
+      </li>
+      <li>
+        Only 2 of the 19 hooks are evaluated live in that tree (tool call
+        request and result). The README says it is not a claim of
+        interoperability benchmarking across the spec.
+      </li>
+    </ul>
+
+    <h2 id="bendang">
+      5. Is it useful for Bendang? Our judgment<button
+        type="button"
+        class="permalink"
+        data-section="bendang"
+        aria-label="Copy link to is it useful for bendang? our judgment"
+      >
+        #
+      </button>
+    </h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Answer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Does the Bendang game need it?</td>
+          <td>
+            No. Bendang is a static browser game with no AI agent running inside
+            it, no tool calls and no server. ACS governs agents at runtime;
+            there is nothing in the game for a Guardian to watch.
+          </td>
+        </tr>
+        <tr>
+          <td>Does it help how Bendang is built?</td>
+          <td>
+            Loosely. Bendang is built with AI coding agents, and ACS ships hook
+            adapters for Claude Code that can deny a destructive shell command.
+            Bendang's own safeguards are different and already in place: commit
+            identity checks, a token that is fetched per push and never printed,
+            and CI checks. A Guardian would add a second gate on shell commands,
+            at the cost of running a Guardian process and secret for every
+            session. We do not recommend adding it now.
+          </td>
+        </tr>
+        <tr>
+          <td>What is worth borrowing as an idea?</td>
+          <td>
+            The deterministic-first split (rules decide, an LLM only helps on
+            what rules cannot) matches the direction of Bendang's
+            <a href="https://vanipy.com/kaji/bendang/deterministic-checks/"
+              >deterministic checks</a
+            >
+            note. The <code>ask</code> disposition (route a consequential action
+            to a human) mirrors the human sign-off we already ask for before
+            consequential steps. These are parallels, not dependencies.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="unverified">
+      6. What stays unverified<button
+        type="button"
+        class="permalink"
+        data-section="unverified"
+        aria-label="Copy link to what stays unverified"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        No Guardian was run, so the "deny" demo in the README is the project's
+        word, not ours.
+      </li>
+      <li>
+        The specification text and the 44 published schemas were not read or
+        validated.
+      </li>
+      <li>
+        The README's claims about the Go port matching 49 sessions, and about
+        the site and the six-hourly schema check, were not tested.
+      </li>
+      <li>
+        We did not check how widely ACS is adopted or how it compares with other
+        agent-guardrail projects.
+      </li>
+    </ul>
+
+    <footer>
+      <p
+        style="
+          font-family:
+            ui-monospace, SFMono-Regular, Menlo, Consolas, monospace, sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
