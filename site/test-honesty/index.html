@@ -287,12 +287,12 @@
         <a href="https://github.com/irvan-putra/bendang">bendang</a> at
         <code>d32f470</code> and
         <a href="https://github.com/irvan-putra/cetakan">cetakan</a> at
-        <code>9e8cb56</code>. Seventeen findings about tests, coverage and CI
+        <code>9e8cb56</code>. Eighteen findings about tests, coverage and CI
         steps that pass without proving anything. Nothing is changed in either
         repo. This page is for your ruling, and the fixes come after it.
       </p>
       <div class="note">
-        <b>Short answer.</b> Fix Part 1 first. Those seven can let a red thing
+        <b>Short answer.</b> Fix Part 1 first. Those eight can let a red thing
         show up green, and two of them make a claim in the README false. Part 2
         costs real coverage but claims nothing it does not have. Part 3 is
         housekeeping.
@@ -306,7 +306,7 @@
       </p>
 
       <h2 id="at-a-glance">
-        The 17 findings at a glance<button
+        The 18 findings at a glance<button
           class="permalink"
           type="button"
           data-section="at-a-glance"
@@ -339,6 +339,15 @@
             <td>bendang</td>
             <td><code>tools/coverage.sh:21</code></td>
             <td>A failing golden check cannot fail the script</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>B12</td>
+            <td>bendang</td>
+            <td>
+              <code>tools/unit_tests.js:576-604, tools/coverage.sh:9</code>
+            </td>
+            <td>The unit tests fail by hand and pass in CI</td>
             <td>1</td>
           </tr>
           <tr>
@@ -475,7 +484,7 @@
         </button>
       </h2>
       <p>
-        Seven findings. Each one lets a failing thing pass, or lets a passing
+        Eight findings. Each one lets a failing thing pass, or lets a passing
         run mean less than it says. Fix these first.
       </p>
       <section class="finding" id="b1">
@@ -644,6 +653,95 @@
         <textarea
           id="note-b2"
           data-note="b2"
+          rows="2"
+          placeholder="Optional note for this finding"
+        ></textarea>
+      </section>
+      <section class="finding" id="b12">
+        <h3>
+          B12. The unit tests fail by hand and pass in CI<button
+            class="permalink"
+            type="button"
+            data-section="b12"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h3>
+        <p class="meta">
+          <b>bendang</b>
+          <code>tools/unit_tests.js:576-604, tools/coverage.sh:9</code>
+        </p>
+        <dl>
+          <dt>What it bypasses today</dt>
+          <dd>
+            <code>unit_tests.js</code> runs the golden walk as one of its tests
+            unless <code>SKIP_GOLDEN_WALK</code> is set, and that test fails on
+            the 47 known offenders. <code>coverage.sh</code> exports
+            <code>SKIP_GOLDEN_WALK=1</code> for the whole run, so the coverage
+            path never sees that failure. Run the unit tests by hand and you get
+            red where CI gets green. The <code>|| true</code> on line 21 hides
+            the same walk from CI a second way.
+          </dd>
+          <dt>Why it exists</dt>
+          <dd>
+            The walk is red on known offenders, and the skip flag keeps coverage
+            green.
+          </dd>
+          <dt>My recommendation</dt>
+          <dd>
+            Make the known-offender list part of the checker so both paths
+            agree, then drop the skip flag and the <code>|| true</code>. One
+            list, one behaviour, the same result by hand and in CI.
+          </dd>
+        </dl>
+        <div class="choices">
+          <label class="choice"
+            ><input
+              type="radio"
+              name="b12"
+              value="fix as recommended"
+              data-fid="b12"
+              data-title="The unit tests fail by hand and pass in CI"
+            /><span
+              ><b>Fix as recommended</b><span class="tag">MY PICK</span
+              ><br /><span class="detail"
+                >one offender list, then drop the skip flag</span
+              ></span
+            ></label
+          >
+          <label class="choice"
+            ><input
+              type="radio"
+              name="b12"
+              value="fix differently"
+              data-fid="b12"
+              data-title="The unit tests fail by hand and pass in CI"
+            /><span
+              ><b>Fix differently</b><br /><span class="detail"
+                >Say how in the note below.</span
+              ></span
+            ></label
+          >
+          <label class="choice"
+            ><input
+              type="radio"
+              name="b12"
+              value="leave it"
+              data-fid="b12"
+              data-title="The unit tests fail by hand and pass in CI"
+            /><span
+              ><b>Leave it as it is</b><br /><span class="detail"
+                >No change for now.</span
+              ></span
+            ></label
+          >
+        </div>
+        <label class="notelabel" for="note-b12">Note on B12, optional</label>
+        <textarea
+          id="note-b12"
+          data-note="b12"
           rows="2"
           placeholder="Optional note for this finding"
         ></textarea>
@@ -1911,6 +2009,122 @@
         ></textarea>
       </section>
 
+      <h2 id="realm-decision">
+        A decision the audit cannot make: two realms with no later town<button
+          class="permalink"
+          type="button"
+          data-section="realm-decision"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This one is not a finding. The realm-data job stopped here and needs
+        your answer. Two realms want a later town, and both data files are at
+        their size budget.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Realm</th>
+            <th>Town wanted</th>
+            <th>File now</th>
+            <th>Budget</th>
+            <th>Room left</th>
+            <th>Bytes needed</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mataram Sultanate</td>
+            <td>Kartasura, 1680</td>
+            <td>999</td>
+            <td>1041</td>
+            <td>42</td>
+            <td>176</td>
+            <td>1175 bytes, 134 over</td>
+          </tr>
+          <tr>
+            <td>Majapahit</td>
+            <td>Surabaya, 1365</td>
+            <td>1783</td>
+            <td>1873</td>
+            <td>90</td>
+            <td>103</td>
+            <td>over by 13</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The alternative to a budget refresh is dropping the town, or shrinking
+        the historical note until it is wrong. The job refused the second, which
+        is the right call: a note bent to fit a byte budget is worse than a
+        missing town.
+      </p>
+      <p>
+        So the question is one you can answer in a word. Refresh the cap for
+        those two files so the towns fit, or leave both realms without a later
+        town. A refresh raises the cap on two files and adds about 280 bytes to
+        the start page; every other file keeps its current cap and the check
+        keeps its 5% headroom rule.
+      </p>
+      <div class="choices">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="d1"
+            value="yes, refresh the size budget for those two files"
+            data-fid="d1"
+            data-title="Realm data: refresh the size budget for Mataram and Majapahit so Kartasura and Surabaya fit"
+          /><span
+            ><b>Yes, refresh the size budget for those two files</b
+            ><span class="tag">MY PICK</span><br /><span class="detail"
+              >Kartasura and Surabaya get added, and the two caps go up.</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="d1"
+            value="no, leave both realms without a later town"
+            data-fid="d1"
+            data-title="Realm data: refresh the size budget for Mataram and Majapahit so Kartasura and Surabaya fit"
+          /><span
+            ><b>No, leave both realms without a later town</b><br /><span
+              class="detail"
+              >The budget stays as it is, and the realm-data job closes without
+              the two towns.</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="d1"
+            value="something else, see note"
+            data-fid="d1"
+            data-title="Realm data: refresh the size budget for Mataram and Majapahit so Kartasura and Surabaya fit"
+          /><span
+            ><b>Something else</b><br /><span class="detail"
+              >Say what in the note below.</span
+            ></span
+          ></label
+        >
+      </div>
+      <label class="notelabel" for="note-d1"
+        >Note on the budget decision, optional</label
+      >
+      <textarea
+        id="note-d1"
+        data-note="d1"
+        rows="2"
+        placeholder="Optional note for this decision"
+      ></textarea>
+
       <h2 id="return">
         Return your review<button
           class="permalink"
@@ -1974,6 +2188,11 @@
           C3's claim about tools exiting 0 with no file arguments comes from the
           audit. I did not re-test each tool with an empty list; the recommended
           fix holds either way.
+        </li>
+        <li>
+          The realm-data numbers below were measured at commit
+          <code>56b8575</code>. The job's own note puts Majapahit 17 bytes over
+          rather than 13, which changes nothing about the decision.
         </li>
         <li>
           No estimate of how long the fixes take. Part 1 item B3 (behavioural
@@ -2069,10 +2288,14 @@
               (note ? ". Note: " + note : ""),
           );
         });
-        if (unruled.length) lines.push("", "Not ruled: " + unruled.join(", "));
+        if (unruled.length)
+          lines.push("", "Not answered: " + unruled.join(", "));
         const overall = document.getElementById("notes").value.trim();
         if (overall) lines.push("", "Notes for the whole page: " + overall);
-        lines.push("", "Ruled: " + ruled + " of " + order.length + ".");
+        lines.push(
+          "",
+          "Answered: " + ruled + " of " + order.length + " items.",
+        );
         lines.push(
           "Scope: decisions only. Nothing in either repo changes until this comes back.",
         );
