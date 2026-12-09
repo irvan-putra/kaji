@@ -76,7 +76,7 @@ subrows = "".join(
     f'<li>{e(x["repo"])}: <a href="{e(x["url"])}">{e(x["sha"][:8])}</a></li>'
     for x in sub.get("commits", [])
 )
-out = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Honest wording: every change</title><style>{CSS}</style><main><nav><a href="../">Kaji</a> / Wording changes · updated {e(d["updated"])}</nav><h1>Honest wording: every change so far</h1>
+out = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Honest wording: every change</title><style>{CSS}</style></head><body><main><nav><a href="../">Kaji</a> / Wording changes · updated {e(d["updated"])}</nav><h1>Honest wording: every change so far</h1>
 <p><em>Irvan asked on 24 Nov 2026 that nothing in his repos, pages or apps imply a person did, wrote or checked work that Instinct (an AI assistant) or automation did. This page lists each wording change, with commit and live links. Edits were made by Instinct under his GitHub identity.</em></p>
 {h2p("Wording changes", "wording-changes")}
 <table><thead><tr><th>Repo</th><th>Where</th><th>Before</th><th>After</th><th>Commits</th><th>Live</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table>
@@ -87,7 +87,7 @@ out = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewp
 {h2p("Subpage disclosure pass", "subpage-disclosure-pass")}<p>{e(sub.get("status", ""))}</p><p>{e(sub.get("note", ""))}</p><ul>{subrows}</ul>
 {h2p("Wording left as is on purpose, and one correction", "wording-left-as-is-on-purpose")}{left}
 {h2p("Not changed", "not-changed")}<ul>{skip}</ul>
-<footer>Maintained by Instinct (an AI assistant). Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</footer></main>{PERMALINK_JS}</html>"""
+<footer>Maintained by Instinct (an AI assistant). Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</footer></main>{PERMALINK_JS}</body></html>"""
 (root / "site/honesty").mkdir(exist_ok=True)
 (root / "site/honesty/index.html").write_text(out)
 # Run the repo's pinned prettier on the generated page so a regeneration

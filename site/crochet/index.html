@@ -1,457 +1,461 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>Crochet, from PyJogja: a camera that checks your grip</title
-  ><style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      overflow-wrap: anywhere;
-      margin: 0;
-      background: #f4f1eb;
-      color: #202b29;
-      font:
-        17px/1.65 system-ui,
-        sans-serif;
-    }
-    main {
-      max-width: 1150px;
-      margin: auto;
-      padding: 44px 32px 100px;
-    }
-    nav {
-      font-size: 14px;
-      margin-bottom: 35px;
-    }
-    a {
-      color: #156c60;
-      overflow-wrap: anywhere;
-    }
-    h1 {
-      font:
-        600 clamp(32px, 5vw, 56px)/1.12 Georgia,
-        serif;
-      max-width: 900px;
-      margin: 0 0 30px;
-    }
-    h2 {
-      font:
-        500 30px/1.25 Georgia,
-        serif;
-      margin: 65px 0 25px;
-    }
-    p {
-      max-width: 950px;
-    }
-    img {
-      display: block;
-      width: 100%;
-      border-radius: 16px;
-      margin: 30px 0;
-    }
-    table {
-      table-layout: fixed;
-      border-collapse: collapse;
-      width: 100%;
-      font-size: 15px;
-      background: #fffdf8;
-    }
-    th,
-    td {
-      overflow-wrap: anywhere;
-      min-width: 0;
-      text-align: left;
-      vertical-align: top;
-      padding: 18px;
-      border-bottom: 1px solid #d9dfda;
-    }
-    th {
-      background: #dfece6;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    ul {
-      padding-left: 24px;
-    }
-    li {
-      margin: 8px 0;
-    }
-    footer {
-      border-top: 1px solid #bbc8c0;
-      margin-top: 50px;
-      padding-top: 20px;
-      font-size: 14px;
-    }
-    @media (max-width: 650px) {
-      main {
-        padding: 26px 18px 70px;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Crochet, from PyJogja: a camera that checks your grip</title>
+    <style>
+      * {
+        box-sizing: border-box;
       }
       body {
-        font-size: 16px;
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
       }
       h2 {
-        font-size: 28px;
-        margin-top: 48px;
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
       }
-      table,
-      tbody,
-      tr,
-      td {
-        display: block;
-        width: 100% !important;
-      }
-      thead {
-        display: none;
-      }
-      table {
-        background: transparent;
-      }
-      tr {
-        background: #fffdf8;
-        border: 1px solid #d9dfda;
-        border-radius: 12px;
-        margin: 0 0 18px;
-        padding: 8px 16px;
-      }
-      td {
-        border: 0;
-        padding: 10px 0;
-        font-size: 15px;
-      }
-      td:before {
-        content: attr(data-label);
-        display: block;
-        color: #597269;
-        font: 600 11px/1.5 system-ui;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        margin-bottom: 4px;
-      }
-      td:first-child {
-        font-size: 21px;
+      p {
+        max-width: 950px;
       }
       img {
-        border-radius: 10px;
+        display: block;
+        width: 100%;
+        border-radius: 16px;
+        margin: 30px 0;
       }
-    }
-    code {
-      font-size: 0.9em;
-    }
-    h3 {
-      font-size: 21px;
-      margin-top: 36px;
-    }
-    img {
-      max-width: 800px;
-    }
-    .callout {
-      padding: 22px;
-      background: #e1ece6;
-      border-radius: 14px;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .card {
-      padding: 22px;
-      border: 1px solid #d9dfda;
-      background: #fffdf8;
-      border-radius: 14px;
-      min-width: 0;
-    }
-    .card h3 {
-      font-size: 23px;
-      margin: 0 0 12px;
-    }
-    code {
-      overflow-wrap: anywhere;
-      white-space: normal;
-    }
-    @media (max-width: 700px) {
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+        img {
+          border-radius: 10px;
+        }
+      }
+      code {
+        font-size: 0.9em;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      img {
+        max-width: 800px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
       .cards {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
       }
-    }
-    h2 .permalink {
-      margin-left: 0.55rem;
-      padding: 0 0.4rem;
-      border: 1px solid transparent;
-      border-radius: 5px;
-      background: none;
-      color: #7d877f;
-      font: inherit;
-      font-size: 0.9rem;
-      line-height: 1.4;
-      cursor: pointer;
-      vertical-align: middle;
-    }
-    h2 .permalink:hover,
-    h2 .permalink:focus-visible {
-      border-color: #156c60;
-      color: #156c60;
-    }
-  </style>
-  <main>
-    <nav><a href="../">Kaji</a> / Saved · 6 Dec 2026</nav>
-    <h1>
-      Crochet, from PyJogja: a camera that checks your grip, and two places to
-      learn more
-    </h1>
-    <p>
-      Irvan went to the PyLadies session at PyJogja's 10-year event on 5
-      December 2026 and learned to crochet there. This page keeps what he saved
-      from it: his first chain, the workshop page the session used, and two
-      Instagram accounts and a weaving workshop he came across afterwards.
-    </p>
-    <h2 id="first-chain">
-      His first chain<button
-        class="permalink"
-        type="button"
-        data-section="first-chain"
-        aria-label="Copy link to this section"
-        title="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <img
-      src="chain-stitch.jpg"
-      width="1280"
-      height="720"
-      alt="A hand-crocheted chain of mint green yarn on a hook, lying on a wooden table beside a loose tangle of yarn."
-    />
-    <p>
-      A chain stitch in mint green yarn on a metal hook, made at the session.
-      Photo by Irvan.
-    </p>
-    <h2 id="crochet-field-lab">
-      Crochet Field Lab<button
-        class="permalink"
-        type="button"
-        data-section="crochet-field-lab"
-        aria-label="Copy link to this section"
-        title="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      The session was run by Qiblattul and Kayla of PyLadies Yogyakarta. Their
-      idea: learn crochet and Python on one web page. It runs in a laptop
-      browser with nothing to install. The camera finds 21 points on your hand
-      and tells you whether you hold the hook correctly.
-    </p>
-    <ul>
-      <li>
-        <a href="http://qibzz.github.io/crochetfieldlab/workshop.html"
-          >The workshop page (crochet.py)</a
-        >, in Indonesian.
-      </li>
-      <li>
-        <a href="http://qibzz.github.io/crochetfieldlab/index.html"
-          >The project profile</a
-        >
-        and
-        <a href="https://github.com/Qibzz/crochetfieldlab"
-          >its GitHub repository</a
-        >. The repository shows no license, so nothing from it is copied here.
-      </li>
-      <li>
-        The slide deck, "Belajar Python lewat merajut dan computer vision" (13
-        slides), is linked from the workshop page as "Deck presentasi". It is
-        not re-hosted here; the summary below is in our own words.
-      </li>
-    </ul>
-    <img
-      src="pipeline.svg"
-      width="900"
-      height="170"
-      alt="Four boxes joined by arrows: laptop camera, MediaPipe with 21 points per hand, rules.py, screen showing status and level."
-    />
-    <p>Our own diagram of the flow the deck describes.</p>
-    <h2 id="how-it-works">
-      How it works, as the deck describes it<button
-        class="permalink"
-        type="button"
-        data-section="how-it-works"
-        aria-label="Copy link to this section"
-        title="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <ul>
-      <li>
-        <strong>Levels.</strong> Six stages from 0 to 5: raise your hand to the
-        camera, hold the hook like a pencil, make a slip knot, chain stitch, 11
-        chains as the foundation, and single crochet as a bonus. You go up a
-        level when the position is right, or when a helper checks it.
-      </li>
-      <li>
-        <strong>MediaPipe.</strong> Google's Hand Landmarker finds 21 points per
-        hand in an ordinary image. It needs no training and runs in real time in
-        the browser. The deck says it chose MediaPipe over YOLO because YOLO
-        would need its own dataset and training; it names YOLO as a later step
-        for recognizing the hook and yarn.
-      </li>
-      <li>
-        <strong>One rule, from real data.</strong> The distance from thumb tip
-        to index fingertip, compared with the palm size, decides the grip. A
-        correct grip measured 0.06 to 0.20 and a wrong grip 0.49 to 0.61, so the
-        limit is 0.35. The deck says the limit was tuned on 45 photos of the
-        coach's hands.
-      </li>
-      <li>
-        <strong>Python in the browser.</strong> The rules are in a Python file
-        that runs through Pyodide on the participant's laptop. The deck says no
-        video is recorded or uploaded.
-      </li>
-      <li>
-        <strong>What the camera cannot see.</strong> Yarn and knots, fingers
-        hidden by yarn, and whether a stitch is right or wrong. So the camera
-        guides and a human helper confirms. Helpers pass a level with a code so
-        participants do not press it themselves.
-      </li>
-      <li>
-        <strong>How it was built.</strong> The idea was told by voice to
-        ChatGPT, then references and tutorial videos were gathered, a spec
-        planned, and code and design built with an AI agent helping. The deck
-        says the AI is fast at writing code but can be wrong, so direction,
-        testing and the hand data stayed with the authors. They used 45 photos
-        and 18 hand recordings to tune the rules.
-      </li>
-    </ul>
-    <p class="callout">
-      <strong>Unverified.</strong> These details come from the deck and the
-      pages, as read on 6 December 2026. Nothing was run, and the camera was not
-      tried.
-    </p>
-    <h2 id="follow-up-crochet-accounts">
-      Two Instagram accounts<button
-        class="permalink"
-        type="button"
-        data-section="follow-up-crochet-accounts"
-        aria-label="Copy link to this section"
-        title="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <ul>
-      <li>
-        <a href="https://instagram.com/knitandcro.id">knitandcro.id</a>, Knit
-        and Cro Indonesia, which posted the workshop below.
-      </li>
-      <li>
-        <a href="https://instagram.com/vianeratmojo">vianeratmojo</a>, a
-        separate account Irvan follows. It is not connected to the PyLadies
-        session or its teachers.
-      </li>
-    </ul>
-    <p>
-      Instagram pages could not be opened by the assistant, so nothing is
-      claimed here beyond the names and what the poster below shows.
-    </p>
-    <h2 id="weaving-workshop">
-      Saki-Ori weaving workshop, 11 to 13 December 2026<button
-        class="permalink"
-        type="button"
-        data-section="weaving-workshop"
-        aria-label="Copy link to this section"
-        title="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      A poster from knitandcro.id's Instagram feed (also shown under
-      dsanctuarygb) announces a Saki-Ori weaving workshop, "Mylittleloom
-      Weavers", by Knit and Cro Indonesia with d'Sanctuary. The poster says it
-      runs Friday to Sunday, 11 to 13 December 2026, at @dsanctuary, and that
-      registration is by WhatsApp (the number is on the poster; it is not copied
-      here). The poster is not re-hosted. Price, seats and the exact place were
-      not on the poster and were not checked.
-    </p>
-    <p>
-      Irvan is not going to this one. He saved it as a maybe for next year: a
-      reason to pick crochet up again in the new year.
-    </p>
-    <h2 id="sources">
-      Sources and scope<button
-        class="permalink"
-        type="button"
-        data-section="sources"
-        aria-label="Copy link to this section"
-        title="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <ul>
-      <li>
-        <a href="http://qibzz.github.io/crochetfieldlab/workshop.html"
-          >crochet.py workshop page</a
-        >
-      </li>
-      <li>
-        <a href="https://github.com/Qibzz/crochetfieldlab"
-          >Qibzz/crochetfieldlab on GitHub</a
-        >
-      </li>
-      <li>
-        <a href="https://instagram.com/knitandcro.id"
-          >knitandcro.id on Instagram</a
-        >
-      </li>
-      <li>
-        <a href="https://instagram.com/vianeratmojo"
-          >vianeratmojo on Instagram</a
-        >
-      </li>
-    </ul>
-    <p>
-      Checked 6 December 2026. Public pages only. The first-chain photo is
-      Irvan's own.
-    </p>
-    <footer><a href="../">Back to Kaji</a> · Public sources only.</footer>
-  </main>
-  <p
-    class="ai-disclosure"
-    style="
-      font:
-        12px/1.5 system-ui,
-        sans-serif;
-      text-align: center;
-      padding: 12px 16px;
-      margin: 20px auto;
-      max-width: 70ch;
-    "
-  >
-    Built with AI assistance (Instinct and others). Not everything has been
-    reviewed by Irvan.
-  </p>
-  <script>
-    document.addEventListener("click", async (event) => {
-      const button = event.target.closest(".permalink");
-      if (!button) return;
-      const original = button.textContent;
-      const url =
-        location.origin + location.pathname + "#" + button.dataset.section;
-      try {
-        await navigator.clipboard.writeText(url);
-        button.textContent = "Copied";
-      } catch {
-        button.textContent = "Copy failed";
+      .card {
+        padding: 22px;
+        border: 1px solid #d9dfda;
+        background: #fffdf8;
+        border-radius: 14px;
+        min-width: 0;
       }
-      window.setTimeout(() => {
-        button.textContent = original;
-      }, 1600);
-    });
-  </script>
+      .card h3 {
+        font-size: 23px;
+        margin: 0 0 12px;
+      }
+      code {
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      @media (max-width: 700px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Saved · 6 Dec 2026</nav>
+      <h1>
+        Crochet, from PyJogja: a camera that checks your grip, and two places to
+        learn more
+      </h1>
+      <p>
+        Irvan went to the PyLadies session at PyJogja's 10-year event on 5
+        December 2026 and learned to crochet there. This page keeps what he
+        saved from it: his first chain, the workshop page the session used, and
+        two Instagram accounts and a weaving workshop he came across afterwards.
+      </p>
+      <h2 id="first-chain">
+        His first chain<button
+          class="permalink"
+          type="button"
+          data-section="first-chain"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <img
+        src="chain-stitch.jpg"
+        width="1280"
+        height="720"
+        alt="A hand-crocheted chain of mint green yarn on a hook, lying on a wooden table beside a loose tangle of yarn."
+      />
+      <p>
+        A chain stitch in mint green yarn on a metal hook, made at the session.
+        Photo by Irvan.
+      </p>
+      <h2 id="crochet-field-lab">
+        Crochet Field Lab<button
+          class="permalink"
+          type="button"
+          data-section="crochet-field-lab"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The session was run by Qiblattul and Kayla of PyLadies Yogyakarta. Their
+        idea: learn crochet and Python on one web page. It runs in a laptop
+        browser with nothing to install. The camera finds 21 points on your hand
+        and tells you whether you hold the hook correctly.
+      </p>
+      <ul>
+        <li>
+          <a href="http://qibzz.github.io/crochetfieldlab/workshop.html"
+            >The workshop page (crochet.py)</a
+          >, in Indonesian.
+        </li>
+        <li>
+          <a href="http://qibzz.github.io/crochetfieldlab/index.html"
+            >The project profile</a
+          >
+          and
+          <a href="https://github.com/Qibzz/crochetfieldlab"
+            >its GitHub repository</a
+          >. The repository shows no license, so nothing from it is copied here.
+        </li>
+        <li>
+          The slide deck, "Belajar Python lewat merajut dan computer vision" (13
+          slides), is linked from the workshop page as "Deck presentasi". It is
+          not re-hosted here; the summary below is in our own words.
+        </li>
+      </ul>
+      <img
+        src="pipeline.svg"
+        width="900"
+        height="170"
+        alt="Four boxes joined by arrows: laptop camera, MediaPipe with 21 points per hand, rules.py, screen showing status and level."
+      />
+      <p>Our own diagram of the flow the deck describes.</p>
+      <h2 id="how-it-works">
+        How it works, as the deck describes it<button
+          class="permalink"
+          type="button"
+          data-section="how-it-works"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <strong>Levels.</strong> Six stages from 0 to 5: raise your hand to
+          the camera, hold the hook like a pencil, make a slip knot, chain
+          stitch, 11 chains as the foundation, and single crochet as a bonus.
+          You go up a level when the position is right, or when a helper checks
+          it.
+        </li>
+        <li>
+          <strong>MediaPipe.</strong> Google's Hand Landmarker finds 21 points
+          per hand in an ordinary image. It needs no training and runs in real
+          time in the browser. The deck says it chose MediaPipe over YOLO
+          because YOLO would need its own dataset and training; it names YOLO as
+          a later step for recognizing the hook and yarn.
+        </li>
+        <li>
+          <strong>One rule, from real data.</strong> The distance from thumb tip
+          to index fingertip, compared with the palm size, decides the grip. A
+          correct grip measured 0.06 to 0.20 and a wrong grip 0.49 to 0.61, so
+          the limit is 0.35. The deck says the limit was tuned on 45 photos of
+          the coach's hands.
+        </li>
+        <li>
+          <strong>Python in the browser.</strong> The rules are in a Python file
+          that runs through Pyodide on the participant's laptop. The deck says
+          no video is recorded or uploaded.
+        </li>
+        <li>
+          <strong>What the camera cannot see.</strong> Yarn and knots, fingers
+          hidden by yarn, and whether a stitch is right or wrong. So the camera
+          guides and a human helper confirms. Helpers pass a level with a code
+          so participants do not press it themselves.
+        </li>
+        <li>
+          <strong>How it was built.</strong> The idea was told by voice to
+          ChatGPT, then references and tutorial videos were gathered, a spec
+          planned, and code and design built with an AI agent helping. The deck
+          says the AI is fast at writing code but can be wrong, so direction,
+          testing and the hand data stayed with the authors. They used 45 photos
+          and 18 hand recordings to tune the rules.
+        </li>
+      </ul>
+      <p class="callout">
+        <strong>Unverified.</strong> These details come from the deck and the
+        pages, as read on 6 December 2026. Nothing was run, and the camera was
+        not tried.
+      </p>
+      <h2 id="follow-up-crochet-accounts">
+        Two Instagram accounts<button
+          class="permalink"
+          type="button"
+          data-section="follow-up-crochet-accounts"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://instagram.com/knitandcro.id">knitandcro.id</a>, Knit
+          and Cro Indonesia, which posted the workshop below.
+        </li>
+        <li>
+          <a href="https://instagram.com/vianeratmojo">vianeratmojo</a>, a
+          separate account Irvan follows. It is not connected to the PyLadies
+          session or its teachers.
+        </li>
+      </ul>
+      <p>
+        Instagram pages could not be opened by the assistant, so nothing is
+        claimed here beyond the names and what the poster below shows.
+      </p>
+      <h2 id="weaving-workshop">
+        Saki-Ori weaving workshop, 11 to 13 December 2026<button
+          class="permalink"
+          type="button"
+          data-section="weaving-workshop"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A poster from knitandcro.id's Instagram feed (also shown under
+        dsanctuarygb) announces a Saki-Ori weaving workshop, "Mylittleloom
+        Weavers", by Knit and Cro Indonesia with d'Sanctuary. The poster says it
+        runs Friday to Sunday, 11 to 13 December 2026, at @dsanctuary, and that
+        registration is by WhatsApp (the number is on the poster; it is not
+        copied here). The poster is not re-hosted. Price, seats and the exact
+        place were not on the poster and were not checked.
+      </p>
+      <p>
+        Irvan is not going to this one. He saved it as a maybe for next year: a
+        reason to pick crochet up again in the new year.
+      </p>
+      <h2 id="sources">
+        Sources and scope<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="http://qibzz.github.io/crochetfieldlab/workshop.html"
+            >crochet.py workshop page</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/Qibzz/crochetfieldlab"
+            >Qibzz/crochetfieldlab on GitHub</a
+          >
+        </li>
+        <li>
+          <a href="https://instagram.com/knitandcro.id"
+            >knitandcro.id on Instagram</a
+          >
+        </li>
+        <li>
+          <a href="https://instagram.com/vianeratmojo"
+            >vianeratmojo on Instagram</a
+          >
+        </li>
+      </ul>
+      <p>
+        Checked 6 December 2026. Public pages only. The first-chain photo is
+        Irvan's own.
+      </p>
+      <footer><a href="../">Back to Kaji</a> · Public sources only.</footer>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
 </html>
