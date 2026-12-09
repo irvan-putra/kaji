@@ -1,0 +1,59 @@
+name: Code checks
+
+# Format, lint and validation for every file type in the repo. Its own workflow:
+# it does not gate the Pages deploy, which stays with the existing workflows.
+# Dev tools install here, never in site/.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "tools/**"
+      - "docs/**"
+      - "gallery/**"
+      - "examples/**"
+      - "package.json"
+      - "package-lock.json"
+      - "requirements-dev.txt"
+      - "ruff.toml"
+      - "*.md"
+      - ".github/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Python dev tools
+        run: pip install -r requirements-dev.txt
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install dev tools
+        run: npm ci --legacy-peer-deps
+      - name: Format
+        run: npm run format
+      - name: Lint
+        run: npm run lint
+      - name: HTML
+        run: npm run html
+      - name: CSS
+        run: npm run css
+      - name: Markdown
+        run: npm run markdown
+      - name: Python
+        run: npm run python
+      - name: YAML
+        run: npm run yaml
+      - name: Section permalinks
+        run: npm run permalinks
