@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Eling: a local memory engine for coding agents, read</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2rem/1.15 Georgia,
+          serif;
+      }
+      a {
+        color: #176b60;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 18px;
+        margin: 16px 0;
+      }
+      .card h2 {
+        margin-top: 0;
+        font:
+          1.3rem/1.3 Georgia,
+          serif;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #596967;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 14px;
+        }
+        h1 {
+          font-size: 1.6rem;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / eling</nav>
+    <p class="tag">
+      DESK REVIEW · FROM THE PUBLIC REPO AND ITS CI RECEIPTS, 9 DEC 2026
+    </p>
+    <h1>Eling: a local memory engine for coding agents, read</h1>
+    <p>
+      Irvan pointed at
+      <a href="https://github.com/withabdul/eling"
+        >github.com/withabdul/eling</a
+      >
+      on 9 Dec 2026 and asked for a note on it plus a roadmap entry for Denyut
+      and one for Daya. The facts below come from the repository itself: README,
+      docs, source tree, releases, CI receipts and the GitHub API. Each claim is
+      marked verified (we read it there) or unverified (not checked by us).
+      Nothing was installed or run: no build, no benchmark, no binary.
+    </p>
+    <div class="card">
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Verified (repo and GitHub API):</b> a memory engine for AI coding
+        agents, written in Rust, backed by one local SQLite file, with no cloud
+        account in the default path. It plugs into Antigravity, Codex CLI,
+        Cursor and OpenCode through lifecycle hooks, and into any MCP client
+        through a server the README now marks deprecated. The author is Shohih
+        Abdul (<a href="https://withabdul.com/">withabdul</a>, Bandung). The
+        repository was created on 6 Dec 2026 and last pushed on 9 Dec 2026: 84
+        commits, 12 releases (v0.1.0 on 6 Dec to v0.5.4 on 9 Dec), 63 stars, 2
+        forks, 0 open issues and 4 closed bug reports. "Eling" is Javanese for
+        to remember.
+      </p>
+      <p>
+        <b>Unverified:</b> the name is not free.
+        <a href="https://eling.io/">eling.io</a>
+        is a different product with the same name, and a search for the project
+        finds the repo, the author's site and auto-generated directory listings,
+        not a review or a discussion.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="how-it-works">
+        How it works<button
+          class="permalink"
+          type="button"
+          data-section="how-it-works"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Verified (README and docs):</b> the design splits memory into three
+        planes. Every turn and verified tool receipt is stored verbatim in
+        SQLite in WAL mode, with an ISO-8601 timestamp, a SHA-256 hash and a
+        scope URI, and no LLM call on the write path. Standing rules and
+        preferences are rendered into a small static file
+        (<code>rules/AGENTS.md</code>, under 180 lines and 20 KB) at the top of
+        the prompt, kept byte-identical so the prompt cache still hits. Curated
+        items sit on top with lineage: source event ids, a supersedes chain, and
+        a status.
+      </p>
+      <p>
+        Recall fuses three channels: full-text BM25 through SQLite FTS5, local
+        dense embeddings (Ollama or any OpenAI-compatible endpoint, or optional
+        local ONNX through fastembed), and a one-to-two-hop entity graph, joined
+        with reciprocal rank fusion, query expansion and an exact literal grep
+        fallback for error codes and symbols. A one-shot background pass called
+        sleep consolidates off the request path under a PID-plus-TTL lease: it
+        anchors relative dates, clusters repeated tool failures, folds same-day
+        notes, decays unused items and backfills vectors. "Forget X" is one
+        transaction over the event, the dependent items, the FTS rows, the
+        vectors, the graph links and the rules file.
+      </p>
+      <p>
+        <b>Verified (README and docs):</b> spaces scope every row by a scope URI
+        with write-single and read-merge, keep a per-author trust score with a
+        30-day half-life, and mark two tied claims as contested instead of
+        letting the last write win. A separate decision layer takes a question
+        plus a closed set of answers (<code>noul</code>, <code>choice</code>,
+        <code>score</code>) with a confidence, and has four providers: an
+        offline heuristic, Gemini, the hosted TypeSafe Jev API, and a generic
+        HTTP endpoint. Every provider fails open to the heuristic on a timeout.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="what-is-real">
+        What is real<button
+          class="permalink"
+          type="button"
+          data-section="what-is-real"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Verified (we read the tree and the runs):</b> 27,101 lines of Rust
+        across <code>src/</code>, <code>tests/</code> and two benchmark
+        harnesses, and the module map in the README matches the files. CI runs
+        formatting, clippy and the test suite on Ubuntu, Windows and macOS.
+        Releases carry real binaries for x86_64 Linux, x86_64 Windows, x86_64
+        macOS and aarch64 macOS, plus install scripts for both platforms, and
+        the newest release adds a self-updater that checks a SHA-256 sums file
+        before swapping the binary.
+      </p>
+      <p>
+        <b>Verified (CI receipts):</b> the benchmark numbers are receipts from
+        their own CI, each linked to a workflow run and a commit, not slides. On
+        LongMemEval-S, all 500 questions: coverage@5 97.7%, any@5 99.6%,
+        strict_all@5 94.6%, NDCG@10 0.966, and no misses@50. With embeddings off
+        (FTS5 only): coverage@5 92.9%, any@5 98.0%, and the whole 500 in 47.2 s
+        with no GPU and no API key. On LoCoMo, blind and untuned: coverage@5
+        87.9%, any@5 93.4%. End-to-end QA 92.2% (461 of 500) with Deepseek V4.1
+        Flash answering and an LLM judge, 83.0% with thinking turned off.
+        Latency from the committed JSONL: 10 ms p50 for pure recall with FTS
+        only, 51 ms with the embedding channel, 96 and 150 ms for cold ingest
+        plus recall.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="read-with-care">
+        What to read with care<button
+          class="permalink"
+          type="button"
+          data-section="read-with-care"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>The 99.6% badge is any@5</b>, meaning at least one gold session
+          landed in the top five. The same run's own table puts coverage@5 at
+          97.7% and strict_all@5 at 94.6%. Three numbers, one run: pick the one
+          that matches the question you are asking.
+        </li>
+        <li>
+          <b>Competitor rows are the vendors' own published numbers</b>, with
+          different answering models and judges. The README says so itself; it
+          is a comparison of claims, not a single harness.
+        </li>
+        <li>
+          <b>Four days old, one author, twelve releases.</b> v0.1.0 shipped on 6
+          Dec. Breaking changes before 1.0 are likely, and nothing here has been
+          through a year of other people's projects.
+        </li>
+        <li>
+          <b>MCP is deprecated</b> in favour of the CLI, the hooks and a skill
+          file. Anything built on <code>eling mcp</code> is on a legacy path.
+        </li>
+        <li>
+          <b><code>install.sh</code> does not verify a checksum</b> when it
+          downloads the release archive; only <code>eling update</code> checks
+          the sums file.
+        </li>
+        <li>
+          <b>No Android and no arm64 Linux build.</b> The release matrix is
+          x86_64 Linux, x86_64 Windows and both Mac architectures, so a phone
+          and a Raspberry Pi have nothing to download today.
+        </li>
+        <li>
+          <b>Planned, not built:</b> a Hermes Agent integration (ROADMAP) and a
+          centralized multi-user server mode (docs/PLAN.md, "Later").
+        </li>
+        <li>
+          <b>Unverified by us:</b> the benchmarks themselves, the latency
+          numbers, the claim of sub-5 ms writes, and whether the hooks behave as
+          described in a live session. We ran nothing.
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 id="license">
+        The license<button
+          class="permalink"
+          type="button"
+          data-section="license"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Verified:</b> the badge and <code>Cargo.toml</code> say Apache-2.0,
+        and a <code>NOTICE</code> file is present. The <code>LICENSE</code> file
+        is not the standard text: diffed against the canonical Apache License
+        2.0 from apache.org it is 51 lines apart, with wording changed in
+        clauses 4, 5, 7 and 9 and the appendix replaced by a filled-in copyright
+        line for the author. GitHub's own license detector reports
+        <code>NOASSERTION</code>, not Apache-2.0. The project was relicensed
+        from MIT on 8 Dec 2026.
+      </p>
+      <p>
+        <b>Our reading:</b> the intent is plainly permissive, and unlike the
+        source-available It license that the Denyut and Daya roadmaps already
+        cite, this one would allow code to be reused inside a product with the
+        notices kept. But the modified text is the license you would be relying
+        on, so read the file rather than the badge. Not legal advice.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="denyut">
+        What Denyut could take<button
+          class="permalink"
+          type="button"
+          data-section="denyut"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Context:</b> Denyut keeps notes and reminders as plain JSON and maps
+        messages to commands with hand-written rules. There is no index and no
+        consolidation pass, so recall is a scan.
+      </p>
+      <p>
+        <b>Our judgment:</b> the code does not drop in. Eling is built for
+        desktop coding agents and their lifecycle hooks, ships no Android build,
+        and Denyut is not an MCP client. The design does transfer:
+      </p>
+      <ul>
+        <li>
+          <b>Verbatim first, summary second.</b> Store every message as it
+          arrived and let a background pass curate it, instead of deciding at
+          write time what is worth keeping.
+        </li>
+        <li>
+          <b>Standing rules in one small file</b> at the top of the prompt, held
+          stable, instead of re-deriving preferences every turn.
+        </li>
+        <li>
+          <b>Forget as a transaction.</b> A user's "forget this" has to reach
+          the notes, the index and any derived summary together, or the fact
+          comes back through the summary.
+        </li>
+        <li>
+          <b>A closed-set decision layer for intent</b>, which is the Jev-shaped
+          route Denyut's roadmap already lists; eling has a working adapter.
+        </li>
+      </ul>
+      <p>
+        <b>Not worth taking:</b> the LLM folding in the sleep pass (cloud), the
+        team-space trust model (Denyut has one user), and the harness hooks
+        (nothing to hook).
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="daya">
+        What Daya could take<button
+          class="permalink"
+          type="button"
+          data-section="daya"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Context:</b> Daya's roadmap already wants a Jev-style typed-decision
+        route next to rules, grammar, the Bayes classifier and the in-page
+        model.
+      </p>
+      <p><b>Our judgment, worth borrowing as ideas:</b></p>
+      <ul>
+        <li>
+          <b>A working decision schema.</b> A question plus a closed set of
+          answers with a calibrated confidence, four providers, and a fail-open
+          timeout that always returns the offline answer. That is the shape Daya
+          would need, with the adapter and its tests already written.
+        </li>
+        <li>
+          <b>The command surface as the contract.</b> ingest, recall, grep,
+          forget and timeline, each with fixed JSON output, is what a chatbot
+          without code needs to use memory. Daya's recipes are the same idea
+          applied to pages.
+        </li>
+        <li>
+          <b>Fixed render order.</b> Eling fixes the order of its prompt blocks
+          (rules, evidence, contested, recent, guardrail). A recipe that fixes
+          its output order the same way is easier to test.
+        </li>
+      </ul>
+      <p>
+        <b>The stack does not match:</b> a Rust binary against Daya's Python
+        generator and static pages, so this is a reference to read against, not
+        a dependency.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="next">
+        Next step (needs Irvan's yes)<button
+          class="permalink"
+          type="button"
+          data-section="next"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Nothing was installed. The cheapest real check is on a laptop, not the
+        phone: run the FTS-only build with no embedding server and no API key,
+        ingest a week of notes, and ask the three questions that matter to
+        Denyut. Does recall find the right note? Does forget actually remove it,
+        including from the summary? What does one sleep pass change? That needs
+        a yes to install a third-party binary and to feed it real notes.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/withabdul/eling"
+            >github.com/withabdul/eling</a
+          >: README, ROADMAP.md, docs/PLAN.md, docs/retrieval-and-sleep.md,
+          CHANGELOG.md, LICENSE, NOTICE, Cargo.toml, install.sh, the src/ tree,
+          .github/workflows/release.yml, docs/benchmarks/longmemeval/RESULTS.md,
+          docs/benchmarks/locomo/RESULTS.md and the committed receipts, read 9
+          December 2026.
+        </li>
+        <li>
+          The GitHub API for repository metadata, releases, workflow runs and
+          issues, read 9 December 2026.
+        </li>
+        <li>
+          The canonical Apache License 2.0 text from
+          <a href="https://www.apache.org/licenses/LICENSE-2.0.txt"
+            >apache.org</a
+          >, diffed against the repository's LICENSE on 9 December 2026.
+        </li>
+        <li>
+          Not opened: the LongMemEval and LoCoMo datasets, the embedding model
+          card, the harness docs for Antigravity, Codex, Cursor and OpenCode.
+          Nothing was installed or run.
+        </li>
+      </ul>
+    </div>
+    <footer>
+      Public page on purpose: Irvan asked for this note (9 Dec 2026).<br />Built
+      with AI assistance. Not everything by Irvan.
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>

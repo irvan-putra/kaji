@@ -20,6 +20,8 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Eling: a local memory engine for coding agents, read](https://vanipy.com/kaji/eling/) -
+  a desk review of withabdul/eling, a four-day-old Rust memory engine for AI coding agents: the split-plane design (a verbatim ledger, a small standing-rules file, curated items with lineage), three-channel recall, the idle consolidation pass and transactional forget; what the CI receipts actually show (LongMemEval-S 97.7% coverage@5 and 99.6% any@5, LoCoMo 87.9% coverage@5) against what the badges imply; a modified Apache-2.0 text that GitHub reports as NOASSERTION; no Android or arm64 build; and what Denyut and Daya could take from it. Nothing was installed or run. [Source note](docs/eling.md).
 - [cetakan: a deploy for things that are not static files](https://vanipy.com/kaji/cetakan-deploy/) -
   a design review of the four ways a template can ship something that runs: a container on a host you bring, a PaaS blueprint, a serverless function, a scheduled GitHub Actions job. What each would put in the template, what the template user must bring, prices and card requirements read on 9 Dec 2026, and the recommendation: a container plus a scheduled job, Workers documented not shipped, no vendor config files. [Source note](docs/cetakan-deploy.md).
 - [Unlimited-SVG: an image-to-SVG model, and where it could fit](https://vanipy.com/kaji/unlimited-svg/) -
