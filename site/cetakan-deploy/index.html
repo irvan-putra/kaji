@@ -499,8 +499,9 @@
       <li>
         <b>Limits:</b> a job stops at 6 hours; cron cannot run more often than
         every 5 minutes; scheduled workflows are disabled after 60 days without
-        repository activity; runs can start late when GitHub is busy. No inbound
-        HTTP, so it cannot serve anything.
+        repository activity, and are off by default in a fork (a "Use this
+        template" copy is not a fork, so there it runs); runs can start late
+        when GitHub is busy. No inbound HTTP, so it cannot serve anything.
       </li>
     </ul>
 
@@ -716,12 +717,12 @@
     <section class="card">
       <label class="choice"
         ><input type="radio" name="ship" value="Container only" />A. A container
-        only <span class="tag">RECOMMENDED</span></label
+        only</label
       >
       <p>
         Dockerfile, compose.yaml, a tiny server, an image workflow that builds
         it and curls /health, and a README section. One runtime, no vendor, no
-        account to prove it works.
+        account to prove it works. The minimal answer to the README line.
       </p>
       <input
         type="text"
@@ -738,12 +739,13 @@
           type="radio"
           name="ship"
           value="Container plus scheduled job"
-        />B. Container plus a scheduled Actions job</label
+        />B. Container plus a scheduled Actions job
+        <span class="tag">RECOMMENDED</span></label
       >
       <p>
-        A adds a second example: a workflow with a cron schedule and a small
-        Node script, for work that is a clock rather than a server. Free on a
-        public repo, no inbound HTTP.
+        Option A plus a second example: a workflow with a cron schedule and a
+        small Node script, for work that is a clock rather than a server. Free
+        on a public repo, no inbound HTTP.
       </p>
       <input
         type="text"
