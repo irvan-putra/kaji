@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Relativty: the $200 open-source DIY VR headset</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2.3rem/1.1 Georgia,
+          serif;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-top: 2rem;
+      }
+      a {
+        color: #176b60;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        padding: 12px 18px;
+        background: #fff8e8;
+        margin: 16px 0;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      td,
+      th {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef2ec;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+        table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 9 Dec 2026</nav>
+    <p class="tag">RESEARCH NOTE</p>
+    <h1>Relativty: the $200 open-source DIY VR headset</h1>
+    <p>
+      You sent the
+      <a href="https://github.com/relativty/relativty">relativty/relativty</a>
+      repo with "looks interesting, let's Kaji it", plus a conversation archive
+      comparing Apple Vision Pro, XREAL, Valve's Steam Frame and 3D-printed DIY
+      headsets. This page is the digest: what Relativty is, what building one
+      takes, and where a DIY build sits among the paths in that conversation.
+    </p>
+    <div class="note">
+      <b>Proven vs not.</b> The GitHub repo (README and build guide) and
+      relativty.com were both read on 9 Dec 2026. Everything about the headset
+      itself, including the $200 price and the 2K-at-120FPS display claim, is
+      the project's own wording, attributed to it; nothing has been built or
+      bought. The commercial-headset numbers in section 4 come from the
+      conversation archive you sent and are reported as its claims, not
+      independently checked.
+    </div>
+
+    <h2 id="what-it-is">
+      1. What Relativty is<button
+        type="button"
+        class="permalink"
+        data-section="what-it-is"
+        aria-label="Copy link to what it is"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Relativty is a fully open-source VR headset: hardware, software and
+      firmware, GPL-3.0, designed to work with SteamVR. The repo tagline is "An
+      open source VR headset with SteamVR supports for $200". Maxim Perumal
+      (Maxim xyz) and Gabriel Combe started it when they were 15, because they
+      could not afford a headset; the repo dates to December 2017 and has about
+      7,300 stars as of today. Its own headline claims: native 2K resolution at
+      120FPS, Arduino compatibility, and an experimental camera-based
+      body-tracking mode the site calls positional-scaling.
+    </p>
+    <blockquote>
+      Relativty is NOT A CONSUMER PRODUCT. We made Relativty in my bedroom with
+      a soldering iron and a 3D printer and we expect you to do the same: build
+      it yourself.
+    </blockquote>
+    <p>
+      At its basics it is a 3-degrees-of-freedom (3-DoF) headset: it tracks head
+      rotation, not position, and ships with no controller support. The README
+      is upfront that this limits games that expect knuckle-style controllers,
+      and points people who want 6-DoF tracking and DIY controllers to HadesVR,
+      a sister project.
+    </p>
+
+    <h2 id="the-build">
+      2. What the build takes<button
+        type="button"
+        class="permalink"
+        data-section="the-build"
+        aria-label="Copy link to the build"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      The repo is the build guide; the current recommended build is dated May
+      2023 and assumes basic electronics and Arduino programming. Three parts:
+    </p>
+    <ul>
+      <li>
+        <b>Electronics.</b> An ATmega32U4 microcontroller with USB HID (such as
+        an Arduino Pro Micro), an IMU supported by the FastIMU library, and a
+        small high-resolution, high-refresh PC display with its driver board.
+        The guide stresses buying display and driver board as one bundle, and
+        notes you can test the whole build on your ordinary PC monitor before
+        spending on lenses and panels.
+      </li>
+      <li>
+        <b>Mechanical.</b> A 3D-printed housing (STL files in the repo), 40mm
+        diameter / 50mm focal length lenses, and a replacement strap plus foam
+        (HTC Vive parts work). No printer: the guide says modifying an Android
+        VR phone case is much simpler and often gets you IPD adjustment for
+        free.
+      </li>
+      <li>
+        <b>Software.</b> Two components: the Arduino firmware (FastIMU's
+        Calibrated_relativty sketch, with a built-in calibration routine for IMU
+        drift) and the custom SteamVR driver on the PC. Steam and SteamVR are
+        required.
+      </li>
+    </ul>
+    <p>
+      On cost: the repo and site say $200. The older Hackster.io build guide
+      linked from the project's community says $100 in its title. Treat the
+      honest figure as "low hundreds, depending on the display you pick"; the
+      guide itself warns that small high-performance displays are the expensive,
+      delicate part.
+    </p>
+
+    <h2 id="not">
+      3. What it deliberately is not<button
+        type="button"
+        class="permalink"
+        data-section="not"
+        aria-label="Copy link to what it is not"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        Not 6-DoF. Rotation only out of the box; leaning and walking are not
+        tracked. The experimental camera-based positional-scaling exists but the
+        project itself says precision is still far from dedicated sensors.
+      </li>
+      <li>
+        Not a controller platform. No built-in controller support; the project
+        recommends HadesVR (camera-tracked DIY controllers) for that.
+      </li>
+      <li>
+        Not standalone. The display is wired to a PC running SteamVR; the PC
+        does all rendering.
+      </li>
+      <li>
+        Not plug-and-play. The guide assumes you can solder, flash Arduino
+        sketches, and debug; the Discord guild is the support channel.
+      </li>
+    </ul>
+
+    <h2 id="the-paths">
+      4. Where it sits among the paths you compared<button
+        type="button"
+        class="permalink"
+        data-section="the-paths"
+        aria-label="Copy link to the paths compared"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      The conversation archive compared four commercial and DIY routes to a
+      headset. Its framing, with Relativty placed in it:
+    </p>
+    <table>
+      <tbody>
+        <tr>
+          <th>Path</th>
+          <th>Idea</th>
+          <th>What you accept</th>
+        </tr>
+        <tr>
+          <td>Apple Vision Pro</td>
+          <td>Full spatial computer, runs iPad apps in 2D windows</td>
+          <td>
+            600 to 650g before the battery, about $3,699 in the archive's
+            telling, developers can opt their apps out
+          </td>
+        </tr>
+        <tr>
+          <td>XREAL One Pro</td>
+          <td>Companion display: your phone or laptop is the computer</td>
+          <td>
+            87g and $599, but a 57-degree field of view and 3DoF anchoring only
+          </td>
+        </tr>
+        <tr>
+          <td>Valve Steam Frame</td>
+          <td>Streaming-first open Linux headset for your Steam library</td>
+          <td>
+            About $1,059, 1 to 2 hours standalone battery, monochrome
+            passthrough unless you add a camera module
+          </td>
+        </tr>
+        <tr>
+          <td>Phone in a 3D-printed shell</td>
+          <td>Cardboard-style holder, PC streams over ALVR or VRidge</td>
+          <td>
+            Dirt cheap, but Wi-Fi latency, edge blur, 3DoF, no controllers
+          </td>
+        </tr>
+        <tr>
+          <td><b>Relativty (raw-panel DIY)</b></td>
+          <td>
+            Real display wired over HDMI/DisplayPort, Arduino IMU, custom
+            SteamVR driver
+          </td>
+          <td>
+            Low hundreds of dollars and weeks of soldering and calibrating; 3DoF
+            and no controllers unless you add HadesVR
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      The archive's verdict on the last row: a 3D-printed headset is a blast as
+      a weekend hardware project or for seated sim racing, while the Steam Frame
+      gives similar open tinkering without fighting optics and tracking drift.
+    </p>
+
+    <h2 id="diy-limits">
+      5. What DIY still cannot fix<button
+        type="button"
+        class="permalink"
+        data-section="diy-limits"
+        aria-label="Copy link to DIY limits"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Three things in the archive are nearly impossible to match at home, no
+      matter the budget of time:
+    </p>
+    <ul>
+      <li>
+        <b>Pancake optics.</b> Commercial folded lenses keep the visor thin and
+        sharp edge to edge; DIY biconvex or Fresnel lenses sit farther from your
+        face and glare.
+      </li>
+      <li>
+        <b>Low-persistence displays.</b> Off-the-shelf LCD panels blur on fast
+        head turns without precise backlight strobing.
+      </li>
+      <li>
+        <b>Inside-out SLAM tracking.</b> Rock-solid sub-millimeter camera
+        tracking is vastly harder to write than strapping an IMU to an Arduino.
+      </li>
+    </ul>
+
+    <h2 id="links">
+      6. Links<button
+        type="button"
+        class="permalink"
+        data-section="links"
+        aria-label="Copy link to links"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        <a href="https://github.com/relativty/relativty">relativty/relativty</a
+        >, GitHub, README and build guide read 9 Dec 2026.
+      </li>
+      <li>
+        <a href="https://www.relativty.com/">relativty.com</a>, project site,
+        read 9 Dec 2026.
+      </li>
+      <li>
+        <a href="https://github.com/HadesVR/HadesVR">HadesVR</a>, the 6-DoF DIY
+        SteamVR setup the README recommends.
+      </li>
+      <li>
+        <a
+          href="https://www.hackster.io/relativty/relativ-build-your-own-vrheadset-for-100-57adba"
+          >Relativty $100 DIY build guide</a
+        >, Hackster.io, linked from the conversation archive.
+      </li>
+      <li>
+        <a href="https://github.com/dmcke5/DIY_VR">CNCDan DIY_VR</a> and
+        <a href="https://github.com/alvr-org/ALVR">ALVR</a>, the other DIY
+        routes named in the archive.
+      </li>
+    </ul>
+
+    <footer>
+      <p>
+        Written 9 Dec 2026 from the repo, the project site, and the conversation
+        archive you sent. Your message: "$200 VR DIY headset looks interesting,
+        let's Kaji it".
+      </p>
+    </footer>
+    <p
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
