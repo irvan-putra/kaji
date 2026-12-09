@@ -73,7 +73,11 @@ var sprintf = (function () {
     if (!str_format.cache.hasOwnProperty(arguments[0])) {
       str_format.cache[arguments[0]] = str_format.parse(arguments[0]);
     }
-    return str_format.format.call(null, str_format.cache[arguments[0]], arguments);
+    return str_format.format.call(
+      null,
+      str_format.cache[arguments[0]],
+      arguments,
+    );
   };
 
   str_format.format = function (parse_tree, argv) {
@@ -99,7 +103,10 @@ var sprintf = (function () {
           arg = argv[cursor];
           for (k = 0; k < match[2].length; k++) {
             if (!arg.hasOwnProperty(match[2][k])) {
-              throw sprintf('[sprintf] property "%s" does not exist', match[2][k]);
+              throw sprintf(
+                '[sprintf] property "%s" does not exist',
+                match[2][k],
+              );
             }
             arg = arg[match[2][k]];
           }
@@ -112,7 +119,10 @@ var sprintf = (function () {
         }
 
         if (/[^s]/.test(match[8]) && get_type(arg) != "number") {
-          throw sprintf("[sprintf] expecting number but found %s", get_type(arg));
+          throw sprintf(
+            "[sprintf] expecting number but found %s",
+            get_type(arg),
+          );
         }
         switch (match[8]) {
           case "b":
@@ -128,13 +138,18 @@ var sprintf = (function () {
             arg = match[7] ? arg.toExponential(match[7]) : arg.toExponential();
             break;
           case "f":
-            arg = match[7] ? parseFloat(arg).toFixed(match[7]) : parseFloat(arg);
+            arg = match[7]
+              ? parseFloat(arg).toFixed(match[7])
+              : parseFloat(arg);
             break;
           case "o":
             arg = arg.toString(8);
             break;
           case "s":
-            arg = (arg = String(arg)) && match[7] ? arg.substring(0, match[7]) : arg;
+            arg =
+              (arg = String(arg)) && match[7]
+                ? arg.substring(0, match[7])
+                : arg;
             break;
           case "u":
             arg = Math.abs(arg);
@@ -147,7 +162,11 @@ var sprintf = (function () {
             break;
         }
         arg = /[def]/.test(match[8]) && match[3] && arg >= 0 ? "+" + arg : arg;
-        pad_character = match[4] ? (match[4] == "0" ? "0" : match[4].charAt(1)) : " ";
+        pad_character = match[4]
+          ? match[4] == "0"
+            ? "0"
+            : match[4].charAt(1)
+          : " ";
         pad_length = match[6] - String(arg).length;
         pad = match[6] ? str_repeat(pad_character, pad_length) : "";
         output.push(match[5] ? arg + pad : pad + arg);
@@ -179,14 +198,25 @@ var sprintf = (function () {
           var field_list = [],
             replacement_field = match[2],
             field_match = [];
-          if ((field_match = /^([a-z_][a-z_\d]*)/i.exec(replacement_field)) !== null) {
+          if (
+            (field_match = /^([a-z_][a-z_\d]*)/i.exec(replacement_field)) !==
+            null
+          ) {
             field_list.push(field_match[1]);
             while (
-              (replacement_field = replacement_field.substring(field_match[0].length)) !== ""
+              (replacement_field = replacement_field.substring(
+                field_match[0].length,
+              )) !== ""
             ) {
-              if ((field_match = /^\.([a-z_][a-z_\d]*)/i.exec(replacement_field)) !== null) {
+              if (
+                (field_match = /^\.([a-z_][a-z_\d]*)/i.exec(
+                  replacement_field,
+                )) !== null
+              ) {
                 field_list.push(field_match[1]);
-              } else if ((field_match = /^\[(\d+)\]/.exec(replacement_field)) !== null) {
+              } else if (
+                (field_match = /^\[(\d+)\]/.exec(replacement_field)) !== null
+              ) {
                 field_list.push(field_match[1]);
               } else {
                 throw "[sprintf] huh?";

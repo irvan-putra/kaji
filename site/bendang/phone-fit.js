@@ -26,7 +26,8 @@
   function fit() {
     if (!window.matchMedia("(max-width:700px)").matches) return;
     document.querySelectorAll("table").forEach(function (t) {
-      if (t.classList.contains("pf-stack") || t.classList.contains("pf-fit")) return;
+      if (t.classList.contains("pf-stack") || t.classList.contains("pf-fit"))
+        return;
       var rows = [].slice.call(t.rows);
       if (!rows.length) return;
       var head = rows[0],

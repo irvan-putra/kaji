@@ -3,7 +3,8 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>Forking a phone browser to allow screen sharing: how hard is it?</title
+  /><title>
+    Forking a phone browser to allow screen sharing: how hard is it?</title
   ><style>
     * {
       box-sizing: border-box;
@@ -231,15 +232,17 @@
     <nav><a href="../">Kaji</a> / Bidik · 29 Nov 2026</nav>
     <h1>Forking a phone browser to allow screen sharing: how hard is it?</h1>
     <p class="lead">
-      Bidik's web page can record a screen on desktop browsers but not in Chrome, Firefox or Samsung
-      Internet on Android. This note asks whether a private browser build that adds the missing
-      piece is realistic, and what the cheaper routes are.
+      Bidik's web page can record a screen on desktop browsers but not in
+      Chrome, Firefox or Samsung Internet on Android. This note asks whether a
+      private browser build that adds the missing piece is realistic, and what
+      the cheaper routes are.
     </p>
     <p class="scope">
-      <strong>Short answer:</strong> possible, but it is a long-term maintenance job, not a weekend
-      patch. Two cheaper routes (C and D) cover Bidik's need (see the table). Nothing here was built
-      or compiled. Items are marked <strong>verified</strong> (read in a cited source on 29 Nov
-      2026), <strong>our judgment</strong> or <strong>unverified</strong>.
+      <strong>Short answer:</strong> possible, but it is a long-term maintenance
+      job, not a weekend patch. Two cheaper routes (C and D) cover Bidik's need
+      (see the table). Nothing here was built or compiled. Items are marked
+      <strong>verified</strong> (read in a cited source on 29 Nov 2026),
+      <strong>our judgment</strong> or <strong>unverified</strong>.
     </p>
     <h2 id="what-is-missing">
       What is missing today<button
@@ -254,39 +257,46 @@
     </h2>
     <ul>
       <li>
-        <strong>Verified.</strong> Chrome, Firefox and Samsung Internet on Android do not offer
-        <code>getDisplayMedia()</code> to web pages (MDN and Can I use data, summarised by
+        <strong>Verified.</strong> Chrome, Firefox and Samsung Internet on
+        Android do not offer <code>getDisplayMedia()</code> to web pages (MDN
+        and Can I use data, summarised by
         <a href="https://www.anslation.com/remote/guides/share-screen-on-phone"
           >this support table</a
         >).
       </li>
       <li>
-        <strong>Verified.</strong> Chromium's tracker has an open request since 2015, "Android
-        doesn't support screen capturing" (<a href="https://issuetracker.google.com/issues/40418135"
+        <strong>Verified.</strong> Chromium's tracker has an open request since
+        2015, "Android doesn't support screen capturing" (<a
+          href="https://issuetracker.google.com/issues/40418135"
           >issue 40418135</a
-        >). A contributor posted a 2015 patch (<a href="https://codereview.chromium.org/1140113002/"
+        >). A contributor posted a 2015 patch (<a
+          href="https://codereview.chromium.org/1140113002/"
           >code review 1140113002</a
         >), but the status still reads "No update yet".
       </li>
       <li>
-        <strong>Verified.</strong> In 2025 Chromium engineers still described Android and Android
-        WebView as platforms that do not support <code>getDisplayMedia</code> (blink-dev threads,
-        <a href="https://groups.google.com/a/chromium.org/g/blink-dev/c/jdCVfxAUFLc/m/lXSB41fJBgAJ"
+        <strong>Verified.</strong> In 2025 Chromium engineers still described
+        Android and Android WebView as platforms that do not support
+        <code>getDisplayMedia</code> (blink-dev threads,
+        <a
+          href="https://groups.google.com/a/chromium.org/g/blink-dev/c/jdCVfxAUFLc/m/lXSB41fJBgAJ"
           >CapturedSurfaceResolution</a
         >).
       </li>
       <li>
-        <strong>Verified.</strong> MDN's compatibility data lists Firefox for Android as not
-        supporting <code>getDisplayMedia</code> (it was exposed in versions 66 to 79 but always
-        failed) and Android WebView as the same as Chrome on Android, which is also not supported
-        (<a href="https://github.com/mdn/browser-compat-data/blob/main/api/MediaDevices.json"
+        <strong>Verified.</strong> MDN's compatibility data lists Firefox for
+        Android as not supporting <code>getDisplayMedia</code> (it was exposed
+        in versions 66 to 79 but always failed) and Android WebView as the same
+        as Chrome on Android, which is also not supported (<a
+          href="https://github.com/mdn/browser-compat-data/blob/main/api/MediaDevices.json"
           >MDN compat data</a
-        >). Firefox's own web-platform test for it is disabled on Android with the reason
-        "frequently fails on geckoview" (<a
+        >). Firefox's own web-platform test for it is disabled on Android with
+        the reason "frequently fails on geckoview" (<a
           href="https://raw.githubusercontent.com/mozilla-firefox/firefox/main/testing/web-platform/meta/screen-capture/getdisplaymedia.https.html.ini"
           >test metadata, bug 1550895</a
-        >). That note is about flaky tests; it does not by itself prove the feature is missing. A
-        Mozilla Connect idea from 6 Aug 2026 asks for it (<a
+        >). That note is about flaky tests; it does not by itself prove the
+        feature is missing. A Mozilla Connect idea from 6 Aug 2026 asks for it
+        (<a
           href="https://connect.mozilla.org/t5/ideas/implement-webrtc-screen-sharing-getdisplaymedia-on-firefox-for/idi-p/134080"
           >idea</a
         >). It is a user request, not a Mozilla plan.
@@ -304,26 +314,30 @@
       </button>
     </h2>
     <p>
-      Chromium is not starting from zero. <strong>Verified:</strong> its tree has Android
-      screen-capture code built on Android's MediaProjection API (<a
+      Chromium is not starting from zero. <strong>Verified:</strong> its tree
+      has Android screen-capture code built on Android's MediaProjection API (<a
         href="https://chromium.googlesource.com/chromium/src/+/8c6cff65cbe641a213c46a086fd7efb939b0e355/media/capture/content/android/java/src/org/chromium/media/ScreenCapture.java"
         >ScreenCapture.java</a
       >), and a commit dated 9 June 2025 initialises MediaProjection in
-      <code>desktop_capturer_android</code> and handles the system stopping a share (<a
+      <code>desktop_capturer_android</code> and handles the system stopping a
+      share (<a
         href="https://github.com/chromium/chromium/commit/ecfee30b6e135e3cf275eef8a25ab5bd4b9dd9b3"
         >commit ecfee30</a
-      >, bug 352187279). That looks like upstream groundwork. <strong>Unverified:</strong> whether
-      it is wired to <code>getDisplayMedia</code> behind any flag, and whether Google plans to ship
-      it. We could not open bug 352187279.
+      >, bug 352187279). That looks like upstream groundwork.
+      <strong>Unverified:</strong> whether it is wired to
+      <code>getDisplayMedia</code> behind any flag, and whether Google plans to
+      ship it. We could not open bug 352187279.
     </p>
     <p>
-      The Android side is the same API Bidik's recorder already uses: a consent prompt from
+      The Android side is the same API Bidik's recorder already uses: a consent
+      prompt from
       <code>MediaProjectionManager</code>, and a foreground service of type
       <code>mediaProjection</code> on Android 14 and later (<a
         href="https://developer.android.com/media/grow/media-projection"
         >Android docs</a
       >,
-      <a href="https://developer.android.com/develop/background-work/services/fgs/service-types"
+      <a
+        href="https://developer.android.com/develop/background-work/services/fgs/service-types"
         >service types</a
       >).
     </p>
@@ -340,51 +354,58 @@
     </h2>
     <ul>
       <li>
-        <strong>Verified.</strong> Safari on iOS supports <code>getDisplayMedia()</code> from
-        version 27.0 (released 14 Sep 2026) per Can I use (27.0, 27.1 and 27.2 supported, 26.6 and
-        older not) and the web-platform features explorer. Some articles from Sep to Nov 2026 still
-        say iOS has no support; they appear to predate or ignore iOS 27, and the two data sources
-        above are newer and specific.
+        <strong>Verified.</strong> Safari on iOS supports
+        <code>getDisplayMedia()</code> from version 27.0 (released 14 Sep 2026)
+        per Can I use (27.0, 27.1 and 27.2 supported, 26.6 and older not) and
+        the web-platform features explorer. Some articles from Sep to Nov 2026
+        still say iOS has no support; they appear to predate or ignore iOS 27,
+        and the two data sources above are newer and specific.
       </li>
       <li>
-        <strong>Verified.</strong> Apple's WebKit work for it is a ReplayKit-based capture source,
-        <code>ReplayKitCaptureSource.mm</code>, in WebKit bug 231455 ("[iOS] Support
-        getDisplayMedia", resolved fixed, opened 2021). So Apple solved it the same way Android
-        would: the browser engine connects to the phone's own screen-capture API, which has its own
+        <strong>Verified.</strong> Apple's WebKit work for it is a
+        ReplayKit-based capture source, <code>ReplayKitCaptureSource.mm</code>,
+        in WebKit bug 231455 ("[iOS] Support getDisplayMedia", resolved fixed,
+        opened 2021). So Apple solved it the same way Android would: the browser
+        engine connects to the phone's own screen-capture API, which has its own
         system prompt.
       </li>
       <li>
-        <strong>Verified.</strong> So Irvan's reading is right: this is not a web-security wall.
-        Desktop Safari, Chrome and Firefox, and now iOS Safari, all ship it behind a user prompt. On
-        Android nobody has finished the engineering. Chromium has begun (see above).
+        <strong>Verified.</strong> So Irvan's reading is right: this is not a
+        web-security wall. Desktop Safari, Chrome and Firefox, and now iOS
+        Safari, all ship it behind a user prompt. On Android nobody has finished
+        the engineering. Chromium has begun (see above).
       </li>
       <li>
-        <strong>Unverified.</strong> Whether WKWebView (the web view other iOS apps embed) gets it
-        too. The sources list Safari, not WKWebView. A WebKit bug about macOS WKWebView shows the
-        embedding app must supply its own permission handler for media capture (bug 274896), so an
-        in-app web view is not automatically the same as Safari.
+        <strong>Unverified.</strong> Whether WKWebView (the web view other iOS
+        apps embed) gets it too. The sources list Safari, not WKWebView. A
+        WebKit bug about macOS WKWebView shows the embedding app must supply its
+        own permission handler for media capture (bug 274896), so an in-app web
+        view is not automatically the same as Safari.
       </li>
       <li>
-        <strong>Our reading.</strong> iOS WebKit cannot run on Android as it is. It is Apple's
-        closed-platform build tied to iOS frameworks, and the ReplayKit code above is Apple-only
-        code. We found no port of iOS Safari itself.
+        <strong>Our reading.</strong> iOS WebKit cannot run on Android as it is.
+        It is Apple's closed-platform build tied to iOS frameworks, and the
+        ReplayKit code above is Apple-only code. We found no port of iOS Safari
+        itself.
       </li>
       <li>
-        <strong>Verified.</strong> WebKit does have an Android port: WPE WebKit on Android by
-        Igalia, a small team's experiment with an <code>android.webkit.WebView</code>-style Java
-        API, LGPL-2.1 (<a
+        <strong>Verified.</strong> WebKit does have an Android port: WPE WebKit
+        on Android by Igalia, a small team's experiment with an
+        <code>android.webkit.WebView</code>-style Java API, LGPL-2.1 (<a
           href="https://blogs.igalia.com/alex/2026/09/11/wpe-webkit-on-android-now-with-wpeplatform/"
           >Igalia post</a
-        >, <a href="https://github.com/Igalia/wpe-android">repo</a>). It is not a daily browser.
-        <strong>Unverified:</strong> whether it supports <code>getDisplayMedia</code> at all; we
-        found no sign it does. It would need a new capture source written against Android's
-        MediaProjection, replacing the ReplayKit one. Igalia themselves call it an experiment.
+        >, <a href="https://github.com/Igalia/wpe-android">repo</a>). It is not
+        a daily browser. <strong>Unverified:</strong> whether it supports
+        <code>getDisplayMedia</code> at all; we found no sign it does. It would
+        need a new capture source written against Android's MediaProjection,
+        replacing the ReplayKit one. Igalia themselves call it an experiment.
       </li>
     </ul>
     <p>
-      <strong>Our judgment:</strong> "use the iOS WebView on Android" is not possible, but "use
-      WebKit on Android" is, as route E below. It does not make the job easier than Chromium,
-      because the screen-capture piece would be new code either way, on a less used engine.
+      <strong>Our judgment:</strong> "use the iOS WebView on Android" is not
+      possible, but "use WebKit on Android" is, as route E below. It does not
+      make the job easier than Chromium, because the screen-capture piece would
+      be new code either way, on a less used engine.
     </p>
     <h2 id="routes">
       Five routes compared<button
@@ -410,16 +431,17 @@
         <tr>
           <td data-label="Route">A. Fork Chromium</td>
           <td data-label="What it means">
-            Build Chromium for Android with <code>getDisplayMedia</code> turned on, install the APK
-            on the phone.
+            Build Chromium for Android with <code>getDisplayMedia</code> turned
+            on, install the APK on the phone.
           </td>
           <td data-label="Effort">
-            High. Needs the existing Android capture code finished and wired to the picker,
-            permission and service. First setup takes days.
+            High. Needs the existing Android capture code finished and wired to
+            the picker, permission and service. First setup takes days.
           </td>
           <td data-label="Main catch">
-            Official docs require a 64-bit Linux machine, at least 8 GB RAM (16 GB+ recommended) and
-            100 GB free disk; building Android on Windows or Mac is not supported (<a
+            Official docs require a 64-bit Linux machine, at least 8 GB RAM (16
+            GB+ recommended) and 100 GB free disk; building Android on Windows
+            or Mac is not supported (<a
               href="https://github.com/chromium/chromium/blob/main/docs/android_build_instructions.md"
               >build guide</a
             >, verified).
@@ -428,7 +450,8 @@
         <tr>
           <td data-label="Route">B. Fork Firefox (GeckoView / Fenix)</td>
           <td data-label="What it means">
-            Hook MediaProjection into Gecko's WebRTC code, as the Mozilla Connect idea describes.
+            Hook MediaProjection into Gecko's WebRTC code, as the Mozilla
+            Connect idea describes.
           </td>
           <td data-label="Effort">
             High. Nothing to start from that we found, so more new code than A.
@@ -442,39 +465,46 @@
             C. Bidik opens the page in its own WebView and bridges the recorder
           </td>
           <td data-label="What it means">
-            The page asks for screen recording, a small native bridge starts Bidik's existing
-            MediaProjection recorder, and the saved video is handed back to the page's loop and trim
-            tool.
+            The page asks for screen recording, a small native bridge starts
+            Bidik's existing MediaProjection recorder, and the saved video is
+            handed back to the page's loop and trim tool.
           </td>
           <td data-label="Effort">
-            Low to medium. Reuses code that already works on the A24. Untested idea.
+            Low to medium. Reuses code that already works on the A24. Untested
+            idea.
           </td>
           <td data-label="Main catch">
-            Works only inside Bidik, not in Chrome. A plain <code>getDisplayMedia</code> stream
-            would need a native WebRTC library; handing over a file does not.
+            Works only inside Bidik, not in Chrome. A plain
+            <code>getDisplayMedia</code> stream would need a native WebRTC
+            library; handing over a file does not.
           </td>
         </tr>
         <tr>
           <td data-label="Route">D. Keep the button, wait for upstream</td>
           <td data-label="What it means">
-            The web page tries <code>getDisplayMedia</code>, shows a clear message where it fails,
-            and works the day browsers add it.
+            The web page tries <code>getDisplayMedia</code>, shows a clear
+            message where it fails, and works the day browsers add it.
           </td>
-          <td data-label="Effort">Very low. Already decided for vanipy.com/bidik.</td>
-          <td data-label="Main catch">No date. The 2015 request is still open.</td>
+          <td data-label="Effort">
+            Very low. Already decided for vanipy.com/bidik.
+          </td>
+          <td data-label="Main catch">
+            No date. The 2015 request is still open.
+          </td>
         </tr>
         <tr>
           <td data-label="Route">E. WebKit on Android (WPE WebKit)</td>
           <td data-label="What it means">
-            Embed or build Igalia's WPE WebKit port and add a MediaProjection capture source,
-            modelled on Apple's ReplayKit one.
+            Embed or build Igalia's WPE WebKit port and add a MediaProjection
+            capture source, modelled on Apple's ReplayKit one.
           </td>
           <td data-label="Effort">
-            High. Research-grade engine on Android and capture code still to write.
+            High. Research-grade engine on Android and capture code still to
+            write.
           </td>
           <td data-label="Main catch">
-            Small team, self-described experiment; not checked here whether media capture works at
-            all (unverified).
+            Small team, self-described experiment; not checked here whether
+            media capture works at all (unverified).
           </td>
         </tr>
       </tbody>
@@ -491,10 +521,11 @@
       </button>
     </h2>
     <p class="scope">
-      Irvan pasted an answer from Gemini (29 Nov 2026) that lists three architectures. This table is
-      Gemini's claims, checked by us against the sources on this page. Gemini's text is a pasted
-      source, not our finding. Items are marked <strong>verified</strong>,
-      <strong>unverified</strong> or <strong>our judgment</strong>.
+      Irvan pasted an answer from Gemini (29 Nov 2026) that lists three
+      architectures. This table is Gemini's claims, checked by us against the
+      sources on this page. Gemini's text is a pasted source, not our finding.
+      Items are marked <strong>verified</strong>, <strong>unverified</strong> or
+      <strong>our judgment</strong>.
     </p>
     <table>
       <thead>
@@ -507,39 +538,49 @@
       </thead>
       <tbody>
         <tr>
-          <td data-label="Gemini's option">1. WebView + native WebRTC bridge</td>
+          <td data-label="Gemini's option">
+            1. WebView + native WebRTC bridge
+          </td>
           <td data-label="Gemini's claim">
-            Low to medium effort, works only for your own web app. A JS button calls native code,
-            which captures with MediaProjection and streams with a native WebRTC library.
+            Low to medium effort, works only for your own web app. A JS button
+            calls native code, which captures with MediaProjection and streams
+            with a native WebRTC library.
           </td>
           <td data-label="Check">
-            <strong>Verified</strong> that Android WebView has no <code>getDisplayMedia</code> (MDN
-            compat data), and that MediaProjection needs a foreground service on Android 14 and up
-            (<a
+            <strong>Verified</strong> that Android WebView has no
+            <code>getDisplayMedia</code> (MDN compat data), and that
+            MediaProjection needs a foreground service on Android 14 and up (<a
               href="https://developer.android.com/develop/background-work/services/fgs/service-types"
               >Android docs</a
-            >). <strong>Our judgment:</strong> the effort estimate is plausible. Streaming live
-            needs a WebRTC library; handing a recorded file back, as in route C, is simpler.
+            >). <strong>Our judgment:</strong> the effort estimate is plausible.
+            Streaming live needs a WebRTC library; handing a recorded file back,
+            as in route C, is simpler.
           </td>
           <td data-label="Our route">Same idea as C</td>
         </tr>
         <tr>
-          <td data-label="Gemini's option">2. Fork GeckoView (Firefox engine)</td>
+          <td data-label="Gemini's option">
+            2. Fork GeckoView (Firefox engine)
+          </td>
           <td data-label="Gemini's claim">
-            Medium to high effort. Embed GeckoView and wire its display-capture delegate to
-            MediaProjection. Standard <code>getDisplayMedia()</code> then works on any site.
+            Medium to high effort. Embed GeckoView and wire its display-capture
+            delegate to MediaProjection. Standard
+            <code>getDisplayMedia()</code> then works on any site.
           </td>
           <td data-label="Check">
             <strong>Verified:</strong> Firefox for Android does not support
-            <code>getDisplayMedia</code> today (MDN compat data), and the only Mozilla item we found
-            is a user idea from 6 Aug 2026 asking for it (<a
+            <code>getDisplayMedia</code> today (MDN compat data), and the only
+            Mozilla item we found is a user idea from 6 Aug 2026 asking for it
+            (<a
               href="https://connect.mozilla.org/t5/ideas/implement-webrtc-screen-sharing-getdisplaymedia-on-firefox-for/idi-p/134080"
               >idea</a
-            >). <strong>Unverified:</strong> that GeckoView has a "display-capture delegate" or any
-            Android capture code ready to wire. We found no such API or source in the pages we could
-            read (we could not search the Firefox source tree, so it is "not found", not "does not
-            exist"). The Android test being disabled (bug 1550895) is a flaky-test note and proves
-            nothing either way. <strong>Our judgment:</strong> without existing capture code this is
+            >). <strong>Unverified:</strong> that GeckoView has a
+            "display-capture delegate" or any Android capture code ready to
+            wire. We found no such API or source in the pages we could read (we
+            could not search the Firefox source tree, so it is "not found", not
+            "does not exist"). The Android test being disabled (bug 1550895) is
+            a flaky-test note and proves nothing either way.
+            <strong>Our judgment:</strong> without existing capture code this is
             new work in Gecko, so "medium" is not supported; keep it at high.
           </td>
           <td data-label="Our route">B</td>
@@ -547,23 +588,26 @@
         <tr>
           <td data-label="Gemini's option">3. Custom Chromium build</td>
           <td data-label="Gemini's claim">
-            Very high effort. Enable or patch desktop capture flags and MediaProjection bindings in
-            Chromium C++.
+            Very high effort. Enable or patch desktop capture flags and
+            MediaProjection bindings in Chromium C++.
           </td>
           <td data-label="Check">
-            <strong>Verified</strong> that Chromium has Android screen-capture code that is not
-            wired to <code>getDisplayMedia</code> (see "What already exists in the code" above) and
-            that the build needs a 64-bit Linux machine with 100 GB of disk.
-            <strong>Our judgment:</strong> "very high" is fair; "flags" alone will not do it.
+            <strong>Verified</strong> that Chromium has Android screen-capture
+            code that is not wired to <code>getDisplayMedia</code> (see "What
+            already exists in the code" above) and that the build needs a 64-bit
+            Linux machine with 100 GB of disk.
+            <strong>Our judgment:</strong> "very high" is fair; "flags" alone
+            will not do it.
           </td>
           <td data-label="Our route">A</td>
         </tr>
       </tbody>
     </table>
     <p>
-      <strong>Net:</strong> Gemini agrees with this note on the WebView bridge and on the Chromium
-      fork. It differs on GeckoView, where its "medium to high" rests on a delegate we could not
-      confirm. It does not cover iOS, plain waiting (D) or WebKit on Android (E).
+      <strong>Net:</strong> Gemini agrees with this note on the WebView bridge
+      and on the Chromium fork. It differs on GeckoView, where its "medium to
+      high" rests on a delegate we could not confirm. It does not cover iOS,
+      plain waiting (D) or WebKit on Android (E).
     </p>
     <h2 id="cost-of-a-fork">
       What a private fork costs over time<button
@@ -578,28 +622,30 @@
     </h2>
     <ul>
       <li>
-        <strong>Our judgment.</strong> The hard part is not the first build. It is keeping the fork
-        current. A browser is the most exposed app on a phone, and an old build misses security
-        fixes. Each Chromium or Firefox release means rebasing the patch and rebuilding.
+        <strong>Our judgment.</strong> The hard part is not the first build. It
+        is keeping the fork current. A browser is the most exposed app on a
+        phone, and an old build misses security fixes. Each Chromium or Firefox
+        release means rebasing the patch and rebuilding.
       </li>
       <li>
-        <strong>Our judgment.</strong> Android 14's foreground-service rules, the consent prompt on
-        every capture and Samsung's own battery limits all need testing on the A24 itself. An
-        emulator proves little.
+        <strong>Our judgment.</strong> Android 14's foreground-service rules,
+        the consent prompt on every capture and Samsung's own battery limits all
+        need testing on the A24 itself. An emulator proves little.
       </li>
       <li>
-        <strong>Our judgment.</strong> A fork loses what makes a daily browser useful: Google or
-        Mozilla sign-in, sync, Play-store updates. It would be a second browser used only for
-        Bidik's page.
+        <strong>Our judgment.</strong> A fork loses what makes a daily browser
+        useful: Google or Mozilla sign-in, sync, Play-store updates. It would be
+        a second browser used only for Bidik's page.
       </li>
       <li>
-        <strong>Unverified.</strong> Samsung Internet is Chromium-based, but we found no public
-        source to fork. We did not check this further.
+        <strong>Unverified.</strong> Samsung Internet is Chromium-based, but we
+        found no public source to fork. We did not check this further.
       </li>
       <li>
-        <strong>Unverified.</strong> Licences and branding rules. Chromium and Firefox are open
-        source, but we have not read their licence files or trademark policies for this note. Check
-        both before publishing any build, and rename it.
+        <strong>Unverified.</strong> Licences and branding rules. Chromium and
+        Firefox are open source, but we have not read their licence files or
+        trademark policies for this note. Check both before publishing any
+        build, and rename it.
       </li>
     </ul>
     <h2 id="recommendation">
@@ -614,10 +660,11 @@
       </button>
     </h2>
     <p>
-      Do D now, then C if he wants phone use. C gives the phone the same flow (record, then loop,
-      trim, GIF) with code Bidik already has. Revisit a fork (A) only if a second app needs real
-      in-page screen streams, or if upstream Chromium's Android capture work stops moving. If a fork
-      is ever tried, start with A: its Android capture code partly exists.
+      Do D now, then C if he wants phone use. C gives the phone the same flow
+      (record, then loop, trim, GIF) with code Bidik already has. Revisit a fork
+      (A) only if a second app needs real in-page screen streams, or if upstream
+      Chromium's Android capture work stops moving. If a fork is ever tried,
+      start with A: its Android capture code partly exists.
     </p>
     <h2 id="open-questions">
       Open questions<button
@@ -632,18 +679,21 @@
     </h2>
     <ul>
       <li>
-        Is the Android capture code in Chromium reachable from <code>getDisplayMedia</code> in any
-        current Chrome for Android build or flag?
+        Is the Android capture code in Chromium reachable from
+        <code>getDisplayMedia</code> in any current Chrome for Android build or
+        flag?
       </li>
       <li>
-        Which Android version is on the Galaxy A24? It decides the foreground-service rules to test.
+        Which Android version is on the Galaxy A24? It decides the
+        foreground-service rules to test.
       </li>
       <li>
-        Does WKWebView in third-party iOS apps get <code>getDisplayMedia</code> in iOS 27, or only
-        Safari?
+        Does WKWebView in third-party iOS apps get
+        <code>getDisplayMedia</code> in iOS 27, or only Safari?
       </li>
       <li>
-        Does GeckoView have any Android screen-capture code or delegate (Gemini says so; not found)?
+        Does GeckoView have any Android screen-capture code or delegate (Gemini
+        says so; not found)?
       </li>
       <li>Does wpe-android support media capture in any form?</li>
       <li>Does Irvan want route C built after 0.1.12?</li>
@@ -660,7 +710,11 @@
       </button>
     </h2>
     <ul class="source-list">
-      <li><a href="https://issuetracker.google.com/issues/40418135">Chromium issue 40418135</a></li>
+      <li>
+        <a href="https://issuetracker.google.com/issues/40418135"
+          >Chromium issue 40418135</a
+        >
+      </li>
       <li>
         <a href="https://codereview.chromium.org/1140113002/"
           >Chromium code review 1140113002 (2015)</a
@@ -679,17 +733,20 @@
         >
       </li>
       <li>
-        <a href="https://groups.google.com/a/chromium.org/g/blink-dev/c/jdCVfxAUFLc/m/lXSB41fJBgAJ"
+        <a
+          href="https://groups.google.com/a/chromium.org/g/blink-dev/c/jdCVfxAUFLc/m/lXSB41fJBgAJ"
           >blink-dev: CapturedSurfaceResolution</a
         >
       </li>
       <li>
-        <a href="https://github.com/chromium/chromium/blob/main/docs/android_build_instructions.md"
+        <a
+          href="https://github.com/chromium/chromium/blob/main/docs/android_build_instructions.md"
           >Chromium Android build instructions</a
         >
       </li>
       <li>
-        <a href="https://github.com/mdn/browser-compat-data/blob/main/api/MediaDevices.json"
+        <a
+          href="https://github.com/mdn/browser-compat-data/blob/main/api/MediaDevices.json"
           >MDN browser compat data: getDisplayMedia</a
         >
       </li>
@@ -711,7 +768,8 @@
         >
       </li>
       <li>
-        <a href="https://developer.android.com/develop/background-work/services/fgs/service-types"
+        <a
+          href="https://developer.android.com/develop/background-work/services/fgs/service-types"
           >Android: foreground service types</a
         >
       </li>
@@ -721,7 +779,8 @@
         >
       </li>
       <li>
-        <a href="https://web-platform-dx.github.io/web-features-explorer/features/screen-capture/"
+        <a
+          href="https://web-platform-dx.github.io/web-features-explorer/features/screen-capture/"
           >Web features explorer: screen capture</a
         >
       </li>
@@ -741,7 +800,9 @@
           >Igalia: WPE WebKit on Android</a
         >
       </li>
-      <li><a href="https://github.com/Igalia/wpe-android">wpe-android repo</a></li>
+      <li>
+        <a href="https://github.com/Igalia/wpe-android">wpe-android repo</a>
+      </li>
       <li>
         <a href="https://www.anslation.com/remote/guides/share-screen-on-phone"
           >Phone browser support table (citing MDN)</a
@@ -749,7 +810,8 @@
       </li>
     </ul>
     <footer>
-      <a href="../">Kaji</a> · Research note, nothing built or compiled. Checked 29 Nov 2026.
+      <a href="../">Kaji</a> · Research note, nothing built or compiled. Checked
+      29 Nov 2026.
     </footer>
   </main>
   <p
@@ -764,14 +826,16 @@
       max-width: 70ch;
     "
   >
-    Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+    Built with AI assistance (Instinct and others). Not everything has been
+    reviewed by Irvan.
   </p>
   <script>
     document.addEventListener("click", async (event) => {
       const button = event.target.closest(".permalink");
       if (!button) return;
       const original = button.textContent;
-      const url = location.origin + location.pathname + "#" + button.dataset.section;
+      const url =
+        location.origin + location.pathname + "#" + button.dataset.section;
       try {
         await navigator.clipboard.writeText(url);
         button.textContent = "Copied";

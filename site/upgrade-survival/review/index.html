@@ -105,17 +105,19 @@
     <p class="tag">DESIGN REVIEW · NOTHING IS BUILT YET</p>
     <h1>Does my data survive an update?</h1>
     <p>
-      Today three apps (Simak, Sanggup, Kokok) can prove that a user's data survives an update:
-      install the previous signed release, create data, install the new release over it, and check
-      the data is still there. This page asks how to add the same proof to the other apps. Nothing
-      is built until the choices below are returned.
+      Today three apps (Simak, Sanggup, Kokok) can prove that a user's data
+      survives an update: install the previous signed release, create data,
+      install the new release over it, and check the data is still there. This
+      page asks how to add the same proof to the other apps. Nothing is built
+      until the choices below are returned.
     </p>
     <p class="note">
-      The risk order comes from code searches in the public repositories (databases, preferences and
-      files found). It is an inference, not a read-through of each app. Unggun and Pantau were
-      skipped in the first pass only because both are forks and my search list left forks out. They
-      were searched afterwards: Unggun by reading its three storage files, Pantau by finding its
-      Rust datastore and preferences code.
+      The risk order comes from code searches in the public repositories
+      (databases, preferences and files found). It is an inference, not a
+      read-through of each app. Unggun and Pantau were skipped in the first pass
+      only because both are forks and my search list left forks out. They were
+      searched afterwards: Unggun by reading its three storage files, Pantau by
+      finding its Rust datastore and preferences code.
     </p>
     <h2 id="exists">
       What already exists<button
@@ -128,17 +130,18 @@
     </h2>
     <ul>
       <li>
-        Simak, Sanggup and Kokok have a manual emulator job. The old APK is an explicit input with
-        its SHA-256, because old release files are deleted by the one-prerelease rule.
+        Simak, Sanggup and Kokok have a manual emulator job. The old APK is an
+        explicit input with its SHA-256, because old release files are deleted
+        by the one-prerelease rule.
       </li>
       <li>
-        The job must refuse to run when old and new versions are equal, so a same-version install is
-        never reported as an upgrade.
+        The job must refuse to run when old and new versions are equal, so a
+        same-version install is never reported as an upgrade.
       </li>
       <li>
-        Other apps have fresh-install emulator smoke tests (Semestanya, Tuju, Tengok, Jumpa, Tumbuh,
-        Nada, Sambung, Tagih, Menit). Tindak has one unit test for an upgrade case. No other app
-        proves an update over old data.
+        Other apps have fresh-install emulator smoke tests (Semestanya, Tuju,
+        Tengok, Jumpa, Tumbuh, Nada, Sambung, Tagih, Menit). Tindak has one unit
+        test for an upgrade case. No other app proves an update over old data.
       </li>
     </ul>
     <h2 id="order">
@@ -152,19 +155,24 @@
     </h2>
     <ol>
       <li>
-        <b>Most data:</b> Pantau (an activity history kept by a Rust datastore plus preferences;
-        likely the largest amount of user data of any app, and it has research and debug variants
-        with their own app IDs), Tindak (database), Unggun (tracked repositories in a JSON file,
-        settings, and a GitHub token encrypted with a device key), Jin, Tengok, Menit.
-      </li>
-      <li><b>Some data:</b> Bidik, Denyut, Kemas, Tumbuh, Unggah, Sapa, Tampung, Jumpa, Kapan.</li>
-      <li>
-        <b>Web-based apps:</b> Sambung, Tagih, Tuju, Cabang, Nada. Their data lives inside the app's
-        web view and breaks mainly if the signing key or app ID changes.
+        <b>Most data:</b> Pantau (an activity history kept by a Rust datastore
+        plus preferences; likely the largest amount of user data of any app, and
+        it has research and debug variants with their own app IDs), Tindak
+        (database), Unggun (tracked repositories in a JSON file, settings, and a
+        GitHub token encrypted with a device key), Jin, Tengok, Menit.
       </li>
       <li>
-        <b>Little stored data:</b> Saku, Sapi, Onda. A cheap "installs over the old one and starts"
-        check is enough.
+        <b>Some data:</b> Bidik, Denyut, Kemas, Tumbuh, Unggah, Sapa, Tampung,
+        Jumpa, Kapan.
+      </li>
+      <li>
+        <b>Web-based apps:</b> Sambung, Tagih, Tuju, Cabang, Nada. Their data
+        lives inside the app's web view and breaks mainly if the signing key or
+        app ID changes.
+      </li>
+      <li>
+        <b>Little stored data:</b> Saku, Sapi, Onda. A cheap "installs over the
+        old one and starts" check is enough.
       </li>
     </ol>
     <h2 id="batch">
@@ -178,26 +186,31 @@
     </h2>
     <section class="card">
       <label class="choice"
-        ><input type="radio" name="batch" value="A. Tindak, Unggun and Jin first" />A. Tindak,
-        Unggun and Jin first <span class="tag">RECOMMENDED START</span></label
+        ><input
+          type="radio"
+          name="batch"
+          value="A. Tindak, Unggun and Jin first"
+        />A. Tindak, Unggun and Jin first
+        <span class="tag">RECOMMENDED START</span></label
       >
       <p>
-        The three highest-risk apps prove the template, then the rest follow in groups of four or
-        five.
+        The three highest-risk apps prove the template, then the rest follow in
+        groups of four or five.
       </p>
       <p>
-        <b>Why:</b> Smallest step that exercises a database, a list and many files. Pantau is the
-        other high-risk app; it needs a Rust datastore check and could be added to this batch or
-        follow it.
+        <b>Why:</b> Smallest step that exercises a database, a list and many
+        files. Pantau is the other high-risk app; it needs a Rust datastore
+        check and could be added to this batch or follow it.
       </p>
       <p>
-        <b>Limits:</b> Each proof needs app-specific seeding steps. An app counts as verified only
-        after its job has run green on an emulator.
+        <b>Limits:</b> Each proof needs app-specific seeding steps. An app
+        counts as verified only after its job has run green on an emulator.
       </p>
     </section>
     <section class="card">
       <label class="choice"
-        ><input type="radio" name="batch" value="B. Tindak only" />B. Tindak only</label
+        ><input type="radio" name="batch" value="B. Tindak only" />B. Tindak
+        only</label
       >
       <p>Prove the idea on the one app with a real database, then decide.</p>
       <p><b>Why:</b> Least work before seeing whether the pattern holds.</p>
@@ -205,14 +218,17 @@
     </section>
     <section class="card">
       <label class="choice"
-        ><input type="radio" name="batch" value="C. All apps in the proposed order" />C. All apps in
-        the proposed order</label
+        ><input
+          type="radio"
+          name="batch"
+          value="C. All apps in the proposed order"
+        />C. All apps in the proposed order</label
       >
       <p>Work through the whole list without stopping between groups.</p>
       <p><b>Why:</b> One decision, fastest coverage.</p>
       <p>
-        <b>Limits:</b> Big change set across many repos. Mistakes in the template would be copied
-        everywhere.
+        <b>Limits:</b> Big change set across many repos. Mistakes in the
+        template would be copied everywhere.
       </p>
     </section>
     <h2 id="base">
@@ -225,8 +241,8 @@
       </button>
     </h2>
     <p class="muted">
-      The proof needs the previous signed APK, and the one-prerelease rule deletes it when the next
-      release is published.
+      The proof needs the previous signed APK, and the one-prerelease rule
+      deletes it when the next release is published.
     </p>
     <section class="card">
       <label class="choice"
@@ -237,13 +253,13 @@
         />A. Keep the previous release until the next one is proven</label
       >
       <p>
-        The new release is created first and proven. The old release object is deleted only after
-        the proof passes.
+        The new release is created first and proven. The old release object is
+        deleted only after the proof passes.
       </p>
       <p><b>Why:</b> Real signed bytes, no extra storage.</p>
       <p>
-        <b>Limits:</b> Briefly two releases exist. That bends the one-prerelease rule. The proof
-        must pass before cleanup.
+        <b>Limits:</b> Briefly two releases exist. That bends the one-prerelease
+        rule. The proof must pass before cleanup.
       </p>
     </section>
     <section class="card">
@@ -252,16 +268,18 @@
           type="radio"
           name="base"
           value="B. Save each release APK as a hash-pinned file in a workflow artifact"
-        />B. Save each release APK as a hash-pinned file in a workflow artifact</label
+        />B. Save each release APK as a hash-pinned file in a workflow
+        artifact</label
       >
       <p>
-        Every release job saves the signed APK and its SHA-256 as a CI artifact; the proof reads the
-        previous one.
+        Every release job saves the signed APK and its SHA-256 as a CI artifact;
+        the proof reads the previous one.
       </p>
       <p><b>Why:</b> Keeps one public release.</p>
       <p>
-        <b>Limits:</b> Artifacts expire after a retention period set by GitHub, so a long gap
-        between releases can leave nothing to prove against. Check the period before relying on it.
+        <b>Limits:</b> Artifacts expire after a retention period set by GitHub,
+        so a long gap between releases can leave nothing to prove against. Check
+        the period before relying on it.
       </p>
     </section>
     <section class="card">
@@ -270,19 +288,22 @@
           type="radio"
           name="base"
           value="C. As today: paste an archived APK URL and its SHA-256 when running the proof"
-        />C. As today: paste an archived APK URL and its SHA-256 when running the proof
-        <span class="tag">RECOMMENDED START</span></label
+        />C. As today: paste an archived APK URL and its SHA-256 when running
+        the proof <span class="tag">RECOMMENDED START</span></label
       >
-      <p>Nothing automatic. The person running the proof supplies the old APK.</p>
+      <p>
+        Nothing automatic. The person running the proof supplies the old APK.
+      </p>
       <p><b>Why:</b> No change to release flow.</p>
       <p>
-        <b>Limits:</b> The old APK must exist somewhere. If it is gone, the proof cannot run and
-        says so, never a fake.
+        <b>Limits:</b> The old APK must exist somewhere. If it is gone, the
+        proof cannot run and says so, never a fake.
       </p>
     </section>
     <p class="note">
-      Rebuilding the old version from source is not offered: it produces different bytes and often a
-      different signer, so it would not prove a real upgrade.
+      Rebuilding the old version from source is not offered: it produces
+      different bytes and often a different signer, so it would not prove a real
+      upgrade.
     </p>
     <h2 id="share">
       3. Where the workflow lives<button
@@ -295,27 +316,36 @@
     </h2>
     <section class="card">
       <label class="choice"
-        ><input type="radio" name="share" value="A. A copy in each app repo" />A. A copy in each app
-        repo <span class="tag">RECOMMENDED START</span></label
+        ><input
+          type="radio"
+          name="share"
+          value="A. A copy in each app repo"
+        />A. A copy in each app repo
+        <span class="tag">RECOMMENDED START</span></label
       >
       <p>Same pattern as Simak, Sanggup and Kokok, adapted per app.</p>
       <p>
-        <b>Why:</b> Matches how repos are kept: standalone, each app builds and signs on its own.
+        <b>Why:</b> Matches how repos are kept: standalone, each app builds and
+        signs on its own.
       </p>
       <p><b>Limits:</b> A fix to the template has to be copied to each repo.</p>
     </section>
     <section class="card">
       <label class="choice"
-        ><input type="radio" name="share" value="B. One shared reusable workflow" />B. One shared
-        reusable workflow</label
+        ><input
+          type="radio"
+          name="share"
+          value="B. One shared reusable workflow"
+        />B. One shared reusable workflow</label
       >
       <p>
-        The steps live in one place; each app calls it with its package name and seeding script.
+        The steps live in one place; each app calls it with its package name and
+        seeding script.
       </p>
       <p><b>Why:</b> One fix lands everywhere.</p>
       <p>
-        <b>Limits:</b> Apps must pin it by exact commit, and seeding still has to be per app. More
-        wiring per repo.
+        <b>Limits:</b> Apps must pin it by exact commit, and seeding still has
+        to be per app. More wiring per repo.
       </p>
     </section>
     <h2 id="seed">
@@ -337,22 +367,25 @@
         <span class="tag">RECOMMENDED START</span></label
       >
       <p>
-        The job drives the old app like a person would, then checks the same screens after the
-        update.
+        The job drives the old app like a person would, then checks the same
+        screens after the update.
       </p>
       <p><b>Why:</b> Tests the shipped APK, adds nothing to the app.</p>
       <p><b>Limits:</b> Scripts break when screens change. Slower to write.</p>
     </section>
     <section class="card">
       <label class="choice"
-        ><input type="radio" name="seed" value="B. An instrumented test inside a debug build" />B.
-        An instrumented test inside a debug build</label
+        ><input
+          type="radio"
+          name="seed"
+          value="B. An instrumented test inside a debug build"
+        />B. An instrumented test inside a debug build</label
       >
       <p>A test APK writes and reads data directly.</p>
       <p><b>Why:</b> More precise checks.</p>
       <p>
-        <b>Limits:</b> The old APK must be a debug-signed build with a test hook, so it is not the
-        real signed release. Weaker proof.
+        <b>Limits:</b> The old APK must be a debug-signed build with a test
+        hook, so it is not the real signed release. Weaker proof.
       </p>
     </section>
     <section class="card">
@@ -365,7 +398,10 @@
       >
       <p>The app itself can create sample data on request.</p>
       <p><b>Why:</b> Easiest to automate.</p>
-      <p><b>Limits:</b> Adds code and an attack surface to every release. Not recommended.</p>
+      <p>
+        <b>Limits:</b> Adds code and an attack surface to every release. Not
+        recommended.
+      </p>
     </section>
     <h2 id="when">
       5. When the proof runs<button
@@ -387,21 +423,29 @@
     </section>
     <section class="card">
       <label class="choice"
-        ><input type="radio" name="when" value="B. Required before every release" />B. Required
-        before every release</label
+        ><input
+          type="radio"
+          name="when"
+          value="B. Required before every release"
+        />B. Required before every release</label
       >
       <p>The release workflow only publishes after the proof passes.</p>
       <p><b>Why:</b> Catches data loss before users do.</p>
       <p>
-        <b>Limits:</b> Needs a usable old APK every time (see section 2). Slower releases. First
-        release of an app has nothing to upgrade from.
+        <b>Limits:</b> Needs a usable old APK every time (see section 2). Slower
+        releases. First release of an app has nothing to upgrade from.
       </p>
     </section>
     <section class="card">
-      <label class="choice"><input type="radio" name="when" value="C. Weekly" />C. Weekly</label>
+      <label class="choice"
+        ><input type="radio" name="when" value="C. Weekly" />C. Weekly</label
+      >
       <p>A scheduled run against the current and previous release.</p>
       <p><b>Why:</b> Regular signal.</p>
-      <p><b>Limits:</b> Uses free CI minutes every week. Cannot run when the old APK is gone.</p>
+      <p>
+        <b>Limits:</b> Uses free CI minutes every week. Cannot run when the old
+        APK is gone.
+      </p>
     </section>
     <h2 id="patuh">
       6. Should Patuh check for the proof<button
@@ -414,8 +458,8 @@
     </h2>
     <section class="card">
       <label class="choice"
-        ><input type="radio" name="patuh" value="A. No, leave Patuh alone" />A. No, leave Patuh
-        alone <span class="tag">RECOMMENDED START</span></label
+        ><input type="radio" name="patuh" value="A. No, leave Patuh alone" />A.
+        No, leave Patuh alone <span class="tag">RECOMMENDED START</span></label
       >
       <p>Proofs live in each repo; Patuh does not look for them.</p>
       <p><b>Why:</b> Patuh stays small and read-only.</p>
@@ -432,17 +476,23 @@
       <p>The report lists apps that have no upgrade-proof workflow.</p>
       <p><b>Why:</b> Visible gap list.</p>
       <p>
-        <b>Limits:</b> Adds a new check and a lot of REVIEW rows at first. Patuh stays read-only.
+        <b>Limits:</b> Adds a new check and a lot of REVIEW rows at first. Patuh
+        stays read-only.
       </p>
     </section>
     <section class="card">
       <label class="choice"
-        ><input type="radio" name="patuh" value="C. Patuh fails apps without a proof" />C. Patuh
-        fails apps without a proof</label
+        ><input
+          type="radio"
+          name="patuh"
+          value="C. Patuh fails apps without a proof"
+        />C. Patuh fails apps without a proof</label
       >
       <p>A missing proof is a failure.</p>
       <p><b>Why:</b> Strongest nudge.</p>
-      <p><b>Limits:</b> Turns the report red for most apps until all are done.</p>
+      <p>
+        <b>Limits:</b> Turns the report red for most apps until all are done.
+      </p>
     </section>
     <h2 id="nochange">
       What this does not do<button
@@ -455,20 +505,20 @@
     </h2>
     <ul>
       <li>
-        No app code changes, no new release, no new repo, no paid CI or services. Proofs use
-        GitHub's free emulator runners.
+        No app code changes, no new release, no new repo, no paid CI or
+        services. Proofs use GitHub's free emulator runners.
       </li>
       <li>
-        An emulator result is not a real-device result. Silent-update and data behavior on a Samsung
-        A24 stays a separate manual check.
+        An emulator result is not a real-device result. Silent-update and data
+        behavior on a Samsung A24 stays a separate manual check.
       </li>
       <li>
-        A passing proof only covers the data the script created. It does not prove every setting or
-        file survives.
+        A passing proof only covers the data the script created. It does not
+        prove every setting or file survives.
       </li>
       <li>
-        Not proposed: rebuilding old versions as the base, a hosted APK archive service, running
-        proofs on paid device farms.
+        Not proposed: rebuilding old versions as the base, a hosted APK archive
+        service, running proofs on paid device farms.
       </li>
     </ul>
     <h2 id="review">
@@ -482,23 +532,35 @@
     </h2>
     <label for="notes">Anything to adjust</label
     ><textarea id="notes" placeholder="Optional notes"></textarea>
-    <p><button id="copy">Copy my review as text</button> <span id="status" role="status"></span></p>
-    <textarea id="result" readonly aria-label="Review text ready to copy"></textarea>
+    <p>
+      <button id="copy">Copy my review as text</button>
+      <span id="status" role="status"></span>
+    </p>
+    <textarea
+      id="result"
+      readonly
+      aria-label="Review text ready to copy"
+    ></textarea>
     <p class="muted">
-      Selections stay in this browser. Nothing is sent. Paste the review into your conversation when
-      ready. A choice covers only this design, not unrelated changes.
+      Selections stay in this browser. Nothing is sent. Paste the review into
+      your conversation when ready. A choice covers only this design, not
+      unrelated changes.
     </p>
     <footer>
-      AI-written design review, 29 Nov 2026. Built with AI assistance (Instinct and others). Not
-      everything has been reviewed by Irvan. Facts from code searches in the public repositories.
-      <a href="https://github.com/irvan-putra/kaji/blob/main/docs/human-review-pages.md"
+      AI-written design review, 29 Nov 2026. Built with AI assistance (Instinct
+      and others). Not everything has been reviewed by Irvan. Facts from code
+      searches in the public repositories.
+      <a
+        href="https://github.com/irvan-putra/kaji/blob/main/docs/human-review-pages.md"
         >Review-page method</a
       >
     </footer>
     <script>
       const inputs = [...document.querySelectorAll("input,#notes")];
       try {
-        const saved = JSON.parse(localStorage.getItem("upgrade-survival-review-v1") || "{}");
+        const saved = JSON.parse(
+          localStorage.getItem("upgrade-survival-review-v1") || "{}",
+        );
         inputs.forEach((e, i) => {
           if (e.type === "radio") e.checked = saved[i] === true;
           else e.value = saved[i] || "";
@@ -534,7 +596,10 @@
             "upgrade-survival-review-v1",
             JSON.stringify(
               Object.fromEntries(
-                inputs.map((e, i) => [i, e.type === "radio" ? e.checked : e.value]),
+                inputs.map((e, i) => [
+                  i,
+                  e.type === "radio" ? e.checked : e.value,
+                ]),
               ),
             ),
           );
@@ -549,7 +614,8 @@
           document.querySelector("#status").textContent = "Copied.";
         } catch {
           document.querySelector("#result").select();
-          document.querySelector("#status").textContent = "Select and copy the text below.";
+          document.querySelector("#status").textContent =
+            "Select and copy the text below.";
         }
       };
       document.addEventListener("click", async (e) => {

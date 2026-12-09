@@ -3,7 +3,9 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>Camera lag in three.js: smoothing, stutter and input delay, and how to fix each</title
+  /><title>
+    Camera lag in three.js: smoothing, stutter and input delay, and how to fix
+    each</title
   ><style>
     * {
       box-sizing: border-box;
@@ -176,19 +178,24 @@
   </style>
   <main>
     <nav><a href="../">Kaji</a> / Reference · 5 Dec 2026</nav>
-    <h1>Camera lag in three.js: smoothing, stutter and input delay, and how to fix each</h1>
+    <h1>
+      Camera lag in three.js: smoothing, stutter and input delay, and how to fix
+      each
+    </h1>
     <p>
-      "Camera lag" in a three.js scene is usually one of three different problems: the smooth-follow
-      trail you actually want but tuned wrong, stutter from work the browser cannot finish in a
-      frame, or a delay between input and the camera's response. Each has a different fix, and
-      fixing the wrong one wastes an evening. This note separates the three and gives the standard
-      fix for each, with the smallest working pattern.
+      "Camera lag" in a three.js scene is usually one of three different
+      problems: the smooth-follow trail you actually want but tuned wrong,
+      stutter from work the browser cannot finish in a frame, or a delay between
+      input and the camera's response. Each has a different fix, and fixing the
+      wrong one wastes an evening. This note separates the three and gives the
+      standard fix for each, with the smallest working pattern.
     </p>
     <div class="callout">
-      <b>Proven vs not.</b> This is a reference note, not a project log. The API facts come from the
-      official three.js documentation, checked 5 Dec 2026 (see Sources). The code snippets are
-      minimal patterns written for this page; they were not run against a specific app. The tuning
-      values (lambda, pixel ratio cap) are starting points, not measured optima.
+      <b>Proven vs not.</b> This is a reference note, not a project log. The API
+      facts come from the official three.js documentation, checked 5 Dec 2026
+      (see Sources). The code snippets are minimal patterns written for this
+      page; they were not run against a specific app. The tuning values (lambda,
+      pixel ratio cap) are starting points, not measured optima.
     </div>
     <h2 id="which-lag">
       First: which lag do you mean?<button
@@ -209,21 +216,23 @@
       </tr>
       <tr>
         <td data-label="What you see">
-          The camera trails behind the thing it follows, or snaps to it instantly and you want a
-          trail
+          The camera trails behind the thing it follows, or snaps to it
+          instantly and you want a trail
         </td>
         <td data-label="What it is">
-          Smooth-follow smoothing: a feature, just tuned wrong or done with a frame-rate-dependent
-          lerp
+          Smooth-follow smoothing: a feature, just tuned wrong or done with a
+          frame-rate-dependent lerp
         </td>
         <td data-label="Where to fix it">Smooth follow section below</td>
       </tr>
       <tr>
         <td data-label="What you see">
-          Camera motion is choppy or hitches every second or so, even in a scene that looks light
+          Camera motion is choppy or hitches every second or so, even in a scene
+          that looks light
         </td>
         <td data-label="What it is">
-          Stutter: frame drops, usually garbage-collection pauses or too much per-frame work
+          Stutter: frame drops, usually garbage-collection pauses or too much
+          per-frame work
         </td>
         <td data-label="Where to fix it">Stutter section below</td>
       </tr>
@@ -232,15 +241,17 @@
           The camera reacts a beat after you drag, scroll or press a key
         </td>
         <td data-label="What it is">
-          Input delay: input handled in the wrong place, or damping never actually applied
+          Input delay: input handled in the wrong place, or damping never
+          actually applied
         </td>
         <td data-label="Where to fix it">Input delay section below</td>
       </tr>
     </table>
     <p>
-      Two sections cover specific cases: a scripted flythrough camera, using the fantasi repo as the
-      example, and a third-person follow camera for a game. If you are not sure which lag you have,
-      jump to Measure first; five minutes of measuring beats an hour of guessing.
+      Two sections cover specific cases: a scripted flythrough camera, using the
+      fantasi repo as the example, and a third-person follow camera for a game.
+      If you are not sure which lag you have, jump to Measure first; five
+      minutes of measuring beats an hour of guessing.
     </p>
     <h2 id="smooth-follow">
       Smooth follow: damp, do not lerp<button
@@ -254,17 +265,20 @@
       </button>
     </h2>
     <p>
-      The classic follow-cam bug is <code>camera.position.lerp(target, 0.1)</code> in the render
-      loop. It looks fine on your machine, then feels twice as snappy on a 120 Hz screen and
-      sluggish on a slow one, because the 0.1 factor is applied once per frame, not per second. The
-      feel of the camera becomes a side effect of the frame rate.
+      The classic follow-cam bug is
+      <code>camera.position.lerp(target, 0.1)</code> in the render loop. It
+      looks fine on your machine, then feels twice as snappy on a 120 Hz screen
+      and sluggish on a slow one, because the 0.1 factor is applied once per
+      frame, not per second. The feel of the camera becomes a side effect of the
+      frame rate.
     </p>
     <p>
-      The fix is exponential damping with a time delta. three.js has it built in:
+      The fix is exponential damping with a time delta. three.js has it built
+      in:
       <code>THREE.MathUtils.damp(current, goal, lambda, dt)</code>. The
-      <code>lambda</code> parameter is the tightness in inverse seconds: higher is snappier, lower
-      gives a longer trail. Because it takes the frame time, the same code feels identical at 30, 60
-      and 144 fps.
+      <code>lambda</code> parameter is the tightness in inverse seconds: higher
+      is snappier, lower gives a longer trail. Because it takes the frame time,
+      the same code feels identical at 30, 60 and 144 fps.
     </p>
     <pre><code>const clock = new THREE.Clock();
 const desired = new THREE.Vector3();   // reused every frame, see Stutter
@@ -285,22 +299,26 @@ function animate() {
     <ul>
       <li>
         <b>Get dt from <code>Clock.getDelta()</code></b
-        >, not from a hardcoded 1/60. Clamp it (<code>Math.min(dt, 0.1)</code>) so a background tab
-        or a breakpoint does not teleport the camera on the next frame.
+        >, not from a hardcoded 1/60. Clamp it (<code>Math.min(dt, 0.1)</code>)
+        so a background tab or a breakpoint does not teleport the camera on the
+        next frame.
       </li>
       <li>
         <b>Update the camera inside the render loop</b>, driven by
-        <code>requestAnimationFrame</code>. Updating it from <code>setInterval</code> or from event
-        handlers decouples camera changes from actual frames: you either move the camera for frames
-        that never get drawn, or draw frames with a stale camera.
+        <code>requestAnimationFrame</code>. Updating it from
+        <code>setInterval</code> or from event handlers decouples camera changes
+        from actual frames: you either move the camera for frames that never get
+        drawn, or draw frames with a stale camera.
       </li>
       <li>
-        <b>Tune lambda, not the frame rate.</b> Around 4 to 6 feels like a normal action-game
-        follow; 1 to 2 is a lazy cinematic trail. There is no correct value, so expose it and try.
+        <b>Tune lambda, not the frame rate.</b> Around 4 to 6 feels like a
+        normal action-game follow; 1 to 2 is a lazy cinematic trail. There is no
+        correct value, so expose it and try.
       </li>
       <li>
-        <b>When you want zero lag</b> (first-person aiming, cursor-following), do not damp at all:
-        copy the position directly. Damping is only for when a trail is the look you want.
+        <b>When you want zero lag</b> (first-person aiming, cursor-following),
+        do not damp at all: copy the position directly. Damping is only for when
+        a trail is the look you want.
       </li>
     </ul>
     <h2 id="stutter">
@@ -315,38 +333,45 @@ function animate() {
       </button>
     </h2>
     <p>
-      Stutter is the browser failing to finish a frame in time. The usual suspects, in the order
-      worth checking:
+      Stutter is the browser failing to finish a frame in time. The usual
+      suspects, in the order worth checking:
     </p>
     <ul>
       <li>
-        <b>Allocations inside the loop.</b> Every <code>new THREE.Vector3()</code> (or object,
-        array, closure) created per frame is garbage the collector must later collect, and a
-        collection pause is a visible hitch. The pattern: create temp objects once outside the loop
-        and reuse them, the way <code>desired</code> is reused in the snippet above. This is the
-        most common cause of the "hitch every second or so" rhythm.
+        <b>Allocations inside the loop.</b> Every
+        <code>new THREE.Vector3()</code> (or object, array, closure) created per
+        frame is garbage the collector must later collect, and a collection
+        pause is a visible hitch. The pattern: create temp objects once outside
+        the loop and reuse them, the way <code>desired</code> is reused in the
+        snippet above. This is the most common cause of the "hitch every second
+        or so" rhythm.
       </li>
       <li>
-        <b>Per-frame scene work that does not need to be per-frame.</b> Static objects keep their
-        matrices recomputed unless you set <code>object.matrixAutoUpdate = false</code> (and call
-        <code>updateMatrix()</code> when you do move one). Frustum culling is already on by default
-        per object (<code>object3D.frustumCulled</code>), so check you have not disabled it.
+        <b>Per-frame scene work that does not need to be per-frame.</b> Static
+        objects keep their matrices recomputed unless you set
+        <code>object.matrixAutoUpdate = false</code> (and call
+        <code>updateMatrix()</code> when you do move one). Frustum culling is
+        already on by default per object (<code>object3D.frustumCulled</code>),
+        so check you have not disabled it.
       </li>
       <li>
-        <b>Too many pixels.</b> <code>renderer.setPixelRatio(window.devicePixelRatio)</code> on a
+        <b>Too many pixels.</b>
+        <code>renderer.setPixelRatio(window.devicePixelRatio)</code> on a
         high-density phone can multiply fragment work by 4 or more. Cap it:
-        <code>renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))</code>. This is often the
-        single biggest win on mobile.
+        <code>renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))</code
+        >. This is often the single biggest win on mobile.
       </li>
       <li>
-        <b>Too many draw calls.</b> <code>renderer.info.render.calls</code> tells you the count each
-        frame; thousands of calls means merging geometry or instancing matters more than anything in
-        this note.
+        <b>Too many draw calls.</b>
+        <code>renderer.info.render.calls</code> tells you the count each frame;
+        thousands of calls means merging geometry or instancing matters more
+        than anything in this note.
       </li>
       <li>
-        <b>Long tasks sharing the frame.</b> Parsing a file, building geometry or running heavy
-        logic between frames blocks the render; the camera cannot move while the main thread is
-        busy. Move the work to a worker, or split it across frames.
+        <b>Long tasks sharing the frame.</b> Parsing a file, building geometry
+        or running heavy logic between frames blocks the render; the camera
+        cannot move while the main thread is busy. Move the work to a worker, or
+        split it across frames.
       </li>
     </ul>
     <h2 id="input-delay">
@@ -363,28 +388,32 @@ function animate() {
     <ul>
       <li>
         <b>OrbitControls damping needs a per-frame update.</b> With
-        <code>controls.enableDamping = true</code>, the controls glide after you release, but only
-        if <code>controls.update()</code> is called every frame. Forgotten, the controls still
-        respond, just without the smoothing, which reads as harsh start-stop motion. Called twice
-        per frame, damping runs at double speed.
+        <code>controls.enableDamping = true</code>, the controls glide after you
+        release, but only if <code>controls.update()</code> is called every
+        frame. Forgotten, the controls still respond, just without the
+        smoothing, which reads as harsh start-stop motion. Called twice per
+        frame, damping runs at double speed.
       </li>
       <li>
-        <b>Do not move the camera in the event handler.</b> Pointer and wheel events fire at their
-        own rate, often faster than frames render. Handling them by mutating the camera directly
-        wastes work on updates nobody sees and can jitter. Store the latest event (or a delta) and
-        apply it once, in the render loop.
+        <b>Do not move the camera in the event handler.</b> Pointer and wheel
+        events fire at their own rate, often faster than frames render. Handling
+        them by mutating the camera directly wastes work on updates nobody sees
+        and can jitter. Store the latest event (or a delta) and apply it once,
+        in the render loop.
       </li>
       <li>
-        <b>Fixed-timestep targets.</b> If the thing the camera follows moves in fixed physics steps
-        while frames render faster, chasing the raw position stutters at the step rate. Interpolate
-        the followed position between the previous and current step before the camera damps toward
-        it.
+        <b>Fixed-timestep targets.</b> If the thing the camera follows moves in
+        fixed physics steps while frames render faster, chasing the raw position
+        stutters at the step rate. Interpolate the followed position between the
+        previous and current step before the camera damps toward it.
       </li>
       <li>
-        <b>Listeners that block the browser.</b> Non-passive <code>wheel</code> and
-        <code>touchmove</code> listeners force the browser to wait on your handler before scrolling
-        or zooming, which adds latency on touch devices. If you do not call
-        <code>preventDefault()</code>, register them with <code>{ passive: true }</code>.
+        <b>Listeners that block the browser.</b> Non-passive
+        <code>wheel</code> and <code>touchmove</code> listeners force the
+        browser to wait on your handler before scrolling or zooming, which adds
+        latency on touch devices. If you do not call
+        <code>preventDefault()</code>, register them with
+        <code>{ passive: true }</code>.
       </li>
     </ul>
     <h2 id="flythrough">
@@ -399,30 +428,33 @@ function animate() {
       </button>
     </h2>
     <p>
-      A flythrough has no player to follow. The camera runs on a script: keyframes (position plus
-      look-at target) with a hold and a fly time per beat. The lag problems differ from a game
-      camera. There is no input delay, and the "trail" is the whole look. What goes wrong is uneven
-      motion and frame-rate dependence.
+      A flythrough has no player to follow. The camera runs on a script:
+      keyframes (position plus look-at target) with a hold and a fly time per
+      beat. The lag problems differ from a game camera. There is no input delay,
+      and the "trail" is the whole look. What goes wrong is uneven motion and
+      frame-rate dependence.
     </p>
     <p>
-      A worked example is Irvan's <a href="https://github.com/irvan-putra/fantasi">fantasi</a> repo,
-      an auto-playing three.js film over a fantasy version of Green Pramuka. Its camera code
-      (<code>site/v2/app.js</code>, read 5 Dec 2026) does three things worth copying:
+      A worked example is Irvan's
+      <a href="https://github.com/irvan-putra/fantasi">fantasi</a> repo, an
+      auto-playing three.js film over a fantasy version of Green Pramuka. Its
+      camera code (<code>site/v2/app.js</code>, read 5 Dec 2026) does three
+      things worth copying:
     </p>
     <ul>
       <li>
         <b>Progress comes from the clock, not from the frame count.</b> It reads
-        <code>THREE.Clock</code> elapsed time and works out where the camera is from that, wrapped
-        with a modulo so the film loops. A phone that drops frames shows fewer frames of the same
-        path, not a slower film.
+        <code>THREE.Clock</code> elapsed time and works out where the camera is
+        from that, wrapped with a modulo so the film loops. A phone that drops
+        frames shows fewer frames of the same path, not a slower film.
       </li>
       <li>
-        <b>Each fly segment is eased with smoothstep</b> between two keys, and position and look-at
-        target are blended with the same factor.
+        <b>Each fly segment is eased with smoothstep</b> between two keys, and
+        position and look-at target are blended with the same factor.
       </li>
       <li>
-        <b>Pixel ratio is capped</b> (1.75 in that file) and the scene is kept to about 39 draw
-        calls, because the target is a mid-range phone.
+        <b>Pixel ratio is capped</b> (1.75 in that file) and the scene is kept
+        to about 39 draw calls, because the target is a mid-range phone.
       </li>
     </ul>
     <pre><code>// Pattern from the fantasi flythrough: per-segment smoothstep between keys
@@ -436,18 +468,23 @@ camera.lookAt(/* same blend of a.look and b.look */);</code></pre>
     <p>Two limits of that pattern, if you build on it:</p>
     <ul>
       <li>
-        <b>Smoothstep per segment makes the camera slow to a stop at every key.</b> That suits a
-        hold-then-fly film with title cards, which is what fantasi does. If you want one continuous
-        move, the speed dip at each key reads as stutter even at a perfect frame rate. Use one
-        <code>CatmullRomCurve3</code> through all the keys (default type <code>centripetal</code>)
-        and sample it with <code>getPointAt</code>, which spaces samples by length, unlike
-        <code>getPoint</code>.
+        <b
+          >Smoothstep per segment makes the camera slow to a stop at every
+          key.</b
+        >
+        That suits a hold-then-fly film with title cards, which is what fantasi
+        does. If you want one continuous move, the speed dip at each key reads
+        as stutter even at a perfect frame rate. Use one
+        <code>CatmullRomCurve3</code> through all the keys (default type
+        <code>centripetal</code>) and sample it with <code>getPointAt</code>,
+        which spaces samples by length, unlike <code>getPoint</code>.
       </li>
       <li>
-        <b>Authored keys are not collision-checked.</b> The code has no runtime test against
-        buildings. Staying out of walls depends on where the keys were placed, and a curve can bulge
-        between two keys and clip a corner that a straight line would miss. After switching to a
-        curve, scrub the whole path once and look at the corners.
+        <b>Authored keys are not collision-checked.</b> The code has no runtime
+        test against buildings. Staying out of walls depends on where the keys
+        were placed, and a curve can bulge between two keys and clip a corner
+        that a straight line would miss. After switching to a curve, scrub the
+        whole path once and look at the corners.
       </li>
     </ul>
     <pre><code>// One continuous path: no stop at every key, constant speed
@@ -463,8 +500,9 @@ function frame(ms) {
   camera.lookAt(l);
 }</code></pre>
     <p>
-      Also check the loop seam. In fantasi the last key holds and the first beat starts again, so
-      the loop restarts with a cut. That is fine for a film; for a seamless loop, make the curve
+      Also check the loop seam. In fantasi the last key holds and the first beat
+      starts again, so the loop restarts with a cut. That is fine for a film;
+      for a seamless loop, make the curve
       <code>closed</code>.
     </p>
     <h2 id="follow-camera">
@@ -479,28 +517,32 @@ function frame(ms) {
       </button>
     </h2>
     <p>
-      This part is a generic pattern for a playable game with a player character, for example a
-      fantasy action game. It is not tied to any particular project. Four things make a follow
-      camera feel right, and each ties back to the lag causes above.
+      This part is a generic pattern for a playable game with a player
+      character, for example a fantasy action game. It is not tied to any
+      particular project. Four things make a follow camera feel right, and each
+      ties back to the lag causes above.
     </p>
     <ul>
       <li>
-        <b>Aim at a pivot, not at the feet.</b> Point the camera at a spot around the shoulders.
-        Aiming at the origin of a character model makes the screen rise and fall with every step.
+        <b>Aim at a pivot, not at the feet.</b> Point the camera at a spot
+        around the shoulders. Aiming at the origin of a character model makes
+        the screen rise and fall with every step.
       </li>
       <li>
-        <b>Collision with a raycast.</b> Cast a ray from the pivot toward where the camera wants to
-        be. If it hits something closer than that, put the camera in front of the hit. Without this,
-        the camera ends up inside walls and trees.
+        <b>Collision with a raycast.</b> Cast a ray from the pivot toward where
+        the camera wants to be. If it hits something closer than that, put the
+        camera in front of the hit. Without this, the camera ends up inside
+        walls and trees.
       </li>
       <li>
-        <b>Pull in fast, ease out slowly.</b> When the wall is close, the camera must move at once
-        or the lens clips through. When the way is clear, drift back out. The two directions want
-        different damping lambdas.
+        <b>Pull in fast, ease out slowly.</b> When the wall is close, the camera
+        must move at once or the lens clips through. When the way is clear,
+        drift back out. The two directions want different damping lambdas.
       </li>
       <li>
-        <b>Damp the follow, not the aim.</b> Damp the position as in Smooth follow. Keep the look-at
-        close to the pivot, so the player stays where the eye expects.
+        <b>Damp the follow, not the aim.</b> Damp the position as in Smooth
+        follow. Keep the look-at close to the pivot, so the player stays where
+        the eye expects.
       </li>
     </ul>
     <pre><code>const raycaster = new THREE.Raycaster();
@@ -536,23 +578,26 @@ function followCamera(dt) {
   camera.lookAt(pivot);
 }</code></pre>
     <p>
-      <code>Raycaster.far</code> limits hits to objects closer than that distance, so the ray stops
-      at the ideal camera spot. Pass a short list of collider meshes (walls, big props), not the
-      whole scene: raycasting against every mesh each frame is its own source of stutter. For dense
+      <code>Raycaster.far</code> limits hits to objects closer than that
+      distance, so the ray stops at the ideal camera spot. Pass a short list of
+      collider meshes (walls, big props), not the whole scene: raycasting
+      against every mesh each frame is its own source of stutter. For dense
       geometry, use simplified invisible collision meshes.
     </p>
     <h3 id="follow-zoom">Zoom</h3>
     <p>
-      Keep the zoom as a single number, the boom length, and clamp it (for example 2 to 10). The
-      wheel or pinch changes the goal value; the damp in the code above then smooths the change.
-      Because the collision result also feeds that distance, zoom and wall avoidance never fight
-      each other. Read wheel and pinch events into a stored delta and apply it once per frame, as in
-      Input delay.
+      Keep the zoom as a single number, the boom length, and clamp it (for
+      example 2 to 10). The wheel or pinch changes the goal value; the damp in
+      the code above then smooths the change. Because the collision result also
+      feeds that distance, zoom and wall avoidance never fight each other. Read
+      wheel and pinch events into a stored delta and apply it once per frame, as
+      in Input delay.
     </p>
     <h3 id="follow-lock-on">Lock-on</h3>
     <p>
-      For locking onto an enemy, move the look target, not the camera. A halfway point between
-      player and target keeps both in view; damp it so switching targets pans instead of snapping.
+      For locking onto an enemy, move the look target, not the camera. A halfway
+      point between player and target keeps both in view; damp it so switching
+      targets pans instead of snapping.
     </p>
     <pre><code>// Lock-on: blend the look target toward the enemy, keep the player in frame
 lookGoal.lerpVectors(pivot, enemy.position, 0.5); // halfway: both stay visible
@@ -562,19 +607,24 @@ look.z = THREE.MathUtils.damp(look.z, lookGoal.z, 8, dt);
 camera.lookAt(look);</code></pre>
     <ul>
       <li>
-        <b>Update order matters.</b> Move the player first, then the camera, in the same frame. A
-        camera that runs before the player moves chases last frame's position, which reads as lag
-        even at a high frame rate.
-      </li>
-      <li><b>Interpolate fixed-step physics</b> before the camera chases it, as in Input delay.</li>
-      <li>
-        <b>Mouse look and touch:</b> store the yaw and pitch delta from input and apply it in the
-        loop. Clamp pitch so the camera cannot flip over the player. Do not damp this input if you
-        want it to feel immediate; damp only the position.
+        <b>Update order matters.</b> Move the player first, then the camera, in
+        the same frame. A camera that runs before the player moves chases last
+        frame's position, which reads as lag even at a high frame rate.
       </li>
       <li>
-        <b>Not tested:</b> none of this was run against a game. The lambdas (20 out, 3 in, 6 follow,
-        8 lock-on) and the 0.3 wall margin are starting points to tune.
+        <b>Interpolate fixed-step physics</b> before the camera chases it, as in
+        Input delay.
+      </li>
+      <li>
+        <b>Mouse look and touch:</b> store the yaw and pitch delta from input
+        and apply it in the loop. Clamp pitch so the camera cannot flip over the
+        player. Do not damp this input if you want it to feel immediate; damp
+        only the position.
+      </li>
+      <li>
+        <b>Not tested:</b> none of this was run against a game. The lambdas (20
+        out, 3 in, 6 follow, 8 lock-on) and the 0.3 wall margin are starting
+        points to tune.
       </li>
     </ul>
     <h2 id="measure">
@@ -590,22 +640,24 @@ camera.lookAt(look);</code></pre>
     </h2>
     <ul>
       <li>
-        <b>Frame rate and frame time:</b> the stats.js panel (mrdoob's, linked in Sources) shows FPS
-        and milliseconds per frame; the ms panel is the one that tells you whether you have
-        headroom.
+        <b>Frame rate and frame time:</b> the stats.js panel (mrdoob's, linked
+        in Sources) shows FPS and milliseconds per frame; the ms panel is the
+        one that tells you whether you have headroom.
       </li>
       <li>
         <b>Scene cost:</b> <code>renderer.info.render.calls</code> and
-        <code>renderer.info.render.triangles</code>, printed once or watched live.
+        <code>renderer.info.render.triangles</code>, printed once or watched
+        live.
       </li>
       <li>
-        <b>Real hitches:</b> a Chrome DevTools Performance recording shows dropped frames, long
-        tasks and garbage-collection pauses on a timeline, which separates "slow every frame" from
-        "a hitch every second".
+        <b>Real hitches:</b> a Chrome DevTools Performance recording shows
+        dropped frames, long tasks and garbage-collection pauses on a timeline,
+        which separates "slow every frame" from "a hitch every second".
       </li>
       <li>
-        <b>One change at a time.</b> Each fix above is cheap to try, but apply them one at a time
-        and re-measure, or you will not know which one worked.
+        <b>One change at a time.</b> Each fix above is cheap to try, but apply
+        them one at a time and re-measure, or you will not know which one
+        worked.
       </li>
     </ul>
     <h2 id="checklist">
@@ -620,27 +672,39 @@ camera.lookAt(look);</code></pre>
       </button>
     </h2>
     <ul>
-      <li>Camera updated only in the <code>requestAnimationFrame</code> loop</li>
       <li>
-        <code>MathUtils.damp</code> with <code>Clock.getDelta()</code>, clamped, instead of
-        fixed-factor <code>lerp</code>
+        Camera updated only in the <code>requestAnimationFrame</code> loop
       </li>
-      <li>No <code>new</code> in the loop; temp vectors created once and reused</li>
-      <li><code>controls.update()</code> exactly once per frame when damping is on</li>
-      <li>Pixel ratio capped, <code>matrixAutoUpdate = false</code> on static objects</li>
+      <li>
+        <code>MathUtils.damp</code> with <code>Clock.getDelta()</code>, clamped,
+        instead of fixed-factor <code>lerp</code>
+      </li>
+      <li>
+        No <code>new</code> in the loop; temp vectors created once and reused
+      </li>
+      <li>
+        <code>controls.update()</code> exactly once per frame when damping is on
+      </li>
+      <li>
+        Pixel ratio capped, <code>matrixAutoUpdate = false</code> on static
+        objects
+      </li>
       <li>
         Input events stored, applied in the loop; passive listeners where no
         <code>preventDefault</code>
       </li>
       <li>
-        Flythrough: time-driven progress; one curve with <code>getPointAt</code> if you do not want
-        a stop at each key
+        Flythrough: time-driven progress; one curve with
+        <code>getPointAt</code> if you do not want a stop at each key
       </li>
       <li>
-        Follow camera: raycast to a short collider list, pull in fast, ease out slowly, camera
-        updated after the player
+        Follow camera: raycast to a short collider list, pull in fast, ease out
+        slowly, camera updated after the player
       </li>
-      <li>stats.js and <code>renderer.info</code> checked before and after each change</li>
+      <li>
+        stats.js and <code>renderer.info</code> checked before and after each
+        change
+      </li>
     </ul>
     <h2 id="sources">
       Sources<button
@@ -663,10 +727,13 @@ camera.lookAt(look);</code></pre>
       </li>
       <li>
         <b>three.js docs, Clock</b> (getDelta):
-        <a href="https://threejs.org/docs/pages/Clock.html">threejs.org/docs/pages/Clock.html</a>
+        <a href="https://threejs.org/docs/pages/Clock.html"
+          >threejs.org/docs/pages/Clock.html</a
+        >
       </li>
       <li>
-        <b>three.js docs, OrbitControls</b> (enableDamping and the per-frame update requirement):
+        <b>three.js docs, OrbitControls</b> (enableDamping and the per-frame
+        update requirement):
         <a href="https://threejs.org/docs/pages/OrbitControls.html"
           >threejs.org/docs/pages/OrbitControls.html</a
         >
@@ -697,16 +764,21 @@ camera.lookAt(look);</code></pre>
       </li>
       <li>
         <b>three.js docs, Curve</b> (getPoint vs getPointAt):
-        <a href="https://threejs.org/docs/pages/Curve.html">threejs.org/docs/pages/Curve.html</a>
+        <a href="https://threejs.org/docs/pages/Curve.html"
+          >threejs.org/docs/pages/Curve.html</a
+        >
       </li>
       <li>
         <b>fantasi, camera code read:</b>
-        <a href="https://github.com/irvan-putra/fantasi">github.com/irvan-putra/fantasi</a>,
-        <code>site/v2/app.js</code>, checked 5 Dec 2026
+        <a href="https://github.com/irvan-putra/fantasi"
+          >github.com/irvan-putra/fantasi</a
+        >, <code>site/v2/app.js</code>, checked 5 Dec 2026
       </li>
       <li>
         <b>stats.js:</b>
-        <a href="https://github.com/mrdoob/stats.js/">github.com/mrdoob/stats.js</a>
+        <a href="https://github.com/mrdoob/stats.js/"
+          >github.com/mrdoob/stats.js</a
+        >
       </li>
     </ul>
   </main>
@@ -722,14 +794,16 @@ camera.lookAt(look);</code></pre>
       max-width: 70ch;
     "
   >
-    Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+    Built with AI assistance (Instinct and others). Not everything has been
+    reviewed by Irvan.
   </p>
   <script>
     document.addEventListener("click", async (event) => {
       const button = event.target.closest(".permalink");
       if (!button) return;
       const original = button.textContent;
-      const url = location.origin + location.pathname + "#" + button.dataset.section;
+      const url =
+        location.origin + location.pathname + "#" + button.dataset.section;
       try {
         await navigator.clipboard.writeText(url);
         button.textContent = "Copied";

@@ -33,8 +33,11 @@ const DROP =
   "new Set(['dlog','note','exNote','fog','seen','seenCards','tl','hid','arr','look','pv','pending'])";
 const KEY = () => run(`JSON.stringify(G,(k,v)=>(${DROP}).has(k)?undefined:v)`);
 const KEYR = () =>
-  run(`JSON.stringify(G,(k,v)=>(${DROP}).has(k)?undefined:(typeof v==="number"?Math.round(v):v))`);
-const SNAP = () => run("JSON.stringify(G,(k,v)=>(k==='look'||k==='pv')?undefined:v)");
+  run(
+    `JSON.stringify(G,(k,v)=>(${DROP}).has(k)?undefined:(typeof v==="number"?Math.round(v):v))`,
+  );
+const SNAP = () =>
+  run("JSON.stringify(G,(k,v)=>(k==='look'||k==='pv')?undefined:v)");
 const REST = (s) => {
   c.__s = s;
   run(
@@ -141,7 +144,8 @@ for (let d = exDepth + 1; d <= MAXD && Date.now() - t0 < TL; d++) {
     for (const x of expand(nd)) {
       raw++;
       if (x.end) continue;
-      if (!seen.has(x.k)) seen.set(x.k, { info: x.info, snap: x.snap, opts: x.opts });
+      if (!seen.has(x.k))
+        seen.set(x.k, { info: x.info, snap: x.snap, opts: x.opts });
     }
   }
   let all = [...seen.values()];

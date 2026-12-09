@@ -16,7 +16,10 @@ licenses:
 ...
 */
 (function () {
-  this.MooTools = { version: "1.3.2", build: "c9f1ff10e9e7facb65e9481049ed1b450959d587" };
+  this.MooTools = {
+    version: "1.3.2",
+    build: "c9f1ff10e9e7facb65e9481049ed1b450959d587",
+  };
   var o = (this.typeOf = function (i) {
     if (i == null) {
       return "null";
@@ -136,7 +139,11 @@ licenses:
     if (i == null) {
       return [];
     }
-    return a.isEnumerable(i) && typeof i != "string" ? (o(i) == "array" ? i : n.call(i)) : [i];
+    return a.isEnumerable(i) && typeof i != "string"
+      ? o(i) == "array"
+        ? i
+        : n.call(i)
+      : [i];
   };
   Number.from = function (s) {
     var i = parseFloat(s);
@@ -178,7 +185,11 @@ licenses:
   });
   var e = Object.prototype.toString;
   a.isEnumerable = function (i) {
-    return i != null && typeof i.length == "number" && e.call(i) != "[object Function]";
+    return (
+      i != null &&
+      typeof i.length == "number" &&
+      e.call(i) != "[object Function]"
+    );
   };
   var q = {};
   var r = function (i) {
@@ -288,11 +299,15 @@ licenses:
     "some",
     "reduce",
     "reduceRight",
-  ])("Number", Number, ["toExponential", "toFixed", "toLocaleString", "toPrecision"])(
-    "Function",
-    f,
-    ["apply", "call", "bind"],
-  )("RegExp", RegExp, ["exec", "test"])("Object", Object, [
+  ])("Number", Number, [
+    "toExponential",
+    "toFixed",
+    "toLocaleString",
+    "toPrecision",
+  ])("Function", f, ["apply", "call", "bind"])("RegExp", RegExp, [
+    "exec",
+    "test",
+  ])("Object", Object, [
     "create",
     "defineProperty",
     "defineProperties",
@@ -405,9 +420,11 @@ licenses:
       return w;
     },
   });
-  ["Object", "WhiteSpace", "TextNode", "Collection", "Arguments"].each(function (i) {
-    new a(i);
-  });
+  ["Object", "WhiteSpace", "TextNode", "Collection", "Arguments"].each(
+    function (i) {
+      new a(i);
+    },
+  );
   var c = Date.now();
   String.extend("uniqueID", function () {
     return (c++).toString(36);
@@ -534,7 +551,10 @@ Array.implement({
         continue;
       }
       d = d.concat(
-        c == "array" || c == "collection" || c == "arguments" || instanceOf(this[b], Array)
+        c == "array" ||
+          c == "collection" ||
+          c == "arguments" ||
+          instanceOf(this[b], Array)
           ? Array.flatten(this[b])
           : this[b],
       );
@@ -751,9 +771,15 @@ String.implement({
     Platform: {
       name: a.match(/ip(?:ad|od|hone)/)
         ? "ios"
-        : (a.match(/(?:webos|android)/) || c.match(/mac|win|linux/) || ["other"])[0],
+        : (a.match(/(?:webos|android)/) ||
+            c.match(/mac|win|linux/) || ["other"])[0],
     },
-    Features: { xpath: !!k.evaluate, air: !!i.runtime, query: !!k.querySelector, json: !!i.JSON },
+    Features: {
+      xpath: !!k.evaluate,
+      air: !!i.runtime,
+      query: !!k.querySelector,
+      json: !!i.JSON,
+    },
     Plugins: {},
   });
   o[o.name] = true;
@@ -791,11 +817,16 @@ String.implement({
         return navigator.plugins["Shockwave Flash"].description;
       },
       function () {
-        return new ActiveXObject("ShockwaveFlash.ShockwaveFlash").GetVariable("$version");
+        return new ActiveXObject("ShockwaveFlash.ShockwaveFlash").GetVariable(
+          "$version",
+        );
       },
     ) || "0 r0"
   ).match(/\d+/g);
-  o.Plugins.Flash = { version: Number(h[0] || "0." + h[1]) || 0, build: Number(h[2]) || 0 };
+  o.Plugins.Flash = {
+    version: Number(h[0] || "0." + h[1]) || 0,
+    build: Number(h[2]) || 0,
+  };
   o.exec = function (p) {
     if (!p) {
       return p;
@@ -813,10 +844,13 @@ String.implement({
   };
   String.implement("stripScripts", function (p) {
     var e = "";
-    var q = this.replace(/<script[^>]*>([\s\S]*?)<\/script>/gi, function (r, s) {
-      e += s + "\n";
-      return "";
-    });
+    var q = this.replace(
+      /<script[^>]*>([\s\S]*?)<\/script>/gi,
+      function (r, s) {
+        e += s + "\n";
+        return "";
+      },
+    );
     if (p === true) {
       o.exec(e);
     } else {
@@ -863,7 +897,11 @@ String.implement({
     m(k.html.childNodes);
   } catch (g) {
     Array.from = function (p) {
-      if (typeof p != "string" && Type.isEnumerable(p) && typeOf(p) != "array") {
+      if (
+        typeof p != "string" &&
+        Type.isEnumerable(p) &&
+        typeOf(p) != "array"
+      ) {
         var e = p.length,
           q = new Array(e);
         while (e--) {
@@ -1053,7 +1091,8 @@ var Event = new Type("Event", function (a, i) {
       }
       h = a.which == 3 || a.button == 2;
       if (/over|out/.test(n)) {
-        q = a.relatedTarget || a[(n == "mouseover" ? "from" : "to") + "Element"];
+        q =
+          a.relatedTarget || a[(n == "mouseover" ? "from" : "to") + "Element"];
         var j = function () {
           while (q && q.nodeType == 3) {
             q = q.parentNode;
@@ -1345,7 +1384,10 @@ Event.implement({
             o.classes = [];
           }
           o.classList.push(q);
-          o.classes.push({ value: q, regexp: new RegExp("(^|\\s)" + f(q) + "(\\s|$)") });
+          o.classes.push({
+            value: q,
+            regexp: new RegExp("(^|\\s)" + f(q) + "(\\s|$)"),
+          });
         } else {
           if (G) {
             w = w || p;
@@ -1523,19 +1565,22 @@ Event.implement({
         try {
           z.innerHTML = "foo</foo>";
           s = z.querySelectorAll("*");
-          o.starSelectsClosedQSA = s && !!s.length && s[0].nodeName.charAt(0) == "/";
+          o.starSelectsClosedQSA =
+            s && !!s.length && s[0].nodeName.charAt(0) == "/";
         } catch (v) {}
         try {
           z.innerHTML = '<a class="MiX"></a>';
           o.brokenMixedCaseQSA = !z.querySelectorAll(".MiX").length;
         } catch (v) {}
         try {
-          z.innerHTML = '<select><option selected="selected">a</option></select>';
+          z.innerHTML =
+            '<select><option selected="selected">a</option></select>';
           o.brokenCheckedQSA = z.querySelectorAll(":checked").length == 0;
         } catch (v) {}
         try {
           z.innerHTML = '<a class=""></a>';
-          o.brokenEmptyAttributeQSA = z.querySelectorAll('[class*=""]').length != 0;
+          o.brokenEmptyAttributeQSA =
+            z.querySelectorAll('[class*=""]').length != 0;
         } catch (v) {}
       }
       try {
@@ -1706,7 +1751,8 @@ Event.implement({
             if (u == ".") {
               if (
                 !this.isHTMLDocument ||
-                ((!U.getElementsByClassName || this.brokenGEBCN) && U.querySelectorAll)
+                ((!U.getElementsByClassName || this.brokenGEBCN) &&
+                  U.querySelectorAll)
               ) {
                 break simpleSelectors;
               }
@@ -1827,7 +1873,9 @@ Event.implement({
     this.posNTHType = {};
     this.posNTHTypeLast = {};
     this.push =
-      !I && (s || (F.length == 1 && F.expressions[0].length == 1)) ? this.pushArray : this.pushUID;
+      !I && (s || (F.length == 1 && F.expressions[0].length == 1))
+        ? this.pushArray
+        : this.pushUID;
     if (p == null) {
       p = [];
     }
@@ -2074,7 +2122,11 @@ Event.implement({
     if (p) {
       for (q = p.length; q--;) {
         m = p[q];
-        if (m.operator ? !m.test(this.getAttribute(n, m.key)) : !this.hasAttribute(n, m.key)) {
+        if (
+          m.operator
+            ? !m.test(this.getAttribute(n, m.key))
+            : !this.hasAttribute(n, m.key)
+        ) {
           return false;
         }
       }
@@ -2095,7 +2147,10 @@ Event.implement({
       if (this.isHTMLDocument) {
         getById: if (m) {
           u = this.document.getElementById(m);
-          if ((!u && p.all) || (this.idGetsName && u && u.getAttributeNode("id").nodeValue != m)) {
+          if (
+            (!u && p.all) ||
+            (this.idGetsName && u && u.getAttributeNode("id").nodeValue != m)
+          ) {
             n = p.all[m];
             if (!n) {
               return;
@@ -2249,7 +2304,9 @@ Event.implement({
   var k = {
     empty: function (c) {
       var m = c.firstChild;
-      return !(m && m.nodeType == 1) && !(c.innerText || c.textContent || "").length;
+      return (
+        !(m && m.nodeType == 1) && !(c.innerText || c.textContent || "").length
+      );
     },
     not: function (c, m) {
       return !this.matchNode(c, m);
@@ -2289,9 +2346,23 @@ Event.implement({
       return true;
     },
     "nth-child": j.createNTHPseudo("firstChild", "nextSibling", "posNTH"),
-    "nth-last-child": j.createNTHPseudo("lastChild", "previousSibling", "posNTHLast"),
-    "nth-of-type": j.createNTHPseudo("firstChild", "nextSibling", "posNTHType", true),
-    "nth-last-of-type": j.createNTHPseudo("lastChild", "previousSibling", "posNTHTypeLast", true),
+    "nth-last-child": j.createNTHPseudo(
+      "lastChild",
+      "previousSibling",
+      "posNTHLast",
+    ),
+    "nth-of-type": j.createNTHPseudo(
+      "firstChild",
+      "nextSibling",
+      "posNTHType",
+      true,
+    ),
+    "nth-last-of-type": j.createNTHPseudo(
+      "lastChild",
+      "previousSibling",
+      "posNTHTypeLast",
+      true,
+    ),
     index: function (m, c) {
       return this["pseudo:nth-child"](m, "" + c + 1);
     },
@@ -2369,7 +2440,9 @@ Event.implement({
       return "htmlFor" in this ? this.htmlFor : this.getAttribute("for");
     },
     href: function () {
-      return "href" in this ? this.getAttribute("href", 2) : this.getAttribute("href");
+      return "href" in this
+        ? this.getAttribute("href", 2)
+        : this.getAttribute("href");
     },
     style: function () {
       return this.style ? this.style.cssText : this.getAttribute("style");
@@ -2523,7 +2596,11 @@ var IFrame = new Type("IFrame", function () {
   }
   var d = c.onload || function () {};
   delete c.onload;
-  c.id = c.name = [c.id, c.name, b ? b.id || b.name : "IFrame_" + String.uniqueID()].pick();
+  c.id = c.name = [
+    c.id,
+    c.name,
+    b ? b.id || b.name : "IFrame_" + String.uniqueID(),
+  ].pick();
   b = new Element(b || "iframe", c);
   var a = function () {
     d.call(b.contentWindow);
@@ -2904,7 +2981,10 @@ if (window.$$ == null) {
       return this;
     },
     removeClass: function (p) {
-      this.className = this.className.replace(new RegExp("(^|\\s)" + p + "(?:\\s|$)"), "$1");
+      this.className = this.className.replace(
+        new RegExp("(^|\\s)" + p + "(?:\\s|$)"),
+        "$1",
+      );
       return this;
     },
     toggleClass: function (p, q) {
@@ -2989,7 +3069,9 @@ if (window.$$ == null) {
       return this.ownerDocument;
     },
     getElementById: function (p) {
-      return document.id(Slick.find(this, "#" + ("" + p).replace(/(\W)/g, "\\$1")));
+      return document.id(
+        Slick.find(this, "#" + ("" + p).replace(/(\W)/g, "\\$1")),
+      );
     },
     getSelected: function () {
       this.selectedIndex;
@@ -3003,7 +3085,14 @@ if (window.$$ == null) {
       var p = [];
       this.getElements("input, select, textarea").each(function (r) {
         var q = r.type;
-        if (!r.name || r.disabled || q == "submit" || q == "reset" || q == "file" || q == "image") {
+        if (
+          !r.name ||
+          r.disabled ||
+          q == "submit" ||
+          q == "reset" ||
+          q == "file" ||
+          q == "image"
+        ) {
           return;
         }
         var s =
@@ -3278,7 +3367,9 @@ Element.Properties.html = (function () {
         }
         e = f.base || e;
       }
-      return Element.NativeEvents[e] ? this.removeListener(e, g, arguments[2]) : this;
+      return Element.NativeEvents[e]
+        ? this.removeListener(e, g, arguments[2])
+        : this;
     },
     addEvents: function (b) {
       for (var c in b) {
@@ -3397,7 +3488,12 @@ Element.Properties.html = (function () {
     if (!c) {
       return false;
     }
-    return c != this && c.prefix != "xul" && typeOf(this) != "document" && !this.contains(c);
+    return (
+      c != this &&
+      c.prefix != "xul" &&
+      typeOf(this) != "document" &&
+      !this.contains(c)
+    );
   };
   Element.Events = {
     mouseenter: { base: "mouseover", condition: a },
@@ -3759,7 +3855,10 @@ Element.Properties.html = (function () {
       return p;
     },
     computePosition: function (m) {
-      return { left: m.x - j(this, "margin-left"), top: m.y - j(this, "margin-top") };
+      return {
+        left: m.x - j(this, "margin-left"),
+        top: m.y - j(this, "margin-top"),
+      };
     },
     setPosition: function (m) {
       return this.setStyles(this.computePosition(m));
@@ -3773,7 +3872,10 @@ Element.Properties.html = (function () {
     getScroll: function () {
       var n = this.getWindow(),
         m = f(this);
-      return { x: n.pageXOffset || m.scrollLeft, y: n.pageYOffset || m.scrollTop };
+      return {
+        x: n.pageXOffset || m.scrollLeft,
+        y: n.pageYOffset || m.scrollTop,
+      };
     },
     getScrollSize: function () {
       var o = f(this),
@@ -3789,7 +3891,14 @@ Element.Properties.html = (function () {
     },
     getCoordinates: function () {
       var m = this.getSize();
-      return { top: 0, left: 0, bottom: m.y, right: m.x, height: m.y, width: m.x };
+      return {
+        top: 0,
+        left: 0,
+        bottom: m.y,
+        right: m.x,
+        height: m.y,
+        width: m.x,
+      };
     },
   });
   var k = Element.getComputedStyle;
@@ -3848,7 +3957,9 @@ Element.alias({ position: "setPosition" });
       return this;
     },
     callChain: function () {
-      return this.$chain.length ? this.$chain.shift().apply(this, arguments) : false;
+      return this.$chain.length
+        ? this.$chain.shift().apply(this, arguments)
+        : false;
     },
     clearChain: function () {
       this.$chain.empty();
@@ -3930,7 +4041,10 @@ Element.alias({ position: "setPosition" });
   });
   this.Options = new Class({
     setOptions: function () {
-      var b = (this.options = Object.merge.apply(null, [{}, this.options].append(arguments)));
+      var b = (this.options = Object.merge.apply(
+        null,
+        [{}, this.options].append(arguments),
+      ));
       if (this.addEvent) {
         for (var c in b) {
           if (typeOf(b[c]) != "function" || !/^on[A-Z]/.test(c)) {
@@ -3947,7 +4061,14 @@ Element.alias({ position: "setPosition" });
 (function () {
   var f = (this.Fx = new Class({
     Implements: [Chain, Events, Options],
-    options: { fps: 60, unit: false, duration: 500, frames: null, frameSkip: true, link: "ignore" },
+    options: {
+      fps: 60,
+      unit: false,
+      duration: 500,
+      frames: null,
+      frameSkip: true,
+      link: "ignore",
+    },
     initialize: function (g) {
       this.subject = this.subject || this;
       this.setOptions(g);
@@ -4122,7 +4243,10 @@ Fx.CSS = new Class({
   compute: function (d, c, b) {
     var a = [];
     Math.min(d.length, c.length).times(function (e) {
-      a.push({ value: d[e].parser.compute(d[e].value, c[e].value, b), parser: d[e].parser });
+      a.push({
+        value: d[e].parser.compute(d[e].value, c[e].value, b),
+        parser: d[e].parser,
+      });
     });
     a.$family = Function.from("fx:css:value");
     return a;
@@ -4183,7 +4307,9 @@ Fx.CSS.Parsers = {
       if (a.match(/^#[0-9a-f]{3,6}$/i)) {
         return a.hexToRgb(true);
       }
-      return (a = a.match(/(\d+),\s*(\d+),\s*(\d+)/)) ? [a[1], a[2], a[3]] : false;
+      return (a = a.match(/(\d+),\s*(\d+),\s*(\d+)/))
+        ? [a[1], a[2], a[3]]
+        : false;
     },
     compute: function (c, b, a) {
       return c.map(function (e, d) {
@@ -4288,7 +4414,10 @@ Element.implement({
   },
   highlight: function (c, a) {
     if (!a) {
-      a = this.retrieve("highlight:original", this.getStyle("background-color"));
+      a = this.retrieve(
+        "highlight:original",
+        this.getStyle("background-color"),
+      );
       a = a == "transparent" ? "#fff" : a;
     }
     var b = this.get("tween");
@@ -4427,7 +4556,10 @@ Fx.Transitions.extend({
     return e;
   },
   Elastic: function (b, a) {
-    return Math.pow(2, 10 * --b) * Math.cos((20 * b * Math.PI * ((a && a[0]) || 1)) / 3);
+    return (
+      Math.pow(2, 10 * --b) *
+      Math.cos((20 * b * Math.PI * ((a && a[0]) || 1)) / 3)
+    );
   },
 });
 ["Quad", "Cubic", "Quart", "Quint"].each(function (b, a) {
@@ -4448,7 +4580,10 @@ Fx.Transitions.extend({
       return;
     }
     Browser.loaded = l = true;
-    k.removeListener("DOMContentLoaded", g).removeListener("readystatechange", a);
+    k.removeListener("DOMContentLoaded", g).removeListener(
+      "readystatechange",
+      a,
+    );
     k.fireEvent("domready");
     i.fireEvent("domready");
   };

@@ -171,7 +171,10 @@ var Tangle = (this.Tangle = function (rootElement, modelClass) {
         for (var i = 0; i < args.length; i++) {
           ctorArgs.push("args[" + i + "]");
         }
-        var ctorString = "(function (clas,args) { return new clas(" + ctorArgs.join(",") + "); })";
+        var ctorString =
+          "(function (clas,args) { return new clas(" +
+          ctorArgs.join(",") +
+          "); })";
         ctor = eval(ctorString); // nasty
         _varargConstructorsByArgCount[args.length] = ctor; // but cached
       }

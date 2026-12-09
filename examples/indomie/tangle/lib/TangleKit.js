@@ -173,7 +173,9 @@
     },
 
     isActive: function () {
-      return this.isDragging || (this.isHovering && !isAnyAdjustableNumberDragging);
+      return (
+        this.isDragging || (this.isHovering && !isAnyAdjustableNumberDragging)
+      );
     },
 
     updateStyle: function () {
@@ -202,10 +204,9 @@
     // help
 
     initializeHelp: function () {
-      this.helpElement = new Element("div", { class: "TKAdjustableNumberHelp" }).inject(
-        this.element,
-        "top",
-      );
+      this.helpElement = new Element("div", {
+        class: "TKAdjustableNumberHelp",
+      }).inject(this.element, "top");
       this.helpElement.setStyle("display", "none");
       this.helpElement.set("text", "drag");
     },
@@ -214,7 +215,8 @@
       var size = this.element.getSize();
       var top = -size.y + 7;
       var left = Math.round(0.5 * (size.x - 20));
-      var display = this.isHovering && !isAnyAdjustableNumberDragging ? "block" : "none";
+      var display =
+        this.isHovering && !isAnyAdjustableNumberDragging ? "block" : "none";
       this.helpElement.setStyles({ left: left, top: top, display: display });
     },
 
@@ -234,8 +236,12 @@
     },
 
     touchDidMove: function (touches) {
-      var value = this.valueAtMouseDown + (touches.translation.x / 5) * this.step;
-      value = ((value / this.step).round() * this.step).limit(this.min, this.max);
+      var value =
+        this.valueAtMouseDown + (touches.translation.x / 5) * this.step;
+      value = ((value / this.step).round() * this.step).limit(
+        this.min,
+        this.max,
+      );
       this.tangle.setValue(this.variable, value);
       this.updateHelp();
     },

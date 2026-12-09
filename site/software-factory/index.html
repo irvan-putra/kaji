@@ -3,7 +3,8 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>Software factory, made concrete: Lauren Tan's deterministic-tooling list</title
+  /><title>
+    Software factory, made concrete: Lauren Tan's deterministic-tooling list</title
   ><style>
     * {
       box-sizing: border-box;
@@ -153,26 +154,33 @@
   </style>
   <main>
     <nav><a href="../">Kaji</a> / Link note &middot; 8 Dec 2026</nav>
-    <h1>Software factory, made concrete: Lauren Tan's deterministic-tooling list</h1>
+    <h1>
+      Software factory, made concrete: Lauren Tan's deterministic-tooling list
+    </h1>
     <p>
       Link note, 8 Dec 2026. Irvan asked for
       <a href="https://x.com/poteto/status/2130046873268334977"
         >this X post by Lauren Tan (@poteto)</a
       >
-      (posted 7 Dec 2026, UTC) to be recorded here. The post is her closing word on "software
-      factory", a term she calls "so semantically diffused to become a meaningless weasel word".
-      Instead of the label, she lists concrete techniques from her AI Engineer talk
-      <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g">"All Code Is Slop (Except Mine)"</a>.
-      The list below is condensed from the post; the grouping and the bullets are hers. A later pass
-      added the talk essay, her own plugin repos, and a trial of them.
+      (posted 7 Dec 2026, UTC) to be recorded here. The post is her closing word
+      on "software factory", a term she calls "so semantically diffused to
+      become a meaningless weasel word". Instead of the label, she lists
+      concrete techniques from her AI Engineer talk
+      <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g"
+        >"All Code Is Slop (Except Mine)"</a
+      >. The list below is condensed from the post; the grouping and the bullets
+      are hers. A later pass added the talk essay, her own plugin repos, and a
+      trial of them.
     </p>
     <p>
-      Her argument in three lines: push agent judgment into determinism, so results get more
-      predictable and more token-efficient as the codebase governs itself; none of it locks you into
-      a vendor's proprietary product, because it is code you own; and for the small sliver that
-      still needs agent judgment (rules, skills, prompts, code review), build an eval suite with any
-      harness and confirm rigorously whether it improves outcomes. "The best 'factories' are the
-      ones you build and design yourself with your own code."
+      Her argument in three lines: push agent judgment into determinism, so
+      results get more predictable and more token-efficient as the codebase
+      governs itself; none of it locks you into a vendor's proprietary product,
+      because it is code you own; and for the small sliver that still needs
+      agent judgment (rules, skills, prompts, code review), build an eval suite
+      with any harness and confirm rigorously whether it improves outcomes. "The
+      best 'factories' are the ones you build and design yourself with your own
+      code."
     </p>
     <h2 id="the-seven-groups">
       The seven groups of techniques<button
@@ -191,43 +199,54 @@
         <th>Her examples</th>
       </tr>
       <tr>
-        <td data-label="Group">1. Codebase shape (the right thing is the easy thing)</td>
+        <td data-label="Group">
+          1. Codebase shape (the right thing is the easy thing)
+        </td>
         <td data-label="Her examples">
-          Type systems, making illegal states unrepresentable, refinement types. Refactoring, deep
-          modules, clear module boundaries. Codemods for repo-wide changes, done with tools that
-          edit the syntax tree instead of find-and-replace. Deleting dead code and legacy APIs so
-          agents can't copy the wrong pattern.
+          Type systems, making illegal states unrepresentable, refinement types.
+          Refactoring, deep modules, clear module boundaries. Codemods for
+          repo-wide changes, done with tools that edit the syntax tree instead
+          of find-and-replace. Deleting dead code and legacy APIs so agents
+          can't copy the wrong pattern.
         </td>
       </tr>
       <tr>
-        <td data-label="Group">2. Static analysis (catches problems before anything runs)</td>
+        <td data-label="Group">
+          2. Static analysis (catches problems before anything runs)
+        </td>
         <td data-label="Her examples">
-          Type checking, custom lint rules, formatters. Architecture and import-boundary checks,
-          dependency rules. Dead code and unused-export detection.
+          Type checking, custom lint rules, formatters. Architecture and
+          import-boundary checks, dependency rules. Dead code and unused-export
+          detection.
         </td>
       </tr>
       <tr>
         <td data-label="Group">3. Testing (checks behavior on examples)</td>
         <td data-label="Her examples">
-          Integration and end-to-end tests (less unit tests). Snapshot/expect and golden tests.
-          Property-based testing, fuzzing. Model-based testing, differential testing (comparing two
-          implementations), contract tests. Mutation testing, which checks whether your tests would
-          actually catch a bug.
+          Integration and end-to-end tests (less unit tests). Snapshot/expect
+          and golden tests. Property-based testing, fuzzing. Model-based
+          testing, differential testing (comparing two implementations),
+          contract tests. Mutation testing, which checks whether your tests
+          would actually catch a bug.
         </td>
       </tr>
       <tr>
-        <td data-label="Group">4. Formal methods (proves behavior on all inputs)</td>
+        <td data-label="Group">
+          4. Formal methods (proves behavior on all inputs)
+        </td>
         <td data-label="Her examples">
-          Model checking with TLA+. Proof assistants like Lean or Coq. SMT solvers like Z3, design
-          by contract.
+          Model checking with TLA+. Proof assistants like Lean or Coq. SMT
+          solvers like Z3, design by contract.
         </td>
       </tr>
       <tr>
-        <td data-label="Group">5. Runtime (checks what actually happens in production)</td>
+        <td data-label="Group">
+          5. Runtime (checks what actually happens in production)
+        </td>
         <td data-label="Her examples">
-          Runtime verification, assertions, invariants. Deterministic simulation testing
-          (FoundationDB and Antithesis do this), record and replay. Observability and tracing,
-          feature flags, canary releases.
+          Runtime verification, assertions, invariants. Deterministic simulation
+          testing (FoundationDB and Antithesis do this), record and replay.
+          Observability and tracing, feature flags, canary releases.
         </td>
       </tr>
       <tr>
@@ -235,14 +254,15 @@
           6. The feedback loop (what makes all of the above usable by agents)
         </td>
         <td data-label="Her examples">
-          CI gates, hermetic and reproducible builds, sandboxed environments. Fast test loops,
-          evals.
+          CI gates, hermetic and reproducible builds, sandboxed environments.
+          Fast test loops, evals.
         </td>
       </tr>
       <tr>
         <td data-label="Group">7. Agent judgment</td>
         <td data-label="Her examples">
-          Rules, skills, prompts, and code review, only for things no tool above can decide.
+          Rules, skills, prompts, and code review, only for things no tool above
+          can decide.
         </td>
       </tr>
     </table>
@@ -258,12 +278,13 @@
       </button>
     </h2>
     <p>
-      She frames the list as homework: ask your agents to research each technique and explain it,
-      learn them yourself as a software engineer, and implement them in your own codebase. The
-      ordering is the point: the deterministic groups (1-6) come first, and agent judgment (7) is
-      reserved for what those tools cannot decide. The eval-suite remark applies to that last group
-      only: rules, skills and prompts should be eval-ed so their effect on outcomes is measured, not
-      assumed.
+      She frames the list as homework: ask your agents to research each
+      technique and explain it, learn them yourself as a software engineer, and
+      implement them in your own codebase. The ordering is the point: the
+      deterministic groups (1-6) come first, and agent judgment (7) is reserved
+      for what those tools cannot decide. The eval-suite remark applies to that
+      last group only: rules, skills and prompts should be eval-ed so their
+      effect on outcomes is measured, not assumed.
     </p>
     <h2 id="what-the-talk-adds">
       What the talk adds beyond the post<button
@@ -277,62 +298,71 @@
       </button>
     </h2>
     <p>
-      The published essay of the talk (linked from the talk page, read for this note, the video
-      itself not watched) puts the list in an inverted trust pyramid: codebase design and static
-      analysis take the widest, cheapest tiers, verification and prose sit below, and human review
-      is the expensive tip. Around that frame it adds specifics the post does not carry:
+      The published essay of the talk (linked from the talk page, read for this
+      note, the video itself not watched) puts the list in an inverted trust
+      pyramid: codebase design and static analysis take the widest, cheapest
+      tiers, verification and prose sit below, and human review is the expensive
+      tip. Around that frame it adds specifics the post does not carry:
     </p>
     <ul>
       <li>
-        The numbers behind it. Tan shipped about 3,000 pull requests to production in a month, many
-        while asleep; the Grok Bot team shipped about 11,000 in the same month, with the revert rate
-        settling around 0.5% and about 227 people landing at least one PR in October. These are the
-        talk's own figures, not independently checked.
+        The numbers behind it. Tan shipped about 3,000 pull requests to
+        production in a month, many while asleep; the Grok Bot team shipped
+        about 11,000 in the same month, with the revert rate settling around
+        0.5% and about 227 people landing at least one PR in October. These are
+        the talk's own figures, not independently checked.
       </li>
       <li>
-        Two Dune framework constraints, as examples of removing a mistake instead of reviewing for
-        it: <code>useEffect</code> is banned in product code and allowed only in selected framework
-        APIs, and Electron renderer and main code live in two explicitly named top-level
-        directories, with a dependency graph analyzer and lint rules forbidding imports between
+        Two Dune framework constraints, as examples of removing a mistake
+        instead of reviewing for it: <code>useEffect</code> is banned in product
+        code and allowed only in selected framework APIs, and Electron renderer
+        and main code live in two explicitly named top-level directories, with a
+        dependency graph analyzer and lint rules forbidding imports between
         them.
       </li>
       <li>
-        The comment ban. The team bans what Tan describes as 99% of comments, because comments went
-        stale, humans skipped them, and a well-written warning could not stop the next change.
-        Guidance moved into lint diagnostics, where the agent meets it exactly when its code
-        violates the rule. The cautionary tale: agents kept adding justified
-        <code>setTimeout</code> workarounds, the comments made timers look conventional, and the
-        accumulated timers drove garbage-collection pauses users could feel.
+        The comment ban. The team bans what Tan describes as 99% of comments,
+        because comments went stale, humans skipped them, and a well-written
+        warning could not stop the next change. Guidance moved into lint
+        diagnostics, where the agent meets it exactly when its code violates the
+        rule. The cautionary tale: agents kept adding justified
+        <code>setTimeout</code> workarounds, the comments made timers look
+        conventional, and the accumulated timers drove garbage-collection pauses
+        users could feel.
       </li>
       <li>
-        A feature map plus a reusable CLI. The feature map lists the app's features from the user's
-        point of view, so the person requesting and the agent exercising share a vocabulary; a
-        packaged CLI driver lets the agent click through the running app, take snapshots and save
-        screenshots as proof, with runtime access through the Chrome DevTools Protocol.
+        A feature map plus a reusable CLI. The feature map lists the app's
+        features from the user's point of view, so the person requesting and the
+        agent exercising share a vocabulary; a packaged CLI driver lets the
+        agent click through the running app, take snapshots and save screenshots
+        as proof, with runtime access through the Chrome DevTools Protocol.
       </li>
       <li>
-        Formal methods as early experiments, not the foundation: TLA+ model checking for a
-        cross-device notification flow, Lean proofs for a custom virtualization library's algorithm
-        behavior, and property-based UI tests with Bombadil, which had already caught a few UI bugs.
+        Formal methods as early experiments, not the foundation: TLA+ model
+        checking for a cross-device notification flow, Lean proofs for a custom
+        virtualization library's algorithm behavior, and property-based UI tests
+        with Bombadil, which had already caught a few UI bugs.
       </li>
       <li>
-        Where the tokens go. Tan recounts another engineer spending 70% of daily tokens on
-        verification after subtle bugs slipped through merges, and says she spends most of hers
-        there too. What changed the economics was agents making the checks themselves cheap to write
-        and maintain.
+        Where the tokens go. Tan recounts another engineer spending 70% of daily
+        tokens on verification after subtle bugs slipped through merges, and
+        says she spends most of hers there too. What changed the economics was
+        agents making the checks themselves cheap to write and maintain.
       </li>
       <li>
-        A statechart skill (in pstack, linked below) that visualizes the state machine from the
-        user's point of view, so a reviewer can compare intended transitions against screenshots and
-        video of the implementation.
+        A statechart skill (in pstack, linked below) that visualizes the state
+        machine from the user's point of view, so a reviewer can compare
+        intended transitions against screenshots and video of the
+        implementation.
       </li>
       <li>
-        The order of operations. When an agent repeats a mistake: first a lint rule that prevents
-        new occurrences, then clean up the old examples the next agent might copy, then give the
-        agent a way to verify behavior. Running more copies of a broken edit-and-check loop only
-        multiplies repair tokens. Grok Bot's release trigger (a release starts a project that fuzzes
-        the new build, opens fix PRs and automerges them) came only after that path already needed
-        little deep human review.
+        The order of operations. When an agent repeats a mistake: first a lint
+        rule that prevents new occurrences, then clean up the old examples the
+        next agent might copy, then give the agent a way to verify behavior.
+        Running more copies of a broken edit-and-check loop only multiplies
+        repair tokens. Grok Bot's release trigger (a release starts a project
+        that fuzzes the new build, opens fix PRs and automerges them) came only
+        after that path already needed little deep human review.
       </li>
     </ul>
     <h2 id="her-own-plugins-and-skills">
@@ -348,28 +378,31 @@
     </h2>
     <ul>
       <li>
-        <a href="https://github.com/poteto/noodle">poteto/noodle</a> (MIT): skill-based agent
-        orchestration in Go. A scheduler reads a project backlog, writes orders and dispatches
-        agents into isolated worktrees; a <code>schedule</code> frontmatter field in prose turns a
-        skill autonomous. 836 stars at reading time.
+        <a href="https://github.com/poteto/noodle">poteto/noodle</a> (MIT):
+        skill-based agent orchestration in Go. A scheduler reads a project
+        backlog, writes orders and dispatches agents into isolated worktrees; a
+        <code>schedule</code> frontmatter field in prose turns a skill
+        autonomous. 836 stars at reading time.
       </li>
       <li>
         <a href="https://github.com/poteto/verification-skill-example"
           >poteto/verification-skill-example</a
-        >: the talk's feature map and verification skill made concrete as a fictionalized example
-        ("Atlas" app). One feature file per feature area answering the same four questions: what
-        exists, how a user reaches it, how to drive it with the harness, what usually lies. Driver
-        scripts deliberately omitted.
+        >: the talk's feature map and verification skill made concrete as a
+        fictionalized example ("Atlas" app). One feature file per feature area
+        answering the same four questions: what exists, how a user reaches it,
+        how to drive it with the harness, what usually lies. Driver scripts
+        deliberately omitted.
       </li>
       <li>
         <a
           href="https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code/skills/poteto-mode"
           >poteto-mode in the pstack harness</a
         >
-        (cursor/plugins): her agent style as a skill tree. Roughly thirty principles as leaf skills
-        (laziness protocol, subtract before you add, prove it works, explain the number, encode
-        lessons in structure), playbooks per task type, and subagent rules. The statechart skill
-        from the talk lives in the same harness.
+        (cursor/plugins): her agent style as a skill tree. Roughly thirty
+        principles as leaf skills (laziness protocol, subtract before you add,
+        prove it works, explain the number, encode lessons in structure),
+        playbooks per task type, and subagent rules. The statechart skill from
+        the talk lives in the same harness.
       </li>
     </ul>
     <h2 id="trying-them-here">
@@ -385,22 +418,26 @@
     </h2>
     <ul>
       <li>
-        noodle v0.1.5 installed as a single 12 MB static binary and ran on plain Linux.
-        <code>noodle start --once</code> self-initialized a scratch project (.noodle directory,
-        noodle.toml, mise.json) and completed one scheduling cycle to idle.
-        <code>noodle status</code> self-diagnoses: it listed the four missing backlog adapter
-        scripts and prints a ready-made "config repair prompt" written for an agent to repair its
-        own setup, which is the talk's philosophy applied to the tool itself. Not exercised: real
-        orchestration. The loop needs scheduled skills and an agent CLI (Claude Code or Cursor) to
-        dispatch work, and neither is available in our environment, so no agent was ever dispatched.
+        noodle v0.1.5 installed as a single 12 MB static binary and ran on plain
+        Linux.
+        <code>noodle start --once</code> self-initialized a scratch project
+        (.noodle directory, noodle.toml, mise.json) and completed one scheduling
+        cycle to idle. <code>noodle status</code> self-diagnoses: it listed the
+        four missing backlog adapter scripts and prints a ready-made "config
+        repair prompt" written for an agent to repair its own setup, which is
+        the talk's philosophy applied to the tool itself. Not exercised: real
+        orchestration. The loop needs scheduled skills and an agent CLI (Claude
+        Code or Cursor) to dispatch work, and neither is available in our
+        environment, so no agent was ever dispatched.
       </li>
       <li>
-        poteto-mode was read, not installed (it is a Cursor and Claude Code skill tree). Two of its
-        rules were applied to this very page: "write short declarative sentences with no long dash"
-        and "give each claim its evidence or a label (measured, inferred, or guess)". What trying it
-        surfaced: the transferable core is the principles and playbooks list; much of the rest
-        (model slugs, Cursor rules files, slash commands) is harness-specific and would need
-        porting, not adopting.
+        poteto-mode was read, not installed (it is a Cursor and Claude Code
+        skill tree). Two of its rules were applied to this very page: "write
+        short declarative sentences with no long dash" and "give each claim its
+        evidence or a label (measured, inferred, or guess)". What trying it
+        surfaced: the transferable core is the principles and playbooks list;
+        much of the rest (model slugs, Cursor rules files, slash commands) is
+        harness-specific and would need porting, not adopting.
       </li>
     </ul>
     <h2 id="limits">
@@ -416,19 +453,21 @@
     </h2>
     <ul>
       <li>
-        This page records the post's text and the published talk essay. The talk video itself was
-        not watched; every number from the talk (11,000 pull requests in one month, revert rate
-        around 0.5%, 3,000 PRs) is the speaker's own claim, unchecked.
+        This page records the post's text and the published talk essay. The talk
+        video itself was not watched; every number from the talk (11,000 pull
+        requests in one month, revert rate around 0.5%, 3,000 PRs) is the
+        speaker's own claim, unchecked.
       </li>
       <li>
-        The list is her "big (not exhaustive)" extraction, condensed here without adding techniques
-        of our own. Star counts and repo descriptions are as read on 8 Dec 2026.
+        The list is her "big (not exhaustive)" extraction, condensed here
+        without adding techniques of our own. Star counts and repo descriptions
+        are as read on 8 Dec 2026.
       </li>
       <li>Public destinations are source references, not endorsements.</li>
     </ul>
     <footer>
-      <a href="../">Kaji</a> &middot; Link note. Public destinations are source references, not
-      endorsements.
+      <a href="../">Kaji</a> &middot; Link note. Public destinations are source
+      references, not endorsements.
     </footer>
   </main>
   <p
@@ -443,14 +482,16 @@
       max-width: 70ch;
     "
   >
-    Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+    Built with AI assistance (Instinct and others). Not everything has been
+    reviewed by Irvan.
   </p>
   <script>
     document.addEventListener("click", async (event) => {
       const button = event.target.closest(".permalink");
       if (!button) return;
       const original = button.textContent;
-      const url = location.origin + location.pathname + "#" + button.dataset.section;
+      const url =
+        location.origin + location.pathname + "#" + button.dataset.section;
       try {
         await navigator.clipboard.writeText(url);
         button.textContent = "Copied";
