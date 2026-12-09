@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Image Redactor: masks before an image reaches an LLM</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2.3rem/1.1 Georgia,
+          serif;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-top: 2rem;
+      }
+      a {
+        color: #176b60;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        padding: 12px 18px;
+        background: #fff8e8;
+        margin: 16px 0;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      td,
+      th {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef2ec;
+      }
+      code {
+        font-size: 0.85em;
+        background: #eef2ec;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+        table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 9 Dec 2026</nav>
+    <p class="tag">RESEARCH NOTE</p>
+    <h1>Image Redactor: masks before an image reaches an LLM</h1>
+    <p>
+      You sent
+      <a href="https://github.com/acmangpt/image-redactor"
+        >acmangpt/image-redactor</a
+      >
+      with "This seems interesting: please Kaji it with alternatives, and add it
+      into Denyut and Daya roadmap" (9 Dec 2026). Later the same morning a
+      screenshot followed of another AI chat's analysis calling the redaction
+      pipeline "forensically sound", captioned "katanya aman sih" ("they say
+      it's safe, though"). Your seed for the second half of this page: "iya
+      beberapa format gambar dan PDF cuma nambah lapisan doang" ("yes, some
+      image formats and PDFs only add a layer"). This page covers what the tool
+      is, checks that analysis claim by claim against the actual source, lists
+      the ways redaction quietly fails and how to check a real file, and closes
+      with alternatives and what the tool could mean for Denyut and Daya.
+    </p>
+    <div class="note">
+      <b>Proven vs not.</b> The repository was read at commit 4bd5745 (9 Dec
+      2026): <code>editor.js</code>, <code>app.py</code>,
+      <code>browser_extension/review.js</code> and
+      <code>manifest.json.in</code> in full. The "forensically sound" analysis
+      is a secondhand claim from another AI chat, quoted from your screenshot;
+      each of its four points was checked against the source and is marked
+      separately below. Nothing here is a security audit: the app was not run,
+      no exported file was byte-tested, and no recovery attack was attempted.
+      The repo carries no LICENSE file, so reuse terms are unstated.
+    </div>
+
+    <h2 id="what-it-is">
+      1. What it is<button
+        type="button"
+        class="permalink"
+        data-section="what-it-is"
+        aria-label="Copy link to what it is"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Image Redactor masks or pixelates sensitive details in an image before you
+      share it with an LLM. One repo holds three parts: a standalone Python app
+      (<code>python app.py</code>, serves the editor on 127.0.0.1:3000), a
+      shared browser editor (<code>editor.js</code>), and one extension codebase
+      that builds for Chrome, Edge and Firefox from a single manifest. The
+      extension intercepts an image you are about to paste or select on a
+      website, opens a review page, and only passes the redacted PNG back to the
+      site. Manual redaction (drag rectangles) runs fully in the browser; the
+      optional automatic form-text detection pipes the image through Tesseract
+      on your own computer. Export is a single flattened PNG at the original
+      dimensions without the source metadata. Limits the README states: PNG,
+      JPEG or WebP up to 32 MB, 24 megapixels and 8,192 pixels per side; OCR can
+      miss handwriting, small or low-contrast letters and unconfigured
+      languages; field detection looks for visible rectangular outlines and can
+      miss borderless inputs or catch other outlined regions; faces, barcodes
+      and other graphics need manual marking.
+    </p>
+
+    <h2 id="claims">
+      2. The "forensically sound" claims, checked<button
+        type="button"
+        class="permalink"
+        data-section="claims"
+        aria-label="Copy link to the claims, checked"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Each claim below is quoted from the screenshot you sent, then checked
+      against the source at 4bd5745.
+    </p>
+    <table>
+      <tr>
+        <th>Claim (from the screenshot)</th>
+        <th>What the source shows</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>
+          <b>Destructive pixel replacement.</b> <code>paint()</code>
+          overwrites the rasterized pixels directly with
+          <code>fillRect</code> using #151522 and flattens everything into a new
+          PNG buffer. No vector layers, no alpha-channel residue, no trailing
+          bytes from the original file, so it is immune to aCropalypse-style
+          recovery.
+        </td>
+        <td>
+          Accurate for the solid style. <code>paint()</code> fills each solid
+          region with <code>fillRect</code> in #151522 on a canvas created with
+          <code>{alpha: false}</code>; <code>renderPng()</code> paints onto a
+          fresh canvas and re-encodes through
+          <code>toBlob(..., "image/png")</code>. The output is a new encode, so
+          nothing from the original file survives into it. One caveat: the
+          latest commit (4bd5745, newer than the analysis) adds a pixelate
+          style, and the tool's own UI warns "Pixelation can leave details
+          recognizable. Use solid masks for sensitive information." Destructive
+          holds for solid, which is the recommended style.
+        </td>
+        <td>Verified in source, for solid masks</td>
+      </tr>
+      <tr>
+        <td>
+          <b>Automatic metadata stripping.</b> Re-encoding through HTML5 Canvas
+          strips all original EXIF, XMP, ICC profiles and embedded thumbnails on
+          export.
+        </td>
+        <td>
+          True by mechanism: a canvas keeps pixels only, and the exported blob
+          is encoded from those pixels, so source-file metadata has no path into
+          the output. The README promises the same ("without the source
+          metadata"). Not byte-tested here.
+        </td>
+        <td>Verified by mechanism, not byte-tested</td>
+      </tr>
+      <tr>
+        <td>
+          <b>Safe local OCR architecture.</b> <code>app.py</code> pipes the PNG
+          directly to Tesseract via stdin/stdout without writing temporary
+          unredacted files to disk, and binds to 127.0.0.1 by default.
+        </td>
+        <td>
+          Accurate. <code>detect_text()</code> runs
+          <code
+            >subprocess.run(["tesseract", "stdin", "stdout", ...],
+            input=image)</code
+          >, so the image goes in and out through pipes with no temp file. The
+          server binds 127.0.0.1 by default (a <code>--host</code> flag can
+          override it, so the protection depends on the default staying chosen).
+          The extension's content policy also restricts connections to itself,
+          data URLs and 127.0.0.1:3000. One honest note: OCR sees the
+          <i>unredacted</i> image by design, on your own machine, before you
+          mask anything.
+        </td>
+        <td>Verified in source</td>
+      </tr>
+      <tr>
+        <td>
+          <b>Clean extension handoff.</b> <code>review.js</code> re-renders the
+          redacted PNG before sending it back to the source tab via
+          <code>tabs.sendMessage</code>, so the unredacted original is never
+          passed unless the user explicitly clicks "Use original image".
+        </td>
+        <td>
+          Accurate. The approve path calls <code>renderPng()</code> fresh and
+          sends the result with <code>tabs.sendMessage</code>; "Use original
+          image" is a separate explicit button (<code>submitReview(true)</code>)
+          and the status line tells you the original was passed without
+          redaction when you use it.
+        </td>
+        <td>Verified in source</td>
+      </tr>
+    </table>
+    <p>
+      Bottom line: the four claims hold up against the source, with the pixelate
+      caveat on the first one. "Forensically sound" is still stronger than what
+      was checked: see the next section.
+    </p>
+
+    <h2 id="unverified">
+      3. What stays unverified<button
+        type="button"
+        class="permalink"
+        data-section="unverified"
+        aria-label="Copy link to what stays unverified"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        No byte-level test of an exported PNG (no scan for EXIF residue or
+        trailing data in a real export).
+      </li>
+      <li>
+        No recovery attempt against a pixelated region. Published work on
+        reversing pixelation (Depix-style attacks) is exactly why the tool
+        itself steers sensitive content to solid masks.
+      </li>
+      <li>
+        <code>intercept.js</code> and <code>background.js</code> were not read
+        in full; the handoff check covered <code>review.js</code> and the
+        manifest only.
+      </li>
+      <li>
+        The app was not run, so install friction, browser quirks and the
+        unsigned Firefox load-per-restart limit are the README's word, not
+        experience.
+      </li>
+      <li>No LICENSE file in the repository, so reuse terms are unstated.</li>
+    </ul>
+
+    <h2 id="failure-modes">
+      4. When the black box is only a layer<button
+        type="button"
+        class="permalink"
+        data-section="failure-modes"
+        aria-label="Copy link to when the black box is only a layer"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      The seed holds in practice. A lot of what looks like redaction is paint on
+      top of a file that still holds the original underneath. The documented
+      failure modes:
+    </p>
+    <ul>
+      <li>
+        <b>PDF black boxes as vector objects.</b> The rectangle is drawn on top
+        of the page; the text under it is still in the file, selectable,
+        searchable and copy-pasteable. Deleting the box recovers everything.
+      </li>
+      <li>
+        <b>PDF layers and incremental saves.</b> Redaction added as a separate
+        layer can be hidden in a viewer. Incremental saves append new revisions
+        without deleting old content, so earlier revisions of the page,
+        unredacted, stay in the file.
+      </li>
+      <li>
+        <b>Embedded thumbnails and previews.</b> The classic image leak. EXIF
+        thumbnails inside a JPEG and PDF page previews often still show the
+        original after the visible content was covered.
+      </li>
+      <li>
+        <b>Metadata remnants.</b> EXIF, XMP, ICC profiles and comment fields
+        carry camera, location, author and editing history; and bytes appended
+        after the image's end-of-data marker ride along invisibly.
+      </li>
+      <li>
+        <b>Reversible cover-ups.</b> Semi-transparent overlays, low-opacity pens
+        and mild darkening can be reversed with contrast or channel math. An
+        alpha channel that is not uniform can carry the old image in its
+        transparency values.
+      </li>
+      <li>
+        <b>Trailing original bytes.</b> The aCropalypse bug (CVE-2023-21036,
+        2023): Google Pixel's Markup tool saved edited screenshots with the
+        original file's data still appended, so cropped or redacted regions were
+        recoverable from the published file. Write-ups:
+        <a
+          href="https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html"
+          >David Buchanan</a
+        >,
+        <a
+          href="https://www.bleepingcomputer.com/news/security/google-pixel-flaw-allowed-recovery-of-redacted-cropped-images/"
+          >BleepingComputer</a
+        >.
+      </li>
+    </ul>
+
+    <h2 id="checklist">
+      5. How to actually check an image<button
+        type="button"
+        class="permalink"
+        data-section="checklist"
+        aria-label="Copy link to the checklist"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      A description of how a redaction pipeline works, however convincing, tells
+      you what to look for, never whether a given image is clean. To check an
+      image you need the output file itself, and you inspect:
+    </p>
+    <ul>
+      <li>
+        <b>Embedded thumbnail or preview image.</b> EXIF thumbnails and PDF page
+        previews often still show the original.
+      </li>
+      <li>
+        <b>Metadata remnants.</b> EXIF, XMP, ICC profiles, comments, plus
+        anything after the image's end-of-data marker.
+      </li>
+      <li>
+        <b>Real pixel destruction.</b> Redacted regions should be uniform new
+        pixels, not semi-transparent overlays or a high-contrast-reversible
+        darkening. The alpha channel should be present and uniform, not carrying
+        the old image.
+      </li>
+      <li>
+        <b>Container tricks.</b> PDF objects stacked as layers, incremental
+        saves keeping old revisions, ZIP or appended payloads hiding the
+        original bytes.
+      </li>
+    </ul>
+    <p>
+      The mechanism description tells you what to look for; the file tells you
+      whether it happened. A description alone can never prove a specific image
+      is clean. The safe pattern is destructive and boring: opaque new pixels,
+      flatten, re-encode the whole file fresh. For PDFs, true redaction removes
+      the underlying text and objects, not just their visibility, and the file
+      is saved without its earlier revisions.
+    </p>
+
+    <h2 id="alternatives">
+      6. Alternatives<button
+        type="button"
+        class="permalink"
+        data-section="alternatives"
+        aria-label="Copy link to alternatives"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      None of these were tested; they are listed for comparison because you
+      asked for alternatives. Image Redactor's distinct combination is
+      destructive solid masks plus metadata-free re-encode plus the browser
+      extension that sits in the sharing flow itself.
+    </p>
+    <table>
+      <tr>
+        <th>Tool</th>
+        <th>What it does</th>
+        <th>What it does not do</th>
+      </tr>
+      <tr>
+        <td>
+          <a href="https://exifcleaner.com/">ExifCleaner</a> (desktop, open
+          source)
+        </td>
+        <td>Strips metadata from images and other files by drag and drop.</td>
+        <td>No visual redaction; the picture content stays fully readable.</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="https://github.com/jvoisin/mat2">mat2</a> (command line, open
+          source)
+        </td>
+        <td>Metadata removal for many file types, scriptable.</td>
+        <td>No visual redaction; no graphical flow for quick screenshots.</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="https://blackhighlighter.app/">Black Highlighter</a>
+          (iOS and Mac, paid)
+        </td>
+        <td>
+          Destructive text redaction on device, with automatic detection of
+          words to hide.
+        </td>
+        <td>Apple platforms only; no browser extension in the sharing flow.</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="https://guardianproject.info/apps/org.witness.sscphase1/"
+            >ObscuraCam</a
+          >
+          (Android, open source)
+        </td>
+        <td>Detects faces and pixelates or masks them in photos and video.</td>
+        <td>Face-focused; not a general text or detail redactor.</td>
+      </tr>
+      <tr>
+        <td>Built-in markup tools (phone and desktop)</td>
+        <td>Draw over areas before sharing, always at hand.</td>
+        <td>
+          Behavior varies: some editors flatten on save, some keep the original
+          underneath, and partial-opacity pens can be see-through. Nothing to
+          verify with unless you check the saved file yourself.
+        </td>
+      </tr>
+    </table>
+
+    <h2 id="denyut-daya">
+      7. What it could mean for Denyut and Daya<button
+        type="button"
+        class="permalink"
+        data-section="denyut-daya"
+        aria-label="Copy link to Denyut and Daya"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      You asked for it on both roadmaps; both entries are now in the repo
+      READMEs as ideas, nothing built:
+    </p>
+    <ul>
+      <li>
+        <b>Denyut</b>: a local redaction pass before the bot forwards an image
+        to a cloud model or stores it, so sensitive regions never leave the
+        machine unmasked. The solid-mask plus re-encode pattern is the reusable
+        idea; OCR-assisted detection is optional.
+      </li>
+      <li>
+        <b>Daya</b>: image redaction as a recipe domain, so a generated page
+        that handles an image (upload, annotate, share) can offer masking as a
+        first-class step with the same flattened-PNG guarantee.
+      </li>
+    </ul>
+
+    <footer>
+      <p
+        style="
+          font-family:
+            ui-monospace, SFMono-Regular, Menlo, Consolas, monospace, sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
