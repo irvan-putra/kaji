@@ -1,14 +1,10 @@
 # Fork or keep: our repos vs open source
 
-_73 public repos checked on 21 Nov 2026. Inventory coverage is split below into named candidate
-comparisons, code-inspected experiments, existing forks, content and unexamined legacy repos.
-Candidate licenses and maintenance signals were checked that day. Nothing was changed, forked or
-adopted._
+_73 public repos checked on 21 Nov 2026. Inventory coverage is split below into named candidate comparisons, code-inspected experiments, existing forks, content and unexamined legacy repos. Candidate licenses and maintenance signals were checked that day. Nothing was changed, forked or adopted._
 
 ![Illustration: one branch merging into a shared river, another continuing on its own path](assets/illustrations/fork-or-keep-hero.png)
 
-_Generated concept illustration of reuse and independent development, not a product screenshot or
-integration proof._
+_Generated concept illustration of reuse and independent development, not a product screenshot or integration proof._
 
 ## Strongest candidates, evaluate first
 
@@ -62,67 +58,56 @@ integration proof._
 
 ## Already forks or previously decided
 
-unggun is the Obtainium fork, bayang is a fork with an upstream PR open, senyap is the chatmail/core
-fork carrying our fix. saku's KeePass-ecosystem direction is recorded above.
+unggun is the Obtainium fork, bayang is a fork with an upstream PR open, senyap is the chatmail/core fork carrying our fix. saku's KeePass-ecosystem direction is recorded above.
 
 ## Content, research and idea repos (19)
 
-kunjung, suaka, pustaka, kaji, kaca, gotong, mimpi, anyam, jejak, naga, kaidah, irvan, tapak,
-tangkai, onda, aiq, paper2repo, sapi, pythonid-10-2026. These are notes, demos, proposals and
-presentation pages rather than reusable wheels, so no upstream comparison applies to them.
+kunjung, suaka, pustaka, kaji, kaca, gotong, mimpi, anyam, jejak, naga, kaidah, irvan, tapak, tangkai, onda, aiq, paper2repo, sapi, pythonid-10-2026. These are notes, demos, proposals and presentation pages rather than reusable wheels, so no upstream comparison applies to them.
 
 ## Legacy forks and pre-2026 sites (7, not examined)
 
-monoton, PL101ProjectTemplate, adaptek, haskell-intro, vnproject.id, irvan-putra,
-irvan-putra.github.io. Old forks and sites, left as they are; no archiving suggested.
+monoton, PL101ProjectTemplate, adaptek, haskell-intro, vnproject.id, irvan-putra, irvan-putra.github.io. Old forks and sites, left as they are; no archiving suggested.
 
 ## Read me first
 
-Maintenance is judged from each project's latest release and last commit as observed on 21 Nov 2026;
-a recent release is not a security audit, and no candidate here has had a proof-of-concept
-integration. Lingonaut's source availability is unverified. License notes compare identifiers and
-documented clauses only; they are not legal advice, and no license changes are authorized. "Nothing
-covers it" claims are bounded to the candidates named beside each repo. For picu, kembang and tayang
-the purposes are reconstructed from reading their code (single-day experiments without docs) and are
-labeled as such.
+Maintenance is judged from each project's latest release and last commit as observed on 21 Nov 2026; a recent release is not a security audit, and no candidate here has had a proof-of-concept integration. Lingonaut's source availability is unverified. License notes compare identifiers and documented clauses only; they are not legal advice, and no license changes are authorized. "Nothing covers it" claims are bounded to the candidates named beside each repo. For picu, kembang and tayang the purposes are reconstructed from reading their code (single-day experiments without docs) and are labeled as such.
 
 ## Sources
 
-- Live repo inventory: https://api.github.com/users/irvan-putra/repos
-- https://github.com/gitleaks/gitleaks
-- https://github.com/trufflesecurity/trufflehog
-- https://github.com/Wilm0r/giggity
-- https://github.com/observablehq/framework
-- https://github.com/idyll-lang/idyll
-- https://github.com/deltachat/deltachat-android
-- https://py.delta.chat/
-- https://github.com/tasks/tasks
-- https://github.com/ActivityWatch/activitywatch
-- https://github.com/monicahq/monica
-- https://github.com/FossifyOrg/Clock
-- https://github.com/schildbach/public-transport-enabler
-- https://github.com/grote/Transportr
-- https://github.com/seedvault-app/seedvault
-- https://github.com/crater-invoice-inc/crater
-- https://invoiceninja.github.io/docs/legal/license
-- https://github.com/likec4/likec4
-- https://github.com/mido/mido
-- https://github.com/iSoron/uhabits
-- https://github.com/NoneBaiano/OpenRecorder
-- https://github.com/deltachat-bot/deltabot
-- https://github.com/TeamAmaze/AmazeFileUtilities
-- https://github.com/todogroup/repolinter
-- https://github.com/maks/MGit
-- https://github.com/simonw/llm
-- https://docs.openhands.dev/openhands/usage/run-openhands/github-action
-- https://github.com/danielmiessler/Fabric
-- https://github.com/SYSTRAN/faster-whisper
-- https://github.com/ggml-org/whisper.cpp
-- https://github.com/mimseyedi/pysentation
-- https://github.com/irvan-putra/picu/blob/main/roadmap_generator.py
-- https://github.com/irvan-putra/kembang/blob/main/.github/workflows/issue-to-pr.yml
-- https://github.com/irvan-putra/tayang/blob/main/background_listening.py
-- https://github.com/irvan-putra/tumbuh/blob/main/android/README.md
+- Live repo inventory: <https://api.github.com/users/irvan-putra/repos>
+- <https://github.com/gitleaks/gitleaks>
+- <https://github.com/trufflesecurity/trufflehog>
+- <https://github.com/Wilm0r/giggity>
+- <https://github.com/observablehq/framework>
+- <https://github.com/idyll-lang/idyll>
+- <https://github.com/deltachat/deltachat-android>
+- <https://py.delta.chat/>
+- <https://github.com/tasks/tasks>
+- <https://github.com/ActivityWatch/activitywatch>
+- <https://github.com/monicahq/monica>
+- <https://github.com/FossifyOrg/Clock>
+- <https://github.com/schildbach/public-transport-enabler>
+- <https://github.com/grote/Transportr>
+- <https://github.com/seedvault-app/seedvault>
+- <https://github.com/crater-invoice-inc/crater>
+- <https://invoiceninja.github.io/docs/legal/license>
+- <https://github.com/likec4/likec4>
+- <https://github.com/mido/mido>
+- <https://github.com/iSoron/uhabits>
+- <https://github.com/NoneBaiano/OpenRecorder>
+- <https://github.com/deltachat-bot/deltabot>
+- <https://github.com/TeamAmaze/AmazeFileUtilities>
+- <https://github.com/todogroup/repolinter>
+- <https://github.com/maks/MGit>
+- <https://github.com/simonw/llm>
+- <https://docs.openhands.dev/openhands/usage/run-openhands/github-action>
+- <https://github.com/danielmiessler/Fabric>
+- <https://github.com/SYSTRAN/faster-whisper>
+- <https://github.com/ggml-org/whisper.cpp>
+- <https://github.com/mimseyedi/pysentation>
+- <https://github.com/irvan-putra/picu/blob/main/roadmap_generator.py>
+- <https://github.com/irvan-putra/kembang/blob/main/.github/workflows/issue-to-pr.yml>
+- <https://github.com/irvan-putra/tayang/blob/main/background_listening.py>
+- <https://github.com/irvan-putra/tumbuh/blob/main/android/README.md>
 
-_Checked 21 Nov 2026 against each project's GitHub repo, README and releases, plus our repos' public
-READMEs and code. No repo, file or setting was changed; every "your call" item waits for the owner._
+_Checked 21 Nov 2026 against each project's GitHub repo, README and releases, plus our repos' public READMEs and code. No repo, file or setting was changed; every "your call" item waits for the owner._

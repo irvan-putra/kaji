@@ -1,14 +1,10 @@
 # Power Bank Rental Locations
 
-Markdown copy of https://vanipy.com/kaji/power-bank-rental-locations/ . Built with AI assistance
-(Instinct and others). Not everything has been reviewed by Irvan.
+Markdown copy of <https://vanipy.com/kaji/power-bank-rental-locations/> . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
 
 Kaji / Reference · 4 Dec 2026
 
-The places listed as nearby power bank rental spots in the Kilat Power "Nearby stores" screen
-(shandiankeji.com), copied from five phone screenshots taken on 4 Dec 2026. 24 places, all in
-Jakarta. Names, hours and addresses are as displayed; addresses cut off by the app stay cut.
-Distances and borrowable/refundable counts are left out on purpose. Not a survey, nothing visited.
+The places listed as nearby power bank rental spots in the Kilat Power "Nearby stores" screen (shandiankeji.com), copied from five phone screenshots taken on 4 Dec 2026. 24 places, all in Jakarta. Names, hours and addresses are as displayed; addresses cut off by the app stay cut. Distances and borrowable/refundable counts are left out on purpose. Not a survey, nothing visited.
 
 ## The 24 places
 
@@ -49,19 +45,9 @@ Distances and borrowable/refundable counts are left out on purpose. Not a survey
 
 ## ReCharge in Jogja: 19 entries (a different brand)
 
-This is not Kilat Power. From four screenshots of the ReCharge app's "Sewa & Pengembalian" list
-searched "Jogja", sent by Irvan on 4 Dec 2026. Name, hours and address as shown; cut-off text left
-cut; power bank counts left out. Same names appear as several entries (kept apart by list position);
-the list may continue past the last screenshot.
+This is not Kilat Power. From four screenshots of the ReCharge app's "Sewa & Pengembalian" list searched "Jogja", sent by Irvan on 4 Dec 2026. Name, hours and address as shown; cut-off text left cut; power bank counts left out. Same names appear as several entries (kept apart by list position); the list may continue past the last screenshot.
 
-**Near the PyJogja venue (highlighted rows 11, 14, 18):** the 10 Tahun PyJogja Conference on Sat 5
-Dec 2026 is at Garuda Spark Innovation Hub, Gedung Transformasi Digital, Jl. Magelang No.6, Kutu
-Patran, Sinduadi, Mlati, Sleman (https://luma.com/zxru86nc). Jogja City Mall is at Jl. Magelang KM 6
-No. 18, Kutu Patran, Sinduadi, Mlati (https://www.jogjacitymall.com/contact-us): same road, same
-village. Inference: probably the closest ReCharge place in this list, distance not measured. Rows 11
-and 18 are cut off after the village, so the match is by street and number only. Row 14 is cut off
-before the number, so it is a likely match, not a sure one. Directions from the venue to the mall:
-https://www.google.com/maps/dir/?api=1&origin=Garuda+Spark+Innovation+Hub+Yogyakarta&destination=Jogja+City+Mall+Yogyakarta
+**Near the PyJogja venue (highlighted rows 11, 14, 18):** the 10 Tahun PyJogja Conference on Sat 5 Dec 2026 is at Garuda Spark Innovation Hub, Gedung Transformasi Digital, Jl. Magelang No.6, Kutu Patran, Sinduadi, Mlati, Sleman (<https://luma.com/zxru86nc>). Jogja City Mall is at Jl. Magelang KM 6 No. 18, Kutu Patran, Sinduadi, Mlati (<https://www.jogjacitymall.com/contact-us>): same road, same village. Inference: probably the closest ReCharge place in this list, distance not measured. Rows 11 and 18 are cut off after the village, so the match is by street and number only. Row 14 is cut off before the number, so it is a likely match, not a sure one. Directions from the venue to the mall: <https://www.google.com/maps/dir/?api=1&origin=Garuda+Spark+Innovation+Hub+Yogyakarta&destination=Jogja+City+Mall+Yogyakarta>
 
 | #   | Place                     | Hours       | Address as shown (cut off by the app)            | Note                                                                                          |
 | --- | ------------------------- | ----------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
@@ -87,12 +73,7 @@ https://www.google.com/maps/dir/?api=1&origin=Garuda+Spark+Innovation+Hub+Yogyak
 
 ## Is anything in Jogja?
 
-Kilat Power: not found. ReCharge (a different brand): yes, see above. On 4 Dec 2026 a web search for
-Kilat Power with Jogja, Yogyakarta or Sleman found no location, tenant page or news. Public pages
-show Greater Jakarta only: jobs in Jakarta, Tangerang and PIK 2, a tenant page at Teraskota BSD
-(https://mallteraskota.com/tenants/kilatpower) and a page at Antasari Place
-(https://antasariplace.com/retails/powerbank-kilat/). Unverified: no results is not proof; the app
-could show Jogja places with the phone's location there, which was not tested.
+Kilat Power: not found. ReCharge (a different brand): yes, see above. On 4 Dec 2026 a web search for Kilat Power with Jogja, Yogyakarta or Sleman found no location, tenant page or news. Public pages show Greater Jakarta only: jobs in Jakarta, Tangerang and PIK 2, a tenant page at Teraskota BSD (<https://mallteraskota.com/tenants/kilatpower>) and a page at Antasari Place (<https://antasariplace.com/retails/powerbank-kilat/>). Unverified: no results is not proof; the app could show Jogja places with the phone's location there, which was not tested.
 
 ## Source
 

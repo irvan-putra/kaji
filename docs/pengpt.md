@@ -2,11 +2,7 @@
 
 Checked 25 November 2026. Summarized from the blog post only; the companion paper was not re-read.
 
-PenGPT is a November 2026 project by Sam Greydanus: small transformers that write and sketch from
-text. A 6M-parameter model writes print and cursive and picks up the handwriting of someone it has
-never seen from a few of their words; a 54M-parameter model draws from a typed prompt. Greydanus
-frames the effort as 80% data, 15% speed and 5% architecture, his first project that follows Rich
-Sutton's Bitter Lesson.
+PenGPT is a November 2026 project by Sam Greydanus: small transformers that write and sketch from text. A 6M-parameter model writes print and cursive and picks up the handwriting of someone it has never seen from a few of their words; a 54M-parameter model draws from a typed prompt. Greydanus frames the effort as 80% data, 15% speed and 5% architecture, his first project that follows Rich Sutton's Bitter Lesson.
 
 | Piece                  | What it is                                                                                                                                                          |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -18,9 +14,7 @@ Sutton's Bitter Lesson.
 ## The data
 
 - Handwriting: 495,590 words by 1,255 writers, mostly two research collections plus old letters and
-  diaries from public archives. A vision-language model finds legible pages and transcribes them,
-  the pages get cut into words, InkSight traces each word back into strokes, and checks throw out
-  bad traces; a third to a half survive.
+  diaries from public archives. A vision-language model finds legible pages and transcribes them, the pages get cut into words, InkSight traces each word back into strokes, and checks throw out bad traces; a third to a half survive.
 - Drawings: 477,670 sketches from ten public datasets; the best 0.5% of Quick, Draw!'s 50 million
   were kept.
 - The datasets are not released; the paper's appendix explains how to build them.
@@ -69,29 +63,16 @@ Sutton's Bitter Lesson.
 
 ## Why this note exists (our take, not the author's)
 
-The project is a clean data point for small, task-specific models: the wins came from data volume,
-cleaning and augmentation rather than architecture. The ablation table doubles as a checklist for
-stroke- or sequence-modeling work: check data scale, augmentation and context length before touching
-the architecture.
+The project is a clean data point for small, task-specific models: the wins came from data volume, cleaning and augmentation rather than architecture. The ablation table doubles as a checklist for stroke- or sequence-modeling work: check data scale, augmentation and context length before touching the architecture.
 
 ## Scope
 
-The post's images are the author's and are linked, not copied. The author notes some sample figures
-were picked by eye from the best third of samples and includes an unpicked figure as the honest
-version. No code was run; the datasets are not released.
+The post's images are the author's and are linked, not copied. The author notes some sample figures were picked by eye from the best third of samples and includes an unpicked figure as the honest version. No code was run; the datasets are not released.
 
 ## Sources
 
-- https://greydanus.github.io/2026/11/12/pengpt/
+- <https://greydanus.github.io/2026/11/12/pengpt/>
 
 ## In-browser demo
 
-https://vanipy.com/kaji/pengpt/demo/ hosts the author's browser demo: the 41.7 KB app file copied
-unmodified (plus an attribution comment; Apache-2.0) and a byte-identical copy of pengpt.npz
-(81,528,834 bytes, sha256 d678fc79c86344f17cfa1419e3ec76ee151dfd7f153026188ec445d101bfd288). The npz
-is committed in the repo (under GitHub's 100 MB file limit) because GitHub release assets send no
-CORS headers, so a browser page cannot fetch them cross-origin; the kaji release
-pengpt-demo-2026-11-25 keeps a second mirror. The demo loads the file with HTTP range requests, so
-handwriting pulls only about 6 MB and drawing pulls the rest on demand. The start card states the
-sizes before any download. The author's README describes the weights as open; no separate weights
-license file ships with the project.
+<https://vanipy.com/kaji/pengpt/demo/> hosts the author's browser demo: the 41.7 KB app file copied unmodified (plus an attribution comment; Apache-2.0) and a byte-identical copy of pengpt.npz (81,528,834 bytes, sha256 d678fc79c86344f17cfa1419e3ec76ee151dfd7f153026188ec445d101bfd288). The npz is committed in the repo (under GitHub's 100 MB file limit) because GitHub release assets send no CORS headers, so a browser page cannot fetch them cross-origin; the kaji release pengpt-demo-2026-11-25 keeps a second mirror. The demo loads the file with HTTP range requests, so handwriting pulls only about 6 MB and drawing pulls the rest on demand. The start card states the sizes before any download. The author's README describes the weights as open; no separate weights license file ships with the project.

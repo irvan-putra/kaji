@@ -1,26 +1,17 @@
 # A MikroTik topology scanner in a chat: the discussion, and the tools people already use
 
-Markdown copy of https://vanipy.com/kaji/mikrotik-topology/ . Built with AI assistance (Instinct and
-others). Not everything has been reviewed by Irvan.
+Markdown copy of <https://vanipy.com/kaji/mikrotik-topology/> . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
 
 Kaji / Research · 2 Dec 2026
 
-A discussion in the public buildclub.ai Jakarta group, on 2 Dec 2026, began with someone sharing a
-tool that scans a MikroTik network and draws its topology. The chat then moved to whether to trust
-it and which tools people already use. This note cleans the discussion up, translates it from
-Indonesian, and removes all names.
+A discussion in the public buildclub.ai Jakarta group, on 2 Dec 2026, began with someone sharing a tool that scans a MikroTik network and draws its topology. The chat then moved to whether to trust it and which tools people already use. This note cleans the discussion up, translates it from Indonesian, and removes all names.
 
-**Proven vs not.** This is a record of a chat plus a light check of public pages, not a review of
-the tool. Nothing was installed or run, and the tool's own page was not opened. The chat is
-paraphrased and translated, with no names and no quotes of individual people. Our own comments are
-marked as ours. Open items are under "Unverified".
+**Proven vs not.** This is a record of a chat plus a light check of public pages, not a review of the tool. Nothing was installed or run, and the tool's own page was not opened. The chat is paraphrased and translated, with no names and no quotes of individual people. Our own comments are marked as ours. Open items are under "Unverified".
 
 ## How the discussion started
 
 - **The post.** A participant shared a tool, [MikroTik Realtime Topology](https://mitop.nwl.my.id/),
-  for people who still draw MikroTik network topologies by hand. As described in the post, one click
-  scans the ISP link, MikroTik routers, switches, access points, PCs, printers, phones, tablets and
-  smart TVs, shows ping status, and exports to a .drawio file.
+  for people who still draw MikroTik network topologies by hand. As described in the post, one click scans the ISP link, MikroTik routers, switches, access points, PCs, printers, phones, tablets and smart TVs, shows ping status, and exports to a .drawio file.
 - **The ask.** The poster offered it to anyone on a network team who might want to use it.
 - **Why it exists.** Later in the thread the poster said it started because their boss pushed them
   to produce topology diagrams for many sites, and that turned into the idea of a portable app.
@@ -32,16 +23,13 @@ marked as ours. Open items are under "Unverified".
 - **The hesitation.** Irvan said he is curious but would not dare to run it, mainly because it is
   not open source.
 - **A second participant's test.** They tried it in an isolated environment with antivirus and
-  anti-malware running, and saw no warnings so far. Their MikroTik access for the test was
-  read-only.
+  anti-malware running, and saw no warnings so far. Their MikroTik access for the test was read-only.
 - **A joke.** Irvan said it would be cool, like a hacker movie or Iron Man, if diagrams appeared
   automatically and attacks showed up on them.
 
 ## The tools people already use
 
-Two participants named what they use or used for the same job. The first column is what the group
-said; the third is what we found on public pages on 2 Dec 2026. Only the pages named in Sources were
-read, and only as far as the excerpts we saw.
+Two participants named what they use or used for the same job. The first column is what the group said; the third is what we found on public pages on 2 Dec 2026. Only the pages named in Sources were read, and only as far as the excerpts we saw.
 
 | Tool                                                                                                                             | What the group said                                                   | What public sources say                                                                                                                                                                            |
 | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -52,17 +40,12 @@ read, and only as far as the excerpts we saw.
 
 ## The trust question
 
-The thread turned on one point: how much do you trust a closed-source scanner that logs into your
-network gear?
+The thread turned on one point: how much do you trust a closed-source scanner that logs into your network gear?
 
 - **The group's two answers.** Irvan: he would not run it himself, mainly because it is closed
-  source. The second participant: run it isolated, with security software on and a read-only
-  account. Both are reasonable, and they cover different risks.
+  source. The second participant: run it isolated, with security software on and a read-only account. Both are reasonable, and they cover different risks.
 - **Our reading (ours, not the group's).** A read-only MikroTik account limits what the tool can
-  change on the router, but not what it can read, such as device lists and configuration. An
-  isolated test with no antivirus warnings is a weak signal, because security software does not flag
-  every unwanted behavior. Open source would let someone read what it does with the credentials; it
-  would not by itself prove the build you run matches the source.
+  change on the router, but not what it can read, such as device lists and configuration. An isolated test with no antivirus warnings is a weak signal, because security software does not flag every unwanted behavior. Open source would let someone read what it does with the credentials; it would not by itself prove the build you run matches the source.
 
 ## Unverified
 
@@ -72,9 +55,7 @@ network gear?
 - **Tool comparisons.** The remarks that The Dude is not realtime, that Cacti is more responsive,
   and that Spiceworks left the free tier for the cloud are the participants' views.
 - **Names.** People are not named, the poster is not named, and no individual is quoted. The tool is
-  named and linked to the page the poster shared, because it is the subject; the poster can be found
-  from it. The link is to the poster's own page, which we did not open. Irvan's own lines are marked
-  as his.
+  named and linked to the page the poster shared, because it is the subject; the poster can be found from it. The link is to the poster's own page, which we did not open. Irvan's own lines are marked as his.
 
 ## Sources
 

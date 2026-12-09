@@ -1,20 +1,10 @@
 # Indomie Mi Goreng: the customizable recipe box (Tangle edition)
 
-This is the main interactive Indomie page, published at `/kaji/indomie/`. It keeps the card's
-left-to-right parallel cooking threads and merged cells, while Tangle (Bret Victor, MIT license;
-vendored libraries retain their headers) lets you retune portions, water, spice, eggs and sosis. The
-markup and page stylesheet live one directory up as `../index.html` and `../style.css`; the vendored
-Tangle libraries remain here under `lib/`. On narrow screens, swipe horizontally through the table
-to follow the threads.
+This is the main interactive Indomie page, published at `/kaji/indomie/`. It keeps the card's left-to-right parallel cooking threads and merged cells, while Tangle (Bret Victor, MIT license; vendored libraries retain their headers) lets you retune portions, water, spice, eggs and sosis. The markup and page stylesheet live one directory up as `../index.html` and `../style.css`; the vendored Tangle libraries remain here under `lib/`. On narrow screens, swipe horizontally through the table to follow the threads.
 
-A second, separate version is the engineering spec in `../instinct/` (published at
-`/kaji/indomie/instinct/`). The static tabular recipe card remains at
-`../images/indomie-recipe-box-v2.jpg`. These recipes have different water, draining, and spice
-defaults; keep them labeled as separate versions.
+A second, separate version is the engineering spec in `../instinct/` (published at `/kaji/indomie/instinct/`). The static tabular recipe card remains at `../images/indomie-recipe-box-v2.jpg`. These recipes have different water, draining, and spice defaults; keep them labeled as separate versions.
 
-Every blue number on the page is draggable, and the blue on/off flags are clickable. Changing them
-rewrites the whole card: noodle grams, total water, chili fractions, side threads, runtime,
-warnings, and serving count.
+Every blue number on the page is draggable, and the blue on/off flags are clickable. Changing them rewrites the whole card: noodle grams, total water, chili fractions, side threads, runtime, warnings, and serving count.
 
 Variables:
 
@@ -25,8 +15,7 @@ Variables:
 - `withEgg` / `eggs` (1-3), `withSosis` / `sosis` (1-3): side threads
 - `keepTbsp` (0-3): boil water kept for the paste
 
-The 3:00 boil never scales with packs. Past four packs the page quotes the reviewer-attention
-warning from the engineering spec.
+The 3:00 boil never scales with packs. Past four packs the page quotes the reviewer-attention warning from the engineering spec.
 
 ## Files
 
