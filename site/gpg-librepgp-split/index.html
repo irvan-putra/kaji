@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The OpenPGP split: GnuPG, LibrePGP and the distro boycott</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2.3rem/1.1 Georgia,
+          serif;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-top: 2rem;
+      }
+      a {
+        color: #176b60;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        padding: 12px 18px;
+        background: #fff8e8;
+        margin: 16px 0;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      td,
+      th {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef2ec;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+        table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 9 Dec 2026</nav>
+    <p class="tag">RESEARCH NOTE</p>
+    <h1>The OpenPGP split: GnuPG, LibrePGP and the distro boycott</h1>
+    <p>
+      Started from a post you were reading:
+      <a href="https://max.pm/posts/gpg-sq-compat/">Max Grossmann's guide</a> to putting a GnuPG
+      post-quantum subkey and an RFC 9980 post-quantum subkey on one OpenPGP certificate. Two claims
+      in it needed unpacking: that major Linux distributions are "boycotting" new GnuPG versions,
+      and that GnuPG broke from the OpenPGP standard in 2023 with its own LibrePGP specification.
+      Both claims hold up, with texture worth knowing. This page is the unpack.
+    </p>
+    <div class="note">
+      <b>Proven vs not.</b> Everything below comes from three sources read in full on 9 Dec 2026:
+      the max.pm post and two LWN articles it links (<a href="https://lwn.net/Articles/953797/"
+        >"A schism in the OpenPGP world", 6 Dec 2023</a
+      >
+      and <a href="https://lwn.net/Articles/1055053/">"Fedora and GPG 2.5", 26 Jan 2026</a>). Quotes
+      are attributed to their speakers. Words like "boycott" and "scandalous" are the post author's
+      framing, marked as such. Items we could not confirm from these sources are under "Unverified".
+    </div>
+
+    <h2 id="timeline">
+      1. The thirty-second timeline<button
+        class="permalink"
+        data-section="timeline"
+        aria-label="Copy link to timeline"
+      >
+        #
+      </button>
+    </h2>
+    <table>
+      <tr>
+        <th>When</th>
+        <th>What happened</th>
+      </tr>
+      <tr>
+        <td>1991 / 1997</td>
+        <td>PGP released; the IETF turns it into the OpenPGP standard (later RFC 4880).</td>
+      </tr>
+      <tr>
+        <td>2015 to 2021</td>
+        <td>
+          Work on an RFC 4880 update drags on. The working group closes in 2017, reopens in 2020,
+          then drops Werner Koch's incremental "4880bis" draft in favour of a bigger
+          "crypto-refresh". GnuPG and RNP (Thunderbird's library) had already shipped code for the
+          4880bis "v5" format.
+        </td>
+      </tr>
+      <tr>
+        <td>29 Nov 2023</td>
+        <td>
+          Koch announces LibrePGP on a new mailing list, adopting 4880bis as LibrePGP 0.8.2 and
+          calling the IETF changes "harmful for the existing deployment of OpenPGP software".
+        </td>
+      </tr>
+      <tr>
+        <td>2024</td>
+        <td>
+          The IETF crypto-refresh becomes RFC 9580, with a "v6" format (SHA-256 fingerprints)
+          instead of the v5 GnuPG had implemented.
+        </td>
+      </tr>
+      <tr>
+        <td>2025</td>
+        <td>
+          GnuPG's 2.5 series implements LibrePGP. In September 2025 Koch declares 2.5 fully
+          supported and production-ready; 2.4, the last OpenPGP-standard branch, is announced as
+          end-of-life in June 2026.
+        </td>
+      </tr>
+      <tr>
+        <td>Jan 2026</td>
+        <td>
+          Fedora confirms it is deliberately staying on GPG 2.4 plus the downstream FreePG patch set
+          rather than shipping 2.5 with LibrePGP. This is the "boycott".
+        </td>
+      </tr>
+    </table>
+
+    <h2 id="schism">
+      2. The 2023 schism, in one paragraph<button
+        class="permalink"
+        data-section="schism"
+        aria-label="Copy link to schism"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Both sides wanted to modernize a 2007-era standard; they split on how. Koch's camp (GnuPG and
+      RNP) wanted an incremental update that protected existing deployments, and had working v5 code
+      since 2018. The working group, with authors like Daniel Huigens of Proton (OpenPGP.js,
+      GopenPGP), chose larger changes, some not backward compatible, and renumbered the new format
+      v6 once it was clear GnuPG would not rework its v5 code. LWN's 2023 report captures the
+      interoperability worry from Thunderbird's Kai Engert: email encryption is already too
+      complicated, and his fallback was freezing Thunderbird at RFC 4880 until one specification
+      wins. The practical result: two living specs, IETF OpenPGP (RFC 9580) and LibrePGP, with the
+      most-installed tool on the LibrePGP side.
+    </p>
+
+    <h2 id="boycott">
+      3. The "boycott", precisely<button
+        class="permalink"
+        data-section="boycott"
+        aria-label="Copy link to boycott"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      "Boycott" is Grossmann's word (he calls it scandalous). What LWN documents is a deliberate
+      pin, and the reasoning is on the record. Fedora's GPG maintainer Jakub Jelen (Red Hat) kept
+      the package on the 2.4 branch on purpose, syncing fixes through
+      <a href="https://gitlab.com/freepg/gnupg">FreePG</a>, a patch set maintained for downstreams
+      like Debian and Fedora, without the LibrePGP format patch. His reason: LibrePGP "is not
+      compatible with anything else", and updating "would result in new users generating
+      incompatible LibrePGP keys, which I do not think is a good idea to do now for all Fedora
+      users." So the situation is: upstream says 2.5 is production-ready and 2.4 dies in June 2026;
+      major distros refuse to ship 2.5; and users who want current GnuPG compile it themselves,
+      exactly Grossmann's complaint. Communication made it worse: 2.5 was called a testing branch
+      "leading to a new stable version 2.6" as late as July 2025, then redeclared production-ready
+      in September, and the 2.4 end-of-life date appeared months late in a release announcement many
+      packagers missed.
+    </p>
+
+    <h2 id="sequoia">
+      4. Where Sequoia fits<button
+        class="permalink"
+        data-section="sequoia"
+        aria-label="Copy link to sequoia"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Sequoia is the from-scratch Rust implementation of the IETF standard (the
+      <code>sq</code> command), and it is why the distros can afford their pin. Red Hat is
+      standardizing on it: RHEL 10 dropped GnuPG's libgcrypt as a core crypto library and ships RPM
+      signing keys GnuPG cannot read, because they use post-quantum algorithms GnuPG does not
+      support. Jelen's line sums up the distro position: "We just want to stay on the 'standard'
+      side." Sequoia developer Neal Walfield describes two adoption paths: convince applications to
+      switch, or finish "Chameleon", a drop-in gpg replacement built on Sequoia, which he warns is
+      slow work because gpg's interface is complex with subtle interactions. Your takeaway from the
+      post, "use Sequoia", matches the direction the distributions and the IETF standard are both
+      heading.
+    </p>
+
+    <h2 id="pq">
+      5. The post-quantum twist that started all this<button
+        class="permalink"
+        data-section="pq"
+        aria-label="Copy link to pq"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      The split is not abstract anymore, because post-quantum encryption arrived into the middle of
+      it. The IETF side published RFC 9980: ML-KEM-768+X25519 (algorithm 35) is mandatory,
+      ML-KEM-1024+X448 (algorithm 36) is recommended, and only algorithm 35 got an exception to ride
+      on existing v4 keys (added in draft 08, 15 April 2025, to give a "pq-upgrade path without
+      rotating the primary key"). The LibrePGP side has its own encoding of the 1024 variant
+      (algorithm 8, a v5 subkey), which is what GnuPG's
+      <code>kyber1024_cv448</code> produces. The two encodings are mutually unreadable as intended
+      targets: each implementation ignores the other's packet. Grossmann's guide shows one
+      certificate can carry both, so GnuPG users and Sequoia users can each encrypt to him
+      post-quantum, but the certificate "straddles the two formats", which is the whole schism in
+      one key. One asymmetry worth noting: v4 fingerprints are 160-bit SHA-1 while v6 are 256-bit
+      SHA-256, yet the v4 migration exception covers only the weaker 768 parameter set, and
+      Grossmann found no published cryptographic reason for withholding it from the 1024 one.
+    </p>
+
+    <h2 id="unverified">
+      6. Unverified from these sources<button
+        class="permalink"
+        data-section="unverified"
+        aria-label="Copy link to unverified"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        Whether Debian has a stated policy beyond using the FreePG patch set (LWN names Debian as a
+        FreePG consumer; its own packaging stance was not quoted).
+      </li>
+      <li>
+        Whether any distribution has announced a firm plan for when GPG 2.4 reaches end of life in
+        June 2026 (Jelen: "I can not anticipate what it is going to be").
+      </li>
+      <li>
+        The current completion state of Sequoia's Chameleon drop-in replacement (described as work
+        in progress).
+      </li>
+      <li>
+        Thunderbird's final position; the 2023 freeze-at-4880 remark was a possibility Engert
+        raised, not a decision.
+      </li>
+    </ul>
+
+    <h2 id="sources">
+      7. Sources<button class="permalink" data-section="sources" aria-label="Copy link to sources">
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        <a href="https://max.pm/posts/gpg-sq-compat/"
+          >Max Grossmann: Combining GnuPG Kyber and RFC 9980 ML-KEM in one compatible OpenPGP
+          certificate</a
+        >, posted 5 Sep 2026, updated 12 Oct 2026.
+      </li>
+      <li>
+        <a href="https://lwn.net/Articles/953797/">LWN: A schism in the OpenPGP world</a>, Jake
+        Edge, 6 Dec 2023.
+      </li>
+      <li>
+        <a href="https://lwn.net/Articles/1055053/">LWN: Fedora and GPG 2.5</a>, Joe Brockmeier, 26
+        Jan 2026.
+      </li>
+      <li>
+        Background referenced by those three: RFC 9580 (OpenPGP, 2024), RFC 9980 (post-quantum
+        OpenPGP), the LibrePGP specification, and the
+        <a href="https://sequoia-pgp.org/">Sequoia project</a>.
+      </li>
+    </ul>
+
+    <footer>
+      <p>
+        Written from the three sources above on 9 Dec 2026. "Boycott" and "scandalous" are the post
+        author's framing; the distro maintainers' own words are quoted where they matter.
+      </p>
+    </footer>
+    <p
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url = location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
