@@ -101,19 +101,23 @@
     <p>
       You sent the
       <a href="https://github.com/relativty/relativty">relativty/relativty</a>
-      repo with "looks interesting, let's Kaji it", plus a conversation archive
-      comparing Apple Vision Pro, XREAL, Valve's Steam Frame and 3D-printed DIY
-      headsets. This page is the digest: what Relativty is, what building one
-      takes, and where a DIY build sits among the paths in that conversation.
+      repo with "looks interesting, let's Kaji it", plus a Gemini conversation
+      archive comparing Apple Vision Pro, XREAL, Valve's Steam Frame and
+      3D-printed DIY headsets, then asked for the archive unwrapped into this
+      page, the cost claim verified, and a cheapest-first investment ladder.
+      This is the full digest.
     </p>
     <div class="note">
-      <b>Proven vs not.</b> The GitHub repo (README and build guide) and
-      relativty.com were both read on 9 Dec 2026. Everything about the headset
-      itself, including the $200 price and the 2K-at-120FPS display claim, is
-      the project's own wording, attributed to it; nothing has been built or
-      bought. The commercial-headset numbers in section 4 come from the
-      conversation archive you sent and are reported as its claims, not
-      independently checked.
+      <b>Proven vs not.</b> Checked live today, 9 Dec 2026: the Relativty repo
+      (README and build guide), relativty.com, the 2018 Hackster build guide
+      with its component prices, Apple's M5 Vision Pro press release ($3,499),
+      The Verge on Steam Frame pricing (from $1,059), and XREAL's US shop ($649
+      for the One Pro, with $599 also shown on the same page). Everything about
+      building Relativty is the project's own wording, attributed to it; nothing
+      has been built or bought. The Gemini archive's remaining numbers (weights,
+      battery hours, field of view, the $3,699 Vision Pro figure) are reported
+      as its claims, not independently checked. Today's AliExpress street prices
+      are unverified.
     </div>
 
     <h2 id="what-it-is">
@@ -130,11 +134,12 @@
       Relativty is a fully open-source VR headset: hardware, software and
       firmware, GPL-3.0, designed to work with SteamVR. The repo tagline is "An
       open source VR headset with SteamVR supports for $200". Maxim Perumal
-      (Maxim xyz) and Gabriel Combe started it when they were 15, because they
-      could not afford a headset; the repo dates to December 2017 and has about
-      7,300 stars as of today. Its own headline claims: native 2K resolution at
-      120FPS, Arduino compatibility, and an experimental camera-based
-      body-tracking mode the site calls positional-scaling.
+      (Maxim xyz, earlier Maxime Coutt&eacute;) and Gabriel Combe started it
+      when they were 15, because they could not afford a headset; the repo dates
+      to December 2017 and has about 7,300 stars as of today. Its own headline
+      claims: native 2K resolution at 120FPS, Arduino compatibility, and an
+      experimental camera-based body-tracking mode the site calls
+      positional-scaling.
     </p>
     <blockquote>
       Relativty is NOT A CONSUMER PRODUCT. We made Relativty in my bedroom with
@@ -186,13 +191,6 @@
         required.
       </li>
     </ul>
-    <p>
-      On cost: the repo and site say $200. The older Hackster.io build guide
-      linked from the project's community says $100 in its title. Treat the
-      honest figure as "low hundreds, depending on the display you pick"; the
-      guide itself warns that small high-performance displays are the expensive,
-      delicate part.
-    </p>
 
     <h2 id="not">
       3. What it deliberately is not<button
@@ -224,89 +222,155 @@
       </li>
     </ul>
 
-    <h2 id="the-paths">
-      4. Where it sits among the paths you compared<button
+    <h2 id="app-problem">
+      4. The app problem the archive starts from<button
         type="button"
         class="permalink"
-        data-section="the-paths"
-        aria-label="Copy link to the paths compared"
+        data-section="app-problem"
+        aria-label="Copy link to the app problem"
       >
         #
       </button>
     </h2>
     <p>
-      The conversation archive compared four commercial and DIY routes to a
-      headset. Its framing, with Relativty placed in it:
+      The Gemini archive opens with a question: why doesn't Apple just make
+      every iPhone and iPad app work on Vision Pro? Its answer: Apple did.
+      visionOS runs over a million existing iPhone and iPad apps in a floating
+      2D window by default. When an app like Netflix, Spotify or YouTube was
+      missing at launch, it was because the developer deliberately clicked "opt
+      out" in App Store Connect. The archive gives four reasons Apple honors
+      that switch:
     </p>
-    <table>
-      <tbody>
-        <tr>
-          <th>Path</th>
-          <th>Idea</th>
-          <th>What you accept</th>
-        </tr>
-        <tr>
-          <td>Apple Vision Pro</td>
-          <td>Full spatial computer, runs iPad apps in 2D windows</td>
-          <td>
-            600 to 650g before the battery, about $3,699 in the archive's
-            telling, developers can opt their apps out
-          </td>
-        </tr>
-        <tr>
-          <td>XREAL One Pro</td>
-          <td>Companion display: your phone or laptop is the computer</td>
-          <td>
-            87g and $599, but a 57-degree field of view and 3DoF anchoring only
-          </td>
-        </tr>
-        <tr>
-          <td>Valve Steam Frame</td>
-          <td>Streaming-first open Linux headset for your Steam library</td>
-          <td>
-            About $1,059, 1 to 2 hours standalone battery, monochrome
-            passthrough unless you add a camera module
-          </td>
-        </tr>
-        <tr>
-          <td>Phone in a 3D-printed shell</td>
-          <td>Cardboard-style holder, PC streams over ALVR or VRidge</td>
-          <td>
-            Dirt cheap, but Wi-Fi latency, edge blur, 3DoF, no controllers
-          </td>
-        </tr>
-        <tr>
-          <td><b>Relativty (raw-panel DIY)</b></td>
-          <td>
-            Real display wired over HDMI/DisplayPort, Arduino IMU, custom
-            SteamVR driver
-          </td>
-          <td>
-            Low hundreds of dollars and weeks of soldering and calibrating; 3DoF
-            and no controllers unless you add HadesVR
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <ul>
+      <li>
+        <b>Broken hardware dependencies.</b> The compatibility layer translates
+        taps into eye-and-pinch gestures, but it cannot invent GPS, rear
+        cameras, LiDAR-driven features or background execution modes that iOS
+        apps assume; developers opt out rather than eat 1-star reviews.
+      </li>
+      <li>
+        <b>DRM and licensing.</b> Streaming contracts that cover "mobile phones
+        and tablets" may not cover a spatial headset, so running the app there
+        can violate the studio or label terms.
+      </li>
+      <li>
+        <b>Developer relationships.</b> Forcing apps onto new hardware against a
+        company's wishes risks pullouts and antitrust complaints.
+      </li>
+      <li>
+        <b>Experience standards.</b> iPad apps run in a flat fixed-aspect
+        window, and brands that care about polish would rather block the port
+        and point users to Safari until a native spatial version exists.
+      </li>
+    </ul>
+
+    <h2 id="weight-paradox">
+      5. The weight and cost paradox<button
+        type="button"
+        class="permalink"
+        data-section="weight-paradox"
+        aria-label="Copy link to the weight paradox"
+      >
+        #
+      </button>
+    </h2>
     <p>
-      The archive's verdict on the last row: a 3D-printed headset is a blast as
-      a weekend hardware project or for seated sim racing, while the Steam Frame
-      gives similar open tinkering without fighting optics and tracking drift.
+      The archive's reading of Vision Pro's hardware gaps: they are not
+      cost-cutting but the opposite. Aluminum, laminated glass, dual 4K
+      micro-OLED panels and the external EyeSight display maxed out the weight
+      and thermal budgets first, at 600 to 650 grams before the 353-gram battery
+      (archive figures). Whatever the exact grams, the verified price anchor is
+      Apple's own: $3,499 for the M5 model in Apple's October 2025 press
+      release. The archive's "$3,699 after a mid-2026 price bump" is its claim,
+      not confirmed by Apple's release. Its chain of consequences: every gram
+      multiplies neck strain, so rear cameras and cellular modems get cut; 23
+      million pixels plus an M-series chip leave no battery or thermal margin
+      for background mobile processes (2 to 2.5 hours, it says); Apple locks
+      developers out of raw camera feeds for privacy, so any iPad app expecting
+      direct camera access breaks; and the high price keeps the user base small,
+      so major developers opt out instead of engineering workarounds. A
+      catch-22.
     </p>
 
-    <h2 id="diy-limits">
-      5. What DIY still cannot fix<button
+    <h2 id="xreal-path">
+      6. XREAL: the companion-display answer<button
         type="button"
         class="permalink"
-        data-section="diy-limits"
-        aria-label="Copy link to DIY limits"
+        data-section="xreal-path"
+        aria-label="Copy link to the XREAL path"
       >
         #
       </button>
     </h2>
     <p>
-      Three things in the archive are nearly impossible to match at home, no
-      matter the budget of time:
+      The archive calls XREAL's route the smartest practical one right now:
+      don't put the computer on your face at all. The glasses are a
+      plug-and-play USB-C display with onboard spatial stabilization, so every
+      app your phone, laptop or Steam Deck already runs simply mirrors into
+      them. No app store friction, no opt-outs, transparent optics with zero
+      camera latency. The trade: a 57-degree field of view (a giant monitor, not
+      peripheral immersion), 1080p per eye, and 3DoF anchoring that pins the
+      screen in the air but not to your walls. Verified today: the One Pro lists
+      at $649 on XREAL's US shop, with a $599 figure also shown on the same
+      page; the archive's $599 matches the lower one. Its 87-gram weight is the
+      archive's number. For full spatial computing XREAL splits the line: Aura
+      pairs 95-gram glasses with a tethered compute puck (archive figures,
+      around $1,099 to $1,279).
+    </p>
+
+    <h2 id="steam-frame">
+      7. Steam Frame: streaming-first open Linux<button
+        type="button"
+        class="permalink"
+        data-section="steam-frame"
+        aria-label="Copy link to Steam Frame"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      The third path in the archive, and the closest to DIY in spirit. Verified
+      today: The Verge reports Steam Frame starts at $1,059 for 256GB, with a
+      1TB model at $1,299. The archive's description: SteamOS 3 on a Snapdragon
+      8 Gen 3, running x86 Windows games through Proton and FEX translation and
+      Android apps through Lepton, with a dedicated 6GHz Wi-Fi 6E dongle and
+      eye-tracked foveated streaming so your PC does the heavy graphics. Weight
+      split: 185-gram core module, about 440 grams with the rear battery strap
+      (archive figures). The deliberate cut: monochrome passthrough out of the
+      box, with a clip-on color camera sold separately.
+    </p>
+    <p>
+      Where it matters to this page: the archive stresses how open the Frame is.
+      Desktop Mode with pacman, Developer Mode with SSH and ADB, .apk
+      sideloading through the open-source Lepton container (tools like
+      Frameloader), Windows .exe sideloading via Proton, and no store permission
+      needed for any of it. And because it is modular, the archive says every
+      launch compromise already has a community fix: a clipped-on USB-C power
+      bank or third-party battery straps for the 1 to 2 hour standalone battery,
+      the Arcturus Vision Camera for color mixed reality, UmeFrame and
+      FrameHands for camera-based hand tracking, microSD instead of the 1TB
+      tier, and third-party comfort straps. All product and project names here
+      are the archive's; only the headline price is verified.
+    </p>
+
+    <h2 id="hard-limits">
+      8. The hard limits no DIY fixes<button
+        type="button"
+        class="permalink"
+        data-section="hard-limits"
+        aria-label="Copy link to hard limits"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Two lists from the archive, one for the Steam Frame's silicon and one for
+      home builds in general. On the Frame, baked in and unfixable: the dual
+      2160 x 2160 LCD panels (no OLED blacks, weaker small text than Vision
+      Pro's micro-OLED), a USB-C 2.0 port that cannot take a DisplayPort tether,
+      the Snapdragon 8 Gen 3 plus 16GB ceiling under x86 translation, a manual
+      60 to 70mm IPD range, and a front expansion port capped at 6W. On any
+      home-built headset, three things stay nearly impossible to match:
     </p>
     <ul>
       <li>
@@ -324,8 +388,227 @@
       </li>
     </ul>
 
+    <h2 id="diy-routes">
+      9. The DIY-plus-Steam routes, compared<button
+        type="button"
+        class="permalink"
+        data-section="diy-routes"
+        aria-label="Copy link to DIY routes"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      The archive's map of every route it discussed, with prices checked today
+      where a live source exists:
+    </p>
+    <table>
+      <tbody>
+        <tr>
+          <th>Route</th>
+          <th>Idea</th>
+          <th>Price status today</th>
+        </tr>
+        <tr>
+          <td>Phone in a 3D-printed shell</td>
+          <td>Cardboard-style holder, PC streams over ALVR, VRidge or iVRy</td>
+          <td>
+            Lenses a few dollars (archive); streaming apps free or cheap; street
+            prices unverified
+          </td>
+        </tr>
+        <tr>
+          <td><b>Relativty (raw-panel DIY)</b></td>
+          <td>
+            Real display wired over HDMI/DisplayPort, Arduino IMU, custom
+            SteamVR driver
+          </td>
+          <td>
+            $200 per the project, $100 in the 2018 guide; BOM checked, see
+            section 10
+          </td>
+        </tr>
+        <tr>
+          <td>HadesVR / PSMoveServiceEX add-ons</td>
+          <td>Camera-based 6DoF tracking and DIY controllers</td>
+          <td>Component prices not checked today</td>
+        </tr>
+        <tr>
+          <td>Wired PCVR on Linux</td>
+          <td>
+            Pimax Dream Air or Valve Index over DisplayPort, Monado drivers
+          </td>
+          <td>Commercial kits; prices not checked today</td>
+        </tr>
+        <tr>
+          <td>Monado + WiVRn streaming</td>
+          <td>Open-source SteamVR streaming to a standalone Android headset</td>
+          <td>Free software; needs a Quest or Pico class headset</td>
+        </tr>
+        <tr>
+          <td>XREAL One Pro</td>
+          <td>Companion display; your devices stay the computer</td>
+          <td>$649 on XREAL's US shop today ($599 also shown there)</td>
+        </tr>
+        <tr>
+          <td>Valve Steam Frame</td>
+          <td>Streaming-first open Linux headset</td>
+          <td>From $1,059 (The Verge, Sep 2026); 1TB $1,299</td>
+        </tr>
+        <tr>
+          <td>Apple Vision Pro (M5)</td>
+          <td>Full spatial computer, iPad apps in 2D windows</td>
+          <td>$3,499 (Apple press release, Oct 2025)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="cost-check">
+      10. What the $200 claim checks out as<button
+        type="button"
+        class="permalink"
+        data-section="cost-check"
+        aria-label="Copy link to the cost check"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Both price claims trace to the project itself: $200 in the repo tagline
+      and on relativty.com today, $100 in the January 2018 Hackster guide's
+      title. The 2018 guide is the only one with an itemized bill of materials,
+      read today:
+    </p>
+    <table>
+      <tbody>
+        <tr>
+          <th>Part (2018 guide)</th>
+          <th>Guide's price</th>
+        </tr>
+        <tr>
+          <td>Arduino Due</td>
+          <td>$34 official, $10 Chinese clone</td>
+        </tr>
+        <tr>
+          <td>GY-521 MPU-6050 IMU</td>
+          <td>$1</td>
+        </tr>
+        <tr>
+          <td>5.5 inch 2560 x 1440 LCD with HDMI-to-MIPI driver board</td>
+          <td>
+            up to 100 euros on AliExpress, "price may vary a lot" (their
+            warning)
+          </td>
+        </tr>
+        <tr>
+          <td>Fresnel lens, 50mm focal length</td>
+          <td>$3</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      So the $100 headline worked if you bought the display cheap and the clone
+      board: about $115 to $140 at the guide's own numbers, dominated by the
+      panel. The current build guide (May 2023) swaps in a Pro Micro class MCU,
+      a FastIMU-supported IMU, 40mm/50mm lenses and a Vive-style strap plus
+      foam, and the tagline moved to $200, which fits the same shape: everything
+      is cheap except the small high-refresh display and its driver board, and
+      that part's street price swings. Honest reading: the claim is plausible
+      both years, the display decides your total, and today's AliExpress prices
+      are unverified. The README's own advice matters more than the headline
+      number: test the whole stack on your PC monitor first, then buy the panel.
+    </p>
+
+    <h2 id="ladder">
+      11. The investment ladder, cheapest first<button
+        type="button"
+        class="permalink"
+        data-section="ladder"
+        aria-label="Copy link to the investment ladder"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Your guess is right: cardboard-style first. Ordered so each step teaches
+      or reuses something before the next spend:
+    </p>
+    <table>
+      <tbody>
+        <tr>
+          <th>Step</th>
+          <th>What you do</th>
+          <th>Cost</th>
+        </tr>
+        <tr>
+          <td>0. Free rehearsal</td>
+          <td>
+            Install Steam and SteamVR, flash nothing, run the Relativty driver
+            against your ordinary PC monitor; the guide says any PC display
+            works. Also try ALVR streaming to the phone you already own.
+          </td>
+          <td>$0</td>
+        </tr>
+        <tr>
+          <td>1. Cardboard-style phone rig</td>
+          <td>
+            3D-print or buy a phone holder with 34mm biconvex lenses, stream
+            PCVR over ALVR. You get 3DoF with Wi-Fi latency and edge blur, and
+            learn whether seated VR even grips you.
+          </td>
+          <td>
+            A few dollars for lenses (archive); holder near-free if printed
+          </td>
+        </tr>
+        <tr>
+          <td>2. Tracking bench build</td>
+          <td>
+            Pro Micro class MCU plus an MPU-6050 on the FastIMU sketch: real
+            head tracking visible in SteamVR on your monitor, still no panel
+            money committed.
+          </td>
+          <td>
+            About $5 to $15 by the 2018 guide's component prices; today's street
+            prices unverified
+          </td>
+        </tr>
+        <tr>
+          <td>3. Full Relativty headset</td>
+          <td>
+            Display plus driver board bundle, 40mm/50mm lenses, strap and foam,
+            printed housing or modified phone case. The panel is the swing item;
+            buy it bundled with its board.
+          </td>
+          <td>$100 to $200 by the project's two claims; display dominates</td>
+        </tr>
+        <tr>
+          <td>4. Room-scale and controllers</td>
+          <td>
+            HadesVR camera tracking and DIY controllers, or PSMoveServiceEX with
+            second-hand Move controllers, if 3-DoF stops being enough.
+          </td>
+          <td>Not priced today; expect another tens of dollars, unverified</td>
+        </tr>
+        <tr>
+          <td>5. Or skip the build</td>
+          <td>
+            The verified commercial floor: XREAL One Pro for a wearable monitor,
+            Steam Frame for open standalone PC VR.
+          </td>
+          <td>$649, or from $1,059</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      The archive's closing judgment stands: a 3D-printed headset is a blast as
+      a weekend hardware project or for seated sim racing, and the Steam Frame
+      buys the same open tinkering without fighting optics and tracking drift.
+      Steps 0 to 2 cost almost nothing and answer the real question, whether you
+      enjoy the building itself.
+    </p>
+
     <h2 id="links">
-      6. Links<button
+      12. Links<button
         type="button"
         class="permalink"
         data-section="links"
@@ -344,27 +627,46 @@
         read 9 Dec 2026.
       </li>
       <li>
+        <a
+          href="https://www.hackster.io/relativty/relativ-build-your-own-vrheadset-for-100-57adba"
+          >Relativ, build your own VR headset for $100</a
+        >, Hackster.io, Jan 2018, bill of materials read 9 Dec 2026.
+      </li>
+      <li>
         <a href="https://github.com/HadesVR/HadesVR">HadesVR</a>, the 6-DoF DIY
         SteamVR setup the README recommends.
       </li>
       <li>
-        <a
-          href="https://www.hackster.io/relativty/relativ-build-your-own-vrheadset-for-100-57adba"
-          >Relativty $100 DIY build guide</a
-        >, Hackster.io, linked from the conversation archive.
+        <a href="https://github.com/dmcke5/DIY_VR">CNCDan DIY_VR</a>,
+        <a href="https://github.com/alvr-org/ALVR">ALVR</a>,
+        <a href="https://monado.freedesktop.org/">Monado</a> and
+        <a href="https://github.com/WiVRn/WiVRn">WiVRn</a>, the other DIY routes
+        named in the archive.
       </li>
       <li>
-        <a href="https://github.com/dmcke5/DIY_VR">CNCDan DIY_VR</a> and
-        <a href="https://github.com/alvr-org/ALVR">ALVR</a>, the other DIY
-        routes named in the archive.
+        Price sources:
+        <a
+          href="https://www.apple.com/newsroom/2025/10/apple-vision-pro-upgraded-with-the-m5-chip-and-dual-knit-band/"
+          >Apple newsroom, M5 Vision Pro, Oct 2025</a
+        >;
+        <a
+          href="https://www.theverge.com/games/994376/valve-steam-frame-vr-headset-price-release-date"
+          >The Verge on Steam Frame pricing, Sep 2026</a
+        >;
+        <a href="https://us.shop.xreal.com/products/xreal-one-pro"
+          >XREAL US shop, One Pro</a
+        >. All read 9 Dec 2026.
       </li>
     </ul>
 
     <footer>
       <p>
-        Written 9 Dec 2026 from the repo, the project site, and the conversation
-        archive you sent. Your message: "$200 VR DIY headset looks interesting,
-        let's Kaji it".
+        Written and expanded 9 Dec 2026 from the repo, the project site, the
+        2018 build guide, the price sources above, and the Gemini conversation
+        archive you sent. Your messages: "$200 VR DIY headset looks interesting,
+        let's Kaji it", then "unwrap Gemini PDF inside this Kaji page, and
+        verify the cost claim, and make a timeline from cheapest to most
+        expensive".
       </p>
     </footer>
     <p
