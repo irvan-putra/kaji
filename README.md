@@ -20,6 +20,8 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [cetakan: a deploy for things that are not static files](https://vanipy.com/kaji/cetakan-deploy/) -
+  a design review of the four ways a template can ship something that runs: a container on a host you bring, a PaaS blueprint, a serverless function, a scheduled GitHub Actions job. What each would put in the template, what the template user must bring, prices and card requirements read on 9 Dec 2026, and the recommendation: a container plus a scheduled job, Workers documented not shipped, no vendor config files. [Source note](docs/cetakan-deploy.md).
 - [Unlimited-SVG: an image-to-SVG model, and where it could fit](https://vanipy.com/kaji/unlimited-svg/) -
   Baidu's open model that redraws an image as editable SVG: what the repo README says (verified) against what was not checked (weights license, demo, paper, quality), what it takes to run (NVIDIA GPU), and a judgment on which of Irvan's projects could use it. Nothing was run.
 - [Arzipku: family documents in your own Google Drive](https://vanipy.com/kaji/arzipku/) - a link
