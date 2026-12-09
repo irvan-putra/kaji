@@ -3,7 +3,9 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>Sleep tracking with only a phone: what a Galaxy A24 can and cannot tell Kokok</title
+  /><title>
+    Sleep tracking with only a phone: what a Galaxy A24 can and cannot tell
+    Kokok</title
   ><style>
     * {
       box-sizing: border-box;
@@ -162,19 +164,25 @@
   </style>
   <main>
     <nav><a href="../">Kaji</a> / Research · 1 Dec 2026</nav>
-    <h1>Sleep tracking with only a phone: what a Galaxy A24 can and cannot tell Kokok</h1>
+    <h1>
+      Sleep tracking with only a phone: what a Galaxy A24 can and cannot tell
+      Kokok
+    </h1>
     <p>
-      Kokok 0.2.0 can, if switched on, ask Google Play services for sleep estimates. This note asks
-      what a phone on its own can know about sleep (no wearable, no microphone), how the Play
-      services Sleep API compares with the other routes, and what the research says about "smart
-      alarms" that try to wake you at a good moment. Every evidence claim carries a strength label.
+      Kokok 0.2.0 can, if switched on, ask Google Play services for sleep
+      estimates. This note asks what a phone on its own can know about sleep (no
+      wearable, no microphone), how the Play services Sleep API compares with
+      the other routes, and what the research says about "smart alarms" that try
+      to wake you at a good moment. Every evidence claim carries a strength
+      label.
     </p>
     <div class="callout">
-      <b>Proven vs not.</b> This is a desk review on 1 Dec 2026. Nothing was run on the Samsung
-      Galaxy A24 and no night of real data was read for this note. Facts about the Sleep API come
-      from Google's own pages, the research claims come from the papers and pages linked at the
-      bottom, and the advice for Kokok is our own reasoning from them, marked as such. Open items
-      are listed under "Unverified".
+      <b>Proven vs not.</b> This is a desk review on 1 Dec 2026. Nothing was run
+      on the Samsung Galaxy A24 and no night of real data was read for this
+      note. Facts about the Sleep API come from Google's own pages, the research
+      claims come from the papers and pages linked at the bottom, and the advice
+      for Kokok is our own reasoning from them, marked as such. Open items are
+      listed under "Unverified".
     </div>
     <h2 id="short-answer">
       Short answer<button
@@ -189,24 +197,25 @@
     </h2>
     <ul>
       <li>
-        <b>A phone can estimate when you slept, roughly.</b> The A24 has an accelerometer and an
-        ambient light sensor, which is what the Sleep API uses. That gives a bedtime and wake time
-        estimate, not sleep stages.
+        <b>A phone can estimate when you slept, roughly.</b> The A24 has an
+        accelerometer and an ambient light sensor, which is what the Sleep API
+        uses. That gives a bedtime and wake time estimate, not sleep stages.
       </li>
       <li>
-        <b>It cannot see REM or deep sleep.</b> In the one polysomnography study of phone apps we
-        read, none of four apps could score REM (strength: moderate, small study).
+        <b>It cannot see REM or deep sleep.</b> In the one polysomnography study
+        of phone apps we read, none of four apps could score REM (strength:
+        moderate, small study).
       </li>
       <li>
-        <b>"Wake me in light sleep" has no good evidence for a phone.</b> We found no controlled
-        trial of a phone alarm timed to sleep stages. The stage link to grogginess is itself mixed
-        in the research (strength: the absence is weak evidence that it fails, it only means
-        unproven).
+        <b>"Wake me in light sleep" has no good evidence for a phone.</b> We
+        found no controlled trial of a phone alarm timed to sleep stages. The
+        stage link to grogginess is itself mixed in the research (strength: the
+        absence is weak evidence that it fails, it only means unproven).
       </li>
       <li>
-        <b>What does help is boring:</b> enough sleep and a steady wake time, and not being late.
-        That matches how Kokok is built: estimates never move an alarm later, and early backup
-        alarms run on their own.
+        <b>What does help is boring:</b> enough sleep and a steady wake time,
+        and not being late. That matches how Kokok is built: estimates never
+        move an alarm later, and early backup alarms run on their own.
       </li>
     </ul>
     <h2 id="what-the-a24-has">
@@ -222,27 +231,32 @@
     </h2>
     <ul>
       <li>
-        <b>Sensors.</b> Spec listings for the Galaxy A24 show an accelerometer, gyroscope, compass,
-        ambient light sensor and proximity sensor, and list no heart-rate sensor. Three different
-        spec sites agree on the first four (<a
+        <b>Sensors.</b> Spec listings for the Galaxy A24 show an accelerometer,
+        gyroscope, compass, ambient light sensor and proximity sensor, and list
+        no heart-rate sensor. Three different spec sites agree on the first four
+        (<a
           href="https://www.phonearena.com/phones/Samsung-Galaxy-A24-4G_id12336"
           >PhoneArena</a
         >,
-        <a href="https://devicesupport.three.co.uk/guides/device/Samsung/GalaxyA24"
+        <a
+          href="https://devicesupport.three.co.uk/guides/device/Samsung/GalaxyA24"
           >Three UK device support</a
         >,
-        <a href="https://www.gadgets360.com/samsung-galaxy-a24-price-in-india-117052">Gadgets 360</a
+        <a
+          href="https://www.gadgets360.com/samsung-galaxy-a24-price-in-india-117052"
+          >Gadgets 360</a
         >). These are third-party listings, not Samsung's own page.
       </li>
       <li>
-        <b>What a phone on a mattress sees.</b> Movement felt through the bed (only if the phone is
-        on it), room brightness, and whether the phone is being used. It does not see breathing,
-        heart rate or body temperature.
+        <b>What a phone on a mattress sees.</b> Movement felt through the bed
+        (only if the phone is on it), room brightness, and whether the phone is
+        being used. It does not see breathing, heart rate or body temperature.
       </li>
       <li>
-        <b>Why that limits the answer.</b> Light and motion tell you when the room went dark and
-        still. They do not tell you someone is asleep: a still phone in the dark with a person awake
-        looks the same. Kokok's README already says this, and the page keeps that wording.
+        <b>Why that limits the answer.</b> Light and motion tell you when the
+        room went dark and still. They do not tell you someone is asleep: a
+        still phone in the dark with a person awake looks the same. Kokok's
+        README already says this, and the page keeps that wording.
       </li>
     </ul>
     <h2 id="sleep-api">
@@ -258,58 +272,63 @@
     </h2>
     <ul>
       <li>
-        <b>What it is.</b> An Activity Recognition API in Google Play services. With the user's
-        permission it infers when the user falls asleep and wakes up from surrounding brightness,
-        device movement and more (<a href="https://developers.google.com/location-context/sleep"
+        <b>What it is.</b> An Activity Recognition API in Google Play services.
+        With the user's permission it infers when the user falls asleep and
+        wakes up from surrounding brightness, device movement and more (<a
+          href="https://developers.google.com/location-context/sleep"
           >Google's Sleep API guide</a
-        >). Google's 2021 launch post says it uses an on-device model with the phone's light and
-        motion sensors (<a
+        >). Google's 2021 launch post says it uses an on-device model with the
+        phone's light and motion sensors (<a
           href="https://android-developers.googleblog.com/2021/02/low-power-sleep-tracking-on-android.html"
           >Android Developers Blog</a
         >).
       </li>
       <li>
-        <b>Two outputs.</b> A sleep confidence reported at a regular interval, up to every 10
-        minutes, and a daily sleep segment (start and end) delivered after a wake-up is detected
-        (same blog post). So a wake time arrives after the fact, not as a live signal at 06:40.
+        <b>Two outputs.</b> A sleep confidence reported at a regular interval,
+        up to every 10 minutes, and a daily sleep segment (start and end)
+        delivered after a wake-up is detected (same blog post). So a wake time
+        arrives after the fact, not as a live signal at 06:40.
       </li>
       <li>
         <b>Status codes.</b> A segment is <code>STATUS_SUCCESSFUL</code>,
-        <code>STATUS_MISSING_DATA</code> or <code>STATUS_NOT_DETECTED</code>. Google lists reasons
-        for not detected: too much missing data, sleeping with the light on, using the phone often,
-        or a device without the needed sensors (<a
+        <code>STATUS_MISSING_DATA</code> or <code>STATUS_NOT_DETECTED</code>.
+        Google lists reasons for not detected: too much missing data, sleeping
+        with the light on, using the phone often, or a device without the needed
+        sensors (<a
           href="https://developers.google.com/android/reference/com/google/android/gms/location/SleepSegmentEvent"
           >SleepSegmentEvent reference</a
-        >). Missing data can come from the phone being off or a delayed unlock after a reboot or
-        system update.
+        >). Missing data can come from the phone being off or a delayed unlock
+        after a reboot or system update.
       </li>
       <li>
-        <b>What the app needs.</b> Android 10 (API 29) or newer, the Physical activity permission
-        (<code>ACTIVITY_RECOGNITION</code>), and Google Play services. The A24 shipped with Android
-        13 per the spec listings above, so the platform side fits; whether the Sleep API actually
-        delivers on this phone is not proven (see Unverified).
+        <b>What the app needs.</b> Android 10 (API 29) or newer, the Physical
+        activity permission (<code>ACTIVITY_RECOGNITION</code>), and Google Play
+        services. The A24 shipped with Android 13 per the spec listings above,
+        so the platform side fits; whether the Sleep API actually delivers on
+        this phone is not proven (see Unverified).
       </li>
       <li>
-        <b>Status of the API.</b> Google's guide is still live, but the official Sleep API codelab
-        is marked deprecated and "will be removed soon" (<a
+        <b>Status of the API.</b> Google's guide is still live, but the official
+        Sleep API codelab is marked deprecated and "will be removed soon" (<a
           href="https://developer.android.com/codelabs/android-sleep-api"
           >codelab</a
-        >). We did not find a notice that the API itself is retired. Treat it as a feature that
-        could change without a replacement.
+        >). We did not find a notice that the API itself is retired. Treat it as
+        a feature that could change without a replacement.
       </li>
       <li>
         <b>Known friction.</b> A 2021 Stack Overflow question reports
-        <code>ApiException: 16</code> on some phones while the sample app worked on OnePlus, Pixel
-        and Nokia (<a
+        <code>ApiException: 16</code> on some phones while the sample app worked
+        on OnePlus, Pixel and Nokia (<a
           href="https://stackoverflow.com/questions/67485109/android-sleep-api-exception-com-google-android-gms-common-api-apiexception-16"
           >thread</a
-        >). That is one user report from 2021 and says nothing about the A24. Kokok's README also
-        records a dependency version conflict between Google's guide (25.0.0) and what Google's
-        Maven repository serves.
+        >). That is one user report from 2021 and says nothing about the A24.
+        Kokok's README also records a dependency version conflict between
+        Google's guide (25.0.0) and what Google's Maven repository serves.
       </li>
       <li>
-        <b>Privacy.</b> Sensor data goes through Play services, not through Kokok. Kokok keeps at
-        most 30 estimated windows on the phone and adds no upload or telemetry (Kokok README).
+        <b>Privacy.</b> Sensor data goes through Play services, not through
+        Kokok. Kokok keeps at most 30 estimated windows on the phone and adds no
+        upload or telemetry (Kokok README).
       </li>
     </ul>
     <h2 id="other-routes">
@@ -342,7 +361,8 @@
             Low battery, one permission, depends on Google Play services
           </td>
           <td data-label="Evidence strength">
-            Google's documentation only. No independent accuracy study found for it.
+            Google's documentation only. No independent accuracy study found for
+            it.
           </td>
         </tr>
         <tr>
@@ -351,32 +371,40 @@
             Raw movement, finer than the API, could feed a stage guess
           </td>
           <td data-label="Cost for Kokok">
-            A foreground service running all night, battery and Samsung background limits, code to
-            maintain and trust
+            A foreground service running all night, battery and Samsung
+            background limits, code to maintain and trust
           </td>
           <td data-label="Evidence strength">
-            Movement-to-stage mappings exist in the literature but are noisy (see the vendor study
-            below).
+            Movement-to-stage mappings exist in the literature but are noisy
+            (see the vendor study below).
           </td>
         </tr>
         <tr>
-          <td data-label="Route">Microphone or sonar apps (for example Sleep as Android)</td>
-          <td data-label="What it gives">Breathing and snoring style signals, stage guesses</td>
+          <td data-label="Route">
+            Microphone or sonar apps (for example Sleep as Android)
+          </td>
+          <td data-label="What it gives">
+            Breathing and snoring style signals, stage guesses
+          </td>
           <td data-label="Cost for Kokok">
             Records audio in the bedroom. Kokok's rule is no microphone.
           </td>
           <td data-label="Evidence strength">
-            Phone-app polysomnography study: no app scored REM; the one app with epoch-level data
-            did best on total sleep time and light sleep, but underestimated wake and overestimated
-            deep sleep. 21 adults, 2 nights, iPhones.
+            Phone-app polysomnography study: no app scored REM; the one app with
+            epoch-level data did best on total sleep time and light sleep, but
+            underestimated wake and overestimated deep sleep. 21 adults, 2
+            nights, iPhones.
           </td>
         </tr>
         <tr>
           <td data-label="Route">Health Connect sleep sessions</td>
-          <td data-label="What it gives">A shared store of sleep sessions with optional stages</td>
+          <td data-label="What it gives">
+            A shared store of sleep sessions with optional stages
+          </td>
           <td data-label="Cost for Kokok">
-            Needs another app to write the sessions, then <code>READ_SLEEP</code> permission to read
-            them. Adds an app and a permission, no new sensing.
+            Needs another app to write the sessions, then
+            <code>READ_SLEEP</code> permission to read them. Adds an app and a
+            permission, no new sensing.
           </td>
           <td data-label="Evidence strength">
             Only as good as the writing app (<a
@@ -406,34 +434,41 @@
     </h2>
     <ul>
       <li>
-        <b>Phone sleep apps against polysomnography.</b> Fino et al., Journal of Sleep Research,
-        2020: 21 healthy adults, two nights at home, four iPhone apps (Sleep Cycle accelerometer and
-        microphone modes, Sense, Smart Alarm) against portable polysomnography. All apps correlated
-        with time in bed. Only Smart Alarm correlated with sleep efficiency. None could detect REM.
-        The authors conclude the apps are not reliable enough for sleep-wake detection except Smart
-        Alarm, which still had limits on wake and deep sleep (<a
-          href="https://pubmed.ncbi.nlm.nih.gov/31674096/"
+        <b>Phone sleep apps against polysomnography.</b> Fino et al., Journal of
+        Sleep Research, 2020: 21 healthy adults, two nights at home, four iPhone
+        apps (Sleep Cycle accelerometer and microphone modes, Sense, Smart
+        Alarm) against portable polysomnography. All apps correlated with time
+        in bed. Only Smart Alarm correlated with sleep efficiency. None could
+        detect REM. The authors conclude the apps are not reliable enough for
+        sleep-wake detection except Smart Alarm, which still had limits on wake
+        and deep sleep (<a href="https://pubmed.ncbi.nlm.nih.gov/31674096/"
           >PubMed</a
-        >). <b>Strength: moderate for "phones are rough", weak for any single app</b> (small sample,
-        iPhone apps from 2019, none of them the Sleep API).
+        >).
+        <b
+          >Strength: moderate for "phones are rough", weak for any single app</b
+        >
+        (small sample, iPhone apps from 2019, none of them the Sleep API).
       </li>
       <li>
-        <b>Review of phone-app validation.</b> A review cited by a sleep-medicine paper found only 3
-        of 73 sleep apps had been validated against polysomnography (<a
+        <b>Review of phone-app validation.</b> A review cited by a
+        sleep-medicine paper found only 3 of 73 sleep apps had been validated
+        against polysomnography (<a
           href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8157780/"
           >PMC8157780</a
-        >). We read that as "most claims are untested". We read only the quoted sentence, not the
-        full review.
+        >). We read that as "most claims are untested". We read only the quoted
+        sentence, not the full review.
       </li>
       <li>
-        <b>A vendor's own check.</b> Urbandroid, the maker of Sleep as Android, simulated its smart
-        alarm on a public dataset of 31 nights recorded with a smartwatch (not a phone) and
-        expert-scored polysomnography. Its result: the alarm would ring in the deepest stage 4% of
-        the time and in a light stage or awake 60% of the time, with the rest in stage 2 (<a
+        <b>A vendor's own check.</b> Urbandroid, the maker of Sleep as Android,
+        simulated its smart alarm on a public dataset of 31 nights recorded with
+        a smartwatch (not a phone) and expert-scored polysomnography. Its
+        result: the alarm would ring in the deepest stage 4% of the time and in
+        a light stage or awake 60% of the time, with the rest in stage 2 (<a
           href="https://sleep.urbandroid.org/sleep-lab-comparison/"
           >Urbandroid</a
-        >). <b>Strength: weak.</b> The vendor ran its own test, the data came from a watch, it was a
-        simulation, and it did not measure whether anyone felt better.
+        >). <b>Strength: weak.</b> The vendor ran its own test, the data came
+        from a watch, it was a simulation, and it did not measure whether anyone
+        felt better.
       </li>
     </ul>
     <h2 id="smart-alarm-evidence">
@@ -448,8 +483,9 @@
       </button>
     </h2>
     <p>
-      Sleep inertia is the groggy, slowed state after waking. The idea behind a smart alarm is to
-      wake you in lighter sleep so it is milder. The claims are split below by how well they hold.
+      Sleep inertia is the groggy, slowed state after waking. The idea behind a
+      smart alarm is to wake you in lighter sleep so it is milder. The claims
+      are split below by how well they hold.
     </p>
     <table>
       <thead>
@@ -463,10 +499,12 @@
         <tr>
           <td data-label="Claim">Sleep inertia is real and lasts a while</td>
           <td data-label="What we found">
-            Impairment is worst right after waking and generally returns to baseline within 15 to 60
-            minutes (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5136610/"
+            Impairment is worst right after waking and generally returns to
+            baseline within 15 to 60 minutes (<a
+              href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5136610/"
               >Hilditch, Dorrian and Banks 2016, review</a
-            >). The 2019 review puts the strongest effects within about 30 minutes (<a
+            >). The 2019 review puts the strongest effects within about 30
+            minutes (<a
               href="https://www.tandfonline.com/doi/full/10.2147/NSS.S188911"
               >Hilditch and McHill 2019</a
             >).
@@ -476,55 +514,70 @@
         <tr>
           <td data-label="Claim">Waking from deep sleep makes it worse</td>
           <td data-label="What we found">
-            Long-cited evidence says yes (a study of 2-hour naps during 54 hours of sleep
-            deprivation, the most cited). The 2019 review says the link "may not be as robust as
-            initially thought" and that many studies found no association between stage at waking
-            and later performance.
+            Long-cited evidence says yes (a study of 2-hour naps during 54 hours
+            of sleep deprivation, the most cited). The 2019 review says the link
+            "may not be as robust as initially thought" and that many studies
+            found no association between stage at waking and later performance.
           </td>
           <td data-label="Strength">Mixed</td>
         </tr>
         <tr>
-          <td data-label="Claim">Sleep loss and waking at the body's night matter</td>
+          <td data-label="Claim">
+            Sleep loss and waking at the body's night matter
+          </td>
           <td data-label="What we found">
-            Both worsen sleep inertia (both reviews above). Short naps of 30 minutes or less avoid
-            most of it.
+            Both worsen sleep inertia (both reviews above). Short naps of 30
+            minutes or less avoid most of it.
           </td>
           <td data-label="Strength">Strong</td>
         </tr>
         <tr>
-          <td data-label="Claim">A stage-timed phone alarm reduces grogginess</td>
+          <td data-label="Claim">
+            A stage-timed phone alarm reduces grogginess
+          </td>
           <td data-label="What we found">
-            We found no controlled trial of a phone or wrist alarm that times itself to sleep
-            stages. Two vendor-run blog posts say the same (<a
+            We found no controlled trial of a phone or wrist alarm that times
+            itself to sleep stages. Two vendor-run blog posts say the same (<a
               href="https://www.risescience.com/blog/smart-alarm"
               >RISE</a
-            >, <a href="https://www.cortisolscore.com/blog/do-smart-alarms-work">Ease</a>); they are
-            secondary and sell related products.
+            >,
+            <a href="https://www.cortisolscore.com/blog/do-smart-alarms-work"
+              >Ease</a
+            >); they are secondary and sell related products.
           </td>
-          <td data-label="Strength">Unproven (absence of a found trial, not proof it fails)</td>
+          <td data-label="Strength">
+            Unproven (absence of a found trial, not proof it fails)
+          </td>
         </tr>
         <tr>
-          <td data-label="Claim">A room-based "smart" alarm (light, sound, temperature) helps</td>
+          <td data-label="Claim">
+            A room-based "smart" alarm (light, sound, temperature) helps
+          </td>
           <td data-label="What we found">
-            Lab study, 2024, four nights: little overall effect on sleep inertia, with differences
-            by chronotype and by how long the light ran. Authors have company affiliations (<a
+            Lab study, 2024, four nights: little overall effect on sleep
+            inertia, with differences by chronotype and by how long the light
+            ran. Authors have company affiliations (<a
               href="https://www.mdpi.com/2624-5175/6/1/13"
               >Campanella et al. 2024</a
             >). Not a phone, and no stage detection from a phone.
           </td>
-          <td data-label="Strength">Weak (small, one study, industry-linked)</td>
+          <td data-label="Strength">
+            Weak (small, one study, industry-linked)
+          </td>
         </tr>
         <tr>
           <td data-label="Claim">Light, sound or caffeine after waking</td>
           <td data-label="What we found">
-            The 2016 review found no convincing evidence base for any reactive countermeasure, with
-            promise for subjective alertness from light and temperature. Caffeine works best taken
-            before sleep.
+            The 2016 review found no convincing evidence base for any reactive
+            countermeasure, with promise for subjective alertness from light and
+            temperature. Caffeine works best taken before sleep.
           </td>
           <td data-label="Strength">Weak to mixed</td>
         </tr>
         <tr>
-          <td data-label="Claim">Waking up with a window instead of one minute</td>
+          <td data-label="Claim">
+            Waking up with a window instead of one minute
+          </td>
           <td data-label="What we found">Rests on the stage claims above.</td>
           <td data-label="Strength">Unproven</td>
         </tr>
@@ -543,36 +596,43 @@
     </h2>
     <ul>
       <li>
-        <b>Keep Kokok's two design rules.</b> Sleep estimates never move an alarm later, and the
-        backup alarms 30 and 15 minutes before the original stay independent of any estimate. The
-        research above gives no reason to loosen either: the stage-timing benefit is unproven, and
-        the cost of being late is real.
+        <b>Keep Kokok's two design rules.</b> Sleep estimates never move an
+        alarm later, and the backup alarms 30 and 15 minutes before the original
+        stay independent of any estimate. The research above gives no reason to
+        loosen either: the stage-timing benefit is unproven, and the cost of
+        being late is real.
       </li>
       <li>
-        <b>If a "smart" feature is ever added, make it earlier only.</b> Example: an optional extra
-        alarm inside a window before the real one, never replacing it. This is a design suggestion
-        from us, not something the evidence tests.
+        <b>If a "smart" feature is ever added, make it earlier only.</b>
+        Example: an optional extra alarm inside a window before the real one,
+        never replacing it. This is a design suggestion from us, not something
+        the evidence tests.
       </li>
       <li>
-        <b>Do not label anything REM or deep sleep.</b> Neither the Sleep API nor the phone studies
-        support it. Kokok's current wording (estimates only, cannot prove sleep, REM, stages,
-        attention or health) matches the evidence.
+        <b>Do not label anything REM or deep sleep.</b> Neither the Sleep API
+        nor the phone studies support it. Kokok's current wording (estimates
+        only, cannot prove sleep, REM, stages, attention or health) matches the
+        evidence.
       </li>
       <li>
-        <b>Treat wake estimates as a diary, not a trigger.</b> Daily segments arrive after waking,
-        so they can show last night's pattern but cannot drive this morning's alarm in time.
+        <b>Treat wake estimates as a diary, not a trigger.</b> Daily segments
+        arrive after waking, so they can show last night's pattern but cannot
+        drive this morning's alarm in time.
       </li>
       <li>
-        <b>A cheap honest test on the A24.</b> Two weeks with estimates on and no changes to alarms.
-        Each morning note the real bedtime and wake time (one tap). Compare the estimate with that
-        note and count nights with no segment, <code>STATUS_MISSING_DATA</code> or
-        <code>STATUS_NOT_DETECTED</code>. If more than a few nights come back empty or off by 30
-        minutes or more, the feature is not worth showing. The thresholds are our suggestion.
+        <b>A cheap honest test on the A24.</b> Two weeks with estimates on and
+        no changes to alarms. Each morning note the real bedtime and wake time
+        (one tap). Compare the estimate with that note and count nights with no
+        segment, <code>STATUS_MISSING_DATA</code> or
+        <code>STATUS_NOT_DETECTED</code>. If more than a few nights come back
+        empty or off by 30 minutes or more, the feature is not worth showing.
+        The thresholds are our suggestion.
       </li>
       <li>
-        <b>Samsung-specific risk.</b> Battery optimisation or background limits could stop updates.
-        Kokok's README already warns that power-saving may affect them. Whether One UI on the A24
-        affects the Sleep API was not tested.
+        <b>Samsung-specific risk.</b> Battery optimisation or background limits
+        could stop updates. Kokok's README already warns that power-saving may
+        affect them. Whether One UI on the A24 affects the Sleep API was not
+        tested.
       </li>
     </ul>
     <h2 id="unverified">
@@ -588,28 +648,33 @@
     </h2>
     <ul>
       <li>
-        Whether the Sleep API delivers confidence events and segments on his A24 under One UI, and
-        how often nights come back empty. Nothing was read from the phone for this note.
+        Whether the Sleep API delivers confidence events and segments on his A24
+        under One UI, and how often nights come back empty. Nothing was read
+        from the phone for this note.
       </li>
       <li>
-        Independent accuracy of the Play services Sleep API itself. We found Google's documentation
-        and no third-party validation study.
+        Independent accuracy of the Play services Sleep API itself. We found
+        Google's documentation and no third-party validation study.
       </li>
       <li>
-        Whether Google plans to retire or replace the Sleep API. Only the codelab deprecation was
-        seen.
+        Whether Google plans to retire or replace the Sleep API. Only the
+        codelab deprecation was seen.
       </li>
       <li>
-        A blog (Tavo Sleep) mentions a 2025 randomized nap study showing waking at an "optimal"
-        stage did not help performance. We could not find that paper, so it is not used above. The
-        2025 nap study we did find (Chronobiology International, 17 athletes) tested nap length, not
-        stage, and found about an hour was needed for sleep inertia to clear after both 25 and 90
-        minute naps.
+        A blog (Tavo Sleep) mentions a 2025 randomized nap study showing waking
+        at an "optimal" stage did not help performance. We could not find that
+        paper, so it is not used above. The 2025 nap study we did find
+        (Chronobiology International, 17 athletes) tested nap length, not stage,
+        and found about an hour was needed for sleep inertia to clear after both
+        25 and 90 minute naps.
       </li>
-      <li>The full text of the "3 of 73 apps" review and the Fino study beyond its abstract.</li>
       <li>
-        Whether the vendor figures from Urbandroid hold for phones lying on a mattress rather than a
-        watch on a wrist.
+        The full text of the "3 of 73 apps" review and the Fino study beyond its
+        abstract.
+      </li>
+      <li>
+        Whether the vendor figures from Urbandroid hold for phones lying on a
+        mattress rather than a watch on a wrist.
       </li>
     </ul>
     <h2 id="sources">
@@ -640,7 +705,8 @@
       <li>
         <a
           href="https://android-developers.googleblog.com/2021/02/low-power-sleep-tracking-on-android.html"
-          >Low-Power Sleep Tracking on Android, Android Developers Blog, 25 Feb 2021</a
+          >Low-Power Sleep Tracking on Android, Android Developers Blog, 25 Feb
+          2021</a
         >
         - confidence interval, daily segment, light and motion model.
       </li>
@@ -658,8 +724,10 @@
         - <code>READ_SLEEP</code> and <code>WRITE_SLEEP</code>.
       </li>
       <li>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/31674096/">Fino et al., J Sleep Res 2020</a> - four
-        phone apps against polysomnography (abstract read).
+        <a href="https://pubmed.ncbi.nlm.nih.gov/31674096/"
+          >Fino et al., J Sleep Res 2020</a
+        >
+        - four phone apps against polysomnography (abstract read).
       </li>
       <li>
         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8157780/"
@@ -677,10 +745,13 @@
         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5136610/"
           >Hilditch, Dorrian and Banks 2016, Time to wake up</a
         >
-        - duration of sleep inertia, reactive countermeasures (abstract and opening read).
+        - duration of sleep inertia, reactive countermeasures (abstract and
+        opening read).
       </li>
       <li>
-        <a href="https://www.mdpi.com/2624-5175/6/1/13">Campanella et al. 2024, Clocks and Sleep</a>
+        <a href="https://www.mdpi.com/2624-5175/6/1/13"
+          >Campanella et al. 2024, Clocks and Sleep</a
+        >
         - multimodal bedroom alarm (abstract read).
       </li>
       <li>
@@ -696,19 +767,33 @@
         - sleep inertia after 25 and 90 minute naps (abstract read).
       </li>
       <li>
-        <a href="https://www.risescience.com/blog/smart-alarm">RISE smart alarm article</a> and
-        <a href="https://www.cortisolscore.com/blog/do-smart-alarms-work">Ease article</a> -
-        secondary, product-company blogs.
+        <a href="https://www.risescience.com/blog/smart-alarm"
+          >RISE smart alarm article</a
+        >
+        and
+        <a href="https://www.cortisolscore.com/blog/do-smart-alarms-work"
+          >Ease article</a
+        >
+        - secondary, product-company blogs.
       </li>
       <li>
         Galaxy A24 sensor listings:
-        <a href="https://www.phonearena.com/phones/Samsung-Galaxy-A24-4G_id12336">PhoneArena</a>,
-        <a href="https://devicesupport.three.co.uk/guides/device/Samsung/GalaxyA24">Three UK</a>,
-        <a href="https://www.gadgets360.com/samsung-galaxy-a24-price-in-india-117052">Gadgets 360</a
+        <a
+          href="https://www.phonearena.com/phones/Samsung-Galaxy-A24-4G_id12336"
+          >PhoneArena</a
+        >,
+        <a
+          href="https://devicesupport.three.co.uk/guides/device/Samsung/GalaxyA24"
+          >Three UK</a
+        >,
+        <a
+          href="https://www.gadgets360.com/samsung-galaxy-a24-price-in-india-117052"
+          >Gadgets 360</a
         >.
       </li>
       <li>
-        <a href="https://github.com/irvan-putra/kokok#optional-estimated-sleep-020-experiment"
+        <a
+          href="https://github.com/irvan-putra/kokok#optional-estimated-sleep-020-experiment"
           >Kokok README, Optional estimated sleep</a
         >
         - what the app does and states.
@@ -716,7 +801,9 @@
     </ul>
     <p>
       Related Kaji note:
-      <a href="https://vanipy.com/kaji/long-running-work/">Long-running work on a phone</a>.
+      <a href="https://vanipy.com/kaji/long-running-work/"
+        >Long-running work on a phone</a
+      >.
     </p>
     <footer>Desk review, 1 Dec 2026. Not sponsored; no affiliate links.</footer>
   </main>
@@ -732,14 +819,16 @@
       max-width: 70ch;
     "
   >
-    Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+    Built with AI assistance (Instinct and others). Not everything has been
+    reviewed by Irvan.
   </p>
   <script>
     document.addEventListener("click", async (event) => {
       const button = event.target.closest(".permalink");
       if (!button) return;
       const original = button.textContent;
-      const url = location.origin + location.pathname + "#" + button.dataset.section;
+      const url =
+        location.origin + location.pathname + "#" + button.dataset.section;
       try {
         await navigator.clipboard.writeText(url);
         button.textContent = "Copied";

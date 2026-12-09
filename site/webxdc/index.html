@@ -3,7 +3,8 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>webxdc: upgrading an app and keeping its state, and Web Crypto availability</title
+  /><title>
+    webxdc: upgrading an app and keeping its state, and Web Crypto availability</title
   ><style>
     * {
       box-sizing: border-box;
@@ -162,16 +163,20 @@
   </style>
   <main>
     <nav><a href="../">Kaji</a> / Research &middot; 8 Dec 2026</nav>
-    <h1>webxdc: upgrading an app and keeping its state, and Web Crypto availability</h1>
+    <h1>
+      webxdc: upgrading an app and keeping its state, and Web Crypto
+      availability
+    </h1>
     <p>
       Two sets of webxdc platform facts, moved here from
-      <a href="https://github.com/irvan-putra/tindak">tindak</a>&rsquo;s research folder because
-      they apply to every webxdc-related project (tindak, cabang, daya), not only tindak.
+      <a href="https://github.com/irvan-putra/tindak">tindak</a>&rsquo;s
+      research folder because they apply to every webxdc-related project
+      (tindak, cabang, daya), not only tindak.
     </p>
     <div class="callout">
-      <b>Reading only.</b> Pages read 16 Nov 2026: a forum thread, the webxdc spec, MDN, one issue,
-      one pull request and one source file. No webxdc app was run, and a source read does not prove
-      runtime behaviour.
+      <b>Reading only.</b> Pages read 16 Nov 2026: a forum thread, the webxdc
+      spec, MDN, one issue, one pull request and one source file. No webxdc app
+      was run, and a source read does not prove runtime behaviour.
     </div>
     <h2 id="upgrading">
       Upgrading an app and keeping its state<button
@@ -190,42 +195,48 @@
         href="https://forum.delta.chat/t/upgrading-a-webxdc-app-migrating-state-while-keeping-pinned-apps-unchanged/2573"
         >Delta Chat forum thread</a
       >
-      read 16 Nov 2026 (posts from May 2023 to March 2026, read as a page of 15 posts). The forum is
-      discussion, not a specification; this says what people there reported and does not test any
-      Delta Chat version.
+      read 16 Nov 2026 (posts from May 2023 to March 2026, read as a page of 15
+      posts). The forum is discussion, not a specification; this says what
+      people there reported and does not test any Delta Chat version.
     </p>
     <ul>
       <li>
-        The question (May 2023): shared apps such as notes or a calendar are "sticky", so a new
-        version of the app file would ideally replace the old one while keeping all state updates.
+        The question (May 2023): shared apps such as notes or a calendar are
+        "sticky", so a new version of the app file would ideally replace the old
+        one while keeping all state updates.
       </li>
       <li>
-        A Delta Chat developer replied that it was considered and "postponed because there are so
-        many open questions": apps cannot be expected to be perfectly backward compatible, so a
-        backup or downgrade route would be needed; and in a peer-to-peer setting you cannot be sure
-        everyone has received or installed the new version.
+        A Delta Chat developer replied that it was considered and "postponed
+        because there are so many open questions": apps cannot be expected to be
+        perfectly backward compatible, so a backup or downgrade route would be
+        needed; and in a peer-to-peer setting you cannot be sure everyone has
+        received or installed the new version.
       </li>
       <li>
-        Ideas listed there: send a new message or instance that replays the old updates with the new
-        app version; or export and import state between instances. The same reply says apps are
-        pinned to a single message.
+        Ideas listed there: send a new message or instance that replays the old
+        updates with the new app version; or export and import state between
+        instances. The same reply says apps are pinned to a single message.
       </li>
       <li>
-        A later user-level workaround: export the state from the original app and import it into the
-        new version, using the app's console (the thread says the console is disabled by default as
-        a security measure and can be turned on in advanced settings). The poster notes it may not
-        work for apps that call <code>webxdc.sendUpdate</code> immediately on first open.
+        A later user-level workaround: export the state from the original app
+        and import it into the new version, using the app's console (the thread
+        says the console is disabled by default as a security measure and can be
+        turned on in advanced settings). The poster notes it may not work for
+        apps that call <code>webxdc.sendUpdate</code> immediately on first open.
       </li>
       <li>
-        Later posts describe the cost of the manual route: everyone has to install the new app file
-        again, and home-screen shortcuts for the old instance are lost.
+        Later posts describe the cost of the manual route: everyone has to
+        install the new app file again, and home-screen shortcuts for the old
+        instance are lost.
       </li>
     </ul>
     <p>
-      The <a href="https://webxdc.org/docs/spec/sendUpdate.html">webxdc API page</a> says
-      <code>sendUpdate</code> sends an update to the chat&rsquo;s peers, and all receiving peers
-      (including the sender) get it through the callback given to <code>setUpdateListener()</code>;
-      the page read does not discuss app versions.
+      The
+      <a href="https://webxdc.org/docs/spec/sendUpdate.html">webxdc API page</a>
+      says <code>sendUpdate</code> sends an update to the chat&rsquo;s peers,
+      and all receiving peers (including the sender) get it through the callback
+      given to <code>setUpdateListener()</code>; the page read does not discuss
+      app versions.
     </p>
     <h2 id="for-app-authors">
       What this means for an app author<button
@@ -240,13 +251,15 @@
     </h2>
     <ul>
       <li>
-        Sending a new version of the app file into the same chat should be treated as starting a new
-        instance, unless you have confirmed otherwise on your target Delta Chat version. The thread
-        supports that reading but is not an official statement for every version.
+        Sending a new version of the app file into the same chat should be
+        treated as starting a new instance, unless you have confirmed otherwise
+        on your target Delta Chat version. The thread supports that reading but
+        is not an official statement for every version.
       </li>
       <li>
-        If an app needs to survive upgrades, plan an export and import path in the app itself, and
-        design update messages so newer versions can ignore fields they do not know.
+        If an app needs to survive upgrades, plan an export and import path in
+        the app itself, and design update messages so newer versions can ignore
+        fields they do not know.
       </li>
     </ul>
     <h2 id="web-crypto">
@@ -263,14 +276,15 @@
     <p>The answer differs by client. Pages read 16 Nov 2026.</p>
     <ul>
       <li>
-        <code>crypto.subtle</code> is "available only in secure contexts (HTTPS), in some or all
-        supporting browsers" (<a
+        <code>crypto.subtle</code> is "available only in secure contexts
+        (HTTPS), in some or all supporting browsers" (<a
           href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/subtle"
           >MDN</a
         >).
       </li>
       <li>
-        MDN lists what makes an origin potentially trustworthy, including a scheme of
+        MDN lists what makes an origin potentially trustworthy, including a
+        scheme of
         <code>https</code>, and a host of <code>localhost</code> or ending in
         <code>.localhost</code> (<a
           href="https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts"
@@ -279,16 +293,21 @@
       </li>
       <li>
         Desktop, historically: a
-        <a href="https://github.com/webxdc/webxdc_docs/issues/66">webxdc docs issue</a> lists
-        "Things that require secure context don't work on Desktop (e.g. Geolocation, Device
-        Orientation, Web Crypto API)". A participant there says "<code>crypto</code> works on iOS,
-        so it is really implementation specific" (an attributed statement; iOS was not checked).
+        <a href="https://github.com/webxdc/webxdc_docs/issues/66"
+          >webxdc docs issue</a
+        >
+        lists "Things that require secure context don't work on Desktop (e.g.
+        Geolocation, Device Orientation, Web Crypto API)". A participant there
+        says "<code>crypto</code> works on iOS, so it is really implementation
+        specific" (an attributed statement; iOS was not checked).
       </li>
       <li>
         Desktop, change: deltachat-desktop
-        <a href="https://github.com/deltachat/deltachat-desktop/pull/3413">pull request #3413</a>,
-        "webxdc: make <code>isSecureContext === true</code>", merged 2023-09-27. Which releases
-        contain it was not checked, so no version cutoff is claimed.
+        <a href="https://github.com/deltachat/deltachat-desktop/pull/3413"
+          >pull request #3413</a
+        >, "webxdc: make <code>isSecureContext === true</code>", merged
+        2023-09-27. Which releases contain it was not checked, so no version
+        cutoff is claimed.
       </li>
       <li>
         Android: in deltachat-android's
@@ -297,9 +316,11 @@
           >WebxdcActivity.java</a
         >
         (main branch), the app's base URL is built as
-        <code>"https://acc" + accountId + "-msg" + appMessageId + ".localhost"</code>. Combined with
-        the MDN origin list this points to a secure context on Android, but the build in a user's
-        hands was not tested.
+        <code
+          >"https://acc" + accountId + "-msg" + appMessageId +
+          ".localhost"</code
+        >. Combined with the MDN origin list this points to a secure context on
+        Android, but the build in a user's hands was not tested.
       </li>
     </ul>
     <h2 id="if-you-depend-on-it">
@@ -315,10 +336,10 @@
     </h2>
     <p>
       Feature-detect the specific operation needed (for example
-      <code>globalThis.crypto?.subtle</code>) before relying on it. If security depends on that
-      operation, fail closed and mark the feature unsupported on that client rather than
-      substituting something else. A non-security checksum is a separate question, not addressed
-      here.
+      <code>globalThis.crypto?.subtle</code>) before relying on it. If security
+      depends on that operation, fail closed and mark the feature unsupported on
+      that client rather than substituting something else. A non-security
+      checksum is a separate question, not addressed here.
     </p>
     <h2 id="sources">
       Sources<button
@@ -339,17 +360,24 @@
         >, read 16 Nov 2026
       </li>
       <li>
-        <a href="https://webxdc.org/docs/spec/sendUpdate.html">webxdc sendUpdate spec</a> &middot;
+        <a href="https://webxdc.org/docs/spec/sendUpdate.html"
+          >webxdc sendUpdate spec</a
+        >
+        &middot;
         <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/subtle"
           >MDN: Crypto.subtle</a
         >
         &middot;
-        <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts"
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts"
           >MDN: Secure contexts</a
         >
       </li>
       <li>
-        <a href="https://github.com/webxdc/webxdc_docs/issues/66">webxdc docs issue 66</a> &middot;
+        <a href="https://github.com/webxdc/webxdc_docs/issues/66"
+          >webxdc docs issue 66</a
+        >
+        &middot;
         <a href="https://github.com/deltachat/deltachat-desktop/pull/3413"
           >deltachat-desktop PR 3413</a
         >
@@ -386,8 +414,8 @@
       </li>
     </ul>
     <footer>
-      <a href="../">Kaji</a> &middot; Pages read 16 Nov 2026; moved here 8 Dec 2026. Reading only,
-      nothing run.
+      <a href="../">Kaji</a> &middot; Pages read 16 Nov 2026; moved here 8 Dec
+      2026. Reading only, nothing run.
     </footer>
   </main>
   <p
@@ -402,14 +430,16 @@
       max-width: 70ch;
     "
   >
-    Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+    Built with AI assistance (Instinct and others). Not everything has been
+    reviewed by Irvan.
   </p>
   <script>
     document.addEventListener("click", async (event) => {
       const button = event.target.closest(".permalink");
       if (!button) return;
       const original = button.textContent;
-      const url = location.origin + location.pathname + "#" + button.dataset.section;
+      const url =
+        location.origin + location.pathname + "#" + button.dataset.section;
       try {
         await navigator.clipboard.writeText(url);
         button.textContent = "Copied";

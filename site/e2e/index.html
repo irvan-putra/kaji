@@ -231,9 +231,9 @@
     <nav><a href="../">Kaji</a> / Open-source tools · 25 Nov 2026</nav>
     <h1>e2e: a test framework where you choose how much the agent does</h1>
     <p class="scope">
-      <strong>Status:</strong> read from the public repository and e2e.com on 25 Nov 2026. Nothing
-      was installed or run, and it has not touched any of our apps. Facts below are the project's
-      own claims.
+      <strong>Status:</strong> read from the public repository and e2e.com on 25
+      Nov 2026. Nothing was installed or run, and it has not touched any of our
+      apps. Facts below are the project's own claims.
     </p>
     <h2 id="what-it-is">
       What it is<button
@@ -248,43 +248,50 @@
     </h2>
     <p>
       Source:
-      <a href="https://github.com/e2e-inc/e2e">https://github.com/e2e-inc/e2e</a> (Apache-2.0, site
-      <a href="https://e2e.com">e2e.com</a>). A TypeScript end-to-end test runner for web, iOS and
-      Android. A test can be plain locators and assertions with no model, goals in natural language
-      (<code>agent.act</code>, <code>agent.assert</code>), or a mix of both in one test. The
-      repository showed about 14,200 stars when read.
+      <a href="https://github.com/e2e-inc/e2e"
+        >https://github.com/e2e-inc/e2e</a
+      >
+      (Apache-2.0, site <a href="https://e2e.com">e2e.com</a>). A TypeScript
+      end-to-end test runner for web, iOS and Android. A test can be plain
+      locators and assertions with no model, goals in natural language
+      (<code>agent.act</code>, <code>agent.assert</code>), or a mix of both in
+      one test. The repository showed about 14,200 stars when read.
     </p>
     <ul>
       <li>
-        Web runs in Chromium, Firefox and WebKit through Playwright. Mobile runs on iOS simulators,
-        Android emulators and physical devices.
+        Web runs in Chromium, Firefox and WebKit through Playwright. Mobile runs
+        on iOS simulators, Android emulators and physical devices.
       </li>
       <li>
-        <strong>Cache replay:</strong> a passing <code>agent.act</code> step is recorded once a
-        later check verifies it. CI then replays the recording with no model call, and the agent
-        takes over only if the app changed. <code>agent.assert</code>, <code>waitFor</code> and
+        <strong>Cache replay:</strong> a passing <code>agent.act</code> step is
+        recorded once a later check verifies it. CI then replays the recording
+        with no model call, and the agent takes over only if the app changed.
+        <code>agent.assert</code>, <code>waitFor</code> and
         <code>extract</code> always call the model.
       </li>
       <li>
-        <strong><code>e2e explore</code>:</strong> give it a goal instead of a test file, and it
-        drives the app and reports findings with severity, repro steps and screenshots.
+        <strong><code>e2e explore</code>:</strong> give it a goal instead of a
+        test file, and it drives the app and reports findings with severity,
+        repro steps and screenshots.
       </li>
       <li>
-        <strong>Bug bash:</strong> a coding agent runs several explores, one per area or persona,
-        then writes a repro test for each finding. A finding counts as a bug only if that test fails
-        for the reported reason.
+        <strong>Bug bash:</strong> a coding agent runs several explores, one per
+        area or persona, then writes a repro test for each finding. A finding
+        counts as a bug only if that test fails for the reported reason.
       </li>
       <li>
-        <strong>MCP server</strong> (<code>npx e2e mcp</code>): lets Claude Code, Cursor or similar
-        open a live session on the app. It needs no model.
+        <strong>MCP server</strong> (<code>npx e2e mcp</code>): lets Claude
+        Code, Cursor or similar open a live session on the app. It needs no
+        model.
       </li>
       <li>
-        <strong>Bring your own model:</strong> any AI SDK model, a subscription login, an API key,
-        OpenRouter or a local server. Credentials are filled by name and redacted from model input.
+        <strong>Bring your own model:</strong> any AI SDK model, a subscription
+        login, an API key, OpenRouter or a local server. Credentials are filled
+        by name and redacted from model input.
       </li>
       <li>
-        Needs Node.js 24.8 or newer. Mobile tests need the Android SDK with an emulator, or Xcode
-        for iOS.
+        Needs Node.js 24.8 or newer. Mobile tests need the Android SDK with an
+        emulator, or Xcode for iOS.
       </li>
     </ul>
     <h2 id="how-it-fits-with-mobile-agent-testers">
@@ -299,8 +306,10 @@
       </button>
     </h2>
     <p>
-      Both use an agent to drive a real phone and report bugs, but they sit at different layers. See
-      <a href="../mobile-agent-testers/">mobile-agent-testers</a> for the other one.
+      Both use an agent to drive a real phone and report bugs, but they sit at
+      different layers. See
+      <a href="../mobile-agent-testers/">mobile-agent-testers</a> for the other
+      one.
     </p>
     <table>
       <thead>
@@ -314,26 +323,37 @@
         <tr>
           <td data-label="Question">What is it?</td>
           <td data-label="mobile-agent-testers">
-            A GitHub Actions workflow that sends persona agents through a built app
+            A GitHub Actions workflow that sends persona agents through a built
+            app
           </td>
-          <td data-label="e2e">A test framework you add to the app's own code</td>
+          <td data-label="e2e">
+            A test framework you add to the app's own code
+          </td>
         </tr>
         <tr>
           <td data-label="Question">Best at</td>
           <td data-label="mobile-agent-testers">
             Wide exploratory sweeps: 20 personas, languages, font sizes, tablets
           </td>
-          <td data-label="e2e">Repeatable tests that gate a release, plus its own explore mode</td>
+          <td data-label="e2e">
+            Repeatable tests that gate a release, plus its own explore mode
+          </td>
         </tr>
         <tr>
           <td data-label="Question">Repeat runs</td>
-          <td data-label="mobile-agent-testers">Each run calls the model again</td>
-          <td data-label="e2e">Verified steps replay from cache with no model call</td>
+          <td data-label="mobile-agent-testers">
+            Each run calls the model again
+          </td>
+          <td data-label="e2e">
+            Verified steps replay from cache with no model call
+          </td>
         </tr>
         <tr>
           <td data-label="Question">Personas</td>
           <td data-label="mobile-agent-testers">Ready-made JSON list</td>
-          <td data-label="e2e">You define named agents with their own prompt and context</td>
+          <td data-label="e2e">
+            You define named agents with their own prompt and context
+          </td>
         </tr>
         <tr>
           <td data-label="Question">Cost</td>
@@ -341,8 +361,8 @@
             The author puts it at about $0.15 to $0.55 per phone
           </td>
           <td data-label="e2e">
-            No markup from e2e. Model cost depends on your choice, and zero for tests with no agent
-            steps
+            No markup from e2e. Model cost depends on your choice, and zero for
+            tests with no agent steps
           </td>
         </tr>
       </tbody>
@@ -360,19 +380,21 @@
     </h2>
     <ol>
       <li>
-        <strong>Find, then lock in.</strong> Run mobile-agent-testers over an APK to find problems
-        across personas. Turn each real finding into an e2e test, so the bug stays fixed and CI can
-        replay it cheaply.
+        <strong>Find, then lock in.</strong> Run mobile-agent-testers over an
+        APK to find problems across personas. Turn each real finding into an e2e
+        test, so the bug stays fixed and CI can replay it cheaply.
       </li>
       <li>
-        <strong>Persona sweeps without a second tool.</strong> e2e's own bug bash can do a small
-        version of the same thing, with agents defined per persona. The built-in personas in
-        mobile-agent-testers are still the bigger ready-made set.
+        <strong>Persona sweeps without a second tool.</strong> e2e's own bug
+        bash can do a small version of the same thing, with agents defined per
+        persona. The built-in personas in mobile-agent-testers are still the
+        bigger ready-made set.
       </li>
       <li>
-        <strong>Our Android apps.</strong> Kapan, Tuju, Kokok and others ship as APKs (see the
-        <a href="../apk/">APK page</a>). A first try would be one app and one flow, for example
-        adding an alarm in Kokok and checking it survives a relaunch.
+        <strong>Our Android apps.</strong> Kapan, Tuju, Kokok and others ship as
+        APKs (see the <a href="../apk/">APK page</a>). A first try would be one
+        app and one flow, for example adding an alarm in Kokok and checking it
+        survives a relaunch.
       </li>
     </ol>
     <h2 id="what-stops-us-today">
@@ -388,22 +410,24 @@
     </h2>
     <ul>
       <li>
-        <strong>Not tried:</strong> we have not checked whether it works on a plain Android app that
-        is not written in a JavaScript stack. The repository lists example projects for Flutter,
-        Compose, SwiftUI and others, which suggests it can.
+        <strong>Not tried:</strong> we have not checked whether it works on a
+        plain Android app that is not written in a JavaScript stack. The
+        repository lists example projects for Flutter, Compose, SwiftUI and
+        others, which suggests it can.
       </li>
       <li>
-        <strong>Model key:</strong> any agent step needs a model. Nothing is stored for this.
-        Whether Fenrir's Qwen route works with it is unknown, so unverified.
+        <strong>Model key:</strong> any agent step needs a model. Nothing is
+        stored for this. Whether Fenrir's Qwen route works with it is unknown,
+        so unverified.
       </li>
       <li>
-        <strong>Setup cost:</strong> an emulator on a CI runner, Node 24.8, and tests added to each
-        app's repo. Our rule is no new repos without Irvan's yes, so tests would go into existing
-        repos.
+        <strong>Setup cost:</strong> an emulator on a CI runner, Node 24.8, and
+        tests added to each app's repo. Our rule is no new repos without Irvan's
+        yes, so tests would go into existing repos.
       </li>
       <li>
-        <strong>AI disclosure:</strong> any bug found this way is AI-reported and unreviewed, and
-        should be labelled that way.
+        <strong>AI disclosure:</strong> any bug found this way is AI-reported
+        and unreviewed, and should be labelled that way.
       </li>
     </ul>
     <h2 id="sources">
@@ -421,10 +445,14 @@
       <li>
         <a href="https://github.com/e2e-inc/e2e">Repository and README</a> ·
         <a href="https://e2e.com">e2e.com</a> ·
-        <a href="https://vanipy.com/kaji/mobile-agent-testers/">mobile-agent-testers note</a>
+        <a href="https://vanipy.com/kaji/mobile-agent-testers/"
+          >mobile-agent-testers note</a
+        >
       </li>
     </ul>
-    <footer><a href="../">Kaji</a> · Public-source reading, not a test run.</footer>
+    <footer>
+      <a href="../">Kaji</a> · Public-source reading, not a test run.
+    </footer>
   </main>
   <p
     class="ai-disclosure"
@@ -438,14 +466,16 @@
       max-width: 70ch;
     "
   >
-    Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+    Built with AI assistance (Instinct and others). Not everything has been
+    reviewed by Irvan.
   </p>
   <script>
     document.addEventListener("click", async (event) => {
       const button = event.target.closest(".permalink");
       if (!button) return;
       const original = button.textContent;
-      const url = location.origin + location.pathname + "#" + button.dataset.section;
+      const url =
+        location.origin + location.pathname + "#" + button.dataset.section;
       try {
         await navigator.clipboard.writeText(url);
         button.textContent = "Copied";

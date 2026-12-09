@@ -24,7 +24,8 @@
         return;
       }
       this.touchable = isTouchable;
-      this.element.style.pointerEvents = this.touchable || this.hoverable ? "auto" : "none";
+      this.element.style.pointerEvents =
+        this.touchable || this.hoverable ? "auto" : "none";
 
       if (isTouchable) {
         if (!this._mouseBound) {
@@ -186,9 +187,12 @@
       this._updateWithEvent(event, true);
       this.count = 0;
 
-      var didMove = Math.abs(this.translation.x) > 10 || Math.abs(this.translation.y) > 10;
-      var wasMoving = Math.abs(this.velocity.x) > 400 || Math.abs(this.velocity.y) > 400;
-      this.wasTap = !didMove && !wasMoving && this.getTimeSinceGoingDown() < 300;
+      var didMove =
+        Math.abs(this.translation.x) > 10 || Math.abs(this.translation.y) > 10;
+      var wasMoving =
+        Math.abs(this.velocity.x) > 400 || Math.abs(this.velocity.y) > 400;
+      this.wasTap =
+        !didMove && !wasMoving && this.getTimeSinceGoingDown() < 300;
     },
 
     getTimeSinceGoingDown: function () {

@@ -231,14 +231,15 @@
     <nav><a href="../">Kaji</a> / Open-source tools · 21 Nov 2026</nav>
     <h1>Remote Browser: a fleet of browsers, not another AI model</h1>
     <p class="lead">
-      An open-source service for launching and controlling remote Chromium or Chrome browsers.
-      Automation code connects to them; each browser runs in its own virtual machine.
+      An open-source service for launching and controlling remote Chromium or
+      Chrome browsers. Automation code connects to them; each browser runs in
+      its own virtual machine.
     </p>
     <p class="scope">
-      <strong>The useful distinction:</strong> Playwright or Puppeteer tells a browser what to do.
-      Remote Browser supplies and manages the browsers those programs connect to. An LLM can be
-      added to its Playground, but it is optional, separately configured and not a guarantee of safe
-      automation.
+      <strong>The useful distinction:</strong> Playwright or Puppeteer tells a
+      browser what to do. Remote Browser supplies and manages the browsers those
+      programs connect to. An LLM can be added to its Playground, but it is
+      optional, separately configured and not a guarantee of safe automation.
     </p>
     <h2 id="where-it-fits">
       Where it fits<button
@@ -257,7 +258,8 @@
       aria-label="Your program connects to the Remote Browser service, which manages a dedicated virtual machine for each browser"
     >
       <div>
-        <strong>Your program</strong><small>Playwright, Puppeteer, an SDK or the Playground</small>
+        <strong>Your program</strong
+        ><small>Playwright, Puppeteer, an SDK or the Playground</small>
       </div>
       <span class="arrow">→</span>
       <div>
@@ -265,27 +267,32 @@
         ><small>Workspace, API keys, browser lifecycle and connections</small>
       </div>
       <span class="arrow">→</span>
-      <div><strong>Browser VMs</strong><small>One dedicated VM per browser instance</small></div>
+      <div>
+        <strong>Browser VMs</strong
+        ><small>One dedicated VM per browser instance</small>
+      </div>
     </div>
     <p class="caption">
-      Conceptual diagram based on the project's own documentation. It describes the design, not an
-      independent security or performance test.
+      Conceptual diagram based on the project's own documentation. It describes
+      the design, not an independent security or performance test.
     </p>
     <div class="cards">
       <article class="card">
         <h3>Good fit</h3>
         <p>
-          Running separate browser sessions for automated testing, scripted research or
-          browser-controlled workflows when a single local browser is not enough. The service
-          handles launch, status, suspend, resume and termination.
+          Running separate browser sessions for automated testing, scripted
+          research or browser-controlled workflows when a single local browser
+          is not enough. The service handles launch, status, suspend, resume and
+          termination.
         </p>
       </article>
       <article class="card">
         <h3>Not what it does</h3>
         <p>
-          It is not a language model, a general website-hosting platform, or permission to act in
-          somebody's account. It does not establish that an automation is correct, that a site
-          permits it, or that a website will accept automated traffic.
+          It is not a language model, a general website-hosting platform, or
+          permission to act in somebody's account. It does not establish that an
+          automation is correct, that a site permits it, or that a website will
+          accept automated traffic.
         </p>
       </article>
     </div>
@@ -304,51 +311,57 @@
       <article class="card">
         <h3>API and automation</h3>
         <p>
-          The REST API manages browser instances. Programs drive a running browser through a Chrome
-          DevTools Protocol (CDP) WebSocket, including Playwright's connect-over-CDP route. API
-          calls and CDP connections require Bearer authentication.
+          The REST API manages browser instances. Programs drive a running
+          browser through a Chrome DevTools Protocol (CDP) WebSocket, including
+          Playwright's connect-over-CDP route. API calls and CDP connections
+          require Bearer authentication.
         </p>
         <p>
-          Workspace API keys have expiry choices and are shown only once. The service stores a
-          digest, not a recoverable copy. Keys and browser-session data should be treated as
-          credentials.
+          Workspace API keys have expiry choices and are shown only once. The
+          service stores a digest, not a recoverable copy. Keys and
+          browser-session data should be treated as credentials.
         </p>
       </article>
       <article class="card">
         <h3>Node.js and Python SDKs</h3>
         <p>
-          Official SDK documentation names <code>@remotebrowser/sdk</code> for Node.js 22+ and
-          <code>remotebrowser</code> for Python 3.11+. They wrap the API and take a server URL and
-          an API key. The server package itself currently requires Node.js 22.12 or later.
+          Official SDK documentation names <code>@remotebrowser/sdk</code> for
+          Node.js 22+ and <code>remotebrowser</code> for Python 3.11+. They wrap
+          the API and take a server URL and an API key. The server package
+          itself currently requires Node.js 22.12 or later.
         </p>
         <p>
-          This page links to the documented routes; no package was installed or executed for this
-          review.
+          This page links to the documented routes; no package was installed or
+          executed for this review.
         </p>
       </article>
       <article class="card">
         <h3>Keep or end a session</h3>
         <p>
-          Suspend saves the VM state and releases its running memory. Resume restores the session.
-          Terminate stops it and removes its machine directory. Persistent VM storage is needed for
-          sessions to survive a host restart.
+          Suspend saves the VM state and releases its running memory. Resume
+          restores the session. Terminate stops it and removes its machine
+          directory. Persistent VM storage is needed for sessions to survive a
+          host restart.
         </p>
         <p>
-          Those operations have different consequences. Terminate is not a pause, and restoring a
-          logged-in browser can restore access to an account.
+          Those operations have different consequences. Terminate is not a
+          pause, and restoring a logged-in browser can restore access to an
+          account.
         </p>
       </article>
       <article class="card">
         <h3>Optional natural-language harness</h3>
         <p>
-          The Playground can send a task and the open page's accessibility tree to an
-          OpenAI-compatible chat-completions service. That service writes a script; Remote Browser
-          checks it before running it. Without an LLM, the Playground still accepts scripts.
+          The Playground can send a task and the open page's accessibility tree
+          to an OpenAI-compatible chat-completions service. That service writes
+          a script; Remote Browser checks it before running it. Without an LLM,
+          the Playground still accepts scripts.
         </p>
         <p>
-          The project explicitly warns that script verification is not a sandbox: a permitted script
-          still controls the browser. Page content and task text go to the configured model provider
-          unless a local model server is used.
+          The project explicitly warns that script verification is not a
+          sandbox: a permitted script still controls the browser. Page content
+          and task text go to the configured model provider unless a local model
+          server is used.
         </p>
       </article>
     </div>
@@ -364,36 +377,40 @@
       </button>
     </h2>
     <p>
-      The current quick start for Linux needs KVM access, Docker and PostgreSQL. Running from source
-      also requires QEMU, a C compiler and other host tools. The development setup can fall back to
-      embedded PGlite when no database URL is supplied; the production guide requires PostgreSQL
-      configuration.
+      The current quick start for Linux needs KVM access, Docker and PostgreSQL.
+      Running from source also requires QEMU, a C compiler and other host tools.
+      The development setup can fall back to embedded PGlite when no database
+      URL is supplied; the production guide requires PostgreSQL configuration.
     </p>
     <div class="cards">
       <article class="card">
         <h3>Hardware access</h3>
         <p>
-          Linux uses QEMU/KVM. The documented macOS source route targets Apple silicon with
-          Hypervisor.framework. This is more than serving a Node.js web app: check the host's
-          virtualization support before choosing infrastructure.
+          Linux uses QEMU/KVM. The documented macOS source route targets Apple
+          silicon with Hypervisor.framework. This is more than serving a Node.js
+          web app: check the host's virtualization support before choosing
+          infrastructure.
         </p>
         <p>
-          Default configuration is two virtual CPUs and 4G of memory per browser VM. These are
-          configuration defaults, not measured total-host requirements or a concurrency guarantee.
-          Memory and simultaneous VM starts can limit the fleet.
+          Default configuration is two virtual CPUs and 4G of memory per browser
+          VM. These are configuration defaults, not measured total-host
+          requirements or a concurrency guarantee. Memory and simultaneous VM
+          starts can limit the fleet.
         </p>
       </article>
       <article class="card">
         <h3>Production operations</h3>
         <p>
-          The production guide requires a public HTTPS origin, session/resource secrets, database
-          connection and SMTP-based sign-in configuration. Keep VM data on persistent storage and
-          plan updates, monitoring and backups.
+          The production guide requires a public HTTPS origin, session/resource
+          secrets, database connection and SMTP-based sign-in configuration.
+          Keep VM data on persistent storage and plan updates, monitoring and
+          backups.
         </p>
         <p>
-          The local quick start exposes a Docker socket to build VM images. The project's own
-          warning says that socket gives full control of the host. Production guidance instead
-          builds the image separately, then runs the service without that socket.
+          The local quick start exposes a Docker socket to build VM images. The
+          project's own warning says that socket gives full control of the host.
+          Production guidance instead builds the image separately, then runs the
+          service without that socket.
         </p>
       </article>
     </div>
@@ -410,25 +427,28 @@
     </h2>
     <ul>
       <li>
-        The design gives every browser its own VM instead of sharing the host kernel. That is the
-        project's architecture, not a claim that escapes are impossible.
+        The design gives every browser its own VM instead of sharing the host
+        kernel. That is the project's architecture, not a claim that escapes are
+        impossible.
       </li>
       <li>
-        The sandboxing guide says VMs can still reach other hosts on the network. Use a host
-        firewall or upstream proxy where network access needs restriction.
+        The sandboxing guide says VMs can still reach other hosts on the
+        network. Use a host firewall or upstream proxy where network access
+        needs restriction.
       </li>
       <li>
-        CDP and QEMU VNC are intended to remain on host loopback. The documented VNC server has no
-        password, so exposing it is unsafe.
+        CDP and QEMU VNC are intended to remain on host loopback. The documented
+        VNC server has no password, so exposing it is unsafe.
       </li>
       <li>
-        Untrusted page content can steer a model. Checking a script does not make an unauthorized
-        click, message, purchase or disclosure acceptable.
+        Untrusted page content can steer a model. Checking a script does not
+        make an unauthorized click, message, purchase or disclosure acceptable.
       </li>
       <li>
-        No security audit, production installation, throughput test or independent performance
-        benchmark was performed for this page. The documentation's stronger isolation/performance
-        language is not repeated as a measured result.
+        No security audit, production installation, throughput test or
+        independent performance benchmark was performed for this page. The
+        documentation's stronger isolation/performance language is not repeated
+        as a measured result.
       </li>
     </ul>
     <h2 id="cost-and-license">
@@ -443,15 +463,17 @@
       </button>
     </h2>
     <p>
-      The repository is labeled <strong>AGPL-3.0-only</strong>. Open-source code does not include
-      free compute, storage, network traffic, SMTP, proxy service or model inference. No
-      hosted-service tariff was verified in this review.
+      The repository is labeled <strong>AGPL-3.0-only</strong>. Open-source code
+      does not include free compute, storage, network traffic, SMTP, proxy
+      service or model inference. No hosted-service tariff was verified in this
+      review.
     </p>
     <p>
-      AGPL is a copyleft license. Section 13 specifically addresses modified versions used over a
-      network and an offer of their corresponding source to remote users. Review the actual license
-      and your deployment/distribution changes rather than treating it as a permissive license or
-      assuming every use has identical obligations.
+      AGPL is a copyleft license. Section 13 specifically addresses modified
+      versions used over a network and an offer of their corresponding source to
+      remote users. Review the actual license and your deployment/distribution
+      changes rather than treating it as a permissive license or assuming every
+      use has identical obligations.
     </p>
     <h2 id="a-sensible-first-evaluation">
       A sensible first evaluation<button
@@ -466,21 +488,22 @@
     </h2>
     <ol>
       <li>
-        Read the getting-started and production guides before selecting a host. Confirm
-        virtualization access, persistent disk and enough resources.
+        Read the getting-started and production guides before selecting a host.
+        Confirm virtualization access, persistent disk and enough resources.
       </li>
       <li>
-        If deployment is separately approved, begin with a disposable browser and a non-sensitive
-        test page. Keep production credentials and real customer data out of the first test.
+        If deployment is separately approved, begin with a disposable browser
+        and a non-sensitive test page. Keep production credentials and real
+        customer data out of the first test.
       </li>
       <li>
-        Test lifecycle, authentication, isolation and cleanup before introducing an LLM. Keep human
-        approval around consequential actions.
+        Test lifecycle, authentication, isolation and cleanup before introducing
+        an LLM. Keep human approval around consequential actions.
       </li>
     </ol>
     <p>
-      Reading this page starts nothing. No software was installed, no key collected, no account
-      created, and no browser fleet deployed.
+      Reading this page starts nothing. No software was installed, no key
+      collected, no account created, and no browser fleet deployed.
     </p>
     <h2 id="sources-and-freshness">
       Sources and freshness<button
@@ -494,61 +517,80 @@
       </button>
     </h2>
     <p>
-      Repository and documentation inspected 21 November 2026. The latest source commit observed was
+      Repository and documentation inspected 21 November 2026. The latest source
+      commit observed was
       <a
         href="https://github.com/remotebrowser/remotebrowser/commit/b872ef227d815be4ff9e93c7a0e72335fbfbcbb7"
         >b872ef2</a
-      >, dated 21 November 2026. The repository is not marked archived. These are observations, not
-      a maintenance or support guarantee.
+      >, dated 21 November 2026. The repository is not marked archived. These
+      are observations, not a maintenance or support guarantee.
     </p>
     <ul class="source-list">
       <li>
-        <a href="https://github.com/remotebrowser/remotebrowser">Repository and README</a> ·
+        <a href="https://github.com/remotebrowser/remotebrowser"
+          >Repository and README</a
+        >
+        ·
         <a href="https://remotebrowser.ai">Project documentation</a>
       </li>
       <li>
-        <a href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/getting-started.md"
+        <a
+          href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/getting-started.md"
           >Linux quick start</a
         >
         ·
-        <a href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/setup.md"
+        <a
+          href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/setup.md"
           >Development setup, including macOS</a
         >
       </li>
       <li>
-        <a href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/api.md"
+        <a
+          href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/api.md"
           >API and authentication</a
         >
-        · <a href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/sdk.md">SDKs</a> ·
-        <a href="https://github.com/remotebrowser/remotebrowser/blob/main/package.json"
+        ·
+        <a
+          href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/sdk.md"
+          >SDKs</a
+        >
+        ·
+        <a
+          href="https://github.com/remotebrowser/remotebrowser/blob/main/package.json"
           >Server requirements</a
         >
       </li>
       <li>
-        <a href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/self-hosting.md"
+        <a
+          href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/self-hosting.md"
           >Production self-hosting</a
         >
         ·
-        <a href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/sandboxing.md"
+        <a
+          href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/sandboxing.md"
           >VM lifecycle and network boundaries</a
         >
         ·
-        <a href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/isolation.md"
+        <a
+          href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/isolation.md"
           >Isolation design</a
         >
       </li>
       <li>
-        <a href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/harness.md"
+        <a
+          href="https://github.com/remotebrowser/remotebrowser/blob/main/docs/harness.md"
           >Optional LLM harness and its limits</a
         >
         ·
-        <a href="https://github.com/remotebrowser/remotebrowser/blob/main/LICENSE"
+        <a
+          href="https://github.com/remotebrowser/remotebrowser/blob/main/LICENSE"
           >License, including section 13</a
         >
       </li>
     </ul>
     <footer>
-      <a href="../">Kaji</a> · Public-source explainer, not a deployment or security certification.
+      <a href="../">Kaji</a> · Public-source explainer, not a deployment or
+      security certification.
     </footer>
   </main>
   <p
@@ -563,14 +605,16 @@
       max-width: 70ch;
     "
   >
-    Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+    Built with AI assistance (Instinct and others). Not everything has been
+    reviewed by Irvan.
   </p>
   <script>
     document.addEventListener("click", async (event) => {
       const button = event.target.closest(".permalink");
       if (!button) return;
       const original = button.textContent;
-      const url = location.origin + location.pathname + "#" + button.dataset.section;
+      const url =
+        location.origin + location.pathname + "#" + button.dataset.section;
       try {
         await navigator.clipboard.writeText(url);
         button.textContent = "Copied";

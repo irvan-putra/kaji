@@ -154,8 +154,12 @@ Two limits of that pattern, if you build on it:
 
 ```js
 // One continuous path: no stop at every key, constant speed
-const path = new THREE.CatmullRomCurve3(keys.map((k) => new THREE.Vector3(...k.pos)));
-const look = new THREE.CatmullRomCurve3(keys.map((k) => new THREE.Vector3(...k.look)));
+const path = new THREE.CatmullRomCurve3(
+  keys.map((k) => new THREE.Vector3(...k.pos)),
+);
+const look = new THREE.CatmullRomCurve3(
+  keys.map((k) => new THREE.Vector3(...k.look)),
+);
 const p = new THREE.Vector3(),
   l = new THREE.Vector3(); // reused, see Stutter
 
@@ -216,9 +220,24 @@ function followCamera(dt) {
 
   // 3. place the camera on that ray, then damp the sideways follow
   desiredPos.copy(pivot).addScaledVector(dir, dist);
-  camera.position.x = THREE.MathUtils.damp(camera.position.x, desiredPos.x, 6, dt);
-  camera.position.y = THREE.MathUtils.damp(camera.position.y, desiredPos.y, 6, dt);
-  camera.position.z = THREE.MathUtils.damp(camera.position.z, desiredPos.z, 6, dt);
+  camera.position.x = THREE.MathUtils.damp(
+    camera.position.x,
+    desiredPos.x,
+    6,
+    dt,
+  );
+  camera.position.y = THREE.MathUtils.damp(
+    camera.position.y,
+    desiredPos.y,
+    6,
+    dt,
+  );
+  camera.position.z = THREE.MathUtils.damp(
+    camera.position.z,
+    desiredPos.z,
+    6,
+    dt,
+  );
   camera.lookAt(pivot);
 }
 ```

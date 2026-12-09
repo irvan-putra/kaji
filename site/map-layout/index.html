@@ -7,7 +7,8 @@
     <style>
       body {
         font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
         background: #0f1115;
         color: #e8e9ec;
         margin: 0;
@@ -85,13 +86,16 @@
     <main>
       <h1>Automatic layout for transit-style maps</h1>
       <p>
-        Checked 2026-11-23. Tuju is the case that prompted this note. Tuju&#x27;s layout fix is a
-        separate, ongoing piece of work. Updated 2026-11-23: the two open questions below are now
-        settled as design requirements (see the last section). Updated later the same day: items 1
-        to 3 of the recommended path are now built as small developer tools in the Tuju repository.
-        The drawn map is unchanged (byte-identical SVG); the routing and packing tools are not
-        applied to the live map; LOOM stays parked. Updated again the same day: both tools were
-        tried on a copy of the live geometry and neither result was adopted; see the trials section.
+        Checked 2026-11-23. Tuju is the case that prompted this note.
+        Tuju&#x27;s layout fix is a separate, ongoing piece of work. Updated
+        2026-11-23: the two open questions below are now settled as design
+        requirements (see the last section). Updated later the same day: items 1
+        to 3 of the recommended path are now built as small developer tools in
+        the Tuju repository. The drawn map is unchanged (byte-identical SVG);
+        the routing and packing tools are not applied to the live map; LOOM
+        stays parked. Updated again the same day: both tools were tried on a
+        copy of the live geometry and neither result was adopted; see the trials
+        section.
       </p>
       <h2 id="what-the-map-needs">
         What the map needs<button
@@ -105,52 +109,68 @@
         </button>
       </h2>
       <p>
-        From the feedback on Tuju 0.2.8 and the follow-ups, the layout has to do eight things at
-        once:
+        From the feedback on Tuju 0.2.8 and the follow-ups, the layout has to do
+        eight things at once:
       </p>
       <ol>
-        <li>Keep parallel lines apart (spacing), including walking links beside route lines.</li>
-        <li>Cross as few times as possible, and mark the crossings that remain.</li>
+        <li>
+          Keep parallel lines apart (spacing), including walking links beside
+          route lines.
+        </li>
+        <li>
+          Cross as few times as possible, and mark the crossings that remain.
+        </li>
         <li>Use few bends (no needless turns).</li>
-        <li>Keep every line clear of every piece of text, including multi-line notes.</li>
+        <li>
+          Keep every line clear of every piece of text, including multi-line
+          notes.
+        </li>
         <li>Use the page well (less empty space, less scrolling).</li>
         <li>
-          Keep the real connections: layout may move things, never change which stop joins which.
+          Keep the real connections: layout may move things, never change which
+          stop joins which.
         </li>
         <li>
-          Draw outbound and return as one shared spine with the two directions on opposite sides
-          where the real stop locations support it, and as separate branches only where they
-          actually differ. Stops are merged only after their coordinates are checked, so two
-          different boarding points are never drawn as one stop.
+          Draw outbound and return as one shared spine with the two directions
+          on opposite sides where the real stop locations support it, and as
+          separate branches only where they actually differ. Stops are merged
+          only after their coordinates are checked, so two different boarding
+          points are never drawn as one stop.
         </li>
         <li>
-          Grow tall, not wide: a portrait map that scrolls down reads better on a phone than a wide
-          one.
+          Grow tall, not wide: a portrait map that scrolls down reads better on
+          a phone than a wide one.
         </li>
       </ol>
       <p>
-        Three design requirements frame all eight. First, Tuju is a personal schematic: it is built
-        for one rider, anchored at a chosen starting point, and covers the routes actually ridden
-        from there rather than the whole city network, so geographic fidelity is not a goal in
-        itself. Second, real stop coordinates are a tool for identity and access questions, not a
-        general layout rule: whether two stops are the same station, the same bridge stop on
-        opposite sides of a big road, which side of the road a stop is on when a footbridge is
-        involved and whether it sits before or after the bridge, and which stop is nearer the
-        destination. Nearby stops are never interchangeable on distance alone. The reverse limit
-        also holds: proximity is not walkability. Especially between cities, big roads sometimes
-        have no crossing or footbridge, so two stops can sit close in coordinates and still not
-        connect on foot. Coordinates alone cannot prove a safe or legal crossing; unknown pedestrian
-        access stays marked as unknown, never drawn as a usable walk. Third, the reference look for
-        shared stretches comes from TransJakarta&#x27;s own route diagrams (for example corridor
-        S11): two close parallel direction lines, each direction keeping its own stop marks and its
-        own names on the outside, including stops named as the opposite of another stop. The result
-        stays narrow and never implies that stops facing each other are the same boarding point.
+        Three design requirements frame all eight. First, Tuju is a personal
+        schematic: it is built for one rider, anchored at a chosen starting
+        point, and covers the routes actually ridden from there rather than the
+        whole city network, so geographic fidelity is not a goal in itself.
+        Second, real stop coordinates are a tool for identity and access
+        questions, not a general layout rule: whether two stops are the same
+        station, the same bridge stop on opposite sides of a big road, which
+        side of the road a stop is on when a footbridge is involved and whether
+        it sits before or after the bridge, and which stop is nearer the
+        destination. Nearby stops are never interchangeable on distance alone.
+        The reverse limit also holds: proximity is not walkability. Especially
+        between cities, big roads sometimes have no crossing or footbridge, so
+        two stops can sit close in coordinates and still not connect on foot.
+        Coordinates alone cannot prove a safe or legal crossing; unknown
+        pedestrian access stays marked as unknown, never drawn as a usable walk.
+        Third, the reference look for shared stretches comes from
+        TransJakarta&#x27;s own route diagrams (for example corridor S11): two
+        close parallel direction lines, each direction keeping its own stop
+        marks and its own names on the outside, including stops named as the
+        opposite of another stop. The result stays narrow and never implies that
+        stops facing each other are the same boarding point.
       </p>
       <p>
-        Today the Tuju generator (<code>tools/build_route_map.py</code>) places each column
-        (AI-written code) with fixed x/y values and label offsets, then tests check some geometry
-        afterwards. Every fix is a manual nudge by the AI, and a nudge for one problem tends to
-        create another. The extracted data (<code>data/route-stops.json</code>) holds stop id, name
+        Today the Tuju generator (<code>tools/build_route_map.py</code>) places
+        each column (AI-written code) with fixed x/y values and label offsets,
+        then tests check some geometry afterwards. Every fix is a manual nudge
+        by the AI, and a nudge for one problem tends to create another. The
+        extracted data (<code>data/route-stops.json</code>) holds stop id, name
         and sequence only, with no coordinates.
       </p>
       <h2 id="short-answer">
@@ -164,24 +184,30 @@
           #
         </button>
       </h2>
-      <p>No single free tool does all eight. The best fit is to split the job:</p>
+      <p>
+        No single free tool does all eight. The best fit is to split the job:
+      </p>
       <ul>
         <li>
-          <strong>Shape of the network</strong> (bends, crossings, shared spines): a small
-          purpose-built solver. LOOM/octi is parked for now (see the caveat in option 1).
+          <strong>Shape of the network</strong> (bends, crossings, shared
+          spines): a small purpose-built solver. LOOM/octi is parked for now
+          (see the caveat in option 1).
         </li>
         <li>
-          <strong>Walking links and text clearance</strong>: obstacle-avoiding connector routing
-          (libavoid), or the same idea in a few dozen lines of grid search.
+          <strong>Walking links and text clearance</strong>: obstacle-avoiding
+          connector routing (libavoid), or the same idea in a few dozen lines of
+          grid search.
         </li>
         <li>
-          <strong>Checks</strong>: automated scoring of crossings, bends, line spacing and
-          line-versus-text overlap, so every change is measured, not eyeballed.
+          <strong>Checks</strong>: automated scoring of crossings, bends, line
+          spacing and line-versus-text overlap, so every change is measured, not
+          eyeballed.
         </li>
       </ul>
       <p>
-        The cheapest first step is the last one, because it works with the current fixed-coordinate
-        generator and gives any future engine a target to beat.
+        The cheapest first step is the last one, because it works with the
+        current fixed-coordinate generator and gives any future engine a target
+        to beat.
       </p>
       <h2 id="options">
         Options<button
@@ -194,42 +220,52 @@
           #
         </button>
       </h2>
-      <h3>1. LOOM suite (ad-freiburg/loom): best match for crossings, shared spines, bends</h3>
+      <h3>
+        1. LOOM suite (ad-freiburg/loom): best match for crossings, shared
+        spines, bends
+      </h3>
       <ul>
         <li>
           Source:
-          <a href="https://github.com/ad-freiburg/loom">https://github.com/ad-freiburg/loom</a> ,
-          GPL-3.0, C++, 317 stars when checked.
+          <a href="https://github.com/ad-freiburg/loom"
+            >https://github.com/ad-freiburg/loom</a
+          >
+          , GPL-3.0, C++, 317 stars when checked.
         </li>
         <li>
-          Pipeline of command-line tools reading and writing GeoJSON line graphs:
+          Pipeline of command-line tools reading and writing GeoJSON line
+          graphs:
           <code>topo</code> (merge overlapping lines into one shared segment),
-          <code>loom</code> (order the lines inside a shared segment to minimize line crossings),
-          <code>octi</code> (turn the graph into a schematic with horizontal, vertical and 45-degree
-          lines), <code>transitmap -l</code> (render SVG with labels).
+          <code>loom</code> (order the lines inside a shared segment to minimize
+          line crossings), <code>octi</code> (turn the graph into a schematic
+          with horizontal, vertical and 45-degree lines),
+          <code>transitmap -l</code> (render SVG with labels).
         </li>
         <li>
-          Papers behind it: Bast, Brosi, Storandt, &quot;Metro Maps on Octilinear Grid Graphs&quot;
-          (EuroVis 2020,
-          <a href="https://doi.org/10.1111/cgf.13986">https://doi.org/10.1111/cgf.13986</a>) and
-          &quot;Metro Maps on Flexible Base Grids&quot; (SSTD 2021). Only the titles and the README
-          were read, not the papers&#x27; full text.
+          Papers behind it: Bast, Brosi, Storandt, &quot;Metro Maps on
+          Octilinear Grid Graphs&quot; (EuroVis 2020,
+          <a href="https://doi.org/10.1111/cgf.13986"
+            >https://doi.org/10.1111/cgf.13986</a
+          >) and &quot;Metro Maps on Flexible Base Grids&quot; (SSTD 2021). Only
+          the titles and the README were read, not the papers&#x27; full text.
         </li>
         <li>
-          Why it fits: a shared spine drawn once with several lines side by side is exactly what
-          Tuju&#x27;s 4/6/7E and 10/7F stretches are, and ordering lines inside a spine to avoid
-          crossings is what <code>loom</code> is for.
+          Why it fits: a shared spine drawn once with several lines side by side
+          is exactly what Tuju&#x27;s 4/6/7E and 10/7F stretches are, and
+          ordering lines inside a spine to avoid crossings is what
+          <code>loom</code> is for.
         </li>
         <li>
-          <strong>Tested here (small, one-off):</strong> built from source (commit 1e47578, dated
-          2026-07-24) with cmake and g++, then ran two inputs through
-          <code>loom | octi | transitmap -l</code>: the bundled Freiburg example, and a made-up
-          8-stop, 3-line toy graph with one shared stretch (<a href="toy.json">toy.json</a>). Both
-          finished without errors (about 0.2 s for Freiburg on a 2-core sandbox; one run, not a
-          performance measurement). Renders below. In the toy, the three lines run side by side
-          through the shared stretch and the drawing uses only straight vertical and horizontal
-          segments. In the Freiburg render the shared stretches are bundled, with 45-degree
-          diagonals.
+          <strong>Tested here (small, one-off):</strong> built from source
+          (commit 1e47578, dated 2026-07-24) with cmake and g++, then ran two
+          inputs through <code>loom | octi | transitmap -l</code>: the bundled
+          Freiburg example, and a made-up 8-stop, 3-line toy graph with one
+          shared stretch (<a href="toy.json">toy.json</a>). Both finished
+          without errors (about 0.2 s for Freiburg on a 2-core sandbox; one run,
+          not a performance measurement). Renders below. In the toy, the three
+          lines run side by side through the shared stretch and the drawing uses
+          only straight vertical and horizontal segments. In the Freiburg render
+          the shared stretches are bundled, with 45-degree diagonals.
         </li>
       </ul>
       <figure>
@@ -239,7 +275,8 @@
           loading="lazy"
         />
         <figcaption>
-          LOOM output for the bundled Freiburg example, octilinear, with shared stretches bundled
+          LOOM output for the bundled Freiburg example, octilinear, with shared
+          stretches bundled
         </figcaption>
       </figure>
       <figure>
@@ -248,61 +285,71 @@
           alt="LOOM output for a made-up 3-line toy graph with one shared stretch"
           loading="lazy"
         />
-        <figcaption>LOOM output for a made-up 3-line toy graph with one shared stretch</figcaption>
+        <figcaption>
+          LOOM output for a made-up 3-line toy graph with one shared stretch
+        </figcaption>
       </figure>
       <ul>
         <li>
-          <strong>Not tested:</strong> Tuju&#x27;s real network, labels (no station names appear in
-          the two renders, so label behaviour is unknown), and walking links (the tool has no
-          walking-link concept; modelling one as an extra dashed &quot;line&quot; is an untested
+          <strong>Not tested:</strong> Tuju&#x27;s real network, labels (no
+          station names appear in the two renders, so label behaviour is
+          unknown), and walking links (the tool has no walking-link concept;
+          modelling one as an extra dashed &quot;line&quot; is an untested
           idea). Real input needs stop coordinates, which means re-reading
           <code>stops.txt</code> from the GTFS feed.
         </li>
         <li>
-          Fit with the shared-spine preference: treating outbound and return as two lines through
-          the same corridor is what <code>topo</code> (merge overlapping segments) and
-          <code>loom</code> (order lines side by side) are built for, and merging is decided from
-          coordinates, which matches the &quot;check real stop locations first&quot; rule. Whether
-          <code>octi</code> can be steered toward a tall, portrait result was not found in the
-          README and was not tested.
+          Fit with the shared-spine preference: treating outbound and return as
+          two lines through the same corridor is what <code>topo</code> (merge
+          overlapping segments) and <code>loom</code> (order lines side by side)
+          are built for, and merging is decided from coordinates, which matches
+          the &quot;check real stop locations first&quot; rule. Whether
+          <code>octi</code> can be steered toward a tall, portrait result was
+          not found in the README and was not tested.
         </li>
         <li>
-          Caveat: <code>octi</code> keeps the map roughly geographic. Tuju&#x27;s current design
-          deliberately straightens each corridor into its own column, and the geographic octilinear
-          look is not the direction for Tuju. LOOM/octi stays parked unless a future test shows it
-          makes the map less wide and easier to follow than the current hand-built layout; that is
-          the bar for revisiting it.
+          Caveat: <code>octi</code> keeps the map roughly geographic.
+          Tuju&#x27;s current design deliberately straightens each corridor into
+          its own column, and the geographic octilinear look is not the
+          direction for Tuju. LOOM/octi stays parked unless a future test shows
+          it makes the map less wide and easier to follow than the current
+          hand-built layout; that is the bar for revisiting it.
         </li>
         <li>
-          License: LOOM is GPL-3.0 (per its GitHub page); Tuju&#x27;s repository carries the
-          AGPL-3.0 text. Whether and how the two combine was not checked and is unresolved here;
-          running LOOM only as a separate build-time command is a different case from copying its
-          code, but that distinction has not been confirmed against the licence text.
+          License: LOOM is GPL-3.0 (per its GitHub page); Tuju&#x27;s repository
+          carries the AGPL-3.0 text. Whether and how the two combine was not
+          checked and is unresolved here; running LOOM only as a separate
+          build-time command is a different case from copying its code, but that
+          distinction has not been confirmed against the licence text.
         </li>
       </ul>
-      <h3>2. Mixed-integer programming for metro maps (Nöllenburg and Wolff)</h3>
+      <h3>
+        2. Mixed-integer programming for metro maps (Nöllenburg and Wolff)
+      </h3>
       <ul>
         <li>
-          Paper: &quot;Drawing and Labeling High-Quality Metro Maps by Mixed-Integer
-          Programming&quot;, IEEE TVCG 2011,
+          Paper: &quot;Drawing and Labeling High-Quality Metro Maps by
+          Mixed-Integer Programming&quot;, IEEE TVCG 2011,
           <a href="https://pubmed.ncbi.nlm.nih.gov/20498505/"
             >https://pubmed.ncbi.nlm.nih.gov/20498505/</a
           >
           . Only the abstract page was read.
         </li>
         <li>
-          yWorks wrote up an implementation using this model with a solver (lpsolve, then CPLEX,
-          which was quicker):
+          yWorks wrote up an implementation using this model with a solver
+          (lpsolve, then CPLEX, which was quicker):
           <a href="https://www.yworks.com/blog/automatic-metro-map-generation"
             >https://www.yworks.com/blog/automatic-metro-map-generation</a
           >
-          . Their post says the full algorithm is not in the yFiles library and the
-          linear-programming part depends on third-party software, and yFiles itself is commercial.
+          . Their post says the full algorithm is not in the yFiles library and
+          the linear-programming part depends on third-party software, and
+          yFiles itself is commercial.
         </li>
         <li>
-          This is the most complete formulation (bends, line length, relative position and labels
-          together), but no ready free implementation was found. Using it would mean writing our own
-          model with a free solver. Untested.
+          This is the most complete formulation (bends, line length, relative
+          position and labels together), but no ready free implementation was
+          found. Using it would mean writing our own model with a free solver.
+          Untested.
         </li>
       </ul>
       <h3>3. libavoid (Adaptagrams): for walking links and text clearance</h3>
@@ -315,39 +362,46 @@
           <a href="https://github.com/mjwybrow/adaptagrams"
             >https://github.com/mjwybrow/adaptagrams</a
           >
-          . C++ library for &quot;object-avoiding orthogonal and polyline connector routing&quot;;
-          used in Inkscape&#x27;s connector tool. The page says there are no official releases yet,
-          though the code is described as stable. Licence: LGPL 2.1 or later, per the header of
+          . C++ library for &quot;object-avoiding orthogonal and polyline
+          connector routing&quot;; used in Inkscape&#x27;s connector tool. The
+          page says there are no official releases yet, though the code is
+          described as stable. Licence: LGPL 2.1 or later, per the header of
           <code>router.h</code> and <code>LICENSE.LGPL</code> in the repo (<a
             href="https://github.com/mjwybrow/adaptagrams/blob/master/cola/libavoid/router.h"
             >https://github.com/mjwybrow/adaptagrams/blob/master/cola/libavoid/router.h</a
           >). The README also mentions commercial licences.
         </li>
         <li>
-          Idea: treat every label and note as an obstacle box, route each walking link around the
-          boxes with few bends, and let the router separate parallel segments. This targets the
-          &quot;lines touching text&quot; and &quot;walking link wanders across the map&quot;
+          Idea: treat every label and note as an obstacle box, route each
+          walking link around the boxes with few bends, and let the router
+          separate parallel segments. This targets the &quot;lines touching
+          text&quot; and &quot;walking link wanders across the map&quot;
           complaints directly.
         </li>
         <li>
-          Untested. It is C++, so using it from Tuju&#x27;s Python build means a wrapper or a small
-          compiled helper.
+          Untested. It is C++, so using it from Tuju&#x27;s Python build means a
+          wrapper or a small compiled helper.
         </li>
       </ul>
       <h3>4. ELK (Eclipse Layout Kernel, elkjs)</h3>
       <ul>
         <li>
-          <a href="https://github.com/kieler/elkjs">https://github.com/kieler/elkjs</a> and
-          <a href="https://eclipse.dev/elk/reference/algorithms/org-eclipse-elk-layered.html"
+          <a href="https://github.com/kieler/elkjs"
+            >https://github.com/kieler/elkjs</a
+          >
+          and
+          <a
+            href="https://eclipse.dev/elk/reference/algorithms/org-eclipse-elk-layered.html"
             >https://eclipse.dev/elk/reference/algorithms/org-eclipse-elk-layered.html</a
           >
-          . JavaScript port of a layered layout algorithm with ports and orthogonal edge routing,
-          built for directed node-link diagrams.
+          . JavaScript port of a layered layout algorithm with ports and
+          orthogonal edge routing, built for directed node-link diagrams.
         </li>
         <li>
-          Fits columns and arrows well, but it lays out graphs where each connection is an edge, not
-          metro lines that share segments, so Tuju&#x27;s shared spines would need workarounds. Its
-          licence is EPL-2.0; a GitHub issue asks about EPL-2.0 and GPLv3 compatibility (<a
+          Fits columns and arrows well, but it lays out graphs where each
+          connection is an edge, not metro lines that share segments, so
+          Tuju&#x27;s shared spines would need workarounds. Its licence is
+          EPL-2.0; a GitHub issue asks about EPL-2.0 and GPLv3 compatibility (<a
             href="https://github.com/kieler/elkjs/issues/312"
             >https://github.com/kieler/elkjs/issues/312</a
           >) and was not resolved here. Untested.
@@ -356,29 +410,32 @@
       <h3>5. Others looked at and set aside</h3>
       <ul>
         <li>
-          <strong>d3-tube-map</strong> (<a href="https://github.com/johnwalley/d3-tube-map"
+          <strong>d3-tube-map</strong> (<a
+            href="https://github.com/johnwalley/d3-tube-map"
             >https://github.com/johnwalley/d3-tube-map</a
           >
-          , BSD 3-Clause): draws London-style maps, but the coordinates are given by hand, so it
-          does not solve layout.
+          , BSD 3-Clause): draws London-style maps, but the coordinates are
+          given by hand, so it does not solve layout.
         </li>
         <li>
-          <strong>metroflow</strong> (<a href="https://github.com/bartromgens/metroflow"
+          <strong>metroflow</strong> (<a
+            href="https://github.com/bartromgens/metroflow"
             >https://github.com/bartromgens/metroflow</a
           >): interactive map editor on canvas; the README calls it pre-alpha.
         </li>
         <li>
           <strong>WebCola</strong> (<a href="https://github.com/tgdwyer/WebCola"
             >https://github.com/tgdwyer/WebCola</a
-          >): constraint-based force layout in the browser; useful for non-overlap and alignment
-          constraints, not metro-specific. Untested.
+          >): constraint-based force layout in the browser; useful for
+          non-overlap and alignment constraints, not metro-specific. Untested.
         </li>
         <li>
-          <strong>OGDF</strong> (<a href="https://www.ogdf.uni-osnabrueck.de/license/"
+          <strong>OGDF</strong> (<a
+            href="https://www.ogdf.uni-osnabrueck.de/license/"
             >https://www.ogdf.uni-osnabrueck.de/license/</a
           >
-          , GPL 2 or 3): large C++ graph drawing framework with orthogonal layout; heavy for this
-          job.
+          , GPL 2 or 3): large C++ graph drawing framework with orthogonal
+          layout; heavy for this job.
         </li>
         <li>
           <strong>Graphviz</strong> (<code>splines=ortho</code>,
@@ -390,8 +447,8 @@
           <strong>Transit app&#x27;s generated maps</strong> (<a
             href="https://blog.transitapp.com/how-we-built-the-worlds-prettiest-auto-generated-transit-maps-12d0c6fa502f/"
             >https://blog.transitapp.com/how-we-built-the-worlds-prettiest-auto-generated-transit-maps-12d0c6fa502f/</a
-          >): a good description of a pipeline (shapes, OSM matching, then drawing), but
-          proprietary, so a source of ideas only.
+          >): a good description of a pipeline (shapes, OSM matching, then
+          drawing), but proprietary, so a source of ideas only.
         </li>
       </ul>
       <h2 id="recommended-path-in-order">
@@ -407,52 +464,68 @@
       </h2>
       <ol>
         <li>
-          <strong>Measure first (no new dependency): built.</strong> Extend Tuju&#x27;s existing
-          geometry tests into one score: count of crossings, count of bends, minimum gap between
-          lines of any colour, and any overlap between a line and a text box (using each
-          label&#x27;s estimated width, including wrapped notes). Print it for every build. This
-          turns &quot;try to decrease crossings&quot; into a number that must go down. Implemented
-          2026-11-23 as <code>tools/score_route_map.py</code> in the Tuju repository, printed by
-          every map build. One caveat on the numbers: label boxes use an estimated width per
-          character and curves are approximated by short segments, so a score is an estimate for
-          comparing builds, not verified layout quality; a human still checks the rendered map.
+          <strong>Measure first (no new dependency): built.</strong> Extend
+          Tuju&#x27;s existing geometry tests into one score: count of
+          crossings, count of bends, minimum gap between lines of any colour,
+          and any overlap between a line and a text box (using each label&#x27;s
+          estimated width, including wrapped notes). Print it for every build.
+          This turns &quot;try to decrease crossings&quot; into a number that
+          must go down. Implemented 2026-11-23 as
+          <code>tools/score_route_map.py</code> in the Tuju repository, printed
+          by every map build. One caveat on the numbers: label boxes use an
+          estimated width per character and curves are approximated by short
+          segments, so a score is an estimate for comparing builds, not verified
+          layout quality; a human still checks the rendered map.
         </li>
         <li>
-          <strong>Route walking links by search: built as a tool, not applied to the map.</strong>
-          Put all label boxes and route lines on a coarse grid as blocked cells with a margin, then
-          find each walking link with A* that charges for bends and crossings. This is the same idea
-          as libavoid in a small amount of Python and keeps the build dependency-free. Implemented
-          2026-11-23 as <code>tools/route_walk_links.py</code>: unit-tested on synthetic scenes
-          (labels avoided, straight runs preferred, a short detour can beat a crossing), producing
-          orthogonal links in the same style as the hand-drawn walks. It is not wired into the
-          generator and has not routed any link on the live map; adopting it for a specific walk is
-          a separate, per-link step.
+          <strong
+            >Route walking links by search: built as a tool, not applied to the
+            map.</strong
+          >
+          Put all label boxes and route lines on a coarse grid as blocked cells
+          with a margin, then find each walking link with A* that charges for
+          bends and crossings. This is the same idea as libavoid in a small
+          amount of Python and keeps the build dependency-free. Implemented
+          2026-11-23 as <code>tools/route_walk_links.py</code>: unit-tested on
+          synthetic scenes (labels avoided, straight runs preferred, a short
+          detour can beat a crossing), producing orthogonal links in the same
+          style as the hand-drawn walks. It is not wired into the generator and
+          has not routed any link on the live map; adopting it for a specific
+          walk is a separate, per-link step.
         </li>
         <li>
-          <strong>Pack columns by search: built as a tool, not applied to the map.</strong> Treat
-          each corridor (outbound and return together where coordinates allow) as a movable block,
-          with a fixed page width and free height, and minimise total link length plus the score
-          above. Pure Python local search is enough at Tuju&#x27;s size. Implemented 2026-11-23 as
-          <code>tools/pack_columns.py</code>: simulated annealing over block positions, unit-tested
-          for overlap-free, in-width, cost-reducing placements. No corridor of the live map has been
-          repacked with it.
+          <strong
+            >Pack columns by search: built as a tool, not applied to the
+            map.</strong
+          >
+          Treat each corridor (outbound and return together where coordinates
+          allow) as a movable block, with a fixed page width and free height,
+          and minimise total link length plus the score above. Pure Python local
+          search is enough at Tuju&#x27;s size. Implemented 2026-11-23 as
+          <code>tools/pack_columns.py</code>: simulated annealing over block
+          positions, unit-tested for overlap-free, in-width, cost-reducing
+          placements. No corridor of the live map has been repacked with it.
         </li>
         <li>
-          <strong>LOOM stays parked.</strong> An export-and-run experiment (<code
-            >topo | loom | octi</code
-          >) remains worth doing only as a future test of one thing: whether the octilinear result
-          is less wide and easier to follow than the current hand-built layout. It is an option to
-          revisit, not a planned migration; if it does not win, the column layout stays.
+          <strong>LOOM stays parked.</strong> An export-and-run experiment
+          (<code>topo | loom | octi</code>) remains worth doing only as a future
+          test of one thing: whether the octilinear result is less wide and
+          easier to follow than the current hand-built layout. It is an option
+          to revisit, not a planned migration; if it does not win, the column
+          layout stays.
         </li>
       </ol>
       <p>
-        Items 1 to 3 are built as developer tools in the Tuju repository, documented in
-        <a href="https://github.com/irvan-putra/tuju/blob/628cb3e/tools/LAYOUT_PROPOSALS.md"
+        Items 1 to 3 are built as developer tools in the Tuju repository,
+        documented in
+        <a
+          href="https://github.com/irvan-putra/tuju/blob/628cb3e/tools/LAYOUT_PROPOSALS.md"
           ><code>tools/LAYOUT_PROPOSALS.md</code></a
-        >; only the build-time score print is active, and the written map is byte-identical before
-        and after. The walk router and column packer are opt-in tools; trials on a copy of the live
-        geometry (next section) did not produce adoptable results, and neither is applied to the
-        live map. Item 4&#x27;s tool has been run on example data only and stays parked.
+        >; only the build-time score print is active, and the written map is
+        byte-identical before and after. The walk router and column packer are
+        opt-in tools; trials on a copy of the live geometry (next section) did
+        not produce adoptable results, and neither is applied to the live map.
+        Item 4&#x27;s tool has been run on example data only and stays parked.
       </p>
       <h2 id="trials-on-the-live-map-geometry-2026-11-23">
         Trials on the live map geometry, 2026-11-23<button
@@ -466,50 +539,58 @@
         </button>
       </h2>
       <p>
-        After the tools were built, both opt-in tools were tried against a copy of the current Tuju
-        geometry (version 0.2.14), with the proposed changes rendered at phone width for visual
-        comparison. The main map was not touched. Neither trial produced a result worth adopting
-        as-is:
+        After the tools were built, both opt-in tools were tried against a copy
+        of the current Tuju geometry (version 0.2.14), with the proposed changes
+        rendered at phone width for visual comparison. The main map was not
+        touched. Neither trial produced a result worth adopting as-is:
       </p>
       <ul>
         <li>
-          <b>Walking-link routing: not adopted.</b> Re-routing the map&#x27;s four real walking
-          links with <code>tools/route_walk_links.py</code> ties or loses to the hand-drawn links on
-          three of the four. The router only makes orthogonal paths, so where a clean diagonal is
-          the right shape (one 345-unit diagonal), the routed replacement is longer (405 units),
-          adds two bends and adds a crossing. On the one link where the routed path is shorter, it
-          crowds a parallel line: the minimum gap between lines on that variant drops from 26.3 to
-          13 units, because the router&#x27;s cost has no spacing term. The build-time score is what
-          catches that tradeoff.
+          <b>Walking-link routing: not adopted.</b> Re-routing the map&#x27;s
+          four real walking links with
+          <code>tools/route_walk_links.py</code> ties or loses to the hand-drawn
+          links on three of the four. The router only makes orthogonal paths, so
+          where a clean diagonal is the right shape (one 345-unit diagonal), the
+          routed replacement is longer (405 units), adds two bends and adds a
+          crossing. On the one link where the routed path is shorter, it crowds
+          a parallel line: the minimum gap between lines on that variant drops
+          from 26.3 to 13 units, because the router&#x27;s cost has no spacing
+          term. The build-time score is what catches that tradeoff.
         </li>
         <li>
-          <b>Column packing: not adopted as-is.</b> Modelling the map as three blocks (the main
-          network pinned in place, the two corridor blocks free to move horizontally) and packing
-          them suggests moving one corridor about 320 units to the right, an 11 percent shorter
-          proxy link length, stable across seeds; the other corridor already sits where the packer
-          would put it. The proxy gain does not survive checking against the real geometry.
-          Translating the block naively moves its walking-link connector through a nearby
-          note&#x27;s text (line-through-text overlaps rise from 20 to 29 on the score). Redrawing
-          the two links as straight drops clears that note, but then the shifted block&#x27;s own
-          header labels collide with the straightened links (overlaps 20 to 24, crossings
-          unchanged). A smaller shift with re-anchored labels might clear both constraints; that is
-          untested and remains a hand-design decision for the map&#x27;s owner.
+          <b>Column packing: not adopted as-is.</b> Modelling the map as three
+          blocks (the main network pinned in place, the two corridor blocks free
+          to move horizontally) and packing them suggests moving one corridor
+          about 320 units to the right, an 11 percent shorter proxy link length,
+          stable across seeds; the other corridor already sits where the packer
+          would put it. The proxy gain does not survive checking against the
+          real geometry. Translating the block naively moves its walking-link
+          connector through a nearby note&#x27;s text (line-through-text
+          overlaps rise from 20 to 29 on the score). Redrawing the two links as
+          straight drops clears that note, but then the shifted block&#x27;s own
+          header labels collide with the straightened links (overlaps 20 to 24,
+          crossings unchanged). A smaller shift with re-anchored labels might
+          clear both constraints; that is untested and remains a hand-design
+          decision for the map&#x27;s owner.
         </li>
         <li>
-          <b>What the trials establish:</b> the score is the useful part so far, because it prices
-          the tradeoffs the other tools miss, such as line spacing and text clearance. The router
-          and packer generate candidates that a person still has to verify on rendered pixels; on
-          their own they did not produce adoptable layouts for this map.
+          <b>What the trials establish:</b> the score is the useful part so far,
+          because it prices the tradeoffs the other tools miss, such as line
+          spacing and text clearance. The router and packer generate candidates
+          that a person still has to verify on rendered pixels; on their own
+          they did not produce adoptable layouts for this map.
         </li>
       </ul>
       <p>
-        The trial scripts, numeric results and rendered variants are in the Tuju repository on the
+        The trial scripts, numeric results and rendered variants are in the Tuju
+        repository on the
         <code>layout-trials</code> branch:
         <a href="https://github.com/irvan-putra/tuju/tree/layout-trials"
           >https://github.com/irvan-putra/tuju/tree/layout-trials</a
         >
-        . All score numbers in this section are estimates (estimated label widths, discretized
-        curves), used to compare variants, not measurements of verified layout quality.
+        . All score numbers in this section are estimates (estimated label
+        widths, discretized curves), used to compare variants, not measurements
+        of verified layout quality.
       </p>
       <h2 id="open-questions-settled-2026-11-23">
         Open questions: settled 2026-11-23<button
@@ -523,32 +604,36 @@
         </button>
       </h2>
       <p>
-        Both questions that were open when this note was first written are now settled design
-        requirements:
+        Both questions that were open when this note was first written are now
+        settled design requirements:
       </p>
       <ul>
         <li>
-          <strong>Geographic octilinear as the overall style: no.</strong> Tuju is a personal map
-          anchored at a chosen starting point, not a general city transit map, and the current
-          hand-built column layout stays. An octilinear engine may be worth a fresh look in the
-          future, but only if it makes the map less wide and easier to follow than the naive layout
-          in use today; that is the bar for adopting it, an option rather than a guarantee or a
-          mandatory engine choice.
+          <strong>Geographic octilinear as the overall style: no.</strong> Tuju
+          is a personal map anchored at a chosen starting point, not a general
+          city transit map, and the current hand-built column layout stays. An
+          octilinear engine may be worth a fresh look in the future, but only if
+          it makes the map less wide and easier to follow than the naive layout
+          in use today; that is the bar for adopting it, an option rather than a
+          guarantee or a mandatory engine choice.
         </li>
         <li>
           <strong
-            >Stop coordinates as build input: yes for targeted decisions, not as a general
-            rule.</strong
+            >Stop coordinates as build input: yes for targeted decisions, not as
+            a general rule.</strong
           >
-          Experience with transit maps says real coordinates break down when used as a general
-          layout rule. They are the right tool for deciding whether two stops are the same station,
-          the same bridge stop on opposite sides of a big road, and footbridge access: which side of
-          the road a stop is on, whether it sits before or after the footbridge, and which stop is
-          nearer the destination. That also settles the second open question: the public GTFS
-          feed&#x27;s stop coordinates are useful build input for exactly these checks. The reverse
-          limit holds too: coordinates cannot prove a walk. Where a big road has no crossing or
-          footbridge, stops that are close in coordinates may be unusable as a pedestrian
-          connection, so unknown access is marked unknown rather than drawn as a usable walk.
+          Experience with transit maps says real coordinates break down when
+          used as a general layout rule. They are the right tool for deciding
+          whether two stops are the same station, the same bridge stop on
+          opposite sides of a big road, and footbridge access: which side of the
+          road a stop is on, whether it sits before or after the footbridge, and
+          which stop is nearer the destination. That also settles the second
+          open question: the public GTFS feed&#x27;s stop coordinates are useful
+          build input for exactly these checks. The reverse limit holds too:
+          coordinates cannot prove a walk. Where a big road has no crossing or
+          footbridge, stops that are close in coordinates may be unusable as a
+          pedestrian connection, so unknown access is marked unknown rather than
+          drawn as a usable walk.
         </li>
       </ul>
     </main>
@@ -564,14 +649,16 @@
         max-width: 70ch;
       "
     >
-      Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
     </p>
     <script>
       document.addEventListener("click", async (event) => {
         const button = event.target.closest(".permalink");
         if (!button) return;
         const original = button.textContent;
-        const url = location.origin + location.pathname + "#" + button.dataset.section;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
         try {
           await navigator.clipboard.writeText(url);
           button.textContent = "Copied";

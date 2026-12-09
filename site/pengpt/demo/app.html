@@ -305,15 +305,24 @@ repository README; no separate weights license file ships with the project.
     </div>
     <div id="write" data-mode="write">
       <div class="sheet">
-        <svg id="page" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="handwriting"></svg>
+        <svg
+          id="page"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="handwriting"
+        ></svg>
       </div>
     </div>
     <div id="draw" data-mode="draw"></div>
     <footer>
       <span
         ><span id="status"></span
-        ><span id="more" hidden> · <a target="_top">Main demo page</a></span></span
-      ><a href="https://github.com/greydanus/pengpt">github.com/greydanus/pengpt</a>
+        ><span id="more" hidden>
+          · <a target="_top">Main demo page</a></span
+        ></span
+      ><a href="https://github.com/greydanus/pengpt"
+        >github.com/greydanus/pengpt</a
+      >
     </footer>
   </main>
   <div id="wait" role="status" hidden><i></i><span id="eta"></span></div>
@@ -344,7 +353,9 @@ repository README; no separate weights license file ships with the project.
     };
 
     async function inflate(bytes) {
-      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      const stream = new Blob([bytes])
+        .stream()
+        .pipeThrough(new DecompressionStream("deflate-raw"));
       return new Uint8Array(await new Response(stream).arrayBuffer());
     }
 
@@ -366,21 +377,31 @@ repository README; no separate weights license file ships with the project.
           u = new Uint32Array(raw),
           data = [];
         for (let i = 0; i < u.length; i += k)
-          data.push(String.fromCodePoint(...Array.from(u.subarray(i, i + k)).filter((c) => c)));
+          data.push(
+            String.fromCodePoint(
+              ...Array.from(u.subarray(i, i + k)).filter((c) => c),
+            ),
+          );
         return { data, shape };
       }
       const data = new TYPES[descr](raw);
-      return { data: descr === "<i8" ? Int32Array.from(data, Number) : data, shape };
+      return {
+        data: descr === "<i8" ? Int32Array.from(data, Number) : data,
+        shape,
+      };
     }
 
     async function fetched(url, report = () => {}, range = "") {
       const r = await fetch(
           url,
-          range ? { headers: { Range: "bytes=" + range }, cache: "no-store" } : {},
+          range
+            ? { headers: { Range: "bytes=" + range }, cache: "no-store" }
+            : {},
         ),
         total = +r.headers.get("content-length") || 0,
         chunks = [];
-      if (!r.ok) throw new Error(`${url.split("/").pop()} is not there (${r.status})`);
+      if (!r.ok)
+        throw new Error(`${url.split("/").pop()} is not there (${r.status})`);
       for (let reader = r.body.getReader(), got = 0; ;) {
         const { done, value } = await reader.read();
         if (done) break;
@@ -389,7 +410,8 @@ repository README; no separate weights license file ships with the project.
       }
       return {
         bytes: new Uint8Array(await new Blob(chunks).arrayBuffer()),
-        size: r.status === 206 ? +r.headers.get("content-range").split("/")[1] : 0,
+        size:
+          r.status === 206 ? +r.headers.get("content-range").split("/")[1] : 0,
       };
     }
 
@@ -427,9 +449,12 @@ repository README; no separate weights license file ships with the project.
         out = {};
       for (const e of entries) {
         const at = e.at - base,
-          from = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true),
+          from =
+            at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true),
           body = b.subarray(from, from + e.size);
-        out[e.name.split("/").pop()] = npy(e.method ? await inflate(body) : body);
+        out[e.name.split("/").pop()] = npy(
+          e.method ? await inflate(body) : body,
+        );
       }
       return out;
     }
@@ -449,7 +474,8 @@ repository README; no separate weights license file ships with the project.
       const bytes = await make();
       if (store) {
         for (const old of await store.keys())
-          if (old.url.split("=")[0] === new URL(key).href.split("=")[0]) await store.delete(old);
+          if (old.url.split("=")[0] === new URL(key).href.split("=")[0])
+            await store.delete(old);
         store.put(key, new Response(bytes)).catch(() => {});
       }
       return bytes;
@@ -457,19 +483,28 @@ repository README; no separate weights license file ships with the project.
 
     export async function part(url, name, report) {
       const tail = await (tails[url] =
-        tails[url] || fetched(url, (got, total) => total > 65536 && report(got, total), "-65536"));
+        tails[url] ||
+        fetched(
+          url,
+          (got, total) => total > 65536 && report(got, total),
+          "-65536",
+        ));
       const d = directory(tail.bytes),
         start = tail.size - tail.bytes.length;
       const whole =
         !tail.size || d.at >= start
           ? tail.bytes.subarray(tail.size ? d.at - start : d.at)
-          : (await fetched(url, undefined, `${d.at}-${d.at + d.size - 1}`)).bytes;
+          : (await fetched(url, undefined, `${d.at}-${d.at + d.size - 1}`))
+              .bytes;
       const list = listing(whole, d.count),
         mine = list.filter((e) => e.name.startsWith(name + "/")),
         last = Math.max(...mine.map((e) => e.at));
       if (!tail.size) return unpack(tail.bytes, 0, mine);
       const from = Math.min(...mine.map((e) => e.at)),
-        to = Math.min(d.at, ...list.filter((e) => e.at > last).map((e) => e.at));
+        to = Math.min(
+          d.at,
+          ...list.filter((e) => e.at > last).map((e) => e.at),
+        );
       return unpack(
         await kept(
           `${url}?${name}=${from}-${to}-${tail.size}`,
@@ -512,8 +547,11 @@ repository README; no separate weights license file ships with the project.
     export async function accelerate(pen) {
       simd =
         simd ||
-        (await WebAssembly.instantiate(Uint8Array.from(atob(MATVEC), (c) => c.charCodeAt(0))))
-          .instance.exports;
+        (
+          await WebAssembly.instantiate(
+            Uint8Array.from(atob(MATVEC), (c) => c.charCodeAt(0)),
+          )
+        ).instance.exports;
       const mats = Object.values(pen.w).filter((W) => W.q),
         need = mats.reduce((n, W) => n + W.q.length + 4 * W.r + 8, 0);
       let p = simd.memory.buffer.byteLength;
@@ -592,14 +630,16 @@ repository README; no separate weights license file ships with the project.
           total = 0;
         for (let j = 0; j < n; j++) {
           let a = 0;
-          for (let d = 0, at = j * C + o; d < hd; d++) a += K[at + d] * q[o + d];
+          for (let d = 0, at = j * C + o; d < hd; d++)
+            a += K[at + d] * q[o + d];
           p[j] = a * scale;
           top = Math.max(top, p[j]);
         }
         for (let j = 0; j < n; j++) total += p[j] = Math.exp(p[j] - top);
         for (let j = 0; j < n; j++) {
           const w = p[j] / total;
-          for (let d = 0, at = j * C + o; d < hd; d++) out[o + d] += w * V[at + d];
+          for (let d = 0, at = j * C + o; d < hd; d++)
+            out[o + d] += w * V[at + d];
         }
       }
       return out;
@@ -635,7 +675,14 @@ repository README; no separate weights license file ships with the project.
       constructor(z) {
         Object.assign(
           this,
-          { pen_rotary: false, label_drop: 0, hint: 0, format: 1, vector: 0, encoder: null },
+          {
+            pen_rotary: false,
+            label_drop: 0,
+            hint: 0,
+            format: 1,
+            vector: 0,
+            encoder: null,
+          },
           JSON.parse(z.meta.data[0]),
         );
         if (this.format > FORMAT)
@@ -644,17 +691,25 @@ repository README; no separate weights license file ships with the project.
           );
         const w = (this.w = {});
         for (const [k, a] of Object.entries(z)) {
-          if (["meta", "merges", "writers"].includes(k) || k.endsWith(".scale")) continue;
+          if (["meta", "merges", "writers"].includes(k) || k.endsWith(".scale"))
+            continue;
           w[k] =
             a.shape.length === 2
-              ? { q: a.data, s: z[k + ".scale"].data, r: a.shape[0], c: a.shape[1] }
+              ? {
+                  q: a.data,
+                  s: z[k + ".scale"].data,
+                  r: a.shape[0],
+                  c: a.shape[1],
+                }
               : a.data;
         }
         this.writers = z.writers.data;
         const m = z.merges.data,
           n = N_BASE + m.length / 3;
         Object.assign(this, { PAD: n, END: n + 1, WORD: n + 2, BOS: n + 3 });
-        this.paths = Array.from({ length: n + 4 }, (_, i) => (i < 8 ? [DIRECTIONS[i]] : []));
+        this.paths = Array.from({ length: n + 4 }, (_, i) =>
+          i < 8 ? [DIRECTIONS[i]] : [],
+        );
         for (let i = 0; i < m.length; i += 3)
           this.paths[m[i + 2]] = this.paths[m[i]].concat(this.paths[m[i + 1]]);
         this.paths = this.paths.map((path) => {
@@ -662,15 +717,26 @@ repository README; no separate weights license file ships with the project.
             y = 0;
           return path.map(([dx, dy]) => [(x += dx), (y += dy)]);
         });
-        this.deltas = this.paths.map((p) => (p.length ? p[p.length - 1] : [0, 0]));
+        this.deltas = this.paths.map((p) =>
+          p.length ? p[p.length - 1] : [0, 0],
+        );
         this.C = w["tok_emb.weight"].c;
         const hd = (this.hd = this.C / this.n_head),
           half = hd / 2,
           nq = hd >> 2,
           mq = (half - nq) >> 1;
-        this.freq = Float32Array.from({ length: this.bands }, (_, k) => Math.PI / 2 ** (k + 1));
-        this.inv = Float32Array.from({ length: half }, (_, d) => 10000 ** -((2 * d) / hd));
-        this.seq_freq = Float32Array.from({ length: nq }, (_, k) => 10000 ** -(k / nq));
+        this.freq = Float32Array.from(
+          { length: this.bands },
+          (_, k) => Math.PI / 2 ** (k + 1),
+        );
+        this.inv = Float32Array.from(
+          { length: half },
+          (_, d) => 10000 ** -((2 * d) / hd),
+        );
+        this.seq_freq = Float32Array.from(
+          { length: nq },
+          (_, k) => 10000 ** -(k / nq),
+        );
         this.pen_freq = Float32Array.from(
           { length: mq },
           (_, k) => (2 * Math.PI) / (4 * 128 ** (k / Math.max(mq - 1, 1))),
@@ -705,7 +771,9 @@ repository README; no separate weights license file ships with the project.
         if (typeof text !== "string") return text;
         if (!text) return new Float32Array(this.vector);
         if (!this.encoder)
-          throw new Error("a drawing model needs an encoder to turn typed words into a vector");
+          throw new Error(
+            "a drawing model needs an encoder to turn typed words into a vector",
+          );
         return this.encoder(text);
       }
 
@@ -741,9 +809,11 @@ repository README; no separate weights license file ships with the project.
           if (told.some((x) => x)) {
             const c = matvec(w["ctx_proj.weight"], told);
             add(c, row(w["ctx_slot.weight"], 0));
-            for (let k = 0; k < 4; k++) rows.push(rms(c, (k * c.length) / 4, c.length / 4));
+            for (let k = 0; k < 4; k++)
+              rows.push(rms(c, (k * c.length) / 4, c.length / 4));
           }
-          if (flags.some((x) => x)) rows.push(rms(matvec(w["hint_proj.weight"], flags)));
+          if (flags.some((x) => x))
+            rows.push(rms(matvec(w["hint_proj.weight"], flags)));
         } else {
           const ids = [...new TextEncoder().encode(text)]
             .map((b) => b + 1)
@@ -762,7 +832,10 @@ repository README; no separate weights license file ships with the project.
             V = new Float32Array(rows.length * C);
           rows.forEach((c, j) => {
             const kv = matvec(L["cross_attn.kv"], c);
-            K.set(headnorm(kv.subarray(0, C), L["cross_attn.k_norm"], H), j * C);
+            K.set(
+              headnorm(kv.subarray(0, C), L["cross_attn.k_norm"], H),
+              j * C,
+            );
             V.set(kv.subarray(C), j * C);
           });
           return { K, V, n: rows.length };
@@ -787,15 +860,25 @@ repository README; no separate weights license file ships with the project.
           set = live || { guidance, ink, strokes },
           pushed = () => set.guidance ?? (this.label_drop ? 2 : 1);
         if (pushed() !== 1 && !this.label_drop)
-          throw new Error("guidance needs a model trained with --label_drop; this one was not");
-        const clip = (n) => (n == null ? null : Math.min(99, Math.max(0, Math.round(n))));
+          throw new Error(
+            "guidance needs a model trained with --label_drop; this one was not",
+          );
+        const clip = (n) =>
+          n == null ? null : Math.min(99, Math.max(0, Math.round(n)));
         const v = this.style(writer);
-        const seq = [this.BOS, ...prefix.flatMap((word) => [...word, this.WORD, this.WORD])],
+        const seq = [
+            this.BOS,
+            ...prefix.flatMap((word) => [...word, this.WORD, this.WORD]),
+          ],
           given = seq.length;
         const n = Math.min(this.max_seq_length, this.block_size);
-        const texts = (live ? this.label_drop : pushed() !== 1) ? [text, ""] : [text],
+        const texts = (live ? this.label_drop : pushed() !== 1)
+            ? [text, ""]
+            : [text],
           S = texts.length;
-        const K = this.layers.map(() => texts.map(() => new Float32Array(n * C))),
+        const K = this.layers.map(() =>
+            texts.map(() => new Float32Array(n * C)),
+          ),
           V = this.layers.map(() => texts.map(() => new Float32Array(n * C)));
         let cross, asked;
         const told = () => {
@@ -807,9 +890,15 @@ repository README; no separate weights license file ships with the project.
             n == null ? [null, null] : [Math.floor(n / 10), n % 10],
           );
           const hints = digits
-            .map((d, k) => [this.max_text_length + this.text_end - 4 + k, 258 + 10 * k + d])
+            .map((d, k) => [
+              this.max_text_length + this.text_end - 4 + k,
+              258 + 10 * k + d,
+            ])
             .filter((_, k) => digits[k] != null);
-          [cross, asked] = [texts.map((t) => this.context(t, v, hints)), String(want)];
+          [cross, asked] = [
+            texts.map((t) => this.context(t, v, hints)),
+            String(want),
+          ];
         };
         const feats = new Float32Array(4 * this.bands);
         let px = 0,
@@ -844,10 +933,23 @@ repository README; no separate weights license file ships with the project.
               rotate(k, cos, sin, H);
               K[i][s].set(k, t * C);
               V[i][s].set(kv.subarray(C), t * C);
-              add(x, matvec(L["attn.proj"], attend(q, K[i][s], V[i][s], t + 1, H)));
-              const cq = headnorm(matvec(L["cross_attn.q"], rms(x)), L["cross_attn.q_norm"], H),
+              add(
+                x,
+                matvec(L["attn.proj"], attend(q, K[i][s], V[i][s], t + 1, H)),
+              );
+              const cq = headnorm(
+                  matvec(L["cross_attn.q"], rms(x)),
+                  L["cross_attn.q_norm"],
+                  H,
+                ),
                 told = cross[s][i];
-              add(x, matvec(L["cross_attn.proj"], attend(cq, told.K, told.V, told.n, H)));
+              add(
+                x,
+                matvec(
+                  L["cross_attn.proj"],
+                  attend(cq, told.K, told.V, told.n, H),
+                ),
+              );
               const h = matvec(L["fc"], rms(x));
               for (let d = 0; d < h.length; d++) h[d] = Math.max(h[d], 0) ** 2;
               add(x, matvec(L["fc_out"], h));
@@ -863,21 +965,33 @@ repository README; no separate weights license file ships with the project.
             for (let i = 0; i < l.length; i++) total += Math.exp(l[i] - top);
             return l.map((u) => u - top - Math.log(total));
           });
-          const mixed = S === 1 ? logp[0] : logp[1].map((u, i) => u + pushed() * (logp[0][i] - u));
+          const mixed =
+            S === 1
+              ? logp[0]
+              : logp[1].map((u, i) => u + pushed() * (logp[0][i] - u));
           let next = 0;
           if (temperature > 0) {
-            const floor = topK ? Float32Array.from(mixed).sort()[mixed.length - topK] : -Infinity;
+            const floor = topK
+              ? Float32Array.from(mixed).sort()[mixed.length - topK]
+              : -Infinity;
             let top = -Infinity,
               total = 0;
             for (let i = 0; i < mixed.length; i++)
               top = Math.max(
                 top,
-                (mixed[i] = mixed[i] < floor ? -Infinity : mixed[i] / temperature),
+                (mixed[i] =
+                  mixed[i] < floor ? -Infinity : mixed[i] / temperature),
               );
-            for (let i = 0; i < mixed.length; i++) total += mixed[i] = Math.exp(mixed[i] - top);
-            for (let u = rng() * total; next < mixed.length - 1 && (u -= mixed[next]) >= 0;) next++;
+            for (let i = 0; i < mixed.length; i++)
+              total += mixed[i] = Math.exp(mixed[i] - top);
+            for (
+              let u = rng() * total;
+              next < mixed.length - 1 && (u -= mixed[next]) >= 0;
+            )
+              next++;
           } else {
-            for (let i = 1; i < mixed.length; i++) if (mixed[i] > mixed[next]) next = i;
+            for (let i = 1; i < mixed.length; i++)
+              if (mixed[i] > mixed[next]) next = i;
           }
           seq.push(next);
           yield next;
@@ -907,17 +1021,21 @@ repository README; no separate weights license file ships with the project.
             if (down) p.push(x, y, 0);
             down = false;
           } else if (this.paths[t].length) {
-            if (down) for (const [dx, dy] of this.paths[t]) p.push(x + dx, y + dy, 1);
+            if (down)
+              for (const [dx, dy] of this.paths[t]) p.push(x + dx, y + dy, 1);
             x += this.deltas[t][0];
             y += this.deltas[t][1];
           }
         }
-        const raw = Float32Array.from(p, (u, i) => (i % 3 === 2 ? u : u * this.grid)),
+        const raw = Float32Array.from(p, (u, i) =>
+            i % 3 === 2 ? u : u * this.grid,
+          ),
           out = raw.slice();
         for (const [a, b] of spans(raw)) {
           for (let i = a + 1; b - a >= 3 && i < b - 1; i++) {
             out[3 * i] = (raw[3 * i - 3] + raw[3 * i] + raw[3 * i + 3]) / 3;
-            out[3 * i + 1] = (raw[3 * i - 2] + raw[3 * i + 1] + raw[3 * i + 4]) / 3;
+            out[3 * i + 1] =
+              (raw[3 * i - 2] + raw[3 * i + 1] + raw[3 * i + 4]) / 3;
           }
         }
         return out;
@@ -957,7 +1075,14 @@ repository README; no separate weights license file ships with the project.
         yield this.decode(tokens);
       }
 
-      async *write(text, writer = "", temperature = 0, topK = null, seed = 0, nAtATime = 2) {
+      async *write(
+        text,
+        writer = "",
+        temperature = 0,
+        topK = null,
+        seed = 0,
+        nAtATime = 2,
+      ) {
         const rng = mulberry(seed),
           texts = text.split(/\s+/).filter(Boolean),
           bytes = (s) => new TextEncoder().encode(s).length;
@@ -976,7 +1101,9 @@ repository README; no separate weights license file ships with the project.
             rng,
           );
           for (const word of chunk.slice(tokens.length))
-            tokens.push(this.tokens(word, writer, [], temperature, topK, rng)[0] || []);
+            tokens.push(
+              this.tokens(word, writer, [], temperature, topK, rng)[0] || [],
+            );
           tokens = tokens.slice(0, chunk.length);
           for (const t of tokens) yield this.decode(t);
           await tick();
@@ -1015,7 +1142,9 @@ repository README; no separate weights license file ships with the project.
       const t = 1 / (1 + 0.3275911 * Math.abs(x));
       const y =
         1 -
-        ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t +
+        ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t -
+          0.284496736) *
+          t +
           0.254829592) *
           t *
           Math.exp(-x * x);
@@ -1030,7 +1159,8 @@ repository README; no separate weights license file ships with the project.
       for (let i = 0; i < n; i++) mean += x[i] / n;
       for (let i = 0; i < n; i++) v += (x[i] - mean) ** 2 / n;
       const k = 1 / Math.sqrt(v + eps);
-      for (let i = 0; i < n; i++) out[i] = (x[i] - mean) * k * weight[i] + bias[i];
+      for (let i = 0; i < n; i++)
+        out[i] = (x[i] - mean) * k * weight[i] + bias[i];
       return out;
     }
 
@@ -1042,10 +1172,16 @@ repository README; no separate weights license file ships with the project.
         const w = (this.w = {}),
           t = JSON.parse(new TextDecoder().decode(z.tokenizer.data));
         for (const [k, a] of Object.entries(z)) {
-          if (["meta", "tokenizer"].includes(k) || k.endsWith(".scale")) continue;
+          if (["meta", "tokenizer"].includes(k) || k.endsWith(".scale"))
+            continue;
           w[k] =
             a.shape.length === 2
-              ? { q: a.data, s: z[k + ".scale"].data, r: a.shape[0], c: a.shape[1] }
+              ? {
+                  q: a.data,
+                  s: z[k + ".scale"].data,
+                  r: a.shape[0],
+                  c: a.shape[1],
+                }
               : a.data;
         }
         this.ids = new Map(t.vocab.map((token, i) => [token, i]));
@@ -1054,8 +1190,11 @@ repository README; no separate weights license file ships with the project.
 
       tokens(text) {
         const out = [this.bos];
-        for (const word of text.normalize("NFC").replace(/\s+/g, " ").toLowerCase().match(SPLIT) ||
-          []) {
+        for (const word of text
+          .normalize("NFC")
+          .replace(/\s+/g, " ")
+          .toLowerCase()
+          .match(SPLIT) || []) {
           const s = [...new TextEncoder().encode(word)].map((b) => BYTES[b]);
           s[s.length - 1] += "</w>";
           for (;;) {
@@ -1096,7 +1235,12 @@ repository README; no separate weights license file ships with the project.
         for (let l = 0; l < this.n_layer; l++) {
           const p = `encoder.layers.${l}.`;
           const h = x.map((u) =>
-            norm(u, w[p + "layer_norm1.weight"], w[p + "layer_norm1.bias"], this.eps),
+            norm(
+              u,
+              w[p + "layer_norm1.weight"],
+              w[p + "layer_norm1.bias"],
+              this.eps,
+            ),
           );
           const [q, k, v] = ["q", "k", "v"].map((n) =>
             h.map((u) => this.linear(`${p}self_attn.${n}_proj`, u)),
@@ -1106,34 +1250,52 @@ repository README; no separate weights license file ships with the project.
             for (let j = 0; j < H; j++) {
               const s = Float32Array.from({ length: t + 1 }, (_, i) => {
                 let dot = 0;
-                for (let d = j * hd; d < (j + 1) * hd; d++) dot += q[t][d] * k[i][d];
+                for (let d = j * hd; d < (j + 1) * hd; d++)
+                  dot += q[t][d] * k[i][d];
                 return dot * hd ** -0.5;
               });
               const top = Math.max(...s);
               let total = 0;
               for (let i = 0; i <= t; i++) total += s[i] = Math.exp(s[i] - top);
               for (let i = 0; i <= t; i++)
-                for (let d = j * hd; d < (j + 1) * hd; d++) a[d] += (s[i] / total) * v[i][d];
+                for (let d = j * hd; d < (j + 1) * hd; d++)
+                  a[d] += (s[i] / total) * v[i][d];
             }
-            const y = this.linear(p + "self_attn.out_proj", a).map((o, d) => o + u[d]);
+            const y = this.linear(p + "self_attn.out_proj", a).map(
+              (o, d) => o + u[d],
+            );
             const m = this.linear(
               p + "mlp.fc1",
-              norm(y, w[p + "layer_norm2.weight"], w[p + "layer_norm2.bias"], this.eps),
+              norm(
+                y,
+                w[p + "layer_norm2.weight"],
+                w[p + "layer_norm2.bias"],
+                this.eps,
+              ),
             );
-            for (let d = 0; d < m.length; d++) m[d] *= 0.5 * (1 + erf(m[d] / Math.SQRT2));
+            for (let d = 0; d < m.length; d++)
+              m[d] *= 0.5 * (1 + erf(m[d] / Math.SQRT2));
             return this.linear(p + "mlp.fc2", m).map((o, d) => o + y[d]);
           });
         }
         const out = this.linear(
           "head",
-          norm(x[x.length - 1], w["final_layer_norm.weight"], w["final_layer_norm.bias"], this.eps),
+          norm(
+            x[x.length - 1],
+            w["final_layer_norm.weight"],
+            w["final_layer_norm.bias"],
+            this.eps,
+          ),
         );
         const length = Math.hypot(...out);
         return out.map((u) => u / length);
       }
     }
 
-    if (typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope) {
+    if (
+      typeof WorkerGlobalScope !== "undefined" &&
+      self instanceof WorkerGlobalScope
+    ) {
       const held = {},
         said = new Map(),
         live = {};
@@ -1143,7 +1305,9 @@ repository README; no separate weights license file ships with the project.
       const load = (url, name, Kind) =>
         (held[name] =
           held[name] ||
-          Kind.load(url, name, (got, total) => postMessage({ progress: name, got, total })));
+          Kind.load(url, name, (got, total) =>
+            postMessage({ progress: name, got, total }),
+          ));
       self.onmessage = async ({ data: m }) => {
         try {
           if ("pause" in m) return (paused = m.pause) || wake();
@@ -1154,7 +1318,8 @@ repository README; no separate weights license file ships with the project.
               m.words && load(m.file, m.words, Words),
             ]);
           if (words)
-            pen.encoder = (text) => said.get(text) || said.set(text, words.encode(text)).get(text);
+            pen.encoder = (text) =>
+              said.get(text) || said.set(text, words.encode(text)).get(text);
           if (m.text === undefined)
             return postMessage({
               id: m.id,
@@ -1233,14 +1398,17 @@ repository README; no separate weights license file ships with the project.
         hand = $("hand"),
         status = $("status");
       const worker = new Worker(
-        URL.createObjectURL(new Blob([$("pen").textContent], { type: "text/javascript" })),
+        URL.createObjectURL(
+          new Blob([$("pen").textContent], { type: "text/javascript" }),
+        ),
         { type: "module" },
       );
       const sheets = Array.from({ length: N }, () => {
         const div = $("draw").appendChild(
           Object.assign(document.createElement("div"), { className: "sheet" }),
         );
-        div.innerHTML = '<svg viewBox="-0.62 -0.62 1.24 1.24" role="img"></svg>';
+        div.innerHTML =
+          '<svg viewBox="-0.62 -0.62 1.24 1.24" role="img"></svg>';
         return div.firstChild;
       });
       let mode,
@@ -1274,7 +1442,10 @@ repository README; no separate weights license file ships with the project.
 
       function strokes(p, dx = 0, dy = 0) {
         return spans(p).map(([a, b]) =>
-          Array.from({ length: b - a }, (_, i) => [p[3 * (a + i)] + dx, p[3 * (a + i) + 1] + dy]),
+          Array.from({ length: b - a }, (_, i) => [
+            p[3 * (a + i)] + dx,
+            p[3 * (a + i) + 1] + dy,
+          ]),
         );
       }
 
@@ -1301,12 +1472,14 @@ repository README; no separate weights license file ships with the project.
 
       function place(p) {
         const old = before[shown.length],
-          same = old && old.length === p.length && old.every((u, i) => u === p[i]);
+          same =
+            old && old.length === p.length && old.every((u, i) => u === p[i]);
         shown.push(p);
         if (!p.length) return;
         let lo = Infinity,
           hi = -Infinity;
-        for (let i = 0; i < p.length; i += 3) [lo, hi] = [Math.min(lo, p[i]), Math.max(hi, p[i])];
+        for (let i = 0; i < p.length; i += 3)
+          [lo, hi] = [Math.min(lo, p[i]), Math.max(hi, p[i])];
         if (x > 0 && x + hi - lo > width) [x, ln] = [0, ln + 1];
         if (ln > 2 && !page.querySelector(`[y1="${ln * LINE}"]`)) rule(ln);
         for (const points of strokes(p, x - lo, ln * LINE)) {
@@ -1319,7 +1492,9 @@ repository README; no separate weights license file ships with the project.
       function frame(now) {
         const waiting = queue.reduce((n, s) => n + s.points.length - s.n, 0),
           ms = Math.min(now - last, 100);
-        let budget = paused ? 0 : Math.ceil(ms * Math.max(0.19, waiting / 1430));
+        let budget = paused
+          ? 0
+          : Math.ceil(ms * Math.max(0.19, waiting / 1430));
         last = now;
         while (budget > 0 && queue.length) {
           const s = queue[0],
@@ -1402,7 +1577,8 @@ repository README; no separate weights license file ships with the project.
         wait(!MODES[mode].ready);
         if (MODES[mode].ready) return make();
         status.textContent = "";
-        if (!MODES[mode].asked) worker.postMessage({ ...MODES[mode].files, file: FILE, id: mode });
+        if (!MODES[mode].asked)
+          worker.postMessage({ ...MODES[mode].files, file: FILE, id: mode });
         MODES[mode].asked = MODES[mode].asked || performance.now();
         MODES[mode].told = 0;
       }
@@ -1419,7 +1595,8 @@ repository README; no separate weights license file ships with the project.
               ([a, b], [c, d]) => [a + c, b + d],
               [0, 0],
             );
-          if (M.ready || !total || now - M.told < 2000 || now - M.asked < 500) return;
+          if (M.ready || !total || now - M.told < 2000 || now - M.asked < 500)
+            return;
           M.told = now;
           return wait(
             true,
@@ -1427,7 +1604,10 @@ repository README; no separate weights license file ships with the project.
           );
         }
         if (m.error)
-          return wait(false, (status.textContent = `could not run the model: ${m.error}`));
+          return wait(
+            false,
+            (status.textContent = `could not run the model: ${m.error}`),
+          );
         if (m.ready) {
           MODES[m.id].ready = true;
           if (m.id === mode) wait(false);
@@ -1459,7 +1639,8 @@ repository README; no separate weights license file ships with the project.
         clearTimeout(timer);
         timer = setTimeout(make, mode === "write" ? 250 : 700);
       });
-      for (const id of ["hand", "loose"]) $(id).addEventListener("change", make);
+      for (const id of ["hand", "loose"])
+        $(id).addEventListener("change", make);
       for (const id of ["guidance", "ink"])
         $(id).addEventListener("input", () =>
           drawing === run ? worker.postMessage({ tune: tune() }) : make(),
@@ -1494,13 +1675,19 @@ repository README; no separate weights license file ships with the project.
       });
       addEventListener("resize", () => {
         clearTimeout(timer);
-        timer = setTimeout(() => mode === "write" && Math.abs(fits() - width) > 0.3 && make(), 300);
+        timer = setTimeout(
+          () => mode === "write" && Math.abs(fits() - width) > 0.3 && make(),
+          300,
+        );
       });
-      addEventListener("hashchange", () => go(location.hash === "#draw" ? "draw" : "write"));
+      addEventListener("hashchange", () =>
+        go(location.hash === "#draw" ? "draw" : "write"),
+      );
 
       const more = new URLSearchParams(location.search).get("more") || "";
       if (/^\/[^/]/.test(more))
-        Object.assign($("more"), { hidden: false }).querySelector("a").href = more;
+        Object.assign($("more"), { hidden: false }).querySelector("a").href =
+          more;
       if (self !== top) {
         document.documentElement.classList.add("embed");
         new ResizeObserver(() =>
