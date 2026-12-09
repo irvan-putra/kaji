@@ -96,7 +96,11 @@ def check_file(path):
 
 
 def main():
-    files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "node_modules" not in p.parts)
+    files = sorted(
+        p
+        for p in ROOT.rglob("*.html")
+        if ".git" not in p.parts and "node_modules" not in p.parts
+    )
     failed = False
     total_h2 = 0
     for path in files:
