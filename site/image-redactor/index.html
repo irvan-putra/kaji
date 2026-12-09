@@ -176,85 +176,89 @@
       against the source at 4bd5745.
     </p>
     <table>
-      <tr>
-        <th>Claim (from the screenshot)</th>
-        <th>What the source shows</th>
-        <th>Status</th>
-      </tr>
-      <tr>
-        <td>
-          <b>Destructive pixel replacement.</b> <code>paint()</code>
-          overwrites the rasterized pixels directly with
-          <code>fillRect</code> using #151522 and flattens everything into a new
-          PNG buffer. No vector layers, no alpha-channel residue, no trailing
-          bytes from the original file, so it is immune to aCropalypse-style
-          recovery.
-        </td>
-        <td>
-          Accurate for the solid style. <code>paint()</code> fills each solid
-          region with <code>fillRect</code> in #151522 on a canvas created with
-          <code>{alpha: false}</code>; <code>renderPng()</code> paints onto a
-          fresh canvas and re-encodes through
-          <code>toBlob(..., "image/png")</code>. The output is a new encode, so
-          nothing from the original file survives into it. One caveat: the
-          latest commit (4bd5745, newer than the analysis) adds a pixelate
-          style, and the tool's own UI warns "Pixelation can leave details
-          recognizable. Use solid masks for sensitive information." Destructive
-          holds for solid, which is the recommended style.
-        </td>
-        <td>Verified in source, for solid masks</td>
-      </tr>
-      <tr>
-        <td>
-          <b>Automatic metadata stripping.</b> Re-encoding through HTML5 Canvas
-          strips all original EXIF, XMP, ICC profiles and embedded thumbnails on
-          export.
-        </td>
-        <td>
-          True by mechanism: a canvas keeps pixels only, and the exported blob
-          is encoded from those pixels, so source-file metadata has no path into
-          the output. The README promises the same ("without the source
-          metadata"). Not byte-tested here.
-        </td>
-        <td>Verified by mechanism, not byte-tested</td>
-      </tr>
-      <tr>
-        <td>
-          <b>Safe local OCR architecture.</b> <code>app.py</code> pipes the PNG
-          directly to Tesseract via stdin/stdout without writing temporary
-          unredacted files to disk, and binds to 127.0.0.1 by default.
-        </td>
-        <td>
-          Accurate. <code>detect_text()</code> runs
-          <code
-            >subprocess.run(["tesseract", "stdin", "stdout", ...],
-            input=image)</code
-          >, so the image goes in and out through pipes with no temp file. The
-          server binds 127.0.0.1 by default (a <code>--host</code> flag can
-          override it, so the protection depends on the default staying chosen).
-          The extension's content policy also restricts connections to itself,
-          data URLs and 127.0.0.1:3000. One honest note: OCR sees the
-          <i>unredacted</i> image by design, on your own machine, before you
-          mask anything.
-        </td>
-        <td>Verified in source</td>
-      </tr>
-      <tr>
-        <td>
-          <b>Clean extension handoff.</b> <code>review.js</code> re-renders the
-          redacted PNG before sending it back to the source tab via
-          <code>tabs.sendMessage</code>, so the unredacted original is never
-          passed unless the user explicitly clicks "Use original image".
-        </td>
-        <td>
-          Accurate. The approve path calls <code>renderPng()</code> fresh and
-          sends the result with <code>tabs.sendMessage</code>; "Use original
-          image" is a separate explicit button (<code>submitReview(true)</code>)
-          and the status line tells you the original was passed without
-          redaction when you use it.
-        </td>
-        <td>Verified in source</td>
-      </tr>
+      <thead>
+        <tr>
+          <th>Claim (from the screenshot)</th>
+          <th>What the source shows</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <b>Destructive pixel replacement.</b> <code>paint()</code>
+            overwrites the rasterized pixels directly with
+            <code>fillRect</code> using #151522 and flattens everything into a
+            new PNG buffer. No vector layers, no alpha-channel residue, no
+            trailing bytes from the original file, so it is immune to
+            aCropalypse-style recovery.
+          </td>
+          <td>
+            Accurate for the solid style. <code>paint()</code> fills each solid
+            region with <code>fillRect</code> in #151522 on a canvas created
+            with <code>{alpha: false}</code>; <code>renderPng()</code> paints
+            onto a fresh canvas and re-encodes through
+            <code>toBlob(..., "image/png")</code>. The output is a new encode,
+            so nothing from the original file survives into it. One caveat: the
+            latest commit (4bd5745, newer than the analysis) adds a pixelate
+            style, and the tool's own UI warns "Pixelation can leave details
+            recognizable. Use solid masks for sensitive information."
+            Destructive holds for solid, which is the recommended style.
+          </td>
+          <td>Verified in source, for solid masks</td>
+        </tr>
+        <tr>
+          <td>
+            <b>Automatic metadata stripping.</b> Re-encoding through HTML5
+            Canvas strips all original EXIF, XMP, ICC profiles and embedded
+            thumbnails on export.
+          </td>
+          <td>
+            True by mechanism: a canvas keeps pixels only, and the exported blob
+            is encoded from those pixels, so source-file metadata has no path
+            into the output. The README promises the same ("without the source
+            metadata"). Not byte-tested here.
+          </td>
+          <td>Verified by mechanism, not byte-tested</td>
+        </tr>
+        <tr>
+          <td>
+            <b>Safe local OCR architecture.</b> <code>app.py</code> pipes the
+            PNG directly to Tesseract via stdin/stdout without writing temporary
+            unredacted files to disk, and binds to 127.0.0.1 by default.
+          </td>
+          <td>
+            Accurate. <code>detect_text()</code> runs
+            <code
+              >subprocess.run(["tesseract", "stdin", "stdout", ...],
+              input=image)</code
+            >, so the image goes in and out through pipes with no temp file. The
+            server binds 127.0.0.1 by default (a <code>--host</code> flag can
+            override it, so the protection depends on the default staying
+            chosen). The extension's content policy also restricts connections
+            to itself, data URLs and 127.0.0.1:3000. One honest note: OCR sees
+            the <i>unredacted</i> image by design, on your own machine, before
+            you mask anything.
+          </td>
+          <td>Verified in source</td>
+        </tr>
+        <tr>
+          <td>
+            <b>Clean extension handoff.</b> <code>review.js</code> re-renders
+            the redacted PNG before sending it back to the source tab via
+            <code>tabs.sendMessage</code>, so the unredacted original is never
+            passed unless the user explicitly clicks "Use original image".
+          </td>
+          <td>
+            Accurate. The approve path calls <code>renderPng()</code> fresh and
+            sends the result with <code>tabs.sendMessage</code>; "Use original
+            image" is a separate explicit button
+            (<code>submitReview(true)</code>) and the status line tells you the
+            original was passed without redaction when you use it.
+          </td>
+          <td>Verified in source</td>
+        </tr>
+      </tbody>
     </table>
     <p>
       Bottom line: the four claims hold up against the source, with the pixelate
@@ -416,57 +420,67 @@
       extension that sits in the sharing flow itself.
     </p>
     <table>
-      <tr>
-        <th>Tool</th>
-        <th>What it does</th>
-        <th>What it does not do</th>
-      </tr>
-      <tr>
-        <td>
-          <a href="https://exifcleaner.com/">ExifCleaner</a> (desktop, open
-          source)
-        </td>
-        <td>Strips metadata from images and other files by drag and drop.</td>
-        <td>No visual redaction; the picture content stays fully readable.</td>
-      </tr>
-      <tr>
-        <td>
-          <a href="https://github.com/jvoisin/mat2">mat2</a> (command line, open
-          source)
-        </td>
-        <td>Metadata removal for many file types, scriptable.</td>
-        <td>No visual redaction; no graphical flow for quick screenshots.</td>
-      </tr>
-      <tr>
-        <td>
-          <a href="https://blackhighlighter.app/">Black Highlighter</a>
-          (iOS and Mac, paid)
-        </td>
-        <td>
-          Destructive text redaction on device, with automatic detection of
-          words to hide.
-        </td>
-        <td>Apple platforms only; no browser extension in the sharing flow.</td>
-      </tr>
-      <tr>
-        <td>
-          <a href="https://guardianproject.info/apps/org.witness.sscphase1/"
-            >ObscuraCam</a
-          >
-          (Android, open source)
-        </td>
-        <td>Detects faces and pixelates or masks them in photos and video.</td>
-        <td>Face-focused; not a general text or detail redactor.</td>
-      </tr>
-      <tr>
-        <td>Built-in markup tools (phone and desktop)</td>
-        <td>Draw over areas before sharing, always at hand.</td>
-        <td>
-          Behavior varies: some editors flatten on save, some keep the original
-          underneath, and partial-opacity pens can be see-through. Nothing to
-          verify with unless you check the saved file yourself.
-        </td>
-      </tr>
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>What it does</th>
+          <th>What it does not do</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <a href="https://exifcleaner.com/">ExifCleaner</a> (desktop, open
+            source)
+          </td>
+          <td>Strips metadata from images and other files by drag and drop.</td>
+          <td>
+            No visual redaction; the picture content stays fully readable.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://github.com/jvoisin/mat2">mat2</a> (command line,
+            open source)
+          </td>
+          <td>Metadata removal for many file types, scriptable.</td>
+          <td>No visual redaction; no graphical flow for quick screenshots.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://blackhighlighter.app/">Black Highlighter</a>
+            (iOS and Mac, paid)
+          </td>
+          <td>
+            Destructive text redaction on device, with automatic detection of
+            words to hide.
+          </td>
+          <td>
+            Apple platforms only; no browser extension in the sharing flow.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://guardianproject.info/apps/org.witness.sscphase1/"
+              >ObscuraCam</a
+            >
+            (Android, open source)
+          </td>
+          <td>
+            Detects faces and pixelates or masks them in photos and video.
+          </td>
+          <td>Face-focused; not a general text or detail redactor.</td>
+        </tr>
+        <tr>
+          <td>Built-in markup tools (phone and desktop)</td>
+          <td>Draw over areas before sharing, always at hand.</td>
+          <td>
+            Behavior varies: some editors flatten on save, some keep the
+            original underneath, and partial-opacity pens can be see-through.
+            Nothing to verify with unless you check the saved file yourself.
+          </td>
+        </tr>
+      </tbody>
     </table>
 
     <h2 id="denyut-daya">
