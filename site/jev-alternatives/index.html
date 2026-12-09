@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jev and its alternatives: decision models</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2.3rem/1.1 Georgia,
+          serif;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-top: 2rem;
+      }
+      a {
+        color: #176b60;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        padding: 12px 18px;
+        background: #fff8e8;
+        margin: 16px 0;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      td,
+      th {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef2ec;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+        table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 9 Dec 2026</nav>
+    <p class="tag">RESEARCH NOTE</p>
+    <h1>Jev and its alternatives: decision models</h1>
+    <p>
+      You asked whether we have a Kaji page for Jev and its alternatives (we did not; this is it),
+      and sent <a href="https://github.com/bespokelabsai/nimble">bespokelabsai/nimble</a>
+      as one of them. Jev is the model we use in
+      <a href="https://github.com/irvan-putra/sapa">sapa</a>. This page records what Jev is, the
+      open alternative landscape around it, and what a decision model could do in our own repos.
+    </p>
+    <div class="note">
+      <b>Proven vs not.</b> Sources read on 9 Dec 2026:
+      <a href="https://docs.typesafe.ai/concepts/system-one">TypeSafe's System One docs</a> and the
+      <a href="https://github.com/bespokelabsai/nimble">nimble README</a> (with its linked Hugging
+      Face model pages). Benchmark numbers come from nimble's README, which is a vendor document:
+      its self-measured runs are marked as such, and independent standings are under "Unverified".
+    </div>
+
+    <h2 id="what-jev-is">
+      1. What Jev is<button
+        class="permalink"
+        data-section="what-jev-is"
+        aria-label="Copy link to what-jev-is"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      In TypeSafe's own words, System One models are "a class of AI models built to make fast,
+      structured decisions that software can use directly", and Jev is its flagship, "the first
+      System One model". The shape: you send text plus a schema (a list of questions, each a choice
+      from your list or a true/false), and the model returns the picked answer with the probability
+      of each allowed answer. No written-out reasoning, one step, so it is fast. Per nimble's
+      timeline, TypeSafe released Jev on 14 Sep 2026. Access is through the TypeSafe API
+      (console.typesafe.ai); Jev is not open.
+    </p>
+
+    <h2 id="alternatives">
+      2. The alternatives<button
+        class="permalink"
+        data-section="alternatives"
+        aria-label="Copy link to alternatives"
+      >
+        #
+      </button>
+    </h2>
+    <table>
+      <tr>
+        <th></th>
+        <th>What it is</th>
+        <th>Open?</th>
+        <th>Decision Index score</th>
+      </tr>
+      <tr>
+        <td><b>TypeSafe Jev</b></td>
+        <td>
+          The reference decision model; hosted API only. Version 1.13 referenced in nimble's
+          benchmarks; nimble's chart also lists a "Turion Jev 31B" at 70.5.
+        </td>
+        <td>No</td>
+        <td>57.96 for Jev 1.13 (per nimble's README)</td>
+      </tr>
+      <tr>
+        <td>
+          <b><a href="https://github.com/bespokelabsai/nimble">Bespoke Nimble</a></b>
+        </td>
+        <td>
+          Explicitly "Data, Model, Recipe for an open Jev", inspired by Jev's System One approach
+          but not distilled from it. Bespoke-Nimble-9B fine-tunes Qwen3.5-9B with LoRA on answer
+          tokens only; runs locally on Apple Silicon or NVIDIA GPU, and via Ollama (<code
+            >ollama pull nimble</code
+          >). Newer API versions: v4 (9B), v4-max (27B), v4.1 (27B, Nov 2026) at
+          console.bespokelabs.ai with zero data retention. Repo: 2,343 stars, created 18 Sep 2026,
+          actively pushed (7 Dec 2026).
+        </td>
+        <td>
+          Weights, 2,676 training examples and recipe published; no license file on the repo (see
+          Unverified)
+        </td>
+        <td>
+          v4.1: 70.0 overall, tied for #2 at release (nimble's chart); v4-max 68.46 measured in
+          nimble's own run, not on the public dashboard
+        </td>
+      </tr>
+      <tr>
+        <td><b>Others on the Decision Index</b></td>
+        <td>
+          Named in nimble's charts: Perplexity Decider v1.1 (62.25), vLLM-SR d3-ultra (70.2),
+          Nace.AI Drex v1.5 (50.8); the tied #1 group scores 71.1 to 71.9. We have not looked at any
+          of these beyond nimble's README.
+        </td>
+        <td>Mixed</td>
+        <td>As listed (per nimble's README)</td>
+      </tr>
+    </table>
+    <p>
+      Reading of the table: a year ago there was exactly one decision model; now the open recipe
+      exists, a 9B local model is one Ollama pull away, and the top of the leaderboard is contested.
+      For our use (moderation-style decisions in
+      <a href="https://github.com/irvan-putra/sapa">sapa</a>), Jev remains the hosted reference;
+      nimble is the first credible self-hostable path if we ever need decisions offline or off
+      someone else's API.
+    </p>
+
+    <h2 id="for-our-repos">
+      3. What a decision model could do in our repos<button
+        class="permalink"
+        data-section="for-our-repos"
+        aria-label="Copy link to for-our-repos"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      At your ask, "adding decision model" is now on the roadmap of all three repos, each in its own
+      words:
+    </p>
+    <ul>
+      <li>
+        <a href="https://github.com/irvan-putra/jin"><b>jin</b></a
+        >: classify incoming DeltaChat messages and pick the bot or route, instead of hand-written
+        rules.
+      </li>
+      <li>
+        <a href="https://github.com/irvan-putra/denyut"><b>denyut</b></a
+        >: map a message to an intent with probabilities; today intents are rule-based. Local open
+        weights fit its local-model-no-cloud-fallback rule.
+      </li>
+      <li>
+        <a href="https://github.com/irvan-putra/daya"><b>daya</b></a
+        >: a new text-to-recipe route next to rules, grammar, Bayes and the in-page LLM: the schema
+        is the set of recipe questions, the answer comes back typed with probabilities.
+      </li>
+    </ul>
+    <p>
+      Each item names both engines (hosted Jev, local nimble-class weights) and links back here.
+      Nothing is built; these are roadmap entries only.
+    </p>
+
+    <h2 id="unverified">
+      4. Unverified from these sources<button
+        class="permalink"
+        data-section="unverified"
+        aria-label="Copy link to unverified"
+      >
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        Nimble's self-measured scores (v4, v4-max on 12 Oct 2026) and its chart positions; the
+        Decision Index dashboard itself was not opened.
+      </li>
+      <li>
+        Nimble's license: the GitHub repo lists no license file. The weights and dataset are
+        published on Hugging Face, but the terms of use need checking before any real use.
+      </li>
+      <li>
+        What "Turion Jev 31B" is (a larger TypeSafe model is the likely reading of nimble's chart,
+        but TypeSafe's own pages were not checked for it).
+      </li>
+      <li>Jev's current version and pricing beyond what the two sources state.</li>
+    </ul>
+
+    <h2 id="sources">
+      5. Sources<button class="permalink" data-section="sources" aria-label="Copy link to sources">
+        #
+      </button>
+    </h2>
+    <ul>
+      <li>
+        <a href="https://docs.typesafe.ai/concepts/system-one">TypeSafe docs: System One</a>
+        and <a href="https://docs.typesafe.ai/primitives/choice">the choice primitive</a>.
+      </li>
+      <li>
+        <a href="https://github.com/bespokelabsai/nimble">bespokelabsai/nimble</a> (README,
+        timeline, benchmark claims), with
+        <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B"
+          >Bespoke-Nimble-9B on Hugging Face</a
+        >.
+      </li>
+    </ul>
+
+    <footer>
+      <p>
+        Written 9 Dec 2026 from the two sources above. Benchmark numbers are nimble's own unless
+        marked otherwise.
+      </p>
+    </footer>
+    <p
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url = location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
