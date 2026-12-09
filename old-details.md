@@ -1,7 +1,6 @@
 # Old details (pre-2026-11-24 refresh)
 
-Archived on 2026-11-24 before the repo-details refresh. Current details are in README.md and the
-repo metadata.
+Archived on 2026-11-24 before the repo-details refresh. Current details are in README.md and the repo metadata.
 
 ## About description (before)
 
@@ -289,6 +288,4 @@ Built with AI assistance (Instinct and others). Not everything has been reviewed
 
 ## Refresh outcome
 
-The README was already convention-compliant (dated sources, verified vs proposal labels, honest
-limits), so the refresh made no README changes. The About was broadened: the old one named only two
-early topics.
+The README was already convention-compliant (dated sources, verified vs proposal labels, honest limits), so the refresh made no README changes. The About was broadened: the old one named only two early topics.

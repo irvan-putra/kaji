@@ -1,26 +1,20 @@
 # Synthesia: a falling-notes piano practice tool
 
-Checked 2026-11-19. Source: the project's own About page, https://synthesiagame.com/About. Product
-claims below are the company's own words unless noted; pages can change.
+Checked 2026-11-19. Source: the project's own About page, <https://synthesiagame.com/About>. Product claims below are the company's own words unless noted; pages can change.
 
 ## What the page says
 
 - Synthesia is a game for learning piano using falling notes. A beginner can play songs immediately
-  without reading sheet music, and can pick up traditional notation over time. For experienced
-  players it positions itself as a sight-reading platform and a daily practice companion to piano
-  lessons, with scoring and progression systems to track growth per piece.
+  without reading sheet music, and can pick up traditional notation over time. For experienced players it positions itself as a sight-reading platform and a daily practice companion to piano lessons, with scoring and progression systems to track growth per piece.
 - You can watch the notes fall and follow along, or connect a musical keyboard over USB or MIDI;
   Synthesia then listens to your playing.
 - Songs use standard MIDI or MusicXML files. The page says they chose open, industry-standard
-  formats so that every music editing app can load and export them, with "as few roadblocks between
-  you and your favorite music as possible".
+  formats so that every music editing app can load and export them, with "as few roadblocks between you and your favorite music as possible".
 - A Music Store sells full MIDI arrangements, described as fully licensed by the original publisher
   for digital download, because finding high-quality MIDI songs is hard.
 - Platforms listed: any PC or Mac from roughly the last 10 years (requires OpenGL 2.0, a 2004
-  standard), an iPad on iOS 9.3 or later, an Android tablet on Android 4.1 or later ("best
-  experienced on a tablet-sized device"), and Chromebooks that can install Android apps (ChromeOS 65
-  or later for USB MIDI).
-- The page carries one diagram of how it works: https://cdn.synthesia.app/images/faqHowItWorks.png
+  standard), an iPad on iOS 9.3 or later, an Android tablet on Android 4.1 or later ("best experienced on a tablet-sized device"), and Chromebooks that can install Android apps (ChromeOS 65 or later for USB MIDI).
+- The page carries one diagram of how it works: <https://cdn.synthesia.app/images/faqHowItWorks.png>
   (linked, not copied; reuse rights not checked).
 
 ## Project history (from the same page)
@@ -53,6 +47,4 @@ claims below are the company's own words unless noted; pages can change.
 
 ## Not verified
 
-Current pricing, whether the platform list and version minimums are still accurate, the "most
-popular" claim, and Music Store licensing terms. Nothing on the page was tested; no app was
-downloaded.
+Current pricing, whether the platform list and version minimums are still accurate, the "most popular" claim, and Music Store licensing terms. Nothing on the page was tested; no app was downloaded.
