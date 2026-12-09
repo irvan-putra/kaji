@@ -54,14 +54,13 @@ let open = toCard();
 const root = { id: 0, d: 0, info: INFO(), snap: rootSnap, opts: open };
 const nodes = [root],
   edges = [];
-const levels = [{ n: 1, raw: 0, exact: 1, rounded: 1 }];
 let level = [root];
 const stats = [];
 function expand(nd, wantEdges) {
   const out = [];
   for (const i of nd.opts) {
     REST(nd.snap);
-    const o = toCard();
+    toCard();
     run("choose(" + i + ")");
     const snap = SNAP();
     const o2 = toCard();
@@ -74,8 +73,7 @@ function expand(nd, wantEdges) {
   return out;
 }
 // exhaustive with merging
-let nid = 1,
-  tooLong = false;
+let nid = 1;
 for (let d = 1; d <= EXD; d++) {
   const seen = new Map(),
     seenR = new Set();
@@ -114,7 +112,6 @@ for (let d = 1; d <= EXD; d++) {
   }
 }
 const exDepth = stats.length;
-const best = (lv, f) => lv.reduce((a, b) => (f(b) > f(a) ? b : a));
 const exact = {
   depth: exDepth,
   maxTech: Math.max(...level.map((n) => n.info.tech)),

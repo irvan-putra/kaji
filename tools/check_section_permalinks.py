@@ -14,6 +14,7 @@ Pages without any <h2> pass automatically.
 Run from the repository root: python3 tools/check_section_permalinks.py
 Exits 1 and lists every violation when the check fails.
 """
+
 import re
 import sys
 from html.parser import HTMLParser
@@ -88,12 +89,14 @@ def check_file(path):
         if not CSS_RE.search(full_text):
             problems.append("the permalink CSS rule (h2 .permalink) is missing")
         if not JS_RE.search(full_text):
-            problems.append('the permalink click handler (closest(".permalink")) is missing')
+            problems.append(
+                'the permalink click handler (closest(".permalink")) is missing'
+            )
     return problems
 
 
 def main():
-    files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+    files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "node_modules" not in p.parts)
     failed = False
     total_h2 = 0
     for path in files:
@@ -111,13 +114,15 @@ def main():
     if failed:
         print(
             "\nEvery h2 section heading needs the copy-permalink button: give the h2 an id, "
-            "add <button class=\"permalink\" data-section=\"<id>\">#</button> inside it, and "
+            'add <button class="permalink" data-section="<id>">#</button> inside it, and '
             "make sure the page carries the h2 .permalink CSS and the click handler "
             "(copy the pattern from any existing page).",
             file=sys.stderr,
         )
         sys.exit(1)
-    print(f"ok: {len(files)} HTML pages checked, {total_h2} section headings all have copy-permalink buttons")
+    print(
+        f"ok: {len(files)} HTML pages checked, {total_h2} section headings all have copy-permalink buttons"
+    )
 
 
 if __name__ == "__main__":
