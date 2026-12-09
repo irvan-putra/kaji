@@ -111,10 +111,8 @@
       <a href="https://github.com/GenAI-Security-Project/agent-control-standard"
         >GenAI-Security-Project/agent-control-standard</a
       >
-      with "add this into a Kaji page and check if this is useful for Bendang"
-      (9 Dec 2026). This page says what the standard is, how it works, and
-      whether Bendang can use it. Short answer: it is not useful for the Bendang
-      game itself, and only loosely useful for how Bendang is built.
+      with "add this into a Kaji page" (9 Dec 2026). This page says what the
+      standard is, how it works, and what stays unverified.
     </p>
     <div class="note">
       <b>Proven vs not.</b> The repository was read at commit 367fc14 (9 Dec
@@ -123,8 +121,7 @@
       list of <code>specification/v0.1.0</code>. Claims about what ACS does are
       the project's own, attributed to it. Nothing was run: no Guardian was
       started, no schema was fetched and validated, and the specification text
-      itself was not read end to end. The "useful for Bendang" part is our
-      judgment from Bendang's code and roadmap, marked as such.
+      itself was not read end to end.
     </div>
 
     <h2 id="what-it-is">
@@ -278,59 +275,24 @@
       </li>
     </ul>
 
-    <h2 id="bendang">
-      5. Is it useful for Bendang? Our judgment<button
+    <h2 id="idea">
+      5. One place it could fit<button
         type="button"
         class="permalink"
-        data-section="bendang"
-        aria-label="Copy link to is it useful for bendang? our judgment"
+        data-section="idea"
+        aria-label="Copy link to one place it could fit"
       >
         #
       </button>
     </h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Question</th>
-          <th>Answer</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Does the Bendang game need it?</td>
-          <td>
-            No. Bendang is a static browser game with no AI agent running inside
-            it, no tool calls and no server. ACS governs agents at runtime;
-            there is nothing in the game for a Guardian to watch.
-          </td>
-        </tr>
-        <tr>
-          <td>Does it help how Bendang is built?</td>
-          <td>
-            Loosely. Bendang is built with AI coding agents, and ACS ships hook
-            adapters for Claude Code that can deny a destructive shell command.
-            Bendang's own safeguards are different and already in place: commit
-            identity checks, a token that is fetched per push and never printed,
-            and CI checks. A Guardian would add a second gate on shell commands,
-            at the cost of running a Guardian process and secret for every
-            session. We do not recommend adding it now.
-          </td>
-        </tr>
-        <tr>
-          <td>What is worth borrowing as an idea?</td>
-          <td>
-            The deterministic-first split (rules decide, an LLM only helps on
-            what rules cannot) matches the direction of Bendang's
-            <a href="https://vanipy.com/kaji/bendang/deterministic-checks/"
-              >deterministic checks</a
-            >
-            note. The <code>ask</code> disposition (route a consequential action
-            to a human) mirrors the human sign-off we already ask for before
-            consequential steps. These are parallels, not dependencies.
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <p>
+      Our judgment, not the project's: ACS ships hook adapters for Claude Code
+      that can deny a destructive shell command before it runs. That is a
+      possible second gate for AI coding agents working in a repo. It is filed
+      as an idea on the
+      <a href="https://github.com/irvan-putra/denyut">Denyut roadmap</a>.
+      Nothing is built, and no Guardian was run to test it.
+    </p>
 
     <h2 id="unverified">
       6. What stays unverified<button
