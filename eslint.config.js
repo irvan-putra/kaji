@@ -24,14 +24,6 @@ module.exports = [
     },
   },
   {
-    // node scripts that live next to the pages they build
-    files: ["site/bendang/rules-graph/**"],
-    languageOptions: {
-      sourceType: "commonjs",
-      globals: { ...globals.node },
-    },
-  },
-  {
     // widgets extending the vendored Tangle library
     files: ["examples/**"],
     languageOptions: {
