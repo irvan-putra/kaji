@@ -1,6 +1,6 @@
 # How to design a game that flows: mechanics, loops and decisions, applied to bendang
 
-Markdown copy of <https://vanipy.com/kaji/bendang/game-design/> . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+Markdown copy of <https://vanipy.com/bendang/notes/game-design/> . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
 
 Kaji / Research · 2 Dec 2026
 
@@ -149,4 +149,4 @@ Ten changes, grouped by the loop (clocks, decisions, readability, teaching). See
 - bendang v0.5.18 page source:
   [github.com/irvan-putra/bendang](https://github.com/irvan-putra/bendang/blob/main/site/index.html). Live: [vanipy.com/bendang/](https://vanipy.com/bendang/)
 - Related Kaji notes:
-  [terrain data sources](https://vanipy.com/kaji/bendang/map-views-interface/#m-data-sources), [usaciv](https://vanipy.com/kaji/bendang/usaciv/), [Super Mario Bros. World 1-1](https://vanipy.com/kaji/mario-1-1/).
+  [terrain data sources](https://vanipy.com/bendang/notes/map-views-interface/#m-data-sources), [usaciv](https://vanipy.com/bendang/notes/usaciv/), [Super Mario Bros. World 1-1](https://vanipy.com/kaji/mario-1-1/).
