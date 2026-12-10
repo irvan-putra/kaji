@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Repeat requests from GitHub repos | Kaji</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
+      }
+      main {
+        padding-bottom: 24px;
+      }
+      h1 {
+        font:
+          clamp(2rem, 6vw, 3rem)/1.1 Georgia,
+          serif;
+        margin: 0.45em 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 0 0 12px;
+        line-height: 1.35;
+      }
+      a {
+        color: #176b60;
+      }
+      p {
+        margin: 0.55em 0 0.9em;
+      }
+      button,
+      textarea,
+      input {
+        font: inherit;
+      }
+      button {
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .permalink {
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
+      }
+      .tag {
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: #176b60;
+      }
+      .muted {
+        color: #4d6260;
+        font-size: 0.92rem;
+      }
+      .card {
+        border: 1px solid #cbd8d1;
+        background: white;
+        border-radius: 14px;
+        padding: 16px;
+        margin: 16px 0;
+        overflow-wrap: anywhere;
+      }
+      .done {
+        background: #eef6f1;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        background: #fff8e8;
+        padding: 12px 15px;
+      }
+      .options {
+        border: 0;
+        margin: 12px 0;
+        padding: 0;
+        min-inline-size: 0;
+      }
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 5px;
+        cursor: pointer;
+      }
+      .choice span {
+        min-width: 0;
+      }
+      .choice input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        margin: 2px 0;
+        accent-color: #176b60;
+      }
+      .option-desc {
+        display: block;
+        font-size: 0.93rem;
+        padding-top: 3px;
+      }
+      .sources {
+        display: flex;
+        gap: 4px 16px;
+        flex-wrap: wrap;
+      }
+      .sources a {
+        padding: 7px 0;
+      }
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 70px;
+        padding: 9px;
+        border-radius: 6px;
+        border: 1px solid #9daea5;
+        margin-top: 5px;
+      }
+      textarea#review-text {
+        min-height: 120px;
+      }
+      label.note-label {
+        display: block;
+        font-weight: 650;
+      }
+      .review-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .actions-top {
+        margin: 14px 0;
+      }
+      details {
+        margin: 14px 0;
+      }
+      summary {
+        cursor: pointer;
+        padding: 8px 0;
+        font-weight: 650;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
+      }
+      @media (max-width: 400px) {
+        body {
+          padding: 14px;
+        }
+        .card {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Breadcrumb"><a href="../">Kaji</a> / Review</nav>
+    <main>
+      <p class="tag">Decision review · Public repo audit · 10 Dec 2026</p>
+      <h1>Which repeat requests should we keep?</h1>
+      <p>
+        The audit covered 76 public GitHub repos, 211 root Actions workflows and
+        12 scheduled workflows. Nothing was triggered to collect these findings.
+        Private repos and schedules configured outside the public repos were not
+        checked.
+      </p>
+      <p class="note">
+        <strong>Already decided:</strong> Kapan’s Luma profile check becomes
+        manual, and its event site builds without outbound requests on pushes.
+        Automatic event refresh stays monthly with a cache. Both Kapan changes
+        are in progress. Naung’s payment status also moves to notifications
+        first, with cached checks and a recovery fallback. There is no need to
+        select these again.
+      </p>
+      <p>
+        Pick one option per open item, or leave it blank. Add any notes you
+        want. The page stores choices only in this browser and sends nothing;
+        copy your review and paste it into your chat when ready.
+      </p>
+      <p class="actions-top"><a href="#your-review">Jump to your review</a></p>
+      <div id="review-form">
+        <section
+          class="card done"
+          aria-labelledby="luma"
+          data-card="luma"
+          data-title="Kapan: public Luma profile"
+        >
+          <h2 id="luma">
+            1. Kapan: public Luma profile<button
+              type="button"
+              class="permalink"
+              data-section="luma"
+              aria-label="Copy link to Kapan: public Luma profile"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">Approved · implementation in progress</p>
+          <p>
+            One GET to luma.com daily at 10:00 WIB. The check compares a hash
+            only after downloading the page.
+          </p>
+          <fieldset class="options" disabled>
+            <legend>Recorded choice and alternative</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="luma"
+                value="A"
+                data-label="Run only when requested (approved)"
+                checked
+              /><span
+                ><strong>A. Run only when requested (approved)</strong
+                ><span class="option-desc"
+                  >Stops scheduled page loads. You can still run the same check
+                  manually.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="luma"
+                value="B"
+                data-label="Keep one daily check"
+              /><span
+                ><strong>B. Keep one daily check</strong
+                ><span class="option-desc"
+                  >Keeps an automatic signal, but still visits the page daily
+                  even when there is no change.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <div class="sources">
+            <a
+              href="https://github.com/irvan-putra/kapan/blob/main/.github/workflows/luma-profile.yml"
+              >Workflow</a
+            >
+          </div>
+        </section>
+        <section
+          class="card done"
+          aria-labelledby="refresh"
+          data-card="refresh"
+          data-title="Kapan: refresh event listings"
+        >
+          <h2 id="refresh">
+            2. Kapan: refresh event listings<button
+              type="button"
+              class="permalink"
+              data-section="refresh"
+              aria-label="Copy link to Kapan: refresh event listings"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">Approved · implementation in progress</p>
+          <p>
+            Currently runs monthly and on relevant pushes. The script can make
+            up to 40 fetch calls, before redirects, to Luma, Meetup, GDG and
+            organizer/film pages.
+          </p>
+          <fieldset class="options" disabled>
+            <legend>Recorded choice and alternative</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="refresh"
+                value="A"
+                data-label="Build offline on pushes; refresh monthly and when requested (approved)"
+                checked
+              /><span
+                ><strong
+                  >A. Build offline on pushes; refresh monthly and when
+                  requested (approved)</strong
+                ><span class="option-desc"
+                  >Keep the calendar fresh on the monthly schedule, reuse cached
+                  data and conditional responses, and stop on throttles. Pushing
+                  an edit does not visit source sites.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="refresh"
+                value="B"
+                data-label="Fetch only when requested"
+              /><span
+                ><strong>B. Fetch only when requested</strong
+                ><span class="option-desc"
+                  >Stops scheduled requests entirely. The calendar can get stale
+                  until someone refreshes it.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <div class="sources">
+            <a
+              href="https://github.com/irvan-putra/kapan/blob/main/.github/workflows/update.yml"
+              >Workflow</a
+            >
+          </div>
+        </section>
+        <section
+          class="card done"
+          aria-labelledby="payments"
+          data-card="payments"
+          data-title="Naung: live payment status"
+        >
+          <h2 id="payments">
+            3. Naung: live payment status<button
+              type="button"
+              class="permalink"
+              data-section="payments"
+              aria-label="Copy link to Naung: live payment status"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">Approved · implementation in progress</p>
+          <p>
+            The server checks eligible pending orders at least 30 seconds apart
+            on the background path, up to 10 per tick. An active checkout page
+            can also trigger a provider query every five seconds. Midtrans is
+            contacted only under the relevant configuration/state; live volume
+            was not measured.
+          </p>
+          <fieldset class="options" disabled>
+            <legend>Recorded choice and alternative</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="payments"
+                value="A"
+                data-label="Use notifications first, with a shared status cache and fallback (approved)"
+                checked
+              /><span
+                ><strong
+                  >A. Use notifications first, with a shared status cache and
+                  fallback (approved)</strong
+                ><span class="option-desc"
+                  >Prevent browser and background checks from duplicating work.
+                  Back off and cap pending-order polling while preserving
+                  recovery for missed notifications. Recovery stays working even
+                  if a payment notification is missed.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="payments"
+                value="B"
+                data-label="Leave payment status unchanged"
+              /><span
+                ><strong>B. Leave payment status unchanged</strong
+                ><span class="option-desc"
+                  >No live payment change. The existing polling paths remain
+                  able to overlap.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <div class="sources">
+            <a href="https://github.com/irvan-putra/naung/blob/main/pay.js"
+              >Payment status code</a
+            >
+          </div>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="cetakan"
+          data-card="cetakan"
+          data-title="Cetakan: link checker template"
+        >
+          <h2 id="cetakan">
+            4. Cetakan: link checker template<button
+              type="button"
+              class="permalink"
+              data-section="cetakan"
+              aria-label="Copy link to Cetakan: link checker template"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">Open</p>
+          <p>
+            The link checker runs on every main push and pull request. Today the
+            checked web links point to this account’s own GitHub and vanipy.com
+            pages, but users who copy the template can inherit eager remote
+            checks.
+          </p>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="cetakan"
+                value="A"
+                data-label="Check local links by default; make web checks manual (recommended)"
+              /><span
+                ><strong
+                  >A. Check local links by default; make web checks manual
+                  (recommended)</strong
+                ><span class="option-desc"
+                  >Keep fragment and local-path tests on every relevant build. A
+                  manual remote check still exists, but third-party links won’t
+                  be checked automatically.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="cetakan"
+                value="B"
+                data-label="Automatically check only new or changed web links"
+              /><span
+                ><strong
+                  >B. Automatically check only new or changed web links</strong
+                ><span class="option-desc"
+                  >Keeps new citations checked, but needs a record and still
+                  contacts external hosts on some runs.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="cetakan"
+                value="C"
+                data-label="Leave the template as it is"
+              /><span
+                ><strong>C. Leave the template as it is</strong
+                ><span class="option-desc"
+                  >No maintenance change now; adopting projects can still
+                  repeatedly check every remote URL.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="cetakan-note">Notes (optional)</label
+          ><textarea id="cetakan-note" data-note maxlength="900"></textarea>
+          <div class="sources">
+            <a
+              href="https://github.com/irvan-putra/cetakan/blob/main/.github/workflows/code-checks.yml"
+              >Workflow</a
+            >
+          </div>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="parked"
+          data-card="parked"
+          data-title="Parked domains: Code4Nation and Hackathon Merdeka"
+        >
+          <h2 id="parked">
+            5. Parked domains: Code4Nation and Hackathon Merdeka<button
+              type="button"
+              class="permalink"
+              data-section="parked"
+              aria-label="Copy link to Parked domains: Code4Nation and Hackathon Merdeka"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">Open</p>
+          <p>
+            Both jobs run weekly. They probe their own parked domains, where the
+            TLS problems are already known, and use rdap.org for public expiry
+            data.
+          </p>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="parked"
+                value="A"
+                data-label="Use registrar expiry alerts; make these probes manual (recommended)"
+              /><span
+                ><strong
+                  >A. Use registrar expiry alerts; make these probes manual
+                  (recommended)</strong
+                ><span class="option-desc"
+                  >Removes the two routine checks. If registrar alerts cannot be
+                  verified, keep monthly expiry-only lookups.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="parked"
+                value="B"
+                data-label="Keep weekly monitoring"
+              /><span
+                ><strong>B. Keep weekly monitoring</strong
+                ><span class="option-desc"
+                  >Keeps weekly expiry reports and known TLS warnings.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="parked-note">Notes (optional)</label
+          ><textarea id="parked-note" data-note maxlength="900"></textarea>
+          <div class="sources">
+            <a
+              href="https://github.com/irvan-putra/code4nation.id/blob/main/.github/workflows/domain.yml"
+              >Code4Nation</a
+            ><a
+              href="https://github.com/irvan-putra/hackathonmerdeka.id/blob/main/.github/workflows/domain.yml"
+              >Hackathon Merdeka</a
+            >
+          </div>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="domains"
+          data-card="domains"
+          data-title="Active domains: vanipy.com and vnproject.id"
+        >
+          <h2 id="domains">
+            6. Active domains: vanipy.com and vnproject.id<button
+              type="button"
+              class="permalink"
+              data-section="domains"
+              aria-label="Copy link to Active domains: vanipy.com and vnproject.id"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">Open</p>
+          <p>
+            These check their own TLS and use rdap.org for expiry every Monday.
+          </p>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="domains"
+                value="A"
+                data-label="Keep weekly TLS, use alerts or monthly RDAP for expiry (recommended)"
+              /><span
+                ><strong
+                  >A. Keep weekly TLS, use alerts or monthly RDAP for expiry
+                  (recommended)</strong
+                ><span class="option-desc"
+                  >Retains certificate monitoring while reducing registry
+                  lookups.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="domains"
+                value="B"
+                data-label="Keep both checks weekly"
+              /><span
+                ><strong>B. Keep both checks weekly</strong
+                ><span class="option-desc"
+                  >Retains the current level of reporting and third-party API
+                  access.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="domains"
+                value="C"
+                data-label="Go manual-only"
+              /><span
+                ><strong>C. Go manual-only</strong
+                ><span class="option-desc"
+                  >No recurring probes; earlier warning would depend on
+                  registrar alerts or a separate system.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="domains-note">Notes (optional)</label
+          ><textarea id="domains-note" data-note maxlength="900"></textarea>
+          <div class="sources">
+            <a
+              href="https://github.com/irvan-putra/irvan-putra.github.io/blob/main/.github/workflows/domain.yml"
+              >vanipy.com</a
+            ><a
+              href="https://github.com/irvan-putra/vnproject.id/blob/main/.github/workflows/domain.yml"
+              >vnproject.id</a
+            >
+          </div>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="demo"
+          data-card="demo"
+          data-title="Jin: public chat demo"
+        >
+          <h2 id="demo">
+            7. Jin: public chat demo<button
+              type="button"
+              class="permalink"
+              data-section="demo"
+              aria-label="Copy link to Jin: public chat demo"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">Open</p>
+          <p>
+            The bot wakes daily and, with saved demo state, connects to a
+            Chatmail relay for a short window to reply. It is a mail service,
+            not a website crawler.
+          </p>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="demo"
+                value="A"
+                data-label="Keep the daily demo while it is useful (recommended)"
+              /><span
+                ><strong
+                  >A. Keep the daily demo while it is useful
+                  (recommended)</strong
+                ><span class="option-desc"
+                  >Preserves a way to get a public demo reply. Does not make the
+                  bot always-on.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="demo"
+                value="B"
+                data-label="Make it on-demand and change the public invite"
+              /><span
+                ><strong
+                  >B. Make it on-demand and change the public invite</strong
+                ><span class="option-desc"
+                  >No daily relay connection; people cannot count on an
+                  automatic reply.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="demo-note">Notes (optional)</label
+          ><textarea id="demo-note" data-note maxlength="900"></textarea>
+          <div class="sources">
+            <a
+              href="https://github.com/irvan-putra/jin/blob/main/.github/workflows/demo-bot.yml"
+              >Workflow</a
+            >
+          </div>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="uptime"
+          data-card="uptime"
+          data-title="Naung: uptime checks of its own service"
+        >
+          <h2 id="uptime">
+            8. Naung: uptime checks of its own service<button
+              type="button"
+              class="permalink"
+              data-section="uptime"
+              aria-label="Copy link to Naung: uptime checks of its own service"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">Open</p>
+          <p>
+            Three requests every six hours to the project’s own Pages and hosted
+            backend. The API check is more useful than the backend’s root
+            redirect.
+          </p>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="uptime"
+                value="A"
+                data-label="Keep uptime checks but drop the redundant root probe (recommended)"
+              /><span
+                ><strong
+                  >A. Keep uptime checks but drop the redundant root probe
+                  (recommended)</strong
+                ><span class="option-desc"
+                  >Two requests per interval, with frontend reachability and
+                  backend API still monitored.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="uptime"
+                value="B"
+                data-label="Run only daily"
+              /><span
+                ><strong>B. Run only daily</strong
+                ><span class="option-desc"
+                  >Less traffic, but a service outage can go undetected
+                  longer.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="uptime"
+                value="C"
+                data-label="Keep the current probes"
+              /><span
+                ><strong>C. Keep the current probes</strong
+                ><span class="option-desc"
+                  >No change to monitoring coverage or frequency.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="uptime-note">Notes (optional)</label
+          ><textarea id="uptime-note" data-note maxlength="900"></textarea>
+          <div class="sources">
+            <a
+              href="https://github.com/irvan-putra/naung/blob/main/.github/workflows/uptime.yml"
+              >Workflow</a
+            >
+          </div>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="patuh"
+          data-card="patuh"
+          data-title="Patuh: repository and release checks"
+        >
+          <h2 id="patuh">
+            9. Patuh: repository and release checks<button
+              type="button"
+              class="permalink"
+              data-section="patuh"
+              aria-label="Copy link to Patuh: repository and release checks"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">Open</p>
+          <p>
+            Daily commit-day uses the GitHub API. Daily discovery checks
+            repositories and the weekly audit. The weekly audit and
+            push-triggered gates check GitHub repo/release data, not public
+            websites.
+          </p>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="patuh"
+                value="A"
+                data-label="Keep the safeguards; skip unchanged work where safe (recommended)"
+              /><span
+                ><strong
+                  >A. Keep the safeguards; skip unchanged work where safe
+                  (recommended)</strong
+                ><span class="option-desc"
+                  >Use immutable commit and release hashes or cached registry
+                  data. Leave the daily commit-day check as-is.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="patuh"
+                value="B"
+                data-label="Also reduce discovery to weekly"
+              /><span
+                ><strong>B. Also reduce discovery to weekly</strong
+                ><span class="option-desc"
+                  >Fewer GitHub API calls; newly created repos and idle checks
+                  may wait longer to surface.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="patuh"
+                value="C"
+                data-label="Keep current behavior"
+              /><span
+                ><strong>C. Keep current behavior</strong
+                ><span class="option-desc"
+                  >No risk of weakening detection, but the same data or
+                  artifacts may be downloaded again.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="patuh-note">Notes (optional)</label
+          ><textarea id="patuh-note" data-note maxlength="900"></textarea>
+          <div class="sources">
+            <a
+              href="https://github.com/irvan-putra/patuh/blob/main/.github/workflows/commit-day.yml"
+              >Commit-day</a
+            ><a
+              href="https://github.com/irvan-putra/patuh/blob/main/.github/workflows/discover.yml"
+              >Discovery</a
+            ><a
+              href="https://github.com/irvan-putra/patuh/blob/main/.github/workflows/patuh.yml"
+              >Weekly audit</a
+            ><a
+              href="https://github.com/irvan-putra/patuh/blob/main/.github/workflows/release-gate.yml"
+              >Release gate</a
+            >
+          </div>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="devices"
+          data-card="devices"
+          data-title="Phone apps: Kapan widget, Kokok and Tindak feeds"
+        >
+          <h2 id="devices">
+            10. Phone apps: Kapan widget, Kokok and Tindak feeds<button
+              type="button"
+              class="permalink"
+              data-section="devices"
+              aria-label="Copy link to Phone apps: Kapan widget, Kokok and Tindak feeds"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">Open</p>
+          <p>
+            Kapan’s Android widget fetches from its own site when the cache is
+            over three hours old. Kokok and Tindak have nominal 30-minute sync
+            for configured feeds, not unsolicited traffic.
+          </p>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="devices"
+                value="A"
+                data-label="Keep schedules and cache unchanged feed data (recommended)"
+              /><span
+                ><strong
+                  >A. Keep schedules and cache unchanged feed data
+                  (recommended)</strong
+                ><span class="option-desc"
+                  >Avoid downloading bytes again where the feed supports
+                  conditional requests. Keep alarm and task freshness.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="devices"
+                value="B"
+                data-label="Leave all three unchanged"
+              /><span
+                ><strong>B. Leave all three unchanged</strong
+                ><span class="option-desc"
+                  >No risk of making the apps less fresh. Existing requests
+                  continue.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="devices-note">Notes (optional)</label
+          ><textarea id="devices-note" data-note maxlength="900"></textarea>
+          <div class="sources">
+            <a
+              href="https://github.com/irvan-putra/kapan/blob/main/app/src/main/java/com/vanipy/kapan/KapanWidget.java"
+              >Kapan widget</a
+            ><a
+              href="https://github.com/irvan-putra/kokok/blob/main/app/src/main/java/com/vanipy/kokok/Sync.kt"
+              >Kokok feed</a
+            ><a
+              href="https://github.com/irvan-putra/tindak/blob/main/app/src/main/java/com/vanipy/tindak/FeedSyncScheduler.java"
+              >Tindak feed</a
+            >
+          </div>
+        </section>
+        <section class="card" aria-labelledby="already-handled">
+          <h2 id="already-handled">
+            Already handled or out of scope<button
+              type="button"
+              class="permalink"
+              data-section="already-handled"
+              aria-label="Copy link to already handled"
+            >
+              #
+            </button>
+          </h2>
+          <ul>
+            <li>
+              <strong>Bendang:</strong> the link checker work is separate. No
+              scheduled full sweep; manual-only full checks. The first saved
+              verification record is being checked separately.
+            </li>
+            <li>
+              <strong>Routine dependencies and service traffic:</strong>
+              ordinary build downloads, the optional monthly Dependabot settings
+              in Senyap, the local Cetakan cron example, Pantau’s nested
+              workflow and Kaidah’s uninstalled template do not need a
+              public-site polling change. Naung’s own visitor UI polling can be
+              optimized independently.
+            </li>
+            <li>
+              <strong>Release notes cleanup:</strong> separate from this review.
+              Tengok
+              <a
+                href="https://github.com/irvan-putra/tengok/releases/tag/v0.8.0"
+                >v0.8.0</a
+              >
+              and
+              <a
+                href="https://github.com/irvan-putra/tengok/releases/tag/v0.8.1"
+                >v0.8.1</a
+              >
+              and Sanggup
+              <a
+                href="https://github.com/irvan-putra/sanggup/releases/tag/v0.2.4"
+                >v0.2.4</a
+              >
+              had carryover notes in the audit. Tuju is handled separately.
+            </li>
+          </ul>
+        </section>
+        <section class="card" aria-labelledby="your-review">
+          <h2 id="your-review">
+            Your review<button
+              type="button"
+              class="permalink"
+              data-section="your-review"
+              aria-label="Copy link to your review"
+            >
+              #
+            </button>
+          </h2>
+          <div class="review-actions">
+            <button type="button" id="copy-review">
+              Copy my review as text</button
+            ><span id="copy-status" aria-live="polite"></span>
+          </div>
+          <label class="note-label" for="review-text"
+            >Review text (also copyable by hand)</label
+          ><textarea id="review-text" readonly></textarea>
+        </section>
+      </div>
+      <p class="muted">
+        No tracker, external script or network request is used by the review
+        itself. The source links are optional.
+      </p>
+    </main>
+    <script>
+      "use strict";
+      const key = "kaji.repo-request-review.v1";
+      const cards = [...document.querySelectorAll("[data-card]")];
+      const output = document.getElementById("review-text");
+      const status = document.getElementById("copy-status");
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(key) || "{}") || {};
+      } catch {}
+      for (const card of cards) {
+        const note = card.querySelector("[data-note]");
+        if (!note) continue;
+        const state = saved[card.dataset.card] || {};
+        const radio = [...card.querySelectorAll("input")].find(
+          (x) => x.value === state.choice,
+        );
+        if (radio) radio.checked = true;
+        if (typeof state.note === "string") note.value = state.note;
+      }
+      function refresh() {
+        const data = {};
+        const lines = ["Kaji review: repeat requests from GitHub repos"];
+        for (const card of cards) {
+          const note = card.querySelector("[data-note]");
+          if (!note) continue;
+          const radio = card.querySelector("input:checked");
+          const comment = note.value.trim();
+          data[card.dataset.card] = {
+            choice: radio?.value || "",
+            note: note.value,
+          };
+          if (radio)
+            lines.push(
+              `${card.dataset.title}: ${radio.value}. ${radio.dataset.label}`,
+            );
+          if (comment) lines.push(`${card.dataset.title} note: ${comment}`);
+        }
+        output.value = lines.length > 1 ? lines.join("\n") : "";
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {}
+      }
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      document.getElementById("review-form").addEventListener("input", () => {
+        refresh();
+        status.textContent = "";
+      });
+      document
+        .getElementById("copy-review")
+        .addEventListener("click", async () => {
+          refresh();
+          if (!output.value) {
+            status.textContent = "Pick an open option or add a note first.";
+            return;
+          }
+          if (await copy(output.value)) {
+            status.textContent = "Copied. Paste it into your chat.";
+            return;
+          }
+          output.focus();
+          output.select();
+          status.textContent = "Text selected. Copy it from the text box.";
+        });
+      document.addEventListener("click", async (e) => {
+        const button = e.target.closest(".permalink");
+        if (!button) return;
+        const url = new URL(location.href);
+        url.hash = button.dataset.section;
+        history.replaceState(null, "", url);
+        const copied = await copy(url.href);
+        button.textContent = copied ? "Copied" : "#";
+        if (copied)
+          setTimeout(() => {
+            button.textContent = "#";
+          }, 1400);
+      });
+      refresh();
+    </script>
+  </body>
+</html>
