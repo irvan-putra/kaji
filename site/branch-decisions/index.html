@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Branches: cleaned up, and what needs your call | Kaji</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 16px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      td code,
+      th code {
+        font-size: 14px;
+      }
+      .decisions td:nth-child(1),
+      .decisions th:nth-child(1) {
+        width: 11%;
+      }
+      .decisions td:nth-child(2),
+      .decisions th:nth-child(2) {
+        width: 21%;
+      }
+      .decisions td:nth-child(3),
+      .decisions th:nth-child(3) {
+        width: 12%;
+      }
+      .decisions td:nth-child(4),
+      .decisions th:nth-child(4) {
+        width: 11%;
+      }
+      .decisions td:nth-child(5),
+      .decisions th:nth-child(5) {
+        width: 12%;
+      }
+      .decisions td:nth-child(6),
+      .decisions th:nth-child(6) {
+        width: 33%;
+      }
+      .deleted td:nth-child(1),
+      .deleted th:nth-child(1) {
+        width: 16%;
+      }
+      .deleted td:nth-child(2),
+      .deleted th:nth-child(2) {
+        width: 40%;
+      }
+      .deleted td:nth-child(3),
+      .deleted th:nth-child(3) {
+        width: 20%;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Branch cleanup / 11 Dec 2026</nav>
+      <h1>Branches: cleaned up, and what needs your call</h1>
+      <p>
+        <em
+          >You asked on 11 Dec 2026 to delete the branches that are already on
+          main and to put the rest up for your decision. Instinct checked all 78
+          repos in your account, every branch in each, and made these changes
+          under your GitHub identity. No repo was deleted, archived or renamed,
+          and no branch on an open pull request was touched.</em
+        >
+      </p>
+      <p>
+        Of 697 branches besides each repo's default branch, 612 belong to
+        upstream projects and only exist because they came with a fork
+        (chatmail/core alone accounts for 587 of them). Those were left alone.
+        That leaves 85 that are yours to tidy: 45 were fully on main and are
+        gone, 4 are in use by a live site or workflow, and 36 need your call.
+      </p>
+      <h2 id="deleted">
+        Deleted: 45 branches already on main<button
+          class="permalink"
+          type="button"
+          data-section="deleted"
+          aria-label="Copy link to Deleted"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every one of these had its tip commit already reachable from main, or
+        had a pull request merged with the same tip. The commit link is the
+        record: if you ever want one back, create the branch again at that
+        commit.
+      </p>
+      <table class="deleted">
+        <thead>
+          <tr>
+            <th>Repo</th>
+            <th>Branch</th>
+            <th>Why it was safe</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Repo">bendang</td>
+            <td data-label="Branch"><code>arch-ending-strength</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bendang/commit/5af20ac"
+                >commit 5af20ac</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bendang</td>
+            <td data-label="Branch"><code>archive-copies</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bendang/commit/c37acfa"
+                >commit c37acfa</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bendang</td>
+            <td data-label="Branch"><code>ending-hints</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bendang/commit/e87763a"
+                >commit e87763a</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bendang</td>
+            <td data-label="Branch"><code>pr-previews</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bendang/commit/41e11d3"
+                >commit 41e11d3</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bendang</td>
+            <td data-label="Branch"><code>preview-comment-every-pr</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bendang/commit/3b3e9e8"
+                >commit 3b3e9e8</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bendang</td>
+            <td data-label="Branch"><code>stage3-modern-gate</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bendang/commit/6ece94e"
+                >commit 6ece94e</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bendang</td>
+            <td data-label="Branch"><code>stage4-kutai-card</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bendang/commit/29f7965"
+                >commit 29f7965</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bendang</td>
+            <td data-label="Branch"><code>stage5-pressure-outlet</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bendang/commit/25b61ed"
+                >commit 25b61ed</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bidik</td>
+            <td data-label="Branch"><code>export-fgs</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bidik/commit/b526149"
+                >commit b526149</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bidik</td>
+            <td data-label="Branch"><code>export-progress</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bidik/commit/8ecb5b8"
+                >commit 8ecb5b8</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bidik</td>
+            <td data-label="Branch"><code>pause-in-background</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/bidik/commit/a61dd84"
+                >commit a61dd84</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">denyut</td>
+            <td data-label="Branch">
+              <code>local-gemma-disabled-ui-20261116</code>
+            </td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/denyut/commit/9a931c9"
+                >commit 9a931c9</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">haskell-intro</td>
+            <td data-label="Branch"><code>gh-pages</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/haskell-intro/commit/c703bd5"
+                >commit c703bd5</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">himpun</td>
+            <td data-label="Branch"><code>gh-pages</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/himpun/commit/bdd8b9a"
+                >commit bdd8b9a</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kaji</td>
+            <td data-label="Branch"><code>notes-moved-out</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/kaji/commit/79a9a78"
+                >commit 79a9a78</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kemas</td>
+            <td data-label="Branch">
+              <code>identity/kemas-com.vanipy.kemas</code>
+            </td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/kemas/commit/ccdf2af"
+                >commit ccdf2af</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kembang</td>
+            <td data-label="Branch"><code>ai-response/issue-2</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/kembang/commit/b47982f"
+                >commit b47982f</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kokok</td>
+            <td data-label="Branch"><code>ci/emulator-harness-fix</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/kokok/commit/0992243"
+                >commit 0992243</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kokok</td>
+            <td data-label="Branch"><code>feature/sleep-monitoring</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/kokok/commit/12348e6"
+                >commit 12348e6</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kokok</td>
+            <td data-label="Branch">
+              <code>integration/pairing-icon-volume</code>
+            </td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/kokok/commit/1cad1f0"
+                >commit 1cad1f0</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kokok</td>
+            <td data-label="Branch"><code>phone/experimental-0.1.2</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/kokok/commit/dc55ad1"
+                >commit dc55ad1</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kokok</td>
+            <td data-label="Branch"><code>phone/experimental-0.1.3</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/kokok/commit/b3b7989"
+                >commit b3b7989</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kokok</td>
+            <td data-label="Branch"><code>phone/experimental-0.1.4</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/kokok/commit/1e90903"
+                >commit 1e90903</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kokok</td>
+            <td data-label="Branch">
+              <code>recovery/pairing-provisioning</code>
+            </td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/kokok/commit/872d7ae"
+                >commit 872d7ae</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">monoton</td>
+            <td data-label="Branch"><code>develop</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/monoton/commit/bed6bee"
+                >commit bed6bee</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">monoton</td>
+            <td data-label="Branch"><code>staging</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/monoton/commit/bed6bee"
+                >commit bed6bee</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">naung</td>
+            <td data-label="Branch">
+              <code>fix/speaker-identity-jakarta</code>
+            </td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/naung/commit/9490f5b"
+                >commit 9490f5b</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">naung</td>
+            <td data-label="Branch"><code>prep/private-history-seed</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/naung/commit/76432bc"
+                >commit 76432bc</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">onda</td>
+            <td data-label="Branch">
+              <code>qualification/onda-identity</code>
+            </td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/onda/commit/5e6e19e"
+                >commit 5e6e19e</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">pantau</td>
+            <td data-label="Branch"><code>rename-full</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/pantau/commit/3dc692d"
+                >commit 3dc692d</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">pythonid-10-2026</td>
+            <td data-label="Branch">
+              <code>claude/blissful-fermat-7md2i5</code>
+            </td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/pythonid-10-2026/commit/837f21a"
+                >commit 837f21a</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">saku</td>
+            <td data-label="Branch"><code>release-0.1.3</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/saku/commit/51f9fc1"
+                >commit 51f9fc1</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">sanggup</td>
+            <td data-label="Branch"><code>release-notes-per-version</code></td>
+            <td data-label="Why it was safe">
+              Merged in PR #1 (<a
+                href="https://github.com/irvan-putra/sanggup/commit/0bb53c8"
+                >commit 0bb53c8</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">sapa</td>
+            <td data-label="Branch">
+              <code>identity/sapa-com.vanipy.sapa</code>
+            </td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/sapa/commit/bd04e5a"
+                >commit bd04e5a</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">sapi</td>
+            <td data-label="Branch"><code>bca-sandbox-test</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/sapi/commit/8d6aa3d"
+                >commit 8d6aa3d</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">skills</td>
+            <td data-label="Branch"><code>buffett-page</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/skills/commit/22535c3"
+                >commit 22535c3</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">skills</td>
+            <td data-label="Branch"><code>pr-previews</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/skills/commit/de65416"
+                >commit de65416</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">skills</td>
+            <td data-label="Branch"><code>preview-comment-every-pr</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/skills/commit/948ba5e"
+                >commit 948ba5e</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tengok</td>
+            <td data-label="Branch"><code>explorer-0.3.0</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/tengok/commit/d0b4295"
+                >commit d0b4295</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tengok</td>
+            <td data-label="Branch"><code>feature/android-convert</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/tengok/commit/6624a1c"
+                >commit 6624a1c</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tengok</td>
+            <td data-label="Branch"><code>game-lane-0.3.1</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/tengok/commit/d0b4295"
+                >commit d0b4295</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tengok</td>
+            <td data-label="Branch"><code>release-notes-per-version</code></td>
+            <td data-label="Why it was safe">
+              Merged in PR #1 (<a
+                href="https://github.com/irvan-putra/tengok/commit/20c1291"
+                >commit 20c1291</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tindak</td>
+            <td data-label="Branch"><code>dual-feed-demo</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/tindak/commit/d747e27"
+                >commit d747e27</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tuju</td>
+            <td data-label="Branch"><code>layout-proposals</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/tuju/commit/1edf531"
+                >commit 1edf531</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">unggun</td>
+            <td data-label="Branch"><code>ratelimit-gate</code></td>
+            <td data-label="Why it was safe">
+              Already on main (<a
+                href="https://github.com/irvan-putra/unggun/commit/f7f53b5"
+                >commit f7f53b5</a
+              >)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="in-use">
+        Left alone: 4 branches in use<button
+          class="permalink"
+          type="button"
+          data-section="in-use"
+          aria-label="Copy link to Left alone"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        These are not stale. A site or a workflow reads them, so deleting one
+        would break something live.
+      </p>
+      <table class="deleted">
+        <thead>
+          <tr>
+            <th>Repo</th>
+            <th>Branch</th>
+            <th>What uses it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Repo">fantasi</td>
+            <td data-label="Branch">
+              <code>gh-pages</code>
+              <span class="tag">last commit 27 Nov 2026</span>
+            </td>
+            <td data-label="What uses it">
+              Serves the published fantasi site (Pages source).
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kokok</td>
+            <td data-label="Branch">
+              <code>alarm-feed</code>
+              <span class="tag">last commit 30 Nov 2026</span>
+            </td>
+            <td data-label="What uses it">
+              Target of the publish-alarm-feed workflow: holds the encrypted
+              alarm feed.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">pantau</td>
+            <td data-label="Branch">
+              <code>gh-pages</code>
+              <span class="tag">last commit 28 Nov 2026</span>
+            </td>
+            <td data-label="What uses it">
+              Serves the published pantau site (Pages source).
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tindak</td>
+            <td data-label="Branch">
+              <code>gh-pages</code>
+              <span class="tag">last commit 20 Nov 2026</span>
+            </td>
+            <td data-label="What uses it">
+              Serves the published tindak site (Pages source).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="decisions">
+        36 branches that need your call<button
+          class="permalink"
+          type="button"
+          data-section="decisions"
+          aria-label="Copy link to Branches that need your call"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        None of these are on main, so none could be deleted without losing
+        something. Each row says what the branch holds and what you are
+        deciding. "Ahead" counts commits main does not have, "behind" counts
+        commits the branch does not have.
+      </p>
+      <table class="decisions">
+        <thead>
+          <tr>
+            <th>Repo</th>
+            <th>Branch</th>
+            <th>Last commit</th>
+            <th>vs main</th>
+            <th>Pull request</th>
+            <th>What you are deciding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Repo">bayang</td>
+            <td data-label="Branch">
+              <code>contrib/export-audio-duration</code>
+            </td>
+            <td data-label="Last commit">15 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 11 behind</td>
+            <td data-label="Pull request">Upstream PR #7, open</td>
+            <td data-label="What you are deciding">
+              The audio-truncation fix you sent to cth9191/animate. This branch
+              is the PR&#x27;s head, so deleting it would close the PR. Keep it
+              while the PR is open, delete it only if you withdraw the PR.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bendang</td>
+            <td data-label="Branch"><code>preview-retry</code></td>
+            <td data-label="Last commit">10 Dec 2026, 23:08</td>
+            <td data-label="vs main">1 ahead, 18 behind</td>
+            <td data-label="Pull request">#29, merged</td>
+            <td data-label="What you are deciding">
+              PR #29 merged at 23:08:14, then one more commit landed on the
+              branch 23 seconds later: comment the preview link on every pull
+              request the run publishes. Main does not have that change. Land it
+              on main, or drop it and delete the branch.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bidik</td>
+            <td data-label="Branch"><code>dot-toggle</code></td>
+            <td data-label="Last commit">24 Nov 2026</td>
+            <td data-label="vs main">5 ahead, 75 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              The motion dot decoupled from motion capture, plus the CSV export,
+              on top of three cleanup commits main did differently. None of it
+              is on main. Keep it if you still want that feature, otherwise
+              delete.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bidik</td>
+            <td data-label="Branch"><code>wip/audio-capture</code></td>
+            <td data-label="Last commit">24 Nov 2026</td>
+            <td data-label="vs main">3 ahead, 110 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              The three commits main does not have are cleanup main did
+              differently (old links, obsolete patch files). The rest of the
+              branch matches main. Nothing unique is lost if you delete it.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bidik</td>
+            <td data-label="Branch"><code>wip/loopfinder-v2</code></td>
+            <td data-label="Last commit">24 Nov 2026</td>
+            <td data-label="vs main">3 ahead, 118 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              Same three cleanup commits as the other wip branches; the loop
+              finder work itself is on main. Nothing unique is lost if you
+              delete it.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bidik</td>
+            <td data-label="Branch"><code>wip/preview-delete</code></td>
+            <td data-label="Last commit">24 Nov 2026</td>
+            <td data-label="vs main">3 ahead, 121 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              Same three cleanup commits as the other wip branches; the rest
+              matches main. Nothing unique is lost if you delete it.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">bidik</td>
+            <td data-label="Branch"><code>wip/trim-preview</code></td>
+            <td data-label="Last commit">24 Nov 2026</td>
+            <td data-label="vs main">3 ahead, 108 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              Same three cleanup commits as the other wip branches; the rest
+              matches main. Nothing unique is lost if you delete it.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">jin</td>
+            <td data-label="Branch">
+              <code>identity/jin-com.vanipy.jin</code>
+            </td>
+            <td data-label="Last commit">23 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 115 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              One README-only commit main does not have: old project links
+              pointed at tindak. Cherry-pick it or delete the branch.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">jin</td>
+            <td data-label="Branch"><code>transport-v1</code></td>
+            <td data-label="Last commit">23 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 87 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              One README-only commit main does not have: the same old-links
+              change. Cherry-pick it or delete the branch.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">jumpa</td>
+            <td data-label="Branch">
+              <code>fenrir/fix-current-affiliation-newest</code>
+            </td>
+            <td data-label="Last commit">25 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 11 behind</td>
+            <td data-label="Pull request">#1, open</td>
+            <td data-label="What you are deciding">
+              The web view picks the newest current affiliation, matching the
+              Android model. Merge or close the PR, then delete the branch.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kaji</td>
+            <td data-label="Branch">
+              <code>docs/pythonid-c4-native-review</code>
+            </td>
+            <td data-label="Last commit">25 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 507 behind</td>
+            <td data-label="Pull request">#1, closed unmerged</td>
+            <td data-label="What you are deciding">
+              Mermaid architecture notes for the PythonID-bot review. The PR was
+              closed without merging, so the notes are not published anywhere.
+              Publish them, or delete.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kapan</td>
+            <td data-label="Branch">
+              <code>fenrir/undated-event-display</code>
+            </td>
+            <td data-label="Last commit">25 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 37 behind</td>
+            <td data-label="Pull request">#1, open</td>
+            <td data-label="What you are deciding">
+              Hides the 1970 epoch date on undated events, in the app and the
+              widget. Merge or close.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">kokok</td>
+            <td data-label="Branch"><code>publisher/setup-test</code></td>
+            <td data-label="Last commit">19 Nov 2026</td>
+            <td data-label="vs main">4 ahead, 79 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              Test-only publisher work: synthetic ciphertext, a pinned Python
+              runtime, compare-and-swap feed updates. None of it is on main.
+              Keep it as reference or delete.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">mimpi</td>
+            <td data-label="Branch"><code>add-requirements-txt</code></td>
+            <td data-label="Last commit">26 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 1 behind</td>
+            <td data-label="Pull request">#1, open</td>
+            <td data-label="What you are deciding">
+              One commit adding requirements.txt for the simulation
+              dependencies. Merge or close.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">nada</td>
+            <td data-label="Branch"><code>fenrir/parity-test-fix</code></td>
+            <td data-label="Last commit">25 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 10 behind</td>
+            <td data-label="Pull request">#1, open</td>
+            <td data-label="What you are deciding">
+              Makes parity.js actually compare Python and JS MIDI output. Merge
+              or close.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">saku</td>
+            <td data-label="Branch"><code>sync-integration</code></td>
+            <td data-label="Last commit">23 Nov 2026</td>
+            <td data-label="vs main">13 ahead, 39 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              The DeltaChat sync prototype: Chaquopy runtime, SYNC1 codec,
+              pairing UI, background receive worker, on-emulator tests and the
+              CI jobs for them. Never merged. Keep it as a prototype, or delete
+              it and rebuild from the notes.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">sambung</td>
+            <td data-label="Branch"><code>fenrir/parse-reply-fixes</code></td>
+            <td data-label="Last commit">25 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 9 behind</td>
+            <td data-label="Pull request">#1, open</td>
+            <td data-label="What you are deciding">
+              parseReply tries successive balanced JSON blocks and gives clearer
+              errors. Merge or close.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">senyap</td>
+            <td data-label="Branch">
+              <code>fix/pinned-messages-changed</code>
+            </td>
+            <td data-label="Last commit">15 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 42 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              Your own fix, the missing PinnedMessagesChanged event in the
+              Python RPC client. You said not to upstream it yet, and it is not
+              on your fork&#x27;s main either. Merge it into your fork&#x27;s
+              main so it survives, or keep it only on the branch.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">skills</td>
+            <td data-label="Branch"><code>preview-retry</code></td>
+            <td data-label="Last commit">10 Dec 2026, 23:10</td>
+            <td data-label="vs main">1 ahead, 8 behind</td>
+            <td data-label="Pull request">#3, merged</td>
+            <td data-label="What you are deciding">
+              PR #3 merged at 23:08, then one commit at 23:10: comment the
+              preview link on every pull request the run publishes. Main does
+              not have it. Land it on main, or drop it and delete the branch.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tengok</td>
+            <td data-label="Branch">
+              <code>archive/feature-android-convert-pre-rebuild</code>
+            </td>
+            <td data-label="Last commit">20 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 95 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              One commit, ProgressHolder as a top-level class, kept from before
+              the convert rebuild. Not on main.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tengok</td>
+            <td data-label="Branch">
+              <code>fenrir/perf-ticktoseconds-map</code>
+            </td>
+            <td data-label="Last commit">25 Nov 2026</td>
+            <td data-label="vs main">1 ahead, 13 behind</td>
+            <td data-label="Pull request">#1, open</td>
+            <td data-label="What you are deciding">
+              Builds the tempo-to-seconds map once in finishTiming instead of
+              per note. Merge or close.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tengok</td>
+            <td data-label="Branch"><code>proof/tap-regression</code></td>
+            <td data-label="Last commit">20 Nov 2026</td>
+            <td data-label="vs main">4 ahead, 101 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              A proof branch: the CI check anchors the next-note wait on the
+              strike. Keep it if that check is still needed, otherwise delete.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tengok</td>
+            <td data-label="Branch"><code>release-0.1.3</code></td>
+            <td data-label="Last commit">19 Nov 2026</td>
+            <td data-label="vs main">13 ahead, 160 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              An old release branch from 19 Nov, 23 files. Releases have moved
+              well past 0.1.3. Delete unless you want the record.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tengok</td>
+            <td data-label="Branch"><code>viewers-pdf-svg-office</code></td>
+            <td data-label="Last commit">24 Nov 2026</td>
+            <td data-label="vs main">29 ahead, 46 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              The PDF, SVG and Office viewer work: 29 commits and 56 files, not
+              merged. The biggest branch here. Keep it if that work is still
+              planned, otherwise delete.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tindak</td>
+            <td data-label="Branch"><code>unfinished/log-access-v3</code></td>
+            <td data-label="Last commit">15 Nov 2026</td>
+            <td data-label="vs main">2 ahead, 130 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              Two commits plus an UNFINISHED-log-access-v3.md note: nested
+              scrolling in the bot log viewer. Keep or delete.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repo">tuju</td>
+            <td data-label="Branch"><code>layout-trials</code></td>
+            <td data-label="Last commit">22 Nov 2026</td>
+            <td data-label="vs main">2 ahead, 103 behind</td>
+            <td data-label="Pull request">none</td>
+            <td data-label="What you are deciding">
+              Two commits of packing experiments: links redrawn for moved nodes,
+              plus the trial result files (SVG variants and a JSON run).
+              Experimental, not on main.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="not-yours">
+        10 more in senyap that are not yours<button
+          class="permalink"
+          type="button"
+          data-section="not-yours"
+          aria-label="Copy link to Not yours"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        senyap is your fork of chatmail/core, and these branches came with it
+        from that project's contributors and Dependabot. They are not in
+        upstream's branch list any more, but they are not your work either, so
+        they were left alone. Deleting them would lose nothing of yours and
+        would only shorten the branch list.
+      </p>
+      <ul>
+        <li><code>change-chatlistitem-api</code> (nicodh)</li>
+        <li><code>dependabot/cargo/proptest-1.12.0</code> (dependabot)</li>
+        <li><code>dependabot/cargo/webpki-roots-1.0.7</code> (dependabot)</li>
+        <li>
+          <code>dependabot/github_actions/dependabot/fetch-metadata-3.1.0</code>
+          (dependabot)
+        </li>
+        <li><code>hoc/make-tests-not-need-unencrypted</code> (Hocuri)</li>
+        <li><code>hoc/no-more-empty-fingerprints</code> (Hocuri)</li>
+        <li><code>hoc/remove-unencrypted</code> (Hocuri)</li>
+        <li><code>link2xt/dnssec-cargo-deny</code> (link2xt)</li>
+        <li><code>link2xt/dont-merge-self-keys</code> (link2xt)</li>
+        <li><code>wofwca/reduce-try_many_times-num-retries</code> (WofWca)</li>
+      </ul>
+      <h2 id="how-to-answer">
+        How to answer<button
+          class="permalink"
+          type="button"
+          data-section="how-to-answer"
+          aria-label="Copy link to How to answer"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Reply in chat with what to do per branch, for example "delete the bidik
+        wip ones and tengok release-0.1.3, merge the five open PRs, keep saku
+        sync-integration". Anything you do not mention stays exactly as it is
+        now. Instinct can also open or close the pull requests for you if you
+        want that.
+      </p>
+      <p>
+        Checked on 11 Dec 2026 with the saved GitHub credential, read and write
+        to your repos. Branch state is from the GitHub API at that moment.
+      </p>
+      <footer>
+        <p>
+          Every section heading has a "#" button that copies a link straight to
+          that section.
+        </p>
+      </footer>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
