@@ -77,13 +77,13 @@ _Generated illustration for the public research index, not a research record._
   Irvan's own opinion note (typos fixed only): pay per view and click invite fraud, pay per conversion is harder to fake, chatbots as ad space create a principal-agent problem; Meta Muse and Stripe Link is his unverified impression; links the Stratechery piece. [Source note](docs/ads-and-chatbots.md).
 - [Super Mario Bros. World 1-1: how the first level teaches, from Miyamoto's own words](https://vanipy.com/kaji/mario-1-1/) -
   a desk summary of one IGN Southeast Asia article: the opening screens as a wordless tutorial, the safe-then-fatal gap pair for the B-dash, building later levels first, and the author's points on controls, music and NES limits; Miyamoto's words and the author's framing are kept apart, and the 2015 interview behind it was not read. [Source note](docs/mario-1-1.md).
-- [Real cities and terrain in 3D: Concept Studio OSM, blosm, BlenderGIS and the web routes](https://vanipy.com/kaji/bendang/map-views-interface/#m-osm-to-3d) -
+- [Real cities and terrain in 3D: Concept Studio OSM, blosm, BlenderGIS and the web routes](https://vanipy.com/bendang/notes/map-views-interface/#m-osm-to-3d) -
   a desk review of three Blender plugins that import real map data (what each costs, licenses, API-key rules, where each stops) plus the two free web-native routes (three.js, MapLibre + OpenFreeMap) for an interactive 3D map; nothing was run first-hand. [Source note](docs/osm-to-3d.md).
 - [Long-running work on a phone: progress, pause and a foreground service](https://vanipy.com/kaji/long-running-work/) -
   the three parts of Bidik's long-running export: a progress block (pass, frames, windowed speed, ETA), pausing decode while the app is in the background, and a data-sync foreground service; what was tested on an emulator, and what is only a diagnosis. [Source note](docs/long-running-work.md).
 - [Rules for Rulers and voting: CGP Grey's playlist, with The Dictator's Handbook behind it](https://vanipy.com/kaji/rules-for-rulers/) -
   the keys-to-power model from CGP Grey's videos, a short note on the book behind it, Irvan's two reflections quoted in his own words, and a one-line summary of each voting video; the book itself was not read and the link between his thoughts and the model is labeled as our reading. [Source note](docs/rules-for-rulers.md).
-- [Colonial history: how the game frames it](https://vanipy.com/kaji/bendang/conquest-endings/#m-colonial-framing) -
+- [Colonial history: how the game frames it](https://vanipy.com/bendang/notes/conquest-endings/#m-colonial-framing) -
   the rules for the game's colonial and war content (violence stays facts with no mechanic, disputed points labeled, tuning numbers unverified, hero titles noted as later recognition) and what the first four cards state. [Source note](docs/bendang-colonial-framing.md).
 - [DARVO: deny, attack, reverse victim and offender, explained](https://vanipy.com/kaji/darvo/) -
   Freyd's 1997 pattern of responses to being held accountable, with the prevalence and awareness findings labeled to the studies Wikipedia cites, and Sanggup's counter labeled as our own teaching judgment. [Source note](docs/darvo.md).
@@ -265,7 +265,7 @@ Project-specific research that only makes sense inside its own project stays in 
 - [PI-Desktop](https://vanipy.com/kaji/pi-desktop/) - desktop workspace for coding agents with
   plugins and any-model support; version mismatch noted, not run.
 
-- [usaciv: Karpathy's 7-hour Claude Code map of the US](https://vanipy.com/kaji/bendang/usaciv/) -
+- [usaciv: Karpathy's 7-hour Claude Code map of the US](https://vanipy.com/bendang/notes/usaciv/) -
   31 datasets on a 25 km hex grid, ~45k lines in one session, skipped states and the verification gap; spawned [bendang](https://github.com/irvan-putra/bendang), the same idea for Indonesia. Read from public sources, not run. [Source note](docs/usaciv.md).
 
 - [Left to Solve: crowdsourced AI agents vs every open math problem](https://vanipy.com/kaji/left-to-solve/) -
@@ -278,7 +278,7 @@ Project-specific research that only makes sense inside its own project stays in 
   merged into the note above: full Indonesian text of the shared ChatGPT conversation, copied 4 Dec 2026 with the permission of Christoforus Yoga Haryanto, who is named and quoted on the page, source links kept, claims unchecked. Also archives a Claude artifact shared by him (transcribed from screenshots) and redraws its charts from public data (OpenAlex, World Bank, UNESCO UIS, Atlas of Economic Complexity).
 - [A society built for humans and AI agents: a problem inventory from a chat discussion](https://vanipy.com/kaji/ai-native-society/) -
   a cleaned-up, name-free record of a discussion in the public buildclub.ai Jakarta group on designing an AI-native society: nine problem areas (identity, authority, delegation, trust, accountability, ownership, economy, governance, human development), the difference between a harness and a society, and open threads such as fraud, misrepresentation and compelled disclosure. A chat record, not research; unverified and labelled.
-- [How to design a game that flows: mechanics, loops and decisions](https://vanipy.com/kaji/bendang/game-design/) -
+- [How to design a game that flows: mechanics, loops and decisions](https://vanipy.com/bendang/notes/game-design/) -
   the MDA framework, Daniel Cook's loops and arcs, Sid Meier's interesting decisions and Dormans's feedback loops, read from public sources, then a look at why bendang v0.5.18 does not flow (no long clock, build choices without tradeoffs, hard-to-read turns left) and ten ordered changes to try. Our reading of bendang is from its page source, not a play-test; numbers are starting guesses. [Source note](docs/game-design.md).
 
 - [It: agent-built pages on every screen you own, two-way](https://vanipy.com/kaji/it/) - a desk
