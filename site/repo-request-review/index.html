@@ -181,12 +181,13 @@
         checked.
       </p>
       <p class="note">
-        <strong>Already decided:</strong> Kapan’s Luma profile check becomes
-        manual, and its event site builds without outbound requests on pushes.
-        Automatic event refresh stays monthly with a cache. Both Kapan changes
-        are in progress. Naung’s payment status also moves to notifications
-        first, with cached checks and a recovery fallback. There is no need to
-        select these again.
+        <strong>Already decided and done:</strong> Kapan’s Luma profile check is
+        manual-only since 11 Dec 2026, and its event site now builds without
+        outbound requests on pushes. Automatic event refresh stays monthly, with
+        conditional requests and a cache, and stops on a throttle. Naung’s
+        payment status has moved to notifications first, with a shared cache and
+        a recovery fallback; its backend takes effect on the next NEO redeploy.
+        There is no need to select these again.
       </p>
       <p>
         Pick one option per open item, or leave it blank. Add any notes you
@@ -211,10 +212,11 @@
               #
             </button>
           </h2>
-          <p class="tag">Approved · implementation in progress</p>
+          <p class="tag">Approved · done 11 Dec 2026</p>
           <p>
-            One GET to luma.com daily at 10:00 WIB. The check compares a hash
-            only after downloading the page.
+            Manual-only since 11 Dec 2026: no scheduled page load any more.
+            Running the check still downloads the page once and compares a
+            hash.
           </p>
           <fieldset class="options" disabled>
             <legend>Recorded choice and alternative</legend>
@@ -271,10 +273,14 @@
               #
             </button>
           </h2>
-          <p class="tag">Approved · implementation in progress</p>
+          <p class="tag">Approved · done 11 Dec 2026</p>
           <p>
-            Currently runs monthly and on relevant pushes. The script can make
-            up to 40 fetch calls, before redirects, to Luma, Meetup, GDG and
+            Runs monthly or when started by hand. A push now builds the site
+            offline from committed data instead of refreshing it, so editing a
+            script no longer visits a source. The refresh revalidates with
+            ETag/Last-Modified, reuses the last run's events on a 304, caches
+            poster lookups and stops on a throttle. The script can still make up
+            to 40 fetch calls, before redirects, to Luma, Meetup, GDG and
             organizer/film pages.
           </p>
           <fieldset class="options" disabled>
@@ -335,13 +341,16 @@
               #
             </button>
           </h2>
-          <p class="tag">Approved · implementation in progress</p>
+          <p class="tag">Approved · done 11 Dec 2026</p>
           <p>
-            The server checks eligible pending orders at least 30 seconds apart
-            on the background path, up to 10 per tick. An active checkout page
-            can also trigger a provider query every five seconds. Midtrans is
-            contacted only under the relevant configuration/state; live volume
-            was not measured.
+            Changed on 11 Dec 2026: a verified provider answer is cached per
+            order for 30 seconds and shared, concurrent reads of one order share
+            one request, and failed reads back off 15 seconds doubling to a
+            5 minute cap. The background path now only checks orders whose cache
+            is stale or whose backoff has run out, so an active checkout page no
+            longer queries the provider every five seconds. The backend takes
+            effect on the next NEO redeploy, which has not been triggered; live
+            volume was not measured.
           </p>
           <fieldset class="options" disabled>
             <legend>Recorded choice and alternative</legend>
