@@ -20,6 +20,8 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Piti: agentic payment infrastructure for Indonesian businesses](https://vanipy.com/kaji/piti/) -
+  a public-source look at piti.id (Piti by Layerbeat): QRIS, virtual accounts at eight banks, cards, a hosted payment page and next-working-day payouts, with published fees, a remote MCP server that lets an AI agent create and read payments but never refund or change settings, agent self-signup that stays test-only until a human claims the business, and UCP agent checkout still invite-only; the licence is the partner's (Manjo, a Bank Indonesia-licensed PJP) and no legal entity is published for Layerbeat; three separate products use the name Piti, and the note says how they are told apart. Nothing was signed up for, connected or paid. [Source note](docs/piti.md).
 - [Eling: a local memory engine for coding agents, read](https://vanipy.com/kaji/eling/) -
   a desk review of withabdul/eling, a four-day-old Rust memory engine for AI coding agents: the split-plane design (a verbatim ledger, a small standing-rules file, curated items with lineage), three-channel recall, the idle consolidation pass and transactional forget; what the CI receipts actually show (LongMemEval-S 97.7% coverage@5 and 99.6% any@5, LoCoMo 87.9% coverage@5) against what the badges imply; a modified Apache-2.0 text that GitHub reports as NOASSERTION; no Android or arm64 build; and what Denyut and Daya could take from it. Nothing was installed or run. [Source note](docs/eling.md).
 - [cetakan: a deploy for things that are not static files](https://vanipy.com/kaji/cetakan-deploy/) -
