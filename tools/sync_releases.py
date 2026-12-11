@@ -142,7 +142,7 @@ def main():
         print("PROBLEM", p)
     if a.apply and changed:
         open(gpath, "w").write(
-            json.dumps(gal, indent=1, ensure_ascii=False)
+            json.dumps(gal, indent=2, ensure_ascii=False)
             + ("\n" if raw.endswith("\n") else "")
         )
         subprocess.check_call(
