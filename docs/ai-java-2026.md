@@ -1,4 +1,4 @@
-# How AI Is Transforming Java Developers in 2026: the transcript, cleaned
+# AI Java 2026
 
 Markdown copy of <https://vanipy.com/kaji/ai-java-2026/> . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
 
