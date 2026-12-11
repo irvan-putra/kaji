@@ -64,7 +64,7 @@ Transcript of How AI Is Transforming Java Developers in 2026 (Spring AI, LangCha
 
 ## What I changed
 
-The captions came as 211 short lines. They were reflowed into paragraphs, repeated false starts and filler that carried no meaning were dropped, and the stray periods the captioner put mid-sentence were removed. No sentence was added. Where the recognizer garbled a technical word or a technical term and the right reading was clear from the sentence around it, it is restored here:
+The captions came as 211 short lines. They were reflowed into paragraphs, repeated false starts and filler that carried no meaning were dropped, and the stray periods the captioner put mid-sentence were removed. No sentence was added. Where the recognizer garbled a word or a technical term and the right reading was clear from the sentence around it, it is restored here:
 
 - "Langchain 4J" is written **LangChain4j**.
 - "IDEN" is written **IDEs**; "intellig idea" and "Jet Brains" are written **IntelliJ IDEA** and **JetBrains**.
