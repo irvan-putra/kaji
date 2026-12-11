@@ -20,6 +20,13 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Flash drive or portable SSD: what to carry](https://vanipy.com/kaji/flash-drive-vs-portable-ssd/) -
+  an answer to which is safer to carry, built from the parts that decide it: wear leveling and
+  controller quality, sustained writes and small files rather than box numbers, unpowered retention
+  against JEDEC's client figure, the physical weak points of each, firmware support, the fake-capacity
+  market and how to test for it, software versus hardware encryption, and rupiah prices read on
+  11 Dec 2026; the recommendation is a 1 TB portable SSD for work files, a 128 to 256 GB stick for
+  handing files to people, and neither one for cold storage. [Source note](docs/flash-drive-vs-portable-ssd.md).
 - [How AI Is Transforming Java Developers in 2026: the transcript, cleaned](https://vanipy.com/kaji/ai-java-2026/) -
   the narration of an 8:42 AI FastTrack video on Java in the AI era, reflowed from auto-generated captions into paragraphs with a timestamp on each one that jumps to that point in the video; technical terms the captions garbled were restored only where the reading was certain and every change is listed, with the two lines that are guesses flagged; the video's own claims, the Goldman Sachs unit-test figure included, are left as claims and were not checked. [Source note](docs/ai-java-2026.md).
 - [How AI Is Transforming Java Developers in 2026: the transcript, cleaned](https://vanipy.com/kaji/ai-java-2026/) -
