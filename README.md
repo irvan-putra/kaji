@@ -20,16 +20,10 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
-- [Startup Indonesia: the Komdigi startup directory, read](https://vanipy.com/kaji/startup-indonesia/) -
-  a plain read of startupindonesia.id, the Komdigi directory run with Tech in Asia and iDNA: what it
-  is, what it holds, and what the numbers actually mean. Counts were recomputed from the site's own
-  search index on 11 Dec 2026 rather than copied from its headline cards: 1,079 startup profiles of
-  which 365 are marked inactive, 102 investors, 30 programs against the 5 the homepage still shows,
-  833 with a funding round recorded and 246 without, 81% headquartered in Jakarta and 32 outside
-  Java. The filtering, the shareable filter URLs (and the English/Indonesian label mismatch that
-  breaks the links the site generates from a profile), the freshness gap between "updated every day"
-  and the 24 Nov stamp, and how to get at the data: the CMS API refuses every collection that
-  matters, while the Meilisearch index behind the directory answers without an account. [Source note](docs/startup-indonesia.md).
+- [How AI Is Transforming Java Developers in 2026: the transcript, cleaned](https://vanipy.com/kaji/ai-java-2026/) -
+  the narration of an 8:42 AI FastTrack video on Java in the AI era, reflowed from auto-generated captions into paragraphs with a timestamp on each one that jumps to that point in the video; technical terms the captions garbled were restored only where the reading was certain and every change is listed, with the two lines that are guesses flagged; the video's own claims, the Goldman Sachs unit-test figure included, are left as claims and were not checked. [Source note](docs/ai-java-2026.md).
+- [How AI Is Transforming Java Developers in 2026: the transcript, cleaned](https://vanipy.com/kaji/ai-java-2026/) -
+  the narration of an 8:42 AI FastTrack video on Java in the AI era, reflowed from auto-generated captions into paragraphs with a timestamp on each one that jumps to that point in the video; technical terms the captions garbled were restored only where the reading was certain and every change is listed, with the two lines that are guesses flagged; the video's own claims, the Goldman Sachs unit-test figure included, are left as claims and were not checked. [Source note](docs/ai-java-2026.md).
 - [Piti: agentic payment infrastructure for Indonesian businesses](https://vanipy.com/kaji/piti/) -
   a public-source look at piti.id (Piti by Layerbeat): QRIS, virtual accounts at eight banks, cards, a hosted payment page and next-working-day payouts, with published fees, a remote MCP server that lets an AI agent create and read payments but never refund or change settings, agent self-signup that stays test-only until a human claims the business, and UCP agent checkout still invite-only; the licence is the partner's (Manjo, a Bank Indonesia-licensed PJP) and no legal entity is published for Layerbeat; three separate products use the name Piti, and the note says how they are told apart. Nothing was signed up for, connected or paid. [Source note](docs/piti.md).
 - [Eling: a local memory engine for coding agents, read](https://vanipy.com/kaji/eling/) -
