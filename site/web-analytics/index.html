@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free analytics with a public dashboard | Kaji</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
+      }
+      main {
+        padding-bottom: 24px;
+      }
+      h1 {
+        font:
+          clamp(2rem, 6vw, 3rem)/1.1 Georgia,
+          serif;
+        margin: 0.45em 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 0 0 12px;
+        line-height: 1.35;
+      }
+      h3 {
+        font-size: 1.05rem;
+        margin: 20px 0 8px;
+      }
+      a {
+        color: #176b60;
+      }
+      p {
+        margin: 0.55em 0 0.9em;
+      }
+      ul,
+      ol {
+        padding-left: 22px;
+      }
+      li {
+        margin: 0.3em 0;
+      }
+      button,
+      textarea,
+      input {
+        font: inherit;
+      }
+      button {
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .permalink {
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
+      }
+      .tag {
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: #176b60;
+      }
+      .muted {
+        color: #4d6260;
+        font-size: 0.92rem;
+      }
+      .card {
+        border: 1px solid #cbd8d1;
+        background: white;
+        border-radius: 14px;
+        padding: 16px;
+        margin: 16px 0;
+        overflow-wrap: anywhere;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        background: #fff8e8;
+        padding: 12px 15px;
+      }
+      .pick {
+        border-left: 4px solid #176b60;
+        background: #eef6f1;
+        padding: 12px 15px;
+      }
+      .options {
+        border: 0;
+        margin: 12px 0;
+        padding: 0;
+        min-inline-size: 0;
+      }
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 5px;
+        cursor: pointer;
+      }
+      .choice span {
+        min-width: 0;
+      }
+      .choice input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        margin: 2px 0;
+        accent-color: #176b60;
+      }
+      .option-desc {
+        display: block;
+        font-size: 0.93rem;
+        padding-top: 3px;
+      }
+      .sources {
+        display: flex;
+        gap: 4px 16px;
+        flex-wrap: wrap;
+      }
+      .sources a {
+        padding: 7px 0;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 12px 0 18px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef2ee;
+        font-size: 0.85rem;
+      }
+      pre {
+        background: #202c30;
+        color: #f6f5ef;
+        padding: 12px 14px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 0.84rem;
+        line-height: 1.45;
+      }
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 70px;
+        padding: 9px;
+        border-radius: 6px;
+        border: 1px solid #9daea5;
+        margin-top: 5px;
+      }
+      textarea#review-text {
+        min-height: 140px;
+      }
+      label.note-label {
+        display: block;
+        font-weight: 650;
+      }
+      .review-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .actions-top {
+        margin: 14px 0;
+      }
+      footer {
+        margin-top: 26px;
+        color: #4d6260;
+        font-size: 0.88rem;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
+      }
+      @media (max-width: 650px) {
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #cbd8d1;
+          border-radius: 12px;
+          margin: 0 0 14px;
+          padding: 8px 14px;
+        }
+        td {
+          border: 0;
+          padding: 9px 0;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font-size: 0.7rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 3px;
+        }
+        td:first-child {
+          font-size: 1.05rem;
+        }
+        .table-wrap {
+          overflow-x: visible;
+        }
+        pre {
+          font-size: 0.72rem;
+        }
+      }
+      @media (max-width: 400px) {
+        body {
+          padding: 14px;
+        }
+        .card {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Breadcrumb"><a href="../">Kaji</a> / Decision</nav>
+    <main>
+      <p class="tag">
+        Decision review &middot; Web analytics &middot; 11 Dec 2026
+      </p>
+      <h1>Free analytics with a public dashboard and no cookie banner</h1>
+      <p>
+        You asked for analytics across the projects that comply with GDPR so no
+        cookie banner is needed, cost nothing, and can show a public dashboard.
+        This page checks those three against the tools that exist now, against
+        the sites you actually run, and against the hosting you already pay for
+        or plan to.
+      </p>
+      <p class="note">
+        <strong>What this is not.</strong> Nothing was signed up for, installed
+        or measured, and no page load was tested. Every price, limit and claim
+        below comes from the vendor's own pages, read on 11 Dec 2026, and each
+        option says which pages. The privacy statements are the vendors' own
+        words; I did not audit their trackers or watch their network traffic.
+        Free tiers change without notice.
+      </p>
+      <p class="actions-top"><a href="#your-review">Jump to your review</a></p>
+      <section aria-labelledby="answer">
+        <h2 id="answer">
+          The short answer<button
+            type="button"
+            class="permalink"
+            data-section="answer"
+            aria-label="Copy link to The short answer"
+          >
+            #
+          </button>
+        </h2>
+        <p class="pick">
+          <strong>GoatCounter, on its free hosted service.</strong> It is the
+          only tool here that is free across every domain you own, turns the
+          dashboard public with one setting, and stores no IP address, no cookie
+          and no visitor identifier at all, which is the cleanest answer to the
+          banner question. One script tag per page. No server, no card, no
+          account limit on sites.
+        </p>
+        <p>
+          The trade is a plain dashboard: counts by page, referrer, browser,
+          screen width and country, with no funnels, goals or session views. It
+          is run by one person, the last release was v2.7.0 on 15 Dec 2025, and
+          the vendor estimates about a third of pageviews are lost to
+          adblockers.
+        </p>
+        <p>
+          <strong>If you would rather have the better dashboard</strong> and
+          only care about vanipy.com, Umami Cloud's free Hobby plan is the
+          stronger product: 100,000 events a month, one website, six months of
+          history, a share link, a published data processing agreement and a
+          choice of US or EU region at signup. It stops being free at the second
+          domain, which is $20 a month.
+        </p>
+        <p>
+          <strong>If you want no third party at all</strong>, self-host Umami on
+          the Oracle Always Free box you already plan. Same free licence,
+          unlimited sites, no caps and no retention limit; you take on the
+          updates, backups and uptime. Umami needs PostgreSQL only, which is a
+          lighter box than Plausible's stack.
+        </p>
+      </section>
+      <section aria-labelledby="banner">
+        <h2 id="banner">
+          When a banner is not needed<button
+            type="button"
+            class="permalink"
+            data-section="banner"
+            aria-label="Copy link to When a banner is not needed"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          The deciding rule is not a vendor badge. In the EU, storing or reading
+          anything on a visitor's device needs consent unless the tracker is
+          exempt. France's CNIL, whose guidance most privacy analytics vendors
+          follow, lists the conditions for that exemption (page updated 4 Jul
+          2025):
+        </p>
+        <ul>
+          <li>
+            it is used only to measure the audience of that site, on the
+            publisher's own account;
+          </li>
+          <li>it produces anonymous statistics only;</li>
+          <li>
+            it does not combine data with other processing and does not pass
+            non-anonymous data to third parties;
+          </li>
+          <li>
+            it does not use one identifier across several sites to cross,
+            de-duplicate or measure reach.
+          </li>
+        </ul>
+        <p>
+          CNIL also says visitors should be told, for example in a privacy
+          policy, and that the data should not outlive the need for it; it gives
+          13 months for an identifier and 25 months for the data as examples.
+        </p>
+        <p>
+          In practice: a tool that sets no cookie, writes nothing to the browser
+          and keeps no IP address can run without a banner. A privacy note still
+          has to exist, and when a vendor hosts the data you need a processor
+          agreement with them. The moment a page loads anything else that stores
+          something, an embedded video or a font service or an ad, that thing
+          has its own consent question, and no analytics choice fixes it.
+        </p>
+        <p>
+          Every tool below claims it needs no banner. The difference is how
+          little each one stores. GoatCounter keeps aggregate counts only.
+          Plausible says it collects no personal data. Umami sets no cookies but
+          does keep per-session records, which are pseudonymous personal data,
+          so it needs a privacy note and a stated basis rather than nothing.
+        </p>
+        <p class="muted">
+          This page checks GDPR because that is what you asked about.
+          Indonesia's own UU PDP is a different set of rules and I did not check
+          it.
+        </p>
+      </section>
+      <section aria-labelledby="coverage">
+        <h2 id="coverage">
+          What it would cover<button
+            type="button"
+            class="permalink"
+            data-section="coverage"
+            aria-label="Copy link to What it would cover"
+          >
+            #
+          </button>
+        </h2>
+        <ul>
+          <li>
+            <strong>vanipy.com</strong>, GitHub Pages, about a hundred paths:
+            kaji, bendang, singgah, skills, jasa, intodo, the app demos, each
+            served from its own repo.
+          </li>
+          <li>
+            <strong>vnproject.id</strong>, GitHub Pages, the Visual Novel
+            Indonesia community site.
+          </li>
+          <li>
+            <strong>irvan-putra.github.io</strong>, the profile repo and its
+            redirect stubs.
+          </li>
+          <li>
+            <strong>naung</strong>, whose front end is on Pages but whose chat
+            and payment backend runs as a Node server on Biznet NEO.
+          </li>
+          <li>
+            <strong>hackathonmerdeka.id</strong> and
+            <strong>code4nation.id</strong>, both still parked with HTTPS
+            problems.
+          </li>
+        </ul>
+        <p>
+          Everything except the naung backend is static files on GitHub Pages.
+          There are no server logs of yours to read, so the only place to count
+          a visit is a script tag on the page. That is the same work for every
+          tool here: one line per HTML page, plus a way to catch new pages that
+          miss it.
+        </p>
+        <p>
+          Two of those are not your projects in the same sense. vnproject.id is
+          a community site, and the two .id domains are parked. Decide whether
+          they are in scope before the snippet goes anywhere.
+        </p>
+      </section>
+      <section aria-labelledby="glance">
+        <h2 id="glance">
+          The options at a glance<button
+            type="button"
+            class="permalink"
+            data-section="glance"
+            aria-label="Copy link to The options at a glance"
+          >
+            #
+          </button>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Option</th>
+                <th scope="col">Where it runs</th>
+                <th scope="col">Cost</th>
+                <th scope="col">Public dashboard</th>
+                <th scope="col">What it stores</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Option">GoatCounter</td>
+                <td data-label="Where it runs">Their servers, EU</td>
+                <td data-label="Cost">Free, donation-funded</td>
+                <td data-label="Public dashboard">Yes, a setting per site</td>
+                <td data-label="What it stores">
+                  Aggregate counts only, no IP, no cookie
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Option">Umami Cloud, Hobby</td>
+                <td data-label="Where it runs">
+                  Their servers, US or EU region
+                </td>
+                <td data-label="Cost">
+                  Free up to 100k events a month, one website
+                </td>
+                <td data-label="Public dashboard">Yes, share link or board</td>
+                <td data-label="What it stores">
+                  Pageviews, plus per-session records, no cookies
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Option">Umami, self-hosted</td>
+                <td data-label="Where it runs">A server you run</td>
+                <td data-label="Cost">Free licence, you pay the server</td>
+                <td data-label="Public dashboard">Yes, share link</td>
+                <td data-label="What it stores">
+                  Same as above, in your database
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Option">Plausible, Community Edition</td>
+                <td data-label="Where it runs">A server you run</td>
+                <td data-label="Cost">Free licence, you pay the server</td>
+                <td data-label="Public dashboard">
+                  Yes, in the visibility settings
+                </td>
+                <td data-label="What it stores">
+                  No cookies, vendor says no personal data
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Option">Cloudflare Web Analytics</td>
+                <td data-label="Where it runs">Cloudflare</td>
+                <td data-label="Cost">Free, no tiers</td>
+                <td data-label="Public dashboard">No</td>
+                <td data-label="What it stores">
+                  No cookies, no browser storage
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section aria-labelledby="details">
+        <h2 id="details">
+          Each option in detail<button
+            type="button"
+            class="permalink"
+            data-section="details"
+            aria-label="Copy link to Each option in detail"
+          >
+            #
+          </button>
+        </h2>
+        <h3>GoatCounter, hosted</h3>
+        <p>
+          One script tag, and every site you add is a separate site under the
+          same login; the signup page says an account can be used on any number
+          of sites and domains. Its privacy page says it stores aggregate
+          tables: counts per path, referrer, browser, system, language, screen
+          width and country, with no IP address, no full user agent and no
+          tracker ID. Repeat visits are recognised by a hash held in memory for
+          up to eight hours and not written to the database.
+        </p>
+        <p>
+          The dashboard has a "viewable by" setting: public, logged-in users
+          only, or a secret token, and it can be embedded in a frame. That is
+          the public dashboard you asked for, with no export step and no second
+          site to build. Data sits on Hetzner machines in Finland and Germany,
+          and the service is run from Ireland by one developer.
+        </p>
+        <p>
+          The limits are real. Bots and crawlers that identify themselves are
+          dropped, and the vendor estimates about a third of pageviews are lost
+          because adblockers block goatcounter.com; a custom domain does not fix
+          that. The reports are counts, not funnels, goals or session replay.
+          The last release was v2.7.0 on 15 Dec 2025. I found no published data
+          processing agreement.
+        </p>
+        <div class="sources">
+          <a href="https://www.goatcounter.com/">Home and pricing</a>
+          <a href="https://www.goatcounter.com/help/privacy">Privacy policy</a>
+          <a href="https://www.goatcounter.com/help/gdpr">GDPR notes</a>
+          <a href="https://www.goatcounter.com/help/frame"
+            >Public view and embed</a
+          >
+          <a href="https://www.goatcounter.com/help/domains"
+            >Multiple domains</a
+          >
+          <a href="https://www.goatcounter.com/signup"
+            >Signup, sites per account</a
+          >
+          <a href="https://www.goatcounter.com/help/faq"
+            >FAQ, adblockers and bots</a
+          >
+          <a href="https://github.com/arp242/goatcounter/releases">Releases</a>
+        </div>
+        <h3>Umami Cloud, Hobby plan</h3>
+        <p>
+          Free: 100,000 events a month, one website, six months of retention,
+          and collection pauses rather than bills when the cap is hit. A
+          pageview and each custom event count as one event. Pro is $20 a month
+          for a million events and up to twenty websites.
+        </p>
+        <p>
+          Umami's own FAQ says the tracker sets no cookies, and that whether you
+          need a notice depends on what else the site loads. It collects
+          pageviews, referrer, browser, operating system, device type and
+          approximate location. Sharing is a website setting: a share URL where
+          you tick which views go public, or a board built from chosen
+          components; the Cloud comparison page lists boards on all plans. Umami
+          Cloud lets you choose a US or EU data region at signup, publishes a
+          data processing agreement, and lists its subprocessors.
+        </p>
+        <p>
+          Two cautions. The share options include a Sessions view, which lists
+          individual visits with country, browser, system and the pages each one
+          saw; leave that view out of anything public. And one website is one
+          property: vanipy.com in all its paths fits in one, but vnproject.id
+          would be a second website, which is the paid tier.
+        </p>
+        <div class="sources">
+          <a href="https://umami.is/pricing">Pricing</a>
+          <a href="https://docs.umami.is/docs/faq">FAQ, cookies and GDPR</a>
+          <a href="https://docs.umami.is/docs/cloud"
+            >Cloud compared with self-hosted</a
+          >
+          <a href="https://docs.umami.is/docs/enable-share-url"
+            >Share URL views</a
+          >
+          <a href="https://docs.umami.is/docs/guides/create-a-public-dashboard"
+            >Public dashboard guide</a
+          >
+          <a href="https://umami.is/dpa">Data processing agreement</a>
+          <a href="https://umami.is/subprocessors">Subprocessors</a>
+        </div>
+        <h3>Umami, self-hosted</h3>
+        <p>
+          The same software under the MIT licence, on a server you control. It
+          needs Node 20.19 or newer and PostgreSQL 12.14 or newer, or the
+          prebuilt Docker image. Sites and retention are then whatever the box
+          can hold, and the data never leaves it.
+        </p>
+        <p>
+          What you take on: install, upgrades, backups, a database, TLS, and the
+          uptime of a public dashboard. On the free hosting page in Kaji, the
+          Always Free VMs are real but conditional: Oracle can reclaim idle
+          Always Free compute over a seven-day window, and Google's e2-micro is
+          one small instance in three US regions. A small Umami plus PostgreSQL
+          fits those shapes; Plausible's stack does not fit the smallest ones.
+        </p>
+        <div class="sources">
+          <a href="https://docs.umami.is/docs/install">Install requirements</a>
+          <a href="https://github.com/umami-software/umami"
+            >Source, MIT licence</a
+          >
+          <a href="../free-hosting/">Free hosting and storage</a>
+        </div>
+        <h3>Plausible, Community Edition</h3>
+        <p>
+          Plausible's own words: no cookies, no personal data collected, no
+          consent banners required. The community edition is AGPL and free to
+          self-host; the hosted service has no free plan, starting at $9 a month
+          after a 30-day trial. The public dashboard is a switch in the
+          website's visibility settings.
+        </p>
+        <p>
+          The edition leaves out funnels, user journeys, revenue goals, single
+          sign-on and the sites API, ships a long-term release twice a year, and
+          has basic bot filtering only. Its stack is PostgreSQL for general data
+          and ClickHouse for analytics, so it wants a bigger machine than Umami
+          and more of your time. Plausible also says plainly that self-hosting
+          is infrastructure you maintain, not software you install once.
+        </p>
+        <div class="sources">
+          <a href="https://plausible.io/self-hosted-web-analytics"
+            >Community edition and differences</a
+          >
+          <a href="https://plausible.io/docs/visibility"
+            >Public stats dashboard</a
+          >
+          <a href="https://plausible.io/#pricing">Cloud pricing</a>
+          <a href="https://github.com/plausible/analytics">Source and stack</a>
+        </div>
+        <h3>Cloudflare Web Analytics</h3>
+        <p>
+          Free at every tier, with a JavaScript beacon that works without moving
+          your DNS. It sets no cookies and no browser storage, does not
+          fingerprint, and Cloudflare says it does not collect or use visitors'
+          personal data. On the two privacy questions it is the simplest of the
+          lot.
+        </p>
+        <p>
+          It fails your third requirement. There is no public or shareable
+          dashboard; the numbers live inside your Cloudflare account, and
+          showing them to anyone means giving them account access. It also has
+          no custom events and only shallow drill-down. Your domains sit on
+          Porkbun nameservers, so the zero-code edge option would not apply
+          anyway; it would be the beacon.
+        </p>
+        <div class="sources">
+          <a href="https://www.cloudflare.com/web-analytics/">Product page</a>
+          <a href="https://developers.cloudflare.com/web-analytics/about/"
+            >Docs, what it collects</a
+          >
+        </div>
+      </section>
+      <section aria-labelledby="set-aside">
+        <h2 id="set-aside">
+          Checked and set aside<button
+            type="button"
+            class="permalink"
+            data-section="set-aside"
+            aria-label="Copy link to Checked and set aside"
+          >
+            #
+          </button>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Tool</th>
+                <th scope="col">Why it is not on the list</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Tool">Matomo</td>
+                <td data-label="Why it is not on the list">
+                  Free to self-host but a PHP and MySQL application, the
+                  heaviest of these. Its cookieless mode makes unique visitors
+                  and new-versus-returning inaccurate, by its own FAQ. Public
+                  view exists through the anonymous user. Overkill for counting
+                  visits on static pages.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Tool">Fathom</td>
+                <td data-label="Why it is not on the list">
+                  No free plan. From $15 a month after a 7-day trial, card
+                  required.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Tool">Simple Analytics</td>
+                <td data-label="Why it is not on the list">
+                  A free plan exists but keeps one month of history and requires
+                  their badge on your site. $20 a month otherwise.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Tool">Swetrix</td>
+                <td data-label="Why it is not on the list">
+                  No free cloud plan, from $19 a month; the community edition is
+                  free to self-host.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Tool">Rybbit</td>
+                <td data-label="Why it is not on the list">
+                  Cloud from $13 a month after a trial; the community edition is
+                  free to self-host and does have public dashboards, so it is a
+                  second self-hosted candidate beside Umami.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Tool">Google Analytics 4</td>
+                <td data-label="Why it is not on the list">
+                  Free, but it sets identifiers, needs consent in the EU, and
+                  has no public dashboard of its own. It is the thing you are
+                  avoiding.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sources">
+          <a href="https://matomo.org/requirements/">Matomo requirements</a>
+          <a href="https://matomo.org/faq/general/faq_156/"
+            >Matomo cookieless accuracy</a
+          >
+          <a href="https://matomo.org/faq/how-to/faq_20130/"
+            >Matomo anonymous user</a
+          >
+          <a href="https://usefathom.com/pricing">Fathom pricing</a>
+          <a href="https://www.simpleanalytics.com/pricing"
+            >Simple Analytics pricing</a
+          >
+          <a href="https://www.swetrix.com/pricing">Swetrix pricing</a>
+          <a href="https://rybbit.com/pricing">Rybbit pricing</a>
+        </div>
+      </section>
+      <section aria-labelledby="rollout">
+        <h2 id="rollout">
+          How it gets added<button
+            type="button"
+            class="permalink"
+            data-section="rollout"
+            aria-label="Copy link to How it gets added"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Every page needs the tag, and each repo serves its own path, so there
+          is no single place to add it. GoatCounter's tag looks like this, with
+          your site code in place of MYCODE:
+        </p>
+        <pre><code>&lt;script
+  data-goatcounter="https://MYCODE.goatcounter.com/count"
+  async src="//gc.zgo.at/count.js"&gt;&lt;/script&gt;</code></pre>
+        <p>
+          Umami's is a script tag with a website ID, pointed at the host; the
+          self-hosted and Cloud versions are the same line. Both tools have a
+          documented way to ignore your own visits so your own reading does not
+          count as traffic.
+        </p>
+        <p>
+          The part that decides whether this stays true in a year is the check,
+          not the tag. Two ways: paste it into every page and rely on
+          remembering the next one, or put it in one shared header per repo and
+          let patuh fail when a page under a site directory has no tag or has
+          two. The second is the one that keeps working when a new project
+          starts from an old template.
+        </p>
+        <p>
+          For the public half, one Kaji page listing each site's public
+          dashboard link is cheaper to keep current than a link in every README,
+          and it gives your friends one address when they ask. Both can exist;
+          the Kaji page is the one that cannot go stale silently.
+        </p>
+      </section>
+      <section aria-labelledby="unverified">
+        <h2 id="unverified">
+          What I could not verify<button
+            type="button"
+            class="permalink"
+            data-section="unverified"
+            aria-label="Copy link to What I could not verify"
+          >
+            #
+          </button>
+        </h2>
+        <ul>
+          <li>
+            <strong>Umami Cloud share links on Hobby.</strong> Umami's Cloud
+            comparison lists boards on all plans, and the share-URL guide does
+            not name a plan, but I did not create an account to see the switch
+            on Hobby. The "Links" row on the pricing page is Umami's
+            link-tracking product, not share links, in my reading of the docs.
+          </li>
+          <li>
+            <strong>GoatCounter's data processing agreement.</strong> I found
+            none published. Its position is that it holds no personal data, so
+            there is little to process on your behalf, but that is the vendor's
+            argument, not a signed paper.
+          </li>
+          <li>
+            <strong>Moving GoatCounter history later.</strong> Export is
+            documented; whether a self-hosted instance can import what the
+            hosted service exported, so the numbers continue instead of
+            restarting, I could not confirm.
+          </li>
+          <li>
+            <strong>Cloudflare Web Analytics retention.</strong> Two write-ups
+            say about six months on the free plan; I did not find it stated on
+            Cloudflare's own pages.
+          </li>
+          <li>
+            <strong>Anything at all about real traffic.</strong> No tool was
+            installed, no page was loaded and no numbers were compared. The
+            adblock loss is the vendor's estimate.
+          </li>
+        </ul>
+      </section>
+      <p>
+        Five decisions below. Pick one option per item, or leave it blank, and
+        add notes where you want. The page keeps your choices in this browser
+        only and sends nothing; copy the review and paste it into chat.
+      </p>
+      <div id="review-form">
+        <section
+          class="card"
+          aria-labelledby="tool"
+          data-card="tool"
+          data-title="Which tool"
+        >
+          <h2 id="tool">
+            1. Which tool<button
+              type="button"
+              class="permalink"
+              data-section="tool"
+              aria-label="Copy link to Which tool"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="tool"
+                value="A"
+                data-label="GoatCounter hosted"
+              /><span
+                ><strong>A. GoatCounter hosted</strong
+                ><span class="option-desc"
+                  >Free for every domain, public dashboard by one setting, no IP
+                  and no cookie stored. Plain reports, one maintainer, about a
+                  third of pageviews lost to adblockers.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="tool"
+                value="B"
+                data-label="Umami Cloud, Hobby"
+              /><span
+                ><strong>B. Umami Cloud, Hobby</strong
+                ><span class="option-desc"
+                  >Better dashboard, share link, published agreement, EU region.
+                  Free for one website only, six months of history; the second
+                  domain is $20 a month.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="tool"
+                value="C"
+                data-label="Umami, self-hosted"
+              /><span
+                ><strong>C. Umami, self-hosted</strong
+                ><span class="option-desc"
+                  >Free, unlimited sites, no retention cap, data on your own
+                  server. You run the box, the database, the backups and the
+                  upgrades.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="tool"
+                value="D"
+                data-label="Plausible, Community Edition"
+              /><span
+                ><strong>D. Plausible, Community Edition</strong
+                ><span class="option-desc"
+                  >Same free self-hosting story, nicer reports, heavier stack
+                  (PostgreSQL and ClickHouse) and no funnels in this
+                  edition.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="tool"
+                value="E"
+                data-label="Cloudflare Web Analytics, no public dashboard"
+              /><span
+                ><strong>E. Cloudflare Web Analytics</strong
+                ><span class="option-desc"
+                  >Free and the least data of all, but no public dashboard, so
+                  this trades away your third requirement.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="tool"
+                value="F"
+                data-label="None for now"
+              /><span
+                ><strong>F. None for now</strong
+                ><span class="option-desc"
+                  >Park the idea. Nothing is installed and nothing
+                  changes.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-tool">Note</label>
+          <textarea id="note-tool" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="sites"
+          data-card="sites"
+          data-title="Which sites"
+        >
+          <h2 id="sites">
+            2. Which sites<button
+              type="button"
+              class="permalink"
+              data-section="sites"
+              aria-label="Copy link to Which sites"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="sites"
+                value="A"
+                data-label="vanipy.com only"
+              /><span
+                ><strong>A. vanipy.com only</strong
+                ><span class="option-desc"
+                  >One property covering every path: kaji, bendang, singgah,
+                  skills, jasa, the app demos. Fits Umami's free plan.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="sites"
+                value="B"
+                data-label="vanipy.com and vnproject.id"
+              /><span
+                ><strong>B. vanipy.com and vnproject.id</strong
+                ><span class="option-desc"
+                  >Adds the community site as a second property. Free on
+                  GoatCounter and on self-hosted; paid on Umami Cloud.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="sites"
+                value="C"
+                data-label="Also the naung backend"
+              /><span
+                ><strong>C. Also the naung backend</strong
+                ><span class="option-desc"
+                  >The chat and payment server on Biznet NEO. Page views are
+                  already covered by the front end on Pages; this would be for
+                  API use, which none of these tools do well.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="sites"
+                value="D"
+                data-label="Every domain, including the parked ones"
+              /><span
+                ><strong>D. Every domain, including the parked two</strong
+                ><span class="option-desc"
+                  >hackathonmerdeka.id and code4nation.id as well, though both
+                  still have HTTPS problems.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-sites">Note</label>
+          <textarea id="note-sites" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="dashboards"
+          data-card="dashboards"
+          data-title="Where the public dashboards live"
+        >
+          <h2 id="dashboards">
+            3. Where the public dashboards live<button
+              type="button"
+              class="permalink"
+              data-section="dashboards"
+              aria-label="Copy link to Where the public dashboards live"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="dashboards"
+                value="A"
+                data-label="One Kaji page listing every dashboard"
+              /><span
+                ><strong>A. One Kaji page listing every dashboard</strong
+                ><span class="option-desc"
+                  >One address to share, one place to update when a site is
+                  added or a link is rotated.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="dashboards"
+                value="B"
+                data-label="A link in each project's README and page footer"
+              /><span
+                ><strong>B. A link in each project's README and footer</strong
+                ><span class="option-desc"
+                  >Visitors see the numbers where they are. More places to keep
+                  correct.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="dashboards"
+                value="C"
+                data-label="Both the Kaji page and the per-project links"
+              /><span
+                ><strong>C. Both</strong
+                ><span class="option-desc"
+                  >The Kaji page is the index; each project also links its
+                  own.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="dashboards"
+                value="D"
+                data-label="Keep the dashboard private for now"
+              /><span
+                ><strong>D. Keep it private for now</strong
+                ><span class="option-desc"
+                  >The tool is installed but nothing is published. The public
+                  dashboard becomes a later decision.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-dashboards">Note</label>
+          <textarea id="note-dashboards" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="privacy"
+          data-card="privacy"
+          data-title="The privacy note"
+        >
+          <h2 id="privacy">
+            4. The privacy note<button
+              type="button"
+              class="permalink"
+              data-section="privacy"
+              aria-label="Copy link to The privacy note"
+            >
+              #
+            </button>
+          </h2>
+          <p>
+            No banner does not mean no notice. Something has to say what is
+            counted, who holds it and how long, and it has to be reachable from
+            the pages that carry the tag.
+          </p>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="privacy"
+                value="A"
+                data-label="One privacy paragraph on a Kaji page, linked from every footer"
+              /><span
+                ><strong>A. One paragraph on a Kaji page</strong
+                ><span class="option-desc"
+                  >Written once, linked from each site's footer. Says what is
+                  counted, who processes it and the retention.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="privacy"
+                value="B"
+                data-label="A line in each site's own footer"
+              /><span
+                ><strong>B. A line in each site's own footer</strong
+                ><span class="option-desc"
+                  >Closer to the reader, repeated per site, and each one can
+                  drift.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="privacy"
+                value="C"
+                data-label="Skip it for now"
+              /><span
+                ><strong>C. Skip it for now</strong
+                ><span class="option-desc"
+                  >Faster, and it leaves the setup relying on the vendor's claim
+                  alone. Not what I would do.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-privacy">Note</label>
+          <textarea id="note-privacy" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="rollout-choice"
+          data-card="rollout-choice"
+          data-title="How the tag gets in"
+        >
+          <h2 id="rollout-choice">
+            5. How the tag gets in<button
+              type="button"
+              class="permalink"
+              data-section="rollout-choice"
+              aria-label="Copy link to How the tag gets in"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="rollout-choice"
+                value="A"
+                data-label="One shared header per repo, with a patuh check"
+              /><span
+                ><strong>A. One shared header per repo, checked by patuh</strong
+                ><span class="option-desc"
+                  >The tag lives in one place per repo and a check fails when a
+                  page has none or has two. More setup now, stays true.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="rollout-choice"
+                value="B"
+                data-label="Paste it into every page by hand"
+              /><span
+                ><strong>B. Paste it into every page</strong
+                ><span class="option-desc"
+                  >Works today, nothing to build, and the next new page will
+                  probably miss it.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="rollout-choice"
+                value="C"
+                data-label="Only new pages from now on"
+              /><span
+                ><strong>C. Only new pages from now on</strong
+                ><span class="option-desc"
+                  >Starts clean, leaves the existing hundred paths uncounted, so
+                  the totals mean little for a while.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-rollout-choice">Note</label>
+          <textarea id="note-rollout-choice" data-note></textarea>
+        </section>
+      </div>
+      <section aria-labelledby="your-review">
+        <h2 id="your-review">
+          Your review<button
+            type="button"
+            class="permalink"
+            data-section="your-review"
+            aria-label="Copy link to Your review"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Copy this and paste it into chat, the same way as the other review
+          pages.
+        </p>
+        <div class="review-actions">
+          <button type="button" id="copy-review">Copy my review</button>
+          <span id="copy-status" class="muted" role="status"></span>
+        </div>
+        <label class="note-label" for="review-text">Your review text</label>
+        <textarea id="review-text" readonly></textarea>
+      </section>
+      <footer>
+        <a href="../">Kaji</a> &middot; Vendor pages read 11 Dec 2026. Dated
+        snapshots, not quotes. Nothing signed up for, installed or measured.
+      </footer>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      "use strict";
+      const key = "kaji.web-analytics.v1";
+      const cards = [...document.querySelectorAll("[data-card]")];
+      const output = document.getElementById("review-text");
+      const status = document.getElementById("copy-status");
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(key) || "{}") || {};
+      } catch {}
+      for (const card of cards) {
+        const note = card.querySelector("[data-note]");
+        if (!note) continue;
+        const state = saved[card.dataset.card] || {};
+        const radio = [...card.querySelectorAll("input")].find(
+          (x) => x.value === state.choice,
+        );
+        if (radio) radio.checked = true;
+        if (typeof state.note === "string") note.value = state.note;
+      }
+      function refresh() {
+        const data = {};
+        const lines = ["Kaji review: free analytics with a public dashboard"];
+        for (const card of cards) {
+          const note = card.querySelector("[data-note]");
+          if (!note) continue;
+          const radio = card.querySelector("input:checked");
+          const comment = note.value.trim();
+          data[card.dataset.card] = {
+            choice: radio?.value || "",
+            note: note.value,
+          };
+          if (radio)
+            lines.push(
+              `${card.dataset.title}: ${radio.value}. ${radio.dataset.label}`,
+            );
+          if (comment) lines.push(`${card.dataset.title} note: ${comment}`);
+        }
+        output.value = lines.length > 1 ? lines.join("\n") : "";
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {}
+      }
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      document.getElementById("review-form").addEventListener("input", () => {
+        refresh();
+        status.textContent = "";
+      });
+      document
+        .getElementById("copy-review")
+        .addEventListener("click", async () => {
+          refresh();
+          if (!output.value) {
+            status.textContent = "Pick an option or add a note first.";
+            return;
+          }
+          if (await copy(output.value)) {
+            status.textContent = "Copied. Paste it into your chat.";
+            return;
+          }
+          output.focus();
+          output.select();
+          status.textContent = "Text selected. Copy it from the text box.";
+        });
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const url = new URL(location.href);
+        url.hash = button.dataset.section;
+        history.replaceState(null, "", url);
+        const copied = await copy(url.href);
+        button.textContent = copied ? "Copied" : "#";
+        if (copied)
+          setTimeout(() => {
+            button.textContent = "#";
+          }, 1400);
+      });
+      refresh();
+    </script>
+  </body>
+</html>
