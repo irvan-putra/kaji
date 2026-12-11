@@ -20,6 +20,13 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Where to learn coding, and where a survey can go](https://vanipy.com/kaji/coding-communities-and-surveys/) -
+  a map of rooms in Jakarta and online for learning in company, and of the far smaller set of
+  places a questionnaire may be posted: six Indonesian communities with a public event history,
+  six Indonesian chat groups with member counts, ten English venues, and one row per venue for
+  surveys with that venue's own published rule, whether an admin must be asked first, and what
+  happens to the post; rules read on 11 Dec 2026, nothing posted, and groups whose rules are not
+  published are named as unpublished instead of guessed. [Source note](docs/coding-communities-and-surveys.md).
 - [Flash drive or portable SSD: what to carry](https://vanipy.com/kaji/flash-drive-vs-portable-ssd/) -
   an answer to which is safer to carry, built from the parts that decide it: wear leveling and
   controller quality, sustained writes and small files rather than box numbers, unpowered retention
