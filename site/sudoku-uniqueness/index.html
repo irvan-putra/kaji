@@ -70,6 +70,69 @@
         gap: 16px;
         align-items: flex-start;
       }
+      .step-inline {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 168px;
+        gap: 16px;
+        align-items: center;
+        margin: 18px 0;
+      }
+      .step-inline > p {
+        margin: 0;
+      }
+      .position-map {
+        width: 168px;
+        aspect-ratio: 1;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: repeat(6, minmax(0, 1fr));
+        border: 2px solid #202c30;
+        background: white;
+      }
+      .position-map span {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        border-right: 1px solid #9fb3ab;
+        border-bottom: 1px solid #9fb3ab;
+        font-size: 11px;
+        line-height: 1;
+        color: #202c30;
+      }
+      .position-map span:nth-child(3n) {
+        border-right: 2px solid #202c30;
+      }
+      .position-map span:nth-child(6n) {
+        border-right: 0;
+      }
+      .position-map span:nth-child(n + 7):nth-child(-n + 12),
+      .position-map span:nth-child(n + 19):nth-child(-n + 24) {
+        border-bottom: 2px solid #202c30;
+      }
+      .position-map .focus {
+        background: #d3ebe0;
+        outline: 2px solid #176b60;
+        outline-offset: -3px;
+        font-weight: 700;
+      }
+      .position-map .candidate {
+        background: #fbf0d8;
+        color: #202c30;
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+      .position-map .given {
+        background: #f4e6e3;
+        color: #7b4c40;
+        font-weight: 700;
+      }
+      .position-map-caption {
+        margin: 5px 0 0;
+        font-size: 0.75rem;
+        line-height: 1.25;
+        color: #596967;
+      }
       .gridfig {
         margin: 16px 0;
       }
@@ -114,6 +177,20 @@
         h1 {
           font-size: 1.8rem;
         }
+        .step-inline {
+          grid-template-columns: minmax(0, 1fr) 136px;
+          gap: 12px;
+          align-items: start;
+        }
+        .position-map {
+          width: 136px;
+        }
+        .position-map span {
+          font-size: 8px;
+        }
+        .position-map .candidate {
+          font-size: 6px;
+        }
       }
     </style>
   </head>
@@ -129,17 +206,16 @@
       version: a puzzle is unique when exactly one finished grid fits the clues,
       and a setter who breaks that hands you a puzzle with a second valid
       answer. That sentence is easy to nod at and hard to picture, so this page
-      draws it. A real 6x6 grid with two answers, the swap that turns one answer
+      draws it. A mini Sudoku with two answers, the swap that turns one answer
       into the other, the unique rectangle technique built on that swap, and
       then the Mini Sudoku No. 487 from your screenshot, solved one forced cell
       at a time.
     </p>
     <div class="note">
-      <b>Every grid here was counted, not sketched.</b> A brute-force counter
-      written for this page confirms that the two-answer grid has exactly two
-      completions, that the unique rectangle position has exactly one, and that
-      the board in your screenshot has exactly one, which is the grid at the
-      end. The counter and every count are in the last section.
+      <b>Every grid here was counted, not sketched.</b> The completion counter
+      on this page confirms that the two-answer grid has two completions, the
+      unique rectangle position has one, and your screenshot board has one. The
+      completion counter and its counts are in the last section.
     </div>
     <h2 id="two-answers">
       A grid with two answers<button
@@ -152,12 +228,12 @@
       </button>
     </h2>
     <p>
-      Six rows, six columns, boxes of two rows by three columns. That is the
+      Six rows, six columns, regions of two rows by three columns. That is the
       layout in the LinkedIn mini Sudoku: thick lines after row 2, after row 4,
       and between columns 3 and 4. Fill the four empty cells and you have a
       finished grid. Fill them the other way and you also have a finished grid.
-      Both are correct Sudoku, every row, every column and every box holding 1
-      to 6 exactly once.
+      Both are correct Sudoku, every row, every column and every region holding
+      1 to 6 exactly once.
     </p>
     <figure class="gridfig">
       <svg
@@ -166,11 +242,11 @@
         width="340"
         height="340"
         role="img"
-        aria-label="A 6x6 Sudoku grid with four empty cells, the corners of a rectangle in rows 1 and 4 and columns 1 and 2"
+        aria-label="A mini Sudoku grid with four empty cells, the corners of a rectangle in rows 1 and 4 and columns 1 and 2"
       >
         <title>
-          A 6x6 Sudoku grid with four empty cells, the corners of a rectangle in
-          rows 1 and 4 and columns 1 and 2
+          A mini Sudoku grid with four empty cells, the corners of a rectangle
+          in rows 1 and 4 and columns 1 and 2
         </title>
         <rect x="0" y="0" width="340" height="340" fill="#ffffff" />
         <rect x="8" y="8" width="54" height="54" fill="#fbf0d8" />
@@ -1700,10 +1776,10 @@
     <p>
       Look at what changed. In row 1 the 1 and the 5 traded places. In row 4 the
       same pair traded places the other way round. Each row still holds one 1
-      and one 5. Each column still holds one of each, because both cells of a
-      column sit in the same box and both traded. Each box still holds one of
-      each, for the same reason. Nothing outside the rectangle moved, so every
-      other row, column and box is untouched.
+      and one 5. Each column still holds one of each. Within each region, the
+      two cells in the rectangle trade places, so that region still holds one of
+      each. Nothing outside the rectangle moved, so every other row, column and
+      region is untouched.
     </p>
     <figure class="gridfig">
       <svg
@@ -1712,11 +1788,11 @@
         width="340"
         height="340"
         role="img"
-        aria-label="The same rectangle drawn alone: 1 and 5 in row 1, 5 and 1 in row 4, with the two boxes it spans shaded"
+        aria-label="The same rectangle drawn alone: 1 and 5 in row 1, 5 and 1 in row 4, with the two regions it spans shaded"
       >
         <title>
           The same rectangle drawn alone: 1 and 5 in row 1, 5 and 1 in row 4,
-          with the two boxes it spans shaded
+          with the two regions it spans shaded
         </title>
         <rect x="0" y="0" width="340" height="340" fill="#ffffff" />
         <rect x="8" y="8" width="162" height="108" fill="#e9f1ec" />
@@ -1901,7 +1977,7 @@
         </text>
       </svg>
       <figcaption>
-        The rectangle on its own. Two rows, two columns, two boxes. Swap the
+        The rectangle on its own. Two rows, two columns, two regions. Swap the
         four digits and no unit is broken.
       </figcaption>
     </figure>
@@ -1954,15 +2030,11 @@
       </button>
     </h2>
     <p>
-      The swap gives a technique. Take four cells in two rows, two columns and
-      two boxes, where three of them can only hold a and b, and the fourth can
-      hold a, b and something else.
-    </p>
-    <p>
-      If the fourth cell were a or b, the four cells would be the deadly
-      pattern, and the swap would give you a second answer. A puzzle with one
-      answer cannot allow that, so the fourth cell is neither a nor b, and
-      whatever else it can hold is what it must be.
+      In this position, the rectangle corners lie in two rows, two columns and
+      two regions. Three corners can hold only 1 or 2; the fourth can hold 1, 2
+      or 3. If that fourth cell were 1 or 2, the four cells would form the
+      deadly pattern, and swapping them would give a second answer. A puzzle
+      with one answer cannot allow that, so the fourth cell is 3.
     </p>
     <p>
       Here is a real position, counted rather than invented. Twelve cells are
@@ -1976,11 +2048,12 @@
         width="340"
         height="340"
         role="img"
-        aria-label="A 6x6 position with a rectangle marked: the corner at row 1 column 3 has candidates 1, 2 and 3, the other three corners have only 1 and 2"
+        aria-label="A mini Sudoku position with a rectangle marked: the corner at row 1 column 3 has candidates 1, 2 and 3, the other three corners have only 1 and 2"
       >
         <title>
-          A 6x6 position with a rectangle marked: the corner at row 1 column 3
-          has candidates 1, 2 and 3, the other three corners have only 1 and 2
+          A mini Sudoku position with a rectangle marked: the corner at row 1
+          column 3 has candidates 1, 2 and 3, the other three corners have only
+          1 and 2
         </title>
         <rect x="0" y="0" width="340" height="340" fill="#ffffff" />
         <line x1="8" y1="8" x2="332" y2="8" stroke="#202c30" stroke-width="3" />
@@ -2399,7 +2472,7 @@
         </text>
       </svg>
       <figcaption>
-        A rectangle in two boxes. One corner has a third candidate; the other
+        A rectangle in two regions. One corner has a third candidate; the other
         three have only 1 and 2.
       </figcaption>
     </figure>
@@ -3356,7 +3429,7 @@
       actually right.
     </p>
     <h2 id="where-a-rectangle-can-sit">
-      Where a rectangle can sit in a 6x6<button
+      Where a rectangle can sit in a mini Sudoku<button
         type="button"
         class="permalink"
         data-section="where-a-rectangle-can-sit"
@@ -3367,11 +3440,11 @@
     </h2>
     <p>
       A rectangle only produces a second answer when its four cells sit in
-      exactly two boxes. With boxes of two rows by three columns there are two
-      ways to do that: both rows in the same box row, with the two columns on
-      either side of the line between columns 3 and 4; or both columns in the
-      same box column, with the two rows on either side of the line after row 2
-      or after row 4.
+      exactly two regions. Each region is two rows by three columns. This can
+      happen when both rows are within the same two-row band and the columns
+      straddle the line between columns 3 and 4, or when both columns are within
+      the same three-column stack and the rows straddle the line after row 2 or
+      after row 4.
     </p>
     <div class="row">
       <figure class="gridfig">
@@ -3381,9 +3454,11 @@
           width="220"
           height="220"
           role="img"
-          aria-label="A 6x6 grid with the four cells of a rectangle marked"
+          aria-label="A mini Sudoku grid with the four cells of a rectangle marked"
         >
-          <title>A 6x6 grid with the four cells of a rectangle marked</title>
+          <title>
+            A mini Sudoku grid with the four cells of a rectangle marked
+          </title>
           <rect x="0" y="0" width="220" height="220" fill="#ffffff" />
           <rect x="8" y="8" width="102" height="68" fill="#e9f1ec" />
           <rect x="110" y="8" width="102" height="68" fill="#e9f1ec" />
@@ -3585,7 +3660,7 @@
           </text>
         </svg>
         <figcaption>
-          Across the line between columns 3 and 4. Deadly: two boxes, each
+          Across the line between columns 3 and 4. Deadly: two regions, each
           holding both digits.
         </figcaption>
       </figure>
@@ -3596,9 +3671,11 @@
           width="220"
           height="220"
           role="img"
-          aria-label="A 6x6 grid with the four cells of a rectangle marked"
+          aria-label="A mini Sudoku grid with the four cells of a rectangle marked"
         >
-          <title>A 6x6 grid with the four cells of a rectangle marked</title>
+          <title>
+            A mini Sudoku grid with the four cells of a rectangle marked
+          </title>
           <rect x="0" y="0" width="220" height="220" fill="#ffffff" />
           <rect x="8" y="8" width="102" height="68" fill="#e9f1ec" />
           <rect x="8" y="76" width="102" height="68" fill="#e9f1ec" />
@@ -3806,7 +3883,7 @@
     </div>
     <p>
       The shape that looks just as rectangular but is not deadly is the one that
-      crosses both lines at once, landing in four boxes.
+      crosses both lines at once, landing in four regions.
     </p>
     <figure class="gridfig">
       <svg
@@ -3815,9 +3892,11 @@
         width="220"
         height="220"
         role="img"
-        aria-label="A 6x6 grid with the four cells of a rectangle marked"
+        aria-label="A mini Sudoku grid with the four cells of a rectangle marked"
       >
-        <title>A 6x6 grid with the four cells of a rectangle marked</title>
+        <title>
+          A mini Sudoku grid with the four cells of a rectangle marked
+        </title>
         <rect x="0" y="0" width="220" height="220" fill="#ffffff" />
         <rect x="8" y="8" width="102" height="68" fill="#e9f1ec" />
         <rect x="110" y="8" width="102" height="68" fill="#e9f1ec" />
@@ -4007,22 +4086,25 @@
         </text>
       </svg>
       <figcaption>
-        Four boxes. Not deadly: each box holds one of the four cells, so the
-        swap puts two copies of one digit into four boxes at once.
+        Four regions. Not deadly: each region holds one of the four cells, so
+        the swap puts two copies of one digit into four regions at once.
       </figcaption>
     </figure>
     <p>
-      Each of those four boxes holds exactly one of the four cells, so the swap
-      gives four boxes a repeated digit, which is illegal. No second answer
-      comes out of it. The counter agrees: on a real grid, swapping a four-box
-      rectangle leaves four boxes with a duplicate.
+      Take the four corners at row 1 columns 1 and 4, and row 3 columns 1 and 4,
+      holding 2 and 5, one in each of four regions. The swap keeps rows and
+      columns legal. But each region also has the other digit elsewhere; after
+      the swap its corner repeats that digit and leaves its original one
+      missing. In two regions, each holds two corners, so the swap simply trades
+      2 and 5 within them. The completion counter on this page counts full grids
+      that fit the clues.
     </p>
     <p>
-      A rectangle inside a single box cannot hold the pattern at all. Three
-      cells limited to a and b cannot all sit in one box, because that box would
-      need two copies of one digit. So the technique always straddles a box
-      line, and the line does not have to be the vertical one between columns 3
-      and 4.
+      A rectangle inside a single region cannot hold the pattern at all. Three
+      cells limited to 2 and 5 cannot all sit in one region, because each region
+      holds each digit exactly once, and three cells sharing two digits would
+      force a repeat. So the technique always crosses a region boundary, and the
+      line does not have to be the vertical one between columns 3 and 4.
     </p>
     <h2 id="why-the-6-leaves">
       Why the 6 leaves row 2, column 1<button
@@ -4040,10 +4122,57 @@
       this section draws that route one step at a time. It ends where the
       question started: no 6 left for your cell.
     </p>
-    <p>
-      <b>Step 1. Row 1 column 2 cannot be 6.</b> Column 2 already holds its 6 at
-      row 4. That leaves 2 and 5 for row 1 column 2, and nothing else.
-    </p>
+    <div class="step-inline">
+      <p>
+        <b>Step 1. Row 1 column 2 cannot be 6.</b> Column 2 already holds its 6
+        at row 4. That leaves 2 and 5 for row 1 column 2, and nothing else.
+      </p>
+      <div>
+        <div
+          class="position-map"
+          role="img"
+          aria-label="Step 1 position map, with the relevant candidates highlighted"
+        >
+          <span></span>
+          <span class="candidate">2·5</span>
+          <span class="given">1</span>
+          <span></span>
+          <span></span>
+          <span class="given">3</span>
+          <span></span>
+          <span class="given">3</span>
+          <span class="given">4</span>
+          <span class="given">1</span>
+          <span></span>
+          <span></span>
+          <span class="given">3</span>
+          <span class="given">1</span>
+          <span class="given">2</span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span class="given">4</span>
+          <span class="given">6</span>
+          <span class="given">5</span>
+          <span class="given">3</span>
+          <span class="given">2</span>
+          <span class="given">1</span>
+          <span class="given">1</span>
+          <span class="given">4</span>
+          <span></span>
+          <span class="given">5</span>
+          <span class="given">3</span>
+          <span class="given">2</span>
+          <span></span>
+          <span></span>
+          <span class="given">3</span>
+          <span class="given">4</span>
+          <span class="given">1</span>
+          <span class="given">6</span>
+        </div>
+        <p class="position-map-caption">Step 1 position map</p>
+      </div>
+    </div>
     <figure class="gridfig">
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -4422,11 +4551,58 @@
         only 2 and 5 left.
       </figcaption>
     </figure>
-    <p>
-      <b>Step 2. Row 6 is missing exactly 2 and 5.</b> It holds 3, 4, 1 and 6,
-      and its two empty cells are columns 1 and 2. So row 6 column 1 and row 6
-      column 2 are both limited to 2 and 5.
-    </p>
+    <div class="step-inline">
+      <p>
+        <b>Step 2. Row 6 is missing exactly 2 and 5.</b> It holds 3, 4, 1 and 6,
+        and its two empty cells are columns 1 and 2. So row 6 column 1 and row 6
+        column 2 are both limited to 2 and 5.
+      </p>
+      <div>
+        <div
+          class="position-map"
+          role="img"
+          aria-label="Step 2 position map, with the relevant candidates highlighted"
+        >
+          <span></span>
+          <span class="given">2·5</span>
+          <span class="given">1</span>
+          <span></span>
+          <span></span>
+          <span class="given">3</span>
+          <span></span>
+          <span class="given">3</span>
+          <span class="given">4</span>
+          <span class="given">1</span>
+          <span></span>
+          <span></span>
+          <span class="given">3</span>
+          <span class="given">1</span>
+          <span class="given">2</span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span class="given">4</span>
+          <span class="given">6</span>
+          <span class="given">5</span>
+          <span class="given">3</span>
+          <span class="given">2</span>
+          <span class="given">1</span>
+          <span class="given">1</span>
+          <span class="given">4</span>
+          <span></span>
+          <span class="given">5</span>
+          <span class="given">3</span>
+          <span class="given">2</span>
+          <span class="candidate">2·5</span>
+          <span class="candidate">2·5</span>
+          <span class="given">3</span>
+          <span class="given">4</span>
+          <span class="given">1</span>
+          <span class="given">6</span>
+        </div>
+        <p class="position-map-caption">Step 2 position map</p>
+      </div>
+    </div>
     <figure class="gridfig">
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -4813,12 +4989,59 @@
         Step 2: row 6 shaded, with its two empty cells limited to 2 and 5.
       </figcaption>
     </figure>
-    <p>
-      <b>Step 3. Three corners of a rectangle are down to 2 and 5.</b> The
-      corners are row 1 column 1, row 1 column 2, row 6 column 1 and row 6
-      column 2. Three of them can hold only 2 or 5. The fourth, row 1 column 1,
-      can still hold 2, 5 or 6.
-    </p>
+    <div class="step-inline">
+      <p>
+        <b>Step 3. Three corners of a rectangle are down to 2 and 5.</b> The
+        corners are row 1 column 1, row 1 column 2, row 6 column 1 and row 6
+        column 2. Three of them can hold only 2 or 5. The fourth, row 1 column
+        1, can still hold 2, 5 or 6.
+      </p>
+      <div>
+        <div
+          class="position-map"
+          role="img"
+          aria-label="Step 3 position map, with the relevant candidates highlighted"
+        >
+          <span class="candidate">2·5·6</span>
+          <span class="candidate">2·5</span>
+          <span class="given">1</span>
+          <span></span>
+          <span></span>
+          <span class="given">3</span>
+          <span></span>
+          <span class="given">3</span>
+          <span class="given">4</span>
+          <span class="given">1</span>
+          <span></span>
+          <span></span>
+          <span class="given">3</span>
+          <span class="given">1</span>
+          <span class="given">2</span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span class="given">4</span>
+          <span class="given">6</span>
+          <span class="given">5</span>
+          <span class="given">3</span>
+          <span class="given">2</span>
+          <span class="given">1</span>
+          <span class="given">1</span>
+          <span class="given">4</span>
+          <span></span>
+          <span class="given">5</span>
+          <span class="given">3</span>
+          <span class="given">2</span>
+          <span class="candidate">2·5</span>
+          <span class="candidate">2·5</span>
+          <span class="given">3</span>
+          <span class="given">4</span>
+          <span class="given">1</span>
+          <span class="given">6</span>
+        </div>
+        <p class="position-map-caption">Step 3 position map</p>
+      </div>
+    </div>
     <figure class="gridfig">
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -5251,21 +5474,68 @@
     <p>
       If row 1 column 1 were also 2 or 5, all four corners would hold only those
       two digits. The shape is what makes that fatal. Rows 1 and 6 sit in
-      different box rows, and columns 1 and 2 sit in the same box columns, so
-      the four cells fill exactly two boxes, one row of two cells in each.
-      Swapping 2 and 5 in those four cells would leave every row, every column
-      and every box holding 1 to 6 once: each of them still holds one 2 and one
-      5, and nothing outside the rectangle moves. That is the deadly pattern
-      from <a href="#two-answers">the first section</a>, a second valid grid
-      built from the first by a swap nothing else notices. A puzzle with one
-      answer cannot be in that state, so row 1 column 1 is not 2 and not 5. It
-      is 6.
+      different two-row bands, while columns 1 and 2 fall within the same
+      three-column stack, so the four cells fill exactly two regions, one row of
+      two cells in each. Swapping 2 and 5 in those four cells would leave every
+      row, every column and every region holding 1 to 6 once: each of them still
+      holds one 2 and one 5, and nothing outside the rectangle moves. That is
+      the deadly pattern from <a href="#two-answers">the first section</a>, a
+      second valid grid built from the first by a swap nothing else notices. A
+      puzzle with one answer cannot be in that state, so row 1 column 1 is not 2
+      and not 5. It is 6.
     </p>
-    <p>
-      <b>Step 4. Column 1 has no room for a 6 at row 2.</b> The 6 is at the top
-      of column 1 now, so row 2 column 1 is down to 2 and 5. The 6 is gone from
-      your cell, and uniqueness is what took it.
-    </p>
+    <div class="step-inline">
+      <p>
+        <b>Step 4. Column 1 has no room for a 6 at row 2.</b> The 6 is at the
+        top of column 1 now, so row 2 column 1 is down to 2 and 5. The 6 is gone
+        from your cell, and uniqueness is what took it.
+      </p>
+      <div>
+        <div
+          class="position-map"
+          role="img"
+          aria-label="Step 4 position map, with the relevant candidates highlighted"
+        >
+          <span class="focus">6</span>
+          <span class="candidate">2·5</span>
+          <span class="given">1</span>
+          <span></span>
+          <span></span>
+          <span class="given">3</span>
+          <span class="candidate">2·5</span>
+          <span class="given">3</span>
+          <span class="given">4</span>
+          <span class="given">1</span>
+          <span></span>
+          <span></span>
+          <span class="given">3</span>
+          <span class="given">1</span>
+          <span class="given">2</span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span class="given">4</span>
+          <span class="given">6</span>
+          <span class="given">5</span>
+          <span class="given">3</span>
+          <span class="given">2</span>
+          <span class="given">1</span>
+          <span class="given">1</span>
+          <span class="given">4</span>
+          <span></span>
+          <span class="given">5</span>
+          <span class="given">3</span>
+          <span class="given">2</span>
+          <span></span>
+          <span></span>
+          <span class="given">3</span>
+          <span class="given">4</span>
+          <span class="given">1</span>
+          <span class="given">6</span>
+        </div>
+        <p class="position-map-caption">Step 4 position map</p>
+      </div>
+    </div>
     <figure class="gridfig">
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -5672,9 +5942,9 @@
       grid proves by itself.
     </p>
     <p>
-      The counter lands on the same cell. With a 2 or a 5 forced into row 1
-      column 1 the board does not complete at all; with the 6 there it completes
-      once, and that completion is the answer.
+      The completion counter reaches the same result. With a 2 or a 5 forced
+      into row 1 column 1 the board has no completion; with the 6 there it has
+      one, and that completion is the answer.
     </p>
     <pre>
 With a 2 forced into row 1, column 1:  count(grid) = 0
@@ -8853,10 +9123,10 @@ The board as it stands, no forcing:    count(grid) = 1</pre>
       </button>
     </h2>
     <p>
-      The counter below is the whole method. It fills the cell with the fewest
-      candidates first, and it stops as soon as it has found the number of
-      completions asked for, so a count of 1 or 2 is exact rather than a sample.
-      Run on every grid on this page it gives:
+      The completion counter below is the whole method. It fills the cell with
+      the fewest candidates first, and it stops as soon as it has found the
+      requested number of complete grids, so a count of 1 or 2 is exact rather
+      than a sample. Run on every grid on this page it gives:
     </p>
     <div class="scroll">
       <table class="tbl">
@@ -8917,10 +9187,10 @@ The board as it stands, no forcing:    count(grid) = 1</pre>
       The zeros are the mechanism of the technique, not a gap: if a 1 in that
       corner led to any completion, swapping the four corners would give a
       second completion of the same puzzle, which the unique solution rules out.
-      The three rows for row 1 column 1 are the counter's view of the corner the
-      section above argues about: a 2 or a 5 there completes nothing, and the 6
-      completes the one grid this board has, so the digit uniqueness picks is
-      the digit the counter finds.
+      The three rows for row 1 column 1 are the completion counter's view of the
+      corner the section above argues about: a 2 or a 5 there completes nothing,
+      and the 6 completes the one grid this board has, so the digit uniqueness
+      picks is the digit the completion counter finds.
     </p>
     <pre>
 def count(grid, limit=3):
@@ -8976,10 +9246,10 @@ def count(grid, limit=3):
       <a href="https://www.sudokuwiki.org/Unique_Rectangles"
         >SudokuWiki, Unique Rectangles</a
       >, which defines the deadly pattern on two rows, two columns and two
-      boxes, notes that the same shape spread over four boxes is not deadly, and
-      states that the strategy needs a source that guarantees one solution. The
-      definition of a proper puzzle and the note that solving techniques assume
-      uniqueness:
+      regions, notes that the same shape spread over four regions is not deadly,
+      and states that the strategy needs a source that guarantees one solution.
+      The definition of a proper puzzle and the note that solving techniques
+      assume uniqueness:
       <a href="https://en.wikipedia.org/wiki/Mathematics_of_Sudoku"
         >Wikipedia, Mathematics of Sudoku</a
       >. The puzzle is Mini Sudoku No. 487, a puzzle by LinkedIn, from your
