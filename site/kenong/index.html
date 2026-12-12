@@ -267,16 +267,18 @@
         platform will actually let a personal project do, where the approval
         gate sits, how the schedule behaves when you are away, what a
         reminder-only post looks like, and where it runs with what cost. It ends
-        with eight decisions you can pick directly.
+        with nine decisions you can pick directly, and the last one is the only
+        thing still open: where the approval message lands.
       </p>
       <p class="note">
-        <strong>What this is not.</strong> No repository, no application code,
-        nothing posted, nothing signed up for. Every platform rule below comes
-        from that platform's own developer documentation, read on 12 Dec 2026,
-        and each section links the pages it used. Two things I could not test:
-        no app was created on any platform, and no post was published through
-        any API. Free tiers, review policies and prices change without notice,
-        so treat the check date as part of each fact.
+        <strong>What this is not.</strong> No app was created on any platform,
+        no post was published through any API, and nothing was signed up for.
+        Every platform rule below comes from that platform's own developer
+        documentation, read on 12 Dec 2026, and each section links the pages it
+        used. The queue-only first version, without platform adapters, is
+        written and waiting to land as a public repository; the last section
+        covers the one choice still open. Free tiers, review policies and prices
+        change without notice, so treat the check date as part of each fact.
       </p>
       <p class="actions-top"><a href="#your-review">Jump to your review</a></p>
       <section aria-labelledby="answer">
@@ -990,6 +992,72 @@
           </li>
         </ul>
       </section>
+      <section aria-labelledby="channel">
+        <h2 id="channel">
+          Where the approval message lands<button
+            type="button"
+            class="permalink"
+            data-section="channel"
+            aria-label="Copy link to Where the approval message lands"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          The gate has to ask you something and take an answer back, and this is
+          the one piece the page does not settle, because it depends on which
+          chat you actually read rather than on code. A channel only has to do
+          two things: deliver one message, and carry your answer back to the
+          queue. The expiry, the batch approval, the reminder and the history
+          all sit behind that seam, so changing the channel later is one adapter
+          rather than a rewrite.
+        </p>
+        <ul>
+          <li>
+            <strong>A. The Instinct chat you already use.</strong> No new app,
+            and approvals land where you already approve things. It needs a
+            bridge on the Instinct side that reads Kenong's outbox and posts
+            your reply back, the same shape as the naung visitor watch: a
+            scheduled check, not a live socket. So it inherits that cadence,
+            minutes to hours, and it depends on Instinct being up when a slot
+            comes due.
+          </li>
+          <li>
+            <strong>B. A Telegram bot DM.</strong> Self-contained on the server,
+            free, no app review, and instant: one HTTP call out, and the bot's
+            own updates for your replies. It costs one bot token kept in the
+            environment, and one more app for you to check.
+          </li>
+          <li>
+            <strong>C. Kenong's own approval page.</strong> No third party at
+            all, and the image shows at the size it will publish, which no chat
+            client does reliably. But nothing pushes it to you: you have to open
+            the URL, so the reminder that a slot is waiting has to come from
+            somewhere else.
+          </li>
+          <li>
+            <strong>D. Email reply.</strong> Works from any device with no new
+            app, and it is the slowest loop: it needs SMTP and IMAP credentials
+            on the server, and an approval that arrives after the slot is
+            exactly the case the gate refuses.
+          </li>
+        </ul>
+        <p class="pick">
+          <strong>What I would pick.</strong> B first, because it is the only
+          one that needs nothing else to be awake, with C later as a read-only
+          view of the queue on a phone. A is the better home for the approval if
+          you would rather keep it in the chat you already use; it just needs
+          the bridge built on the Instinct side, and until that exists a slot
+          could come due while nothing can reach you. D is the fallback if mail
+          is the one channel you always read. All four are pickable below.
+        </p>
+        <p>
+          Whichever wins, the gate is only as fast as the channel: a slot that
+          comes due while no message can reach you becomes a reminder, not a
+          post. That is the same rule as everywhere else on this page, and it
+          does not change with the channel.
+        </p>
+      </section>
       <section aria-labelledby="unverified">
         <h2 id="unverified">
           What I could not verify<button
@@ -1044,7 +1112,7 @@
         </ul>
       </section>
       <p>
-        Eight decisions below. Pick one option per item, or leave it blank, and
+        Nine decisions below. Pick one option per item, or leave it blank, and
         add notes where you want. The page keeps your choices in this browser
         only and sends nothing; copy the review and paste it into chat.
       </p>
@@ -1638,6 +1706,87 @@
           </fieldset>
           <label class="note-label" for="note-first-choice">Note</label>
           <textarea id="note-first-choice" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="channel-choice"
+          data-card="channel-choice"
+          data-title="Where the approval message lands"
+        >
+          <h2 id="channel-choice">
+            9. Where the approval message lands<button
+              type="button"
+              class="permalink"
+              data-section="channel-choice"
+              aria-label="Copy link to Where the approval message lands"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="channel-choice"
+                value="A"
+                data-label="The Instinct chat"
+              /><span
+                ><strong>A. The Instinct chat</strong
+                ><span class="option-desc"
+                  >No new app, approvals where you already approve. Needs a
+                  bridge on the Instinct side, so it inherits that check's
+                  cadence and depends on Instinct being up at the slot.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="channel-choice"
+                value="B"
+                data-label="A Telegram bot DM"
+              /><span
+                ><strong>B. A Telegram bot DM</strong
+                ><span class="option-desc"
+                  >Self-contained, free, no review, instant. One bot token in
+                  the environment, and one more app to check.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="channel-choice"
+                value="C"
+                data-label="Kenong's own approval page"
+              /><span
+                ><strong>C. Kenong's own approval page</strong
+                ><span class="option-desc"
+                  >No third party, and the image shows at publish size. Nothing
+                  pushes it to you, so the nudge has to come from somewhere
+                  else.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="channel-choice"
+                value="D"
+                data-label="Email reply"
+              /><span
+                ><strong>D. Email reply</strong
+                ><span class="option-desc"
+                  >Works from any device. Slowest loop, needs mail credentials
+                  on the server, and late approvals are what the gate
+                  refuses.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-channel-choice">Note</label>
+          <textarea id="note-channel-choice" data-note></textarea>
         </section>
       </div>
       <section aria-labelledby="your-review">
