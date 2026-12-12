@@ -20,6 +20,17 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Ideogram 4.6 dev: an open-weight image editor, and what it takes to run it](https://vanipy.com/kaji/ideogram-4-6/) -
+  a desk review of ideogram-oss/ideogram4.6, the open-weight release of Ideogram's 4.6 model: 9.3B
+  parameters in a single-stream diffusion transformer with Qwen3-VL as its text encoder, 12 steps
+  without classifier-free guidance, chained edits with unedited pixels copied back ("snapback"), and
+  structured JSON captions a verifier checks before sampling; what it costs (38, 21 or 14 GB of
+  weights, a 24 GB GPU for the quantized ones, no published speed), the two different leaderboard
+  numbers the repo and Ideogram's own page show, the Apple Silicon bug still open, and the split
+  licence (Apache-2.0 code, non-commercial weights that cannot be hosted or shipped in a product);
+  nothing downloaded or run, and one Daya roadmap entry on image editing as a recipe domain with the
+  model outside the page. [Source note](docs/ideogram-4-6.md).
+
 - [Kenong: a posting queue with an approval gate](https://vanipy.com/kaji/kenong/) -
   a design for managing the accounts Irvan actually runs, @buildclub.indo on Instagram, the Build
   Club Indonesia WhatsApp broadcast, PythonID on Telegram, his own X and LinkedIn, with an approval
