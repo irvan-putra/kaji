@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rust bioinformatics from Python: Rust-Bio, SEGUL and BioForge</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2rem/1.15 Georgia,
+          serif;
+      }
+      a {
+        color: #176b60;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 18px;
+        margin: 16px 0;
+      }
+      .card h2 {
+        margin-top: 0;
+        font:
+          1.3rem/1.3 Georgia,
+          serif;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #596967;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.9rem;
+        margin: 8px 0 4px;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 8px 10px 8px 0;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #3f5a53;
+      }
+      pre {
+        background: #202c30;
+        color: #f6f5ef;
+        padding: 12px 14px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 0.84rem;
+        line-height: 1.45;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 14px;
+        }
+        h1 {
+          font-size: 1.6rem;
+        }
+        pre {
+          font-size: 0.72rem;
+        }
+        table,
+        thead,
+        tbody,
+        tr,
+        th,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          padding: 6px 10px;
+          margin-bottom: 10px;
+        }
+        td {
+          border: 0;
+          padding: 6px 0;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 0.72rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: #3f5a53;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / rust-bioinformatics-from-python</nav>
+    <p class="tag">
+      TOOLS · ONE INSTAGRAM POST AND THREE PAPERS, READ AND RUN 12 DEC 2026
+    </p>
+    <h1>Rust bioinformatics from Python: Rust-Bio, SEGUL and BioForge</h1>
+    <p>
+      Irvan sent an Instagram post on 12 Dec 2026, from
+      <a href="https://www.instagram.com/p/DguhZagmpYO/">@viol.thebiologist</a>,
+      titled "Era Python berakhir, anak bioinformatika pindah ke Rust?"
+      (roughly: the Python era is over, are bioinformaticians moving to Rust?).
+      The post names three Rust tools, Rust-Bio, SEGUL and BioForge, and cites
+      three PMIDs. Its argument: Python stays for the plots, Rust becomes the
+      engine for the heavy work.
+    </p>
+    <p>
+      He asked for the tools and how to call them from Python. So this page is
+      three answers side by side: what each tool is, what it is good for, what
+      it costs, where it stops, and the shortest working Python route to it,
+      with the install line, the version checked, and a real failure case.
+    </p>
+    <p>
+      Each claim is marked. <b>Verified</b> means read at the source linked
+      under Sources, or run in this environment on 12 Dec 2026 (Python 3.10.12,
+      Linux x86_64, tool versions in the text). <b>Our reading</b> is inference
+      from those sources. <b>Not run</b> means there was no toolchain, account
+      or platform here to test it.
+    </p>
+    <div class="card">
+      <h2 id="what-the-post-claims">
+        What the post claims, and what the papers support<button
+          class="permalink"
+          type="button"
+          data-section="what-the-post-claims"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Verified (post caption): it says a recent paper shows Rust finishing
+        millions of atoms of data in five seconds while Python runs out of
+        memory, that BioForge, SEGUL and Rust-Bio are built in Rust, and that
+        Python is still the right tool for making plots.
+      </p>
+      <p>
+        Verified (BioForge paper, PMID 42841735): on 22 structures from 1,439 to
+        3,819,839 atoms, one CPU core, BioForge prepared the 3.8M-atom structure
+        9MJN in 5.1 s at 1.1 GB peak memory. PDBFixer failed on it at 273 GB,
+        and PDB2PQR stops below 100,000 atoms. Wall time scaled as N<sup
+          >0.89</sup
+        >
+        for BioForge against N<sup>1.17</sup> for PDBFixer and N<sup>1.25</sup>
+        for PDB2PQR.
+      </p>
+      <p>
+        Our reading: the "five seconds" line is that one benchmark, and the two
+        tools it beats, PDBFixer and PDB2PQR, are Python. That is a comparison
+        of structure-preparation programs, not of languages. It is a good reason
+        to move one hot loop into Rust; it is not a reason to leave Python,
+        which is exactly what the Python routes below do, calling a Rust library
+        or binary and keeping the rest in Python.
+      </p>
+      <p>
+        Verified: the three PMIDs are tool papers, not a language benchmark.
+        26446134 is Rust-Bio's own paper. 42841735 is BioForge's. 38970356 is a
+        perspective piece in the same journal about SEGUL, by Chan Kin Onn;
+        SEGUL's own paper is Handika and Esselstyn 2024 (doi
+        10.1111/1755-0998.13964). The post's "Rust-Bio" is the library; the
+        post's claim that it is a modern alternative for the heavy work is its
+        own framing.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="at-a-glance">
+        The three at a glance<button
+          class="permalink"
+          type="button"
+          data-section="at-a-glance"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>What it is</th>
+            <th>Interface and version checked</th>
+            <th>Licence</th>
+            <th>Python route</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Tool"><b>Rust-Bio</b></td>
+            <td data-label="What it is">
+              A library of bioinformatics algorithms and data structures aimed
+              at sequence analysis. No command line, no file formats: you write
+              the program around it.
+            </td>
+            <td data-label="Interface and version checked">
+              Rust crate <code>bio</code> 4.2.2, published 12 Oct 2026
+            </td>
+            <td data-label="Licence">MIT</td>
+            <td data-label="Python route">
+              Third-party <code>bioforma</code> 0.1.0a0, or your own PyO3
+              wrapper
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Tool"><b>SEGUL</b></td>
+            <td data-label="What it is">
+              Wrangling and summary statistics for phylogenomic and Sanger
+              datasets: convert, concatenate, trim, filter, distances,
+              translate, partition files, summaries.
+            </td>
+            <td data-label="Interface and version checked">
+              GUI, CLI and Python library, 0.25.0, released 10 Nov 2026
+            </td>
+            <td data-label="Licence">MIT</td>
+            <td data-label="Python route">
+              Official <code>pysegul</code> 0.5.0
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Tool"><b>BioForge</b></td>
+            <td data-label="What it is">
+              Preparation of macromolecular structures: clean, repair missing
+              atoms, add hydrogens, solvate, build a topology.
+            </td>
+            <td data-label="Interface and version checked">
+              CLI and crate 0.4.1, released 28 Mar 2026; WASM package and a
+              browser app
+            </td>
+            <td data-label="Licence">MIT</td>
+            <td data-label="Python route">
+              None published; call the CLI with <code>subprocess</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted">
+        All three are free and need no account or key. What you pay is install
+        size, a build toolchain where there is no wheel, and the cost of
+        learning each tool's own input formats.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="rust-bio">
+        Rust-Bio: the library, reached through bioforma<button
+          class="permalink"
+          type="button"
+          data-section="rust-bio"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Verified: Rust-Bio is a Rust crate, <code>bio</code>, with algorithms
+        and data structures for sequence analysis, MIT licensed, paper in
+        Bioinformatics 32(3), 444-446, 2016. It is a dependency you build
+        against, not something you run.
+      </p>
+      <p>
+        <b>Good for:</b> putting an algorithm (alignment, pattern matching, an
+        index over a reference) inside a larger program without writing it
+        yourself, and without giving up memory safety. <b>Limits:</b> there is
+        no official Python binding, no CLI, and no reader for most file formats;
+        the API is Rust, so the docs you need are on docs.rs.
+      </p>
+      <p>
+        The Python route that exists is <code>bioforma</code>, a PyO3 wrapper of
+        <code>rust-bio</code> and <code>rust-bio-types</code>. Verified on 12
+        Dec 2026 with Python 3.10.12:
+      </p>
+      <pre><code>pip install bioforma==0.1.0a0</code></pre>
+      <pre><code>from bioforma.seq_analysis.orf import Finder
+
+seq = b"ATGGGGATGGGGGGATGGAAAAATAAGTAG"
+finder = Finder(start=[b"ATG"], stop=[b"TGA", b"TAG", b"TAA"], min_len=5)
+
+for orf in finder.find_all(seq):
+    print(orf)</code></pre>
+      <p>Verified output:</p>
+      <pre><code>&lt;Orf: start=14, end=26, offset=2&gt;
+&lt;Orf: start=0, end=30, offset=0&gt;
+&lt;Orf: start=6, end=30, offset=0&gt;</code></pre>
+      <p>
+        The realistic error is a type one. Sequences are bytes, not strings, and
+        the wrapper says so plainly:
+      </p>
+      <pre><code>finder.find_all("ATGGGGATGGGGGGATGGAAAAATAAGTAG")
+TypeError: argument 'sequence': 'str' object cannot be converted to 'PyBytes'</code></pre>
+      <p>
+        Verified limits of that route: <code>bioforma</code> is an alpha,
+        0.1.0a0, uploaded 19 Apr 2023, last pushed to GitHub in Sep 2024, and it
+        wraps <code>bio</code> 1.6.0 while the crate is now 4.2.2. Its wheels
+        cover CPython 3.7 to 3.11. On 3.12 and newer pip has no wheel to take,
+        so it builds from the sdist and needs a Rust toolchain (our reading from
+        the wheel tags; not run, since this box has no 3.12).
+      </p>
+      <p>
+        Not run: writing your own wrapper. That is the route to take when you
+        want current <code>bio</code> or your own function surface: a small
+        <code>pyo3</code> crate, built with <code>maturin</code>, exposing one
+        function that takes bytes and returns a list. It needs a Rust toolchain
+        and a wheel per platform, which is why the alpha above exists at all.
+        Also not run: <code>rust-bio-tools</code> (crate, 0.42.2, Apr 2024),
+        which builds a set of small CLI binaries with <code>cargo</code>.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="segul">
+        SEGUL: an official Python library, pysegul<button
+          class="permalink"
+          type="button"
+          data-section="segul"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Verified: SEGUL manipulates and summarizes phylogenomic datasets, and
+        ships as a GUI (including on phones), a CLI, and a Python library,
+        PySEGUL. All three run the same tools. MIT licensed, free, no account.
+        Install routes are an installer script, a prebuilt binary, conda, cargo,
+        or source; the Python library is a separate pip package.
+      </p>
+      <p>
+        <b>Good for:</b> the boring, memory-hungry steps before analysis, on a
+        laptop or a cluster, in bulk. <b>Limits:</b> it writes files and
+        directories, not Python objects, so you read results back from disk; the
+        prebuilt Linux binary wants a recent glibc, and on older systems the
+        static musl build or the installer script is the one that works
+        (verified here: the glibc build refused to start on this machine, the
+        musl build ran).
+      </p>
+      <p>Verified on 12 Dec 2026 with pysegul 0.5.0 and Python 3.10.12:</p>
+      <pre><code>pip install pysegul==0.5.0</code></pre>
+      <pre><code>from pathlib import Path
+
+import pysegul
+
+work = Path("run")
+work.mkdir(exist_ok=True)
+(work / "loci.fasta").write_text(
+    "&gt;sampleA\nATGCGTACGTAG\n&gt;sampleB\nATGCGAACGTAA\n&gt;sampleC\nATGCGTTCGTAG\n"
+)
+
+convert = pysegul.AlignmentConversion(
+    input_fmt="fasta",
+    datatype="dna",
+    output_path=str(work / "out"),
+    output_fmt="phylip",
+)
+convert.from_files([str(work / "loci.fasta")])  # returns None, writes out/loci.phy</code></pre>
+      <p>Verified output, <code>run/out/loci.phy</code>:</p>
+      <pre><code>3 12
+sampleA ATGCGTACGTAG
+sampleB ATGCGAACGTAA
+sampleC ATGCGTTCGTAG</code></pre>
+      <p>
+        Summaries come back as a dictionary of paths, and the report file is
+        JSON you can read directly:
+      </p>
+      <pre><code>summary = pysegul.AlignmentSummary(
+    input_fmt="fasta",
+    datatype="dna",
+    output_path=str(work / "sum"),
+    output_prefix="tiny",
+)
+outputs = summary.from_files([str(work / "loci.fasta")])
+print(outputs["report"])  # run/sum/tiny_alignment-report.json</code></pre>
+      <p>
+        Verified numbers from that report for the three 12 bp sequences: 3 taxa,
+        1 locus, 12 sites, 36 characters, 0 missing, GC 0.472, 9 conserved
+        sites, 3 variable, 0 parsimony informative.
+      </p>
+      <p>
+        The error case is the one thing to get right before you build on this.
+        Point it at the wrong format and the Rust side panics, and pyo3 turns
+        that panic into <code>PanicException</code>, which inherits from
+        <code>BaseException</code> and not from <code>Exception</code>. A plain
+        <code>except Exception</code> misses it. Verified:
+      </p>
+      <pre><code>try:
+    pysegul.AlignmentConversion(
+        input_fmt="nexus", datatype="dna", output_path="bad", output_fmt="fasta"
+    ).from_files(["run/loci.fasta"])
+except BaseException as exc:  # PanicException is a BaseException
+    print(type(exc).__name__, exc)
+# PanicException The file run/loci.fasta is invalid nexus format.</code></pre>
+      <p>
+        The CLI behaves differently for the same mistakes: it aborts the process
+        instead of raising. Verified: a missing input file and a format mismatch
+        both ended with exit code -6 (SIGABRT) and a Rust panic on stderr. So a
+        wrapper around the CLI has to check the return code, not look for the
+        word "error" in the output.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="bioforge">
+        BioForge: the CLI, because there is no Python binding<button
+          class="permalink"
+          type="button"
+          data-section="bioforge"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Verified: BioForge prepares macromolecular structures, reading PDB or
+        mmCIF, then cleaning, repairing missing heavy atoms from templates,
+        adding hydrogens, solvating with water and ions, and writing a topology.
+        It ships as a Rust crate, a CLI binary, a WASM package on npm, and a
+        browser app that runs entirely client-side. MIT licensed, free.
+      </p>
+      <p>
+        <b>Good for:</b> turning a raw experimental structure into something a
+        simulation can start from, quickly, including very large systems, and
+        for the same job in a browser with no upload. <b>Limits:</b> templates
+        cover standard amino acids, nucleotides and water, so non-standard
+        residues are the edge case to test; the report is human-readable text,
+        not JSON; and the project has been quiet since its 0.4.1 release on 28
+        Mar 2026.
+      </p>
+      <p>
+        There is no Python package. Do not install <code>bioforge</code> from
+        PyPI: verified on 12 Dec 2026, that name is a different project (version
+        10.0.0, its own GitHub repo) and has nothing to do with this crate. The
+        route that works is the release binary and <code>subprocess</code>.
+        Verified with bioforge 0.4.1, the x86_64-unknown-linux-gnu build from
+        the GitHub releases page:
+      </p>
+      <pre><code>import subprocess
+from pathlib import Path
+
+def bioforge(*args, stdin_text=None):
+    proc = subprocess.run(
+        ["bioforge", *args],
+        input=stdin_text,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(proc.stderr.strip())
+    return proc.stdout, proc.stderr
+
+pdb = Path("1crn.pdb").read_text()
+structure, report = bioforge("repair", stdin_text=pdb)
+Path("1crn-repaired.pdb").write_text(structure)
+print(report)</code></pre>
+      <p>
+        Verified on crambin, PDB entry 1CRN, 46 residues and 327 atoms: the
+        repair pass exited 0 and wrote a 327-atom PDB. Nothing was missing in
+        1CRN, so nothing was rebuilt; the file is a rewrite, not a fix.
+      </p>
+      <p>
+        The trap is which stream carries what. Verified:
+        <code>info</code> writes the structure to stdout and the human report to
+        stderr, and <code>repair</code> with <code>-o</code> writes an empty
+        stdout and nothing to stderr. Treating stderr as errors, or stdout as
+        the only result, breaks one of the two commands. <code>info</code> also
+        reads a structure from stdin when <code>-i</code> is omitted, which is
+        what the wrapper above uses.
+      </p>
+      <p>Verified error case, a path that does not exist:</p>
+      <pre><code>bioforge info -i /tmp/nope.pdb
+# exit code 1, stderr:
+# Error: Failed to open input file /tmp/nope.pdb
+#
+# Caused by:
+#     No such file or directory (os error 2)</code></pre>
+      <p>
+        Not run: the WASM package (<code>bio-forge-wasm</code> 0.4.1 on npm)
+        from Python. Its JavaScript glue does the memory and object bookkeeping,
+        so a Python host would have to reimplement that glue rather than call a
+        flat export; the practical uses are a bundler in the browser, or Node.
+        Not run: a PyO3 wrapper around the <code>bio-forge</code> crate, same
+        reason as Rust-Bio.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="rules">
+        Five rules that held for all three<button
+          class="permalink"
+          type="button"
+          data-section="rules"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Check the return code, not the text. Rust tools panic and abort
+          (SEGUL's CLI exited -6 here) or exit 1 with a clean message
+          (BioForge), and only the code tells you which.
+        </li>
+        <li>
+          Expect files. These tools take paths and directories and write outputs
+          to disk; the Python object you get back is a path or a dictionary of
+          paths.
+        </li>
+        <li>
+          Catch <code>BaseException</code> around pyo3 wrappers, or catch
+          <code>Exception</code> and let the panic through on purpose. Panics
+          arrive as <code>PanicException</code>, which is not an
+          <code>Exception</code>.
+        </li>
+        <li>
+          Pin the version in the script and in the note, because the formats
+          move: SEGUL is on 0.25.0, pysegul 0.5.0, BioForge 0.4.1, bioforma
+          0.1.0a0.
+        </li>
+        <li>
+          Keep the boundary small. One function in Rust, called from Python, is
+          easier to keep alive than a reimplementation in either language.
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 id="not-checked">
+        Not checked<button
+          class="permalink"
+          type="button"
+          data-section="not-checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The Instagram carousel was not read slide by slide. The caption and
+          the cover slide were read through the post's public page on 12 Dec
+          2026; the three tool names and the three PMIDs come from there, and
+          every claim on this page was re-grounded in the papers and the
+          projects' own pages.
+        </li>
+        <li>
+          No benchmark was run here. The timings and memory figures are the
+          BioForge paper's, not measurements of ours.
+        </li>
+        <li>
+          Nothing was compiled: no Rust toolchain on this machine, so the PyO3
+          routes for Rust-Bio and BioForge are described, not executed.
+        </li>
+        <li>
+          <code>bioforma</code> on Python 3.12 and newer is inferred from its
+          wheel tags, not tried.
+        </li>
+        <li>
+          The BioForge WASM package was downloaded and unpacked but not called
+          from Python or Node.
+        </li>
+        <li>
+          The SEGUL GUI was not installed, and neither the GUI nor the CLI was
+          tested on Windows or macOS.
+        </li>
+        <li>
+          <code>rust-bio-tools</code> was not built or run; only its crate
+          version and date were checked.
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Viol Dhea Kharisma (@viol.thebiologist), Instagram post, "Era Python
+          berakhir, anak bioinformatika pindah ke Rust?",
+          <a href="https://www.instagram.com/p/DguhZagmpYO/"
+            >instagram.com/p/DguhZagmpYO</a
+          >, sent by Irvan 12 Dec 2026, caption and cover slide read 12 Dec
+          2026. The share link he sent,
+          <a href="https://www.instagram.com/share/BAWe8ZCf3l"
+            >instagram.com/share/BAWe8ZCf3l</a
+          >, redirects to that post.
+        </li>
+        <li>
+          J. Köster, "Rust-Bio: a fast and safe bioinformatics library",
+          Bioinformatics 32(3), 444-446, 2016, PMID 26446134, doi
+          10.1093/bioinformatics/btv573. Abstract and repository README read 12
+          Dec 2026.
+        </li>
+        <li>
+          Chan Kin Onn, "Next-generation bioinformatics: An ultrafast and
+          user-friendly tool for phylogenomic data exploration", Molecular
+          Ecology Resources, 2024, PMID 38970356, doi 10.1111/1755-0998.13993.
+          Abstract read 12 Dec 2026.
+        </li>
+        <li>
+          H. Handika and J. A. Esselstyn, "SEGUL: Ultrafast, memory-efficient
+          and mobile-friendly software for manipulating and summarizing
+          phylogenomic datasets", Molecular Ecology Resources, 2024, e13964, doi
+          10.1111/1755-0998.13964. Citation from the project README, read 12 Dec
+          2026.
+        </li>
+        <li>
+          T. Kan, T. Yu, S. K. Kim, G. Liu, Y. C. Xu, S. Kim, W. A. Goddard,
+          "BioForge: a fast and safe macromolecular structure preparation
+          library in Rust", Bioinformatics, 2026, btag616, PMID 42841735, doi
+          10.1093/bioinformatics/btag616. Abstract read 12 Dec 2026.
+        </li>
+        <li>
+          crates.io: <code>bio</code> 4.2.2 (12 Oct 2026),
+          <code>bio-forge</code> 0.4.1 (28 Mar 2026), <code>segul</code> 0.25.0
+          (10 Nov 2026), <code>rust-bio-tools</code> 0.42.2 (10 Apr 2024). PyPI:
+          <code>bioforma</code> 0.1.0a0 (19 Apr 2023),
+          <code>pysegul</code> 0.5.0 (16 Nov 2026), and the unrelated
+          <code>bioforge</code> 10.0.0. npm: <code>bio-forge-wasm</code> 0.4.1.
+          GitHub releases: SEGUL v0.25.0, BioForge v0.4.1. All read 12 Dec 2026.
+        </li>
+        <li>
+          SEGUL documentation: "CLI vs GUI vs Python", the PySEGUL introduction,
+          alignment conversion and alignment summary pages, and the CLI
+          installation page, at
+          <a href="https://www.segul.app/docs/cli_gui">segul.app/docs</a>, read
+          12 Dec 2026.
+        </li>
+        <li>
+          BioForge README and release assets at
+          <a href="https://github.com/TKanX/bio-forge"
+            >github.com/TKanX/bio-forge</a
+          >, and <a href="https://bio-forge.app">bio-forge.app</a>, read 12 Dec
+          2026.
+        </li>
+      </ul>
+    </div>
+    <footer>
+      Public page on purpose: written at Irvan's request (12 Dec 2026), from an
+      Instagram post he sent and the papers behind the three tools it names.<br />Built
+      with AI assistance. Not everything by Irvan.
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
