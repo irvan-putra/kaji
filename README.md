@@ -20,6 +20,13 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Sudoku uniqueness: the second answer and the unique rectangle](https://vanipy.com/kaji/sudoku-uniqueness/) -
+  a drawn answer to what uniqueness means, built on a 6x6 grid that really has two solutions and the
+  swap that turns one into the other: why the swap keeps every row, column and box legal, why setters
+  insist on one answer, the unique rectangle technique on a real position where three corners are
+  limited to 1 and 2 and the fourth has to be 3, where a rectangle can and cannot sit in a layout of
+  boxes two rows by three columns, and the Mini Sudoku No. 487 from a screenshot solved in five forced
+  steps; every grid counted by the solver printed on the page. [Source note](docs/sudoku-uniqueness.md).
 - [Where to learn coding, and where a survey can go](https://vanipy.com/kaji/coding-communities-and-surveys/) -
   a map of rooms in Jakarta and online for learning in company, and of the far smaller set of
   places a questionnaire may be posted: six Indonesian communities with a public event history,
