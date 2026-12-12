@@ -20,6 +20,15 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Pointing at things: a reference beats a description](https://vanipy.com/kaji/pointing-at-things/) -
+  why sending the thing itself works better than describing it: a reference is the thing with a name
+  that other views resolve, a description is a copy with interpretation baked in. Built on Ink &
+  Switch's multiplayer writing (Upwelling, Peritext, Local-first, Livelymerge) and on WonderOS, whose
+  name turns out to belong to three different products. Five pointers that work today (a Slack message
+  link, a quoted span, a circled screenshot, a commit permalink, a cell reference) and six ways they
+  break, from a position not being an identity to pixels being downscaled before a model sees them.
+  [Source note](docs/pointing-at-things.md).
+
 - [Sudoku uniqueness: the second answer and the unique rectangle](https://vanipy.com/kaji/sudoku-uniqueness/) -
   a drawn answer to what uniqueness means, built on a 6x6 grid that really has two solutions and the
   swap that turns one into the other: why the swap keeps every row, column and box legal, why setters
