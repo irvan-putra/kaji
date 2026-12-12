@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ideogram 4.6 dev: an open-weight image editor, read</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font:
+          2rem/1.15 Georgia,
+          serif;
+      }
+      a {
+        color: #176b60;
+      }
+      .tag {
+        color: #176b60;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 18px;
+        margin: 16px 0;
+      }
+      .card h2 {
+        margin-top: 0;
+        font:
+          1.3rem/1.3 Georgia,
+          serif;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #596967;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        border: 1px solid #cbd8d1;
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef3f0;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #596967;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 14px;
+        }
+        h1 {
+          font-size: 1.6rem;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / ideogram-4-6</nav>
+    <p class="tag">
+      DESK REVIEW · FROM THE PUBLIC REPO, ITS MODEL CARDS AND ITS LICENCES, 12
+      DEC 2026
+    </p>
+    <h1>
+      Ideogram 4.6 dev: an open-weight image editor, and what it takes to run it
+    </h1>
+    <p>
+      Irvan sent
+      <a href="https://github.com/ideogram-oss/ideogram4.6"
+        >github.com/ideogram-oss/ideogram4.6</a
+      >
+      on 12 Dec 2026 and asked for a note on it plus one Daya roadmap entry. The
+      facts below come from the repository (README, docs, source, the model
+      licence file), the Hugging Face model cards and Ideogram's own 4.6 page.
+      Each claim is marked verified (we read it there) or unverified (not
+      checked by us). Nothing was downloaded or run: no weights, no GPU, no
+      generated image.
+    </p>
+    <div class="card">
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Verified (repo and GitHub API):</b> the open-weight release of
+        Ideogram's 4.6 image model, published as "Ideogram 4.6 dev". Ideogram's
+        own site dates the hosted 4.6 to 19 Nov 2026; the repository was created
+        on 2 Dec 2026 and last pushed on 9 Dec 2026. It holds 14 commits on
+        <code>main</code>, one contributor account (<code>JinLiIdeogram</code>),
+        no releases, 281 stars, 24 forks and 18 open items, of which 3 are open
+        pull requests, so 15 are open issues. Python only, 9.5 MB without
+        weights.
+      </p>
+      <p>
+        <b>Verified (model cards):</b> 9.3B parameters, published gated in three
+        precisions on Hugging Face in the <code>ideogram-ai</code> org: bf16 (38
+        GB download), fp8 (21 GB) and nf4 (14 GB). The code in the repository is
+        Apache-2.0; the weights are under a separate Ideogram non-commercial
+        licence. Downloads include the text encoder, the VAE and a 2.9 GB
+        magic-prompt LoRA.
+      </p>
+      <p>
+        <b>Authenticity, partly unverified:</b> what ties the repo to Ideogram
+        is the org name, the README and model cards pointing at ideogram.ai and
+        developer.ideogram.ai, the weights sitting in the
+        <code>ideogram-ai</code> Hugging Face org, and a licence that names
+        Ideogram, Inc. We found no link from ideogram.ai back to this repository
+        on the 4.6 models page, so that direction is unverified. The repo is ten
+        days old and carries no announcement we read.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="what-it-does">
+        What it does<button
+          class="permalink"
+          type="button"
+          data-section="what-it-does"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Verified (README and docs):</b> editing is the main job. You pass one
+        or more reference images and a prompt that describes one change; the
+        model changes that and keeps the rest, and the result goes back in as
+        the next reference, so a sequence of edits builds up one image. Several
+        references can be combined in one prompt ("put the jacket from image 1
+        on the model from image 2"). With no reference image the same model does
+        text-to-image, and there the best prompts are structured JSON captions
+        with a required <code>compositional_deconstruction</code>, bounding
+        boxes per element and a hex <code>color_palette</code>.
+      </p>
+      <p>
+        <b>Verified (source):</b> the trick that keeps a chain of edits from
+        drifting is "snapback", on by default. After sampling, it diffs the
+        output against the first reference image (mean absolute difference, a
+        15/255 threshold, an 8 px blur and a 60 px feather, with a shade match
+        on the seam), and copies back the pixels the edit did not touch. The
+        docs say it can partly revert a subtle whole-image restyle, and that
+        <code>--no-snapback</code> gives the raw output.
+      </p>
+      <p>
+        <b>Verified (README and docs):</b> a single-stream diffusion
+        transformer, 34 layers, flow matching, with Qwen3-VL-8B-Instruct as the
+        text encoder (hidden states from 13 intermediate layers, concatenated).
+        Sampling is 12 steps with no classifier-free guidance, one transformer
+        pass per step. Output is up to 4K (both sides multiples of 16, at most
+        4096×4096 in total, aspect up to 6:1); the prompt is capped at 2048 text
+        tokens and all references together at 20480 reference tokens.
+      </p>
+      <p>
+        <b>Verified (README and docs):</b> a plain prompt is rewritten into a
+        caption by a "magic prompt" first, because the model reads captions
+        better than prose. Three ways to run it: a LoRA on the Qwen3-VL text
+        encoder the pipeline already loads (no API key, nothing leaves the
+        machine, slow); the same LoRA on a vLLM server (faster, a second copy of
+        the LLM in GPU memory); or a hosted model through OpenRouter (Claude
+        Opus 5.5 or Gemini 3.8 Flash, with an API key, prompt and references
+        sent out). The system prompts ship in the repo (26 KB and 28 KB) and can
+        be used with any LLM. A <code>CaptionVerifier</code> checks every JSON
+        prompt, including the order of its keys, and raises unless you pass
+        <code>--warn-on-caption-issues</code>.
+      </p>
+      <p>
+        <b>Verified (docs/safety.md):</b> prompt, reference images and output
+        are screened through Hive's moderation APIs when keys are set. Without
+        keys the check is skipped with a warning, and the docs say that is not a
+        supported deployment configuration.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="good-for">
+        What it is genuinely good for<button
+          class="permalink"
+          type="button"
+          data-section="good-for"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Our reading:</b> the demos are also the honest scope. One focused
+        change at a time on an image that already exists: recolor, swap a
+        material, restyle a product shot, fix or extend lettering, keep a
+        character on model across expressions, clean up a messy scene. Chained
+        edits with the pixels outside the change held in place is the thing most
+        image models are bad at, and it is what this release is built around.
+        Text-to-image with a caption gives real layout control (boxes, palette,
+        exact wording), which is the part useful for diagrams and poster-like
+        images.
+      </p>
+      <p>
+        <b>Not this:</b> not a vector tool (that is
+        <a href="https://vanipy.com/kaji/unlimited-svg/">Unlimited-SVG</a>'s
+        job), not a stroke or handwriting model (that is
+        <a href="https://vanipy.com/kaji/pengpt/">pengpt</a> and Daya's
+        pen-and-ink section), not a phone-sized model, and not something the
+        licence lets you run as a service for other people.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="cost">
+        What it costs in hardware and effort<button
+          class="permalink"
+          type="button"
+          data-section="cost"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Weights</th>
+            <th>Download</th>
+            <th>Vendor's stated hardware</th>
+            <th>Diffusers support</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>bf16</td>
+            <td>38 GB</td>
+            <td>All (CUDA, ROCm, Apple Silicon, CPU)</td>
+            <td>Yes, from diffusers <code>main</code></td>
+          </tr>
+          <tr>
+            <td>fp8</td>
+            <td>21 GB</td>
+            <td>All</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>nf4</td>
+            <td>14 GB</td>
+            <td>CUDA, ROCm</td>
+            <td>No</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <b>Verified (README):</b> with fp8 or nf4 the whole model fits on a
+        single 24 GB GPU. The fp8 and nf4 weights trade quality for memory; the
+        README says so without saying how much. Diffusers support is only for
+        bf16, and needs diffusers from source and
+        <code>transformers&gt;=5.18</code>.
+      </p>
+      <p>
+        <b>Verified (pyproject and docs):</b> Python 3.10 or newer,
+        <code>torch&gt;=2.11</code>, <code>transformers&gt;=5.7,&lt;5.40</code>,
+        bitsandbytes, peft, opencv-python-headless; several GB of CUDA wheels.
+        You must accept the gate on the weights page and log in with a Hugging
+        Face token or the download fails. The tests run on tiny randomly
+        initialised components, so they need no weights and no GPU, only network
+        for a small test tokenizer. Training your own LoRA is documented against
+        diffusers' DreamBooth trainer with 8 GPUs, batch 48 and 2500 steps as
+        the recommended starting point.
+      </p>
+      <p>
+        <b>Unverified:</b> speed. The repository publishes no seconds per image
+        or per step, and we ran nothing. The one speed statement in the docs is
+        relative: the local magic prompt generates a caption token by token and
+        is the slow path next to a vLLM server.
+      </p>
+      <p>
+        <b>On Irvan's own setup:</b> nothing in our notes shows a machine with a
+        24 GB GPU. The last time that number came up, for YuE in the Denting
+        work on 19 Nov 2026, it was the reason not to wire the tool in. So the
+        honest options are the hosted service or a rented GPU, not this laptop.
+      </p>
+      <p>
+        <b>Verified (ideogram.ai, read 12 Dec 2026):</b> the hosted 4.6 API
+        "starts at $0.008 per image in Very low quality at up to 2K", with
+        prices varying by quality, resolution and whether you generate or edit.
+        A paid subscription's price was not checked.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="compare">
+        How it compares with what it would replace<button
+          class="permalink"
+          type="button"
+          data-section="compare"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Against Ideogram's own hosted 4.6:</b> same family, different code.
+        The README says the hosted API behaves differently and the same prompt
+        and references can give different results, and that the magic prompt
+        shipped here is not the one production uses. Hosted is pay per image, no
+        GPU, and includes a mask option in Precise Edit; this repo is free for
+        non-commercial use, keeps your images on your machine, and makes you the
+        operator. For occasional use the hosted price is far below the cost of
+        the hardware.
+      </p>
+      <p>
+        <b>Against the hosted image tools already used for Kaji:</b> the
+        illustrations and diagrams on these pages come from hosted generators
+        (the 16m-servers diagrams are marked Gemini-generated). Swapping that
+        for this model changes a per-image bill into a GPU, and changes the
+        terms from a service's to a non-commercial model licence. What it buys
+        is precise, repeatable edits of one image, which is a different job from
+        drawing a new illustration from a description.
+      </p>
+      <p>
+        <b>Against its neighbours in Kaji:</b>
+        <a href="https://vanipy.com/kaji/unlimited-svg/">Unlimited-SVG</a>
+        redraws an image as editable vector paths; this one stays raster.
+        <a href="https://vanipy.com/kaji/models/">Models so far</a> lists the
+        smaller artifacts Daya's routes use; at 9.3B this is three orders of
+        magnitude past those and needs a GPU.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="limits">
+        What to read with care<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Two different leaderboard numbers.</b> The repo's chart shows
+          Ideogram 4.6 at 1,818 ±29 on 9 Dec 2026 (Ideogram 4.5 1,799, Seedream
+          5.5 1,729, FLUX 3 Image 1,648, Nano Banana 3 1,517, FLUX 3.1 1,439,
+          Muse Image 1,367). Ideogram's own 4.6 page shows 1,892 ±32 from a 17
+          Nov 2026 snapshot. Both say first place; both are the vendor's chosen
+          configuration (Precise Edit, High Quality). We did not open the
+          Rapidata leaderboard itself, so the scores are the vendor's claims.
+        </li>
+        <li>
+          <b>No speed numbers at all</b> in the repo, and no VRAM figures per
+          resolution beyond "fits on a single 24 GB GPU" for the quantized
+          weights.
+        </li>
+        <li>
+          <b>Ten days old, one contributor account, no release.</b> Most of the
+          open items are the maintainer's own fix PRs, which reads as active
+          development rather than outside reports. One real bug we saw:
+          <a href="https://github.com/ideogram-oss/ideogram4.6/issues/24"
+            >issue #24</a
+          >, an Apple Silicon crash in the schedule (float64 not supported on
+          MPS), open since 11 Dec 2026. Another,
+          <a href="https://github.com/ideogram-oss/ideogram4.6/issues/8">#8</a>,
+          asks how snapback decides what to keep.
+        </li>
+        <li>
+          <b>Snapback can undo part of a subtle edit.</b> The docs say a
+          whole-image restyle that changes everything slightly can be partly
+          reverted; the LoRA guide turns it off for that reason.
+        </li>
+        <li>
+          <b>The weights are not open source.</b> Non-commercial, gated, and a
+          hosted service for others needs Ideogram's separate agreement. The
+          Apache-2.0 covers the code, not the model.
+        </li>
+        <li>
+          <b>Unverified by us:</b> every quality claim, the benchmark, the "fits
+          on 24 GB" claim, whether the fp8/nf4 quants hold up, the moderation
+          path with real keys, and the Apple Silicon claim in the model zoo
+          against the open MPS bug.
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 id="license">
+        The licences<button
+          class="permalink"
+          type="button"
+          data-section="license"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Verified (LICENSE.md, model_licenses/):</b> the code and the
+        magic-prompt system prompts are Apache-2.0. The weights are under the
+        "Ideogram Non-Commercial Model Agreement", last updated 9 Dec 2026:
+        non-commercial use is free; commercial use is allowed while your annual
+        revenue and your affiliates' stays under US$1M; offering the model to
+        others as an API, a hosted service or a white-label product needs a
+        separate agreement; redistribution must carry the same terms and a
+        notice; outputs are not model derivatives. Use restrictions include no
+        military or surveillance use, no biometric processing, no high-risk
+        domains such as finance, legal, employment, healthcare or housing, and
+        no circumventing its safety measures.
+      </p>
+      <p>
+        <b>Our reading:</b> the code is compatible with Irvan's AGPL-3.0 repos,
+        but the weights are not, so no app of his can ship the model or offer it
+        to its users as a feature. A generated Daya page certainly cannot carry
+        it. Free for his own research and illustrations; not a building block
+        for a product. Not legal advice.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="daya">
+        What Daya could take<button
+          class="permalink"
+          type="button"
+          data-section="daya"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Context:</b> Daya compiles a small validated recipe into a
+        self-contained page, and its text-to-recipe routes already include a
+        small in-page model and a copy-paste prompt.
+      </p>
+      <p><b>Our judgment, worth borrowing as ideas:</b></p>
+      <ul>
+        <li>
+          <b>The caption is the recipe.</b> A required core, per-element boxes,
+          a hex palette and exact text is a schema a model fills and a program
+          checks. That is Daya's own thesis with images instead of pages.
+        </li>
+        <li>
+          <b>One verifier for both paths.</b> The same check runs on a
+          hand-written caption and on one the magic prompt produced, and the
+          pipeline refuses to generate on a failure unless told to warn. Daya
+          already validates every route against one schema; the strictness
+          default is the part worth copying.
+        </li>
+        <li>
+          <b>Two tiers for the same model.</b> A LoRA on an encoder that is
+          already loaded is cheap and slow; a server is fast and costs memory.
+          Daya's in-page model versus a copy-paste prompt has the same shape.
+        </li>
+        <li>
+          <b>Not transferable:</b> the model. 9.3B, a GPU and non-commercial
+          weights cannot live inside a generated page, so an image domain would
+          need a local service and a documented exception to Daya's no-network
+          rule. That is the roadmap entry.
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 id="next">
+        Next step (needs Irvan's yes)<button
+          class="permalink"
+          type="button"
+          data-section="next"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Nothing was downloaded. The cheapest real check is the hosted one, not
+        the GPU: take one Kaji illustration and run one edit chain on it at
+        ideogram.ai, then compare with the same edit asked of the tool that made
+        it. That needs a yes to spend on the service, and it answers the only
+        question that matters here: does a chained edit hold the rest of the
+        image well enough to be worth changing how these pages are illustrated?
+        The local route only makes sense later, on a rented 24 GB GPU, with
+        seconds per edit measured.
+      </p>
+    </div>
+    <div class="card">
+      <h2 id="sources">
+        Sources and scope<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/ideogram-oss/ideogram4.6"
+            >github.com/ideogram-oss/ideogram4.6</a
+          >: README, docs/inference.md, docs/prompting.md,
+          docs/model_architecture.md, docs/pipeline.md, docs/safety.md,
+          docs/development.md,
+          model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL, LICENSE.md,
+          pyproject.toml, run_inference.py, src/ideogram4/snapback.py,
+          src/ideogram4/magic_prompt.py, src/ideogram4/caption_verifier.py,
+          examples/lora_training/ and the tests, read 12 December 2026.
+        </li>
+        <li>
+          The GitHub API for repository metadata, contributors, issues, pull
+          requests and releases, read 12 December 2026.
+        </li>
+        <li>
+          The Hugging Face model cards for ideogram-ai/Ideogram-4.6-dev and
+          Ideogram-4.6-dev-nf4, read 12 December 2026.
+        </li>
+        <li>
+          <a href="https://ideogram.ai/models/4.6">ideogram.ai/models/4.6</a>,
+          read 12 December 2026: the 19 Nov 2026 release date, the leaderboard
+          snapshot of 17 Nov 2026 and the API price floor.
+        </li>
+        <li>
+          Not opened: the Rapidata leaderboard itself (benchmark.ai's multi-step
+          edit page returned nothing readable), the weight files, the diffusers
+          pipeline documentation, and Ideogram's terms beyond the model licence.
+          Nothing was downloaded, installed or run.
+        </li>
+      </ul>
+    </div>
+    <footer>
+      Public page on purpose: Irvan asked for this note (12 Dec 2026).<br />Built
+      with AI assistance. Not everything by Irvan.
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
