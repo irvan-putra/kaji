@@ -20,6 +20,19 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Rust bioinformatics from Python: Rust-Bio, SEGUL and BioForge](https://vanipy.com/kaji/rust-bioinformatics-from-python/) -
+  an Instagram post about bioinformatics moving to Rust, taken apart: the three tools it names, what
+  each is good for, what it costs (all MIT, no account), where each stops, and the shortest working
+  Python route to it. Rust-Bio is a library with no official binding, reached here through the
+  third-party `bioforma` alpha; SEGUL has an official `pysegul`; BioForge has no Python package, so
+  the release CLI goes through `subprocess`. All three examples were run on 12 Dec 2026 against
+  pinned versions, with the real failure of each: bytes-versus-string in `bioforma`, a Rust panic
+  that arrives as a `BaseException` in `pysegul` and as SIGABRT from the CLI, and BioForge writing
+  the structure to stdout while the report goes to stderr. The post's five-seconds claim is traced to
+  the BioForge paper's single-core benchmark against two Python programs, and kept at that size.
+  Nothing was compiled, so both PyO3 routes are described rather than run.
+  [Source note](docs/rust-bioinformatics-from-python.md).
+
 - [Teach-back: asking until the other side can restate it](https://vanipy.com/kaji/teach-back/) -
   the loop behind one line from a 1:40 YouTube Short: whoever is not explaining restates the thing in
   their own words, and anything vague or missing becomes a question until the restatement holds. Both
