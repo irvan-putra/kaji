@@ -20,6 +20,18 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Teach-back: asking until the other side can restate it](https://vanipy.com/kaji/teach-back/) -
+  the loop behind one line from a 1:40 YouTube Short: whoever is not explaining restates the thing in
+  their own words, and anything vague or missing becomes a question until the restatement holds. Both
+  directions, since the person teaching the assistant and the assistant teaching the person are the
+  same mechanism; what it costs, and six ways it fails, the first being that a confident wrong
+  restatement is worse than a question. The video's claim about the fluency illusion is left as its
+  claim; the two papers read for the page support the narrower point that predictions of what you
+  will remember are made while the answer is in front of you, and that the study method students
+  expect to serve them best is the one that retained least after a week. Two roadmap entries:
+  Denyut's explain-until-clear mode, and a Daya recipe with a restatement check at each step.
+  [Source note](docs/teach-back.md).
+
 - [Ideogram 4.6 dev: an open-weight image editor, and what it takes to run it](https://vanipy.com/kaji/ideogram-4-6/) -
   a desk review of ideogram-oss/ideogram4.6, the open-weight release of Ideogram's 4.6 model: 9.3B
   parameters in a single-stream diffusion transformer with Qwen3-VL as its text encoder, 12 steps
