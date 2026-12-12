@@ -1,0 +1,1775 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kenong: a posting queue with an approval gate | Kaji</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
+      }
+      main {
+        padding-bottom: 24px;
+      }
+      h1 {
+        font:
+          clamp(2rem, 6vw, 3rem)/1.1 Georgia,
+          serif;
+        margin: 0.45em 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 0 0 12px;
+        line-height: 1.35;
+      }
+      h3 {
+        font-size: 1.05rem;
+        margin: 20px 0 8px;
+      }
+      a {
+        color: #176b60;
+      }
+      p {
+        margin: 0.55em 0 0.9em;
+      }
+      ul,
+      ol {
+        padding-left: 22px;
+      }
+      li {
+        margin: 0.3em 0;
+      }
+      button,
+      textarea,
+      input {
+        font: inherit;
+      }
+      button {
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .permalink {
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
+      }
+      .tag {
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: #176b60;
+      }
+      .muted {
+        color: #4d6260;
+        font-size: 0.92rem;
+      }
+      .card {
+        border: 1px solid #cbd8d1;
+        background: white;
+        border-radius: 14px;
+        padding: 16px;
+        margin: 16px 0;
+        overflow-wrap: anywhere;
+      }
+      .note {
+        border-left: 4px solid #b98642;
+        background: #fff8e8;
+        padding: 12px 15px;
+      }
+      .pick {
+        border-left: 4px solid #176b60;
+        background: #eef6f1;
+        padding: 12px 15px;
+      }
+      .options {
+        border: 0;
+        margin: 12px 0;
+        padding: 0;
+        min-inline-size: 0;
+      }
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 5px;
+        cursor: pointer;
+      }
+      .choice span {
+        min-width: 0;
+      }
+      .choice input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        margin: 2px 0;
+        accent-color: #176b60;
+      }
+      .option-desc {
+        display: block;
+        font-size: 0.93rem;
+        padding-top: 3px;
+      }
+      .sources {
+        display: flex;
+        gap: 4px 16px;
+        flex-wrap: wrap;
+      }
+      .sources a {
+        padding: 7px 0;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 12px 0 18px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef2ee;
+        font-size: 0.85rem;
+      }
+      pre {
+        background: #202c30;
+        color: #f6f5ef;
+        padding: 12px 14px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 0.84rem;
+        line-height: 1.45;
+      }
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 70px;
+        padding: 9px;
+        border-radius: 6px;
+        border: 1px solid #9daea5;
+        margin-top: 5px;
+      }
+      textarea#review-text {
+        min-height: 140px;
+      }
+      label.note-label {
+        display: block;
+        font-weight: 650;
+      }
+      .review-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .actions-top {
+        margin: 14px 0;
+      }
+      footer {
+        margin-top: 26px;
+        color: #4d6260;
+        font-size: 0.88rem;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
+      }
+      @media (max-width: 650px) {
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #cbd8d1;
+          border-radius: 12px;
+          margin: 0 0 14px;
+          padding: 8px 14px;
+        }
+        td {
+          border: 0;
+          padding: 9px 0;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font-size: 0.7rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 3px;
+        }
+        td:first-child {
+          font-size: 1.05rem;
+        }
+        .table-wrap {
+          overflow-x: visible;
+        }
+        pre {
+          font-size: 0.72rem;
+        }
+      }
+      @media (max-width: 400px) {
+        body {
+          padding: 14px;
+        }
+        .card {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Breadcrumb"><a href="../">Kaji</a> / Kenong</nav>
+    <main>
+      <p class="tag">Decision review &middot; Kenong &middot; 12 Dec 2026</p>
+      <h1>Kenong: a posting queue with an approval gate</h1>
+      <p>
+        You asked for a project to manage your social accounts with approval
+        gates and scheduling, so a post either goes out on its own after you
+        approve it, or turns into a reminder for you to post it by hand. Kenong
+        is the name: the gamelan instrument that keeps time and marks where each
+        section begins, which is the whole job here.
+      </p>
+      <p>
+        This page settles six things: which accounts it manages, what each
+        platform will actually let a personal project do, where the approval
+        gate sits, how the schedule behaves when you are away, what a
+        reminder-only post looks like, and where it runs with what cost. It ends
+        with eight decisions you can pick directly.
+      </p>
+      <p class="note">
+        <strong>What this is not.</strong> No repository, no application code,
+        nothing posted, nothing signed up for. Every platform rule below comes
+        from that platform's own developer documentation, read on 12 Dec 2026,
+        and each section links the pages it used. Two things I could not test:
+        no app was created on any platform, and no post was published through
+        any API. Free tiers, review policies and prices change without notice,
+        so treat the check date as part of each fact.
+      </p>
+      <p class="actions-top"><a href="#your-review">Jump to your review</a></p>
+      <section aria-labelledby="answer">
+        <h2 id="answer">
+          The short answer<button
+            type="button"
+            class="permalink"
+            data-section="answer"
+            aria-label="Copy link to The short answer"
+          >
+            #
+          </button>
+        </h2>
+        <p class="pick">
+          <strong>Instagram first, with the gate in chat.</strong>
+          @buildclub.indo is the account where posting by hand actually costs
+          you something, and Instagram is the one platform here where a personal
+          project can publish for real with no paid tier and no app review: an
+          Instagram professional account, a Meta app left in Standard Access,
+          one long-lived token, two API calls per post. Telegram is the free
+          second channel if you want one, because a bot posts to a channel or
+          group with no review at all.
+        </p>
+        <p>
+          Everything else on your list gets the reminder path in the first
+          version, and that is not a compromise so much as the honest answer:
+          TikTok will publish but keeps every post private until the app passes
+          its audit, X now charges per post, and WhatsApp has no official way to
+          post to a Channel or a group at all.
+        </p>
+        <p>
+          The trade is that Kenong owns the queue, because none of these APIs
+          can be told to publish later. A scheduled post is Kenong holding the
+          exact bytes and calling the platform at the right minute. If Kenong is
+          not running at that minute, nothing goes out, so the runbook has to
+          assume that and turn a missed slot into a reminder rather than a
+          silent hole.
+        </p>
+      </section>
+      <section aria-labelledby="accounts">
+        <h2 id="accounts">
+          The accounts it would manage<button
+            type="button"
+            class="permalink"
+            data-section="accounts"
+            aria-label="Copy link to The accounts it would manage"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Starting from what you actually run today, with the platform named for
+          each one. The first row is verified from your own messages on 11 and
+          12 Dec; the rest is what your public pages show, with the open
+          questions marked.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Platform</th>
+                <th>What posting there means today</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Account"><strong>@buildclub.indo</strong></td>
+                <td data-label="Platform">Instagram</td>
+                <td data-label="What posting means">
+                  Three feed posts and a Story for BlockX, by hand, on 11 Dec.
+                  Build Club's global Instagram and LinkedIn belong to
+                  headquarters, so this is the account that carries the club.
+                </td>
+                <td data-label="Status">
+                  Verified. Whether it is a Business or Creator account, and who
+                  else holds admin, is open.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Account">
+                  <strong>Build Club Indonesia groups</strong>
+                </td>
+                <td data-label="Platform">WhatsApp</td>
+                <td data-label="What posting means">
+                  The broadcast behind s.id/BCINDO. Always by hand, from your
+                  phone.
+                </td>
+                <td data-label="Status">Verified. No API exists, see below.</td>
+              </tr>
+              <tr>
+                <td data-label="Account"><strong>PythonID</strong></td>
+                <td data-label="Platform">Telegram</td>
+                <td data-label="What posting means">
+                  Announcements to the t.me/PythonID group, plus the monthly
+                  meetup page on Luma.
+                </td>
+                <td data-label="Status">
+                  The Telegram group is public. Whether you are an admin, and
+                  whether the group or a separate channel takes announcements,
+                  is open.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Account"><strong>Your own</strong></td>
+                <td data-label="Platform">X</td>
+                <td data-label="What posting means">
+                  Occasional posts. You read it far more than you post.
+                </td>
+                <td data-label="Status">
+                  Verified as an account you use. Handle and posting frequency
+                  not confirmed.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Account"><strong>Your own</strong></td>
+                <td data-label="Platform">LinkedIn</td>
+                <td data-label="What posting means">
+                  Your member profile, where you already comment daily on the
+                  puzzles.
+                </td>
+                <td data-label="Status">Verified.</td>
+              </tr>
+              <tr>
+                <td data-label="Account">
+                  <strong>Python Indonesia</strong>
+                </td>
+                <td data-label="Platform">LinkedIn company page</td>
+                <td data-label="What posting means">
+                  The organisation's page, linkedin.com/company/pythonid.
+                </td>
+                <td data-label="Status">
+                  Not yours alone: a company page needs organisation-level API
+                  access, so leave it out unless you hold the admin role there.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">
+          Not on the list because they are not social feeds: your sites on
+          GitHub Pages (vanipy.com, the app demos), GitHub itself, and the Luma
+          event pages, which are the right place for meetup announcements and
+          already work.
+        </p>
+      </section>
+      <section aria-labelledby="posting">
+        <h2 id="posting">
+          How each platform can actually be posted to<button
+            type="button"
+            class="permalink"
+            data-section="posting"
+            aria-label="Copy link to How each platform can actually be posted to"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          This is the part that decides whether auto-post is possible at all, so
+          it is the part worth reading closely. The rule that runs through every
+          row: an app that only serves accounts you own does not need app review
+          on Meta's platforms, and the moment it serves anyone else's account it
+          does.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Official posting API</th>
+                <th>What it requires</th>
+                <th>Cost</th>
+                <th>Limits that shape the design</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Platform"><strong>Instagram</strong></td>
+                <td data-label="Official API">
+                  Yes. Content Publishing, two calls per post.
+                </td>
+                <td data-label="Requires">
+                  Professional account (Business or Creator), a Meta app, an
+                  Instagram long-lived token. Standard Access is enough when the
+                  app serves only your account, so no App Review and no Business
+                  Verification.
+                </td>
+                <td data-label="Cost">Free.</td>
+                <td data-label="Limits">
+                  100 API-published posts per rolling 24 hours. Images must be
+                  JPEG on a public URL. No scheduling parameter.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Platform"><strong>Threads</strong></td>
+                <td data-label="Official API">Yes.</td>
+                <td data-label="Requires">
+                  A Threads app with threads_basic and threads_content_publish.
+                  Without advanced access it only posts as a Threads tester on
+                  your own app, which is exactly your case.
+                </td>
+                <td data-label="Cost">Free.</td>
+                <td data-label="Limits">
+                  250 API-published posts per rolling 24 hours. Not on your list
+                  today, listed because it is the cheapest yes on the page.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Platform"><strong>Telegram</strong></td>
+                <td data-label="Official API">Yes, the Bot API.</td>
+                <td data-label="Requires">
+                  A bot from @BotFather, added to the channel or group with
+                  permission to post.
+                </td>
+                <td data-label="Cost">Free.</td>
+                <td data-label="Limits">
+                  None that matter here. Messages are plain text with markdown,
+                  so a caption renders differently from Instagram's.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Platform">
+                  <strong>LinkedIn, your profile</strong>
+                </td>
+                <td data-label="Official API">
+                  Yes. Share on LinkedIn product, w_member_social.
+                </td>
+                <td data-label="Requires">
+                  A LinkedIn app with the Share on LinkedIn product added from
+                  the developer portal, and OAuth for your own member account.
+                </td>
+                <td data-label="Cost">Free.</td>
+                <td data-label="Limits">
+                  Posts as you, the person, never as a company. Text, link and
+                  image shares.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Platform">
+                  <strong>LinkedIn, a company page</strong>
+                </td>
+                <td data-label="Official API">
+                  Only through the Community Management API.
+                </td>
+                <td data-label="Requires">
+                  An approved application for that API, and an admin role on the
+                  page.
+                </td>
+                <td data-label="Cost">Free, if approved.</td>
+                <td data-label="Limits">
+                  Approval is the gate, not the price. Out of scope unless you
+                  admin the Python Indonesia page.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Platform"><strong>X</strong></td>
+                <td data-label="Official API">
+                  Yes, but there is no free tier any more.
+                </td>
+                <td data-label="Requires">
+                  A developer account with a payment card on file, billed
+                  pay-per-use.
+                </td>
+                <td data-label="Cost">
+                  $0.015 per post, $0.20 per post that contains a link, since 20
+                  Apr 2026. Pay-per-use launched 6 Feb 2026.
+                </td>
+                <td data-label="Limits">
+                  This is a per-call charge, which is the thing you said you do
+                  not accept. A post with a link costs more than ten posts
+                  without one.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Platform"><strong>TikTok</strong></td>
+                <td data-label="Official API">
+                  Yes, Content Posting API. Real posting needs an audit.
+                </td>
+                <td data-label="Requires">
+                  A TikTok developer app with the Content Posting API product,
+                  approval for the video.publish scope, and a passed audit.
+                </td>
+                <td data-label="Cost">Free.</td>
+                <td data-label="Limits">
+                  Until the audit passes, every post from your app is restricted
+                  to private viewing. A link-based upload also needs a verified
+                  domain; a file upload does not.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Platform"><strong>YouTube</strong></td>
+                <td data-label="Official API">Yes, videos.insert.</td>
+                <td data-label="Requires">
+                  A Google Cloud project with the YouTube Data API enabled and
+                  OAuth for the channel.
+                </td>
+                <td data-label="Cost">Free.</td>
+                <td data-label="Limits">
+                  Uploads have their own quota bucket: 100 uploads per day by
+                  default, 1 unit each, separate from the 10,000 units a day
+                  everything else shares. Resets at midnight Pacific.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Platform"><strong>WhatsApp</strong></td>
+                <td data-label="Official API">
+                  No. Not for Channels, not for groups.
+                </td>
+                <td data-label="Requires">
+                  Nothing available. The Cloud API sends to individual numbers
+                  with approved templates.
+                </td>
+                <td data-label="Cost">n/a</td>
+                <td data-label="Limits">
+                  Only unofficial providers claim channel posting, by driving
+                  WhatsApp Web. That risks the number, so the broadcast stays
+                  manual.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Instagram, in detail</h3>
+        <p>
+          The Instagram Platform overview says it plainly: you can build an app
+          that serves only an account you own or manage, and for that
+          <em>Standard Access is all your app needs</em>. Advanced Access, App
+          Review and Business Verification only come in when the app serves
+          accounts you do not own. The same page says an app serving only your
+          own accounts does not even need a login flow, just the business login
+          settings in the App Dashboard and a long-lived token, which lasts 60
+          days and can be refreshed.
+        </p>
+        <p>
+          Publishing is two calls: create a media container with an image URL or
+          a video URL, wait for it to reach FINISHED, then publish the
+          container. The media has to sit on a public server, because Meta
+          fetches it, which is why your GitHub Pages site is a natural home for
+          the images. JPEG is the only accepted image format, carousels count as
+          one post, and Reels and Stories are published through the same path
+          with a different media_type.
+        </p>
+        <p>
+          Two newer options change the setup but not the answer. Instagram API
+          with Instagram Login needs no Facebook Page. The Instagram API with
+          Unified Login is what Meta now recommends for new integrations, and it
+          wants a business portfolio. For one account that you own, the plain
+          Instagram Login path is the smaller thing to maintain.
+        </p>
+        <h3>Telegram, in detail</h3>
+        <p>
+          The Bot API sends a message to a channel by username or chat ID, so
+          posting to t.me/PythonID is one HTTP call with the bot's token. The
+          bot has to be in the group, and for a channel it has to be an
+          administrator. This is the only platform on the list where the
+          integration is an afternoon and nothing can reject it.
+        </p>
+        <h3>X, in detail</h3>
+        <p>
+          X's own API changelog is the source for the money. Pay-per-use
+          launched on 6 Feb 2026, and the April 2026 entry sets writes at $0.015
+          per post and $0.20 for a post containing a URL, with a one-time $20
+          credit when an account saves its first card and up to $50 matched on
+          the first auto-recharge. Third-party write-ups say the old free tier
+          ended with that launch and legacy Basic was deprecated in mid-2026;
+          X's changelog still mentions a voucher for recently active legacy free
+          users and free access for public utility apps, which is not a route
+          for a personal posting tool. I could not reach docs.x.com directly to
+          confirm a current free allowance, so treat "no free tier" as the
+          third-party reading and the per-post prices as X's own.
+        </p>
+        <h3>TikTok, in detail</h3>
+        <p>
+          TikTok's own get-started page states it without hedging: content
+          posted by unaudited clients is restricted to private viewing mode, and
+          the client has to pass an audit to lift that. So the API works on day
+          one and is useless until the audit, which is why TikTok belongs in a
+          later version, if at all.
+        </p>
+        <h3>LinkedIn, in detail</h3>
+        <p>
+          The Share on LinkedIn page gives the member path: add the product in
+          the developer portal and it grants w_member_social, then post to the
+          Posts API or the older ugcPosts endpoint. Company pages are the other
+          product: the Community Management API, whose overview describes
+          creating and managing company posts and points at an application for
+          access. That is a review, not a signup.
+        </p>
+        <p class="sources">
+          <a
+            href="https://developers.facebook.com/docs/instagram-platform/overview"
+            >Instagram Platform overview</a
+          >
+          <a
+            href="https://developers.facebook.com/docs/instagram-platform/content-publishing"
+            >Instagram Content Publishing</a
+          >
+          <a
+            href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login"
+            >Instagram API with Instagram Login</a
+          >
+          <a href="https://developers.facebook.com/docs/threads/overview"
+            >Threads API overview</a
+          >
+          <a href="https://developers.facebook.com/docs/threads/posts"
+            >Threads posts</a
+          >
+          <a href="https://core.telegram.org/bots/api">Telegram Bot API</a>
+          <a
+            href="https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin"
+            >Share on LinkedIn</a
+          >
+          <a
+            href="https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview"
+            >LinkedIn Community Management</a
+          >
+          <a href="https://x-preview.mintlify.app/changelog">X API changelog</a>
+          <a
+            href="https://developers.tiktok.com/doc/content-posting-api-get-started"
+            >TikTok Direct Post</a
+          >
+          <a href="https://developers.google.com/youtube/v3/docs/videos/insert"
+            >YouTube videos.insert</a
+          >
+          <a
+            href="https://developers.google.com/youtube/v3/determine_quota_cost"
+            >YouTube quota cost</a
+          >
+          <a
+            href="https://developers.facebook.com/community/threads/742260424389264/"
+            >Meta forum: posting to a WhatsApp channel</a
+          >
+        </p>
+      </section>
+      <section aria-labelledby="gate">
+        <h2 id="gate">
+          Where the approval gate sits<button
+            type="button"
+            class="permalink"
+            data-section="gate"
+            aria-label="Copy link to Where the approval gate sits"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          The gate is one message per post, and it carries the finished thing
+          rather than a description of it. What you see before anything goes
+          out:
+        </p>
+        <ul>
+          <li>
+            <strong>the image itself</strong>, at the size it will publish, so a
+            crop or a wrong logo shows up here rather than on the feed;
+          </li>
+          <li>
+            <strong>the caption</strong>, exactly as it will be sent, with the
+            character count and the hashtags in it;
+          </li>
+          <li>
+            <strong>the account and the time</strong>, in WIB, both stated, so a
+            post meant for buildclub.indo cannot quietly land somewhere else;
+          </li>
+          <li>
+            <strong>the first comment</strong>, when there is one, because links
+            belong there on Instagram rather than in the caption;
+          </li>
+          <li>
+            <strong>the platform's own constraint line</strong>: "JPEG, 1080 by
+            1350, publishes through the Instagram API" or "no API, this one is a
+            reminder".
+          </li>
+        </ul>
+        <p>
+          What you can change from that message: the caption text, the image,
+          the time, the account, or cancel it. Editing the caption in chat and
+          replying with the new text should be enough; the post keeps its
+          identity and its slot. What you cannot do is edit it after it has been
+          sent to the platform, because none of these APIs edits a published
+          post. That means the gate has to be the last step before the call, not
+          a review of something already scheduled on the platform's side.
+        </p>
+        <p>
+          An approval is per post and expires. If you approve a post for 19:30
+          and it does not go out, the approval is spent, and it does not sit
+          there authorising the same post tomorrow. This is the one place where
+          being strict costs you a little and saves you a wrong post later.
+        </p>
+      </section>
+      <section aria-labelledby="schedule">
+        <h2 id="schedule">
+          The schedule<button
+            type="button"
+            class="permalink"
+            data-section="schedule"
+            aria-label="Copy link to The schedule"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          A post moves through four states, and each one is a row you can see:
+          drafted, waiting for approval, approved and queued, then posted or
+          missed. The queue holds the exact bytes, image and caption, not a
+          reference to a file that might change underneath it.
+        </p>
+        <p>
+          Everything is stored in Asia/Jakarta and shown in WIB. Jakarta has no
+          daylight saving, so there is no twice-a-year bug on your side. The
+          platforms are a different matter: YouTube's daily upload quota resets
+          at midnight Pacific, which is 14:00 or 15:00 WIB, so a burst of
+          uploads late in the Jakarta day can hit a reset you did not expect.
+          Instagram's 100-post window is a rolling 24 hours, so it has no reset
+          to reason about at all.
+        </p>
+        <p>
+          When a slot comes due and you have not approved, nothing posts. The
+          slot becomes a reminder with the same image and caption, and the post
+          is marked missed rather than silently dropped. That is the behaviour
+          that keeps the promise of the gate: an unapproved draft cannot go out
+          because the clock ran out.
+        </p>
+        <p>
+          When you are away, the same rule holds, and the reminder waits for you
+          instead of posting. If you approve it three hours late, you get the
+          choice to publish now or move it to the next slot, and the post keeps
+          the history of that decision so the calendar is not a lie about when
+          things went out.
+        </p>
+      </section>
+      <section aria-labelledby="manual">
+        <h2 id="manual">
+          The manual path<button
+            type="button"
+            class="permalink"
+            data-section="manual"
+            aria-label="Copy link to The manual path"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          This is what makes a platform with no API a first-class citizen rather
+          than an exception. At the scheduled minute you get one message that
+          contains everything needed to post without opening anything else:
+        </p>
+        <ul>
+          <li>
+            the platform and account, as a line of text: "WhatsApp broadcast,
+            s.id/BCINDO";
+          </li>
+          <li>
+            the caption in a block you can copy with one tap, already formatted
+            for that platform;
+          </li>
+          <li>
+            the image as a file attached to the message, at the right size for
+            that platform;
+          </li>
+          <li>
+            a one line checklist, for example "three feed posts and the Story,
+            screenshot each one";
+          </li>
+          <li>
+            a "done" reply that marks it posted, and a nudge an hour later if
+            you have not replied.
+          </li>
+        </ul>
+        <p>
+          The reminder is the same object as an auto-post, one field different:
+          instead of an API call at the due time, the due time sends you the
+          package. That means one queue, one approval gate, and one history,
+          whether or not the platform has an API. It also means a post can start
+          life as an auto-post and fall back to a reminder if the token expired
+          or the platform refused the call, which is the failure mode that
+          actually happens.
+        </p>
+      </section>
+      <section aria-labelledby="runs">
+        <h2 id="runs">
+          Where it runs and what it costs<button
+            type="button"
+            class="permalink"
+            data-section="runs"
+            aria-label="Copy link to Where it runs and what it costs"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          The software side can be free, and the cost question is really about
+          what you already pay for and what you are willing to babysit. Every
+          API on the page is free at the point of use except X, and that one is
+          a per-post charge, so it is a limit to name rather than a line item to
+          budget.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Where</th>
+                <th>What it costs</th>
+                <th>What you take on</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Where">
+                  <strong>The Biznet NEO server</strong> you already run the
+                  naung backend on
+                </td>
+                <td data-label="Cost">Nothing new.</td>
+                <td data-label="Take on">
+                  A process that must stay up, a restart policy, and logs you
+                  will actually read. If that box already has uptime you trust,
+                  this is the cheapest correct answer.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Where">
+                  <strong>GitHub Actions</strong> on a public repo
+                </td>
+                <td data-label="Cost">
+                  Free: standard runners on public repositories are free.
+                </td>
+                <td data-label="Take on">
+                  Cron is best effort and can start late, so a 19:30 post can go
+                  out at 19:41. Scheduled workflows also get disabled in quiet
+                  repositories. Fine for a reminder, weaker for a deadline.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Where">
+                  <strong>A small free VM</strong> from a cloud free tier
+                </td>
+                <td data-label="Cost">
+                  Free, with a card on file at some hosts.
+                </td>
+                <td data-label="Take on">
+                  Another machine to patch, plus the free tiers that reclaim
+                  idle instances. I would not add a third box for this.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The other cost is setup time, and it is not shared: each platform
+          wants its own developer app, its own token and its own refresh.
+          Instagram is the one that pays for itself. Every additional platform
+          adds a token that expires and a way to fail quietly.
+        </p>
+      </section>
+      <section aria-labelledby="first">
+        <h2 id="first">
+          The smallest useful first version<button
+            type="button"
+            class="permalink"
+            data-section="first"
+            aria-label="Copy link to The smallest useful first version"
+          >
+            #
+          </button>
+        </h2>
+        <p><strong>In the first version:</strong></p>
+        <ul>
+          <li>
+            one account, @buildclub.indo on Instagram, with the Meta app in
+            Standard Access and a stored long-lived token;
+          </li>
+          <li>
+            a queue of drafts, each with its image, caption, account and time,
+            all in WIB;
+          </li>
+          <li>
+            the approval message with the image, the caption, the time and three
+            replies: approve, edit, skip;
+          </li>
+          <li>
+            publishing through the Instagram API at the approved minute, and a
+            reminder when the minute passes without an approval;
+          </li>
+          <li>
+            a record of what went out, with the platform's own post ID, so the
+            history can be checked against the account;
+          </li>
+          <li>
+            a reminder-only path that works for the WhatsApp broadcast and for
+            any platform not yet connected.
+          </li>
+        </ul>
+        <p><strong>What waits:</strong></p>
+        <ul>
+          <li>
+            Telegram, which is cheap to add once the queue exists, and is the
+            natural second channel;
+          </li>
+          <li>
+            LinkedIn member posting, when you actually want to post there;
+          </li>
+          <li>
+            YouTube, which is a different shape of content and needs its own
+            upload handling;
+          </li>
+          <li>TikTok, which cannot be useful before the audit passes;</li>
+          <li>X, which costs money per post and can stay a reminder;</li>
+          <li>
+            analytics, comment replies and anything that reads back from the
+            platforms, since each one is another permission and another token.
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="unverified">
+        <h2 id="unverified">
+          What I could not verify<button
+            type="button"
+            class="permalink"
+            data-section="unverified"
+            aria-label="Copy link to What I could not verify"
+          >
+            #
+          </button>
+        </h2>
+        <ul>
+          <li>
+            <strong>Nothing was created or posted.</strong> No Meta app, no
+            TikTok app, no token, no publish call. Every platform claim is read
+            from documentation, not from a test.
+          </li>
+          <li>
+            <strong
+              >Whether @buildclub.indo is a Business or Creator account</strong
+            >, and whether it is already linked to a Facebook Page or a business
+            portfolio. This decides which of Instagram's three setups you take.
+          </li>
+          <li>
+            <strong>Who else administers it.</strong> If another organiser holds
+            admin, the token arrangement and the approval gate need their
+            agreement, not just yours.
+          </li>
+          <li>
+            <strong
+              >Whether you are an admin of the PythonID Telegram group</strong
+            >, and whether announcements go to that group or to a channel.
+          </li>
+          <li>
+            <strong>Your X handle and how often you post there.</strong> I did
+            not find it in what you have shared with me, and it changes whether
+            X is worth a reminder at all.
+          </li>
+          <li>
+            <strong>X's current free allowance.</strong> docs.x.com refused my
+            fetch, so the per-post prices come from X's changelog and the "no
+            free tier" claim from third-party write-ups. If a free allowance
+            still exists for low volume, that would make X a reminder plus an
+            occasional API post.
+          </li>
+          <li>
+            <strong>Instagram's review position for a second account.</strong> I
+            read the own-accounts rule as covering accounts you manage, which
+            would include the club's, but I did not find an explicit statement
+            about an account owned by a community rather than by you.
+          </li>
+        </ul>
+      </section>
+      <p>
+        Eight decisions below. Pick one option per item, or leave it blank, and
+        add notes where you want. The page keeps your choices in this browser
+        only and sends nothing; copy the review and paste it into chat.
+      </p>
+      <div id="review-form">
+        <section
+          class="card"
+          aria-labelledby="accounts-choice"
+          data-card="accounts-choice"
+          data-title="Which accounts in the first version"
+        >
+          <h2 id="accounts-choice">
+            1. Which accounts in the first version<button
+              type="button"
+              class="permalink"
+              data-section="accounts-choice"
+              aria-label="Copy link to Which accounts in the first version"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="accounts-choice"
+                value="A"
+                data-label="Instagram only"
+              /><span
+                ><strong>A. Instagram only</strong
+                ><span class="option-desc"
+                  >@buildclub.indo, through the API, plus reminders for the
+                  WhatsApp broadcast. One token to keep alive.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="accounts-choice"
+                value="B"
+                data-label="Instagram and Telegram"
+              /><span
+                ><strong>B. Instagram and Telegram</strong
+                ><span class="option-desc"
+                  >Adds the PythonID group, which needs a bot and no review. Two
+                  tokens, both free.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="accounts-choice"
+                value="C"
+                data-label="Instagram, Telegram and LinkedIn"
+              /><span
+                ><strong
+                  >C. Instagram, Telegram and your LinkedIn profile</strong
+                ><span class="option-desc"
+                  >Adds member posting. Fine if you want to post there more than
+                  you do now; otherwise it is a token for nothing.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="accounts-choice"
+                value="D"
+                data-label="Everything with an API"
+              /><span
+                ><strong>D. Everything with a working API</strong
+                ><span class="option-desc"
+                  >Instagram, Telegram, LinkedIn and YouTube. YouTube brings a
+                  quota and a different kind of content to the same queue.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="accounts-choice"
+                value="E"
+                data-label="Reminders only"
+              /><span
+                ><strong>E. Reminders only, no APIs</strong
+                ><span class="option-desc"
+                  >The queue, the gate and the reminder for every account, with
+                  nothing posting by itself. The smallest thing that is still
+                  useful.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-accounts-choice">Note</label>
+          <textarea id="note-accounts-choice" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="gate-choice"
+          data-card="gate-choice"
+          data-title="What the approval shows"
+        >
+          <h2 id="gate-choice">
+            2. What the approval shows<button
+              type="button"
+              class="permalink"
+              data-section="gate-choice"
+              aria-label="Copy link to What the approval shows"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="gate-choice"
+                value="A"
+                data-label="One message per post"
+              /><span
+                ><strong>A. One message per post</strong
+                ><span class="option-desc"
+                  >Image, caption, account, time, and three replies: approve,
+                  edit, skip. The default, and the closest to how you already
+                  approve things in chat.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="gate-choice"
+                value="B"
+                data-label="One page per week"
+              /><span
+                ><strong>B. One review page per week</strong
+                ><span class="option-desc"
+                  >A Kaji style page listing the week's posts with every image
+                  and caption, approved in one go. Fewer messages, but the
+                  images are smaller and the batch is approved blind to how the
+                  week changes.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="gate-choice"
+                value="C"
+                data-label="Text in chat, image as a file"
+              /><span
+                ><strong>C. Caption in chat, image as a file</strong
+                ><span class="option-desc"
+                  >Quick to read, but you have to open the file to see the crop,
+                  so the commonest mistake, a bad crop, gets through.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-gate-choice">Note</label>
+          <textarea id="note-gate-choice" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="unapproved"
+          data-card="unapproved"
+          data-title="An unapproved draft"
+        >
+          <h2 id="unapproved">
+            3. What happens to a draft you never approve<button
+              type="button"
+              class="permalink"
+              data-section="unapproved"
+              aria-label="Copy link to What happens to a draft you never approve"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="unapproved"
+                value="A"
+                data-label="Expires into a reminder"
+              /><span
+                ><strong>A. It expires into a reminder</strong
+                ><span class="option-desc"
+                  >At the due time, nothing posts; you get the reminder and the
+                  post is marked missed. Nothing can go out that you did not
+                  approve.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="unapproved"
+                value="B"
+                data-label="Waits for a late approval"
+              /><span
+                ><strong>B. It waits and posts late when you approve</strong
+                ><span class="option-desc"
+                  >The post keeps its place and goes out whenever you approve,
+                  with the time recorded as late. Simpler for you, riskier for
+                  anything time-bound.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="unapproved"
+                value="C"
+                data-label="Stays pending"
+              /><span
+                ><strong>C. It stays pending in a list</strong
+                ><span class="option-desc"
+                  >No message, no reminder, just a growing list of unapproved
+                  drafts you have to remember to open.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-unapproved">Note</label>
+          <textarea id="note-unapproved" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="timing"
+          data-card="timing"
+          data-title="Timing and being away"
+        >
+          <h2 id="timing">
+            4. Timing, and what happens when you are away<button
+              type="button"
+              class="permalink"
+              data-section="timing"
+              aria-label="Copy link to Timing, and what happens when you are away"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="timing"
+                value="A"
+                data-label="Fixed windows, never without you"
+              /><span
+                ><strong>A. Fixed posting windows, never without you</strong
+                ><span class="option-desc"
+                  >One or two set times a day in WIB, and every post waits for
+                  your approval in that window. If you are away, it becomes a
+                  reminder.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="timing"
+                value="B"
+                data-label="Per-post time, never without you"
+              /><span
+                ><strong>B. Any time you set per post, never without you</strong
+                ><span class="option-desc"
+                  >The same rule as A without the windows. More flexible, and it
+                  leaves the decision of a good posting time to you each
+                  time.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="timing"
+                value="C"
+                data-label="Pre-approve a batch"
+              /><span
+                ><strong
+                  >C. Pre-approve a batch, then it posts while you are
+                  away</strong
+                ><span class="option-desc"
+                  >You approve a week's posts in one sitting and they go out on
+                  time without you. The gate moves earlier; a change of plans
+                  after approval needs a cancel, not an edit.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="timing"
+                value="D"
+                data-label="No schedule"
+              /><span
+                ><strong>D. No schedule: approve and it posts now</strong
+                ><span class="option-desc"
+                  >Kenong becomes a publishing button rather than a calendar.
+                  Least to build, and it does not solve the BlockX kind of
+                  day.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-timing">Note</label>
+          <textarea id="note-timing" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="x-choice"
+          data-card="x-choice"
+          data-title="X and per-post costs"
+        >
+          <h2 id="x-choice">
+            5. X, and anything that charges per post<button
+              type="button"
+              class="permalink"
+              data-section="x-choice"
+              aria-label="Copy link to X, and anything that charges per post"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="x-choice"
+                value="A"
+                data-label="Reminder only, never billed"
+              /><span
+                ><strong>A. Reminder only, never billed</strong
+                ><span class="option-desc"
+                  >X gets the same reminder as WhatsApp: caption, image, done
+                  reply. No card, no per-post charge, nothing to monitor.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="x-choice"
+                value="B"
+                data-label="Allowed with a stated limit"
+              /><span
+                ><strong>B. Allowed, with a stated limit</strong
+                ><span class="option-desc"
+                  >Kenong may post to X and reports each post's cost: $0.015, or
+                  $0.20 if it contains a link. That is a per-call charge, so
+                  this needs a cap you set and a warning before the first
+                  one.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="x-choice"
+                value="C"
+                data-label="Leave X out"
+              /><span
+                ><strong>C. Leave X out entirely</strong
+                ><span class="option-desc"
+                  >No reminders, no drafts. X is not part of the workflow at
+                  all.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-x-choice">Note</label>
+          <textarea id="note-x-choice" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="runs-choice"
+          data-card="runs-choice"
+          data-title="Where it runs"
+        >
+          <h2 id="runs-choice">
+            6. Where it runs<button
+              type="button"
+              class="permalink"
+              data-section="runs-choice"
+              aria-label="Copy link to Where it runs"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="runs-choice"
+                value="A"
+                data-label="The Biznet NEO server"
+              /><span
+                ><strong>A. The Biznet NEO server you already run</strong
+                ><span class="option-desc"
+                  >No new cost, no new machine, and a real clock. You take on
+                  keeping one more process alive and reading its logs.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="runs-choice"
+                value="B"
+                data-label="GitHub Actions"
+              /><span
+                ><strong>B. GitHub Actions on a public repo</strong
+                ><span class="option-desc"
+                  >Free and nothing to keep alive, but cron can start minutes
+                  late and scheduled workflows go quiet in inactive
+                  repositories.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="runs-choice"
+                value="C"
+                data-label="A new free VM"
+              /><span
+                ><strong>C. A new small VM on a free tier</strong
+                ><span class="option-desc"
+                  >Isolated from everything else you run, and a third box to
+                  patch. Some free tiers want a card and reclaim idle
+                  instances.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-runs-choice">Note</label>
+          <textarea id="note-runs-choice" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="build-choice"
+          data-card="build-choice"
+          data-title="Build or buy"
+        >
+          <h2 id="build-choice">
+            7. Build it, buy it, or neither<button
+              type="button"
+              class="permalink"
+              data-section="build-choice"
+              aria-label="Copy link to Build it, buy it, or neither"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="build-choice"
+                value="A"
+                data-label="Build Kenong"
+              /><span
+                ><strong>A. Build Kenong</strong
+                ><span class="option-desc"
+                  >The queue, the gate and the reminder are yours, which is the
+                  point: it approves in chat the way you already work, and it
+                  falls back to a reminder where no API exists.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="build-choice"
+                value="B"
+                data-label="Buffer free plan"
+              /><span
+                ><strong>B. Buffer's free plan</strong
+                ><span class="option-desc"
+                  >Three channels, ten scheduled posts per channel, refilled
+                  when you use them. Working today, no code, but the approval
+                  gate lives in their app and a fourth channel is a paid
+                  plan.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="build-choice"
+                value="C"
+                data-label="Self-host Postiz"
+              /><span
+                ><strong>C. Self-host Postiz</strong
+                ><span class="option-desc"
+                  >Open source under AGPL, a full scheduler with more platforms
+                  than you need, on a server you run. You keep the uptime and
+                  the upgrades, and the gate is their interface, not chat.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="build-choice"
+                value="D"
+                data-label="Reminders only, no project"
+              /><span
+                ><strong>D. Reminders only, no project yet</strong
+                ><span class="option-desc"
+                  >Scheduled reminders with the caption and the image, and you
+                  post by hand. No repo, no tokens, nothing to maintain.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-build-choice">Note</label>
+          <textarea id="note-build-choice" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="first-choice"
+          data-card="first-choice"
+          data-title="What the first version includes"
+        >
+          <h2 id="first-choice">
+            8. What the first version includes<button
+              type="button"
+              class="permalink"
+              data-section="first-choice"
+              aria-label="Copy link to What the first version includes"
+            >
+              #
+            </button>
+          </h2>
+          <fieldset class="options">
+            <legend>Choose one</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="first-choice"
+                value="A"
+                data-label="Instagram plus reminders"
+              /><span
+                ><strong>A. Instagram plus reminders</strong
+                ><span class="option-desc"
+                  >The version described above: one account through the API,
+                  everything else a reminder, a record of what went out.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="first-choice"
+                value="B"
+                data-label="Instagram and Telegram"
+              /><span
+                ><strong>B. Instagram and Telegram together</strong
+                ><span class="option-desc"
+                  >Both APIs from the start, since Telegram costs an afternoon.
+                  Two tokens to keep alive instead of one.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="first-choice"
+                value="C"
+                data-label="The queue alone"
+              /><span
+                ><strong>C. The queue and the gate, no publishing</strong
+                ><span class="option-desc"
+                  >Build the drafts, the approvals and the reminders first, then
+                  connect Instagram once the rhythm works. Slower to first post,
+                  less to throw away if the gate is wrong.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-first-choice">Note</label>
+          <textarea id="note-first-choice" data-note></textarea>
+        </section>
+      </div>
+      <section aria-labelledby="your-review">
+        <h2 id="your-review">
+          Your review<button
+            type="button"
+            class="permalink"
+            data-section="your-review"
+            aria-label="Copy link to Your review"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Copy this and paste it into chat, the same way as the other review
+          pages.
+        </p>
+        <div class="review-actions">
+          <button type="button" id="copy-review">Copy my review</button>
+          <span id="copy-status" class="muted" role="status"></span>
+        </div>
+        <label class="note-label" for="review-text">Your review text</label>
+        <textarea id="review-text" readonly></textarea>
+      </section>
+      <footer>
+        <a href="../">Kaji</a> &middot; Platform pages read 12 Dec 2026. Dated
+        snapshots, not quotes. No app created, nothing published, nothing paid
+        for.
+      </footer>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      "use strict";
+      const key = "kaji.kenong.v1";
+      const cards = [...document.querySelectorAll("[data-card]")];
+      const output = document.getElementById("review-text");
+      const status = document.getElementById("copy-status");
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(key) || "{}") || {};
+      } catch {}
+      for (const card of cards) {
+        const note = card.querySelector("[data-note]");
+        if (!note) continue;
+        const state = saved[card.dataset.card] || {};
+        const radio = [...card.querySelectorAll("input")].find(
+          (x) => x.value === state.choice,
+        );
+        if (radio) radio.checked = true;
+        if (typeof state.note === "string") note.value = state.note;
+      }
+      function refresh() {
+        const data = {};
+        const lines = [
+          "Kaji review: Kenong, a posting queue with an approval gate",
+        ];
+        for (const card of cards) {
+          const note = card.querySelector("[data-note]");
+          if (!note) continue;
+          const radio = card.querySelector("input:checked");
+          const comment = note.value.trim();
+          data[card.dataset.card] = {
+            choice: radio?.value || "",
+            note: note.value,
+          };
+          if (radio)
+            lines.push(
+              `${card.dataset.title}: ${radio.value}. ${radio.dataset.label}`,
+            );
+          if (comment) lines.push(`${card.dataset.title} note: ${comment}`);
+        }
+        output.value = lines.length > 1 ? lines.join("\n") : "";
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {}
+      }
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      document.getElementById("review-form").addEventListener("input", () => {
+        refresh();
+        status.textContent = "";
+      });
+      document
+        .getElementById("copy-review")
+        .addEventListener("click", async () => {
+          refresh();
+          if (!output.value) {
+            status.textContent = "Pick an option or add a note first.";
+            return;
+          }
+          if (await copy(output.value)) {
+            status.textContent = "Copied. Paste it into your chat.";
+            return;
+          }
+          output.focus();
+          output.select();
+          status.textContent = "Text selected. Copy it from the text box.";
+        });
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const url = new URL(location.href);
+        url.hash = button.dataset.section;
+        history.replaceState(null, "", url);
+        const copied = await copy(url.href);
+        button.textContent = copied ? "Copied" : "#";
+        if (copied)
+          setTimeout(() => {
+            button.textContent = "#";
+          }, 1400);
+      });
+      refresh();
+    </script>
+  </body>
+</html>
