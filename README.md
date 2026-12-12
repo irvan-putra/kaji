@@ -20,6 +20,18 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Kenong: a posting queue with an approval gate](https://vanipy.com/kaji/kenong/) -
+  a design for managing the accounts Irvan actually runs, @buildclub.indo on Instagram, the Build
+  Club Indonesia WhatsApp broadcast, PythonID on Telegram, his own X and LinkedIn, with an approval
+  gate before anything goes out and either auto-posting or a reminder to post by hand. What each
+  platform's own developer documentation allows a personal project to do, read on 12 Dec 2026:
+  Instagram publishes for real on Standard Access with no app review and no paid tier, 100 posts per
+  rolling 24 hours; Telegram and LinkedIn member posting are free; YouTube uploads get their own
+  bucket of 100 a day; TikTok keeps every post private until its audit passes; X charges $0.015 per
+  post and $0.20 with a link; WhatsApp has no official way to post to a Channel or a group. Eight
+  decisions, from which accounts come first to where it runs and what the first version leaves out.
+  [Source note](docs/kenong.md).
+
 - [Pointing at things: a reference beats a description](https://vanipy.com/kaji/pointing-at-things/) -
   why sending the thing itself works better than describing it: a reference is the thing with a name
   that other views resolve, a description is a copy with interpretation baked in. Built on Ink &
