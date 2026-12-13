@@ -31,8 +31,9 @@ _Generated illustration for the public research index, not a research record._
   nothing hidden and no order forced. Every arrangement keeps the stage ids, so no lesson is
   rewritten and no progress is lost, and each one's cost is stated per learner and per file.
   Recommendation C, fallback A, and the page says where the judgment stops: no learner has
-  tried any of them. The review box copies the ruling as text. Nothing in sanggup changed for
-  it. [Source note](docs/sanggup-grid.md).
+  tried any of them. The review box copies the ruling as text. He took A on 13 December, with
+  the 3D printing stage moved into the 3D path, and it was built at `e06b292`.
+  [Source note](docs/sanggup-grid.md).
 
 - [Dust3D and Blender: what a "lazy 3D artist" video actually says](https://vanipy.com/kaji/dust3d-and-blender/) -
   an 8:22 InspirationTuts video about Dust3D, a free MIT low-poly modelling tool, taken apart for
