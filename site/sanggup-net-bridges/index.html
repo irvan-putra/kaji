@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lessons that would join the 15 islands</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        font:
+          600 clamp(28px, 4.5vw, 46px)/1.15 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+
+      h3 {
+        font:
+          500 21px/1.3 Georgia,
+          serif;
+        margin: 0 0 6px;
+      }
+
+      p {
+        max-width: 950px;
+      }
+
+      .meta {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #597269;
+      }
+
+      code {
+        font-size: 0.9em;
+      }
+
+      .note {
+        background: #fff7dd;
+        border: 1px solid #e6d28a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 22px 0;
+        max-width: 950px;
+      }
+
+      .arrangement {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin: 0 0 22px;
+      }
+
+      dl {
+        margin: 0 0 14px;
+      }
+
+      dt {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #597269;
+        margin-top: 12px;
+      }
+
+      dd {
+        margin: 2px 0 0;
+      }
+
+      figure {
+        margin: 0 0 18px;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        max-width: 326px;
+        border: 1px solid #d9dfda;
+        border-radius: 8px;
+      }
+
+      figcaption {
+        max-width: 326px;
+        margin-top: 6px;
+        font-size: 13px;
+        color: #597269;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        background: #fffdf8;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid #d9dfda;
+      }
+
+      th {
+        background: #dfece6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .tscroll {
+        overflow-x: auto;
+        margin: 0 0 6px;
+      }
+
+      .compare {
+        min-width: 640px;
+      }
+
+      .choices {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0 10px;
+      }
+
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .choice input {
+        margin-top: 5px;
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+
+      .detail {
+        font-size: 14px;
+        color: #597269;
+      }
+
+      .tag {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: #156c60;
+        color: #fffdf8;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+
+      .notelabel {
+        display: block;
+        font-size: 13px;
+        color: #597269;
+        margin: 12px 0 4px;
+      }
+
+      textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        padding: 8px 10px;
+        border: 1px solid #bbc8c0;
+        border-radius: 8px;
+        background: #fff;
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        padding: 10px 16px;
+        border: 1px solid #156c60;
+        border-radius: 8px;
+        background: #156c60;
+        color: #fffdf8;
+        cursor: pointer;
+      }
+
+      #result {
+        min-height: 12rem;
+        font-size: 14px;
+      }
+
+      .muted {
+        color: #597269;
+        font-size: 14px;
+      }
+
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+
+      h2 .permalink,
+      h3 .permalink {
+        margin-left: 0.5rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible,
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+
+      @media (max-width: 700px) {
+        main {
+          padding: 30px 16px 80px;
+        }
+
+        .arrangement {
+          padding: 16px;
+        }
+
+        .compare {
+          min-width: 0;
+          table-layout: auto;
+          background: transparent;
+        }
+
+        .compare thead {
+          display: none;
+        }
+
+        .compare tbody,
+        .compare tr {
+          display: block;
+        }
+
+        .compare tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          margin: 0 0 12px;
+          padding: 8px 12px;
+        }
+
+        .compare td {
+          display: block;
+          width: auto;
+          white-space: normal;
+          border: 0;
+          padding: 5px 0;
+        }
+
+        .compare td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #597269;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">Kaji</a> / lessons that would join the 15 islands
+      </nav>
+      <h1>Lessons that would join the 15 islands</h1>
+      <p class="meta">
+        Review for Sanggup &middot; 13 December 2026 &middot; read on a phone
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>The short answer.</strong> The 15 paths outside the net share
+          no step with anyone, and that is not a drawing problem: nothing in
+          them is currently the same act as anything else. Reading all 305
+          stages again with the one test, would a single tick serve both,
+          <strong
+            >five joints would join 9 of the 15 without adding a single
+            stage</strong
+          >. The largest is one the curriculum already teaches nine times and
+          never says so: check the generated draft before you use it. That one
+          joins five islands at once. Three more need your call because the act
+          is close but not identical, and
+          <strong>three paths should stay islands</strong>: Home, Driving and
+          Self care.
+        </p>
+      </div>
+
+      <h2 id="test">
+        What counts as a joint
+        <button type="button" class="permalink" data-section="test">#</button>
+      </h2>
+
+      <p>
+        One tick has to serve both paths honestly. That means the practice is
+        the same exercise, so doing it once leaves both stages done, the way one
+        pass at the Thomas-Kilmann worksheet serves Decisions, Career and
+        Network. It does <em>not</em> mean the same kind of act in two places. A
+        supervised swimming lesson and a supervised driving lesson are the same
+        kind of act and different competencies, so one tick cannot serve both,
+        and Driving does not join Swimming. That test is what keeps this list
+        short.
+      </p>
+
+      <h2 id="build">
+        The five I would build
+        <button type="button" class="permalink" data-section="build">#</button>
+      </h2>
+
+      <h3 id="j1">
+        J1. Check the generated draft before you use it
+        <button type="button" class="permalink" data-section="j1">#</button>
+      </h3>
+
+      <p>
+        <strong>The act.</strong> Read an artifact you did not write, name the
+        specific claim or step that is wrong, say what you would check it
+        against, and correct it.
+      </p>
+
+      <div class="tscroll">
+        <table class="rules">
+          <thead>
+            <tr>
+              <th>Path</th>
+              <th>Stage</th>
+              <th>What the draft is</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Path">Cooking</td>
+              <td data-label="Stage">c6, 6 of 7</td>
+              <td data-label="Draft">
+                An AI recipe: 500 g of rice in 200 ml of water
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">Teaching</td>
+              <td data-label="Stage">tm6, 6 of 7</td>
+              <td data-label="Draft">An AI quiz with the wrong answer key</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Writing</td>
+              <td data-label="Stage">w6, 10 of 14</td>
+              <td data-label="Draft">
+                An AI paragraph with two invented facts
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">Branding</td>
+              <td data-label="Stage">mk10, 18 of 23</td>
+              <td data-label="Draft">
+                An AI marketing post with unsupportable claims
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">Speaking</td>
+              <td data-label="Stage">pr6, 11 of 12</td>
+              <td data-label="Draft">
+                An AI slide citing a study that may not exist
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">Career</td>
+              <td data-label="Stage">ca7, 18 of 32</td>
+              <td data-label="Draft">
+                An AI-rewritten r&eacute;sum&eacute; bullet
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">Surveying</td>
+              <td data-label="Stage">sv6, 5 of 9</td>
+              <td data-label="Draft">
+                An AI summary that misreads five answers
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">3D modelling</td>
+              <td data-label="Stage">dm7, 9 of 9</td>
+              <td data-label="Draft">A generated mesh with the wrong scale</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Math</td>
+              <td data-label="Stage">a7, 6 of 7</td>
+              <td data-label="Draft">
+                A solver's worked answer with a wrong step
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Why one tick serves both.</strong> Every one of the nine sets
+        the same exercise: find the specific thing that is wrong, name what you
+        would compare it against, fix it. Only the artifact changes. A learner
+        who has done it on a recipe has done it.
+      </p>
+
+      <p>
+        <strong>What it costs.</strong> No new stages, so no path count moves
+        and no milestone moves. Distinct steps fall from 292 to 284.
+      </p>
+
+      <p>
+        <strong>Why I would split it in two.</strong> Nine members is the widest
+        joint in the app, and ticking it in Cooking would open the next stage in
+        eight other paths at once. That is a lot of unlocking from one act, and
+        two of the nine are a different object: a mesh and an algebra solution
+        are checked by measurement and by algebra, not by finding a false claim.
+        So:
+      </p>
+
+      <ul class="sources">
+        <li>
+          <strong>J1a, check the claims</strong>: c6, tm6, w6, mk10, pr6, ca7,
+          sv6. Seven members, five of them already in the net.
+        </li>
+        <li>
+          <strong>J1b, check the model or the solution</strong>: dm7, a7. Two
+          members, and it is the joint that brings 3D and Math in.
+        </li>
+      </ul>
+
+      <h3 id="j2">
+        J2. Space your practice
+        <button type="button" class="permalink" data-section="j2">#</button>
+      </h3>
+
+      <p>
+        <strong>The act.</strong> Pick a small set of items, test yourself on
+        them today, then plan the same reviews for tomorrow, in three days and
+        in a week. Focus <code>h8</code> (11 of 15) makes five flashcards and
+        plans those reviews. Languages <code>l_2</code> (2 of 6) picks ten words
+        and tests them on exactly that schedule. Same exercise, same intervals,
+        and one tick serves both. <strong>Joins Languages.</strong> No new
+        stages; one distinct step fewer.
+      </p>
+
+      <h3 id="j3">
+        J3. Get it reviewed by one person, then revise
+        <button type="button" class="permalink" data-section="j3">#</button>
+      </h3>
+
+      <p>
+        <strong>The act.</strong> Hand one specific piece of your work to one
+        real person, ask for specific comments, change one thing, do it again.
+        Writing <code>w7</code> and Speaking <code>sp6</code> are already one
+        step. This adds Coding <code>cd8</code> (8 of 33, ask a person who codes
+        to review that specific piece) and Music <code>u_6</code> (5 of 6, play
+        for a person, note two specific comments, fix one, play again).
+        <strong>Joins Coding and Music</strong>, which is the biggest island in
+        the app. No new stages; two distinct steps fewer.
+      </p>
+
+      <h3 id="j4">
+        J4. Review the session and name the turning point
+        <button type="button" class="permalink" data-section="j4">#</button>
+      </h3>
+
+      <p>
+        <strong>The act.</strong> After a period of work, write what happened,
+        find the moment it turned, and name one change. Decisions
+        <code>p4</code> and Projects <code>j4</code> are already one step. This
+        adds Chess <code>x_5</code> (6 of 6, play three games and write the move
+        where each turned). <strong>Joins Chess.</strong> No new stages; one
+        distinct step fewer.
+      </p>
+
+      <h3 id="j5">
+        J5. Write the steps down for a beginner
+        <button type="button" class="permalink" data-section="j5">#</button>
+      </h3>
+
+      <p>
+        <strong>The act.</strong> Do the thing slowly and write the steps so
+        someone else can follow them without you. Projects <code>bu3</code> and
+        Network <code>cb5</code> are already one step. This adds Teaching
+        <code>tm1</code> (1 of 7, do it once slowly and write every step and
+        assumption a beginner would miss). <strong>Joins Teaching.</strong> No
+        new stages; one distinct step fewer. Teaching is also in J1a, but this
+        is the more honest match for its first stage, so build both and let
+        Teaching hold two joints.
+      </p>
+
+      <h2 id="call">
+        Three that need your call
+        <button type="button" class="permalink" data-section="call">#</button>
+      </h2>
+
+      <p>
+        In each of these the act is close, and I would not merge them without
+        you saying so, because the object differs enough that a learner might
+        reasonably expect two ticks.
+      </p>
+
+      <div class="tscroll">
+        <table class="rules">
+          <thead>
+            <tr>
+              <th>Joint</th>
+              <th>What lines up</th>
+              <th>What does not</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Joint">J6. Money b2 with Projects bs2</td>
+              <td data-label="Lines up">
+                Both lay out one month of money in and money out and find the
+                tight spot
+              </td>
+              <td data-label="Not">
+                One is a household budget with a saving bucket, the other a
+                business cash flow. Joins Money to the net.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Joint">J7. Chess x4 with Security sec1</td>
+              <td data-label="Lines up">
+                Both name what the other side can do to you before you act
+              </td>
+              <td data-label="Not">
+                Chess makes it a per-move habit, Security a written threat list
+                with the layers you already have. Joins Security.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Joint">J8. Speaking pr5 with Negotiation ng6</td>
+              <td data-label="Lines up">
+                Both rehearse the real thing against the hardest pushback before
+                it happens
+              </td>
+              <td data-label="Not">
+                One rehearses a talk and prepares for questions, the other
+                role-plays a counterpart. Joins Negotiation.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="islands">
+        The three that should stay islands
+        <button type="button" class="permalink" data-section="islands">
+          #
+        </button>
+      </h2>
+
+      <ul class="sources">
+        <li>
+          <strong>Home.</strong> Tidy, mend, repair, keep plants alive. The
+          nearest thing anywhere else is 3D's "model and fit a real replacement
+          part", and the act is different: Home decides whether to fix or call
+          someone, 3D measures and models the part. Merging them would tick a
+          repair for modelling and a model for a repair.
+        </li>
+        <li>
+          <strong>Driving.</strong> The licence path, the signs, the supervised
+          lesson. The one tempting bridge is Swimming's supervised lesson, and
+          it fails the test: one tick cannot serve a swim lesson and a driving
+          lesson, because they are different competencies. A driving path that
+          shares a tick with swimming would be telling a learner they can drive
+          because they can swim.
+        </li>
+        <li>
+          <strong>Self care.</strong> Sleep, movement, breathing, asking for
+          help. Every candidate I tried reduced to "keep a short log of a
+          habit", which is a technique rather than the same act, and merging on
+          a technique would tick a sleep log for a spending log. If a bridge
+          ever appears here it should be a new stage written for both, not a
+          merge of two that were not written for it.
+        </li>
+      </ul>
+
+      <h2 id="costs">
+        What it costs, all together
+        <button type="button" class="permalink" data-section="costs">#</button>
+      </h2>
+
+      <div class="tscroll">
+        <table class="rules">
+          <thead>
+            <tr>
+              <th>Built</th>
+              <th>Islands joined</th>
+              <th>Distinct steps</th>
+              <th>Widest unlock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Built">Nothing more</td>
+              <td data-label="Islands">0 of 15</td>
+              <td data-label="Steps">292</td>
+              <td data-label="Widest">3 paths, the conflict modes</td>
+            </tr>
+            <tr>
+              <td data-label="Built">J1a and J1b</td>
+              <td data-label="Islands">
+                Cooking, Teaching, Surveying, 3D, Math
+              </td>
+              <td data-label="Steps">284</td>
+              <td data-label="Widest">7 paths, the claims</td>
+            </tr>
+            <tr>
+              <td data-label="Built">J1a, J1b, J2 to J5</td>
+              <td data-label="Islands">9 of 15</td>
+              <td data-label="Steps">279</td>
+              <td data-label="Widest">7 paths, the claims</td>
+            </tr>
+            <tr>
+              <td data-label="Built">All eight, with J6 to J8</td>
+              <td data-label="Islands">12 of 15</td>
+              <td data-label="Steps">276</td>
+              <td data-label="Widest">7 paths, the claims</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        No stage is added, moved or renamed in any of these, so no path's count
+        changes and no milestone moves. What changes is the distinct-step number
+        and the gating: a joint unlocks the next stage in every path that shares
+        it, which is why the widest joint is the one to be careful about.
+      </p>
+
+      <h2 id="pick">
+        My pick
+        <button type="button" class="permalink" data-section="pick">#</button>
+      </h2>
+
+      <p>
+        J1a, J1b, J2, J3, J4 and J5. Six joints, nine islands joined, no joint
+        wider than seven paths, and every one of them is the same exercise
+        rather than the same kind of act. That leaves Home, Driving and Self
+        care as islands on purpose, and the three in the middle of this page for
+        later, once the net has moved and you can see whether it feels right.
+      </p>
+
+      <h2 id="ruling">
+        Your call
+        <button type="button" class="permalink" data-section="ruling">#</button>
+      </h2>
+
+      <p class="muted">
+        Tick the joints you want built. Nothing in the app changes until you do,
+        and the ticks are remembered on this device.
+      </p>
+
+      <div class="choices">
+        <label class="choice"
+          ><input
+            type="checkbox"
+            data-bridge="J1a"
+            data-title="J1a check the claims: c6 tm6 w6 mk10 pr6 ca7 sv6"
+          /><span
+            ><b>J1a. Check the claims</b><span class="tag">MY PICK</span
+            ><br /><span class="detail"
+              >7 stages, joins Cooking, Teaching, Surveying. Widest unlock in
+              the app.</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="checkbox"
+            data-bridge="J1b"
+            data-title="J1b check the model or the solution: dm7 a7"
+          /><span
+            ><b>J1b. Check the model or the solution</b
+            ><span class="tag">MY PICK</span><br /><span class="detail"
+              >2 stages, joins 3D and Math. No new stages.</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="checkbox"
+            data-bridge="J2"
+            data-title="J2 space your practice: h8 l_2"
+          /><span
+            ><b>J2. Space your practice</b><span class="tag">MY PICK</span
+            ><br /><span class="detail"
+              >Focus h8 with Languages l_2, the same review schedule. Joins
+              Languages.</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="checkbox"
+            data-bridge="J3"
+            data-title="J3 get it reviewed then revise: w7 sp6 cd8 u_6"
+          /><span
+            ><b>J3. Get it reviewed, then revise</b
+            ><span class="tag">MY PICK</span><br /><span class="detail"
+              >adds Coding cd8 and Music u6 to the existing review joint. Joins
+              the biggest island.</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="checkbox"
+            data-bridge="J4"
+            data-title="J4 review the session: p4 j4 x_5"
+          /><span
+            ><b>J4. Review the session</b><span class="tag">MY PICK</span
+            ><br /><span class="detail"
+              >adds Chess x5 to the retrospective joint. Joins Chess.</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="checkbox"
+            data-bridge="J5"
+            data-title="J5 write the steps down: bu3 cb5 tm1"
+          /><span
+            ><b>J5. Write the steps down for a beginner</b
+            ><span class="tag">MY PICK</span><br /><span class="detail"
+              >adds Teaching tm1 to the SOP joint. Joins Teaching.</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="checkbox"
+            data-bridge="J6"
+            data-title="J6 money budget with projects cash flow: b2 bs2"
+          /><span
+            ><b>J6. Budget and cash flow</b><br /><span class="detail"
+              >Money b2 with Projects bs2. Joins Money. Different object, same
+              worksheet.</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="checkbox"
+            data-bridge="J7"
+            data-title="J7 threats in chess and security: x_4 sec1"
+          /><span
+            ><b>J7. Name the threats first</b><br /><span class="detail"
+              >Chess x4 with Security sec1. Joins Security. Habit versus written
+              list.</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="checkbox"
+            data-bridge="J8"
+            data-title="J8 rehearse against pushback: pr5 ng6"
+          /><span
+            ><b>J8. Rehearse against pushback</b><br /><span class="detail"
+              >Speaking pr5 with Negotiation ng6. Joins Negotiation.</span
+            ></span
+          ></label
+        >
+      </div>
+
+      <label class="notelabel" for="notes">Anything for the whole page</label>
+      <textarea id="notes" rows="3" placeholder="Optional"></textarea>
+      <p>
+        <button type="button" id="copy">Copy my ruling</button>
+        <span class="muted" id="status"></span>
+      </p>
+      <textarea id="result" rows="8" readonly></textarea>
+
+      <h2 id="sources">
+        Sources
+        <button type="button" class="permalink" data-section="sources">
+          #
+        </button>
+      </h2>
+
+      <ul class="sources">
+        <li>
+          <a href="https://github.com/vanipy/sanggup/blob/main/data.js"
+            >data.js</a
+          >
+          at <code>910d0d8</code>: every stage title and practice quoted on this
+          page, and the 15 paths outside the net.
+        </li>
+        <li>
+          <a href="https://github.com/vanipy/sanggup/blob/main/app.js">app.js</a
+          >: <code>SANGGUP_SHARED_STEPS</code> and <code>isDone</code>, the
+          joint model these would extend.
+        </li>
+        <li>
+          <a href="../sanggup-skill-net/">The Sanggup map is a net</a>, the 11
+          joints already built and the 15 that are not.
+        </li>
+        <li>
+          <a href="../progress-visuals/"
+            >How Khan Academy and Duolingo draw progress</a
+          >, and <a href="../skill-trees/">how games build skill trees</a>.
+        </li>
+      </ul>
+
+      <footer>
+        <p>
+          Counts read from <code>data.js</code> at <code>910d0d8</code> on 13
+          December 2026. Sanggup itself:
+          <a href="https://vanipy.com/sanggup/">vanipy.com/sanggup</a>.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const key = "kaji-sanggup-bridges-v1";
+      const boxes = [...document.querySelectorAll("input[data-bridge]")];
+      const notesEl = document.getElementById("notes");
+      const out = document.getElementById("result");
+      const status = document.getElementById("status");
+
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || "{}");
+          boxes.forEach((b) => {
+            b.checked = (saved.picked || []).includes(b.dataset.bridge);
+          });
+          notesEl.value = saved.notes || "";
+        } catch (e) {}
+      }
+
+      function save() {
+        const picked = boxes
+          .filter((b) => b.checked)
+          .map((b) => b.dataset.bridge);
+        try {
+          localStorage.setItem(
+            key,
+            JSON.stringify({ picked: picked, notes: notesEl.value }),
+          );
+        } catch (e) {}
+        return picked;
+      }
+
+      document.getElementById("copy").addEventListener("click", async () => {
+        const picked = save();
+        const lines = ["Sanggup net bridges, 13 Dec 2026."];
+        lines.push(
+          "Build: " + (picked.length ? picked.join(", ") : "none of them"),
+        );
+        const skipped = boxes
+          .filter((b) => !b.checked)
+          .map((b) => b.dataset.bridge);
+        lines.push(
+          "Not now: " + (skipped.length ? skipped.join(", ") : "none"),
+        );
+        if (notesEl.value.trim()) lines.push("Notes: " + notesEl.value.trim());
+        const text = lines.join("\n");
+        out.value = text;
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = "Copied";
+        } catch (e) {
+          status.textContent = "Copy failed, select the text below";
+        }
+        window.setTimeout(() => {
+          status.textContent = "";
+        }, 1800);
+      });
+
+      boxes.forEach((b) => b.addEventListener("change", save));
+      notesEl.addEventListener("input", save);
+      load();
+
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch (e) {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
