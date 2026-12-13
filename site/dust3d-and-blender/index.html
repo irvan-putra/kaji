@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dust3D and Blender</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(24px, 3vw, 34px)/1.2 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 22px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      td.n {
+        font:
+          600 14px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        color: #7d877f;
+        white-space: nowrap;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      figure {
+        margin: 28px 0;
+      }
+      figure svg {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      figcaption {
+        font-size: 14px;
+        color: #597269;
+        margin-top: 8px;
+      }
+      .ts {
+        font:
+          600 13px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        color: #7d877f;
+        margin-right: 0.55rem;
+        text-decoration: none;
+        font-variant-numeric: tabular-nums;
+      }
+      .ts:hover,
+      .ts:focus-visible {
+        color: #156c60;
+        text-decoration: underline;
+      }
+      blockquote {
+        margin: 22px 0;
+        padding: 4px 0 4px 20px;
+        border-left: 3px solid #b9cdc3;
+        color: #33443f;
+        max-width: 900px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 26px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Video · 13 Dec 2026</nav>
+      <h1>
+        Dust3D and Blender: what a &quot;lazy 3D artist&quot; video actually
+        says
+      </h1>
+      <div class="callout">
+        <b>Short version.</b> Blender appears in this video in three roles, and
+        only the last is a handoff between the two tools. First, a 2013
+        BlenderSushi blog post about building creatures by combining parts is
+        what the author of Dust3D says turned his idea into a project. Second,
+        Dust3D's modelling method is Blender's Skin modifier grown into a whole
+        application, which the video says outright. Third, the video keeps
+        Blender for edge loops, bevels and cleanup, and never claims Dust3D
+        replaces it. <b>Checked 13 Dec 2026:</b> the 2023 interview, the 2019
+        Epic grant, the April 2018 preview, the December 2018 beta, the rigging
+        removal and its return all hold. One name in the transcript is wrong,
+        and one platform caveat is missing.
+      </div>
+      <p>
+        InspirationTuts published &quot;Free 3D Software For Lazy 3D
+        Artists&quot; on 6 Dec 2026: 8:22, about Dust3D, a free low-poly
+        modelling tool by Jeremy Hu, MIT licensed. At the time of reading it had
+        115,000 views and 1,700 likes. This note reads the video's narration
+        with its timestamps and checks what it says against Hu's own interview,
+        the project's manual and changelog, and the repository. Nothing was
+        installed or run, so every judgment about how the tool feels is the
+        video's.
+      </p>
+
+      <h2 id="what-it-covers">
+        What the video covers<button
+          class="permalink"
+          type="button"
+          data-section="what-it-covers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>What happens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="n" data-label="Time">0:00</td>
+            <td data-label="What happens">
+              The problem, in game terms: a creature that only has to read
+              correctly from the game camera is still a modelling job, a UV job,
+              a rigging job and an animation job.
+            </td>
+          </tr>
+          <tr>
+            <td class="n" data-label="Time">0:47</td>
+            <td data-label="What happens">
+              Where Dust3D came from: Australia, a 2023 interview, a Blender
+              blog post, and the name (dust is small, so the name is small).
+            </td>
+          </tr>
+          <tr>
+            <td class="n" data-label="Time">1:22</td>
+            <td data-label="What happens">
+              The record: coverage in April 2018, a beta later that year, an
+              Epic MegaGrant in 2019, MIT, three platforms, and a stale build on
+              itch.io.
+            </td>
+          </tr>
+          <tr>
+            <td class="n" data-label="Time">2:01</td>
+            <td data-label="What happens">
+              How you model: front and side reference photos, points and edges
+              on a 2D canvas, a live 3D preview, per-point radius, X mirroring,
+              a custom cross section, PBR materials.
+            </td>
+          </tr>
+          <tr>
+            <td class="n" data-label="Time">3:24</td>
+            <td data-label="What happens">
+              Rigging and animation: bones assigned to edges, a generated
+              skeleton with skin weights, generated walk, run, idle and attack,
+              GLB and FBX export, and keeping the editable file.
+            </td>
+          </tr>
+          <tr>
+            <td class="n" data-label="Time">5:03</td>
+            <td data-label="What happens">
+              The Blender comparison: the skin modifier, and when to stay in
+              Blender instead.
+            </td>
+          </tr>
+          <tr>
+            <td class="n" data-label="Time">5:41</td>
+            <td data-label="What happens">
+              The other comparisons: sculpting in ZBrush, character setup in
+              Maya, and the cleanup that lands back in Blender, Max or Maya.
+            </td>
+          </tr>
+          <tr>
+            <td class="n" data-label="Time">6:23</td>
+            <td data-label="What happens">
+              The development story and who the tool suits: solo developers,
+              game jams, beginners, and Blender users who want a quick
+              proportion blockout.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="the-blender-thread">
+        The Blender thread the video names<button
+          class="permalink"
+          type="button"
+          data-section="the-blender-thread"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <a class="ts" href="https://youtu.be/JwrtpiaRfdY?t=62">1:02</a>The thing
+        that got him moving was a Blender blog posted by Jeremy Gonawan about
+        building creatures by combining parts. Jeremy already had an idea for
+        Dust3D, but seeing that approach in action actually gave him a reason to
+        start.
+      </p>
+      <p>
+        The name in the captions is wrong. The interview the video is drawing on
+        (Console #165, 9 Jul 2023) says <b>Jimmy Gunawan</b>, and gives the
+        post: &quot;INSPIRATION / Pixar Monster Factory Part One&quot; on
+        BlenderSushi, from June 2013. In his own words there: &quot;I had the
+        thought of making Dust3D before that, but reading his blog post was a
+        turning point that made me really start it.&quot; The captions most
+        likely carried the name Jeremy over from the two sentences before, where
+        Hu is the subject.
+      </p>
+      <p>
+        One caveat on this section: the BlenderSushi page would not load for me,
+        and only its title came back, so what that post actually argues is Hu's
+        description of it rather than something I read.
+      </p>
+
+      <h2 id="skin-modifier">
+        Where the resemblance is real: the Skin modifier<button
+          class="permalink"
+          type="button"
+          data-section="skin-modifier"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <a class="ts" href="https://youtu.be/JwrtpiaRfdY?t=303">5:03</a>If you
+        already use Blender, the closest comparison is probably a skin modifier.
+        In Blender, you can take a set of vertices and edges, give those
+        vertices different radii, and generate a surface around the structure.
+        It can even generate an armature from these edges.
+      </p>
+      <p>
+        That is a fair reading of the Blender manual. The Skin modifier
+        &quot;uses vertices and edges to create a skinned surface, using a
+        per-vertex radius&quot;, and its Create Armature option makes a bone for
+        every edge, adds weight groups to the mesh and puts an Armature modifier
+        underneath. The manual also documents the controls the video does not
+        mention: Mark Root, Mark Loose, Branch Smoothing, Equalize Radii and a
+        per-axis Symmetry.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Blender Skin modifier</th>
+            <th>Dust3D</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Element">Input</td>
+            <td data-label="Blender Skin modifier">
+              Mesh vertices and edges, with radii set per vertex (Skin Resize)
+            </td>
+            <td data-label="Dust3D">
+              Points and edges drawn on a 2D canvas over front and side photos
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Element">Surface</td>
+            <td data-label="Blender Skin modifier">
+              Generated skinned surface, mostly quads, triangles at
+              intersections
+            </td>
+            <td data-label="Dust3D">
+              Mesh generated from the drawn structure, with a live 3D preview
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Element">Bones</td>
+            <td data-label="Blender Skin modifier">
+              Create Armature: one bone per edge, weights written to vertex
+              groups
+            </td>
+            <td data-label="Dust3D">
+              Name the bones on edges; the skeleton and skin weights are
+              computed
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Element">Motion</td>
+            <td data-label="Blender Skin modifier">
+              You animate the rig yourself
+            </td>
+            <td data-label="Dust3D">
+              Generated walk, run, idle, attack and death cycles per rig type,
+              with parameters to tweak
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Element">UV and texture</td>
+            <td data-label="Blender Skin modifier">You unwrap and paint</td>
+            <td data-label="Dust3D">
+              Automatic unwrap, texture painted in the app
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Element">Topology control</td>
+            <td data-label="Blender Skin modifier">
+              Full: edge loops, bevels, any edit after applying
+            </td>
+            <td data-label="Dust3D">
+              Little: the video calls the result oversimplified, and says
+              specific edge layout means cleanup elsewhere
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The Blender column is the manual's, read 13 Dec 2026. The Dust3D column
+        comes from the project's own manual, README and changelog plus the
+        video's frames, not from using the app.
+      </p>
+
+      <h2 id="only-comparing">
+        Where the video is only comparing<button
+          class="permalink"
+          type="button"
+          data-section="only-comparing"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Most of the Blender talk in the second half is not about a relationship
+        at all. It is about which tool to reach for on a given day:
+      </p>
+      <ul>
+        <li>
+          <a class="ts" href="https://youtu.be/JwrtpiaRfdY?t=329">5:29</a>So I
+          would happily stay in Blender for a part that needs carefully placed
+          edge loops or precise bevels. And for trying several creature
+          proportions in one setting, I can see why someone would reach for
+          Dust3D.
+        </li>
+        <li>
+          <a class="ts" href="https://youtu.be/JwrtpiaRfdY?t=341">5:41</a>The
+          same thing comes up if your casual workflow is sculpting in ZBrush or
+          building characters in Maya. A sculpting workflow lets you work
+          directly on the surface, which is where you want to be if the shape of
+          an eyelid or the fold around the joint kind of matters.
+        </li>
+        <li>
+          <a class="ts" href="https://youtu.be/JwrtpiaRfdY?t=372">6:12</a>And to
+          be honest, it is oversimplified. So if the generated surface needs a
+          specific edge layout around the mouth or the shoulders, you're going
+          to have to do a lot of cleanup in your 3D software like Blender, Max,
+          or Maya.
+        </li>
+      </ul>
+      <p>
+        So the video's own position is narrower than the thumbnail suggests. It
+        does not say Dust3D replaces Blender, and it does not describe a
+        workflow that moves a file between them. It says the two do different
+        jobs: one gets a rough creature out of a drawing quickly, the other does
+        the parts that need precision.
+      </p>
+
+      <h2 id="where-they-connect">
+        Where the two actually connect<button
+          class="permalink"
+          type="button"
+          data-section="where-they-connect"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The connection that exists is the file format, and the video only half
+        says it. Dust3D exports GLB and FBX (its README), which is how a mesh
+        leaves for Blender or for an engine. The video's advice at 4:29 is to
+        keep the editable file next to the export, so proportions can be changed
+        in the original construction instead of in the exported mesh.
+      </p>
+      <p>
+        The other direction became possible in 1.1.0 (24 May 2026), which added
+        &quot;.glb file import support&quot; according to the changelog. That
+        makes a rough round trip: block out or refine in Blender, import the
+        GLB, then let Dust3D unwrap, rig and animate it. The video does not
+        mention the import, and I have not tried it.
+      </p>
+      <figure>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 900 300"
+          width="900"
+          height="300"
+          role="img"
+          aria-label="A diagram: a sketch of points and edges goes into Dust3D, which produces a mesh, UVs, a rig and generated animation, then exports GLB or FBX; Blender takes that export for edge loops, bevels and cleanup, and the Dust3D project file is kept so proportions can be changed and a GLB can come back in."
+        >
+          <title>Where Dust3D and Blender meet in a pipeline</title>
+          <rect x="0" y="0" width="900" height="300" fill="#fffdf8" />
+          <g
+            font-family="system-ui, sans-serif"
+            font-size="15"
+            fill="#202b29"
+            text-anchor="middle"
+          >
+            <rect
+              x="20"
+              y="60"
+              width="170"
+              height="90"
+              rx="12"
+              fill="#e1ece6"
+              stroke="#b9cdc3"
+            />
+            <text x="105" y="92">sketch on a</text>
+            <text x="105" y="112">2D canvas</text>
+            <text x="105" y="134" fill="#597269" font-size="13">
+              points, edges, photos
+            </text>
+
+            <rect
+              x="230"
+              y="45"
+              width="210"
+              height="120"
+              rx="12"
+              fill="#dfece6"
+              stroke="#8fb3a5"
+            />
+            <text x="335" y="74">Dust3D</text>
+            <text x="335" y="96" font-size="13">mesh, automatic UV,</text>
+            <text x="335" y="114" font-size="13">rig from named edges,</text>
+            <text x="335" y="132" font-size="13">generated motion</text>
+            <text x="335" y="154" fill="#597269" font-size="12">
+              saved as .ds3
+            </text>
+
+            <rect
+              x="480"
+              y="70"
+              width="150"
+              height="70"
+              rx="12"
+              fill="#f3ece0"
+              stroke="#d6c6a8"
+            />
+            <text x="555" y="100" font-size="14">GLB / FBX</text>
+            <text x="555" y="120" font-size="13" fill="#597269">export</text>
+
+            <rect
+              x="670"
+              y="45"
+              width="210"
+              height="120"
+              rx="12"
+              fill="#e7e9f2"
+              stroke="#a9b0cc"
+            />
+            <text x="775" y="74">Blender</text>
+            <text x="775" y="96" font-size="13">edge loops, bevels,</text>
+            <text x="775" y="114" font-size="13">cleanup, final rig</text>
+            <text x="775" y="132" font-size="13">and animation</text>
+            <text x="775" y="154" fill="#597269" font-size="12">
+              then to the engine
+            </text>
+
+            <line
+              x1="190"
+              y1="105"
+              x2="228"
+              y2="105"
+              stroke="#202b29"
+              stroke-width="2"
+            />
+            <polygon points="228,105 218,100 218,110" fill="#202b29" />
+            <line
+              x1="440"
+              y1="105"
+              x2="478"
+              y2="105"
+              stroke="#202b29"
+              stroke-width="2"
+            />
+            <polygon points="478,105 468,100 468,110" fill="#202b29" />
+            <line
+              x1="630"
+              y1="105"
+              x2="668"
+              y2="105"
+              stroke="#202b29"
+              stroke-width="2"
+            />
+            <polygon points="668,105 658,100 658,110" fill="#202b29" />
+
+            <path
+              d="M775 165 L775 220 L335 220 L335 167"
+              fill="none"
+              stroke="#156c60"
+              stroke-width="2"
+              stroke-dasharray="6 5"
+            />
+            <polygon points="335,167 329,178 341,178" fill="#156c60" />
+            <text x="555" y="243" font-size="13" fill="#156c60">
+              GLB import back into Dust3D since 1.1.0
+            </text>
+            <text x="555" y="264" font-size="13" fill="#156c60">
+              and the .ds3 kept for proportion edits
+            </text>
+          </g>
+        </svg>
+        <figcaption>
+          The pipeline the sources support, drawn here: Dust3D up to the export,
+          Blender after it. The dashed return is the GLB import added in 1.1.0,
+          not something the video shows. Diagram made for this note, not a
+          screenshot.
+        </figcaption>
+      </figure>
+      <p>
+        The frames are worth reading too, because they say where the footage
+        came from. At 2:26 the screen is a Dust3D window whose title bar reads
+        &quot;Dust3D 1.0.0-beta.24&quot; with a <code>dog-2.ds3</code> path, the
+        two dog photos as guides and the generated low-poly dog beside them. At
+        3:52 it is the rigging side of the same app: a bone list with Root,
+        Spine and Head entries, an &quot;Assign Selected Edges (Enter)&quot;
+        button and a Mammal or Bird template. At 5:10 it is Blender with the
+        Skin modifier panel open, showing Branch Smoothing, Symmetry, Smooth
+        Shading, Create Armature, Mark Loose and Equalize Radii.
+      </p>
+      <p>
+        Both clips carry a watermark naming a different source: &quot;Youtube:
+        Dust3D&quot; on the Dust3D screens, &quot;Youtube: Deepak Graphics
+        Hindi&quot; on the Blender one. So the video is narrating other people's
+        screen recordings rather than a session of its own, and the Dust3D
+        screens are from a beta build that predates the 1.0 release.
+      </p>
+
+      <h2 id="claim-check">
+        Checking the video's claims<button
+          class="permalink"
+          type="button"
+          data-section="claim-check"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Claim</th>
+            <th>What the sources say</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Claim">
+              Hu started the project while living in Australia (0:47)
+            </td>
+            <td data-label="What the sources say">
+              The interview: he lives in Sydney and spent a couple of years in
+              the Northern Territory, where the project started.
+            </td>
+            <td data-label="Verdict">Holds</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              A 2023 interview says he wanted to make a game (0:52)
+            </td>
+            <td data-label="What the sources say">
+              Console #165, 9 Jul 2023: &quot;I started this software because I
+              wanted to make a game. Given that there are lots of resources
+              needed for a game, it was impossible for me to model everything in
+              a normal 3D modeling software within a reasonable time.&quot;
+            </td>
+            <td data-label="Verdict">Holds</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              The Blender blog post was by &quot;Jeremy Gonawan&quot; (1:04)
+            </td>
+            <td data-label="What the sources say">
+              Jimmy Gunawan, BlenderSushi, &quot;INSPIRATION / Pixar Monster
+              Factory Part One&quot;, June 2013, per the same interview.
+            </td>
+            <td data-label="Verdict">Name wrong in the captions</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Public coverage in April 2018, a beta later that year (1:22)
+            </td>
+            <td data-label="What the sources say">
+              Hu's own Show HN post in May 2026: &quot;I posted a preview
+              version here in April 2018 and a beta in December 2018.&quot;
+              GameFromScratch's July 2020 write-up also says it first looked at
+              Dust3D in April 2018.
+            </td>
+            <td data-label="Verdict">Holds</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Epic named Dust3D a MegaGrant recipient in 2019 (1:27)
+            </td>
+            <td data-label="What the sources say">
+              Epic's own blog post of 23 Dec 2019 lists &quot;TOOLS AND
+              OPEN-SOURCE: Dust3D by Jeremy HU&quot; among its first 200
+              recipients. Hu announced the grant on LinkedIn in July 2019.
+            </td>
+            <td data-label="Verdict">Holds</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Free, open source, MIT, builds for Windows, macOS and Linux (1:46)
+            </td>
+            <td data-label="What the sources say">
+              GitHub reports the MIT licence. The download page offers a Windows
+              zip, a macOS dmg and a Linux AppImage, and adds that the macOS
+              binary requires Apple Silicon and does not support Intel Macs.
+            </td>
+            <td data-label="Verdict">Holds, minus the Intel caveat</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              The itch.io page has an older release candidate (1:53)
+            </td>
+            <td data-label="What the sources say">
+              itch.io still offers 1.0.0-rc.6 builds; the newest GitHub release
+              is 1.1.6.
+            </td>
+            <td data-label="Verdict">Holds</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              A custom cross section is possible (2:51)
+            </td>
+            <td data-label="What the sources say">
+              The reference manual lists &quot;Convert to Cut Face: use as
+              custom cross-section&quot;, and the changelog has cut-face work
+              from 1.0.0-beta.17 onward, including customising the cut face per
+              node in beta.21.
+            </td>
+            <td data-label="Verdict">Holds</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">PBR materials are supported (2:55)</td>
+            <td data-label="What the sources say">
+              PBR material support is in the project's own itch.io description
+              and in Epic's 2019 listing. The current site describes texture
+              painting instead and does not use the term.
+            </td>
+            <td data-label="Verdict">Holds, as the project's older wording</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Rigging was removed in 2023 and is back now (3:24)
+            </td>
+            <td data-label="What the sources say">
+              Issue #140, March 2023: features not mature enough were removed,
+              and the app would focus on modelling and texturing. The 1.0.0
+              changelog of 4 May 2026 adds a rig generator with seven rig
+              templates and procedural animation for all of them; 1.1.6 adds a
+              cape rig and cloth simulation.
+            </td>
+            <td data-label="Verdict">Holds</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Bones are assigned to edges, then the skeleton and skin weights
+              are computed (3:41)
+            </td>
+            <td data-label="What the sources say">
+              The manual's rigging screen shows Assign Selected Edges and a bone
+              list; the changelog for 1.0.0 lists skeleton hierarchy, inverse
+              bind matrices and vertex skin weights.
+            </td>
+            <td data-label="Verdict">Holds</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Export to GLB or FBX, and keep the DS3 file (4:22)
+            </td>
+            <td data-label="What the sources say">
+              The README: &quot;export to GLB and FBX formats&quot;. The manual
+              has export entries for both, with per-bone WAV files.
+            </td>
+            <td data-label="Verdict">Holds</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="left-out">
+        What the video leaves out<button
+          class="permalink"
+          type="button"
+          data-section="left-out"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The video calls the rigging features &quot;back in the current
+        version&quot; without saying how recent that version is. Dust3D 1.0
+        shipped on 4 May 2026, which its author described as &quot;about 10
+        years after the first commit in December 2016&quot;, and said he finally
+        finished it with GitHub Copilot and Claude models. The repository was
+        created on 15 Dec 2016, so the gap is real.
+      </p>
+      <p>The rest of the state, read 13 Dec 2026:</p>
+      <ul>
+        <li>
+          Newest release 1.1.6, published 9 Jun 2026 in Jakarta time. The
+          changelog already carries an unreleased 1.1.7 with hair parts, a
+          built-in human head, a paint part role and document import.
+        </li>
+        <li>
+          3,745 stars, 287 forks, 10 open issues, last push on 8 Dec 2026. The
+          project is still being worked on.
+        </li>
+        <li>
+          The screens in the video are a 1.0.0-beta.24 build, so the UI shown is
+          older than what a viewer would download today.
+        </li>
+      </ul>
+
+      <h2 id="unverified">
+        What I could not verify<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The BlenderSushi post itself. The page would not load and only its
+          title came back, so &quot;building creatures by combining parts&quot;
+          is the interview's description of the post, not the post's own words.
+        </li>
+        <li>
+          Whether the rigging in 1.1.6 is the same approach Hu removed in 2023
+          or a rewrite. The changelog describes a new rig generator; I found no
+          statement from him comparing it with the old code.
+        </li>
+        <li>
+          How any of it actually feels. Nothing was installed or run, no model
+          was made and no timing was measured. The verdicts on where each tool
+          fits are the video's, and the comparison table is read from manuals.
+        </li>
+        <li>
+          The quality of the generated motion and the exported mesh in Blender.
+          The video's claim that a generated walk is enough for a creature in
+          the distance is plausible and untested here.
+        </li>
+        <li>
+          Whether the GLB import round trip works well enough to plan around.
+          The changelog entry is the only evidence I have.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://youtu.be/JwrtpiaRfdY"
+            >https://youtu.be/JwrtpiaRfdY</a
+          >
+          - &quot;Free 3D Software For Lazy 3D Artists&quot;, InspirationTuts,
+          8:22, published 6 Dec 2026. Read as its auto-generated caption track
+          with timestamps on 13 Dec 2026, and watched at 2:26, 3:52 and 5:10 for
+          the frames described above.
+        </li>
+        <li>
+          <a href="https://console.substack.com/p/console-165"
+            >https://console.substack.com/p/console-165</a
+          >
+          - Console #165, interview with Jeremy Hu, 9 Jul 2023. Source for the
+          Australia detail, the game motive, the name, the BlenderSushi post and
+          the removal of rigging.
+        </li>
+        <li>
+          <a href="https://dust3d.org/">https://dust3d.org/</a> - the project
+          site: features, downloads, the Apple Silicon note, the MIT licence.
+        </li>
+        <li>
+          <a href="https://github.com/huxingyi/dust3d"
+            >https://github.com/huxingyi/dust3d</a
+          >
+          - README, CHANGELOGS, releases and repository facts.
+        </li>
+        <li>
+          <a href="https://dust3d.org/model-complete/index.html"
+            >https://dust3d.org/model-complete/index.html</a
+          >
+          - the reference manual: shortcut table, the cut face as custom
+          cross-section, the export entries.
+        </li>
+        <li>
+          <a href="https://github.com/huxingyi/dust3d/issues/140"
+            >https://github.com/huxingyi/dust3d/issues/140</a
+          >
+          - Hu on why features were removed in 2023.
+        </li>
+        <li>
+          <a
+            href="https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/skin.html"
+            >https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/skin.html</a
+          >
+          - Blender 5.3 manual, Skin modifier.
+        </li>
+        <li>
+          <a
+            href="https://www.unrealengine.com/blog/epic-megagrants-reaches-13-million-milestone-in-2019"
+            >https://www.unrealengine.com/blog/epic-megagrants-reaches-13-million-milestone-in-2019</a
+          >
+          - Epic's 23 Dec 2019 list, with Dust3D under tools and open source.
+        </li>
+        <li>
+          <a
+            href="https://www.blender.org/press/epic-games-supports-blender-foundation-with-1-2-million-epic-megagrant/"
+            >https://www.blender.org/press/epic-games-supports-blender-foundation-with-1-2-million-epic-megagrant/</a
+          >
+          - the Blender Foundation's $1.2 million Epic MegaGrant, 15 Jul 2019,
+          which is the reason the video's aside about Epic and Blender lands.
+        </li>
+        <li>
+          <a href="https://huxingyi.itch.io/dust3d"
+            >https://huxingyi.itch.io/dust3d</a
+          >
+          - the older release candidate the video mentions, and the PBR wording.
+        </li>
+        <li>
+          <a href="https://hn.algolia.com/api/v1/items/48015639"
+            >https://hn.algolia.com/api/v1/items/48015639</a
+          >
+          - Hu's Show HN post of 4 May 2026, source for the April 2018 preview,
+          the December 2018 beta and the 1.0 date.
+        </li>
+        <li>
+          <a href="https://gamefromscratch.com/dust3d-modeling-application/"
+            >https://gamefromscratch.com/dust3d-modeling-application/</a
+          >
+          - a July 2020 write-up that also dates its first look to April 2018.
+        </li>
+      </ul>
+      <footer>
+        Desk note, 13 Dec 2026. Written from the video's caption track and the
+        project's own pages; nothing was installed or run, and no model was
+        made. The video's judgments about where each tool fits are left as the
+        video's. Not sponsored; no affiliate links.
+      </footer>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
