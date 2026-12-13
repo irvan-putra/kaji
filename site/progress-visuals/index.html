@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>How Khan Academy and Duolingo draw progress</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        font:
+          600 clamp(28px, 4.5vw, 46px)/1.15 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+
+      h3 {
+        font:
+          500 21px/1.3 Georgia,
+          serif;
+        margin: 30px 0 6px;
+      }
+
+      p {
+        max-width: 950px;
+      }
+
+      .meta {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #597269;
+      }
+
+      code {
+        font-size: 0.9em;
+      }
+
+      blockquote {
+        margin: 18px 0;
+        padding: 2px 0 2px 18px;
+        border-left: 3px solid #bbc8c0;
+        max-width: 900px;
+        color: #33443f;
+      }
+
+      blockquote p {
+        margin: 8px 0;
+      }
+
+      blockquote cite {
+        display: block;
+        font-size: 14px;
+        font-style: normal;
+        color: #597269;
+      }
+
+      .note {
+        background: #fff7dd;
+        border: 1px solid #e6d28a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 22px 0;
+        max-width: 950px;
+      }
+
+      figure {
+        margin: 0 0 18px;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        max-width: 326px;
+        border: 1px solid #d9dfda;
+        border-radius: 8px;
+      }
+
+      figcaption {
+        max-width: 326px;
+        margin-top: 6px;
+        font-size: 13px;
+        color: #597269;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        background: #fffdf8;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid #d9dfda;
+      }
+
+      th {
+        background: #dfece6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .tscroll {
+        overflow-x: auto;
+        margin: 0 0 6px;
+      }
+
+      .rules {
+        min-width: 620px;
+      }
+
+      ol.changes {
+        max-width: 950px;
+        padding-left: 22px;
+      }
+
+      ol.changes li {
+        margin: 0 0 12px;
+      }
+
+      ul.sources {
+        max-width: 950px;
+        padding-left: 22px;
+        font-size: 15px;
+      }
+
+      ul.sources li {
+        margin: 0 0 10px;
+      }
+
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+
+      h2 .permalink,
+      h3 .permalink {
+        margin-left: 0.5rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible,
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+
+      @media (max-width: 700px) {
+        main {
+          padding: 30px 16px 80px;
+        }
+
+        .rules {
+          min-width: 0;
+          table-layout: auto;
+          background: transparent;
+        }
+
+        .rules thead {
+          display: none;
+        }
+
+        .rules tbody,
+        .rules tr {
+          display: block;
+        }
+
+        .rules tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          margin: 0 0 12px;
+          padding: 8px 12px;
+        }
+
+        .rules td {
+          display: block;
+          width: auto;
+          white-space: normal;
+          border: 0;
+          padding: 5px 0;
+        }
+
+        .rules td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #597269;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../">Kaji</a> / how Khan and Duolingo draw progress</nav>
+      <h1>How Khan Academy and Duolingo draw progress</h1>
+      <p class="meta">
+        Study for the Sanggup map &middot; 13 December 2026 &middot; read on a
+        phone
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>The short answer.</strong> They draw two different jobs. Khan
+          Academy draws <em>how much you know</em>: one square per skill, shaded
+          by mastery level, with the quiz and the unit test drawn inline as
+          icons. Duolingo draws <em>what to do next</em>: one node per lesson,
+          chained in a path, where a node opens only when the one before it is
+          done. Sanggup has 305 stages across 25 paths with no order between
+          them, so it needs Khan's squares to carry the state, and one "you are
+          here" line borrowed from Duolingo's single next node, without
+          Duolingo's gate. Neither app draws both at once. That gap is what the
+          three drawings on
+          <a href="../sanggup-map-visual/">the next page</a> try to fill.
+        </p>
+      </div>
+
+      <figure>
+        <img
+          src="../assets/progress-patterns.svg"
+          width="326"
+          alt="Two panels. Top: a Khan Academy unit card with eleven squares shaded in five levels of purple, a lightning bolt icon for the quiz and a star icon for the unit test. Bottom: a Duolingo unit banner with four nodes on a winding path: done, three of five lessons, a chest that must be opened, and a locked node."
+        />
+        <figcaption>
+          The two patterns, drawn by me at phone width. Not screenshots. The
+          official captures are in the sources at the bottom.
+        </figcaption>
+      </figure>
+
+      <h2 id="khan">
+        Khan Academy: a square per skill
+        <button type="button" class="permalink" data-section="khan">#</button>
+      </h2>
+
+      <p>
+        Khan replaced its old progress bars with a grid of small squares on
+        course and unit pages in August 2023. Their own description of it:
+      </p>
+
+      <blockquote>
+        <p>
+          Each square represents an individual skill in that unit, and shows you
+          your mastery level in it. The lightning bolts and stars represent the
+          quizzes and unit tests. Clicking one will take you directly to it.
+        </p>
+        <cite
+          >Khan Academy, Update: New mastery progress visualization, 21 August
+          2023</cite
+        >
+      </blockquote>
+
+      <p>
+        The square has five states, and they are not simply done or not done.
+        They are a level of confidence:
+      </p>
+
+      <div class="tscroll">
+        <table class="rules">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>What earns it</th>
+              <th>How the square looks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="State">Not started</td>
+              <td data-label="Earns">No work yet</td>
+              <td data-label="Looks">Empty outline</td>
+            </tr>
+            <tr>
+              <td data-label="State">Attempted</td>
+              <td data-label="Earns">Correct on under 70% of the skill</td>
+              <td data-label="Looks">Lightest fill</td>
+            </tr>
+            <tr>
+              <td data-label="State">Familiar</td>
+              <td data-label="Earns">70% to 99% correct</td>
+              <td data-label="Looks">Mid fill</td>
+            </tr>
+            <tr>
+              <td data-label="State">Proficient</td>
+              <td data-label="Earns">100% correct on the skill</td>
+              <td data-label="Looks">Solid accent</td>
+            </tr>
+            <tr>
+              <td data-label="State">Mastered</td>
+              <td data-label="Earns">
+                Correct on a mixed-skill assessment while Proficient
+              </td>
+              <td data-label="Looks">Darkest fill</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        A course's percentage counts only the squares at Proficient or Mastered.
+        Attempted and Familiar skills are state you can see but that does not
+        count towards the number. The quiz and unit test icons sit in the row
+        with the skills, so a unit reads as one row of work rather than a list
+        of links.
+      </p>
+
+      <p>
+        Khan's newer unit pages keep the same idea at a larger size: a mission
+        card for the unit shows the mastery icon for every skill in it plus a
+        line like "3 of 22 skills to Proficient".
+      </p>
+
+      <h3>What the pattern costs</h3>
+
+      <p>
+        The squares work because a skill is small and the row is bounded. A Khan
+        unit is a dozen or two skills. Two things break when you stretch it.
+        First, a row of 33 squares is not a glance, it is a line you have to
+        count. Second, the inline quiz and unit test icons stay grey whatever
+        you do, because they are shortcuts rather than state, and learners read
+        a grey lightning bolt on a finished quiz as a bug. Khan's own community
+        forum has that complaint. The lesson for Sanggup is to put state only
+        where the shape's fill can carry it, and not decorate the row with icons
+        that look like state and are not.
+      </p>
+
+      <h2 id="duolingo">
+        Duolingo: one node per lesson
+        <button type="button" class="permalink" data-section="duolingo">
+          #
+        </button>
+      </h2>
+
+      <p>
+        Duolingo replaced its skill tree with a path in 2022. Their own
+        description of the mapping:
+      </p>
+
+      <blockquote>
+        <p>
+          One level (each circle in the path) is equivalent to one crown level
+          of a skill on the old home screen.
+        </p>
+        <cite>Duolingo, The new Duolingo home screen design</cite>
+      </blockquote>
+
+      <p>
+        The vocabulary is worth keeping because it is precise. The circles are
+        levels. A level holds about five lessons. The ring around a circle is
+        your progress through the lessons of that level. Levels group into
+        units, a unit has a banner with its name and a guidebook, and the end of
+        a unit is a trophy. Chests sit on the path and block it until you open
+        them. In the older tree the unit icons were castles whose tower count
+        matched the unit number, which is the same idea as a milestone badge.
+      </p>
+
+      <p>
+        The path is a strict order. You see the whole map, but one node is the
+        next one, and the rest are ahead of you or behind you. That is what
+        makes the screen answer "what do I do now" without a menu.
+      </p>
+
+      <h3>What the pattern costs</h3>
+
+      <p>
+        A path has to be short enough to feel finishable, and it has to have an
+        order that is real. Duolingo learned this the expensive way. When the
+        path grew to hundreds of steps, their design lead described it as too
+        long and overwhelming, with milestones that felt arbitrary because they
+        were just numbers ("Unit 99"). The fix was not a new drawing, it was
+        sections: named chunks with a reason to exist. The change measured at
+        +2.1% time spent, +2.93% path lessons and +3.66% path progress, and
+        users started saying "sections" themselves.
+      </p>
+
+      <p>
+        Two costs matter for Sanggup. A path is only honest if the order is
+        real, and Sanggup's paths have no prerequisites, so drawing a chain
+        would invent a sequence the curriculum does not have. And a path hides
+        what is far away behind a scroll that never ends, which is why the
+        sections work was needed at all.
+      </p>
+
+      <h2 id="both">
+        Where they agree, and where they split
+        <button type="button" class="permalink" data-section="both">#</button>
+      </h2>
+
+      <p>
+        Both apps do four things the same way. The unit of drawing is a fixed
+        small shape you can scan (a square, a circle). A container holds a group
+        and carries one summary number (the unit card, the unit banner). State
+        lives in the shape's fill, not in a label next to it. And the detail is
+        one tap away, so the map stays a map.
+      </p>
+
+      <div class="tscroll">
+        <table class="rules">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Khan Academy</th>
+              <th>Duolingo</th>
+              <th>Sanggup, 305 stages</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Question">Shape</td>
+              <td data-label="Khan">Square per skill</td>
+              <td data-label="Duolingo">Circle per level</td>
+              <td data-label="Sanggup">Needs one shape per stage</td>
+            </tr>
+            <tr>
+              <td data-label="Question">Fill means</td>
+              <td data-label="Khan">Five mastery levels</td>
+              <td data-label="Duolingo">Done, current, locked</td>
+              <td data-label="Sanggup">Done or not, plus a milestone</td>
+            </tr>
+            <tr>
+              <td data-label="Question">Order</td>
+              <td data-label="Khan">None, any skill any time</td>
+              <td data-label="Duolingo">Strict, one next node</td>
+              <td data-label="Sanggup">None between paths, loose inside</td>
+            </tr>
+            <tr>
+              <td data-label="Question">Gate</td>
+              <td data-label="Khan">None</td>
+              <td data-label="Duolingo">Yes, plus chests</td>
+              <td data-label="Sanggup">None, and none wanted</td>
+            </tr>
+            <tr>
+              <td data-label="Question">Summary</td>
+              <td data-label="Khan">Skills to Proficient</td>
+              <td data-label="Duolingo">Lessons in the unit</td>
+              <td data-label="Sanggup">Stages logged, milestones done</td>
+            </tr>
+            <tr>
+              <td data-label="Question">Next step</td>
+              <td data-label="Khan">You choose</td>
+              <td data-label="Duolingo">The app shows one</td>
+              <td data-label="Sanggup">You choose, but should be prompted</td>
+            </tr>
+            <tr>
+              <td data-label="Question">Breaks at 305</td>
+              <td data-label="Khan">Rows get too long to read</td>
+              <td data-label="Duolingo">Invents an order that is not there</td>
+              <td data-label="Sanggup">Needs grouping either way</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="taken">
+        What I took for the Sanggup map
+        <button type="button" class="permalink" data-section="taken">#</button>
+      </h2>
+
+      <p>Three consequences, and then I drew them.</p>
+
+      <ol class="changes">
+        <li>
+          <strong>Group before you draw.</strong> Neither shape survives 305
+          stages in one run. Duolingo's own fix for a long path was named
+          chunks, not a better curve. Sanggup's 25 paths are already the chunks,
+          and they need one level above them, which I invented as five groups of
+          related paths.
+        </li>
+        <li>
+          <strong>Squares, not a chain, for state.</strong> With no
+          prerequisites, a chain would be a lie about the curriculum. Khan's
+          square per stage is the honest shape: it shows all 305, it shows which
+          are done, and it does not imply an order.
+        </li>
+        <li>
+          <strong>One next step, without the gate.</strong> Duolingo's single
+          most useful element is the one node that is yours to do now. Sanggup
+          can have that as a line at the top ("You are here: Speaking, 5 of 12")
+          without locking anything, which keeps the app's promise that any stage
+          can be logged any time.
+        </li>
+      </ol>
+
+      <p>
+        The three drawings are on the next page:
+        <a href="../sanggup-map-visual/">the Sanggup map, drawn three ways</a>,
+        with what each one costs to build and which one I would ship.
+      </p>
+
+      <h2 id="sources">
+        Sources
+        <button type="button" class="permalink" data-section="sources">
+          #
+        </button>
+      </h2>
+
+      <ul class="sources">
+        <li>
+          <a
+            href="https://support.khanacademy.org/hc/en-us/articles/18735142028045-Update-New-mastery-progress-visualization-on-Course-and-Unit-pages"
+            >Khan Academy, Update: New mastery progress visualization on Course
+            and Unit pages</a
+          >. The square-per-skill description and the quiz and unit test icons,
+          quoted above.
+        </li>
+        <li>
+          <a
+            href="https://support.khanacademy.org/hc/en-us/articles/5548760867853--How-do-Khan-Academy-s-Mastery-levels-work"
+            >Khan Academy, How do mastery levels work</a
+          >. The five levels and their thresholds.
+        </li>
+        <li>
+          <a
+            href="https://support.khanacademy.org/hc/en-us/articles/115002552631-What-are-Course-and-Unit-Mastery"
+            >Khan Academy, What are course and unit mastery</a
+          >. Only Proficient and Mastered count towards the percentage.
+        </li>
+        <li>
+          <a
+            href="https://support.khanacademy.org/hc/en-us/articles/47078681852045-Where-can-I-view-my-skill-progress-in-Khan-Academy-Reimagined"
+            >Khan Academy, Where can I view my skill progress</a
+          >. The unit mission card with a mastery icon per skill and the "3 of
+          22 skills to Proficient" line.
+        </li>
+        <li>
+          <a
+            href="https://support.khanacademy.org/hc/en-us/community/posts/21450659683597-Course-Unit-Progress-Icons-are-Confusing-Me-I-took-a-Quiz-and-got-no-more-points-that-I-could-See"
+            >Khan Academy community, Course and unit progress icons are
+            confusing me</a
+          >. A learner reads the always-grey quiz icon as a bug after finishing
+          the quiz.
+        </li>
+        <li>
+          <a href="https://blog.duolingo.com/new-duolingo-home-screen-design/"
+            >Duolingo blog, The new Duolingo home screen design</a
+          >. The path replacing the tree, and the level equals crown level
+          mapping, quoted above.
+        </li>
+        <li>
+          <a
+            href="https://duolingotest.zendesk.com/hc/en-us/articles/6448984613773-Guide-to-understanding-Duolingo-s-learning-path"
+            >Duolingo help centre, Guide to understanding the learning path</a
+          >. Levels, five lessons per level, the ring, units, guidebook, unit
+          trophy, chests that block the path.
+        </li>
+        <li>
+          <a href="https://duoplanet.com/duolingo-learning-path/"
+            >Duoplanet, the Duolingo learning path explained</a
+          >. Sections, units and levels with screenshots.
+        </li>
+        <li>
+          <a href="https://duoplanet.com/duolingo-units-and-checkpoints/"
+            >Duoplanet, Duolingo units and checkpoints</a
+          >. The old tree's castle icons whose towers counted the unit number.
+        </li>
+        <li>
+          <a
+            href="https://www.hollyvwmunson.com/duolingo-manageable-meaningful-milestones"
+            >Holly Munson, Making milestones manageable and meaningful</a
+          >. The too-long path, the arbitrary milestones, the sections fix and
+          its measured results.
+        </li>
+        <li>
+          <a
+            href="https://investors.duolingo.com/static-files/d667f9d1-8f7f-418c-b116-e699a30a9826"
+            >Duolingo Q1 2022 shareholder letter</a
+          >. Confirms the tree would be replaced by a simpler path.
+        </li>
+      </ul>
+      <footer>
+        <p>
+          The map this is written about:
+          <a href="https://vanipy.com/kaji/sanggup-map/"
+            >three layouts, reviewed</a
+          >. The app:
+          <a href="https://vanipy.com/sanggup/">vanipy.com/sanggup</a>.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch (e) {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>

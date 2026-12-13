@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Sanggup map, drawn three ways</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        font:
+          600 clamp(28px, 4.5vw, 46px)/1.15 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+
+      h3 {
+        font:
+          500 21px/1.3 Georgia,
+          serif;
+        margin: 30px 0 6px;
+      }
+
+      p {
+        max-width: 950px;
+      }
+
+      .meta {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #597269;
+      }
+
+      code {
+        font-size: 0.9em;
+      }
+
+      blockquote {
+        margin: 18px 0;
+        padding: 2px 0 2px 18px;
+        border-left: 3px solid #bbc8c0;
+        max-width: 900px;
+        color: #33443f;
+      }
+
+      blockquote p {
+        margin: 8px 0;
+      }
+
+      blockquote cite {
+        display: block;
+        font-size: 14px;
+        font-style: normal;
+        color: #597269;
+      }
+
+      .note {
+        background: #fff7dd;
+        border: 1px solid #e6d28a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 22px 0;
+        max-width: 950px;
+      }
+
+      figure {
+        margin: 0 0 18px;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        max-width: 326px;
+        border: 1px solid #d9dfda;
+        border-radius: 8px;
+      }
+
+      figcaption {
+        max-width: 326px;
+        margin-top: 6px;
+        font-size: 13px;
+        color: #597269;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        background: #fffdf8;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid #d9dfda;
+      }
+
+      th {
+        background: #dfece6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .tscroll {
+        overflow-x: auto;
+        margin: 0 0 6px;
+      }
+
+      .rules {
+        min-width: 620px;
+      }
+
+      ol.changes {
+        max-width: 950px;
+        padding-left: 22px;
+      }
+
+      ol.changes li {
+        margin: 0 0 12px;
+      }
+
+      ul.sources {
+        max-width: 950px;
+        padding-left: 22px;
+        font-size: 15px;
+      }
+
+      ul.sources li {
+        margin: 0 0 10px;
+      }
+
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+
+      h2 .permalink,
+      h3 .permalink {
+        margin-left: 0.5rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible,
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+
+      @media (max-width: 700px) {
+        main {
+          padding: 30px 16px 80px;
+        }
+
+        .rules {
+          min-width: 0;
+          table-layout: auto;
+          background: transparent;
+        }
+
+        .rules thead {
+          display: none;
+        }
+
+        .rules tbody,
+        .rules tr {
+          display: block;
+        }
+
+        .rules tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          margin: 0 0 12px;
+          padding: 8px 12px;
+        }
+
+        .rules td {
+          display: block;
+          width: auto;
+          white-space: normal;
+          border: 0;
+          padding: 5px 0;
+        }
+
+        .rules td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #597269;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../">Kaji</a> / the Sanggup map, drawn three ways</nav>
+      <h1>The Sanggup map, drawn three ways</h1>
+      <p class="meta">
+        Mockups for Sanggup &middot; 13 December 2026 &middot; drawn at 390 px
+        from the real data
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>The short answer.</strong> I drew three. The squares version
+          is the one I would ship for the map screen, because it is the only one
+          that shows all 305 stages at once and it matches what the app already
+          does. The winding path belongs one level down, on a single path's
+          stages, where Sanggup really does have an order: a stage unlocks when
+          the earlier stages in its own run are done. The milestone cards are a
+          second screen, not a map. All three are drawn from
+          <code>data.js</code> with a real state: 21 of 305 stages logged, one
+          milestone done.
+        </p>
+      </div>
+
+      <h2 id="v1">
+        V1: a square per stage
+        <button type="button" class="permalink" data-section="v1">#</button>
+      </h2>
+
+      <figure>
+        <img
+          src="../assets/sanggup-map-v1-squares.svg"
+          width="390"
+          alt="A phone-width skill map: the sanggup app bar, a Skill map heading with the line 21 of 305 stages logged, a purple You are here strip naming Speaking 5 of 12, a legend, then five group headings each with cards. Each card is a path with its icon, name, count and one small square per stage. Cooking is all filled with a diamond for its milestone. Every other path has one outlined square and the rest faint."
+        />
+        <figcaption>
+          V1. Khan's shape at Sanggup's scale: one square per stage, five
+          groups, and a "You are here" strip.
+        </figcaption>
+      </figure>
+
+      <p>
+        <strong>What it does.</strong> Every stage in the app is on the screen
+        as one small square. A filled square with a tick is done. An outlined
+        square is the one you can do now. A faint square is locked, because an
+        earlier stage in the same run is not done. A diamond is a milestone. The
+        group heading carries the count for its paths ("1 of 4 done"), and each
+        path card carries its own ("7/7"). The top line answers the question the
+        app cannot answer today: how much of the whole thing is logged, and how
+        far the milestones are.
+      </p>
+
+      <p>
+        <strong>What it costs.</strong> One card per path, so the page is 25
+        cards long and needs the group headings to be scannable. The squares are
+        10 px, so a 33 stage path wraps to two rows (Coding and Career both do).
+        Nothing in the app changes except adding a group name to each path,
+        which is a data edit.
+      </p>
+
+      <p>
+        <strong>Where it breaks.</strong> It is a state map, not a plan. A
+        learner sees exactly where they stand and still has to pick. The "You
+        are here" strip is doing the picking for them, and it can only name one
+        path. The diamonds are small enough that a milestone does not feel like
+        an event.
+      </p>
+
+      <h2 id="v2">
+        V2: the winding path
+        <button type="button" class="permalink" data-section="v2">#</button>
+      </h2>
+
+      <figure>
+        <img
+          src="../assets/sanggup-map-v2-path.svg"
+          width="390"
+          alt="A phone-width screen with two purple unit banners, Home and body and Mind. Under each, four or three circular nodes sit on a winding grey path, each with an icon, the path name and a count. Cooking is a filled circle with a white icon and a small diamond badge for its milestone. Focus has a purple ring filled about a fifth of the way, matching 3 of 15."
+        />
+        <figcaption>
+          V2. Duolingo's shape: unit banners, one node per path on a winding
+          path, a ring for progress, a diamond badge for a milestone.
+        </figcaption>
+      </figure>
+
+      <p>
+        <strong>What it does.</strong> It turns the map into a journey. The unit
+        banner gives the group a name and a count, the nodes are large enough to
+        carry an icon and a ring, and the diamond badge on the node says "this
+        one has a milestone in it". It is the most attractive of the three, and
+        the closest to the thing he named.
+      </p>
+
+      <p>
+        <strong>What it costs.</strong> It hides almost everything. A phone
+        screen holds three or four nodes, so the 305 stages sit behind taps, and
+        the 25 paths take six or seven screens. The curved connectors need
+        per-node geometry that has to be recomputed for every path count. And
+        each node needs a name and a count under it, which at 390 px is a list
+        with a curve behind it rather than a path.
+      </p>
+
+      <p>
+        <strong>Where it breaks, and what I found drawing it.</strong> Paths
+        never lock each other, so at this level no node is ever locked, which
+        removes the single strongest signal Duolingo's path has. The lock rule
+        in Sanggup lives one level down: <code>stageState</code> in
+        <code>app.js</code> returns done, awaiting, open or locked, and a stage
+        opens when the earlier stages in its own run are done, where a run is
+        the stages sharing a sub-skill tag. That means this shape is right, but
+        it belongs on a single path's stages, not on the 25 paths. Drawn at the
+        path level it is decoration.
+      </p>
+
+      <h2 id="v3">
+        V3: milestone cards
+        <button type="button" class="permalink" data-section="v3">#</button>
+      </h2>
+
+      <figure>
+        <img
+          src="../assets/sanggup-map-v3-milestones.svg"
+          width="390"
+          alt="A phone-width screen headed Milestones, 25 of them, five groups. Each card has a diamond, the milestone title, the path name and stages done out of total, and a progress bar. Rice and a stir-fry is done in purple with a full bar. Five cards read no milestone, for Self care, Decisions, Focus, Chess and Money."
+        />
+        <figcaption>
+          V3. One card per milestone, with the path's progress behind it, and an
+          honest card where a path has none.
+        </figcaption>
+      </figure>
+
+      <p>
+        <strong>What it does.</strong> It makes the milestones the goal. There
+        are 25, they fit on two phone screens, and each card carries the
+        progress of the path behind it, so a learner sees that the milestone is
+        the end of a run rather than a badge. It is also the only view that
+        makes the milestone mechanism visible at all, which matters because a
+        milestone cannot be ticked off alone: it needs a reviewer's code.
+      </p>
+
+      <p>
+        <strong>What it costs.</strong> It hides the 305 stages completely, so
+        it cannot be the map. And 20 of the 25 cards are at zero for a new
+        learner, which is a wall of empty bars.
+      </p>
+
+      <p>
+        <strong>Where it breaks.</strong> Five paths have no milestone at all:
+        Self care, Decisions, Focus, Chess and Money. A milestone-only screen
+        has to say so, and it does, but it means a learner in those paths has
+        nothing on this screen at all. Milestones are also not always at the end
+        of a path: Coding's only milestone is stage 7 of 33, and Career has
+        three, at stages 29 to 31. So "the end of a run" is not what a milestone
+        means here, and the card has to show where in the path it sits.
+      </p>
+
+      <h2 id="compare">
+        Side by side
+        <button type="button" class="permalink" data-section="compare">
+          #
+        </button>
+      </h2>
+
+      <div class="tscroll">
+        <table class="rules">
+          <thead>
+            <tr>
+              <th></th>
+              <th>V1 squares</th>
+              <th>V2 path</th>
+              <th>V3 milestones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Screen">Which screen</td>
+              <td data-label="V1">The map, all 25 paths</td>
+              <td data-label="V2">One path, 5 to 33 stages</td>
+              <td data-label="V3">A milestones tab</td>
+            </tr>
+            <tr>
+              <td data-label="Shows">Shows</td>
+              <td data-label="V1">All 305 stages and their state</td>
+              <td data-label="V2">The order inside a path</td>
+              <td data-label="V3">The 25 goals</td>
+            </tr>
+            <tr>
+              <td data-label="States">States it can carry</td>
+              <td data-label="V1">Done, open, locked, milestone</td>
+              <td data-label="V2">Done, open, locked, awaiting</td>
+              <td data-label="V3">Done, not yet, none</td>
+            </tr>
+            <tr>
+              <td data-label="Build">Build cost</td>
+              <td data-label="V1">Low, one card per path</td>
+              <td data-label="V2">High, curve geometry per path</td>
+              <td data-label="V3">Low, one card per milestone</td>
+            </tr>
+            <tr>
+              <td data-label="Fits">Fits Sanggup as it is</td>
+              <td data-label="V1">Yes</td>
+              <td data-label="V2">Only one level down</td>
+              <td data-label="V3">Yes, as a second screen</td>
+            </tr>
+            <tr>
+              <td data-label="Risk">Main risk</td>
+              <td data-label="V1">Shows state, not a plan</td>
+              <td data-label="V2">Invents a journey the app has not got</td>
+              <td data-label="V3">Empty for a new learner</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="ship">
+        What I would ship, and why
+        <button type="button" class="permalink" data-section="ship">#</button>
+      </h2>
+
+      <ol class="changes">
+        <li>
+          <strong>V1 for the map screen.</strong> The app already has a map
+          screen with one ringed node per path. V1 replaces the 25 tiles with
+          the 305 stages, which is the thing the current map cannot show and the
+          thing a learner opens a map to see. It costs one data field and no new
+          interaction, and it keeps the "You are here" line the app already
+          writes.
+        </li>
+        <li>
+          <strong>V2's path for the path screen.</strong> Not the way I drew it.
+          One level down, where the nodes are stages and the rings are lessons
+          inside a run, because that is where <code>stageState</code>
+          actually locks things. That gives Sanggup the one thing Duolingo has
+          that it lacks: a screen that shows a single next step and a visible
+          wall behind it. It also needs the awaiting state drawn, since a
+          milestone waits for a reviewer.
+        </li>
+        <li>
+          <strong>V3 later, as a tab.</strong> It answers a different question
+          (what am I working towards) and it is the only view that explains the
+          reviewer code. It is worth building, but it is not the map and it
+          should not ship before the map does.
+        </li>
+      </ol>
+
+      <p>
+        The order matters. V1 changes what the entry screen says about the whole
+        curriculum, which is the complaint that started this. V2 changes one
+        path screen, which is a bigger build with less reach. V3 adds a screen
+        nobody has asked for yet.
+      </p>
+
+      <h2 id="needs">
+        What the app needs first
+        <button type="button" class="permalink" data-section="needs">#</button>
+      </h2>
+
+      <ul class="sources">
+        <li>
+          <strong>A group name on each path.</strong> The five groups in these
+          drawings are my invention, not data. Adding <code>group</code> to each
+          of the 25 paths in <code>data.js</code> is a one-line edit each, and
+          it is what makes 305 squares readable.
+        </li>
+        <li>
+          <strong>Nothing else.</strong> Milestones, sub-skill runs and the done
+          state are all already in the data, and "you are here" is already
+          computed from the paths that have any stage done. No new timestamps
+          are needed.
+        </li>
+      </ul>
+
+      <h2 id="limits">
+        What these drawings are not
+        <button type="button" class="permalink" data-section="limits">#</button>
+      </h2>
+
+      <ul class="sources">
+        <li>
+          They are SVG drawings made from <code>data.js</code>, not the running
+          app. The layout is real, the code is not written.
+        </li>
+        <li>
+          The state is invented but plausible: Cooking finished, Focus 3 of 15,
+          Speaking 5 of 12, Coding 4 of 33, 3D 2 of 9, everything else
+          untouched. That is 21 of 305 stages and 1 of 25 milestones.
+        </li>
+        <li>
+          The five group names are mine. If he wants different ones, the
+          drawings change and nothing else does.
+        </li>
+        <li>
+          V2 was drawn at the path level on purpose, to show why that level is
+          the wrong one. The version I would build is a stage-level path, and I
+          have not drawn it yet.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources
+        <button type="button" class="permalink" data-section="sources">
+          #
+        </button>
+      </h2>
+
+      <ul class="sources">
+        <li>
+          <a href="https://github.com/vanipy/sanggup/blob/main/data.js"
+            >data.js</a
+          >
+          in the sanggup repo. 25 paths, 305 stages, 25 milestones, the
+          sub-skill tags and the milestone titles used in every card.
+        </li>
+        <li>
+          <a href="https://github.com/vanipy/sanggup/blob/main/app.js">app.js</a
+          >, <code>stageState</code> and <code>renderMap</code>. The lock rule
+          and the existing map screen, including the "You are here" line.
+        </li>
+        <li>
+          <a href="../progress-visuals/"
+            >How Khan Academy and Duolingo draw progress</a
+          >. The two patterns these drawings are built from.
+        </li>
+        <li>
+          <a href="../skill-trees/">How games build skill trees</a>. The earlier
+          study, and the five changes it proposed to this map.
+        </li>
+      </ul>
+      <footer>
+        <p>
+          The map this is written about:
+          <a href="https://vanipy.com/kaji/sanggup-map/"
+            >three layouts, reviewed</a
+          >. The app:
+          <a href="https://vanipy.com/sanggup/">vanipy.com/sanggup</a>.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch (e) {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
