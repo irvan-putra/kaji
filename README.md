@@ -20,6 +20,18 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Dust3D and Blender: what a "lazy 3D artist" video actually says](https://vanipy.com/kaji/dust3d-and-blender/) -
+  an 8:22 InspirationTuts video about Dust3D, a free MIT low-poly modelling tool, taken apart for
+  the one thing it is really about: Blender. The project started after its author read a 2013
+  BlenderSushi post about building creatures by combining parts (the captions misname the author,
+  Jimmy Gunawan, as Jeremy Gonawan), its modelling method is Blender's Skin modifier made into a
+  whole application, and the video's own advice keeps Blender for edge loops, bevels and cleanup
+  rather than claiming a replacement. Checked against Hu's 2023 interview, Epic's 2019 MegaGrant
+  listing, his own account of the April 2018 preview and the December 2018 beta, and the changelog
+  where rigging was removed in 2023 and came back in 1.0 on 4 May 2026; the macOS build is Apple
+  Silicon only, which the video leaves out. Nothing installed or run.
+  [Source note](docs/dust3d-and-blender.md).
+
 - [Rust bioinformatics from Python: Rust-Bio, SEGUL and BioForge](https://vanipy.com/kaji/rust-bioinformatics-from-python/) -
   an Instagram post about bioinformatics moving to Rust, taken apart: the three tools it names, what
   each is good for, what it costs (all MIT, no account), where each stops, and the shortest working
