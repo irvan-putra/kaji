@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      How games build skill trees, and what Sanggup should take from it
+    </title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        font:
+          600 clamp(28px, 4.5vw, 46px)/1.15 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+
+      h3 {
+        font:
+          500 21px/1.3 Georgia,
+          serif;
+        margin: 30px 0 6px;
+      }
+
+      p {
+        max-width: 950px;
+      }
+
+      .meta {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #597269;
+      }
+
+      code {
+        font-size: 0.9em;
+      }
+
+      blockquote {
+        margin: 18px 0;
+        padding: 2px 0 2px 18px;
+        border-left: 3px solid #bbc8c0;
+        max-width: 900px;
+        color: #33443f;
+      }
+
+      blockquote p {
+        margin: 8px 0;
+      }
+
+      blockquote cite {
+        display: block;
+        font-size: 14px;
+        font-style: normal;
+        color: #597269;
+      }
+
+      .note {
+        background: #fff7dd;
+        border: 1px solid #e6d28a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 22px 0;
+        max-width: 950px;
+      }
+
+      figure {
+        margin: 0 0 18px;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        max-width: 326px;
+        border: 1px solid #d9dfda;
+        border-radius: 8px;
+      }
+
+      figcaption {
+        max-width: 326px;
+        margin-top: 6px;
+        font-size: 13px;
+        color: #597269;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        background: #fffdf8;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid #d9dfda;
+      }
+
+      th {
+        background: #dfece6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .tscroll {
+        overflow-x: auto;
+        margin: 0 0 6px;
+      }
+
+      .rules {
+        min-width: 620px;
+      }
+
+      ol.changes {
+        max-width: 950px;
+        padding-left: 22px;
+      }
+
+      ol.changes li {
+        margin: 0 0 12px;
+      }
+
+      ul.sources {
+        max-width: 950px;
+        padding-left: 22px;
+        font-size: 15px;
+      }
+
+      ul.sources li {
+        margin: 0 0 10px;
+      }
+
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+
+      h2 .permalink,
+      h3 .permalink {
+        margin-left: 0.5rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible,
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+
+      @media (max-width: 700px) {
+        main {
+          padding: 30px 16px 80px;
+        }
+
+        .rules {
+          min-width: 0;
+          table-layout: auto;
+          background: transparent;
+        }
+
+        .rules thead {
+          display: none;
+        }
+
+        .rules tbody,
+        .rules tr {
+          display: block;
+        }
+
+        .rules tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          margin: 0 0 12px;
+          padding: 8px 12px;
+        }
+
+        .rules td {
+          display: block;
+          width: auto;
+          white-space: normal;
+          border: 0;
+          padding: 5px 0;
+        }
+
+        .rules td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #597269;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../">Kaji</a> / skill trees in games</nav>
+      <h1>How games build skill trees, and what Sanggup should take from it</h1>
+      <p class="meta">
+        Research note, 13 December 2026. Written after
+        <a href="https://vanipy.com/kaji/sanggup-map/">the map review</a>, which
+        offered three layouts without first asking what a skill tree is for in
+        the games that made the form. Sources at the bottom; every claim about a
+        game is linked to one.
+      </p>
+      <div class="note">
+        <b>Short answer.</b> A game skill tree does two jobs: it shows the
+        player what they could become, and it makes one choice stick. Sanggup
+        has no choice to make stick, because nothing in it is exclusive and no
+        path gates another, so it cannot have a build tree and should stop
+        reaching for one. What it can use is the first job, done properly: the
+        shape of all 305 stages visible before any of it is opened, with the
+        milestone at the end of each path as the thing to aim at. That is a
+        change of five things in the map, listed at the end, and none of them is
+        a connector between paths.
+      </div>
+
+      <h2 id="origin">
+        Where the tree came from<button
+          class="permalink"
+          type="button"
+          data-section="origin"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The skill tree is not originally a role-playing idea. It is a strategy
+        game idea borrowed by one. Dave Brevik, who co-founded Blizzard North,
+        had the thought in the shower, and said so:
+      </p>
+      <blockquote>
+        <p>
+          "I loved Master of Orion, games of the 4X space-conquering genre.
+          Traditionally in those things, they have tech trees where players have
+          to make research choices. It just dawned on me one day: What if player
+          classes could choose their skills, just choose a path through a tree."
+        </p>
+        <cite
+          >Dave Brevik, quoted in David L. Craddock's making-of excerpt</cite
+        >
+      </blockquote>
+      <p>
+        Stieg Hedlund, the designer credited on Diablo II, took the idea from a
+        different place: the tech-tree poster that shipped in every StarCraft
+        box, which showed on paper what the game itself would only show one
+        building at a time. He described what he was after as "a great potential
+        way both to afford and message class progression". Afford and message:
+        the poster was a way to pay for progression and a way to say what it
+        meant. That second half is the part most copies of the form forget.
+      </p>
+      <p>
+        Erich Schaefer's own postmortem for Game Developer magazine, written the
+        year the game shipped, is blunt about the ambition:
+      </p>
+      <blockquote>
+        <p>
+          "Our most revolutionary new idea was the character skill tree. For a
+          character to attain more powerful skills, he or she must master
+          prerequisite skills."
+        </p>
+        <cite>Erich Schaefer, Postmortem: Blizzard's Diablo II (2000)</cite>
+      </blockquote>
+      <p>
+        So the two ingredients from the beginning were a prerequisite chain and
+        a picture of it. Everything since has been an argument about the ratio.
+      </p>
+
+      <h2 id="job-one">
+        Job one: show what you can become<button
+          class="permalink"
+          type="button"
+          data-section="job-one"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <blockquote>
+        <p>
+          "One of the most awesome things about skill trees is that they show
+          the player how he can grow his avatar, what his avatar is capable of
+          becoming at the highest levels, right from the beginning of the game."
+        </p>
+        <cite>Stieg Hedlund, quoted in the same excerpt</cite>
+      </blockquote>
+      <p>
+        That is a communication job, and it is why the shape matters more than
+        the maths. Diablo II's five classes each had three tabs of ten skills,
+        one point per level, a maximum level of 99, and, in the excerpt's
+        arithmetic, no player would ever earn enough points to fill all thirty.
+        The tree was the receipt for that: it told you, at level two, that you
+        were choosing a person and not collecting a set.
+      </p>
+      <figure>
+        <img
+          src="../assets/skill-trees-two.svg"
+          alt="Top: a Diablo II class splitting into three tabs of ten chained skills. Bottom: Sanggup's 25 paths as 25 unconnected bars of differing length."
+        />
+        <figcaption>
+          The same word, two different objects. Diablo II's tree is deep,
+          chained and cannot be finished; Sanggup's 25 paths are flat, unlinked
+          and can all be finished in one run.
+        </figcaption>
+      </figure>
+
+      <h2 id="job-two">
+        Job two: make the choice stick<button
+          class="permalink"
+          type="button"
+          data-section="job-two"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Diablo II had no respec at launch. Point reallocation arrived in patch
+        1.13, ten years later. Blizzard's own reading of that, twenty years on,
+        is in the Diablo IV interviews: Rod Fergusson described the difference
+        between the two sequels as "Diablo 2 felt like you were locking in; you
+        had the ability to respec once per difficulty. But with D3 you kind of
+        changed your build like you were changing your clothes."
+      </p>
+      <p>
+        Design writing is unusually consistent here. GDKeys' study of the form
+        opens with the claim that the thing that makes a skill tree a skill tree
+        is not progression but commitment: "It asks the player to make
+        COMMITTING, LONG-LASTING choices", with Hollow Knight's charms offered
+        as the counter-example, a system where swapping constantly is the point
+        and which therefore is not a tree.
+      </p>
+      <p>
+        The cleanest contrast inside one studio's own catalogue is Hades. The
+        Mirror of Night gives each upgrade slot two versions, only one of which
+        can be active, and then lets you switch between them freely at the
+        mirror, with a full refund for a single Chthonic Key once you have made
+        a few escape attempts. The exclusivity is real, the commitment is not,
+        and that is exactly right for a game about runs. It would be wrong for a
+        game about a life.
+      </p>
+
+      <h2 id="tax">
+        What goes wrong: the tree as a tax<button
+          class="permalink"
+          type="button"
+          data-section="tax"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The failure mode is well documented, and the people who invented the
+        form are the ones who named it. Schaefer, in the same postmortem that
+        calls the tree his most revolutionary idea:
+      </p>
+      <blockquote>
+        <p>
+          "We also created a strategy element of choosing skills you might not
+          use, just so you can get to one further up the tree later."
+        </p>
+        <cite>Erich Schaefer, Postmortem: Blizzard's Diablo II (2000)</cite>
+      </blockquote>
+      <p>
+        Brevik later described what that produced in players: "It turned out a
+        lot of people were paralyzed by choice. You wouldn't think that would be
+        the case. It was like, 'Oh, the smarter thing to do is to save up
+        points, spend the minimum number of points possible on required skills,
+        then blow all the others on high-level skills.'" The optimal play was to
+        treat the middle of the tree as a toll road. He also named the other
+        cost, the build guide: "you're going to have the munchkin people that
+        run the numbers and say, 'This is the official best build, it's all over
+        the Internet, and unless you're playing this build, you're a noob.'"
+      </p>
+      <p>
+        A decade later, Blizzard said the same thing about its own trees, in
+        World of Warcraft. Greg Street, then lead systems designer, in the
+        Cataclysm post-mortem: "We thought the trees had become bloated with
+        filler instead of legitimately interesting talents." And in the post
+        announcing the overhaul that replaced them, he wrote the sentence that
+        every tree designer should keep on the wall:
+      </p>
+      <blockquote>
+        <p>
+          "You will have fewer choices. But you will have more choices that
+          matter. [...] In the case of the old trees, choosing the talent you
+          want from among the talents that don't interest you isn't an
+          interesting decision, it's a multiple choice test, and an easy one at
+          that."
+        </p>
+        <cite
+          >Greg "Ghostcrawler" Street, Seeing the Forest for the Talent
+          Trees</cite
+        >
+      </blockquote>
+      <p>
+        Retail World of Warcraft ended up with 21 talents over seven tiers,
+        swappable in any rested area for a trivial cost. The tree became a row
+        of choices. Nobody calls it a tree any more.
+      </p>
+
+      <h2 id="lies">
+        What goes wrong: a picture that lies<button
+          class="permalink"
+          type="button"
+          data-section="lies"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The other failure is visual, and it is the one that matters most for
+        Sanggup. Final Fantasy X's Sphere Grid has 828 nodes and looks like the
+        most open system ever shipped. Someone redrew it in straight lines, node
+        by node, and found the opposite: "normal traversal of the grid is
+        actually extremely linear. Multiple characters have stretches of over 50
+        nodes without any branches at all. Yuna's section does not really even
+        include a single practical choice during her initial pass through it."
+        The conclusion of that piece is the line to remember:
+      </p>
+      <blockquote>
+        <p>
+          "Just how much influence the interface to an underlying system can
+          have on a player's perception of it."
+        </p>
+        <cite
+          >GameInternals, Straightening Out Final Fantasy X's Sphere Grid</cite
+        >
+      </blockquote>
+      <p>
+        The branchy picture was not neutral. It told players they were choosing
+        when they were walking. Blizzard ran into the same wall from the other
+        side with Diablo IV: the first reveal showed a literal gnarled hell
+        tree, and by the 2022 beta it had become "a figurative tree, with nodes,
+        straight connective lines, and branches", which the reporting described
+        as the right call because "a more easily readable skill tree is what a
+        game like Diablo 4 needs". Four iterations, a keyword search in the
+        tree, and cluster gates that open once you have spent enough points: all
+        of it is legibility work.
+      </p>
+
+      <h2 id="good">
+        What the good ones actually do<button
+          class="permalink"
+          type="button"
+          data-section="good"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Five rules come out of the sources above, each with the game that shows
+        it best.
+      </p>
+      <div class="tscroll">
+        <table class="rules">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Where you can see it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Rule">
+                Show the top of the tree from the first minute
+              </td>
+              <td data-label="Where you can see it">
+                Diablo II, whose tabs showed the level-30 skills on day one.
+                Hedlund's line about seeing what the avatar is capable of
+                becoming is the design goal stated plainly.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Rule">
+                Few choices, far apart, not many choices that are close
+              </td>
+              <td data-label="Where you can see it">
+                World of Warcraft from Mists of Pandaria on: one talent every
+                fifteen levels, no filler tiers. Ghostcrawler's 10% damage
+                against 5% damage is the anti-example.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Rule">
+                Make each cluster readable as a whole build
+              </td>
+              <td data-label="Where you can see it">
+                Path of Exile, 1,325 passives, and Grinding Gear's own fix: "if
+                a new player sees a visually large group aligned with a specific
+                theme, then that cluster would make a fine basic build", which
+                meant removing the noob traps from the big clusters.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Rule">Price the mistake</td>
+              <td data-label="Where you can see it">
+                Hades, a single key to reset everything. Diablo II, no reset at
+                all for ten years. GDKeys' advice sits between them: full
+                respec, at a cost.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Rule">
+                Draw it so it can be read, not so it looks impressive
+              </td>
+              <td data-label="Where you can see it">
+                Diablo IV abandoning its hell tree. Skyrim going the other way
+                and making eighteen small constellations, one per skill, each
+                short enough to read at a glance.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sanggup">
+        What this means for Sanggup<button
+          class="permalink"
+          type="button"
+          data-section="sanggup"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Sanggup has 25 paths, 305 stages, 25 milestones. Every path is open from
+        the first day. No stage gates a stage in another path, nothing is
+        exclusive, and there is no way to lose progress by choosing wrongly,
+        because there is no choosing: all 305 stages can be finished in one run.
+        Under every source above, that makes it not a build system. It is a
+        curriculum with a record attached.
+      </p>
+      <p>
+        That matters because it tells you which half of the device to copy. The
+        commitment half does not apply: adding prerequisites between paths would
+        be inventing a choice the app does not have, and it would be the same
+        mistake as the Sphere Grid's picture, a structure drawn to look like
+        something it is not. The communication half applies completely, and
+        Sanggup currently does it badly: the live map is a 5 by 5 grid of rings,
+        which tells you how far along each path you are and nothing about the
+        shape of the whole thing.
+      </p>
+      <p>
+        Two smaller consequences. First, Sanggup's sub-runs, the talk and slides
+        halves of Speaking, are not a build choice either, since you can do
+        both. They are a route through one path, and the map should show them as
+        a fork only when that path is opened. Second, the app has no respec
+        problem, which is a gift: every game in this note spent effort on the
+        cost of changing your mind, and Sanggup can spend that effort on the
+        picture instead.
+      </p>
+
+      <h2 id="changes">
+        What I would change in the map<button
+          class="permalink"
+          type="button"
+          data-section="changes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The forest layout from the review still looks like the right base, for
+        the reason the research gives: it is the only one of the three that
+        draws the structure the app has. These are the changes the research
+        adds.
+      </p>
+      <figure>
+        <img
+          src="../assets/skill-trees-revised.svg"
+          alt="The forest redrawn with five named theme sections, a milestone diamond at the end of every branch, and one highlighted current row marked you are here."
+        />
+        <figcaption>
+          The revised forest at 326 px: five themes, 25 named branches, a
+          milestone diamond at the end of each, one row marked. Nothing is
+          joined to anything.
+        </figcaption>
+      </figure>
+      <ol class="changes">
+        <li>
+          <b>Group the 25 into named themes, and only name them.</b> Path of
+          Exile's lesson is that a big themed cluster should read as a viable
+          whole, so the map gets five section headings: home and body, mind,
+          people, safety and systems, craft and money. They are labels, not
+          gates, and the map says so. This is the one thing the constellation
+          layout got right, and it does not need any of its connectors.
+        </li>
+        <li>
+          <b>Mark every milestone on the closed map.</b> Diablo II's promise was
+          that you could see the top of the tree from the start. Sanggup's
+          milestones are that top: 25 of them, one per path. A diamond at the
+          end of each branch gives the whole map a horizon, which a row of ticks
+          does not.
+        </li>
+        <li>
+          <b>Highlight exactly one next step.</b> Not a menu of suggested paths.
+          One row, the path in progress, and inside it the next stage. That is
+          Ghostcrawler's rule applied to a curriculum: fewer things to choose
+          between, each of them worth doing.
+        </li>
+        <li>
+          <b>Never draw a connector between two paths.</b> The app has no
+          prerequisites between paths, and the Sphere Grid is the proof that a
+          branchy picture over a flat system changes how people behave. The only
+          fork the map is allowed to show is a real one, inside a path that has
+          sub-runs, and only when it is opened.
+        </li>
+        <li>
+          <b>Keep the lock-free design and say so on the map.</b> Every game
+          here pays for the weight of its choices. Sanggup's equivalent line is
+          that nothing is locked and nothing is lost, and a map that says that
+          is doing something no build tree can.
+        </li>
+      </ol>
+      <div class="note">
+        <b>Where this stops being trustworthy.</b> The five themes are my guess
+        at how his life divides up, not data: the app has no grouping field, and
+        a theme that mixes cooking with swimming will look wrong to somebody.
+        The cost estimates from the review still stand, since nothing here adds
+        structure, only labels and marks. And the research is a reading of
+        published interviews and analyses, not of the games' source or their
+        patch history beyond what the cited pieces state.
+      </div>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul class="sources">
+        <li>
+          Erich Schaefer, "Postmortem: Blizzard's Diablo II (2000)", Game
+          Developer, October 2000.
+          <a
+            href="https://www.gamedeveloper.com/design/postmortem-blizzard-s-i-diablo-ii-i-"
+            >gamedeveloper.com</a
+          >
+        </li>
+        <li>
+          David L. Craddock, "Branching out: How limiting skill choices made
+          Diablo 2 more fun", GamesBeat, July 2018, excerpted from Stay Awhile
+          and Listen: Book II, with quotes from Dave Brevik, Erich Schaefer,
+          Stieg Hedlund and Tyler Thompson.
+          <a
+            href="https://gamesbeat.com/branching-out-how-limiting-skill-choices-made-diablo-2-more-fun/"
+            >gamesbeat.com</a
+          >
+        </li>
+        <li>
+          Nicolas Kraj, "Keys to Meaningful Skill Trees", GDKeys, 2020.
+          <a href="https://gdkeys.com/keys-to-meaningful-skill-trees/"
+            >gdkeys.com</a
+          >
+        </li>
+        <li>
+          "Straightening Out Final Fantasy X's Sphere Grid", GameInternals,
+          February 2011.
+          <a
+            href="https://gameinternals.com/post/3364162387/straightening-out-final-fantasy-xs-sphere-grid"
+            >gameinternals.com</a
+          >
+        </li>
+        <li>
+          Greg "Ghostcrawler" Street, "Seeing the Forest for the Talent Trees",
+          World of Warcraft, December 2011.
+          <a href="http://worldofwarcraft.blizzard.com/en-us/news/4055148"
+            >worldofwarcraft.blizzard.com</a
+          >
+        </li>
+        <li>
+          Ghostcrawler's Cataclysm post-mortem, quoted in full by MMO-Champion,
+          March 2012.
+          <a
+            href="https://www.mmo-champion.com/content/2671-MoP-Beta-Around-the-Corner-Cataclysm-Post-Mortem-by-Ghostcrawler"
+            >mmo-champion.com</a
+          >
+        </li>
+        <li>
+          Grinding Gear Games, "1.2.0 Improvements to New User Experience",
+          development manifesto, April 2014.
+          <a href="https://www.pathofexile.com/forum/view-thread/889673"
+            >pathofexile.com</a
+          >
+        </li>
+        <li>
+          "Passive Skill Tree", Path of Exile, the official page describing "a
+          vast web of 1325 skills".
+          <a href="https://www.pathofexile.com/passive-skill-tree"
+            >pathofexile.com</a
+          >
+        </li>
+        <li>
+          Michael McWhertor, "Diablo 4's skill tree has changed dramatically",
+          Polygon, December 2022, including Rod Fergusson on Diablo II and III.
+          <a
+            href="https://www.polygon.com/23498485/diablo-4-skill-tree-changes-alpha-beta/"
+            >polygon.com</a
+          >
+        </li>
+        <li>
+          "Diablo IV Skill Trees Explained", Wowhead, November 2022, summarising
+          the IGN developer interview on iterations, cluster gating and
+          re-specs.
+          <a
+            href="https://www.wowhead.com/diablo-4/news/diablo-iv-skill-trees-explained-re-specs-depth-of-customization-sense-of-329742"
+            >wowhead.com</a
+          >
+        </li>
+        <li>
+          "Mirror of Night", Hades Wiki, for the alternate upgrade versions and
+          the key-priced reset.
+          <a href="https://hades.wiki.gg/wiki/Hades:Mirror_of_Night"
+            >hades.wiki.gg</a
+          >
+        </li>
+        <li>
+          "Skyrim: Skills", Unofficial Elder Scrolls Pages, for the eighteen
+          skill constellations and their perk counts.
+          <a href="https://en.uesp.net/wiki/Skyrim:Perks">en.uesp.net</a>
+        </li>
+        <li>
+          "Talent", Wowpedia, for the current retail shape: 21 talents over
+          seven tiers, swappable cheaply.
+          <a href="https://wowpedia.fandom.com/wiki/Talent"
+            >wowpedia.fandom.com</a
+          >
+        </li>
+      </ul>
+
+      <footer>
+        <p>
+          The map this is written about:
+          <a href="https://vanipy.com/kaji/sanggup-map/"
+            >three layouts, reviewed</a
+          >. The app:
+          <a href="https://vanipy.com/sanggup/">vanipy.com/sanggup</a>.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch (e) {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
