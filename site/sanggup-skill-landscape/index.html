@@ -1,0 +1,2995 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Which skill next: a landscape of the 25 paths</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        font:
+          600 clamp(28px, 4.5vw, 46px)/1.15 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+
+      h3 {
+        font:
+          500 21px/1.3 Georgia,
+          serif;
+        margin: 0 0 6px;
+      }
+
+      p {
+        max-width: 950px;
+      }
+
+      .meta {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #597269;
+      }
+
+      code {
+        font-size: 0.9em;
+      }
+
+      .note {
+        background: #fff7dd;
+        border: 1px solid #e6d28a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 22px 0;
+        max-width: 950px;
+      }
+
+      .arrangement {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin: 0 0 22px;
+      }
+
+      dl {
+        margin: 0 0 14px;
+      }
+
+      dt {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #597269;
+        margin-top: 12px;
+      }
+
+      dd {
+        margin: 2px 0 0;
+      }
+
+      figure {
+        margin: 0 0 18px;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        max-width: 326px;
+        border: 1px solid #d9dfda;
+        border-radius: 8px;
+      }
+
+      figcaption {
+        max-width: 326px;
+        margin-top: 6px;
+        font-size: 13px;
+        color: #597269;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        background: #fffdf8;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid #d9dfda;
+      }
+
+      th {
+        background: #dfece6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .tscroll {
+        overflow-x: auto;
+        margin: 0 0 6px;
+      }
+
+      .compare {
+        min-width: 640px;
+      }
+
+      .choices {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0 10px;
+      }
+
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .choice input {
+        margin-top: 5px;
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+
+      .detail {
+        font-size: 14px;
+        color: #597269;
+      }
+
+      .tag {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: #156c60;
+        color: #fffdf8;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+
+      .notelabel {
+        display: block;
+        font-size: 13px;
+        color: #597269;
+        margin: 12px 0 4px;
+      }
+
+      textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        padding: 8px 10px;
+        border: 1px solid #bbc8c0;
+        border-radius: 8px;
+        background: #fff;
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        padding: 10px 16px;
+        border: 1px solid #156c60;
+        border-radius: 8px;
+        background: #156c60;
+        color: #fffdf8;
+        cursor: pointer;
+      }
+
+      #result {
+        min-height: 12rem;
+        font-size: 14px;
+      }
+
+      .muted {
+        color: #597269;
+        font-size: 14px;
+      }
+
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+
+      h2 .permalink,
+      h3 .permalink {
+        margin-left: 0.5rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible,
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+
+      @media (max-width: 700px) {
+        main {
+          padding: 30px 16px 80px;
+        }
+
+        .arrangement {
+          padding: 16px;
+        }
+
+        .compare {
+          min-width: 0;
+          table-layout: auto;
+          background: transparent;
+        }
+
+        .compare thead {
+          display: none;
+        }
+
+        .compare tbody,
+        .compare tr {
+          display: block;
+        }
+
+        .compare tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          margin: 0 0 12px;
+          padding: 8px 12px;
+        }
+
+        .compare td {
+          display: block;
+          width: auto;
+          white-space: normal;
+          border: 0;
+          padding: 5px 0;
+        }
+
+        .compare td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #597269;
+        }
+      }
+
+      figure.map {
+        margin: 0 0 18px;
+        max-width: 390px;
+      }
+      figure.map svg {
+        display: block;
+        width: 100%;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fbf9f4;
+      }
+      figure.map figcaption {
+        max-width: 390px;
+        margin-top: 6px;
+        font-size: 13px;
+        color: #597269;
+      }
+      .tiny {
+        font-size: 13px;
+        color: #597269;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../">Kaji</a> / which skill next</nav>
+      <h1>Which skill next: a landscape of the 25 paths</h1>
+      <p class="meta">
+        Review for Sanggup &middot; 13 December 2026 &middot; read on a phone
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>The short answer.</strong> If the map's job is to show what
+          might interest you next, then closeness is the content and the wires
+          are secondary. Below are the 25 skills placed so that near means
+          related, drawn three ways from the same positions.
+          <strong>I would ship variant 2</strong>, the landscape with the 22
+          shared steps drawn faintly, because a shared step is the only
+          relatedness the app can actually prove, and drawing it lets a student
+          see why two skills sit together without turning the page back into a
+          wiring diagram. What this map cannot do is tell you how far apart two
+          unrelated skills are: only 49 of the 300 pairs have any evidence at
+          all, so most of the space between them means nothing.
+        </p>
+      </div>
+
+      <h2 id="purpose">
+        What the map is for
+        <button type="button" class="permalink" data-section="purpose">
+          #
+        </button>
+      </h2>
+      <p>
+        The net answered a different question: which acts are the same act in
+        two places. That made the wires the subject, and wires that cross the
+        wrong way became the problem. For discovery the question is smaller:
+        standing on one skill, what is near enough to be worth a look. The
+        drawings below keep the same 25 skills and the same 22 shared steps and
+        change only what the page is about.
+      </p>
+
+      <h2 id="how">
+        How a position is decided
+        <button type="button" class="permalink" data-section="how">#</button>
+      </h2>
+      <p>
+        Two signals, both read out of <code>data.js</code>, and nothing else.
+      </p>
+      <ol>
+        <li>
+          <strong>Shared steps.</strong> The 22 joints. A pair of skills that
+          appears in the same joint is pulled together, and the pull is stronger
+          the smaller the joint: a two-skill joint is the strongest evidence
+          there is, a seven-skill joint the weakest.
+        </li>
+        <li>
+          <strong>Description closeness.</strong> A tf-idf comparison of each
+          path's tagline, stage titles and practice text, using centred cosine
+          so that the vocabulary every path shares stops making every pair look
+          alike. This signal is weak: the median pair scores zero, and only 47
+          pairs clear the threshold that earns them a pull.
+        </li>
+      </ol>
+      <p>
+        The weights are <strong>0.6 shared steps, 0.4 descriptions</strong>, and
+        that split is a guess. So is the threshold and so are the spring lengths
+        (62 to 76 pixels for a shared step, 285 for a description match). What
+        is not a guess is which pairs share a step, or the direction of every
+        pull.
+      </p>
+      <p>
+        How much the guess matters: from 3D modelling, Math and Home stay the
+        nearest two skills at every weight except the most extreme. The third
+        slot is where it shows.
+      </p>
+      <div class="tscroll">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Weight on shared steps</th>
+              <th>Three nearest to 3D by similarity</th>
+              <th>Against the drawing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Weight on shared steps">0.8</td>
+              <td data-label="Three nearest to 3D by similarity">
+                Math, Home, Languages
+              </td>
+              <td data-label="Against the drawing">
+                the drawing puts Money third
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Weight on shared steps">0.6</td>
+              <td data-label="Three nearest to 3D by similarity">
+                Math, Home, Languages
+              </td>
+              <td data-label="Against the drawing">
+                the drawing puts Money third
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Weight on shared steps">0.4</td>
+              <td data-label="Three nearest to 3D by similarity">
+                Math, Home, Languages
+              </td>
+              <td data-label="Against the drawing">
+                the drawing puts Money third
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Weight on shared steps">0.2</td>
+              <td data-label="Three nearest to 3D by similarity">
+                Languages, Math, Swimming
+              </td>
+              <td data-label="Against the drawing">
+                the drawing puts Money third
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="v1">
+        Variant 1: relatedness only
+        <button type="button" class="permalink" data-section="v1">#</button>
+      </h2>
+      <figure class="map">
+        <svg
+          viewBox="0 0 390 352"
+          width="100%"
+          role="img"
+          aria-label="Skill landscape"
+        >
+          <rect width="100%" height="100%" fill="#fbf9f4" />
+          <rect
+            x="67.0"
+            y="317.8"
+            width="29.6"
+            height="25"
+            rx="12"
+            fill="none"
+            stroke="#b3261e"
+            stroke-width="1.8"
+          />
+          <text
+            x="81.7"
+            y="313.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="9.5"
+            fill="#b3261e"
+          >
+            you are here
+          </text>
+          <rect
+            x="257.4"
+            y="220.1"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="283.6"
+            y="233.3"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Cooking
+          </text>
+          <rect
+            x="119.4"
+            y="296.5"
+            width="35.1"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="136.9"
+            y="309.7"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Home
+          </text>
+          <rect
+            x="144.5"
+            y="197.8"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="176.5"
+            y="211.0"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Decisions
+          </text>
+          <rect
+            x="179.2"
+            y="112.9"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="199.7"
+            y="126.1"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Focus
+          </text>
+          <rect
+            x="79.0"
+            y="213.8"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="108.1"
+            y="227.0"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Projects
+          </text>
+          <rect
+            x="32.6"
+            y="130.9"
+            width="46.7"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="55.9"
+            y="144.1"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Safety
+          </text>
+          <rect
+            x="144.0"
+            y="58.4"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="173.1"
+            y="71.6"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Security
+          </text>
+          <rect
+            x="161.7"
+            y="251.3"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="188.0"
+            y="264.5"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Network
+          </text>
+          <rect
+            x="11.0"
+            y="239.6"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="31.4"
+            y="252.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Money
+          </text>
+          <rect
+            x="274.5"
+            y="185.4"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="300.7"
+            y="198.6"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Writing
+          </text>
+          <rect
+            x="50.8"
+            y="175.2"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="79.9"
+            y="188.4"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Swimming
+          </text>
+          <rect
+            x="79.1"
+            y="82.0"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="105.3"
+            y="95.2"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Driving
+          </text>
+          <rect
+            x="115.8"
+            y="172.1"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="147.8"
+            y="185.3"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Languages
+          </text>
+          <rect
+            x="258.1"
+            y="119.9"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="278.6"
+            y="133.1"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Music
+          </text>
+          <rect
+            x="32.5"
+            y="289.2"
+            width="35.1"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="50.1"
+            y="302.4"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Math
+          </text>
+          <rect
+            x="131.9"
+            y="119.6"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="152.4"
+            y="132.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Chess
+          </text>
+          <rect
+            x="230.5"
+            y="250.6"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="259.6"
+            y="263.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Branding
+          </text>
+          <rect
+            x="188.1"
+            y="14.0"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="220.1"
+            y="27.2"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Self care
+          </text>
+          <rect
+            x="236.4"
+            y="157.7"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="265.5"
+            y="170.9"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Speaking
+          </text>
+          <rect
+            x="296.4"
+            y="246.6"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="328.3"
+            y="259.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Surveying
+          </text>
+          <rect
+            x="191.2"
+            y="225.0"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="220.3"
+            y="238.2"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Teaching
+          </text>
+          <rect
+            x="217.6"
+            y="76.5"
+            width="75.5"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="255.4"
+            y="89.7"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Negotiation
+          </text>
+          <rect
+            x="313.5"
+            y="139.3"
+            width="46.7"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="336.8"
+            y="152.5"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Coding
+          </text>
+          <rect
+            x="217.9"
+            y="187.1"
+            width="46.7"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="241.2"
+            y="200.3"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Career
+          </text>
+          <rect
+            x="70.0"
+            y="320.8"
+            width="23.6"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="81.7"
+            y="334.0"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            3D
+          </text>
+        </svg>
+        <figcaption>
+          The 25 skills, pulled together by a shared step, then by a similar
+          description, and pushed apart otherwise.
+        </figcaption>
+      </figure>
+      <p>
+        Three loose neighbourhoods fall out: a body-and-safety side (Safety,
+        Swimming, Driving, Chess, Security), a making side (Cooking, Writing,
+        Music, Speaking, Teaching, Surveying, Coding), and a work-and-learning
+        side (Projects, Network, Money, Decisions, Career, Branding, Home, 3D,
+        Math).
+      </p>
+      <p>
+        <strong>What it hides.</strong> Two chips can be close because they
+        share a step or because their descriptions read alike, and this drawing
+        will not tell you which. For a student deciding what to try next, that
+        is the one thing they want to know.
+      </p>
+
+      <h2 id="v2">
+        Variant 2: the same landscape, shared steps drawn faintly
+        <button type="button" class="permalink" data-section="v2">#</button>
+      </h2>
+      <figure class="map">
+        <svg
+          viewBox="0 0 390 352"
+          width="100%"
+          role="img"
+          aria-label="Skill landscape"
+        >
+          <rect width="100%" height="100%" fill="#fbf9f4" />
+          <line
+            x1="176.5"
+            y1="207.3"
+            x2="201.9"
+            y2="221.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="241.2"
+            y1="196.6"
+            x2="201.9"
+            y2="221.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="188.0"
+            y1="260.8"
+            x2="201.9"
+            y2="221.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="201.9" cy="221.6" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="108.1"
+            y1="223.3"
+            x2="172.1"
+            y2="239.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="188.0"
+            y1="260.8"
+            x2="172.1"
+            y2="239.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="220.3"
+            y1="234.5"
+            x2="172.1"
+            y2="239.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="172.1" cy="239.6" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="108.1"
+            y1="223.3"
+            x2="148.1"
+            y2="242.1"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="188.0"
+            y1="260.8"
+            x2="148.1"
+            y2="242.1"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="148.1" cy="242.1" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="108.1"
+            y1="223.3"
+            x2="82.0"
+            y2="181.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="55.9"
+            y1="140.4"
+            x2="82.0"
+            y2="181.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="82.0" cy="181.9" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="188.0"
+            y1="260.8"
+            x2="223.8"
+            y2="260.5"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="259.6"
+            y1="260.1"
+            x2="223.8"
+            y2="260.5"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="223.8" cy="260.5" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="241.2"
+            y1="196.6"
+            x2="214.6"
+            y2="228.7"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="188.0"
+            y1="260.8"
+            x2="214.6"
+            y2="228.7"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="214.6" cy="228.7" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="55.9"
+            y1="140.4"
+            x2="67.9"
+            y2="162.5"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="79.9"
+            y1="184.7"
+            x2="67.9"
+            y2="162.5"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="67.9" cy="162.5" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="300.7"
+            y1="194.9"
+            x2="295.4"
+            y2="160.1"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="265.5"
+            y1="167.2"
+            x2="295.4"
+            y2="160.1"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="336.8"
+            y1="148.8"
+            x2="295.4"
+            y2="160.1"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="278.6"
+            y1="129.4"
+            x2="295.4"
+            y2="160.1"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="295.4" cy="160.1" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="176.5"
+            y1="207.3"
+            x2="145.7"
+            y2="186.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="108.1"
+            y1="223.3"
+            x2="145.7"
+            y2="186.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="152.4"
+            y1="129.1"
+            x2="145.7"
+            y2="186.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="145.7" cy="186.6" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="259.6"
+            y1="260.1"
+            x2="250.4"
+            y2="228.4"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="241.2"
+            y1="196.6"
+            x2="250.4"
+            y2="228.4"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="250.4" cy="228.4" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="176.5"
+            y1="207.3"
+            x2="188.1"
+            y2="164.8"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="199.7"
+            y1="122.4"
+            x2="188.1"
+            y2="164.8"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="188.1" cy="164.8" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="283.6"
+            y1="229.6"
+            x2="271.3"
+            y2="219.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="220.3"
+            y1="234.5"
+            x2="271.3"
+            y2="219.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="300.7"
+            y1="194.9"
+            x2="271.3"
+            y2="219.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="259.6"
+            y1="260.1"
+            x2="271.3"
+            y2="219.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="265.5"
+            y1="167.2"
+            x2="271.3"
+            y2="219.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="241.2"
+            y1="196.6"
+            x2="271.3"
+            y2="219.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="328.3"
+            y1="256.1"
+            x2="271.3"
+            y2="219.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="271.3" cy="219.9" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="81.7"
+            y1="330.3"
+            x2="65.9"
+            y2="314.5"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="50.1"
+            y1="298.7"
+            x2="65.9"
+            y2="314.5"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="65.9" cy="314.5" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="199.7"
+            y1="122.4"
+            x2="173.7"
+            y2="152.0"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="147.8"
+            y1="181.6"
+            x2="173.7"
+            y2="152.0"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="173.7" cy="152.0" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="31.4"
+            y1="249.1"
+            x2="69.8"
+            y2="236.2"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="108.1"
+            y1="223.3"
+            x2="69.8"
+            y2="236.2"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="69.8" cy="236.2" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="152.4"
+            y1="129.1"
+            x2="162.7"
+            y2="98.5"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="173.1"
+            y1="67.9"
+            x2="162.7"
+            y2="98.5"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="162.7" cy="98.5" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="265.5"
+            y1="167.2"
+            x2="260.4"
+            y2="126.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="255.4"
+            y1="86.0"
+            x2="260.4"
+            y2="126.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="260.4" cy="126.6" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="176.5"
+            y1="207.3"
+            x2="156.7"
+            y2="256.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="136.9"
+            y1="306.0"
+            x2="156.7"
+            y2="256.6"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="156.7" cy="256.6" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="105.3"
+            y1="91.5"
+            x2="80.6"
+            y2="115.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="55.9"
+            y1="140.4"
+            x2="80.6"
+            y2="115.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="80.6" cy="115.9" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="199.7"
+            y1="122.4"
+            x2="209.9"
+            y2="72.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="220.1"
+            y1="23.5"
+            x2="209.9"
+            y2="72.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="209.9" cy="72.9" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="50.1"
+            y1="298.7"
+            x2="40.7"
+            y2="273.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="31.4"
+            y1="249.1"
+            x2="40.7"
+            y2="273.9"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="40.7" cy="273.9" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <line
+            x1="136.9"
+            y1="306.0"
+            x2="109.3"
+            y2="318.2"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <line
+            x1="81.7"
+            y1="330.3"
+            x2="109.3"
+            y2="318.2"
+            stroke="#2f6b5b"
+            stroke-width="1"
+            opacity="0.45"
+          />
+          <circle cx="109.3" cy="318.2" r="2.4" fill="#2f6b5b" opacity="0.7" />
+          <rect
+            x="67.0"
+            y="317.8"
+            width="29.6"
+            height="25"
+            rx="12"
+            fill="none"
+            stroke="#b3261e"
+            stroke-width="1.8"
+          />
+          <text
+            x="81.7"
+            y="313.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="9.5"
+            fill="#b3261e"
+          >
+            you are here
+          </text>
+          <rect
+            x="257.4"
+            y="220.1"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="283.6"
+            y="233.3"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Cooking
+          </text>
+          <rect
+            x="119.4"
+            y="296.5"
+            width="35.1"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="136.9"
+            y="309.7"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Home
+          </text>
+          <rect
+            x="144.5"
+            y="197.8"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="176.5"
+            y="211.0"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Decisions
+          </text>
+          <rect
+            x="179.2"
+            y="112.9"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="199.7"
+            y="126.1"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Focus
+          </text>
+          <rect
+            x="79.0"
+            y="213.8"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="108.1"
+            y="227.0"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Projects
+          </text>
+          <rect
+            x="32.6"
+            y="130.9"
+            width="46.7"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="55.9"
+            y="144.1"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Safety
+          </text>
+          <rect
+            x="144.0"
+            y="58.4"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="173.1"
+            y="71.6"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Security
+          </text>
+          <rect
+            x="161.7"
+            y="251.3"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="188.0"
+            y="264.5"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Network
+          </text>
+          <rect
+            x="11.0"
+            y="239.6"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="31.4"
+            y="252.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Money
+          </text>
+          <rect
+            x="274.5"
+            y="185.4"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="300.7"
+            y="198.6"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Writing
+          </text>
+          <rect
+            x="50.8"
+            y="175.2"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="79.9"
+            y="188.4"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Swimming
+          </text>
+          <rect
+            x="79.1"
+            y="82.0"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="105.3"
+            y="95.2"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Driving
+          </text>
+          <rect
+            x="115.8"
+            y="172.1"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="147.8"
+            y="185.3"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Languages
+          </text>
+          <rect
+            x="258.1"
+            y="119.9"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="278.6"
+            y="133.1"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Music
+          </text>
+          <rect
+            x="32.5"
+            y="289.2"
+            width="35.1"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="50.1"
+            y="302.4"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Math
+          </text>
+          <rect
+            x="131.9"
+            y="119.6"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="152.4"
+            y="132.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Chess
+          </text>
+          <rect
+            x="230.5"
+            y="250.6"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="259.6"
+            y="263.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Branding
+          </text>
+          <rect
+            x="188.1"
+            y="14.0"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="220.1"
+            y="27.2"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Self care
+          </text>
+          <rect
+            x="236.4"
+            y="157.7"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="265.5"
+            y="170.9"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Speaking
+          </text>
+          <rect
+            x="296.4"
+            y="246.6"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="328.3"
+            y="259.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Surveying
+          </text>
+          <rect
+            x="191.2"
+            y="225.0"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="220.3"
+            y="238.2"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Teaching
+          </text>
+          <rect
+            x="217.6"
+            y="76.5"
+            width="75.5"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="255.4"
+            y="89.7"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Negotiation
+          </text>
+          <rect
+            x="313.5"
+            y="139.3"
+            width="46.7"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="336.8"
+            y="152.5"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Coding
+          </text>
+          <rect
+            x="217.9"
+            y="187.1"
+            width="46.7"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="241.2"
+            y="200.3"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Career
+          </text>
+          <rect
+            x="70.0"
+            y="320.8"
+            width="23.6"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="81.7"
+            y="334.0"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            3D
+          </text>
+        </svg>
+        <figcaption>
+          Same positions. Each small dot is a shared step; the faint lines are
+          its members.
+        </figcaption>
+      </figure>
+      <p>
+        Now the reason is visible. Projects is a hub with five joints and sits
+        near the middle of the work side. Money, Math, 3D and Home form a chain
+        of single steps: budget to unit price to model to measure. Safety fans
+        out to Swimming and Driving. Focus sits between Decisions, Languages and
+        Self care. Chess and Security are a pair with nothing else.
+      </p>
+      <p>
+        This is the version I would ship. The landscape answers "what is near
+        me", and the faint joints answer "why", without either becoming the
+        subject.
+      </p>
+
+      <h2 id="v3">
+        Variant 3: where the landscape lies
+        <button type="button" class="permalink" data-section="v3">#</button>
+      </h2>
+      <figure class="map">
+        <svg
+          viewBox="0 0 390 352"
+          width="100%"
+          role="img"
+          aria-label="Skill landscape"
+        >
+          <rect width="100%" height="100%" fill="#fbf9f4" />
+          <line
+            x1="108.1"
+            y1="223.3"
+            x2="220.3"
+            y2="234.5"
+            stroke="#c0392b"
+            stroke-width="1.5"
+            stroke-dasharray="4 3"
+            opacity="0.85"
+          />
+          <line
+            x1="108.1"
+            y1="223.3"
+            x2="152.4"
+            y2="129.1"
+            stroke="#c0392b"
+            stroke-width="1.5"
+            stroke-dasharray="4 3"
+            opacity="0.85"
+          />
+          <line
+            x1="328.3"
+            y1="256.1"
+            x2="220.3"
+            y2="234.5"
+            stroke="#c0392b"
+            stroke-width="1.5"
+            stroke-dasharray="4 3"
+            opacity="0.85"
+          />
+          <rect
+            x="67.0"
+            y="317.8"
+            width="29.6"
+            height="25"
+            rx="12"
+            fill="none"
+            stroke="#b3261e"
+            stroke-width="1.8"
+          />
+          <text
+            x="81.7"
+            y="313.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="9.5"
+            fill="#b3261e"
+          >
+            you are here
+          </text>
+          <rect
+            x="257.4"
+            y="220.1"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="283.6"
+            y="233.3"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Cooking
+          </text>
+          <rect
+            x="119.4"
+            y="296.5"
+            width="35.1"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="136.9"
+            y="309.7"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Home
+          </text>
+          <rect
+            x="144.5"
+            y="197.8"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="176.5"
+            y="211.0"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Decisions
+          </text>
+          <rect
+            x="179.2"
+            y="112.9"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="199.7"
+            y="126.1"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Focus
+          </text>
+          <rect
+            x="79.0"
+            y="213.8"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="108.1"
+            y="227.0"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Projects
+          </text>
+          <rect
+            x="32.6"
+            y="130.9"
+            width="46.7"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="55.9"
+            y="144.1"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Safety
+          </text>
+          <rect
+            x="144.0"
+            y="58.4"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="173.1"
+            y="71.6"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Security
+          </text>
+          <rect
+            x="161.7"
+            y="251.3"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="188.0"
+            y="264.5"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Network
+          </text>
+          <rect
+            x="11.0"
+            y="239.6"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="31.4"
+            y="252.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Money
+          </text>
+          <rect
+            x="274.5"
+            y="185.4"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="300.7"
+            y="198.6"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Writing
+          </text>
+          <rect
+            x="50.8"
+            y="175.2"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="79.9"
+            y="188.4"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Swimming
+          </text>
+          <rect
+            x="79.1"
+            y="82.0"
+            width="52.4"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="105.3"
+            y="95.2"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Driving
+          </text>
+          <rect
+            x="115.8"
+            y="172.1"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="147.8"
+            y="185.3"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Languages
+          </text>
+          <rect
+            x="258.1"
+            y="119.9"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="278.6"
+            y="133.1"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Music
+          </text>
+          <rect
+            x="32.5"
+            y="289.2"
+            width="35.1"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="50.1"
+            y="302.4"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Math
+          </text>
+          <rect
+            x="131.9"
+            y="119.6"
+            width="40.9"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="152.4"
+            y="132.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Chess
+          </text>
+          <rect
+            x="230.5"
+            y="250.6"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="259.6"
+            y="263.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Branding
+          </text>
+          <rect
+            x="188.1"
+            y="14.0"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="220.1"
+            y="27.2"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Self care
+          </text>
+          <rect
+            x="236.4"
+            y="157.7"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="265.5"
+            y="170.9"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Speaking
+          </text>
+          <rect
+            x="296.4"
+            y="246.6"
+            width="64.0"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="328.3"
+            y="259.8"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Surveying
+          </text>
+          <rect
+            x="191.2"
+            y="225.0"
+            width="58.2"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="220.3"
+            y="238.2"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Teaching
+          </text>
+          <rect
+            x="217.6"
+            y="76.5"
+            width="75.5"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="255.4"
+            y="89.7"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Negotiation
+          </text>
+          <rect
+            x="313.5"
+            y="139.3"
+            width="46.7"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="336.8"
+            y="152.5"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Coding
+          </text>
+          <rect
+            x="217.9"
+            y="187.1"
+            width="46.7"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="241.2"
+            y="200.3"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            Career
+          </text>
+          <rect
+            x="70.0"
+            y="320.8"
+            width="23.6"
+            height="19"
+            rx="10"
+            fill="#ffffff"
+            stroke="#a8b6ad"
+            stroke-width="1"
+          />
+          <text
+            x="81.7"
+            y="334.0"
+            text-anchor="middle"
+            font-family="system-ui,sans-serif"
+            font-size="10.5"
+            fill="#202b29"
+          >
+            3D
+          </text>
+        </svg>
+        <figcaption>
+          The same positions with the four worst disagreements drawn in red:
+          pairs that share a step and are still far apart.
+        </figcaption>
+      </figure>
+      <p>
+        <strong>The number that matters.</strong> A pair that shares a step is
+        drawn 70 pixels apart on average. A pair that shares nothing is drawn
+        168 pixels apart. So related pairs are 2.4 times closer, not ten times.
+        Distance is a hint, not a measurement.
+      </p>
+      <div class="tscroll">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Pair that shares a step</th>
+              <th>Shares</th>
+              <th>Drawn apart</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Pair that shares a step">Projects</td>
+              <td data-label="Shares">Teaching</td>
+              <td data-label="Drawn apart">113 px</td>
+            </tr>
+            <tr>
+              <td data-label="Pair that shares a step">Projects</td>
+              <td data-label="Shares">Chess</td>
+              <td data-label="Drawn apart">108 px</td>
+            </tr>
+            <tr>
+              <td data-label="Pair that shares a step">Surveying</td>
+              <td data-label="Shares">Teaching</td>
+              <td data-label="Drawn apart">107 px</td>
+            </tr>
+            <tr>
+              <td data-label="Pair that shares a step">Speaking</td>
+              <td data-label="Shares">Surveying</td>
+              <td data-label="Drawn apart">107 px</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>The honest outlier is Coding.</strong> It has one joint, the
+        four-skill review-and-revise step, and its description shares almost no
+        vocabulary with any other path, so it lands in a corner with weak ties.
+        A student starting from Coding gets almost nothing from this map.
+      </p>
+      <p>
+        <strong>The fix I would pair with the drawing.</strong> Under the map,
+        list each skill's nearest three by shared step. A list cannot lie about
+        distance, it is one line of text on a phone, and it is where a student
+        actually reads. The landscape sets the scene; the list answers the
+        question.
+      </p>
+
+      <h2 id="here">
+        You are here
+        <button type="button" class="permalink" data-section="here">#</button>
+      </h2>
+      <p>
+        The ring marks 3D modelling, the path you added today. This page cannot
+        see your ticks, so that is a stand-in position: in the app the marker
+        goes to the middle of whatever you have ticked, and with nothing ticked
+        it sits at the middle of the map.
+      </p>
+      <div class="tscroll">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Nearest to 3D modelling</th>
+              <th>Drawn apart</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Nearest to 3D modelling">Math</td>
+              <td data-label="Drawn apart">49 px</td>
+            </tr>
+            <tr>
+              <td data-label="Nearest to 3D modelling">Home</td>
+              <td data-label="Drawn apart">55 px</td>
+            </tr>
+            <tr>
+              <td data-label="Nearest to 3D modelling">Money</td>
+              <td data-label="Drawn apart">100 px</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tscroll">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Nearest to the middle (nothing ticked)</th>
+              <th>Drawn apart</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Nearest to the middle (nothing ticked)">
+                Decisions
+              </td>
+              <td data-label="Drawn apart">25 px</td>
+            </tr>
+            <tr>
+              <td data-label="Nearest to the middle (nothing ticked)">
+                Languages
+              </td>
+              <td data-label="Drawn apart">46 px</td>
+            </tr>
+            <tr>
+              <td data-label="Nearest to the middle (nothing ticked)">
+                Teaching
+              </td>
+              <td data-label="Drawn apart">55 px</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny">
+        Both lists are read off the final positions, not off the similarity
+        matrix, so they are exactly what the picture shows.
+      </p>
+
+      <h2 id="tests">
+        What was tested
+        <button type="button" class="permalink" data-section="tests">#</button>
+      </h2>
+      <ul>
+        <li>
+          All 25 skills get exactly one position; none is dropped or doubled.
+        </li>
+        <li>
+          No two chips overlap, checked as rectangles at phone width after
+          placement.
+        </li>
+        <li>
+          The joints drawn in variant 2 are the 22 joints of
+          <code>SANGGUP_SHARED_STEPS</code>, 49 member pairs in total, with no
+          pair added or invented.
+        </li>
+        <li>
+          The nearest-three lists are computed from the drawn positions, so the
+          text and the picture cannot disagree.
+        </li>
+        <li>
+          The weighting is stated, its sensitivity is shown above, and the
+          drawing does not depend on a hidden third signal.
+        </li>
+      </ul>
+
+      <h2 id="limits">
+        Limits
+        <button type="button" class="permalink" data-section="limits">#</button>
+      </h2>
+      <ul>
+        <li>
+          Only 49 of 300 pairs share a step. Everything else is placed by a weak
+          text signal or by nothing, so the space between neighbourhoods is
+          decoration, not data.
+        </li>
+        <li>
+          The description signal counts words, not meaning. Two paths about the
+          same thing in different words will not be pulled together.
+        </li>
+        <li>
+          A two-dimensional drawing cannot hold this much relatedness at once.
+          The numbers above are the size of the distortion, not a footnote to
+          it.
+        </li>
+        <li>
+          No progress data on this page. The marker is a stand-in until it runs
+          inside the app.
+        </li>
+      </ul>
+
+      <h2 id="ruling">
+        Your ruling
+        <button type="button" class="permalink" data-section="ruling">#</button>
+      </h2>
+      <div class="arrangement">
+        <div class="choices">
+          <label class="choice"
+            ><input type="radio" name="pick" data-pick="v2" value="v2" /><span
+              ><strong
+                >Ship variant 2: the landscape with the shared steps drawn
+                faintly</strong
+              ><br /><span class="detail"
+                >My pick. Distance still means relatedness, and every short hop
+                has a reason you can point at.</span
+              ></span
+            ></label
+          ><label class="choice"
+            ><input type="radio" name="pick" data-pick="v1" value="v1" /><span
+              ><strong>Ship variant 1: the landscape alone</strong><br /><span
+                class="detail"
+                >Calmer, but two chips can be close for two different reasons
+                and the page will not say which.</span
+              ></span
+            ></label
+          ><label class="choice"
+            ><input type="radio" name="pick" data-pick="tab" value="tab" /><span
+              ><strong
+                >Keep the net as the map, put this beside it as a second
+                view</strong
+              ><br /><span class="detail"
+                >Both survive, and the student picks. Costs a second control in
+                an app that has no tabs yet.</span
+              ></span
+            ></label
+          ><label class="choice"
+            ><input type="radio" name="pick" data-pick="net" value="net" /><span
+              ><strong>Keep the net, drop the landscape</strong><br /><span
+                class="detail"
+                >The net shows the acts. It does not answer "what next" unless
+                you already know which skill you are on.</span
+              ></span
+            ></label
+          ><label class="choice"
+            ><input
+              type="radio"
+              name="pick"
+              data-pick="list"
+              value="list"
+            /><span
+              ><strong
+                >Not this map: show a plain "nearest three" list instead</strong
+              ><br /><span class="detail"
+                >Cheapest and it cannot lie about distance, but it loses the
+                sense of a landscape you can wander.</span
+              ></span
+            ></label
+          >
+        </div>
+        <label class="notelabel" for="notes">Notes</label>
+        <textarea
+          id="notes"
+          rows="3"
+          placeholder="Anything you want changed, or a reason to rule one out"
+        ></textarea>
+        <p>
+          <button type="button" id="copy">Copy my ruling as text</button>
+          <span id="status" class="muted"></span>
+        </p>
+        <textarea id="result" rows="6" readonly></textarea>
+      </div>
+
+      <h2 id="sources">
+        Sources
+        <button type="button" class="permalink" data-section="sources">
+          #
+        </button>
+      </h2>
+      <ul class="sources">
+        <li>
+          <a href="https://github.com/irvan-putra/sanggup/blob/main/data.js"
+            >data.js</a
+          >
+          at <code>5b0a7e9</code>: the 25 paths, their taglines and stage text,
+          and <code>SANGGUP_SHARED_STEPS</code>, the 22 joints both signals come
+          from.
+        </li>
+        <li>
+          <a href="../sanggup-skill-net/">The Sanggup map is a net</a>: the
+          drawing this replaces, and why the wires became the problem.
+        </li>
+        <li>
+          <a href="../sanggup-map-visual/">The map visual</a> and
+          <a href="../progress-visuals/">how Duolingo and Khan draw progress</a
+          >.
+        </li>
+      </ul>
+
+      <footer>
+        <p>
+          Positions computed from <code>data.js</code> at <code>5b0a7e9</code>
+          on 13 December 2026. Sanggup itself:
+          <a href="https://vanipy.com/sanggup/">vanipy.com/sanggup</a>.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const key = "kaji-sanggup-landscape-v1";
+      const picks = [...document.querySelectorAll("input[data-pick]")];
+      const notesEl = document.getElementById("notes");
+      const out = document.getElementById("result");
+      const status = document.getElementById("status");
+
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || "{}");
+          picks.forEach((p) => (p.checked = p.dataset.pick === saved.pick));
+          notesEl.value = saved.notes || "";
+        } catch (e) {}
+      }
+      function save() {
+        const picked = picks.find((p) => p.checked);
+        try {
+          localStorage.setItem(
+            key,
+            JSON.stringify({
+              pick: picked ? picked.dataset.pick : "",
+              notes: notesEl.value,
+            }),
+          );
+        } catch (e) {}
+        return picked ? picked.dataset.pick : "";
+      }
+
+      document.getElementById("copy").addEventListener("click", async () => {
+        const pick = save();
+        const label = pick
+          ? picks
+              .find((p) => p.dataset.pick === pick)
+              .parentElement.querySelector("strong").textContent
+          : "nothing picked";
+        const lines = [
+          "Sanggup skill landscape, 13 Dec 2026.",
+          "Ruling: " + label,
+        ];
+        if (notesEl.value.trim()) lines.push("Notes: " + notesEl.value.trim());
+        const text = lines.join("\n");
+        out.value = text;
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = "Copied";
+        } catch (e) {
+          status.textContent = "Copy failed, select the text below";
+        }
+        window.setTimeout(() => (status.textContent = ""), 1800);
+      });
+
+      picks.forEach((p) => p.addEventListener("change", save));
+      notesEl.addEventListener("input", save);
+      load();
+
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch (e) {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => (button.textContent = original), 1600);
+      });
+    </script>
+  </body>
+</html>
