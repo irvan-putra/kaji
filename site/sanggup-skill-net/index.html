@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Sanggup map is a net, not 25 branches</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        font:
+          600 clamp(28px, 4.5vw, 46px)/1.15 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+
+      h3 {
+        font:
+          500 21px/1.3 Georgia,
+          serif;
+        margin: 30px 0 6px;
+      }
+
+      p {
+        max-width: 950px;
+      }
+
+      .meta {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #597269;
+      }
+
+      code {
+        font-size: 0.9em;
+      }
+
+      blockquote {
+        margin: 18px 0;
+        padding: 2px 0 2px 18px;
+        border-left: 3px solid #bbc8c0;
+        max-width: 900px;
+        color: #33443f;
+      }
+
+      blockquote p {
+        margin: 8px 0;
+      }
+
+      blockquote cite {
+        display: block;
+        font-size: 14px;
+        font-style: normal;
+        color: #597269;
+      }
+
+      .note {
+        background: #fff7dd;
+        border: 1px solid #e6d28a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 22px 0;
+        max-width: 950px;
+      }
+
+      figure {
+        margin: 0 0 18px;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        max-width: 326px;
+        border: 1px solid #d9dfda;
+        border-radius: 8px;
+      }
+
+      figcaption {
+        max-width: 326px;
+        margin-top: 6px;
+        font-size: 13px;
+        color: #597269;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        background: #fffdf8;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid #d9dfda;
+      }
+
+      th {
+        background: #dfece6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .tscroll {
+        overflow-x: auto;
+        margin: 0 0 6px;
+      }
+
+      .rules {
+        min-width: 620px;
+      }
+
+      ol.changes {
+        max-width: 950px;
+        padding-left: 22px;
+      }
+
+      ol.changes li {
+        margin: 0 0 12px;
+      }
+
+      ul.sources {
+        max-width: 950px;
+        padding-left: 22px;
+        font-size: 15px;
+      }
+
+      ul.sources li {
+        margin: 0 0 10px;
+      }
+
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+
+      h2 .permalink,
+      h3 .permalink {
+        margin-left: 0.5rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible,
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+
+      @media (max-width: 700px) {
+        main {
+          padding: 30px 16px 80px;
+        }
+
+        .rules {
+          min-width: 0;
+          table-layout: auto;
+          background: transparent;
+        }
+
+        .rules thead {
+          display: none;
+        }
+
+        .rules tbody,
+        .rules tr {
+          display: block;
+        }
+
+        .rules tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          margin: 0 0 12px;
+          padding: 8px 12px;
+        }
+
+        .rules td {
+          display: block;
+          width: auto;
+          white-space: normal;
+          border: 0;
+          padding: 5px 0;
+        }
+
+        .rules td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #597269;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../">Kaji</a> / the Sanggup map is a net</nav>
+      <h1>The Sanggup map is a net, not 25 branches</h1>
+      <p class="meta">
+        Mockup for Sanggup &middot; 13 December 2026 &middot; drawn from data.js
+        at 390 px
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>The short answer.</strong> He is right, and the data already
+          half says so. 37 stages carry a sentence that begins "Shared skill:"
+          and names another path. By the test that matters, would one tick serve
+          both, <strong>11 steps are the same act in two paths</strong>: 24
+          stages that should be 11, joining 10 of the 25 paths. The map has to
+          draw those as joints, and one tick has to count in both paths. Three
+          of the 11 were never declared anywhere and only showed up by reading,
+          so the prose is an incomplete map of the sharing, not the map.
+        </p>
+      </div>
+
+      <figure>
+        <img
+          src="../assets/sanggup-skill-net.svg"
+          width="390"
+          alt="A net at phone width: ten path circles (Network, Projects, Career, Decisions, Branding, Safety, Focus, Swimming, Writing, Speaking) joined by eleven numbered diamond joints. Network has five joints, Projects four, Career and Decisions three, Branding and Safety two, and Focus, Swimming, Writing and Speaking one each. Below the net, a key lists each numbered joint with the paths it joins and the stage ids."
+        />
+        <figcaption>
+          The 11 shared steps as joints, numbered, with the paths they join.
+          Network is the busiest path at five.
+        </figcaption>
+      </figure>
+
+      <p>
+        <strong>What it shows.</strong> The paths that touch each other are a
+        minority: 10 of 25. Network and Projects are the hubs, and their two
+        shared steps (the SOP and the RACI roles) are the reason a community
+        organizer and a project runner are learning the same thing twice today.
+        Four paths hang off the net by a single step, and 15 paths share nothing
+        with anyone, which is the part of the forest that was right.
+      </p>
+
+      <p>
+        <strong>What it costs in readability.</strong> This net has 10 nodes and
+        13 wires, so it reads at 390 px with a numbered key instead of labels on
+        the wires. The full declared net would be 25 nodes and 26 wires, and I
+        did not draw it: the wires alone would cross the labels into noise. That
+        is why the drawing shows the 11 real joints rather than every
+        cross-reference in the data. If the net is going to be a screen, the key
+        is not optional, and a net of 25 paths with 40 links would need a filter
+        ("show me what touches Projects") to stay legible.
+      </p>
+
+      <h2 id="list">
+        The 11 joints
+        <button type="button" class="permalink" data-section="list">#</button>
+      </h2>
+
+      <div class="tscroll">
+        <table class="rules">
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Paths and stages</th>
+              <th>Declared?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Step">Conflict modes, Thomas-Kilmann five</td>
+              <td data-label="Paths">
+                Decisions d5 (8 of 9), Career ca17 (22 of 32), Network nt20 (11
+                of 23)
+              </td>
+              <td data-label="Declared">Yes, all three name each other</td>
+            </tr>
+            <tr>
+              <td data-label="Step">Write the SOP once</td>
+              <td data-label="Paths">
+                Projects bu3 (7 of 13), Network cb5 (10 of 23)
+              </td>
+              <td data-label="Declared">Yes, both ways</td>
+            </tr>
+            <tr>
+              <td data-label="Step">RACI roles</td>
+              <td data-label="Paths">
+                Projects bu4 (8 of 13), Network cb3 (8 of 23)
+              </td>
+              <td data-label="Declared">Yes, both ways</td>
+            </tr>
+            <tr>
+              <td data-label="Step">Continuity plan</td>
+              <td data-label="Paths">
+                Projects bu5 (13 of 13, a milestone), Safety s14 (13 of 19)
+              </td>
+              <td data-label="Declared">Yes, both ways</td>
+            </tr>
+            <tr>
+              <td data-label="Step">Sponsor offer</td>
+              <td data-label="Paths">
+                Network cb6 (12 of 23), Branding mk9 (17 of 23)
+              </td>
+              <td data-label="Declared">Yes, both ways</td>
+            </tr>
+            <tr>
+              <td data-label="Step">First contact message</td>
+              <td data-label="Paths">
+                Career fr5 (15 of 32), Network nt14 (10 of 23)
+              </td>
+              <td data-label="Declared">Career names Network only</td>
+            </tr>
+            <tr>
+              <td data-label="Step">Reach or throw, don't go</td>
+              <td data-label="Paths">
+                Safety s8 (7 of 19), Swimming w_4 (4 of 5)
+              </td>
+              <td data-label="Declared">No, found by reading</td>
+            </tr>
+            <tr>
+              <td data-label="Step">Get it reviewed, then revise</td>
+              <td data-label="Paths">
+                Writing w7 (11 of 14), Speaking sp6 (5 of 12)
+              </td>
+              <td data-label="Declared">No, found by reading</td>
+            </tr>
+            <tr>
+              <td data-label="Step">Retrospective</td>
+              <td data-label="Paths">
+                Decisions p4 (9 of 9), Projects j4 (4 of 13)
+              </td>
+              <td data-label="Declared">No, found by reading</td>
+            </tr>
+            <tr>
+              <td data-label="Step">STAR stories</td>
+              <td data-label="Paths">
+                Branding br4 (4 of 23), Career ca2 (3 of 32) and fr2 (5 of 32)
+              </td>
+              <td data-label="Declared">Yes, three links</td>
+            </tr>
+            <tr>
+              <td data-label="Step">Urgent versus important</td>
+              <td data-label="Paths">
+                Decisions p2 (2 of 9), Focus f2 (2 of 15)
+              </td>
+              <td data-label="Declared">Yes, both ways</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="not">
+        The 15 declared links that are not the same step
+        <button type="button" class="permalink" data-section="not">#</button>
+      </h2>
+
+      <p>
+        The data declares 26 pairs. Eleven are the joints above. The other 15
+        point at a related skill with a different act, and merging them would
+        make two different practices share one tick:
+      </p>
+
+      <ul class="sources">
+        <li>OKR goals versus KPI numbers versus a benefit report.</li>
+        <li>
+          A project sync sheet versus a manager brief. Both are one page and
+          both are about updates, but one is a team's status and the other is
+          your boss's priorities.
+        </li>
+        <li>
+          A BATNA worksheet versus a sponsorship offer. The first is
+          preparation, the second is a document you send.
+        </li>
+        <li>
+          A household evacuation plan (meeting point, route) versus a business
+          continuity plan (critical functions, backups). Same family, different
+          act.
+        </li>
+        <li>
+          Segmentation versus sampling. Both are about who you are talking to,
+          and neither replaces the other.
+        </li>
+        <li>
+          Running a small event versus knowing the Chatham House Rule. Related
+          through discretion, not the same practice.
+        </li>
+      </ul>
+
+      <p>
+        These are worth a "see also" line, which they already have in the lesson
+        text. They are not worth one tick.
+      </p>
+
+      <h2 id="model">
+        What the model has to become
+        <button type="button" class="permalink" data-section="model">#</button>
+      </h2>
+
+      <p>
+        Today <code>state.done</code> is keyed by stage id, and a stage id lives
+        in exactly one path. Nothing in the data can say "this is the same step
+        as that one".
+      </p>
+
+      <ol class="changes">
+        <li>
+          <strong>The smallest change that keeps every tick valid:</strong> a
+          <code>sameAs</code> group on each shared stage. One group name, the
+          stage ids in it, and "done" becomes a group question: any id in the
+          group is done. No id changes, so no progress is lost and no pending
+          sign-off has to be migrated.
+        </li>
+        <li>
+          <strong>The cleaner change, later:</strong> one stage object listed by
+          two paths. It reads better in the data and it removes the copy, but it
+          rewrites ids, and ids are the progress key. Every tick and every
+          pending request would need a migration map. Do this second, if the
+          <code>sameAs</code> version earns it.
+        </li>
+      </ol>
+
+      <h2 id="breaks">
+        What it breaks
+        <button type="button" class="permalink" data-section="breaks">#</button>
+      </h2>
+
+      <ul class="sources">
+        <li>
+          <strong>The run rule in <code>stageState</code>.</strong> It filters
+          the path's earlier stages by sub-skill tag and asks whether all are
+          done. That survives, but only if done is group-aware. One line
+          changes, and it has to, or a step ticked in one path leaves the other
+          path locked.
+        </li>
+        <li>
+          <strong>Gating follows the shared step.</strong> Doing Career's
+          conflict stage would unlock the next stage in Network and in
+          Decisions. That is right for a net and it is a behaviour change worth
+          agreeing to before it is built.
+        </li>
+        <li>
+          <strong>The counts.</strong> 305 listed stages become 292 distinct
+          steps. Each path's own total stays the same, because each path still
+          lists its own entry, but the map's headline number has to say which
+          one it means. I would say "292 steps, 305 places to do them".
+        </li>
+        <li>
+          <strong>Milestones.</strong> No milestone is in a shared group today,
+          so sign-off is untouched. If one ever is, a request would have to be
+          visible from both paths, and two paths would have to agree on one
+          reviewer.
+        </li>
+        <li>
+          <strong>Nothing in the prose.</strong> A learner reading "the same
+          five modes are also practiced in the Career path" already expects one
+          tick to count twice. The merge makes the text true.
+        </li>
+      </ul>
+
+      <h2 id="limits">
+        What this drawing is not
+        <button type="button" class="permalink" data-section="limits">#</button>
+      </h2>
+
+      <ul class="sources">
+        <li>
+          The grouping is my reading, not the data's. "Same act" is a judgment,
+          and the ids in the table are the evidence, so any row can be argued or
+          moved. If the count should be 9 or 13, the drawing changes and nothing
+          else does.
+        </li>
+        <li>
+          The net is a diagram of the sharing, not a proposed layout for the map
+          screen. A map still needs the 305 stages on it; this is what the wires
+          would be.
+        </li>
+        <li>
+          Nothing is built in Sanggup. This is a drawing and a data change
+          proposal.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources
+        <button type="button" class="permalink" data-section="sources">
+          #
+        </button>
+      </h2>
+
+      <ul class="sources">
+        <li>
+          <a href="https://github.com/vanipy/sanggup/blob/main/data.js"
+            >data.js</a
+          >
+          in the sanggup repo: all 305 stages, the 37 "Shared skill:" sentences
+          and the stage ids they link to. Every row above comes from it.
+        </li>
+        <li>
+          <a href="https://github.com/vanipy/sanggup/blob/main/app.js">app.js</a
+          >, <code>stageState</code>: the run rule and the done key that this
+          proposal changes.
+        </li>
+        <li>
+          <a href="../sanggup-map-visual/">The Sanggup map, drawn three ways</a
+          >. The three earlier drawings, and why the squares won the map screen.
+        </li>
+        <li>
+          <a href="../progress-visuals/"
+            >How Khan Academy and Duolingo draw progress</a
+          >. The two patterns the drawings are built from.
+        </li>
+      </ul>
+      <footer>
+        <p>
+          The map this is written about:
+          <a href="https://vanipy.com/kaji/sanggup-map/"
+            >three layouts, reviewed</a
+          >. The app:
+          <a href="https://vanipy.com/sanggup/">vanipy.com/sanggup</a>.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch (e) {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
