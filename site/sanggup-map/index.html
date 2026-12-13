@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sanggup's map: three ways to draw a skill tree</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        font:
+          600 clamp(28px, 4.5vw, 46px)/1.15 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+
+      h3 {
+        font:
+          500 21px/1.3 Georgia,
+          serif;
+        margin: 0 0 6px;
+      }
+
+      p {
+        max-width: 950px;
+      }
+
+      .meta {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #597269;
+      }
+
+      code {
+        font-size: 0.9em;
+      }
+
+      .note {
+        background: #fff7dd;
+        border: 1px solid #e6d28a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 22px 0;
+        max-width: 950px;
+      }
+
+      .arrangement {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin: 0 0 22px;
+      }
+
+      dl {
+        margin: 0 0 14px;
+      }
+
+      dt {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #597269;
+        margin-top: 12px;
+      }
+
+      dd {
+        margin: 2px 0 0;
+      }
+
+      figure {
+        margin: 0 0 18px;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        max-width: 326px;
+        border: 1px solid #d9dfda;
+        border-radius: 8px;
+      }
+
+      figcaption {
+        max-width: 326px;
+        margin-top: 6px;
+        font-size: 13px;
+        color: #597269;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        background: #fffdf8;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid #d9dfda;
+      }
+
+      th {
+        background: #dfece6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .tscroll {
+        overflow-x: auto;
+        margin: 0 0 6px;
+      }
+
+      .compare {
+        min-width: 640px;
+      }
+
+      .choices {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0 10px;
+      }
+
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .choice input {
+        margin-top: 5px;
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+
+      .detail {
+        font-size: 14px;
+        color: #597269;
+      }
+
+      .tag {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: #156c60;
+        color: #fffdf8;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+
+      .notelabel {
+        display: block;
+        font-size: 13px;
+        color: #597269;
+        margin: 12px 0 4px;
+      }
+
+      textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        padding: 8px 10px;
+        border: 1px solid #bbc8c0;
+        border-radius: 8px;
+        background: #fff;
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        padding: 10px 16px;
+        border: 1px solid #156c60;
+        border-radius: 8px;
+        background: #156c60;
+        color: #fffdf8;
+        cursor: pointer;
+      }
+
+      #result {
+        min-height: 12rem;
+        font-size: 14px;
+      }
+
+      .muted {
+        color: #597269;
+        font-size: 14px;
+      }
+
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+
+      h2 .permalink,
+      h3 .permalink {
+        margin-left: 0.5rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible,
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+
+      @media (max-width: 700px) {
+        main {
+          padding: 30px 16px 80px;
+        }
+
+        .arrangement {
+          padding: 16px;
+        }
+
+        figure img,
+        figcaption {
+          max-width: 100%;
+        }
+
+        .compare {
+          min-width: 0;
+          table-layout: auto;
+          background: transparent;
+        }
+
+        .compare thead {
+          display: none;
+        }
+
+        .compare tbody,
+        .compare tr {
+          display: block;
+        }
+
+        .compare tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          margin: 0 0 12px;
+          padding: 8px 12px;
+        }
+
+        .compare td {
+          display: block;
+          width: auto;
+          white-space: normal;
+          border: 0;
+          padding: 5px 0;
+        }
+
+        .compare td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #597269;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../">Kaji</a> / sanggup map</nav>
+      <h1>Sanggup's map: three ways to draw a skill tree</h1>
+      <p class="meta">
+        Review of
+        <a href="https://github.com/irvan-putra/sanggup">sanggup</a> at
+        <code>ea48c09</code>, 13 December 2026. 25 paths, 305 stages, 25
+        milestones. The map that is live now is a 5 by 5 grid of progress rings.
+      </p>
+      <div class="note">
+        <b>Short answer.</b> Take <b>B</b>, the forest, with a path opening into
+        its own branches. It is the only one of the three whose picture is the
+        structure sanggup actually has, it is the only one that can show the
+        talk and slides runs separately, and it names all 25 paths at phone
+        width. <b>A</b> looks most like a game and is the least true;
+        <b>C</b> is the cheapest and quietly lies about the order.
+      </div>
+      <p>
+        What is live is a ring per path: a 5 by 5 grid with the icon inside, the
+        count under it, and the ring filling as stages are logged. It tells him
+        how far along each path is, and it is a grid of tiles, not a tree. He
+        said so plainly, and he is right. Below are three shapes that are
+        actually different, drawn at the width his phone gives them, with what
+        each does with 305 stages, what it costs, and where it stops being
+        honest.
+      </p>
+
+      <h2 id="live">
+        What is live now<button
+          class="permalink"
+          type="button"
+          data-section="live"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <figure>
+        <img
+          src="../assets/sanggup-map-now.svg"
+          alt="The current map: a 5 by 5 grid of 25 paths, each a ring around an icon with a stage count under it."
+        />
+        <figcaption>
+          The live map, drawn at 326 px. Rings fill with progress, the counts
+          read, and no two paths are joined by anything.
+        </figcaption>
+      </figure>
+
+      <h2 id="a">
+        A. The constellation: 25 nodes, six groups, connectors<button
+          class="permalink"
+          type="button"
+          data-section="a"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="arrangement">
+        <h3>A. The constellation</h3>
+        <figure>
+          <img
+            src="../assets/sanggup-map-a-graph.svg"
+            alt="A graph of 25 icon nodes gathered into six dashed groups labelled Home and body, Mind, People, Safety and systems, Craft, Money and admin, joined by straight lines, with a You are here callout on Speaking."
+          />
+          <figcaption>
+            A, at 326 px: six groups, 25 icon nodes, connectors between the
+            groups. The names are the groups, not the paths.
+          </figcaption>
+        </figure>
+        <dl>
+          <dt>Shape</dt>
+          <dd>
+            25 path nodes gathered into six labelled groups, straight connectors
+            between the groups, one path ringed with a callout.
+          </dd>
+          <dt>What it does with 305 stages</dt>
+          <dd>
+            Nothing visible. A path is one node, and its 305 stages collapse
+            into the fill of a 22 px ring. To see a stage you leave the map.
+          </dd>
+          <dt>Readable at 390 px</dt>
+          <dd>
+            The groups read. The 25 path names do not fit: there is room for an
+            icon inside a node and nothing else. He can see that something in
+            Mind is half done, and not what it is. Finding a path he wants means
+            opening groups until he finds it.
+          </dd>
+          <dt>Progress and locking</dt>
+          <dd>
+            Progress is the ring around each node, so a glance does show where
+            the unfinished work is. Locking does not exist between paths in
+            sanggup, so there is nothing to show, and the connectors imply there
+            is.
+          </dd>
+          <dt>Cost to build</dt>
+          <dd>
+            About two days. The node positions and the six groups become data
+            the app owns, and each needs a name, a colour and a place. Then a
+            focus state, tap targets, and a test per group.
+          </dd>
+          <dt>Where it stops being honest</dt>
+          <dd>
+            Every connector and every group boundary is invented. Sanggup
+            deliberately has no prerequisites between paths, and this picture
+            says it does. The part it looks best at, the shapes, is the part a
+            phone cannot show with names.
+          </dd>
+        </dl>
+      </div>
+
+      <h2 id="b">
+        B. The forest: one trunk, 25 branches, leaves are stages<button
+          class="permalink"
+          type="button"
+          data-section="b"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="arrangement">
+        <h3>B. The forest, closed</h3>
+        <figure>
+          <img
+            src="../assets/sanggup-map-b-forest.svg"
+            alt="A single vertical trunk with 25 horizontal branches, one per path, each named on the left and carrying one tick per stage, filled for stages done, with a done over total count on the right."
+          />
+          <figcaption>
+            B, at 326 px: 25 named branches, 305 ticks, a count on each row.
+            Cooking is full, Speaking is open and highlighted, the rest are
+            untouched.
+          </figcaption>
+        </figure>
+        <h3>B. A branch opened</h3>
+        <figure>
+          <img
+            src="../assets/sanggup-map-b-open.svg"
+            alt="The Speaking path opened into two vertical branches, talk with five of six stages done and its milestone open, and slides with none done and its first stage open."
+          />
+          <figcaption>
+            The same map, one path opened: Speaking forks into talk and slides,
+            each in its own order, with the milestone waiting on the talk
+            branch.
+          </figcaption>
+        </figure>
+        <dl>
+          <dt>Shape</dt>
+          <dd>
+            One trunk, 25 branches, and one tick per stage along each branch.
+            Tapping a branch opens that path in place as its own tree, with the
+            stage names on it.
+          </dd>
+          <dt>What it does with 305 stages</dt>
+          <dd>
+            All of them are on the picture, one tick each. The difference
+            between a 5-stage path and a 33-stage one is the width of the
+            branch, which is the honest way to show it.
+          </dd>
+          <dt>Readable at 390 px</dt>
+          <dd>
+            Yes, all 25 names and all 25 counts at 326 px, in 9.5 px type, no
+            sideways scroll. The opened branch shows 12 named stages in two
+            columns at the same width.
+          </dd>
+          <dt>Progress and locking</dt>
+          <dd>
+            A filled tick is done, a paler one is next, grey is not yet. The
+            opened branch rings the milestone that is ready and says "open now"
+            on it, and the two runs sit on two branches, so the talk and slides
+            independence he just asked for is visible instead of described.
+          </dd>
+          <dt>Cost to build</dt>
+          <dd>
+            About a day. The closed view is a loop over data already in
+            <code>data.js</code> and needs no new data. The opened view can
+            reuse the stage rows the path page already draws, so most of the
+            work is the open and close behaviour and two tests.
+          </dd>
+          <dt>Where it stops being honest</dt>
+          <dd>
+            A tick has no name: the closed view says a path is long, not what is
+            in it. Rows of 5 and 33 ticks are hard to compare at a glance. And
+            one trunk flatters 25 independent paths as a single tree; the trunk
+            is the home screen, nothing more.
+          </dd>
+        </dl>
+      </div>
+
+      <h2 id="c">
+        C. The route: paths as stations along one line<button
+          class="permalink"
+          type="button"
+          data-section="c"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="arrangement">
+        <h3>C. The route</h3>
+        <figure>
+          <img
+            src="../assets/sanggup-map-c-route.svg"
+            alt="A snake-shaped road across five rows of five stations, each station a path with its name and stage count, the road filled in green up to the current station, Speaking, marked you are here."
+          />
+          <figcaption>
+            C, at 326 px: one road, 25 stations, filled to where he is. The
+            stations to the right of "you are here" are already coloured as
+            walked, including Chess at 0 of 6.
+          </figcaption>
+        </figure>
+        <dl>
+          <dt>Shape</dt>
+          <dd>
+            One continuous road, five rows of five stations, one station per
+            path, and the road filling with progress up to where he is.
+          </dd>
+          <dt>What it does with 305 stages</dt>
+          <dd>
+            Each station carries its count and nothing else. The 305 stages are
+            numbers on stations, not things on the map.
+          </dd>
+          <dt>Readable at 390 px</dt>
+          <dd>
+            The best of the three: five stations per row, every name and count
+            legible, no scroll, and it reads at a glance as a journey.
+          </dd>
+          <dt>Progress and locking</dt>
+          <dd>
+            The fill says how far along the road he is and the current station
+            is ringed. Locking is not shown, because paths do not lock each
+            other.
+          </dd>
+          <dt>Cost to build</dt>
+          <dd>
+            About half a day. One path element, 25 stations from the grid order,
+            one fill rule.
+          </dd>
+          <dt>Where it stops being honest</dt>
+          <dd>
+            It makes one order authoritative, and the picture shows the failure
+            itself: Chess is 0 of 6 and sits behind the "you are here" marker,
+            already counted as walked past. A learner who follows it will work
+            through paths they do not need to reach the one they want, and the
+            map will look like it told them to.
+          </dd>
+        </dl>
+      </div>
+
+      <h2 id="compare">
+        Side by side<button
+          class="permalink"
+          type="button"
+          data-section="compare"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="tscroll">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Layout</th>
+              <th>Path names at 326 px</th>
+              <th>Stages on the map</th>
+              <th>A tap gives</th>
+              <th>Build</th>
+              <th>Worst failure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Layout">A. Constellation</td>
+              <td data-label="Path names at 326 px">None</td>
+              <td data-label="Stages on the map">An arc on a 22 px ring</td>
+              <td data-label="A tap gives">A group of five, still unnamed</td>
+              <td data-label="Build">About 2 days</td>
+              <td data-label="Worst failure">
+                Invents prerequisites the app does not have
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Layout">B. Forest</td>
+              <td data-label="Path names at 326 px">All 25</td>
+              <td data-label="Stages on the map">All 305, as ticks</td>
+              <td data-label="A tap gives">
+                One path, named stages, its separate runs
+              </td>
+              <td data-label="Build">About 1 day</td>
+              <td data-label="Worst failure">
+                Ticks have no names until he opens one
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Layout">C. Route</td>
+              <td data-label="Path names at 326 px">All 25</td>
+              <td data-label="Stages on the map">Counts only</td>
+              <td data-label="A tap gives">That path</td>
+              <td data-label="Build">About half a day</td>
+              <td data-label="Worst failure">
+                Invents one order and shows untouched paths as walked
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="recommend">
+        What I would build, and why<button
+          class="permalink"
+          type="button"
+          data-section="recommend"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="note">
+        <b>B, the forest.</b> It is the only one of the three that draws the
+        structure sanggup actually has: 25 branches and 305 leaves, with nothing
+        invented to hold them together. It names every path and every count at
+        the width his phone gives, so it beats the grid on the thing the grid is
+        already good at. And it is the only one that can show the talk and
+        slides runs as two branches of one path, which is the thing he just
+        asked for.
+      </div>
+      <p>
+        The catch is worth saying out loud: closed, B looks like a chart, not a
+        game map. The game feeling arrives when a branch opens and the stages
+        fan out with names on them. If the thing he wants is the map itself to
+        feel like a game, then A is the shape he means, and the honest version
+        of A is a map whose nodes are unnamed until tapped, with the invented
+        connectors replaced by nothing at all.
+      </p>
+      <p>
+        Whatever he picks, I would keep the "you are here" line from the live
+        map and from C: one sentence naming the path he is on and the next stage
+        to do. It is the part of the live map that works.
+      </p>
+
+      <h2 id="limits">
+        Where this review stops being trustworthy<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The pictures are drawings, not the app. They are drawn at 326 px, the
+        width a 390 px phone has inside this page's margins, from
+        <code>data.js</code> at <code>ea48c09</code>, so what they show about
+        type size and collisions at that width is real. What they show about
+        touch targets, scrolling and the Android build is not: none of that has
+        been built.
+      </p>
+      <p>
+        The progress in every picture is one example state, not his: Cooking 7
+        of 7, Speaking 5 of 12, Coding 4 of 33, Focus 3 of 15, 3D 2 of 9, the
+        rest untouched. The counts and the order come from <code>data.js</code>.
+      </p>
+      <p>
+        The build costs are mine, estimated from the shape of the code, not from
+        a build. The six groups in A are a guess: I did not ask him how he
+        thinks about the paths, and the lopsided ones (two in Money and admin,
+        six in Mind) are the first sign the guess is wrong.
+      </p>
+      <p>
+        Nothing in sanggup changes until he picks. The live map stays as it is
+        at
+        <code>ea48c09</code>.
+      </p>
+
+      <h2 id="ruling">
+        Your call<button
+          class="permalink"
+          type="button"
+          data-section="ruling"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="choices">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="A"
+            data-fid="pick"
+            data-title="A: the constellation, 25 nodes in six groups with connectors"
+          /><span
+            ><b>A. The constellation</b><br /><span class="detail"
+              >25 icon nodes in six groups with connectors, no names at phone
+              width, about 2 days, invents prerequisites</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="B"
+            data-fid="pick"
+            data-title="B: the forest, 25 branches with stage leaves, paths open in place"
+          /><span
+            ><b>B. The forest</b><span class="tag">MY PICK</span><br /><span
+              class="detail"
+              >one trunk, 25 named branches, 305 ticks, a path opens into its
+              own branches, about 1 day</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="C"
+            data-fid="pick"
+            data-title="C: the route, 25 paths as stations along one road"
+          /><span
+            ><b>C. The route</b><br /><span class="detail"
+              >one snake road, 25 named stations, counts only, about half a day,
+              invents an order</span
+            ></span
+          ></label
+        >
+      </div>
+      <label class="notelabel" for="note-a">Note on A</label>
+      <textarea
+        id="note-a"
+        data-note="a"
+        rows="2"
+        placeholder="Optional"
+      ></textarea>
+      <label class="notelabel" for="note-b">Note on B</label>
+      <textarea
+        id="note-b"
+        data-note="b"
+        rows="2"
+        placeholder="Optional"
+      ></textarea>
+      <label class="notelabel" for="note-c">Note on C</label>
+      <textarea
+        id="note-c"
+        data-note="c"
+        rows="2"
+        placeholder="Optional"
+      ></textarea>
+      <label class="notelabel" for="notes">Anything for the whole page</label>
+      <textarea id="notes" rows="3" placeholder="Optional"></textarea>
+      <p>
+        <button type="button" id="copy">Copy my ruling</button>
+        <span class="muted" id="status"></span>
+      </p>
+      <textarea id="result" rows="10" readonly></textarea>
+
+      <footer>
+        <p>
+          Counts read from <code>data.js</code> at <code>ea48c09</code> on 13
+          December 2026. Sanggup itself:
+          <a href="https://vanipy.com/sanggup/">vanipy.com/sanggup</a>.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const key = "kaji-sanggup-map-review-v1";
+      const radios = [
+        ...document.querySelectorAll("input[type=radio][data-fid]"),
+      ];
+      const notes = [...document.querySelectorAll("textarea[data-note]")];
+
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || "{}");
+          radios.forEach((r) => {
+            r.checked = saved.pick === r.value;
+          });
+          notes.forEach((t) => {
+            t.value = saved["note-" + t.dataset.note] || "";
+          });
+          document.getElementById("notes").value = saved.notes || "";
+        } catch (e) {}
+      }
+
+      function save() {
+        const state = {};
+        radios.forEach((r) => {
+          if (r.checked) state.pick = r.value;
+        });
+        notes.forEach((t) => {
+          if (t.value.trim()) state["note-" + t.dataset.note] = t.value;
+        });
+        const overall = document.getElementById("notes").value;
+        if (overall.trim()) state.notes = overall;
+        try {
+          localStorage.setItem(key, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function reviewText() {
+        const lines = ["Sanggup map review, 13 Dec 2026", ""];
+        const picked = radios.find((r) => r.checked);
+        lines.push(
+          picked
+            ? "- Pick: " + picked.value + " (" + picked.dataset.title + ")"
+            : "- Pick: not answered yet",
+        );
+        notes.forEach((t) => {
+          const note = t.value.trim();
+          if (note)
+            lines.push(
+              "- Note on " + t.dataset.note.toUpperCase() + ": " + note,
+            );
+        });
+        const overall = document.getElementById("notes").value.trim();
+        if (overall) lines.push("", "Notes for the whole page: " + overall);
+        lines.push(
+          "",
+          picked ? "Answered: 1 of 1 choices." : "Answered: 0 of 1 choices.",
+        );
+        lines.push(
+          "Scope: the map only. The live 5 by 5 map stays until this comes back.",
+        );
+        return lines.join("\n");
+      }
+
+      function update() {
+        document.getElementById("result").value = reviewText();
+        save();
+      }
+
+      load();
+      radios.forEach((r) => r.addEventListener("change", update));
+      notes.forEach((t) => t.addEventListener("input", update));
+      document.getElementById("notes").addEventListener("input", update);
+      update();
+
+      document.getElementById("copy").onclick = async () => {
+        update();
+        const text = reviewText();
+        try {
+          await navigator.clipboard.writeText(text);
+          document.getElementById("status").textContent =
+            "Copied. Paste it into the chat.";
+        } catch (e) {
+          const box = document.getElementById("result");
+          box.focus();
+          box.select();
+          document.getElementById("status").textContent =
+            "Select the text below and copy it.";
+        }
+      };
+
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch (e) {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
