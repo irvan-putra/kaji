@@ -8,6 +8,8 @@ Kaji / Review · 13 Dec 2026
 
 Counts read from `data.js` at `0d5db1b` on 13 December 2026.
 
+**Ruling, 13 December 2026: A, with one addition.** The two talk paths are one, the grid is 25 tiles in 5 by 5 again, and the 3D printing stage moved out of Projects and business into the 3D path, after the stage that checks a part can be made and before the milestone that asks for a printed replacement. Built at `e06b292`; the duplicate `nt20` stage id was fixed in the same change. B and C were not built.
+
 ## The 26 tracks as they stand
 
 | #   | Tile        | Path                     | Stages | Milestones |
