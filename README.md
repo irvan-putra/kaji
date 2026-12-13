@@ -20,6 +20,20 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Sanggup's 26 tracks: three grid arrangements](https://vanipy.com/kaji/sanggup-grid/) -
+  a review, not a change: the grid held 25 skills in a 5 by 5 square, a 3D modelling path made
+  it 26 and left a sixth row with one tile, and this page puts three whole arrangements side by
+  side with the real track list and the real stage counts (26 tracks, 305 stages, 25 milestones
+  at `0d5db1b`). A merges Public speaking and Presentation back to 25 tiles and keeps 3D
+  visible; B folds 3D into Projects and business, which returns the 5 by 5 but buries the new
+  path behind 14 Projects stages; C splits Career, Network and community, Branding and creator,
+  and Safety and emergencies into two each, landing on 30 tiles in 5 across and 6 rows with
+  nothing hidden and no order forced. Every arrangement keeps the stage ids, so no lesson is
+  rewritten and no progress is lost, and each one's cost is stated per learner and per file.
+  Recommendation C, fallback A, and the page says where the judgment stops: no learner has
+  tried any of them. The review box copies the ruling as text. Nothing in sanggup changed for
+  it. [Source note](docs/sanggup-grid.md).
+
 - [Dust3D and Blender: what a "lazy 3D artist" video actually says](https://vanipy.com/kaji/dust3d-and-blender/) -
   an 8:22 InspirationTuts video about Dust3D, a free MIT low-poly modelling tool, taken apart for
   the one thing it is really about: Blender. The project started after its author read a 2013

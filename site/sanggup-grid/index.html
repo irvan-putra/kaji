@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sanggup's 26 tracks: three grid arrangements</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        font:
+          600 clamp(28px, 4.5vw, 46px)/1.15 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+
+      h3 {
+        font:
+          500 21px/1.3 Georgia,
+          serif;
+        margin: 0 0 6px;
+      }
+
+      p {
+        max-width: 950px;
+      }
+
+      .meta {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #597269;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        background: #fffdf8;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid #d9dfda;
+      }
+
+      th {
+        background: #dfece6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      code {
+        font-size: 0.9em;
+      }
+
+      .note {
+        background: #fff7dd;
+        border: 1px solid #e6d28a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 22px 0;
+        max-width: 950px;
+      }
+
+      .arrangement {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin: 0 0 22px;
+      }
+
+      dl {
+        margin: 0 0 14px;
+      }
+
+      dt {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #597269;
+        margin-top: 12px;
+      }
+
+      dd {
+        margin: 2px 0 0;
+      }
+
+      .choices {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0 10px;
+      }
+
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .choice input {
+        margin-top: 5px;
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+
+      .detail {
+        font-size: 14px;
+        color: #597269;
+      }
+
+      .tag {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: #156c60;
+        color: #fffdf8;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+
+      .notelabel {
+        display: block;
+        font-size: 13px;
+        color: #597269;
+        margin: 12px 0 4px;
+      }
+
+      textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        padding: 8px 10px;
+        border: 1px solid #bbc8c0;
+        border-radius: 8px;
+        background: #fff;
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        padding: 10px 16px;
+        border: 1px solid #156c60;
+        border-radius: 8px;
+        background: #156c60;
+        color: #fffdf8;
+        cursor: pointer;
+      }
+
+      #result {
+        min-height: 12rem;
+        font-size: 14px;
+      }
+
+      .muted {
+        color: #597269;
+        font-size: 14px;
+      }
+
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+
+      h2 .permalink,
+      h3 .permalink {
+        margin-left: 0.5rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible,
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+
+      .tscroll {
+        overflow-x: auto;
+        margin: 0 0 6px;
+      }
+
+      .gridvis {
+        table-layout: fixed;
+        min-width: 460px;
+        margin: 6px 0 4px;
+        font-size: 12px;
+      }
+
+      .gridvis td {
+        text-align: center;
+        padding: 10px 4px;
+        border: 1px solid #d9dfda;
+        background: #fff;
+        line-height: 1.25;
+      }
+
+      .gridvis td.new {
+        background: #e4f2ec;
+        font-weight: 600;
+      }
+
+      .gridvis td.gone {
+        background: #f3f0e8;
+        color: #8a9a92;
+        text-decoration: line-through;
+      }
+
+      .gridvis caption {
+        caption-side: bottom;
+        text-align: left;
+        color: #597269;
+        font-size: 13px;
+        padding-top: 6px;
+      }
+
+      .counts {
+        table-layout: fixed;
+        min-width: 620px;
+      }
+
+      .counts th:nth-child(1),
+      .counts td:nth-child(1) {
+        width: 44px;
+        white-space: nowrap;
+      }
+
+      .counts th:nth-child(2),
+      .counts td:nth-child(2) {
+        width: 96px;
+        white-space: nowrap;
+      }
+
+      .counts th:nth-child(4),
+      .counts td:nth-child(4),
+      .counts th:nth-child(5),
+      .counts td:nth-child(5) {
+        width: 92px;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 700px) {
+        main {
+          padding: 26px 16px 70px;
+        }
+
+        body {
+          font-size: 16px;
+        }
+
+        h2 {
+          font-size: 26px;
+          margin-top: 48px;
+        }
+
+        table {
+          font-size: 13px;
+        }
+
+        th,
+        td {
+          padding: 8px;
+        }
+
+        .tscroll {
+          overflow-x: auto;
+        }
+
+        .gridvis {
+          min-width: 0;
+          font-size: 10px;
+        }
+
+        .gridvis td {
+          padding: 7px 2px;
+        }
+
+        .stack {
+          min-width: 0;
+          table-layout: auto;
+          background: transparent;
+        }
+
+        .stack thead {
+          display: none;
+        }
+
+        .stack tbody,
+        .stack tr {
+          display: block;
+        }
+
+        .stack tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          margin: 0 0 12px;
+          padding: 8px 12px;
+        }
+
+        .stack td {
+          display: block;
+          width: auto;
+          white-space: normal;
+          border: 0;
+          padding: 5px 0;
+        }
+
+        .counts {
+          min-width: 560px;
+        }
+
+        .stack td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #597269;
+        }
+
+        .arrangement {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../">Kaji</a> / sanggup grid</nav>
+      <h1>Sanggup's 26 tracks: three grid arrangements</h1>
+      <p class="meta">
+        Review of
+        <a href="https://github.com/irvan-putra/sanggup">sanggup</a> at
+        <code>0d5db1b</code>, 13 December 2026. 26 tiles, 305 stages, 25
+        milestones. Nothing in the app changes until you pick.
+      </p>
+      <p>
+        Sanggup's grid held 25 skills in a 5 by 5 square. A 3D modelling path
+        was added on 13 December and the grid now holds 26, which leaves a sixth
+        row with one tile in it. This page puts three whole arrangements side by
+        side: what each does with all 26 tracks, which merge, which fold, which
+        split, what each costs a learner, and where my recommendation stops
+        being trustworthy.
+      </p>
+      <div class="note">
+        <b>Short answer.</b> Take <b>C</b> if the grid can be six rows: 30
+        tiles, nothing hidden, nothing forced behind another skill, and the
+        longest path gets shorter. Take <b>A</b> if it must stay 5 by 5. Not
+        <b>B</b>: it buries the path you just asked for at the end of a 22-stage
+        one.
+      </div>
+      <p>
+        All three keep the 305 stages and their ids exactly as they are. Only
+        the grouping changes, so no lesson is rewritten and no progress is lost.
+        Every arrangement is a change to <code>data.js</code>, plus the tests
+        that count tiles and stages, plus the Android widget test that waits for
+        the grid to render.
+      </p>
+
+      <h2 id="as-they-stand">
+        The 26 tracks as they stand<button
+          class="permalink"
+          type="button"
+          data-section="as-they-stand"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Counted from <code>data.js</code> at the commit named at the top, in
+        grid order. A stage is either practice, which the learner logs, or a
+        practical milestone, which needs a mentor's sign-off.
+      </p>
+      <div class="tscroll">
+        <table class="counts">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tile</th>
+              <th>Path</th>
+              <th>Stages</th>
+              <th>Milestones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="#">1</td>
+              <td data-label="Tile">Cooking</td>
+              <td data-label="Path">Cooking</td>
+              <td data-label="Stages">7</td>
+              <td data-label="Milestones">2</td>
+            </tr>
+            <tr>
+              <td data-label="#">2</td>
+              <td data-label="Tile">Home</td>
+              <td data-label="Path">Home</td>
+              <td data-label="Stages">9</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">3</td>
+              <td data-label="Tile">Decisions</td>
+              <td data-label="Path">Decisions and priorities</td>
+              <td data-label="Stages">9</td>
+              <td data-label="Milestones">0</td>
+            </tr>
+            <tr>
+              <td data-label="#">4</td>
+              <td data-label="Tile">Focus</td>
+              <td data-label="Path">Focus and habits</td>
+              <td data-label="Stages">15</td>
+              <td data-label="Milestones">0</td>
+            </tr>
+            <tr>
+              <td data-label="#">5</td>
+              <td data-label="Tile">Projects</td>
+              <td data-label="Path">Projects and business</td>
+              <td data-label="Stages">14</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">6</td>
+              <td data-label="Tile">Safety</td>
+              <td data-label="Path">Safety and emergencies</td>
+              <td data-label="Stages">19</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">7</td>
+              <td data-label="Tile">Security</td>
+              <td data-label="Path">Security basics</td>
+              <td data-label="Stages">9</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">8</td>
+              <td data-label="Tile">Network</td>
+              <td data-label="Path">Network and community</td>
+              <td data-label="Stages">23</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">9</td>
+              <td data-label="Tile">Money</td>
+              <td data-label="Path">Money and FIRE</td>
+              <td data-label="Stages">11</td>
+              <td data-label="Milestones">0</td>
+            </tr>
+            <tr>
+              <td data-label="#">10</td>
+              <td data-label="Tile">Writing</td>
+              <td data-label="Path">Writing and journalism</td>
+              <td data-label="Stages">14</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">11</td>
+              <td data-label="Tile">Swimming</td>
+              <td data-label="Path">Swimming</td>
+              <td data-label="Stages">5</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">12</td>
+              <td data-label="Tile">Driving</td>
+              <td data-label="Path">Driving</td>
+              <td data-label="Stages">5</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">13</td>
+              <td data-label="Tile">Languages</td>
+              <td data-label="Path">Languages</td>
+              <td data-label="Stages">6</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">14</td>
+              <td data-label="Tile">Music</td>
+              <td data-label="Path">Music</td>
+              <td data-label="Stages">6</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">15</td>
+              <td data-label="Tile">Math</td>
+              <td data-label="Path">Math</td>
+              <td data-label="Stages">7</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">16</td>
+              <td data-label="Tile">Chess</td>
+              <td data-label="Path">Chess</td>
+              <td data-label="Stages">6</td>
+              <td data-label="Milestones">0</td>
+            </tr>
+            <tr>
+              <td data-label="#">17</td>
+              <td data-label="Tile">Branding</td>
+              <td data-label="Path">Branding and creator</td>
+              <td data-label="Stages">23</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">18</td>
+              <td data-label="Tile">Self care</td>
+              <td data-label="Path">Self care and calm</td>
+              <td data-label="Stages">10</td>
+              <td data-label="Milestones">0</td>
+            </tr>
+            <tr>
+              <td data-label="#">19</td>
+              <td data-label="Tile">Speaking</td>
+              <td data-label="Path">Public speaking</td>
+              <td data-label="Stages">6</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">20</td>
+              <td data-label="Tile">Presenting</td>
+              <td data-label="Path">Presentation</td>
+              <td data-label="Stages">6</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">21</td>
+              <td data-label="Tile">Surveying</td>
+              <td data-label="Path">Surveying people</td>
+              <td data-label="Stages">9</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">22</td>
+              <td data-label="Tile">Teaching</td>
+              <td data-label="Path">Teaching and mentoring</td>
+              <td data-label="Stages">7</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">23</td>
+              <td data-label="Tile">Negotiation</td>
+              <td data-label="Path">Negotiation</td>
+              <td data-label="Stages">6</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">24</td>
+              <td data-label="Tile">Coding</td>
+              <td data-label="Path">Coding</td>
+              <td data-label="Stages">33</td>
+              <td data-label="Milestones">1</td>
+            </tr>
+            <tr>
+              <td data-label="#">25</td>
+              <td data-label="Tile">Career</td>
+              <td data-label="Path">Career</td>
+              <td data-label="Stages">32</td>
+              <td data-label="Milestones">3</td>
+            </tr>
+            <tr>
+              <td data-label="#">26</td>
+              <td data-label="Tile">3D</td>
+              <td data-label="Path">3D modelling</td>
+              <td data-label="Stages">8</td>
+              <td data-label="Milestones">2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        Two paths are much larger than the rest: Coding at 33 stages and Career
+        at 32. Everything else sits between 5 and 23. That unevenness is what
+        arrangement C acts on, and it is why the 3D path at 8 stages fits as a
+        tile without any special case.
+      </p>
+
+      <h2 id="a">
+        A. 5 by 5, 25 tiles: merge the two talk paths<button
+          class="permalink"
+          type="button"
+          data-section="a"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <section class="arrangement" id="a-card">
+        <p class="meta">
+          <b>25 tiles, 5 rows of 5.</b> Public speaking and Presentation become
+          one path called Speaking.
+        </p>
+        <dl>
+          <dt>What it does with the 26 tracks</dt>
+          <dd>
+            One merge, nothing else. Public speaking (<code>sp1</code> to
+            <code>sp6</code>) and Presentation (<code>pr1</code> to
+            <code>pr6</code>) are both six stages, both about one act: standing
+            in front of people and saying something with material behind it.
+            Together they make a 12-stage path with two milestones, one for the
+            talk and one for the slides. The other 24 paths are untouched, and
+            3D modelling keeps its own tile.
+          </dd>
+          <dt>What it costs the learner</dt>
+          <dd>
+            The two halves cannot be done in either order any more. Stages
+            unlock in sequence, so the presentation half sits behind the
+            speaking half, which is defensible (you cannot present nothing) but
+            it is a rule the learner never agreed to. The path also becomes the
+            only one where a talk and its slides share a streak.
+          </dd>
+          <dt>What it costs in code</dt>
+          <dd>
+            A new track object built from the two stage lists, an alias so
+            <code>#presenting</code> still opens it (the app already keeps an
+            alias map for <code>career</code>, <code>clientwork</code>,
+            <code>firstaid</code> and <code>languages</code>), and the tile and
+            per-path counts in the tests move to 25 and 12.
+          </dd>
+        </dl>
+        <table class="gridvis">
+          <caption>
+            The 25 tiles in grid order. Speaking is the merged path; the
+            Presentation tile is gone.
+          </caption>
+          <tbody>
+            <tr>
+              <td>Cooking</td>
+              <td>Home</td>
+              <td>Decisions</td>
+              <td>Focus</td>
+              <td>Projects</td>
+            </tr>
+            <tr>
+              <td>Safety</td>
+              <td>Security</td>
+              <td>Network</td>
+              <td>Money</td>
+              <td>Writing</td>
+            </tr>
+            <tr>
+              <td>Swimming</td>
+              <td>Driving</td>
+              <td>Languages</td>
+              <td>Music</td>
+              <td>Math</td>
+            </tr>
+            <tr>
+              <td>Chess</td>
+              <td>Branding</td>
+              <td>Self care</td>
+              <td class="new">Speaking</td>
+              <td>Surveying</td>
+            </tr>
+            <tr>
+              <td>Teaching</td>
+              <td>Negotiation</td>
+              <td>Coding</td>
+              <td>Career</td>
+              <td>3D</td>
+            </tr>
+          </tbody>
+        </table>
+        <label class="notelabel" for="note-a">Notes on A</label>
+        <textarea
+          id="note-a"
+          rows="2"
+          data-note="a"
+          placeholder="anything you would change in this arrangement"
+        ></textarea>
+      </section>
+
+      <h2 id="b">
+        B. 5 by 5, 25 tiles: fold 3D modelling into Projects<button
+          class="permalink"
+          type="button"
+          data-section="b"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <section class="arrangement" id="b-card">
+        <p class="meta">
+          <b>25 tiles, 5 rows of 5.</b> The 3D path becomes the tail of Projects
+          and business.
+        </p>
+        <dl>
+          <dt>What it does with the 26 tracks</dt>
+          <dd>
+            One fold. The eight 3D stages (<code>dm1</code> to <code>dm8</code>)
+            join Projects and business, which already teaches 3D printing as one
+            of its stages and already owns the printing safety and material
+            guidance. The result is a 22-stage path with three milestones. The
+            grid returns to exactly the 25 tiles it had before 13 December, with
+            nothing new to learn about the layout.
+          </dd>
+          <dt>What it costs the learner</dt>
+          <dd>
+            The most expensive of the three. Stages unlock in sequence, so the
+            first modelling stage sits behind all 14 Projects stages: someone
+            who wants to model a replacement part has to finish a path about
+            Kanban, OKRs, RACI and continuity first. The tile says Projects, so
+            nobody scanning the grid knows 3D is in there. This is the one
+            arrangement where the skill you asked for becomes harder to find
+            than it was yesterday.
+          </dd>
+          <dt>What it costs in code</dt>
+          <dd>
+            The smallest of the three: append the eight stages to the Projects
+            track, delete the 3D track object, move the tests back to 25 tiles
+            and 22 stages for Projects. No alias is needed because no URL is
+            retired.
+          </dd>
+        </dl>
+        <table class="gridvis">
+          <caption>
+            The 25 tiles in grid order. The 3D tile is gone and its stages now
+            live inside Projects.
+          </caption>
+          <tbody>
+            <tr>
+              <td>Cooking</td>
+              <td>Home</td>
+              <td>Decisions</td>
+              <td>Focus</td>
+              <td class="new">Projects</td>
+            </tr>
+            <tr>
+              <td>Safety</td>
+              <td>Security</td>
+              <td>Network</td>
+              <td>Money</td>
+              <td>Writing</td>
+            </tr>
+            <tr>
+              <td>Swimming</td>
+              <td>Driving</td>
+              <td>Languages</td>
+              <td>Music</td>
+              <td>Math</td>
+            </tr>
+            <tr>
+              <td>Chess</td>
+              <td>Branding</td>
+              <td>Self care</td>
+              <td>Speaking</td>
+              <td>Presenting</td>
+            </tr>
+            <tr>
+              <td>Surveying</td>
+              <td>Teaching</td>
+              <td>Negotiation</td>
+              <td>Coding</td>
+              <td>Career</td>
+            </tr>
+          </tbody>
+        </table>
+        <label class="notelabel" for="note-b">Notes on B</label>
+        <textarea
+          id="note-b"
+          rows="2"
+          data-note="b"
+          placeholder="anything you would change in this arrangement"
+        ></textarea>
+      </section>
+
+      <h2 id="c">
+        C. 5 across, 6 rows, 30 tiles: split four crowded paths<button
+          class="permalink"
+          type="button"
+          data-section="c"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <section class="arrangement" id="c-card">
+        <p class="meta">
+          <b>30 tiles, 5 across and 6 rows.</b> Nothing merges and nothing
+          folds. Four paths that are already two ideas each become two tiles.
+        </p>
+        <dl>
+          <dt>What it does with the 26 tracks</dt>
+          <dd>
+            Four splits, chosen where the path already contains two jobs. Each
+            half keeps its own stage ids, so the 305 stages and the progress on
+            them do not move.
+          </dd>
+        </dl>
+        <div class="tscroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Path today</th>
+                <th>Split into</th>
+                <th>Stages</th>
+                <th>Why this line</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Path today">
+                  Career<br /><span class="muted">32 stages</span>
+                </td>
+                <td data-label="Split into">Career moves<br />Client work</td>
+                <td data-label="Stages">17 + 15</td>
+                <td data-label="Why this line">
+                  <code>ca1</code> to <code>ca17</code> is career moves;
+                  <code>cs1</code> to <code>cs4</code> and <code>fr1</code> to
+                  <code>fr11</code> are consulting and freelancing, which were
+                  their own paths before they were merged. The two client
+                  milestones (<code>cs4</code>, <code>fr4</code>) travel with
+                  client work.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Path today">
+                  Network and community<br /><span class="muted"
+                    >23 stages</span
+                  >
+                </td>
+                <td data-label="Split into">Network<br />Community building</td>
+                <td data-label="Stages">13 + 9</td>
+                <td data-label="Why this line">
+                  <code>n1</code> to <code>n5</code> and <code>nt14</code> to
+                  <code>nt21</code> are the people and negotiation half;
+                  <code>cb1</code> to <code>cb9</code> are the community half,
+                  ending in its own milestone.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Path today">
+                  Branding and creator<br /><span class="muted">23 stages</span>
+                </td>
+                <td data-label="Split into">
+                  Branding and creator<br />Marketing
+                </td>
+                <td data-label="Stages">9 + 14</td>
+                <td data-label="Why this line">
+                  <code>br1</code> to <code>br4</code> and <code>cr1</code> to
+                  <code>cr5</code> are you and your work; <code>mk1</code> to
+                  <code>mk14</code> is marketing, a fourteen-stage block that
+                  already reads as its own course.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Path today">
+                  Safety and emergencies<br /><span class="muted"
+                    >19 stages</span
+                  >
+                </td>
+                <td data-label="Split into">
+                  Safety and emergencies<br />First aid
+                </td>
+                <td data-label="Stages">14 + 5</td>
+                <td data-label="Why this line">
+                  <code>s1</code> to <code>s14</code> is preparedness;
+                  <code>a1</code> to <code>a5</code> is first aid awareness,
+                  which was its own path before the merge. Both keep their own
+                  milestone.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <dl>
+          <dt>What it costs the learner</dt>
+          <dd>
+            Six rows instead of five, and 30 tiles to scan instead of 25. That
+            is the whole cost: no skill is hidden, no skill is forced behind
+            another, and both halves of each split can be done in any order
+            because they are separate paths. It also shortens Career from 32
+            stages to 17 and 15, which is the one path where a learner currently
+            has to clear a small book before the second idea starts. Coding
+            stays at 33; it is one skill and I did not split it.
+          </dd>
+          <dt>What it costs in code</dt>
+          <dd>
+            The most of the three: four new track objects, four retired ids with
+            aliases (<code>work</code>, <code>network</code>,
+            <code>branding</code>, <code>disaster</code>), tile and per-path
+            counts in the tests, and the Android widget test's tile count. The
+            stage ids do not move, so saved progress and pending sign-off
+            requests keep working: the app keys done state by stage id and falls
+            back to searching every track when a request's track id no longer
+            exists.
+          </dd>
+        </dl>
+        <table class="gridvis">
+          <caption>
+            The 30 tiles in grid order, 5 across and 6 rows. Green tiles are
+            new; the old tile keeps its name where the split left one.
+          </caption>
+          <tbody>
+            <tr>
+              <td>Cooking</td>
+              <td>Home</td>
+              <td>Decisions</td>
+              <td>Focus</td>
+              <td>Projects</td>
+            </tr>
+            <tr>
+              <td>Safety</td>
+              <td class="new">First aid</td>
+              <td>Security</td>
+              <td>Network</td>
+              <td class="new">Community</td>
+            </tr>
+            <tr>
+              <td>Money</td>
+              <td>Writing</td>
+              <td>Swimming</td>
+              <td>Driving</td>
+              <td>Languages</td>
+            </tr>
+            <tr>
+              <td>Music</td>
+              <td>Math</td>
+              <td>Chess</td>
+              <td>Branding</td>
+              <td class="new">Marketing</td>
+            </tr>
+            <tr>
+              <td>Self care</td>
+              <td>Speaking</td>
+              <td>Presenting</td>
+              <td>Surveying</td>
+              <td>Teaching</td>
+            </tr>
+            <tr>
+              <td>Negotiation</td>
+              <td>Coding</td>
+              <td>Career moves</td>
+              <td class="new">Client work</td>
+              <td>3D</td>
+            </tr>
+          </tbody>
+        </table>
+        <label class="notelabel" for="note-c">Notes on C</label>
+        <textarea
+          id="note-c"
+          rows="2"
+          data-note="c"
+          placeholder="anything you would change in this arrangement"
+        ></textarea>
+      </section>
+
+      <h2 id="side-by-side">
+        Side by side<button
+          class="permalink"
+          type="button"
+          data-section="side-by-side"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="tscroll">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>A</th>
+              <th>B</th>
+              <th>C</th>
+              <th>Today</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Measure">Tiles</td>
+              <td data-label="A">25</td>
+              <td data-label="B">25</td>
+              <td data-label="C">30</td>
+              <td data-label="Today">26</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Shape</td>
+              <td data-label="A">5 by 5</td>
+              <td data-label="B">5 by 5</td>
+              <td data-label="C">5 by 6</td>
+              <td data-label="Today">5 by 5, plus one</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Merges</td>
+              <td data-label="A">1</td>
+              <td data-label="B">0</td>
+              <td data-label="C">0</td>
+              <td data-label="Today">0</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Folds</td>
+              <td data-label="A">0</td>
+              <td data-label="B">1</td>
+              <td data-label="C">0</td>
+              <td data-label="Today">0</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Splits</td>
+              <td data-label="A">0</td>
+              <td data-label="B">0</td>
+              <td data-label="C">4</td>
+              <td data-label="Today">0</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Longest path</td>
+              <td data-label="A">33 stages</td>
+              <td data-label="B">33 stages</td>
+              <td data-label="C">33 stages</td>
+              <td data-label="Today">33 stages</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Skills with no tile</td>
+              <td data-label="A">0</td>
+              <td data-label="B">1, 3D modelling</td>
+              <td data-label="C">0</td>
+              <td data-label="Today">0</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Order forced by a merge</td>
+              <td data-label="A">Yes, slides after talk</td>
+              <td data-label="B">Yes, 3D after Projects</td>
+              <td data-label="C">No</td>
+              <td data-label="Today">No</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Retired URLs to alias</td>
+              <td data-label="A">1</td>
+              <td data-label="B">1</td>
+              <td data-label="C">4</td>
+              <td data-label="Today">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        Coding at 33 stages is the longest path in all three arrangements,
+        because I did not propose splitting it. If a shorter longest path
+        matters more than a clean shape, that is the next thing to look at, and
+        it is a separate question.
+      </p>
+
+      <h2 id="common-cost">
+        What every arrangement costs, and one fix they all need<button
+          class="permalink"
+          type="button"
+          data-section="common-cost"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>The web checks count tiles and stages.</b>
+          <code>tests/browser.cjs</code> asserts the tile count, then walks
+          every path expecting a fixed number of stages. Any arrangement edits
+          those numbers; A also needs the merged path's 12 stages added to both
+          per-path loops.
+        </li>
+        <li>
+          <b>The Android test counts tiles too.</b>
+          <code>WidgetHostTest.kt</code> waits for the bundled grid to render by
+          counting <code>.track-card</code> nodes, so it moves with the tile
+          count.
+        </li>
+        <li>
+          <b>The phone ships the old grid until a new APK is built.</b> The APK
+          bundles <code>data.js</code> at build time, so the web changes
+          immediately and the installed app does not.
+        </li>
+        <li>
+          <b>Direct links need aliases.</b> <code>#presenting</code>,
+          <code>#work</code>, <code>#network</code>, <code>#branding</code> and
+          <code>#disaster</code> are shareable today. The app already redirects
+          four retired ids through an alias map, so the pattern exists.
+        </li>
+        <li>
+          <b
+            >A duplicate stage id in Network should be fixed before any split
+            there.</b
+          >
+          Two stages in that path both carry the id <code>nt20</code>, which
+          means finishing one marks both done, and the cross-link from Decisions
+          to <code>#network/nt20</code> only ever reaches the first. This is
+          true today, before any arrangement, and it is small.
+        </li>
+      </ul>
+
+      <h2 id="limits">
+        Where this recommendation stops being trustworthy<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          No learner has tried any of these. The costs above are read from the
+          code and from the paths' own text: sequential unlocking, stage ids,
+          the alias map, the tile label sizes. I did not measure how long anyone
+          takes to find a skill on a 25-tile grid against a 30-tile one.
+        </li>
+        <li>
+          The split lines are my reading of which stages belong together, not
+          yours. They follow the stage id prefixes and the milestones, which is
+          why each half ends up with its own sign-off, but a stage can
+          reasonably belong to either side.
+        </li>
+        <li>
+          Merging forces an order that a learner cannot choose around. That is a
+          property of the app, not a preference, and it is the main reason I put
+          A second rather than first.
+        </li>
+        <li>
+          Six rows on a phone is taller than five. The tiles themselves stay the
+          same size: 5 across measures 65 px wide at a 390 px viewport and 51 px
+          at 320 px, which is why every arrangement here keeps 5 across. A
+          6-across grid would be 53 px and 41 px, and the stylesheet fixes 5
+          columns at every width, so it would also be a CSS change.
+        </li>
+        <li>
+          My pick is C with A as the fallback, which is two answers, not one. If
+          you want a single rule instead: keep 5 by 5 only if you are willing to
+          hide a skill or force an order; otherwise let the grid grow a row.
+        </li>
+        <li>
+          Nothing is changed in sanggup for this page. It is a review, and the
+          work starts after your ruling.
+        </li>
+      </ul>
+
+      <h2 id="review">
+        Your ruling<button
+          class="permalink"
+          type="button"
+          data-section="review"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Pick one arrangement, add a note under any of them, and the button
+        copies every choice as text you can paste back.
+      </p>
+      <div class="choices">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="A"
+            data-fid="pick"
+            data-title="A: 5 by 5, 25 tiles, merge the two talk paths"
+          /><span
+            ><b>A. 5 by 5, merge the talk paths</b><br /><span class="detail"
+              >25 tiles, Public speaking and Presentation become Speaking, 3D
+              keeps its tile</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="B"
+            data-fid="pick"
+            data-title="B: 5 by 5, 25 tiles, fold 3D modelling into Projects"
+          /><span
+            ><b>B. 5 by 5, fold 3D into Projects</b><br /><span class="detail"
+              >25 tiles, the 3D path becomes the tail of a 22-stage
+              Projects</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="C"
+            data-fid="pick"
+            data-title="C: 5 across, 6 rows, 30 tiles, split four crowded paths"
+          /><span
+            ><b>C. 5 by 6, split four paths</b><span class="tag">MY PICK</span
+            ><br /><span class="detail"
+              >30 tiles, Career, Network, Branding and Safety each become
+              two</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="leave it at 26"
+            data-fid="pick"
+            data-title="Leave the grid at 26 tiles"
+          /><span
+            ><b>Leave it at 26</b><br /><span class="detail"
+              >the sixth row keeps one tile, nothing else changes</span
+            ></span
+          ></label
+        >
+      </div>
+      <label class="notelabel" for="notes">Notes for the whole page</label>
+      <textarea
+        id="notes"
+        rows="3"
+        placeholder="for example: C, but keep Safety whole and split Coding instead"
+      ></textarea>
+      <p>
+        <button id="copy" type="button">Copy my ruling</button>
+        <span class="muted" id="status" role="status"></span>
+      </p>
+      <textarea
+        id="result"
+        readonly
+        aria-label="Review text ready to copy"
+      ></textarea>
+      <p class="muted">
+        Choices and notes stay in this browser and nothing is sent. The ruling
+        covers the grid only. No change to sanggup until it comes back.
+      </p>
+
+      <footer>
+        <p>
+          Counts read from <code>data.js</code> at <code>0d5db1b</code> on 13
+          December 2026. Sanggup itself:
+          <a href="https://vanipy.com/sanggup/">vanipy.com/sanggup</a>.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const key = "kaji-sanggup-grid-review-v1";
+      const radios = [
+        ...document.querySelectorAll("input[type=radio][data-fid]"),
+      ];
+      const notes = [...document.querySelectorAll("textarea[data-note]")];
+
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || "{}");
+          radios.forEach((r) => {
+            r.checked = saved.pick === r.value;
+          });
+          notes.forEach((t) => {
+            t.value = saved["note-" + t.dataset.note] || "";
+          });
+          document.getElementById("notes").value = saved.notes || "";
+        } catch (e) {}
+      }
+
+      function save() {
+        const state = {};
+        radios.forEach((r) => {
+          if (r.checked) state.pick = r.value;
+        });
+        notes.forEach((t) => {
+          if (t.value.trim()) state["note-" + t.dataset.note] = t.value;
+        });
+        const overall = document.getElementById("notes").value;
+        if (overall.trim()) state.notes = overall;
+        try {
+          localStorage.setItem(key, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function reviewText() {
+        const lines = ["Sanggup grid review, 13 Dec 2026", ""];
+        const picked = radios.find((r) => r.checked);
+        lines.push(
+          picked
+            ? "- Pick: " + picked.value + " (" + picked.dataset.title + ")"
+            : "- Pick: not answered yet",
+        );
+        notes.forEach((t) => {
+          const note = t.value.trim();
+          if (note)
+            lines.push(
+              "- Note on " + t.dataset.note.toUpperCase() + ": " + note,
+            );
+        });
+        const overall = document.getElementById("notes").value.trim();
+        if (overall) lines.push("", "Notes for the whole page: " + overall);
+        lines.push(
+          "",
+          picked ? "Answered: 1 of 1 choices." : "Answered: 0 of 1 choices.",
+        );
+        lines.push(
+          "Scope: the grid only. Nothing in sanggup changes until this comes back.",
+        );
+        return lines.join("\n");
+      }
+
+      function update() {
+        document.getElementById("result").value = reviewText();
+        save();
+      }
+
+      load();
+      radios.forEach((r) => r.addEventListener("change", update));
+      notes.forEach((t) => t.addEventListener("input", update));
+      document.getElementById("notes").addEventListener("input", update);
+      update();
+
+      document.getElementById("copy").onclick = async () => {
+        update();
+        const text = reviewText();
+        try {
+          await navigator.clipboard.writeText(text);
+          document.getElementById("status").textContent =
+            "Copied. Paste it into the chat.";
+        } catch (e) {
+          const box = document.getElementById("result");
+          box.focus();
+          box.select();
+          document.getElementById("status").textContent =
+            "Select the text below and copy it.";
+        }
+      };
+
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch (e) {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
