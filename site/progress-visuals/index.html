@@ -261,11 +261,12 @@
           by mastery level, with the quiz and the unit test drawn inline as
           icons. Duolingo draws <em>what to do next</em>: one node per lesson,
           chained in a path, where a node opens only when the one before it is
-          done. Sanggup has 305 stages across 25 paths with no order between
-          them, so it needs Khan's squares to carry the state, and one "you are
-          here" line borrowed from Duolingo's single next node, without
-          Duolingo's gate. Neither app draws both at once. That gap is what the
-          three drawings on
+          done. Sanggup has 305 stages across 25 paths, and the paths never gate
+          each other. Its only order is inside a path, where a stage opens when
+          the earlier stages in its own run are done. So it needs Khan's squares
+          to carry the state of all 305, and Duolingo's single next node for the
+          one stage that is open now. Neither app draws both at once. That gap
+          is what the three drawings on
           <a href="../sanggup-map-visual/">the next page</a> try to fill.
         </p>
       </div>
@@ -475,13 +476,15 @@
               <td data-label="Question">Order</td>
               <td data-label="Khan">None, any skill any time</td>
               <td data-label="Duolingo">Strict, one next node</td>
-              <td data-label="Sanggup">None between paths, loose inside</td>
+              <td data-label="Sanggup">
+                None between paths, strict inside one
+              </td>
             </tr>
             <tr>
               <td data-label="Question">Gate</td>
               <td data-label="Khan">None</td>
               <td data-label="Duolingo">Yes, plus chests</td>
-              <td data-label="Sanggup">None, and none wanted</td>
+              <td data-label="Sanggup">Inside a path only, no chests</td>
             </tr>
             <tr>
               <td data-label="Question">Summary</td>
@@ -498,7 +501,7 @@
             <tr>
               <td data-label="Question">Breaks at 305</td>
               <td data-label="Khan">Rows get too long to read</td>
-              <td data-label="Duolingo">Invents an order that is not there</td>
+              <td data-label="Duolingo">Invents an order at path level</td>
               <td data-label="Sanggup">Needs grouping either way</td>
             </tr>
           </tbody>
@@ -521,17 +524,18 @@
           related paths.
         </li>
         <li>
-          <strong>Squares, not a chain, for state.</strong> With no
+          <strong>Squares, not a chain, for the map.</strong> With no
           prerequisites, a chain would be a lie about the curriculum. Khan's
           square per stage is the honest shape: it shows all 305, it shows which
           are done, and it does not imply an order.
         </li>
         <li>
-          <strong>One next step, without the gate.</strong> Duolingo's single
-          most useful element is the one node that is yours to do now. Sanggup
-          can have that as a line at the top ("You are here: Speaking, 5 of 12")
-          without locking anything, which keeps the app's promise that any stage
-          can be logged any time.
+          <strong>One next step, using the gate the app already has.</strong>
+          Duolingo's most useful element is the one node that is yours to do
+          now. Sanggup can have that as a line at the top ("You are here:
+          Speaking, 5 of 12"), and it is already true rather than decorative,
+          because <code>stageState</code> in the app locks a stage until the
+          earlier stages in its run are done.
         </li>
       </ol>
 
