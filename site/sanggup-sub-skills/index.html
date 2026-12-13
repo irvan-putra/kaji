@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sanggup's sub-skills: three ways to model them</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        font:
+          600 clamp(28px, 4.5vw, 46px)/1.15 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+
+      h3 {
+        font:
+          500 21px/1.3 Georgia,
+          serif;
+        margin: 0 0 6px;
+      }
+
+      p {
+        max-width: 950px;
+      }
+
+      .meta {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #597269;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        background: #fffdf8;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid #d9dfda;
+      }
+
+      th {
+        background: #dfece6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      code {
+        font-size: 0.9em;
+      }
+
+      .note {
+        background: #fff7dd;
+        border: 1px solid #e6d28a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 22px 0;
+        max-width: 950px;
+      }
+
+      .arrangement {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin: 0 0 22px;
+      }
+
+      dl {
+        margin: 0 0 14px;
+      }
+
+      dt {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #597269;
+        margin-top: 12px;
+      }
+
+      dd {
+        margin: 2px 0 0;
+      }
+
+      .choices {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0 10px;
+      }
+
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .choice input {
+        margin-top: 5px;
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+
+      .detail {
+        font-size: 14px;
+        color: #597269;
+      }
+
+      .tag {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: #156c60;
+        color: #fffdf8;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+
+      .notelabel {
+        display: block;
+        font-size: 13px;
+        color: #597269;
+        margin: 12px 0 4px;
+      }
+
+      textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        padding: 8px 10px;
+        border: 1px solid #bbc8c0;
+        border-radius: 8px;
+        background: #fff;
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        padding: 10px 16px;
+        border: 1px solid #156c60;
+        border-radius: 8px;
+        background: #156c60;
+        color: #fffdf8;
+        cursor: pointer;
+      }
+
+      #result {
+        min-height: 12rem;
+        font-size: 14px;
+      }
+
+      .muted {
+        color: #597269;
+        font-size: 14px;
+      }
+
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+
+      h2 .permalink,
+      h3 .permalink {
+        margin-left: 0.5rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible,
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+
+      .tscroll {
+        overflow-x: auto;
+        margin: 0 0 6px;
+      }
+
+      .gridvis {
+        table-layout: fixed;
+        min-width: 460px;
+        margin: 6px 0 4px;
+        font-size: 12px;
+      }
+
+      .gridvis td {
+        text-align: center;
+        padding: 10px 4px;
+        border: 1px solid #d9dfda;
+        background: #fff;
+        line-height: 1.25;
+      }
+
+      .gridvis td.new {
+        background: #e4f2ec;
+        font-weight: 600;
+      }
+
+      .gridvis td.gone {
+        background: #f3f0e8;
+        color: #8a9a92;
+        text-decoration: line-through;
+      }
+
+      .gridvis caption {
+        caption-side: bottom;
+        text-align: left;
+        color: #597269;
+        font-size: 13px;
+        padding-top: 6px;
+      }
+
+      .counts {
+        table-layout: fixed;
+        min-width: 620px;
+      }
+
+      .counts th:nth-child(1),
+      .counts td:nth-child(1) {
+        width: 44px;
+        white-space: nowrap;
+      }
+
+      .counts th:nth-child(2),
+      .counts td:nth-child(2) {
+        width: 96px;
+        white-space: nowrap;
+      }
+
+      .counts th:nth-child(4),
+      .counts td:nth-child(4),
+      .counts th:nth-child(5),
+      .counts td:nth-child(5) {
+        width: 92px;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 700px) {
+        main {
+          padding: 26px 16px 70px;
+        }
+
+        body {
+          font-size: 16px;
+        }
+
+        h2 {
+          font-size: 26px;
+          margin-top: 48px;
+        }
+
+        table {
+          font-size: 13px;
+        }
+
+        th,
+        td {
+          padding: 8px;
+        }
+
+        .tscroll {
+          overflow-x: auto;
+        }
+
+        .gridvis {
+          min-width: 0;
+          font-size: 10px;
+        }
+
+        .gridvis td {
+          padding: 7px 2px;
+        }
+
+        .stack {
+          min-width: 0;
+          table-layout: auto;
+          background: transparent;
+        }
+
+        .stack thead {
+          display: none;
+        }
+
+        .stack tbody,
+        .stack tr {
+          display: block;
+        }
+
+        .stack tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          margin: 0 0 12px;
+          padding: 8px 12px;
+        }
+
+        .stack td {
+          display: block;
+          width: auto;
+          white-space: normal;
+          border: 0;
+          padding: 5px 0;
+        }
+
+        .counts {
+          min-width: 560px;
+        }
+
+        .stack td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #597269;
+        }
+
+        .arrangement {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../">Kaji</a> / sanggup sub-skills</nav>
+      <h1>Sanggup's sub-skills: three ways to model them</h1>
+      <p class="meta">
+        Review of
+        <a href="https://github.com/irvan-putra/sanggup">sanggup</a> at
+        <code>e06b292</code>, 13 December 2026. 25 tracks, 305 stages. The
+        merged Speaking path is 12 stages. Nothing in the app changes until you
+        pick.
+      </p>
+      <p>
+        Merging Public speaking and Presentation kept every stage and both
+        milestones, and it cost something Irvan does not accept: the slides now
+        sit behind the talk, because a stage opens only when every earlier stage
+        in its path is done. This page puts the three shapes for sub-skills side
+        by side, and then says which one actually removes that gate rather than
+        which one looks tidiest.
+      </p>
+      <div class="note">
+        <b>Short answer.</b> The forced order is an unlocking rule, not a
+        grouping problem. Tag the stages by sub-skill and unlock per tag: one
+        tile, one progress map, two independent sequences, no chooser. That is
+        <b>D</b> below. <b>A</b> and <b>B</b> also remove the gate, but both
+        bring back the chooser he rejected in November. <b>C</b> alone does not
+        remove it at all.
+      </div>
+
+      <h2 id="why">
+        Why this came up<button
+          class="permalink"
+          type="button"
+          data-section="why"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Sanggup has one unlocking rule, in <code>stageState()</code> in
+        <code>app.js</code>: a stage is open when
+        <code>track.stages.slice(0, idx).every((s) =&gt; state.done[s.id])</code
+        >. There is no second rule, and nothing in the data can say "this stage
+        belongs to a different run". Merging two six-stage paths into one
+        twelve-stage path therefore joined two sequences end to end, and the
+        presentation milestone now needs the speaking milestone first.
+      </p>
+      <p>
+        That is why the fix is not only about how tracks are grouped. Any shape
+        that leaves one sequence per path leaves the gate in place, however the
+        stages are labelled or nested. The three shapes below are the ones worth
+        comparing, and each one is judged on whether it removes the gate.
+      </p>
+
+      <h2 id="today">
+        What the app does today<button
+          class="permalink"
+          type="button"
+          data-section="today"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>One sequence per path.</b> <code>stageState()</code> is the only
+          place that decides locked, open, awaiting or done, and it looks at the
+          earlier stages of the same track.
+        </li>
+        <li>
+          <b>Progress is one map keyed by stage id.</b>
+          <code>state.done[stage.id]</code> knows nothing about tracks, which is
+          why moving a stage between paths keeps its done state, and why two
+          stages that shared an id shared progress until <code>nt22</code> was
+          fixed today.
+        </li>
+        <li>
+          <b>A children mechanism already exists and is retired.</b>
+          <code>renderTracks()</code> skips tracks with <code>parent</code>, and
+          <code>applyRoute()</code> calls <code>renderGroup(track)</code> when a
+          track has <code>children</code>. It was retired because he did not
+          want a chooser inside a tile: "i don't want sub chooser like this,
+          just merge them", 20 November.
+        </li>
+      </ul>
+
+      <h2 id="not-only-speaking">
+        This is not only about Speaking<button
+          class="permalink"
+          type="button"
+          data-section="not-only-speaking"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Thirteen of the 25 paths already hold more than one run of stages, read
+        from the stage id prefixes at <code>e06b292</code>. The prefixes are a
+        proxy for "two ideas", not proof: Decisions has <code>p</code> and
+        <code>d</code> for naming reasons, and Focus has <code>f</code> and
+        <code>h</code>. What the list does show is that a mechanism for
+        sub-skills would be used in half the app, not patched into one path.
+      </p>
+      <div class="tscroll">
+        <table class="counts">
+          <thead>
+            <tr>
+              <th>Path</th>
+              <th>Stage id series</th>
+              <th>Stages</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Path">Home</td>
+              <td data-label="Stage id series">
+                <code>t</code> 6, <code>hm</code> 3
+              </td>
+              <td data-label="Stages">9</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Decisions and priorities</td>
+              <td data-label="Stage id series">
+                <code>p</code> 4, <code>d</code> 5
+              </td>
+              <td data-label="Stages">9</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Focus and habits</td>
+              <td data-label="Stage id series">
+                <code>f</code> 3, <code>h</code> 12
+              </td>
+              <td data-label="Stages">15</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Projects and business</td>
+              <td data-label="Stage id series">
+                <code>j</code> 5, <code>bu</code> 5, <code>bs</code> 2,
+                <code>pb</code> 1
+              </td>
+              <td data-label="Stages">13</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Safety and emergencies</td>
+              <td data-label="Stage id series">
+                <code>s</code> 14, <code>a</code> 5
+              </td>
+              <td data-label="Stages">19</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Network and community</td>
+              <td data-label="Stage id series">
+                <code>n</code> 5, <code>cb</code> 9, <code>nt</code> 9
+              </td>
+              <td data-label="Stages">23</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Money and FIRE</td>
+              <td data-label="Stage id series">
+                <code>b</code> 8, <code>r</code> 3
+              </td>
+              <td data-label="Stages">11</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Writing and journalism</td>
+              <td data-label="Stage id series">
+                <code>w</code> 9, <code>jr</code> 5
+              </td>
+              <td data-label="Stages">14</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Branding and creator</td>
+              <td data-label="Stage id series">
+                <code>br</code> 4, <code>cr</code> 5, <code>mk</code> 14
+              </td>
+              <td data-label="Stages">23</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Self care and calm</td>
+              <td data-label="Stage id series">
+                <code>sc</code> 4, <code>m</code> 3, <code>ex</code> 3
+              </td>
+              <td data-label="Stages">10</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Public speaking and presentation</td>
+              <td data-label="Stage id series">
+                <code>sp</code> 6, <code>pr</code> 6
+              </td>
+              <td data-label="Stages">12</td>
+            </tr>
+            <tr>
+              <td data-label="Path">Career</td>
+              <td data-label="Stage id series">
+                <code>ca</code> 17, <code>cs</code> 4, <code>fr</code> 11
+              </td>
+              <td data-label="Stages">32</td>
+            </tr>
+            <tr>
+              <td data-label="Path">3D modelling</td>
+              <td data-label="Stage id series">
+                <code>dm</code> 8, <code>j</code> 1
+              </td>
+              <td data-label="Stages">9</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        The 3D path is on the list for a different reason: its printing stage
+        kept the id <code>j5</code> when it moved out of Projects today, so its
+        progress survived the move. That is the same property every shape below
+        depends on.
+      </p>
+
+      <h2 id="a">
+        A. Sub-skills as children of one tile, each with its own progress<button
+          class="permalink"
+          type="button"
+          data-section="a"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <section class="arrangement" id="a-card">
+        <p class="meta">
+          <b>One tile, a list of sub-paths inside it.</b> The mechanism the app
+          already has, switched back on.
+        </p>
+        <dl>
+          <dt>What it does to data.js</dt>
+          <dd>
+            A parent track with no stages,
+            <code
+              >{ id: "speaking", children: ["speaking-talk", "speaking-slides"]
+              }</code
+            >, and two tracks with <code>parent: "speaking"</code>, each keeping
+            the stages it has now.
+          </dd>
+          <dt>To unlocking</dt>
+          <dd>
+            Independent. Each child path keeps its own sequence, so the slides
+            no longer wait for the talk or its milestone.
+          </dd>
+          <dt>To progress already saved</dt>
+          <dd>
+            Untouched. The stage ids stay <code>sp*</code> and <code>pr*</code>,
+            and done state is keyed by stage id.
+          </dd>
+          <dt>To the grid</dt>
+          <dd>Still 25 tiles. The parent tile counts once.</dd>
+          <dt>To the path page</dt>
+          <dd>
+            One level down: the tile opens a list of sub-paths, and each
+            sub-path gets its own page with its own note, sources and study
+            group plan. That list is the chooser he said he did not want.
+          </dd>
+          <dt>What it costs</dt>
+          <dd>
+            Two new track objects and a parent, the retired group view comes
+            back to life, the checks need per-child counts, and every cross-link
+            that names a path gains a level of naming ("also practiced in
+            Speaking, talk half").
+          </dd>
+          <dt>Does it fix the forced order</dt>
+          <dd>
+            Yes. It also brings back the thing he rejected in order to avoid
+            exactly this.
+          </dd>
+        </dl>
+        <label class="notelabel" for="note-a">Notes on A</label>
+        <textarea
+          id="note-a"
+          rows="2"
+          data-note="a"
+          placeholder="anything you would change in this shape"
+        ></textarea>
+      </section>
+
+      <h2 id="b">
+        B. Sub-skills as a second level of the grid<button
+          class="permalink"
+          type="button"
+          data-section="b"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <section class="arrangement" id="b-card">
+        <p class="meta">
+          <b>One tile that opens a smaller copy of the same grid.</b> The same
+          data as A, presented as a level instead of a list.
+        </p>
+        <dl>
+          <dt>What it does to data.js</dt>
+          <dd>
+            Identical to A: a parent track and children with their own stages.
+          </dd>
+          <dt>To unlocking</dt>
+          <dd>Independent, same as A.</dd>
+          <dt>To progress already saved</dt>
+          <dd>Untouched, same as A.</dd>
+          <dt>To the grid</dt>
+          <dd>
+            25 top-level tiles, then a second grid of two or three tiles inside
+            one of them. Deep links need two segments, as in
+            <code>#speaking/talk</code>.
+          </dd>
+          <dt>To the path page</dt>
+          <dd>
+            The tile he taps opens a sub-grid, and each sub-tile opens a real
+            path page. Visually it is consistent with the main screen, which is
+            its one advantage over A.
+          </dd>
+          <dt>What it costs</dt>
+          <dd>
+            Everything A costs, plus a second grid to keep consistent: tile
+            sizes (5 across is 65 px wide at a 390 px viewport today), labels,
+            icons, the back behaviour, and a rule for how deep the nesting is
+            allowed to go.
+          </dd>
+          <dt>Does it fix the forced order</dt>
+          <dd>
+            Yes, and it costs the most of the three, because it is a new screen.
+          </dd>
+        </dl>
+        <label class="notelabel" for="note-b">Notes on B</label>
+        <textarea
+          id="note-b"
+          rows="2"
+          data-note="b"
+          placeholder="anything you would change in this shape"
+        ></textarea>
+      </section>
+
+      <h2 id="c">
+        C. Stages tagged by sub-skill, no separate progress<button
+          class="permalink"
+          type="button"
+          data-section="c"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <section class="arrangement" id="c-card">
+        <p class="meta">
+          <b>One path, one sequence, a tag on each stage.</b> The cheapest
+          change, and the one that does not solve the problem.
+        </p>
+        <dl>
+          <dt>What it does to data.js</dt>
+          <dd>
+            A <code>sub</code> field on stages: <code>sub: "talk"</code> on the
+            six speaking stages, <code>sub: "slides"</code> on the six
+            presentation stages.
+          </dd>
+          <dt>To unlocking</dt>
+          <dd>
+            Nothing. One sequence per path, so the slides still wait for the
+            talk and its milestone.
+          </dd>
+          <dt>To progress already saved</dt>
+          <dd>Nothing. Same map, same ids.</dd>
+          <dt>To the grid</dt>
+          <dd>Nothing. 25 tiles, unchanged.</dd>
+          <dt>To the path page</dt>
+          <dd>
+            Each stage shows a small tag, and the page can say the path has two
+            sub-skills. A learner can see the two halves, and still cannot start
+            the second one.
+          </dd>
+          <dt>What it costs</dt>
+          <dd>One field and one chip. The smallest change on this page.</dd>
+          <dt>Does it fix the forced order</dt>
+          <dd>
+            No. It labels the two halves and leaves the gate exactly where it
+            is, which makes it the wrong answer to his actual complaint even
+            though it is the tidiest to build.
+          </dd>
+        </dl>
+        <label class="notelabel" for="note-c">Notes on C</label>
+        <textarea
+          id="note-c"
+          rows="2"
+          data-note="c"
+          placeholder="anything you would change in this shape"
+        ></textarea>
+      </section>
+
+      <h2 id="d">
+        D. Tags plus per-tag unlocking, which is what I would do<button
+          class="permalink"
+          type="button"
+          data-section="d"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <section class="arrangement" id="d-card">
+        <p class="meta">
+          <b>One path, two sequences inside it.</b> C's data, and one rule
+          changed in the one function that decides what is locked.
+        </p>
+        <dl>
+          <dt>What it does to data.js</dt>
+          <dd>The same <code>sub</code> field as C. Nothing else.</dd>
+          <dt>To unlocking</dt>
+          <dd>
+            <code>stageState()</code> unlocks a stage when every earlier stage
+            <b>with the same <code>sub</code></b> is done, instead of every
+            earlier stage. A path with no <code>sub</code> fields behaves
+            exactly as it does today, so the other 24 paths do not change.
+          </dd>
+          <dt>To progress already saved</dt>
+          <dd>
+            Nothing. One map keyed by stage id, and no id changes. A learner
+            mid-way through the talk keeps the talk progress and finds the
+            slides open.
+          </dd>
+          <dt>To the grid</dt>
+          <dd>
+            Nothing. 25 tiles, unchanged, which is the point of putting it here.
+          </dd>
+          <dt>To the path page</dt>
+          <dd>
+            Stages stay in one list, with the sub-skill named once per group and
+            a count ("2 sub-skills: talk 6, slides 6"). The order on screen can
+            stay as it is; the gate is what changes.
+          </dd>
+          <dt>What it costs</dt>
+          <dd>
+            One field, one function, and two decisions: what a study group plan
+            covers when a path has two sub-skills (a plan takes stage ids in
+            order, so it can be scoped to one), and whether a path is still
+            "done" when every stage is done. It is.
+          </dd>
+          <dt>Does it fix the forced order</dt>
+          <dd>
+            Yes, and it is the only shape here that fixes it without a chooser
+            or a second grid. It also makes the next merge cheap, which is worth
+            something given that 13 of 25 paths already hold more than one run.
+          </dd>
+        </dl>
+        <label class="notelabel" for="note-d">Notes on D</label>
+        <textarea
+          id="note-d"
+          rows="2"
+          data-note="d"
+          placeholder="anything you would change in this shape"
+        ></textarea>
+      </section>
+
+      <h2 id="side-by-side">
+        Side by side<button
+          class="permalink"
+          type="button"
+          data-section="side-by-side"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="tscroll">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>A children</th>
+              <th>B second grid</th>
+              <th>C tags only</th>
+              <th>D tags + unlock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Measure">Top-level tiles</td>
+              <td data-label="A">25</td>
+              <td data-label="B">25</td>
+              <td data-label="C">25</td>
+              <td data-label="D">25</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">New screens</td>
+              <td data-label="A">1, a list</td>
+              <td data-label="B">1, a grid</td>
+              <td data-label="C">0</td>
+              <td data-label="D">0</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">data.js change</td>
+              <td data-label="A">2 tracks and a parent</td>
+              <td data-label="B">same as A</td>
+              <td data-label="C">1 field</td>
+              <td data-label="D">1 field</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Unlocking change</td>
+              <td data-label="A">none, one sequence per child</td>
+              <td data-label="B">none, same</td>
+              <td data-label="C">none</td>
+              <td data-label="D">one function</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Saved progress</td>
+              <td data-label="A">kept</td>
+              <td data-label="B">kept</td>
+              <td data-label="C">kept</td>
+              <td data-label="D">kept</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Slides without the talk</td>
+              <td data-label="A">yes</td>
+              <td data-label="B">yes</td>
+              <td data-label="C">no</td>
+              <td data-label="D">yes</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Chooser he rejected</td>
+              <td data-label="A">returns</td>
+              <td data-label="B">returns</td>
+              <td data-label="C">no</td>
+              <td data-label="D">no</td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Cost to build</td>
+              <td data-label="A">medium</td>
+              <td data-label="B">highest</td>
+              <td data-label="C">lowest</td>
+              <td data-label="D">low</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="limits">
+        Where this recommendation stops being trustworthy<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          No learner has used any of these. The judgment comes from reading
+          <code>stageState()</code> and the data, not from watching anyone work
+          through a path.
+        </li>
+        <li>
+          D changes the rule every path uses. A path with no <code>sub</code>
+          fields behaves exactly as today, but the edit sits in the one function
+          all 25 paths call, so the blast radius is the whole app, not Speaking.
+        </li>
+        <li>
+          With D the pedagogy order stops being enforced. Someone can finish the
+          slides half without ever speaking, which is what he asked for, and it
+          also means a mentor's milestone no longer sequences the two halves.
+        </li>
+        <li>
+          The id-prefix list is a proxy for "two ideas", not proof. Some entries
+          are naming, and some paths with one prefix may still hold two ideas.
+        </li>
+        <li>
+          D makes future merges cheap, which may change his answer to the grid
+          question later. That is a side effect worth knowing, not a reason to
+          choose it.
+        </li>
+        <li>
+          Nothing is changed in sanggup for this page. It is a review, and the
+          work starts after the ruling.
+        </li>
+      </ul>
+
+      <h2 id="review">
+        Your ruling<button
+          class="permalink"
+          type="button"
+          data-section="review"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Pick one shape, add a note under any of them, and the button copies
+        every choice as text you can paste back.
+      </p>
+      <div class="choices">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="A"
+            data-fid="pick"
+            data-title="A: sub-skills as children of one tile, with their own progress"
+          /><span
+            ><b>A. Children with their own progress</b><br /><span
+              class="detail"
+              >one tile, a list of sub-paths inside it, the retired mechanism
+              switched back on</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="B"
+            data-fid="pick"
+            data-title="B: sub-skills as a second level of the grid"
+          /><span
+            ><b>B. A second level of the grid</b><br /><span class="detail"
+              >one tile opens a smaller copy of the same grid</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="C"
+            data-fid="pick"
+            data-title="C: stages tagged by sub-skill, no separate progress"
+          /><span
+            ><b>C. Tags only</b><br /><span class="detail"
+              >one sequence, a tag on each stage, the gate stays</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="D"
+            data-fid="pick"
+            data-title="D: tags plus per-tag unlocking"
+          /><span
+            ><b>D. Tags plus per-tag unlocking</b
+            ><span class="tag">MY PICK</span><br /><span class="detail"
+              >one path, two independent sequences, no chooser and no second
+              grid</span
+            ></span
+          ></label
+        >
+        <label class="choice"
+          ><input
+            type="radio"
+            name="pick"
+            value="leave it as it is"
+            data-fid="pick"
+            data-title="Leave the Speaking path as it is"
+          /><span
+            ><b>Leave it as it is</b><br /><span class="detail"
+              >the slides stay behind the talk and its milestone</span
+            ></span
+          ></label
+        >
+      </div>
+      <label class="notelabel" for="notes">Notes for the whole page</label>
+      <textarea
+        id="notes"
+        rows="3"
+        placeholder="for example: D, but only for paths where the two halves are separate skills"
+      ></textarea>
+      <p>
+        <button id="copy" type="button">Copy my ruling</button>
+        <span class="muted" id="status" role="status"></span>
+      </p>
+      <textarea
+        id="result"
+        readonly
+        aria-label="Review text ready to copy"
+      ></textarea>
+      <p class="muted">
+        Choices and notes stay in this browser and nothing is sent. The ruling
+        covers sub-skills only. No change to sanggup until it comes back.
+      </p>
+
+      <footer>
+        <p>
+          Read from <code>data.js</code> and <code>app.js</code> at
+          <code>e06b292</code> on 13 December 2026. Sanggup itself:
+          <a href="https://vanipy.com/sanggup/">vanipy.com/sanggup</a>. The grid
+          review this follows:
+          <a href="../sanggup-grid/">Sanggup's 26 tracks</a>.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const key = "kaji-sanggup-subskills-review-v1";
+      const radios = [
+        ...document.querySelectorAll("input[type=radio][data-fid]"),
+      ];
+      const notes = [...document.querySelectorAll("textarea[data-note]")];
+
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || "{}");
+          radios.forEach((r) => {
+            r.checked = saved.pick === r.value;
+          });
+          notes.forEach((t) => {
+            t.value = saved["note-" + t.dataset.note] || "";
+          });
+          document.getElementById("notes").value = saved.notes || "";
+        } catch (e) {}
+      }
+
+      function save() {
+        const state = {};
+        radios.forEach((r) => {
+          if (r.checked) state.pick = r.value;
+        });
+        notes.forEach((t) => {
+          if (t.value.trim()) state["note-" + t.dataset.note] = t.value;
+        });
+        const overall = document.getElementById("notes").value;
+        if (overall.trim()) state.notes = overall;
+        try {
+          localStorage.setItem(key, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function reviewText() {
+        const lines = ["Sanggup sub-skills review, 13 Dec 2026", ""];
+        const picked = radios.find((r) => r.checked);
+        lines.push(
+          picked
+            ? "- Pick: " + picked.value + " (" + picked.dataset.title + ")"
+            : "- Pick: not answered yet",
+        );
+        notes.forEach((t) => {
+          const note = t.value.trim();
+          if (note)
+            lines.push(
+              "- Note on " + t.dataset.note.toUpperCase() + ": " + note,
+            );
+        });
+        const overall = document.getElementById("notes").value.trim();
+        if (overall) lines.push("", "Notes for the whole page: " + overall);
+        lines.push(
+          "",
+          picked ? "Answered: 1 of 1 choices." : "Answered: 0 of 1 choices.",
+        );
+        lines.push(
+          "Scope: sub-skills only. Nothing in sanggup changes until this comes back.",
+        );
+        return lines.join("\n");
+      }
+
+      function update() {
+        document.getElementById("result").value = reviewText();
+        save();
+      }
+
+      load();
+      radios.forEach((r) => r.addEventListener("change", update));
+      notes.forEach((t) => t.addEventListener("input", update));
+      document.getElementById("notes").addEventListener("input", update);
+      update();
+
+      document.getElementById("copy").onclick = async () => {
+        update();
+        const text = reviewText();
+        try {
+          await navigator.clipboard.writeText(text);
+          document.getElementById("status").textContent =
+            "Copied. Paste it into the chat.";
+        } catch (e) {
+          const box = document.getElementById("result");
+          box.focus();
+          box.select();
+          document.getElementById("status").textContent =
+            "Select the text below and copy it.";
+        }
+      };
+
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch (e) {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>

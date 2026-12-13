@@ -20,6 +20,19 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Sanggup's sub-skills: three ways to model them](https://vanipy.com/kaji/sanggup-sub-skills/) -
+  the follow-on from the Speaking merge: keeping every stage also put the slides behind the talk,
+  because a stage opens only when every earlier stage in its path is done, and that gate is the
+  cost Irvan will not accept. Three shapes compared against the real code at `e06b292` (25
+  tracks, 305 stages, Speaking at 12): A children of one tile with their own progress, B a second
+  level of the grid, C stages tagged with no separate progress. The finding is that the gate is an
+  unlocking rule rather than a grouping problem: A and B remove it but bring back the chooser he
+  rejected in November, C removes nothing, and D, tags plus per-tag unlocking, removes it with one
+  field and one function, one tile and two independent sequences. Also counted: 13 of 25 paths
+  already hold more than one run of stages, so this is not a Speaking patch. The page says where
+  the judgment stops, including that D changes the rule every path uses and stops the pedagogy
+  order being enforced. Nothing in sanggup changed for it. [Source note](docs/sanggup-sub-skills.md).
+
 - [Sanggup's 26 tracks: three grid arrangements](https://vanipy.com/kaji/sanggup-grid/) -
   a review, not a change: the grid held 25 skills in a 5 by 5 square, a 3D modelling path made
   it 26 and left a sixth row with one tile, and this page puts three whole arrangements side by
