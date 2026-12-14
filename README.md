@@ -20,6 +20,16 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Open Factory Spec: software factories as YAML, read](https://vanipy.com/kaji/open-factory-spec/) -
+  Warp's v0.1 file format for software factories, published under MIT on 9 December 2026: a
+  `factory.yaml` tree of workers, stages, automations, runners, webhooks, scorers and benchmarks,
+  a 161-line specification and nine JSON Schemas, with no parser, validator or runnable example in
+  the repository. The spec's own documented examples pass its own schemas (5 of 5, run here), but
+  Warp's 22 published examples all fail the v0.1 schema on `schemaVersion` and on keys only the
+  product has (`alias`, `credentialStrategy`, `workerHost`), because Warp Factories runs
+  `v1alpha1`. Four days old: 1,273 stars, two commits, five outside issues, and branches written
+  by Warp's own agent; no third-party implementation found. [Source note](docs/open-factory-spec.md).
+
 - [Sanggup's sub-skills: three ways to model them](https://vanipy.com/kaji/sanggup-sub-skills/) -
   the follow-on from the Speaking merge: keeping every stage also put the slides behind the talk,
   because a stage opens only when every earlier stage in its path is done, and that gate is the
