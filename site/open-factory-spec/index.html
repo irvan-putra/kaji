@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Open Factory Spec: software factories as YAML, read</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(24px, 3vw, 34px)/1.2 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 22px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      td.n {
+        font:
+          600 14px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        color: #7d877f;
+        white-space: nowrap;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
+      pre {
+        overflow-x: auto;
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        padding: 16px 18px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      pre code {
+        font-size: inherit;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      figure {
+        margin: 28px 0;
+      }
+      figure svg {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      figcaption {
+        font-size: 14px;
+        color: #597269;
+        margin-top: 8px;
+      }
+      .ts {
+        font:
+          600 13px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        color: #7d877f;
+        margin-right: 0.55rem;
+        text-decoration: none;
+        font-variant-numeric: tabular-nums;
+      }
+      .ts:hover,
+      .ts:focus-visible {
+        color: #156c60;
+        text-decoration: underline;
+      }
+      blockquote {
+        margin: 22px 0;
+        padding: 4px 0 4px 20px;
+        border-left: 3px solid #b9cdc3;
+        color: #33443f;
+        max-width: 900px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 26px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Repo note · 14 Dec 2026</nav>
+      <h1>Open Factory Spec: software factories as YAML, read</h1>
+      <div class="callout">
+        <b>Short version.</b> Warp published the Open Factory Spec v0.1 on 9
+        December 2026 under the MIT licence: a directory layout and nine JSON
+        Schemas for describing a software factory, with a 161-line specification
+        and nine short guides. It is a format, not a program. No parser,
+        validator or runnable example ships in the repository. The format is
+        coherent and the specification's own examples pass its own schemas,
+        which I ran. The product is a different version: Warp Factories defines
+        factories in <code>v1alpha1</code> (<code>v1alpha2</code> in the product
+        page's sample), and all 22 examples in Warp's own examples repository
+        fail the v0.1 schema, on <code>schemaVersion</code> plus keys the
+        product has and the spec does not. <b>Checked 14 Dec 2026.</b>
+      </div>
+      <p>
+        Warp's launch post is dated 10 December 2026 and calls the spec a
+        foundation for an open ecosystem; the repository was created the day
+        before. This note reads the repository at commit
+        <code>a2e08ab</code>, its nine schemas, Warp's product documentation,
+        Warp's separate examples repository and the issue tracker, and reports
+        the validation runs I did myself. Nothing was installed or executed
+        beyond those schema checks.
+      </p>
+
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One directory tree per factory, rooted at <code>factory.yaml</code>. The
+        tree is the whole definition: prompts, orchestration, triggers,
+        sandboxes, credentials by name, evaluators and benchmarks, all as YAML
+        and Markdown files that live in version control.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Path</th>
+            <th>What it declares</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Path"><code>factory.yaml</code></td>
+            <td data-label="What it declares">
+              Repositories, code forges, default model or harness, secrets by
+              name, MCP servers, network policy, and an optional blueprint
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Path">
+              <code>workers/&lt;name&gt;/worker.md</code>
+            </td>
+            <td data-label="What it declares">
+              An agent: frontmatter for model, harness, runner and permissions,
+              Markdown body as its instructions. Exactly one is the foreman
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Path"><code>stages/&lt;name&gt;.md</code></td>
+            <td data-label="What it declares">
+              Stage prompts a blueprint can reference instead of inlining
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Path">
+              <code>automations/&lt;name&gt;/automation.md</code>
+            </td>
+            <td data-label="What it declares">
+              Triggers (forge events, cron, webhooks) plus the prompt a firing
+              dispatches
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Path"><code>runners/&lt;name&gt;.yaml</code></td>
+            <td data-label="What it declares">
+              Sandbox OS, architecture, container image or OS version, compute
+              shape, setup commands
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Path"><code>webhooks/&lt;name&gt;.yaml</code></td>
+            <td data-label="What it declares">
+              An inbound source, authenticated by token, URL token or signature
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Path">
+              <code>scorers/&lt;slug&gt;/scorer.md</code>
+            </td>
+            <td data-label="What it declares">
+              An LLM-as-a-judge rubric with labels, a passing score and a
+              sampling rate
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Path">
+              <code>benchmarks/&lt;suite-slug&gt;/</code>
+            </td>
+            <td data-label="What it declares">
+              A comparison matrix over models or harnesses, with tasks pinned to
+              exact commit SHAs
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Path">
+              <code>skills/</code>, <code>workers/&lt;name&gt;/skills/</code>
+            </td>
+            <td data-label="What it declares">
+              Shared or worker-scoped <code>SKILL.md</code> procedures, using
+              the open Agent Skills format
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The README states three goals: version the factory, reproduce it, and
+        improve it by measuring. The second is the load-bearing one. Warp's
+        claim is that the definition is separate from the infrastructure that
+        runs it, so the same tree could run on another runtime.
+      </p>
+
+      <h2 id="what-it-actually-does">
+        What it actually does<button
+          class="permalink"
+          type="button"
+          data-section="what-it-actually-does"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        It declares, and it stops there. The repository has no parser, no
+        validator, no CLI and no runtime. What it has is a specification of what
+        a runtime must do with the tree, written down in
+        <code>SPEC.md</code> because JSON Schema cannot express it: two
+        inheritance chains (<code>workerDefaults</code> to
+        <code>worker.md</code> to <code>automation.md</code>, and
+        <code>scorerDefaults</code> to <code>scorer.md</code>), when
+        <code>null</code> means inherit and when it means clear, lists that
+        replace rather than merge, stage execution inline when the worker
+        matches the scope and as a child run when it does not, gates that pause
+        until a human answer satisfies their <code>outputs</code>, and
+        reachability rules for the graph.
+      </p>
+      <p>
+        The transitions are prose. The README says transitions "are written in
+        natural language so agents can decide the right path forward". That is a
+        design choice with a consequence: the shape of the work can be checked
+        statically, but which edge a run takes is a model's judgment at run
+        time. A stage graph is not a program.
+      </p>
+      <p>
+        The schemas are strict at the core and open at the edges: objects reject
+        unknown keys except ones prefixed <code>x-</code>, and the spec suggests
+        a namespaced key such as <code>x-warp</code> for a runtime's own
+        settings. That is a sensible escape hatch, and it is also how the
+        product keeps settings the spec does not describe.
+      </p>
+
+      <h2 id="how-it-is-built">
+        How it is built<button
+          class="permalink"
+          type="button"
+          data-section="how-it-is-built"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Small and hand-written. Two commits on <code>main</code>, dated 9 and 10
+        December, both by Ben Holmes at Warp. A 161-line <code>SPEC.md</code>,
+        nine JSON Schema 2020-12 files, nine component guides, and three
+        diagrams (about 460 KB of PNG). There is no CI workflow, no test suite,
+        no <code>CONTRIBUTING</code> file, no governance document, no issue
+        templates, and no release or tag.
+      </p>
+      <p>
+        The schemas carry no <code>$id</code>. They reference each other by bare
+        filename, for example
+        <code>common.schema.json#/$defs/nonEmptyString</code>, so a validator
+        cannot resolve anything until the caller builds a registry or supplies a
+        base URI. That is a small papercut rather than a defect, but it means
+        "clone and validate" does not work out of the box, and the repository
+        does not ship the missing piece.
+      </p>
+      <p>
+        The examples are somewhere else. The README points at
+        <code>warpdotdev/warp-factory-examples</code>, whose own README says its
+        examples use Warp Factories schema version <code>v1alpha1</code> and are
+        "not directly interchangeable with Open Factory Spec <code>0.1</code>
+        documents". Its CI validates each example by posting the files to Warp's
+        hosted validation service, not by running the schemas published in the
+        spec repository.
+      </p>
+
+      <h2 id="what-i-measured">
+        What I measured<button
+          class="permalink"
+          type="button"
+          data-section="what-i-measured"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Check">
+              The nine schemas parse and compile as JSON Schema 2020-12
+            </td>
+            <td data-label="Result">9 of 9 pass</td>
+          </tr>
+          <tr>
+            <td data-label="Check">
+              The spec's own examples in <code>docs/</code> validate against the
+              schema they name (factory, worker, runner, webhook, scorer)
+            </td>
+            <td data-label="Result">5 of 5 pass</td>
+          </tr>
+          <tr>
+            <td data-label="Check">
+              The blueprint snippet in the README, placed inside a minimal valid
+              factory
+            </td>
+            <td data-label="Result">pass</td>
+          </tr>
+          <tr>
+            <td data-label="Check">
+              Warp's 22 published examples against
+              <code>factory.schema.json</code>
+            </td>
+            <td data-label="Result">0 of 22 pass</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Method: Python 3 with <code>pyyaml</code> and
+        <code>jsonschema</code> 4.26, the nine schemas loaded into a registry
+        keyed by filename, the spec at <code>a2e08ab</code> and the examples
+        repository at <code>3d3bc5d</code>, run on 14 December 2026.
+      </p>
+      <p>
+        Every one of the 22 failures starts on line one:
+        <code>schemaVersion</code> is <code>v1alpha1</code> where the schema
+        requires the constant <code>"0.1"</code>. The rest of the errors are
+        keys the product has and the spec does not: <code>alias</code> in 20 of
+        22, <code>credentialStrategy</code> in 2, a <code>github</code> block in
+        1, and <code>workerHost</code> inside <code>workerDefaults</code> in the
+        self-hosted example.
+      </p>
+      <p>
+        What that does not mean: the format is not broken. The spec's own
+        documented examples are consistent with its own schemas, and the
+        cross-file rules in <code>SPEC.md</code> read as if they were written
+        from a working system. What it means is that the published examples are
+        examples of Warp's product format, not of this specification, and a
+        reader who copies one and checks it against v0.1 gets errors on the
+        first line. Issue #2 from an outside contributor says the same thing
+        from the other direction, with its own ajv run.
+      </p>
+
+      <h2 id="licence-and-control">
+        Licence and who controls it<button
+          class="permalink"
+          type="button"
+          data-section="licence-and-control"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        MIT, "Copyright (c) 2026 Warp". The README says the spec "is initially
+        maintained by Warp, with the intention of opening its development to
+        broader ecosystem participation over time". There is no contribution
+        guide and no stated process, so "open" here means a permissive licence
+        and a public issue tracker, not shared control.
+      </p>
+      <p>
+        The tracker is the most encouraging part. Five issues opened in the
+        first three days, all from accounts outside Warp, and each one is about
+        something the format cannot yet express rather than a typo. Four
+        branches answer them, and three of those branches were written by
+        <code>warp-agent-staging[bot]</code>, Warp's own agent, one commit
+        responding to each issue. The loop is: an outside issue, then Warp's
+        agent writes the branch. Whether the outside author gets to shape the
+        result is the thing to watch.
+      </p>
+
+      <h2 id="how-active">
+        How active it is<button
+          class="permalink"
+          type="button"
+          data-section="how-active"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Fast for four days old and thin underneath. The repository was created
+        on 9 December; when I checked on 14 December at 16:46 WIB it had 1,273
+        stars, 84 forks, 5 open issues and one closed pull request. A news
+        write-up on 11 December recorded 304 stars and 17 forks, so the count
+        roughly quadrupled in three days. The Hacker News submission of the
+        launch post, from 11 December, had 2 points and 1 comment when I looked.
+      </p>
+      <p>
+        Attention is not the same as use. Two commits on <code>main</code>, no
+        release, no tag, no published changelog, and I did not find a
+        third-party runtime, validator or editor plugin in a GitHub search on 14
+        December. The only working validator I found is Warp's hosted one, which
+        the examples repository calls.
+      </p>
+
+      <h2 id="claimed-and-demonstrated">
+        Claimed and demonstrated<button
+          class="permalink"
+          type="button"
+          data-section="claimed-and-demonstrated"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Claim</th>
+            <th>Where it comes from</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Claim">Open, MIT licensed</td>
+            <td data-label="Where it comes from">Repository</td>
+            <td data-label="Status">
+              Demonstrated: licence file, schemas and docs are all public
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              "Independent of the infrastructure that runs it"
+            </td>
+            <td data-label="Where it comes from">README</td>
+            <td data-label="Status">
+              Claimed: the only runtime is Warp's, and it runs a different
+              schema version
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Others are free to adopt it, extend it and build implementations
+            </td>
+            <td data-label="Where it comes from">Launch post</td>
+            <td data-label="Status">
+              Permitted, not yet done: no third-party implementation found
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">Governance controls</td>
+            <td data-label="Where it comes from">Launch post and README</td>
+            <td data-label="Status">
+              Partial: secrets by name, network policy and human gates are in
+              v0.1; roles, capabilities, credentials and lanes are an open
+              proposal (#3)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Developed from factories "merging tens of thousands of PRs"
+            </td>
+            <td data-label="Where it comes from">Launch post</td>
+            <td data-label="Status">
+              Vendor claim, not independently checkable
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">63% lower cost on some task types</td>
+            <td data-label="Where it comes from">Warp's benchmark post</td>
+            <td data-label="Status">
+              Warp's own WarpBench result, published by Warp
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">Scorers and benchmarks measure quality</td>
+            <td data-label="Where it comes from">README</td>
+            <td data-label="Status">
+              Described in schema and docs; no scores, runs or results are
+              published in the spec repository
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="what-the-issues-say-is-missing">
+        What the open issues say is missing<button
+          class="permalink"
+          type="button"
+          data-section="what-the-issues-say-is-missing"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>A check gate a script can decide.</b> Today a gate waits for a
+          person and a transition is prose, so tests and linters have no
+          deterministic place in a blueprint (#2).
+        </li>
+        <li>
+          <b>Roles, capabilities, nodes, accounts, credentials and lanes.</b>
+          Access is spread across <code>secrets</code>, <code>mcpServers</code>,
+          <code>harness.auth</code> and skill folders, and the spec says nothing
+          about what happens when there is more work than capacity (#3).
+        </li>
+        <li>
+          <b
+            >A record of which benchmark run validated the configuration in
+            use.</b
+          >
+          A worker's model can change at three levels and nothing marks the
+          factory as unvalidated afterwards (#4).
+        </li>
+        <li>
+          <b>Shared components.</b> <code>extends</code> is rejected by the
+          validators even though Warp supports reusable blueprints and workers
+          (#5).
+        </li>
+        <li>
+          <b>Portable hooks.</b> Warp's own hooks and config checks are not in
+          the open spec; the proposal is to add them in v0.2.0 (#6).
+        </li>
+      </ul>
+      <p>
+        Read together, the five are a map of the boundary: what v0.1 covers is
+        the shape of a factory, and what it leaves out is how access, capacity
+        and verification work inside one.
+      </p>
+
+      <h2 id="trying-it">
+        Trying it<button
+          class="permalink"
+          type="button"
+          data-section="trying-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        No install, no account. Clone the repository, install two Python
+        packages, and build the registry the schemas need:
+      </p>
+      <pre><code>git clone https://github.com/warpdotdev/open-factory-spec
+pip install pyyaml jsonschema</code></pre>
+      <pre><code>import glob, json, os, yaml
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+from referencing.jsonschema import DRAFT202012
+
+schemas = {}
+for p in glob.glob("open-factory-spec/schemas/*.schema.json"):
+    name = os.path.basename(p)
+    schemas[name] = json.load(open(p))
+reg = Registry().with_resources(
+    (n, Resource.from_contents(s, default_specification=DRAFT202012))
+    for n, s in schemas.items()
+)
+v = Draft202012Validator(schemas["factory.schema.json"], registry=reg)
+for err in v.iter_errors(yaml.safe_load(open("my-factory/factory.yaml"))):
+    print(list(err.path), err.message)</code></pre>
+      <p>
+        A tree written to v0.1 passes. Any example copied from Warp's examples
+        repository fails on the first line, which is the mismatch described
+        above rather than a mistake in the tree.
+      </p>
+
+      <h2 id="where-it-sits">
+        Where it sits<button
+          class="permalink"
+          type="button"
+          data-section="where-it-sits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        It is the other half of the argument in
+        <a href="../software-factory/"
+          >Lauren Tan's deterministic-tooling list</a
+        >. Her claim is that the codebase should govern what agents produce:
+        types, linters, property tests, CI gates, so results get more
+        predictable without more prompting. The Open Factory Spec governs the
+        agents' configuration instead, and leaves the checks to prose
+        transitions and human gates, which is exactly the gap issue #2 wants to
+        close. The two meet at that gate: a factory format is only as
+        deterministic as the checks it can name.
+      </p>
+      <p>
+        One assumption worth naming: every part of this format assumes a cloud
+        runtime with sandboxes, model routing and a hosted control plane. There
+        is nothing in it for a program that runs on one phone with a local
+        model, which is not a criticism, only a boundary.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/warpdotdev/open-factory-spec"
+            >https://github.com/warpdotdev/open-factory-spec</a
+          >
+          - the repository at <code>a2e08ab</code>: README, SPEC.md, schemas,
+          docs, branches, commits and licence.
+        </li>
+        <li>
+          <a
+            href="https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md"
+            >SPEC.md</a
+          >
+          - the normative v0.1 rules read in full.
+        </li>
+        <li>
+          <a href="https://github.com/warpdotdev/warp-factory-examples"
+            >https://github.com/warpdotdev/warp-factory-examples</a
+          >
+          - the 22 examples, the <code>v1alpha1</code> notice in its README, and
+          its validation workflow.
+        </li>
+        <li>
+          <a
+            href="https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories"
+            >the launch post, 10 Dec 2026</a
+          >
+          - the "tens of thousands of PRs" line and the ecosystem framing.
+        </li>
+        <li>
+          <a href="https://www.warp.dev/open-source/open-factory-spec"
+            >https://www.warp.dev/open-source/open-factory-spec</a
+          >
+          - Warp's own page for the spec.
+        </li>
+        <li>
+          <a href="https://docs.warp.dev/factories/factory-as-code/"
+            >Factory definition as code</a
+          >
+          - the product's format, including routers, self-improvement files and
+          <code>workerHost</code>, none of which are in v0.1.
+        </li>
+        <li>
+          <a href="https://www.warp.dev/factories">Warp Factories</a> - the
+          implementation, and the <code>v1alpha2</code> sample on that page.
+        </li>
+        <li>
+          <a href="https://www.warp.dev/blog/warp-factory-benchmarks"
+            >Introducing Factory Benchmarks, 3 Sep 2026</a
+          >
+          - the 63% cost claim and how WarpBench was run.
+        </li>
+        <li>
+          <a href="https://github.com/warpdotdev/open-factory-spec/issues"
+            >the issue tracker</a
+          >
+          - issues #2 to #6, read 14 Dec 2026.
+        </li>
+        <li>
+          <a href="https://news.ycombinator.com/item?id=50854230"
+            >https://news.ycombinator.com/item?id=50854230</a
+          >
+          - the Hacker News submission, 2 points and 1 comment on 14 Dec.
+        </li>
+        <li>
+          <a
+            href="https://draftship.dev/news/warps-open-factory-spec-defines-software-factories-as-yaml"
+            >Draftship, 11 Dec 2026</a
+          >
+          - the third-party record of 304 stars and 17 forks two days after
+          publication.
+        </li>
+      </ul>
+      <footer>
+        Repo note, 14 Dec 2026. Read from the repository, its schemas, Warp's
+        product docs and examples, and the issue tracker; the four validation
+        results above are my own runs, with the method stated. Nothing was
+        installed or executed beyond those checks, and no Warp account was used.
+        Not sponsored; no affiliate links.
+      </footer>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
