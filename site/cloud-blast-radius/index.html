@@ -1,0 +1,1496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cloud providers by blast radius: what a map can show</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+        margin: 24px 0;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+        max-width: 950px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 15 Dec 2026</nav>
+      <h1>Cloud providers by blast radius: what a map can and cannot show</h1>
+      <p>
+        This note started from a discussion in a group chat among community
+        organisers on 15 Dec 2026, with the names removed and every line
+        paraphrased. One person asked how a provider's uptime and SLA would look
+        in practice, and whether it would end up like a previous provider's
+        failure. Another pointed at the provider's own status page, then said
+        that when that provider goes down, a ride-hailing app, a streaming
+        service, a mobile carrier and a popular game all go down with it,
+        because they run on it, and that a backup in another region and with
+        another provider is what keeps you safe. A third added that competitors
+        tend to fall over in the same window, because everyone fails over to
+        them at once and they are suddenly overloaded. The question this note
+        answers is Irvan's own line in that thread: could cloud providers be
+        mapped by blast radius? Checked 15 Dec 2026.
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> The chat is paraphrased and translated, with no
+        names and no quotes of any individual. Nothing said in it was checked
+        against a source, so its specific claims are marked below as claims.
+        Every other factual statement here carries a link, and where a check
+        could not be made it is listed under Unverified. The address table in
+        "Could cloud providers be mapped by blast radius?" was measured here on
+        15 Dec 2026 and describes what one machine saw at one moment. Anything
+        marked "our reading" is reasoning, not evidence.
+      </div>
+      <h2 id="the-question">
+        The question, and the claims behind it<button
+          class="permalink"
+          type="button"
+          data-section="the-question"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Four things were said, and they are not the same kind of statement. One
+        is a question about a document, one is a claim about who runs on what,
+        one is advice, and one is a claim about how failures spread. Separating
+        them is most of the work, because the answer to the whole thread depends
+        on which of them can be checked at all.
+      </p>
+      <table>
+        <colgroup>
+          <col style="width: 34%" />
+          <col style="width: 28%" />
+          <col style="width: 38%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>What was said</th>
+            <th>What would settle it</th>
+            <th>Where it stands</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What was said">
+              How good are this provider's uptime and SLA really, and is this
+              another provider that will fail the way the last one did?
+            </td>
+            <td data-label="What would settle it">
+              Read the SLA document, then compare it with the provider's own
+              account of its last large outage.
+            </td>
+            <td data-label="Where it stands">
+              Settled below: the SLA measures something narrower than what your
+              users experience.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What was said">
+              When this provider goes down, a ride-hailing app, a streaming
+              service, a mobile carrier and a game go down with it, because they
+              run on it.
+            </td>
+            <td data-label="What would settle it">
+              Each company's published architecture, or a provider incident
+              report that names them as customers.
+            </td>
+            <td data-label="Where it stands">
+              Unverified. See Unverified at the end for what I looked at.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What was said">
+              Keeping a backup in another region and with another provider is
+              what keeps you safe.
+            </td>
+            <td data-label="What would settle it">
+              Provider incident reports, which say what did and did not survive.
+            </td>
+            <td data-label="Where it stands">
+              Partly settled: another region covers a regional failure, a second
+              provider covers a provider-wide one, and neither covers a shared
+              dependency. Both halves are shown below.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What was said">
+              Competitors fall over in the same window, because everyone fails
+              over to them at once.
+            </td>
+            <td data-label="What would settle it">
+              Overload research plus an incident timeline showing the second
+              provider failing.
+            </td>
+            <td data-label="Where it stands">
+              The mechanism is documented in detail; the specific claim about a
+              named competitor is not. See "Why a failover can take out the next
+              provider".
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="what-blast-radius-means">
+        What blast radius means for a cloud provider<button
+          class="permalink"
+          type="button"
+          data-section="what-blast-radius-means"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        AWS is the provider that writes this down most plainly, in a whitepaper
+        on
+        <a
+          href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/"
+          >fault isolation boundaries</a
+        >. It names the containers it builds failures into: partitions, Regions,
+        Availability Zones, control planes and data planes. Two sentences from
+        it carry most of the weight here.
+        <a
+          href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html"
+          >Public Regions are built with at least three Availability Zones</a
+        >, and "this separation between Regions limits service failures, when
+        they occur, to a single Region", with exceptions the paper goes on to
+        list.
+      </p>
+      <p>
+        So "cloud provider" is not one failure domain, and asking for its blast
+        radius as a single number throws away the thing you need. What actually
+        fails, in the order the providers themselves describe it:
+      </p>
+      <ul>
+        <li>
+          <b>One Availability Zone.</b> Power, cooling or the network inside one
+          datacenter cluster. The cheapest thing to survive, and the one an SLA
+          usually requires you to have already survived.
+        </li>
+        <li>
+          <b>One Region.</b> A regional service's own control plane, as in the
+          DynamoDB failure below. Contained, in principle, to that Region.
+        </li>
+        <li>
+          <b>A global or "regional-but-reached-from-everywhere" service.</b> The
+          part of a provider that every other region calls: identity, DNS, the
+          console, a shared configuration pipeline. These are the ones that turn
+          a regional incident into a worldwide one, and they are the reason the
+          phrase "it is only in one region" can be true and useless at once.
+        </li>
+        <li>
+          <b>A shared process.</b> A configuration rollout, a permission change,
+          a feature file pushed to every machine. Two of the three outages below
+          were exactly this, and no map of regions would have shown them.
+        </li>
+      </ul>
+      <p>
+        Our reading: blast radius is a property of a service, not of a company.
+        The same provider can have a service that fails per zone and another
+        that fails globally, and the second one is usually the one you did not
+        think about because you never chose it directly.
+      </p>
+      <h2 id="three-outages">
+        Three outages, and how far each one actually reached<button
+          class="permalink"
+          type="button"
+          data-section="three-outages"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The useful evidence is not a market share number but the providers' own
+        post-incident writing, which is the only place a cloud company says out
+        loud what depends on what. These are the three largest recent ones, plus
+        the older DNS case that the argument keeps coming back to.
+      </p>
+      <table>
+        <colgroup>
+          <col style="width: 13%" />
+          <col style="width: 27%" />
+          <col style="width: 32%" />
+          <col style="width: 28%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>What failed first</th>
+            <th>How far it reached</th>
+            <th>Back to normal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="When">
+              19-20 Oct 2025<br /><a
+                href="https://aws.amazon.com/message/101925/"
+                >AWS, us-east-1</a
+              >
+            </td>
+            <td data-label="What failed first">
+              A latent race condition in DynamoDB's DNS automation left an empty
+              DNS record for the regional endpoint, and the automation could not
+              repair it without a human.
+            </td>
+            <td data-label="How far it reached">
+              EC2 instance launches, Network Load Balancers, Lambda, ECS, EKS,
+              Fargate, Connect, STS, console sign-in, Redshift and the Support
+              Console, all in us-east-1; Redshift customers in every Region lost
+              IAM user sign-in for queries.
+            </td>
+            <td data-label="Back to normal">
+              Impact periods ended 2:20 PM PDT on 20 Oct, about 14.5 hours after
+              the 11:48 PM start; AWS's
+              <a
+                href="https://www.aboutamazon.com/news/aws/aws-service-disruptions-outage-update"
+                >public update</a
+              >
+              puts all services normal at 3:01 PM.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="When">
+              9 and 29 Oct 2025<br /><a
+                href="https://techcommunity.microsoft.com/blog/azurenetworkingblog/azure-front-door-implementing-lessons-learned-following-october-outages/4479416"
+                >Azure Front Door</a
+              >
+            </td>
+            <td data-label="What failed first">
+              Configuration metadata that incompatible control-plane versions
+              produced, which passed every health check during the rollout.
+            </td>
+            <td data-label="How far it reached">
+              "Connectivity and DNS resolutions for all applications onboarded
+              to our platform", plus Microsoft's own services; on 9 Oct, about
+              6% of Europe and 16% of Africa.
+            </td>
+            <td data-label="Back to normal">
+              Configuration changes were blocked from 29 Oct to 5 Nov while
+              safeguards went in; Microsoft's stated recovery target for this
+              kind of event is about 10 minutes.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="When">
+              18 Nov 2025<br /><a
+                href="https://blog.cloudflare.com/18-november-2025-outage/"
+                >Cloudflare</a
+              >
+            </td>
+            <td data-label="What failed first">
+              A permissions change made a database write extra rows into a Bot
+              Management feature file; the file doubled in size and the software
+              reading it had a lower size limit.
+            </td>
+            <td data-label="How far it reached">
+              Core CDN and security traffic served 5xx errors, plus Turnstile,
+              Workers KV, dashboard logins, Access authentication and some Email
+              Security features, across the whole network.
+            </td>
+            <td data-label="Back to normal">
+              Core traffic largely normal by 14:30 UTC, all systems normal at
+              17:06 UTC, about 5h45m after the 11:20 start.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="When">
+              21 Oct 2016<br /><a
+                href="https://krebsonsecurity.com/2016/10/ddos-on-dyn-impacts-twitter-spotify-reddit/"
+                >Dyn, a managed DNS provider</a
+              >
+            </td>
+            <td data-label="What failed first">
+              A distributed denial-of-service attack on Dyn's DNS infrastructure
+              on the east coast.
+            </td>
+            <td data-label="How far it reached">
+              Twitter, SoundCloud, Spotify, Reddit and other sites whose names
+              Dyn answered for, from about 7:10 AM ET.
+            </td>
+            <td data-label="Back to normal">
+              Not established here; the report covers the first hours.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Three things stand out across the four. None of them began with a
+        datacenter losing power: each began inside an automation, a permissions
+        change, a configuration rollout or an attack on a shared name service.
+        Three of the four crossed regions or had no region at all. And in each
+        case the first thing that broke was something the provider also used
+        internally, which is why the provider's own services went down alongside
+        its customers'.
+      </p>
+      <p>
+        The concentration behind this is not a fringe condition. Synergy
+        Research put
+        <a
+          href="https://www.srgresearch.com/articles/cloud-market-share-trends-big-three-together-hold-63-while-oracle-and-the-neoclouds-inch-higher"
+          >Amazon, Microsoft and Google at 63% of enterprise cloud
+          infrastructure spending in Q3 2025</a
+        >, split 29%, 20% and 13%, in a market worth $106.9 billion for the
+        quarter. It also names Indonesia as one of the countries growing above
+        the worldwide average.
+      </p>
+      <h2 id="who-depends-on-whom">
+        Who depends on whom, and why the map is published only afterwards<button
+          class="permalink"
+          type="button"
+          data-section="who-depends-on-whom"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The single best dependency map I found is in AWS's
+        <a href="https://aws.amazon.com/message/101925/"
+          >post-event summary of 19-20 October 2025</a
+        >, and it exists only because AWS wrote it after the fact. Read as a
+        dependency graph rather than a story, it says:
+      </p>
+      <ul>
+        <li>
+          DynamoDB's DNS endpoint failed, so nothing could open a new connection
+          to DynamoDB.
+        </li>
+        <li>
+          EC2's launch system holds a lease on every physical host, and it
+          checks that lease through DynamoDB. The leases expired while DynamoDB
+          was unreachable. Running instances were unaffected; new launches were
+          refused for most of the next day, and the launch system ended up in
+          what AWS calls "congestive collapse", with "no established operational
+          recovery procedure".
+        </li>
+        <li>
+          Network Load Balancers health-checked instances whose network
+          configuration had not propagated yet, alternated between healthy and
+          unhealthy, and their automatic zonal DNS failover started removing
+          capacity that was fine.
+        </li>
+        <li>
+          Lambda, ECS, EKS, Fargate, Connect, STS, console sign-in, Redshift and
+          the Support Console each depended on one of the above, and each failed
+          in its own way and for its own length of time.
+        </li>
+        <li>
+          One line is worth keeping: Redshift customers "in all AWS Regions"
+          could not run queries with IAM user credentials, because a Redshift
+          component called an IAM API in us-east-1. A regional failure reached
+          every region through a single dependency, and the region boundary the
+          whitepaper describes did not help.
+        </li>
+        <li>
+          The one thing designed for this worked: customers with DynamoDB global
+          tables could still read and write their replica tables in other
+          Regions, with replication lag.
+        </li>
+      </ul>
+      <p>
+        Microsoft's account of the Azure Front Door incidents is shorter and
+        says the same thing at a larger scale: the incompatible configuration
+        reached every application onboarded to the platform, and Microsoft's own
+        services with it. Its repair list treats tenant isolation as a way to
+        "reduce potential blast radius", which is Microsoft saying that the
+        blast radius of that product was, at the time, all of it.
+      </p>
+      <p>
+        Cloudflare's postmortem does the same for an edge network: core proxy,
+        Turnstile, Workers KV, dashboard login, Access and part of Email
+        Security, all from one file that grew.
+      </p>
+      <p>
+        A single company's architecture shows why resolving a name tells you so
+        little. Netflix's own account says it
+        <a
+          href="https://about.netflix.com/en/news/completing-the-netflix-cloud-migration"
+          >chose AWS and moved all customer-facing services there</a
+        >, and that "video is delivered through Netflix Open Connect, our
+        content delivery network". Resolve <code>www.netflix.com</code> and you
+        get Netflix's own network, not AWS's, so the front door of a company
+        that runs on AWS looks like a company that runs on itself.
+      </p>
+      <p>
+        The measurement firms see the same shape from outside. ThousandEyes, in
+        its
+        <a
+          href="https://www.thousandeyes.com/blog/cloudflare-outage-analysis-november-18-2025"
+          >analysis of the November 2025 Cloudflare outage</a
+        >, describes a user finding that "their email service, project
+        management tool, and CRM" all failed at once: "the common dependency
+        becomes visible only during failures."
+      </p>
+      <p>
+        Our reading: the public dependency map is a history of what has already
+        broken, written by the party with the least incentive to draw it
+        precisely. It is still the best map there is, and it is a record of the
+        past, not a forecast.
+      </p>
+      <h2 id="reading-a-status-page">
+        How to read a provider's status page<button
+          class="permalink"
+          type="button"
+          data-section="reading-a-status-page"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A status page is the provider's own service list, under the provider's
+        own definitions, updated by the provider's own staff. Nothing on it is
+        measured from your side, and its unit is the service, not your workload.
+        That does not make it useless. It makes it a timeline to read carefully.
+      </p>
+      <p>
+        AWS's October 2025 event is the clearest example, because AWS published
+        two documents about it. The
+        <a
+          href="https://www.aboutamazon.com/news/aws/aws-service-disruptions-outage-update"
+          >public update</a
+        >
+        says the DNS problem was "mitigated" at 2:24 AM PDT and that "by 3:01 PM
+        PDT, all AWS services returned to normal operations". The
+        <a href="https://aws.amazon.com/message/101925/">detailed summary</a>
+        fills in those twelve and a half hours: NLB connection errors continued
+        until 2:09 PM, new EC2 launches kept failing until 1:50 PM, and some
+        Redshift clusters were not restored until 21 October. So "mitigated"
+        meant the root cause was handled, not that customers were working. A
+        reader who stopped at the word would have been wrong for most of a
+        working day.
+      </p>
+      <p>
+        The vocabulary is the second problem. "Increased error rates" is a
+        phrase with no number attached, and neither AWS document gives one. A
+        service can be described as degraded while a dependent application is
+        completely down, because the page reports the service, not the chain of
+        things built on it.
+      </p>
+      <p>
+        Layout is the third. Tencent Cloud's dashboard, as it renders today, is
+        a grid of products against days: useful for "was there an incident in
+        this period", useless for "is my region affected right now". AWS's page
+        is organised by service and Region, which is better, and still does not
+        know what your application calls.
+      </p>
+      <p>
+        The fourth is the one people forget: the page is usually served from the
+        provider's own network. In the table further down, every provider's
+        status host answers from an address inside that provider's own
+        autonomous system, including the one whose dashboard is served by its
+        CDN arm. When the thing that is broken is the network that serves the
+        page, refreshing it is not a measurement.
+      </p>
+      <p>
+        What to do instead: use the page for the timeline and the post-incident
+        report for the truth, and keep your own probe from outside the provider
+        (a small check from a second network, hitting the path your users take).
+        The firms that do this for a living publish their readings, and they are
+        worth reading next to the official account; ThousandEyes' analyses of
+        the
+        <a
+          href="https://www.thousandeyes.com/blog/cloudflare-outage-analysis-november-18-2025"
+          >Cloudflare</a
+        >
+        and
+        <a
+          href="https://www.thousandeyes.com/blog/microsoft-azure-front-door-outage-analysis-october-29-2025"
+          >Azure Front Door</a
+        >
+        incidents both show failures the status pages did not enumerate.
+      </p>
+      <h2 id="what-an-sla-promises">
+        What an SLA does and does not promise<button
+          class="permalink"
+          type="button"
+          data-section="what-an-sla-promises"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        An SLA is a contract about a refund, not a promise that your service
+        stays up. Four documents, read in full for this note, show how narrow
+        the commitment is.
+      </p>
+      <table>
+        <colgroup>
+          <col style="width: 16%" />
+          <col style="width: 22%" />
+          <col style="width: 24%" />
+          <col style="width: 38%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>What is promised</th>
+            <th>When it applies</th>
+            <th>What you get</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Provider">
+              <a href="https://aws.amazon.com/compute/sla/">AWS EC2</a>
+            </td>
+            <td data-label="What is promised">
+              99.99% monthly uptime, region level
+            </td>
+            <td data-label="When it applies">
+              Only when all your running instances are spread across two or more
+              Availability Zones in that Region
+            </td>
+            <td data-label="What you get">
+              10%, 30% or 100% of that month's EC2 bill for that Region as a
+              credit, against future payments; you must file a claim with
+              request logs within two billing cycles
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Provider">
+              <a href="https://aws.amazon.com/compute/sla/">AWS EC2</a>, single
+              instance
+            </td>
+            <td data-label="What is promised">99.5% monthly uptime</td>
+            <td data-label="When it applies">
+              Per instance, no spread required
+            </td>
+            <td data-label="What you get">
+              The same credit ladder, plus no charge for any hour in which the
+              instance was unavailable for more than six minutes
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Provider">
+              <a href="https://cloud.google.com/compute/sla"
+                >Google Compute Engine</a
+              >
+            </td>
+            <td data-label="What is promised">
+              99.99% for instances in multiple zones, 99.9% for a single
+              instance
+            </td>
+            <td data-label="When it applies">Per project, per Region</td>
+            <td data-label="What you get">
+              10%, 25% or 100% of that month's bill for the service in that
+              Region
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Provider">
+              <a
+                href="https://learn.microsoft.com/en-us/azure/reliability/reliability-virtual-machines"
+                >Azure Virtual Machines</a
+              >
+            </td>
+            <td data-label="What is promised">
+              A base level, which rises only with two or more VMs
+            </td>
+            <td data-label="When it applies">
+              Two or more VMs across availability zones, or in an availability
+              set
+            </td>
+            <td data-label="What you get">
+              The percentages live in Microsoft's downloadable SLA document,
+              which is reissued monthly; this note read the conditions, not the
+              table
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Provider">
+              <a href="https://www.tencentcloud.com/document/product/301/12905"
+                >Tencent Cloud</a
+              >
+            </td>
+            <td data-label="What is promised">
+              Per-service levels, under a general agreement
+            </td>
+            <td data-label="When it applies">
+              Per account, per complete calendar month
+            </td>
+            <td data-label="What you get">
+              Compensation capped at that month's fee for that one service;
+              claim within 60 days; one service level per incident; Tencent's
+              decision is "final and binding"
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The arithmetic is worth doing once. 99.99% of a 30-day month is about 4
+        minutes 19 seconds of allowed downtime. 99.9% is about 43 minutes, and
+        99.5% is about 3 hours 36 minutes. None of those numbers is generous
+        against a service that people use every day.
+      </p>
+      <p>
+        Then read the definitions. AWS's SLA defines "Unavailable" for a single
+        instance as "no external connectivity". On that definition, the 19-20
+        October event was not downtime for most affected customers: their
+        instances stayed reachable and healthy while DynamoDB, IAM and the load
+        balancers around them failed. The event lasted about fourteen and a half
+        hours and the strict reading of the SLA may owe nothing at all.
+      </p>
+      <p>
+        When it does owe something, it is small and conditional. AWS's credit is
+        a percentage of the monthly bill for that service in that Region,
+        applied to future payments, and the SLA states that credits "will not
+        entitle you to any refund or other payment". A service billing $200 a
+        month in one Region, at the 10% tier, receives $20. Your lost revenue,
+        the support hours and the customers who left are not in the document,
+        and the document says so: credits are the "sole and exclusive remedies".
+      </p>
+      <p>
+        Our reading: the SLA is a refund policy with a narrow trigger, and its
+        value is not the money. It is the checklist. Every one of these
+        documents names the conditions you must already meet, and those
+        conditions (two Availability Zones, multiple zones, an availability set)
+        are the cheapest resilience work available. The provider has written
+        down what it thinks surviving looks like.
+      </p>
+      <h2 id="failover-stampede">
+        Why a failover can take out the next provider<button
+          class="permalink"
+          type="button"
+          data-section="failover-stampede"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This part of the thread is the one with the best public evidence,
+        because it is ordinary capacity arithmetic rather than a secret.
+        Google's SRE book has the cleanest version in its chapter on
+        <a href="https://sre.google/sre-book/addressing-cascading-failures/"
+          >cascading failures</a
+        >: a frontend in cluster A serves 1,000 requests a second; cluster B
+        fails and its traffic moves to A, which now receives 1,200; A cannot
+        serve 1,200, runs out of resources, and the rate of successfully handled
+        requests drops below the original 1,000. The surviving half of a system
+        ends up serving less than half.
+      </p>
+      <p>
+        Retries then multiply the load. The same chapter gives the example: a
+        backend with a known limit of 10,000 requests per second, a frontend
+        sending 10,100, and a retry loop of up to ten attempts. The small
+        overload becomes a large one, because every failing request is sent
+        again.
+      </p>
+      <p>
+        The research name for what happens next is a metastable failure, from
+        the 2021 HotOS paper
+        <a
+          href="https://www.sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf"
+          >Metastable Failures in Distributed Systems</a
+        >. The paper's point is that systems break "even when there are no
+        hardware failures, configuration errors" and so on, because retries
+        amplify work, and the system stays broken after the original trigger
+        clears: in its worked example a 10-second network outage leaves a
+        database serving 560 queries a second against a limit near 300, and "it
+        will remain there until the load is significantly reduced or the retry
+        policy is changed". Recovery needs someone to intervene, not just for
+        the fault to end.
+      </p>
+      <p>
+        The best public measurement of a failover surge is from the other side
+        of one. When Facebook's routes disappeared in October 2021, Cloudflare
+        <a href="https://blog.cloudflare.com/october-2021-facebook-outage/"
+          >recorded public DNS resolvers handling 30 times the usual query
+          volume</a
+        >, "potentially causing latency and timeout issues to other platforms".
+        That is a competitor's infrastructure taking the hit, measured by the
+        competitor.
+      </p>
+      <p>
+        The mitigation is also measured. AWS's
+        <a
+          href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/"
+          >exponential backoff and jitter</a
+        >
+        post shows that with 100 contending clients, adding jitter to the
+        backoff "reduced our call count by more than half" compared with
+        un-jittered backoff. Bounded retries with random spread are not
+        politeness; they are the difference between a wobble and a cascade.
+      </p>
+      <p>
+        So the third claim in the thread describes a documented mechanism. What
+        I could not find is a public incident report in which a named smaller
+        provider went down because another provider's outage sent it traffic.
+        That is a gap in the public record, not evidence against the claim; see
+        Unverified.
+      </p>
+      <h2 id="can-it-be-mapped">
+        Could cloud providers be mapped by blast radius?<button
+          class="permalink"
+          type="button"
+          data-section="can-it-be-mapped"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The short answer has two halves. You can map
+        <em>your own</em> dependencies onto provider failure domains today, from
+        public data, in an afternoon. A map of which companies run on which
+        provider cannot be built from public information, and would not answer
+        the question even if it could.
+      </p>
+      <h3>The map you can build: your dependencies by shared failure domain</h3>
+      <ol>
+        <li>
+          List every endpoint your service actually calls, including the ones
+          you did not choose: your cloud's API, your DNS host, your CDN,
+          payments, email, authentication, object storage, and the one vendor
+          whose API you cannot live without.
+        </li>
+        <li>Resolve each name and keep the addresses, for the record.</li>
+        <li>
+          Map each address to a network with an ASN lookup. RIPEstat's
+          <a
+            href="https://stat.ripe.net/docs/data-api/api-endpoints/announced-prefixes.html"
+            >announced-prefixes endpoint</a
+          >,
+          <a href="https://www.team-cymru.com/ip-asn-mapping"
+            >Team Cymru's IP-to-ASN service</a
+          >
+          and <a href="https://bgp.tools/">bgp.tools</a> all do this without an
+          account.
+        </li>
+        <li>
+          Where the provider publishes its ranges, get the region as well:
+          <a href="https://ip-ranges.amazonaws.com/ip-ranges.json"
+            >AWS's ip-ranges.json</a
+          >
+          (region per prefix, with the caveat that AWS
+          <a
+            href="https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html"
+            >does not publish ranges for all services</a
+          >),
+          <a href="https://www.gstatic.com/ipranges/cloud.json"
+            >Google's cloud.json</a
+          >
+          (a scope per prefix, usually a region),
+          <a
+            href="https://www.microsoft.com/en-us/download/details.aspx?id=56519"
+            >Azure's service tags file</a
+          >, and
+          <a href="https://www.cloudflare.com/ips/">Cloudflare's IP list</a>.
+        </li>
+        <li>
+          Group your dependencies by network and by region. The group holding
+          the most of them is your blast radius, whatever the provider is
+          called, and the group you have never looked at is usually the one that
+          hurts.
+        </li>
+      </ol>
+      <p>
+        Run as a check on 15 Dec 2026, from one machine, step 2 and step 3 give
+        this. It is small on purpose: it is a demonstration of the method, not a
+        survey.
+      </p>
+      <table>
+        <colgroup>
+          <col style="width: 28%" />
+          <col style="width: 24%" />
+          <col style="width: 48%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Answers from</th>
+            <th>What that tells you</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Name"><code>status.aws.amazon.com</code></td>
+            <td data-label="Answers from">AS16509, Amazon</td>
+            <td data-label="What that tells you">
+              The page that reports on AWS is served from AWS.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Name"><code>status.cloud.google.com</code></td>
+            <td data-label="Answers from">AS15169, Google</td>
+            <td data-label="What that tells you">
+              Same, for Google. No region is visible from the address.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Name"><code>azure.status.microsoft</code></td>
+            <td data-label="Answers from">AS8075, Microsoft</td>
+            <td data-label="What that tells you">Same, for Microsoft.</td>
+          </tr>
+          <tr>
+            <td data-label="Name"><code>status.tencentcloud.com</code></td>
+            <td data-label="Answers from">
+              AS139341, registered to Aceville in Singapore, whose PeeringDB
+              entry names it "ACE CDN (Tencent Global CDN Platform - EdgeONE)"
+            </td>
+            <td data-label="What that tells you">
+              The brand is not the network: the dashboard is served by a CDN arm
+              under a different ASN from the compute you would buy.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Name"><code>www.netflix.com</code></td>
+            <td data-label="Answers from">AS40027, Netflix</td>
+            <td data-label="What that tells you">
+              A company that runs its customer-facing services on AWS resolves
+              to its own network, because video is served from Open Connect.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Two lessons come out of five rows. What you resolve is the edge, not the
+        origin, so an address tells you who answers your request and not who the
+        application depends on. And a company's brand is not its network: one
+        provider appears here under two ASNs with two different registrants, and
+        the company with the largest public cloud dependency in this list does
+        not appear as a cloud customer at all.
+      </p>
+      <h3>
+        The map you cannot build, and why it would not settle the question
+      </h3>
+      <p>
+        A provider-to-provider map would need four things per company: which
+        cloud it runs on, in which region, for which services, and which of
+        those services sit on a shared control plane. None of the four is
+        published. Companies disclose their provider when it is a selling point
+        or a legal requirement, and the rest is inference from job posts and
+        conference talks. The dependency map appears in public only after an
+        incident, written by the provider that had the incident.
+      </p>
+      <p>
+        Even a complete map would have been wrong about the two most recent
+        large outages. A map of regions would have predicted the AWS event
+        correctly: one Region, contained, with the cross-Region surprise coming
+        from a shared IAM dependency. It would have had nothing to say about the
+        Cloudflare event, which had no region at all: one permissions change,
+        one file, every machine on the network. Microsoft's own account of 29
+        October is the same shape, and adds the detail that matters most: the
+        bad configuration passed every health check on its way to every edge
+        site. The failure was not in where things run. It was in how they were
+        changed.
+      </p>
+      <p>
+        Our reading: the question in the thread is the right one, and it has a
+        better form. Not "which providers are dangerous", but "which of my
+        dependencies share a failure domain, and what happens to me when that
+        domain changes". That map is buildable, personal, small, and has a short
+        expiry, which is why it is worth writing down rather than looking up.
+      </p>
+      <h2 id="what-to-do">
+        What a person running a small service can actually do<button
+          class="permalink"
+          type="button"
+          data-section="what-to-do"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Nothing here is exotic, and none of it needs a second cloud. It is
+        ordered by what costs least for what it buys.
+      </p>
+      <ol>
+        <li>
+          <b
+            >Spread across two Availability Zones, and say so in the SLA's
+            terms.</b
+          >
+          It is the condition every provider's document names, and it is the one
+          line of resilience work that also unlocks the higher commitment.
+        </li>
+        <li>
+          <b>Be statically stable.</b> Keep capacity pre-provisioned in the
+          surviving zone and do not let recovery depend on the control plane.
+          AWS's own summary is the argument: on 20 October every running
+          instance was fine, and launching a new one was impossible for most of
+          a day. The
+          <a
+            href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/static-stability.html"
+            >whitepaper chapter on static stability</a
+          >
+          names the patterns: independent startup, pre-provisioning, keeping
+          last-known state, asynchronous work, and bounded queues.
+        </li>
+        <li>
+          <b>Do not keep DNS on the same provider as the thing it points at.</b>
+          The 2016 Dyn outage took down sites that were themselves healthy,
+          because their names stopped resolving. It is the cheapest split
+          available and the one most often skipped.
+        </li>
+        <li>
+          <b
+            >Bound the retries, add jitter, set timeouts, and shed load on
+            purpose.</b
+          >
+          The metastable-failures paper and the SRE chapter are both about this,
+          and a circuit breaker is a smaller change than it sounds.
+        </li>
+        <li>
+          <b>Size for the failover, not the steady state.</b> The
+          1,200-requests-a-second example is the whole point: the surviving half
+          must be able to carry more than its share, or the failover completes
+          the outage.
+        </li>
+        <li>
+          <b>Measure from outside the provider.</b> A probe on a second network,
+          on the path your users take, is the only reading that is yours. It is
+          also what the measurement firms sell, and their public write-ups are
+          free.
+        </li>
+        <li>
+          <b>Rehearse the evacuation and price it before you need it.</b>
+          Netflix's
+          <a
+            href="https://netflixtechblog.com/project-nimble-region-evacuation-reimagined-d0d0568254d4"
+            >Nimble</a
+          >
+          took region failover from about 50 minutes to 8, and took two
+          engineers roughly six months. That is the honest unit of cost for a
+          company of that size; a small service should expect a smaller number
+          and the same shape of work.
+        </li>
+        <li>
+          <b>Write the dependency list down.</b> Include the ones you inherited
+          and never chose: the DNS host, the CDN, payments, email, the identity
+          provider. The list is what turns "is it us or them" from a
+          twenty-minute argument into a lookup.
+        </li>
+        <li>
+          <b>Know the price of leaving.</b> Egress fees are the usual lock, and
+          in the EU they are changing: under the Data Act,
+          <a
+            href="https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html"
+            >no switching charges may be imposed from 12 January 2027</a
+          >, after a transitional period that began in January 2024.
+        </li>
+      </ol>
+      <h2 id="jakarta">
+        Jakarta, where this was written<button
+          class="permalink"
+          type="button"
+          data-section="jakarta"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One local consequence of all this. All four providers in the thread now
+        run a region in Jakarta, so a second provider no longer means leaving
+        the country.
+      </p>
+      <table>
+        <colgroup>
+          <col style="width: 14%" />
+          <col style="width: 56%" />
+          <col style="width: 30%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Region</th>
+            <th>Zones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Provider">AWS</td>
+            <td data-label="Region">
+              <code>ap-southeast-3</code>, Asia Pacific (Jakarta), per
+              <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html"
+                >AWS's endpoint list</a
+              >
+            </td>
+            <td data-label="Zones">At least three, by the whitepaper's rule</td>
+          </tr>
+          <tr>
+            <td data-label="Provider">Google Cloud</td>
+            <td data-label="Region">
+              <code>asia-southeast2</code>, per
+              <a href="https://cloud.google.com/compute/docs/regions-zones"
+                >its regions and zones list</a
+              >
+            </td>
+            <td data-label="Zones">
+              Three (<code>a</code>, <code>b</code>, <code>c</code>)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Provider">Microsoft Azure</td>
+            <td data-label="Region">
+              Indonesia Central, per
+              <a
+                href="https://learn.microsoft.com/en-us/azure/reliability/regions-list"
+                >Microsoft's region list</a
+              >
+            </td>
+            <td data-label="Zones">Three</td>
+          </tr>
+          <tr>
+            <td data-label="Provider">Tencent Cloud</td>
+            <td data-label="Region">
+              <code>ap-jakarta</code>, per
+              <a href="https://www.tencentcloud.com/document/product/362/32396"
+                >its regions and zones document</a
+              >
+            </td>
+            <td data-label="Zones">Three (Jakarta Zone 1, 2, 3)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Our reading: two regions of the same provider in Jakarta is one failure
+        domain wearing two names, because the thing that fails is usually the
+        provider's own control plane or rollout. Two providers with Jakarta
+        regions is the only arrangement that keeps serving locally when one of
+        them has a bad day. The table above is why the thread's advice, backup
+        in another region and another provider, is at least now possible without
+        sending Indonesian users' traffic through Singapore.
+      </p>
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Which services run on which cloud.</b> The thread named four kinds
+          of Indonesian service as depending on one provider. I found no public
+          statement from any of them about their infrastructure, so the claim is
+          left as a claim. The method in "Could cloud providers be mapped by
+          blast radius?" would not settle it either, for the reasons given
+          there.
+        </li>
+        <li>
+          <b>A public provider-to-provider dependency map.</b> I looked and did
+          not find one. That is not proof that none exists, only that none is
+          published openly enough for this note to cite.
+        </li>
+        <li>
+          <b>A competitor going down because of another provider's outage.</b>
+          The mechanism is documented and measured; a named case with an
+          incident report is not. The Cloudflare measurement of a 30-times DNS
+          surge is the closest public evidence found.
+        </li>
+        <li>
+          <b>Azure's exact Virtual Machine percentages.</b> Microsoft publishes
+          them in a document it reissues monthly, and this note read the
+          conditions around them rather than the current table.
+        </li>
+        <li>
+          <b>Tencent's per-service SLA numbers.</b> Only the general agreement
+          was read; the service-specific documents that set the actual levels
+          were not.
+        </li>
+        <li>
+          <b>The address table.</b> One machine, one moment, edge addresses
+          only. A different resolver or a different hour can return a different
+          network, and none of it says where the application's data lives.
+        </li>
+      </ul>
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          AWS,
+          <a
+            href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/"
+            >AWS Fault Isolation Boundaries</a
+          >
+          (and its
+          <a
+            href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html"
+            >Regions</a
+          >
+          and
+          <a
+            href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/static-stability.html"
+            >Static stability</a
+          >
+          chapters)
+        </li>
+        <li>
+          AWS,
+          <a href="https://aws.amazon.com/message/101925/"
+            >Summary of the Amazon DynamoDB Service Disruption in the Northern
+            Virginia (US-EAST-1) Region</a
+          >
+        </li>
+        <li>
+          Amazon,
+          <a
+            href="https://www.aboutamazon.com/news/aws/aws-service-disruptions-outage-update"
+            >AWS event: follow live updates on AWS Health Dashboard</a
+          >
+        </li>
+        <li>
+          Microsoft,
+          <a
+            href="https://techcommunity.microsoft.com/blog/azurenetworkingblog/azure-front-door-implementing-lessons-learned-following-october-outages/4479416"
+            >Azure Front Door: implementing lessons learned following October
+            outages</a
+          >
+        </li>
+        <li>
+          Cloudflare,
+          <a href="https://blog.cloudflare.com/18-november-2025-outage/"
+            >Cloudflare outage on November 18, 2025</a
+          >
+        </li>
+        <li>
+          Cloudflare,
+          <a href="https://blog.cloudflare.com/october-2021-facebook-outage/"
+            >Understanding how Facebook disappeared from the Internet</a
+          >
+        </li>
+        <li>
+          Krebs on Security,
+          <a
+            href="https://krebsonsecurity.com/2016/10/ddos-on-dyn-impacts-twitter-spotify-reddit/"
+            >DDoS on Dyn impacts Twitter, Spotify, Reddit</a
+          >
+        </li>
+        <li>
+          Google,
+          <a href="https://sre.google/sre-book/addressing-cascading-failures/"
+            >Site Reliability Engineering, Addressing Cascading Failures</a
+          >
+        </li>
+        <li>
+          Bronson et al.,
+          <a
+            href="https://www.sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf"
+            >Metastable Failures in Distributed Systems</a
+          >
+          (HotOS 2021)
+        </li>
+        <li>
+          Marc Brooker,
+          <a
+            href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/"
+            >Exponential Backoff and Jitter</a
+          >
+        </li>
+        <li>
+          AWS,
+          <a href="https://aws.amazon.com/compute/sla/"
+            >Amazon Compute Service Level Agreement</a
+          >
+        </li>
+        <li>
+          Google,
+          <a href="https://cloud.google.com/compute/sla"
+            >Compute Engine Service Level Agreement</a
+          >
+        </li>
+        <li>
+          Microsoft,
+          <a
+            href="https://learn.microsoft.com/en-us/azure/reliability/reliability-virtual-machines"
+            >Reliability in Azure Virtual Machines</a
+          >
+        </li>
+        <li>
+          Tencent Cloud,
+          <a href="https://www.tencentcloud.com/document/product/301/12905"
+            >General Service Level Agreement</a
+          >
+        </li>
+        <li>
+          Synergy Research Group,
+          <a
+            href="https://www.srgresearch.com/articles/cloud-market-share-trends-big-three-together-hold-63-while-oracle-and-the-neoclouds-inch-higher"
+            >Cloud market share trends, Q3 2025</a
+          >
+        </li>
+        <li>
+          Published address data:
+          <a
+            href="https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html"
+            >AWS IP ranges</a
+          >,
+          <a href="https://www.gstatic.com/ipranges/cloud.json"
+            >Google cloud.json</a
+          >,
+          <a
+            href="https://www.microsoft.com/en-us/download/details.aspx?id=56519"
+            >Azure service tags</a
+          >,
+          <a href="https://www.cloudflare.com/ips/">Cloudflare IP ranges</a>
+        </li>
+        <li>
+          Address lookups:
+          <a
+            href="https://stat.ripe.net/docs/data-api/api-endpoints/announced-prefixes.html"
+            >RIPEstat</a
+          >, <a href="https://www.team-cymru.com/ip-asn-mapping">Team Cymru</a>,
+          <a href="https://bgp.tools/">bgp.tools</a>
+        </li>
+        <li>
+          Netflix,
+          <a
+            href="https://about.netflix.com/en/news/completing-the-netflix-cloud-migration"
+            >Completing the Netflix cloud migration</a
+          >
+          and
+          <a
+            href="https://netflixtechblog.com/project-nimble-region-evacuation-reimagined-d0d0568254d4"
+            >Project Nimble: region evacuation reimagined</a
+          >
+        </li>
+        <li>
+          ThousandEyes,
+          <a
+            href="https://www.thousandeyes.com/blog/cloudflare-outage-analysis-november-18-2025"
+            >Cloudflare outage analysis, November 18 2025</a
+          >
+          and
+          <a
+            href="https://www.thousandeyes.com/blog/microsoft-azure-front-door-outage-analysis-october-29-2025"
+            >Azure Front Door outage analysis, October 29 2025</a
+          >
+        </li>
+        <li>
+          Regions in Jakarta:
+          <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html"
+            >AWS</a
+          >,
+          <a href="https://cloud.google.com/compute/docs/regions-zones"
+            >Google Cloud</a
+          >,
+          <a
+            href="https://learn.microsoft.com/en-us/azure/reliability/regions-list"
+            >Microsoft</a
+          >,
+          <a href="https://www.tencentcloud.com/document/product/362/32396"
+            >Tencent Cloud</a
+          >
+        </li>
+        <li>
+          Bundesnetzagentur,
+          <a
+            href="https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html"
+            >Data Act glossary: switching charge</a
+          >
+        </li>
+      </ul>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
