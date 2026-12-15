@@ -19,7 +19,7 @@ On 15 December 2026 Biznet Gio Cloud went down and its own backup services went 
 
 Options:
 
-- **A. Mirror every repository to a second free host.** Cost Rp0 on a free plan at a service like Codeberg or GitLab. Effort about an hour the first time, then a monthly refresh. Needs a second account and either a computer or an agent with push access. Limit: a mirror nobody refreshes drifts out of date, and private repositories need a private mirror, so the keys travel too.
+- **A. Mirror every repository to a second free host.** Cost Rp0 on a free plan at a service like GitLab. Codeberg is not one: its July 2026 terms change forbids projects that mostly consist of code written by generative-AI tools, which is what these repositories are. Forgejo, the software Codeberg itself runs, can be self-hosted later and carries no such instance rule. Effort about an hour the first time, then a monthly refresh. Needs a second account and either a computer or an agent with push access. Limit: a mirror nobody refreshes drifts out of date, and private repositories need a private mirror, so the keys travel too.
 - **B. Download GitHub's own archive of the account a few times a year.** Cost Rp0 plus whatever space exists. Effort about 20 minutes each time plus a reminder. Needs somewhere to put several gigabytes that is not the same account. Limit: a snapshot, only as fresh as the last download, and clumsy to restore one repository from.
 - **C. Leave it as it is.** Cost Rp0. Limit: one login holds everything; a locked or lost account takes the code, the notes, the keys and the pages in the same minute.
 
@@ -127,3 +127,4 @@ All read on 15 December 2026.
 - RDAP registration records: [vanipy.com](https://rdap.org/domain/vanipy.com), [vnproject.id](https://rdap.org/domain/vnproject.id), [hackathonmerdeka.id](https://rdap.org/domain/hackathonmerdeka.id), [code4nation.id](https://rdap.org/domain/code4nation.id)
 - The sites: [vanipy.com](https://vanipy.com/), [vnproject.id](https://vnproject.id/), [hackathonmerdeka.id](https://hackathonmerdeka.id/)
 - The rule this page measures against, written the same day: [3-2-1 backups](https://vanipy.com/kaji/backup-3-2-1/)
+- Codeberg's terms change and what it forbids: [Protecting our FLOSS commons from LLMs](https://blog.codeberg.org/protecting-our-floss-commons-from-llms.html)
