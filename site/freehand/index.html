@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Freehand: a harness that leaves the decisions to the model</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+        margin: 24px 0;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+        max-width: 950px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 15 Dec 2026</nav>
+      <h1>Freehand: a harness that leaves the decisions to the model</h1>
+      <p>
+        Microsoft published Freehand in December 2026: an open-source agent
+        harness, under the MIT licence, with a paper behind it. The claim is
+        narrow and testable. Every preset a harness bakes in is a decision taken
+        before the model has seen the task: the prompt says how to approach the
+        work, the tool set says how to act, a fixed time limit says how long a
+        command may run, and a compaction rule says what to forget. For weaker
+        models those presets carry the work. For the strongest models, the
+        authors argue, they get in the way. Freehand keeps a shell, a
+        conversation file the model may edit, and a meter it sees after every
+        turn, and reports that this scores higher and costs less than the
+        harnesses the model makers ship with their own models. This note sets
+        out what it is, how it is built, what it costs to run, who it suits, who
+        it does not, and where it is weaker than what it is being measured
+        against. <b>Checked 15 Dec 2026.</b>
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Read for this note: the project page, the whole
+        README, the paper in its HTML form, the documentation for security,
+        usage, configuration, gateways, benchmarks and continuous integration,
+        the system prompt file itself, and the repository at the commit of 13
+        December 2026. The results below are the authors' own numbers; nothing
+        here is a run of mine, and Freehand was not installed or used. The
+        GitHub, PyPI and Claude Code pages were read on 15 December 2026 for the
+        counts and for the permission features compared below, and those counts
+        are a snapshot of that day. Everything that could not be checked is
+        under Unverified.
+      </div>
+
+      <h2 id="what-it-is">
+        What it is, in plain words<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        An <b>agent harness</b> is the program around a model. It sends the
+        conversation to the model, runs the actions the model asks for, appends
+        the results, and decides when the work is over. The model supplies the
+        thinking; the harness supplies everything the thinking happens inside.
+      </p>
+      <p>
+        Freehand is that program, and the side the model sees is unusually
+        small:
+      </p>
+      <ul>
+        <li>
+          <b>A prompt of about 200 words.</b> Seven lines. It describes the
+          runtime and nothing else: one loop, one tool, where the conversation
+          file is, what the line after each turn reports. No workflow, no coding
+          conventions, no reminders during the run.
+        </li>
+        <li>
+          <b>One tool, a shell.</b> The model runs commands, sets each command's
+          own time limit, and writes whatever scripts the task needs. There is
+          no separate file-reading tool, file-editing tool, search tool or
+          browser tool to pick between.
+        </li>
+        <li>
+          <b>A conversation file the model may edit.</b> The history sits in the
+          session directory as <code>transcript.json</code>, in the model
+          provider's own message format. The model can shorten it, drop stale
+          command output, or write results to disk and prune them from the
+          conversation. Because the format is the provider's own, it can also
+          encode a screenshot into the file and see it on the next turn, which
+          is how it gets vision without a vision tool.
+        </li>
+        <li>
+          <b>A meter.</b> After every turn, one line: turn number, context size,
+          tokens used so far with the share that came from cache, cost, elapsed
+          time. It reports; it does not advise.
+        </li>
+      </ul>
+      <p>
+        Set against a mainstream harness, the four decisions look like this.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Decision</th>
+            <th>A typical harness</th>
+            <th>Freehand</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Decision">How to approach the task</td>
+            <td data-label="A typical harness">
+              rules, workflows and reminders in a long system prompt
+            </td>
+            <td data-label="Freehand">a descriptive prompt, with no rules</td>
+          </tr>
+          <tr>
+            <td data-label="Decision">What tools to use</td>
+            <td data-label="A typical harness">dozens of pre-designed tools</td>
+            <td data-label="Freehand">
+              one shell, from which the model writes what the task needs
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Decision">How long a command may run</td>
+            <td data-label="A typical harness">
+              fixed time limits and poll intervals
+            </td>
+            <td data-label="Freehand">
+              the model sets each command's limit and can leave jobs running
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Decision">What stays in the context</td>
+            <td data-label="A typical harness">
+              automatic compaction at a fixed share of the context window
+            </td>
+            <td data-label="Freehand">
+              the model prunes its own history when it decides to
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Two qualifiers. Automatic compaction still exists as an option, off by
+        default, with a last-resort summary that fires only when the
+        conversation would no longer fit the model's context window; the
+        implementation is adapted from another minimal agent called pi. And the
+        human-facing side is not small at all: a terminal interface, a browser
+        interface served on the local machine, a desktop app in beta, and an
+        adapter that lets a code editor drive the same agent. The smallness is a
+        decision about the model's side, not about the product.
+      </p>
+
+      <h2 id="the-problem">
+        The problem it claims to solve<button
+          class="permalink"
+          type="button"
+          data-section="the-problem"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        A harness that ships a workflow is making three choices on the model's
+        behalf before the task starts. What to do first. How to act. What to
+        remember.
+      </p>
+      <p>
+        The paper measures the cost of those choices in tokens and turns, not
+        only in quality. Its comparison figures a static prefix of roughly 5,200
+        to 15,100 tokens carried on every single turn by the harnesses it
+        compares against, where Freehand carries about 350. It points at a fixed
+        30 second time limit in a minimal rival harness that interrupts 60
+        percent of one benchmark's tasks, and at the polling that follows: 334
+        check-the-log steps where an agent that set its own limit waited 24
+        minutes once and then looked. It counts 38 to 199 reminders injected
+        into a run by another harness, and a dedicated file-reading tool that
+        loads a whole 78-page filing into the conversation where a shell could
+        have converted it to text on disk and grepped it.
+      </p>
+      <p>
+        The sharpest case in the paper is not about cost. It is a benign
+        structural-biology task, ranking ten protein-docking poses, which one
+        mainstream harness refuses on the first turn in every run. Swapping only
+        that harness's system prompt into Freehand, with no biosecurity clause
+        anywhere in it, reproduces the refusal in ten runs out of ten;
+        Freehand's own prompt passes ten out of ten. A long prompt written to
+        make an agent careful can also make it refuse work it should do.
+      </p>
+      <p>
+        The hypothesis underneath is one sentence: for a frontier model, the
+        decisions a harness fixes in advance cost more than they save. The
+        authors are careful about the word frontier. The same presets that hurt
+        a strong model are, by their account, what carries a weak one, and their
+        own results show the order reversing on smaller models.
+      </p>
+
+      <h2 id="how-it-is-built">
+        How it is built<button
+          class="permalink"
+          type="button"
+          data-section="how-it-is-built"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Freehand is a Python package published on the Python Package Index as
+        <code>freehand-ai</code> (the plain name was taken), with the command,
+        the import package and the harness all called freehand. It runs on macOS
+        and Linux, needs Python 3.10 or newer, and the desktop build needs Node
+        22.12. Native Windows is listed as coming soon; the terminal and browser
+        interfaces run under Windows Subsystem for Linux.
+      </p>
+      <ul>
+        <li>
+          <b>The runtime is deliberately portable.</b> The part that runs inside
+          a task container, the loop and the provider adapters, is
+          standard-library Python that still runs on Python 3.9, about 5,300
+          lines. The whole package is about 22,000 lines of Python, with 162
+          Python test files, 12 JavaScript test files for the desktop app, and
+          continuous integration that runs the non-browser tests on Linux and
+          macOS across two Python versions, browser tests in Chrome, and a
+          separate job that imports the runtime on Python 3.9.
+        </li>
+        <li>
+          <b>One loop, no framework.</b> The loop sends the conversation,
+          executes the shell call the model asks for, appends the result and the
+          meter line, and ends when the model replies without calling the tool.
+          The paper calls this the same observe, reason, act loop every agent
+          runs, with the decisions moved.
+        </li>
+        <li>
+          <b>Providers are adapters.</b> OpenAI through the Responses interface
+          is the default; Anthropic through its Messages interface; then GitHub
+          Copilot as an experiment, Amazon Bedrock, Azure and Microsoft Foundry,
+          Google Vertex AI, any OpenAI-compatible interface, and a gateway such
+          as LiteLLM that serves several providers behind one key. Switching
+          provider mid-session converts the conversation file to the other
+          format and tells the model, leaving out earlier reasoning because it
+          only verifies for the model that wrote it.
+        </li>
+        <li>
+          <b>The host keeps the boundaries.</b> Per session there is a maximum
+          number of loop turns, a maximum cost in dollars, a cap on how much
+          command output enters the conversation, a set of writable roots, and a
+          retry budget. A hook can see each command before it runs and refuse
+          it, and the environment passed to commands can be filtered so that
+          variables matching key, secret or token patterns are left out.
+        </li>
+        <li>
+          <b>Interfaces.</b> A terminal interface with sessions, resume,
+          per-turn undo from file snapshots, a diff view, forks, an HTML export
+          and a usage report that sits next to the local logs of two rival
+          tools. A browser interface bound to the local machine and reachable
+          only with a token it prints. A desktop app that shares sessions with
+          the terminal. An adapter for the Agent Client Protocol, which is a way
+          for an editor to drive an external agent, and a client for the Model
+          Context Protocol, which is a way to attach outside tools as servers.
+        </li>
+        <li>
+          <b>What a repository may give it.</b> An <code>AGENTS.md</code> file
+          of project instructions and skills in the Agent Skills format, a
+          directory with a <code>SKILL.md</code> describing one job. Both load
+          only in a folder the user has marked as trusted, and a repository
+          cannot change the harness settings: no project-level configuration
+          file can redirect requests, add a hook or add a tool server.
+        </li>
+      </ul>
+
+      <h2 id="what-it-costs">
+        What it costs to run<button
+          class="permalink"
+          type="button"
+          data-section="what-it-costs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The harness itself is free. The MIT licence covers the code, and there
+        is no paid tier, no account of its own, and no telemetry: the only
+        network traffic is the model service you configure, any tool servers you
+        add, a model catalogue refresh you ask for, a favicon lookup when the
+        browser or desktop interface renders a public link, and an update check
+        from installed desktop releases.
+      </p>
+      <p>
+        What costs money is the model, and there are two ways to pay for it.
+      </p>
+      <ul>
+        <li>
+          <b>A ChatGPT plan.</b> <code>freehand login</code> signs in with a
+          ChatGPT Plus or Pro plan, and requests count against that plan rather
+          than being billed per token. This is the cheapest route for a single
+          person who already subscribes, and it hides the per-task cost from
+          you.
+        </li>
+        <li>
+          <b>An API key.</b> OpenAI, Anthropic, Bedrock, Azure, Vertex or an
+          OpenAI-compatible provider, billed per token at that provider's
+          prices. Anthropic is the awkward case: Claude subscriptions cannot be
+          used, so Claude models need an API key even if you pay for the
+          consumer product.
+        </li>
+      </ul>
+      <p>
+        The paper's per-task costs, at list prices and averaged over rounds, run
+        from 19 cents on the cheapest setting to 8.76 dollars on the most
+        expensive. The five-benchmark mean for the two main models is 3.41
+        dollars a task against 6.48 for the first-party harnesses. These are
+        benchmark tasks, which are long: an average of about half an hour of
+        agent time each. Ordinary use is far cheaper per request, but a long
+        unattended run can spend real money, which is why the session carries a
+        cost cap.
+      </p>
+      <p>
+        Hardware is whatever runs a terminal and a browser. The model does not
+        run on your machine unless you point Freehand at a local server through
+        the OpenAI-compatible route. Sessions are kept as plain text under the
+        user's home directory and contain everything the model saw, including
+        any secret a command printed, so the disk footprint and the privacy
+        question are the same question.
+      </p>
+
+      <h2 id="the-numbers">
+        What the authors' numbers say<button
+          class="permalink"
+          type="button"
+          data-section="the-numbers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Five benchmarks, three model families, eleven model-and-benchmark
+        settings, 191 evaluation rounds, each harness pinned to its latest
+        default version and run in the same containers with the official
+        verifiers. The benchmarks are Terminal-Bench 4 and Terminal-Bench
+        Science (command-line work in a container), Agents' Last Exam (research
+        and engineering tasks), OSWorld 2.1 (driving a desktop), and
+        AutomationBench (enterprise workflows).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Measure</th>
+            <th>Freehand</th>
+            <th>First-party harnesses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Measure">Mean score over ten settings</td>
+            <td data-label="Freehand">63.2%</td>
+            <td data-label="First-party harnesses">58.4%</td>
+          </tr>
+          <tr>
+            <td data-label="Measure">Mean cost per task</td>
+            <td data-label="Freehand">$3.41</td>
+            <td data-label="First-party harnesses">$6.48</td>
+          </tr>
+          <tr>
+            <td data-label="Measure">Mean normalised time per task</td>
+            <td data-label="Freehand">31.7 min</td>
+            <td data-label="First-party harnesses">33.0 min</td>
+          </tr>
+          <tr>
+            <td data-label="Measure">Settings where it scored highest</td>
+            <td data-label="Freehand">11 of 11</td>
+            <td data-label="First-party harnesses">none</td>
+          </tr>
+          <tr>
+            <td data-label="Measure">Settings where it cost least</td>
+            <td data-label="Freehand">11 of 11</td>
+            <td data-label="First-party harnesses">none</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        A few settings, to show the spread: on OSWorld 2.1 with GPT-6-astra it
+        reports 76.2 percent at 4.51 dollars against 68.3 percent at 15.33 for
+        Codex; on Agents' Last Exam with Claude Opus 5.5, 66.5 percent at 1.20
+        dollars against 62.2 percent at 2.29; on AutomationBench with Claude
+        Opus 5.5, 54.4 percent at 19 cents against 47.9 percent at 27 cents. It
+        also beat the third-party harnesses it was run against (OpenCode, Pi,
+        DeepSeek Harness) on both score and cost in every setting, and a
+        bash-only baseline that still fixes a workflow and a 30 second limit.
+      </p>
+      <p>
+        Three controlled ablations inside the same loop are the most useful
+        part, because they separate the three decisions:
+      </p>
+      <ul>
+        <li>
+          <b>Remove the self-managed context, keep everything else.</b> Accuracy
+          does not move (67.7 against 67.5 percent on one benchmark, 56.8
+          against 57.1 on another), and cost rises 18 percent and 5 percent. So
+          most of the saving comes from the prompt and the tools, and
+          self-managed memory pays on long tasks rather than on accuracy.
+        </li>
+        <li>
+          <b>Put the rival's prompt and tools back inside Freehand's loop.</b>
+          Accuracy falls 3.8 points on one benchmark and 2.5 on the other while
+          cost rises 67 and 52 percent. The presets are the expensive part, not
+          the loop.
+        </li>
+        <li>
+          <b>
+            Compare against a bash-only rival with a six-step checklist and a
+            fixed 30 second limit.
+          </b>
+          It trails by 3.5 points at 30 percent higher cost, with nearly double
+          the run-to-run variation. A shell alone is not the idea; a shell with
+          the decisions handed over is.
+        </li>
+      </ul>
+      <p>
+        Then the reversal, which the authors report rather than explain away. On
+        the same benchmark, three smaller models did better with their own
+        makers' harnesses: Codex ahead by 5.7 points on GPT-6 Sol, Claude Code
+        by 6.7 on Claude Sonnet 5.5, DeepSeek Harness by 5.1 on DeepSeek V4.1
+        Flash. The same DeepSeek Harness that helps its own small model trails
+        Freehand by 5.8 points on average when it is pointed at the frontier
+        models. The harness is not better or worse in itself; the pairing is.
+      </p>
+
+      <h2 id="who-it-suits">
+        Who it suits<button
+          class="permalink"
+          type="button"
+          data-section="who-it-suits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          Someone on macOS or Linux who already pays for a frontier model,
+          either through a ChatGPT plan or an API key, and wants the agent in a
+          terminal next to their own tools.
+        </li>
+        <li>
+          Someone who will run it on code and folders they trust, or who is
+          willing to put it in a container, because that is the security model:
+          no sandbox, no approval prompt.
+        </li>
+        <li>
+          Someone who wants to read and change the harness. The model-facing
+          surface is a 200-word prompt file, one tool, and a small runtime, and
+          the repository is MIT.
+        </li>
+        <li>
+          Long, scriptable jobs: the model can wait 24 minutes inside one call
+          instead of polling, and it can write the tool it needs instead of
+          asking for one that does not exist.
+        </li>
+        <li>
+          Anyone who wants the cost and the context in front of them while the
+          agent works, rather than after the bill.
+        </li>
+      </ul>
+
+      <h2 id="who-it-does-not">
+        Who it does not suit<button
+          class="permalink"
+          type="button"
+          data-section="who-it-does-not"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          Anyone on a smaller or local model. The authors' own numbers put it
+          behind the first-party harnesses there, by 5 to 7 points, and the
+          design depends on the model making good decisions unaided.
+        </li>
+        <li>
+          Anyone who needs an approval step before commands run, or a sandbox by
+          default. Freehand has neither: commands run with your permissions and
+          nothing asks first.
+        </li>
+        <li>Native Windows users, for now.</li>
+        <li>
+          Anyone whose work is mostly writing and reviewing inside a graphical
+          application. It is a coding agent first, and the benchmarks that show
+          the biggest margins are still command-line and desktop-automation
+          tasks.
+        </li>
+        <li>
+          A team that needs central policy, an audit trail beyond plain-text
+          session files, or an administrator who can switch features off.
+        </li>
+      </ul>
+
+      <h2 id="weaker-than-the-alternatives">
+        Where it is weaker than the alternatives<button
+          class="permalink"
+          type="button"
+          data-section="weaker-than-the-alternatives"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>Guardrails.</b> This is the real gap, and it is the project's own
+          stated position rather than an oversight. Commands run as the user,
+          with the user's files, network, keys and environment, and nothing asks
+          first. The answer offered is a container recipe. Claude Code, by
+          contrast, documents permission modes (a manual mode that starts
+          read-only and asks before each action, an automatic mode where a
+          separate classifier screens actions, and allow and deny rules you set
+          yourself) and a sandboxed shell with filesystem and network isolation.
+          If your reason for using an agent is that it cannot do damage by
+          accident, Freehand is the wrong tool today.
+        </li>
+        <li>
+          <b>Maturity.</b> Version 0.1.5, published 9 December 2026, described
+          by its own README as alpha. 439 open issues on 15 December. The
+          desktop installers are unsigned previews, so macOS needs a quarantine
+          attribute cleared by hand before the app opens.
+        </li>
+        <li>
+          <b>The billing route.</b> A Claude subscription cannot be used, and a
+          ChatGPT plan is the only subscription route. Everyone else pays per
+          token.
+        </li>
+        <li>
+          <b>The single tool cuts both ways.</b> Every task becomes writing a
+          script. For a model that does that well, it is the point. For one that
+          does not, the harness offers nothing to fall back on, and the failure
+          looks like a bad plan rather than a missing tool.
+        </li>
+        <li>
+          <b>A context the model edits can lose things.</b> Pruning is a
+          judgement made by the model mid-task, with no undo beyond the session
+          snapshots of files in the working directory. A wrong edit to the
+          conversation is not covered by that undo, and a hostile file or web
+          page that steers the model now has one more lever: the model's own
+          memory.
+        </li>
+        <li>
+          <b>The evidence is the authors'.</b> Every number above comes from the
+          paper and the project page. I found no independent replication, and
+          the comparisons depend on each rival harness's defaults at the time of
+          the run. The paper does include a same-machine, same-endpoint rerun of
+          five harnesses to control for hardware and API speed, which is more
+          than most such comparisons bother with, but it is still the authors
+          checking their own work.
+        </li>
+      </ul>
+
+      <h2 id="what-to-take">
+        What to take from it without installing it<button
+          class="permalink"
+          type="button"
+          data-section="what-to-take"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>Three ideas travel further than the tool.</p>
+      <p>
+        <b>A meter is cheap and it changes behaviour.</b> One line per turn,
+        reporting context size, tokens, cost and time, is a small amount of text
+        and it lets the model decide when to tidy up. Most agents tell the user
+        this and not the model. Reporting to both is nearly free.
+      </p>
+      <p>
+        <b>The line between decisions and boundaries.</b> The paper is explicit
+        that the host should keep permissions, sandboxing and total budgets, and
+        hand back only the strategy, the execution choices and the memory. That
+        is a clean way to argue about any agent design, including small ones:
+        the question is not how much control to give the model, but which
+        controls are boundaries and which are opinions.
+      </p>
+      <p>
+        <b>Presets are a bet on the model's weakness.</b> A workflow, a tool set
+        or a compaction threshold encodes a belief about what the model cannot
+        do. That belief has a date on it. The useful habit is to write down
+        which preset is covering for which weakness, so it can be retired when
+        the weakness goes, instead of being inherited forever.
+      </p>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>Any of the results, independently.</b> No benchmark was run, no
+          rival harness was installed, and no number in this note was
+          reproduced. Everything in the results section is the authors' report,
+          read on 15 December 2026.
+        </li>
+        <li>
+          <b>The rival harnesses' internals.</b> The descriptions of Codex,
+          Claude Code, Gemini CLI, OpenCode, Pi and DeepSeek Harness come from
+          the paper and from the harnesses' own READMEs as the paper cites them.
+          Only Claude Code's permission modes and sandbox were read directly,
+          from its documentation, on 15 December 2026. Nothing was run to
+          confirm how any of them behaves.
+        </li>
+        <li>
+          <b>Whether the comparison is fair to each rival.</b> Each harness ran
+          at its default configuration in the same container with the official
+          verifier, per the paper. Whether a different set of defaults would
+          close the gap is not something this note can answer, and the paper's
+          own ablation (putting the rival's prompt and tools back) is evidence
+          for the authors' reading rather than an independent test.
+        </li>
+        <li>
+          <b>The per-task dollar figures as a guide to ordinary use.</b> They
+          are benchmark tasks at list prices, averaged over rounds, and they
+          depend on the price table at the time. A ChatGPT plan is billed
+          differently, so a subscriber will not see these numbers.
+        </li>
+        <li>
+          <b>The code's quality.</b> The repository was read, not run: no tests
+          were executed, no session was started, and the desktop app was not
+          built. The line counts and the test count are from the files as they
+          stand at the commit of 13 December 2026.
+        </li>
+        <li>
+          <b>The counts.</b> 11,916 stars, 942 forks and 439 open issues on
+          GitHub, and 22,620 downloads in the previous week on the Python
+          Package Index, all read on 15 December 2026. They move.
+        </li>
+        <li>
+          <b>The claim that no independent replication exists.</b> It is the
+          absence of a finding from a search on 15 December 2026, not proof that
+          none exists.
+        </li>
+        <li>
+          <b>Whether the model actually uses the meter well.</b> The paper
+          reports context-editing rates that rise with task length, which is
+          suggestive. Whether a model reads the cost line and acts on it, rather
+          than ignoring it, was not measured here.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>All read on 15 December 2026.</p>
+      <ul>
+        <li>
+          Freehand project page,
+          <a href="https://microsoft.github.io/FreeHand/"
+            >microsoft.github.io/FreeHand</a
+          >, for the abstract, the four decisions, the case studies and the
+          results table.
+        </li>
+        <li>
+          Zezi Zeng, Yuke Zhao, Muzhao Tian, Yifan Yang, Qi Dai, Bei Liu, Kai
+          Qiu, Zhaoxin Luo, Ji Li, Rao Fu, Carlos Castro, Shengyu Fu, Bohan
+          Zhuang, Jihua Zhu and Chong Luo,
+          <a href="https://arxiv.org/abs/2612.02442"
+            >Freehand: The Bitter Lesson Comes to Agent Harnesses</a
+          >, arXiv:2612.02442, version 2 of 9 December 2026. Read for the
+          ablations, the lower-tier reversal and the qualitative case studies.
+        </li>
+        <li>
+          <a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a
+          >, MIT licence, read at commit <code>a5e3ebe</code> of 13 December
+          2026: the README, <code>docs/security.md</code>,
+          <code>docs/usage.md</code>, <code>docs/config.md</code>,
+          <code>docs/gateway.md</code>, <code>docs/benchmarks.md</code>,
+          <code>docs/ci.md</code> and <code>src/freehand/prompt.md</code>.
+        </li>
+        <li>
+          <a href="https://pypi.org/project/freehand-ai/"
+            >freehand-ai on the Python Package Index</a
+          >, for the published version, the dependencies and the download
+          counts.
+        </li>
+        <li>
+          <a href="https://api.github.com/repos/microsoft/FreeHand"
+            >The FreeHand repository through the GitHub interface</a
+          >, for the star, fork, issue and push counts.
+        </li>
+        <li>
+          Paul Sawers,
+          <a href="https://thenewstack.io/microsoft-freehand-agent-harness/"
+            >"Mainstream harnesses have grown heavy": Microsoft open-sourced a
+            Bash-only agent that outscores Claude Code and Codex</a
+          >, The New Stack, 14 December 2026. Read for the independent summary
+          of the claims and the note that the reversal on weaker models is a
+          qualification rather than a footnote.
+        </li>
+        <li>
+          Anthropic,
+          <a href="https://docs.claude.com/en/docs/claude-code/security"
+            >Security</a
+          >, Claude Code documentation. Read for the permission modes and the
+          sandboxed shell used in the comparison above.
+        </li>
+        <li>
+          Rich Sutton,
+          <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html"
+            >The Bitter Lesson</a
+          >, 2019, cited by the paper as the source of its framing. Not read for
+          this note beyond the summary the paper gives of it.
+        </li>
+        <li>
+          <a href="https://github.com/badlogic/pi-mono">pi</a>, the minimal
+          agent the README names as the source of the optional compaction
+          implementation.
+        </li>
+      </ul>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
