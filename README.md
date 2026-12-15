@@ -20,6 +20,22 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Single copies: everything I run that has no second copy](https://vanipy.com/kaji/single-copies/) -
+  the audit done on the day Biznet Gio Cloud went down with its own backup services, asking one
+  question of everything he runs: if this disappears tonight, does a copy exist anywhere else? Seven
+  things answer no, ordered by what losing them costs. All 78 repositories, every note and every
+  published page sit in one GitHub account with no mirror. The only backup of the 23 app signing keys
+  is in that same account, and the vault passwords that open it cannot be read back, so losing them
+  freezes every installed app. The four domains are held by three registrar accounts the notes never
+  recorded, and vnproject.id is registered at one company while its DNS sits at another. Then the
+  Naung demo, whose settings exist only in the console of the provider being ransomed and whose live
+  chat is wiped by any restart, the alarm signing key that lives only in GitHub's secret store, and
+  the phone, where the photos may be the largest personal loss and the one thing that could not be
+  checked at all. Every item carries its options as separate choices with cost, effort, what it needs
+  from him and its limit, a copy-as-text control for the picks, and a list of where his own notes
+  disagree with what is live, including a 795 MB tile cache that is no longer in the repository and a
+  README that still promises hourly checks on a daily watch. [Source note](docs/single-copies.md).
+
 - [3-2-1 backups: what three copies buy, and what they do not](https://vanipy.com/kaji/backup-3-2-1/) -
   the rule from a vendor post he sent, read against the US-CERT paper most people met it in, the
   photographer who named it, and the providers' own pages. What each of the three numbers actually
