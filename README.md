@@ -20,6 +20,20 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Freehand: a harness that leaves the decisions to the model](https://vanipy.com/kaji/freehand/) -
+  Microsoft's December 2026 open-source agent harness (MIT, with a paper behind it), built on the argument that
+  every preset a harness fixes before the task starts is a decision taken away from the model: the prompt, the
+  tool set, the command time limit, the rule for what to forget. Freehand keeps a 200-word prompt, one shell
+  whose commands the model times itself, a conversation file the model may edit, and a meter it reads after
+  every turn. Set out here: what it is in plain words, how it is built (a standard-library Python loop,
+  provider adapters, per-session turn and cost caps, terminal, browser, desktop and editor interfaces), what
+  it costs to run (free code, then a ChatGPT plan or an API key; 19 cents to 8.76 dollars a benchmark task;
+  no Claude subscription route), and the authors' own numbers: highest score and lowest cost in all 11
+  settings, 5.1 points higher at 45 percent lower cost on average, and the order reversing on three smaller
+  models by 5 to 7 points. Where it is weaker: no sandbox and no approval prompt, alpha at 0.1.5 with 439
+  open issues, unsigned desktop installs, and no independent replication of the results. Ends with the three
+  ideas worth keeping even if you never install it. [Source note](docs/freehand.md).
+
 - [Six engineering rules, short and long](https://vanipy.com/kaji/engineering-rules/) -
   a discussion among engineers, with the names removed, that started with six one-line rules to hold code to
   in any language and came back from an AI model as six longer ones with Rust examples. The two versions are
