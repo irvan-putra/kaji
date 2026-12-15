@@ -20,6 +20,20 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Six engineering rules, short and long](https://vanipy.com/kaji/engineering-rules/) -
+  a discussion among engineers, with the names removed, that started with six one-line rules to hold code to
+  in any language and came back from an AI model as six longer ones with Rust examples. The two versions are
+  put side by side and taken apart: the failure each rule prevents (the rewrite, the state that was supposed
+  to be impossible, the resource that outlives its owner, the quiet lie of an empty catch, the fix that gets
+  reverted, the green suite that means nothing), the four rules the longer version makes stricter, the one it
+  changes and the one it narrows, the two places the versions genuinely disagree (an invariant stated
+  independently of its enforcement against the same invariant checked at the boundary, and documentation
+  against comments), and which rules a reviewer can actually check against what still escapes. Ends with the
+  tension that matters in this project on the day it was written, property-oriented tests against a coverage
+  number: why reaching an uncovered branch usually means reaching inside the code, why the number rises with
+  no assertion at all, and why the honest fix for a branch no run can reach is to delete it. [Source
+  note](docs/engineering-rules.md).
+
 - [Practice labs: paid platforms and free routes beside them](https://vanipy.com/kaji/practice-labs/) -
   a discussion among engineers, with the names removed, about why learning to build systems costs more than
   learning to write code. Every capability a paid lab sells is put beside its free route: a managed Kubernetes
