@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Two bendang decisions: coverage and a silent deploy</title>
+    <title>Three bendang decisions: coverage, deploy, broken-only lines</title>
     <style>
       :root {
         font-family: system-ui, sans-serif;
@@ -141,15 +141,15 @@
       CHECKED 16 DEC 2026
     </p>
     <h1>
-      Two bendang decisions: what the coverage counts, and a deploy that
-      published nothing
+      Three bendang decisions: what the coverage counts, a deploy that published
+      nothing, and lines that only run when something is already broken
     </h1>
 
     <p>
-      Two decisions about the bendang repository are waiting on you. Neither is
-      about the game. Both are about how the project measures itself and what it
-      reports when it deploys. This page sets out the facts, what each answer
-      costs, and what each one leaves unmeasured.
+      Three decisions about the bendang repository are waiting on you. None is
+      about the game. All three are about how the project measures itself and
+      what it reports when it deploys. This page sets out the facts, what each
+      answer costs, and what each one leaves unmeasured.
     </p>
     <p>
       Nothing in the repository was changed to write this. The only thing
@@ -178,12 +178,16 @@
       back in scope. Python is already at 100.
     </p>
     <p>
-      On 16 December at 00:25 WIB, main was 53824d6 and the whole suite read
-      99.40 statements, 95.52 branches, 97.77 functions and 99.40 lines.
+      On 16 December at 04:20 WIB, main was 0520b08 and the whole suite read
+      99.40 statements, 95.92 branches, 97.79 functions and 99.40 lines. At
+      00:25 the same suite read 95.52 branches on 53824d6; the sittings in
+      between closed the checkers' own failure paths, which is what the third
+      decision below is about.
     </p>
     <p>
       The open branch arms, by file, from that same merged report. They come to
-      292 in the files named here, plus smaller counts in the build tools.
+      305 across every file the report measures; the table names every file with
+      more than two, and the rest carry one or two each.
     </p>
     <div class="scroll">
       <table class="tbl">
@@ -195,23 +199,28 @@
           </tr>
           <tr>
             <td><code>site/view-3d.js</code></td>
-            <td>90</td>
-            <td>The decision below. 46.92% of statements.</td>
-          </tr>
-          <tr>
-            <td><code>tools/page_smoke_check.js</code></td>
-            <td>60</td>
-            <td>99.27 statements, 82.15 branches</td>
+            <td>87</td>
+            <td>The first decision. 46.92% of statements.</td>
           </tr>
           <tr>
             <td><code>site/events-serve.js</code></td>
-            <td>48</td>
+            <td>41</td>
             <td>Cards and voyages</td>
+          </tr>
+          <tr>
+            <td><code>tools/page_smoke_check.js</code></td>
+            <td>37</td>
+            <td>98.91 statements, 89.75 branches. The third decision.</td>
           </tr>
           <tr>
             <td><code>tools/page_harness.js</code></td>
             <td>27</td>
-            <td>95.98 statements, 76.15 branches</td>
+            <td>98.9 statements, 91.59 branches</td>
+          </tr>
+          <tr>
+            <td><code>site/notes/rules-graph/graph.js</code></td>
+            <td>10</td>
+            <td>The rules graph harness</td>
           </tr>
           <tr>
             <td><code>site/game-turn.js</code></td>
@@ -234,6 +243,21 @@
             <td>The rules tests</td>
           </tr>
           <tr>
+            <td><code>tools/build_walkthrough.js</code></td>
+            <td>7</td>
+            <td>The walkthrough builder</td>
+          </tr>
+          <tr>
+            <td><code>tools/crawl_live_tests.js</code></td>
+            <td>6</td>
+            <td>The crawl's own tests</td>
+          </tr>
+          <tr>
+            <td><code>tools/checker_tests.js</code></td>
+            <td>6</td>
+            <td>The checkers' own tests</td>
+          </tr>
+          <tr>
             <td><code>site/events-modern.js</code></td>
             <td>6</td>
             <td>Modern-era cards</td>
@@ -249,14 +273,9 @@
             <td>Time and turns</td>
           </tr>
           <tr>
-            <td><code>tools/checker_tests.js</code></td>
-            <td>6</td>
-            <td>The checkers' own tests</td>
-          </tr>
-          <tr>
             <td><code>site/events-hints.js</code></td>
             <td>5</td>
-            <td>Ending hints</td>
+            <td>Ending hints. The third decision.</td>
           </tr>
           <tr>
             <td><code>site/game-cards.js</code></td>
@@ -267,6 +286,16 @@
             <td><code>site/events-loss.js</code></td>
             <td>3</td>
             <td>Settlement loss</td>
+          </tr>
+          <tr>
+            <td><code>tools/check_page_refs.js</code></td>
+            <td>3</td>
+            <td>The page reference checker</td>
+          </tr>
+          <tr>
+            <td><code>tools/build_world_tiles.js</code></td>
+            <td>3</td>
+            <td>The tile builder</td>
           </tr>
         </tbody>
       </table>
@@ -608,6 +637,168 @@
       commit does that, and on 15 December it did, at 09:59.
     </div>
 
+    <h2 id="broken-only-lines">
+      The lines that can only run when something is already broken<button
+        type="button"
+        class="permalink"
+        data-section="broken-only-lines"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      A checker has lines that exist only to say the checker did not catch what
+      it should. Those lines run when the thing being checked misbehaves, and
+      they cannot run in a passing run, because a passing run is the case where
+      nothing misbehaves. Coverage counts a branch as covered only when both
+      sides of it run, so those sides stay open, and they are what is left in
+      the two checker files below.
+    </p>
+    <p>The three places this is left, in the order the audit lists them:</p>
+    <ul>
+      <li>
+        <code>site/events-serve.js</code> 760-761: the two defaults for a
+        diplomatic "no" answer. Every card that can be answered defines both of
+        its costs, so a card that reaches the answer always has one, and the
+        default is never used. Unreachable for any input the game can produce.
+      </li>
+      <li>
+        <code>site/events-hints.js</code> 75: a guard on a map layer that is a
+        module constant. The layer cannot be missing at that point, so the
+        guard's false side cannot happen.
+      </li>
+      <li>
+        <code>tools/page_harness.js</code> 2555, and the class it stands for:
+        the fallback that runs <code>data-regency.js</code> by hand when the
+        harness did not run the tag. Boot always runs the tags it finds, so the
+        fallback never fires. The same class is most of the 37 arms left in
+        <code>tools/page_smoke_check.js</code>: the failure side of the
+        checker's own assertions, and the complaint sentences in its fakes
+        block, which only print if a fake misbehaves.
+      </li>
+    </ul>
+
+    <h2 id="broken-a-delete">
+      Decision 3, option A: delete them<button
+        type="button"
+        class="permalink"
+        data-section="broken-a-delete"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      The lines go, and the number becomes true because there is less to count.
+    </p>
+    <h3>What it means</h3>
+    <p>
+      Delete the two diplomatic "no" defaults, the guard on the constant layer,
+      and the regency fallback. In the checker, delete the assertion sentences
+      that cannot fire. You accepted deleting code no input can reach on 15
+      December, when a line in the checker was deleted for exactly this reason,
+      so this is that decision again, at a larger size.
+    </p>
+    <h3>What it costs</h3>
+    <p>
+      The guards go with the lines. If a card is ever written without both
+      costs, or the layer ever stops being a constant, nothing catches it at
+      that point and it fails later and somewhere else. For the checker it is
+      worse: those sentences are its alarms, so deleting them does not make a
+      regression less likely to be caught, it makes it caught without a message
+      saying which check failed.
+    </p>
+    <h3>What stays unmeasured</h3>
+    <p>
+      Nothing. This is the option that makes the number honest by removing code
+      rather than by measuring it. For the two <code>events-serve.js</code>
+      defaults it is also the right answer on its own: a default for an answer
+      the data cannot give is a line that will never be read.
+    </p>
+
+    <h2 id="broken-b-restructure">
+      Decision 3, option B: restructure so a test can reach each one<button
+        type="button"
+        class="permalink"
+        data-section="broken-b-restructure"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p class="tag">RECOMMENDED</p>
+    <p>Every one of these lines keeps its work and gains a way to be run.</p>
+    <h3>What it means</h3>
+    <p>
+      Pass the map layer in as an argument, so a test can hand it a broken one.
+      Give the harness fallback its input, a document whose script tag was not
+      run, so a test can call it. Give each checker case its input as an
+      argument, so a deliberately wrong input drives the complaint and the
+      sentence is asserted to land where it should. The last one is not a
+      proposal: the copy-link drive in <code>tools/page_smoke_check.js</code>
+      was changed exactly this way on 16 December, and the site's full output
+      stayed byte for byte identical afterwards, which is how it was checked.
+    </p>
+    <h3>What it costs</h3>
+    <p>
+      Work, and each piece of it is a change to code that is already green. The
+      guard keeps its protection and gains a test; the fallback keeps working
+      and gains a caller; each checker case gains a second run. It is one or two
+      sittings, not a commit. Some of it will not pay: a sentence that can only
+      print when the checker is broken needs a deliberately broken input of its
+      own, and that is a case per sentence.
+    </p>
+    <h3>What stays unmeasured</h3>
+    <p>
+      Whatever is not restructured. A case that is not written stays open, and
+      it is listed in the audit by file and line rather than counted as done.
+      That list is short now and it does not get shorter by itself.
+    </p>
+
+    <h2 id="broken-c-ignore">
+      Decision 3, option C: leave them, and count them with a deliberately
+      broken run<button
+        type="button"
+        class="permalink"
+        data-section="broken-c-ignore"
+        aria-label="Copy link to this section"
+      >
+        #
+      </button>
+    </h2>
+    <p>
+      Nothing in the game or the harness changes, and the number reaches 100.
+    </p>
+    <h3>What it means</h3>
+    <p>
+      The coverage script runs the checker once more with inputs that break it
+      on purpose, under <code>|| true</code>, so the failure lines run and are
+      counted. The issue names what that mode does and why it exists.
+    </p>
+    <h3>What it costs</h3>
+    <p>
+      <code>|| true</code> means a real regression in that mode is ignored. The
+      coverage script already ignores one command this way, the one that asks
+      the checker for a page it does not have, so the shape is not new. What is
+      new is the size: that one line checks a mistyped page name, and this would
+      be the checker's own alarms. It changes what CI ignores, and that is the
+      only one of the three options that does.
+    </p>
+    <h3>What stays unmeasured</h3>
+    <p>
+      Whether the alarms still mean anything. The report would say 100% while a
+      check may have stopped complaining, and nothing in the run would say so.
+    </p>
+    <div class="note">
+      <b>The plain version.</b> A makes the number true by deleting code. B
+      makes it true by testing the code. C makes it look true without doing
+      either, and pays for it by making CI ignore a failure. A and B are both
+      defensible and B is the one I would pick, with A for the two
+      <code>events-serve.js</code> defaults, which protect nothing. C is yours
+      alone to choose, because it is the one that changes what CI ignores.
+    </div>
+
     <h2 id="your-decisions">
       Your decisions<button
         type="button"
@@ -760,7 +951,81 @@
       />
     </section>
 
-    <h3>3. Anything else</h3>
+    <h3>3. The lines that can only run when something is already broken</h3>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="radio"
+          name="broken"
+          value="Delete the unreachable lines"
+        />A. Delete them</label
+      >
+      <p>
+        The two diplomatic "no" defaults, the guard on the constant layer and
+        the regency fallback go, and the checker's sentences that cannot fire go
+        with them. The number becomes true because there is less code. The
+        guards go too, and a regression would be caught without a message saying
+        which check failed.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="broken"
+        data-opt="Delete the unreachable lines"
+        placeholder="Your note for this option"
+        aria-label="Your note for deleting the lines"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="radio"
+          name="broken"
+          value="Restructure so a test can reach each one"
+        />B. Restructure so a test can reach each one (recommended)</label
+      >
+      <p>
+        The layer is passed in, the fallback gets its input, and each checker
+        case gets its input as an argument so a wrong one drives the complaint.
+        The copy-link drive was already done this way on 16 December with the
+        site's output unchanged. One or two sittings, every line keeps its work,
+        and whatever is not restructured stays listed in the audit.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="broken"
+        data-opt="Restructure so a test can reach each one"
+        placeholder="Your note for this option"
+        aria-label="Your note for restructuring"
+      />
+    </section>
+    <section class="card">
+      <label class="choice"
+        ><input
+          type="radio"
+          name="broken"
+          value="Leave them and count them with a deliberately broken run"
+        />C. Leave them, and count them with a deliberately broken run under
+        <code>|| true</code></label
+      >
+      <p>
+        Nothing in the code changes and the number reaches 100. CI then ignores
+        a failure in that mode, so a check that quietly stopped complaining
+        would read as covered. This is the only option that changes what CI
+        ignores, and it is the one no recommendation is marked on.
+      </p>
+      <input
+        type="text"
+        class="optnote"
+        data-for="broken"
+        data-opt="Leave them and count them with a deliberately broken run"
+        placeholder="Your note for this option"
+        aria-label="Your note for counting them with a broken run"
+      />
+    </section>
+
+    <h3>4. Anything else</h3>
     <p>
       <textarea
         id="notes"
@@ -823,7 +1088,7 @@
 
     <script>
       const inputs = [...document.querySelectorAll("input,textarea")];
-      const KEY = "coverage-and-deploy-review-v1";
+      const KEY = "coverage-and-deploy-review-v2";
       try {
         const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
         inputs.forEach((e, i) => {
@@ -859,6 +1124,9 @@
           "\nA deploy that stops without publishing: " +
           pick("deploy") +
           noteFor("deploy") +
+          "\nLines that can only run when something is already broken: " +
+          pick("broken") +
+          noteFor("broken") +
           "\nNotes: " +
           (notes || "None") +
           "\nNothing changes in the repository until this comes back."

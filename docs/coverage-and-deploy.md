@@ -1,8 +1,8 @@
-# Two bendang decisions: what the coverage counts, and a deploy that published nothing
+# Three bendang decisions: coverage, a silent deploy, and lines that only run when broken
 
 Page: <https://vanipy.com/kaji/coverage-and-deploy/>
 
-Asked for on 16 Dec 2026, after a day of work on issue #2 and the Pages deploy. Two decisions were waiting and both are about the project measuring and reporting itself, not about the game.
+Asked for on 16 Dec 2026, after a day of work on issue #2 and the Pages deploy. Three decisions were waiting, all of them about the project measuring and reporting itself, not about the game. The third was added the same morning, once the coverage work had narrowed what is left to lines that can only run when something is already broken.
 
 This note records what was read and what the page leaves open. The page is the review he picks from.
 
@@ -26,9 +26,20 @@ Read on 16 Dec 2026 from the repository API and the run pages:
 - The guard exists because on 14 Dec an older run published a tree from before a deletion over the newer one; he asked for the guard on 11 Dec.
 - The crawl (`crawl-live.yml`) runs after a deploy run concludes success and asks the live site for every page the tree carries and every internal reference, with a cache-busting query. It is report-only, so it can report the consequence but not fail, and it cannot say a deploy skipped.
 
+## Decision 3: lines that can only run when something is already broken
+
+Added 16 Dec 2026, after the sittings that took the suite from 95.52 to 95.92 branches. What is left in the two checker files is mostly the side of a check that says the check failed.
+
+- `site/events-serve.js` 760-761: the two defaults for a diplomatic "no" answer. Every card that can be answered defines both of its costs, so no input reaches the default.
+- `site/events-hints.js` 75: a guard on a map layer that is a module constant, so the guard's false side cannot happen.
+- `tools/page_harness.js` 2555: the fallback that runs `data-regency.js` by hand when the harness did not run the tag; boot always runs the tags it finds.
+- The class it stands for: most of the 37 arms left in `tools/page_smoke_check.js` are the failure side of the checker's own assertions and the complaint sentences in its fakes block, which print only if a fake misbehaves.
+
+The three answers on the page: delete them; restructure so a test can reach each one (recommended, and already done once for the copy-link drive on 16 Dec, with the site's output byte for byte identical); or leave them and count them with a deliberately broken run under `|| true`, which is the only option that changes what CI ignores and carries no recommendation.
+
 ## What the page offers
 
-Three answers for each decision, each with what it means, what it costs and what stays unmeasured, and a note field per option. The copy-as-text control returns both picks and the notes. No recommendation is marked on the page; the picks are his.
+Three answers for each of the three decisions, each with what it means, what it costs and what stays unmeasured, and a note field per option. The copy-as-text control returns all three picks and the notes. A recommendation is marked on decision 3, option B only; the picks are his.
 
 ## Unverified
 

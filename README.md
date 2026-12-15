@@ -20,8 +20,8 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
-- [Two bendang decisions: coverage and a silent deploy](https://vanipy.com/kaji/coverage-and-deploy/) -
-  two decisions about the bendang repository, neither of them about the game. The first is
+- [Three bendang decisions: coverage, a silent deploy, and broken-only lines](https://vanipy.com/kaji/coverage-and-deploy/) -
+  three decisions about the bendang repository, none of them about the game. The first is
   `site/view-3d.js`: 90 open branch arms, 46.92% of statements, and the one file the working rules
   put out of bounds while issue #2's closing condition says nothing is out. The page sets out the
   three answers (write the exclusion down, cover the 90 arms in jsdom, or split the file and write a
@@ -30,8 +30,12 @@ _Generated illustration for the public research index, not a research record._
   that concluded success and published nothing: the run checked out `c08ea6b`, found main at
   `5e43e62`, its guard stopped it, every later step was skipped, and the job still went green, with
   the deployment record naming the run's commit rather than the one checked out. Three answers
-  again, and what a stopped run should look like from outside. [Source
-  note](docs/coverage-and-deploy.md).
+  again, and what a stopped run should look like from outside. The third is the lines that can
+  only run when something is already broken: two unreachable defaults in `events-serve.js`, a guard
+  on a constant layer in `events-hints.js`, a fallback in the page harness, and most of what is
+  left in the checker, which are its own alarms. Delete them, restructure them so a test can reach
+  them, or leave them and count them with a deliberately broken run under `|| true` that CI then
+  ignores. [Source note](docs/coverage-and-deploy.md).
 
 - [Freehand: a harness that leaves the decisions to the model](https://vanipy.com/kaji/freehand/) -
   Microsoft's December 2026 open-source agent harness (MIT, with a paper behind it), built on the argument that
