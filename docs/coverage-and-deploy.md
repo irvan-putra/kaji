@@ -24,7 +24,7 @@ Read on 16 Dec 2026 from the repository API and the run pages:
 - Run 49449688502 (for `c08ea6b`, 09:47 WIB) was stopped by the same guard. Run 49451330547 (for `5e43e62`, 09:59 WIB) published.
 - Deployment record 8555669296 (for the skipped run): statuses `in_progress` 02:54:07, `success` 02:54:13, then `inactive` 03:00:47. Its sha is `5e43e62`, the run's commit, not the commit the run checked out.
 - The guard exists because on 14 Dec an older run published a tree from before a deletion over the newer one; he asked for the guard on 11 Dec.
-- The crawl (`crawl-live.yml`) runs after a deploy run concludes success and compares the live site against the tree. It is report-only, so it can report the consequence but not fail, and it cannot say a deploy skipped.
+- The crawl (`crawl-live.yml`) runs after a deploy run concludes success and asks the live site for every page the tree carries and every internal reference, with a cache-busting query. It is report-only, so it can report the consequence but not fail, and it cannot say a deploy skipped.
 
 ## What the page offers
 
