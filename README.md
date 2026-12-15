@@ -20,6 +20,19 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Two bendang decisions: coverage and a silent deploy](https://vanipy.com/kaji/coverage-and-deploy/) -
+  two decisions about the bendang repository, neither of them about the game. The first is
+  `site/view-3d.js`: 90 open branch arms, 46.92% of statements, and the one file the working rules
+  put out of bounds while issue #2's closing condition says nothing is out. The page sets out the
+  three answers (write the exclusion down, cover the 90 arms in jsdom, or split the file and write a
+  reason for the rest), what each costs, and what each leaves unmeasured, including the known grey
+  wall in the dive that a covered branch could not see. The second is the Pages deploy of 15 December
+  that concluded success and published nothing: the run checked out `c08ea6b`, found main at
+  `5e43e62`, its guard stopped it, every later step was skipped, and the job still went green, with
+  the deployment record naming the run's commit rather than the one checked out. Three answers
+  again, and what a stopped run should look like from outside. [Source
+  note](docs/coverage-and-deploy.md).
+
 - [Freehand: a harness that leaves the decisions to the model](https://vanipy.com/kaji/freehand/) -
   Microsoft's December 2026 open-source agent harness (MIT, with a paper behind it), built on the argument that
   every preset a harness fixes before the task starts is a decision taken away from the model: the prompt, the
