@@ -20,6 +20,18 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Practice labs: paid platforms and free routes beside them](https://vanipy.com/kaji/practice-labs/) -
+  a discussion among engineers, with the names removed, about why learning to build systems costs more than
+  learning to write code. Every capability a paid lab sells is put beside its free route: a managed Kubernetes
+  cluster (EKS at $0.10 an hour, GKE's $74.40 monthly credit, AKS's free control plane, a $12 node at
+  DigitalOcean) against kind, minikube, k3s, k0s and Talos on hardware you already own; a cloud sandbox
+  ($29 a month at Amazon and Google, 35 free Google credits, $200 of Amazon credit for six months, $300 from
+  Google for 90) against LocalStack, Moto and emulators, with the honest note that an emulator never teaches
+  permissions, quotas or the bill; a graphics card by the hour ($0.12 at Vast.ai for a 3090) against a used
+  card at Rp12–20 million, 64 GB of memory at Rp15–21 million, and the break-even arithmetic at Rp1,444.70 a
+  kilowatt-hour; and free workshops against the paid path that grades you. Ends with what the free routes do
+  not replace, three setups by budget, and a longer-than-usual Unverified list. [Source note](docs/practice-labs.md).
+
 - [Single copies: everything I run that has no second copy](https://vanipy.com/kaji/single-copies/) -
   the audit done on the day Biznet Gio Cloud went down with its own backup services, asking one
   question of everything he runs: if this disappears tonight, does a copy exist anywhere else? Seven
