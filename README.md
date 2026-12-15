@@ -20,6 +20,22 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [3-2-1 backups: what three copies buy, and what they do not](https://vanipy.com/kaji/backup-3-2-1/) -
+  the rule from a vendor post he sent, read against the US-CERT paper most people met it in, the
+  photographer who named it, and the providers' own pages. What each of the three numbers actually
+  answers, and the four things it makes no difference to: a deletion that syncs, ransomware that
+  reaches the backups (94% of victims said attackers tried, 57% of attempts succeeded), silent
+  corruption, and the key. The extensions read in full: Veeam's 3-2-1-1-0, offline against
+  air-gapped against immutable, and S3 Object Lock compliance mode, where the only way to delete
+  before the retention date is to delete the account. Then the same rule on one laptop and one
+  phone: iCloud Photos is left out of iCloud Backup, Optimize Mac Storage leaves previews on the
+  Mac, and a deletion in either photo service propagates to every signed-in device, so the second
+  copy has to live outside the sync. Costs read on the day: B2 at $6.95 per TB per month, Wasabi
+  $7.99, R2 $15 rising to $18.50 in January, iCloud+ 2 TB at Rp 199,000 a month, and the number
+  usually missed, $90 to get a terabyte back out of S3 against free egress elsewhere. Ends with the
+  restore drills, Veeam's 28% of ransomware victims fully recovering against 90% confidence, and an
+  explicit list of what could not be checked. [Source note](docs/backup-3-2-1.md).
+
 - [Cloud providers by blast radius: what a map can and cannot show](https://vanipy.com/kaji/cloud-blast-radius/) -
   the question from a group discussion among community organisers, with the names removed: could
   cloud providers be mapped by blast radius? Read against the providers' own incident reports rather than their marketing:

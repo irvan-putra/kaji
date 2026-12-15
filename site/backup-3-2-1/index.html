@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>3-2-1 backups: what three copies buy, and what they do not</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+        margin: 24px 0;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+        max-width: 950px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 15 Dec 2026</nav>
+      <h1>3-2-1 backups: what three copies buy, and what they do not</h1>
+      <p>
+        The starting point was a vendor post he sent: Kingston's Indonesian
+        explainer of the 3-2-1 backup method. The rule itself is about twenty
+        years old, three numbers long, and mostly right. What is worth writing
+        down is which failures each of the numbers covers, which ones it never
+        covered, and what it takes for a person with one laptop and one phone
+        rather than a company with a tape library. Checked 15 Dec 2026.
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> The source he sent is a vendor blog, and the third
+        copy it recommends is a product the same company sells, which is worth
+        knowing before reading its emphasis. Every factual claim below carries a
+        link. Where a paragraph is reasoning rather than a source, it says "our
+        reading". The cost figures were read from the providers' own pricing
+        pages on 15 Dec 2026, and the arithmetic on them was done here. What
+        could not be checked is listed under Unverified, including the book the
+        rule is usually attributed to.
+      </div>
+      <h2 id="the-post-he-sent">
+        The post he sent, and what it says<button
+          class="permalink"
+          type="button"
+          data-section="the-post-he-sent"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Kingston Technology, in Indonesian, dated January 2025, and framed as
+          a defence against ransomware:
+          <a
+            href="https://www.kingston.com/id/blog/data-security/321-data-backup-method"
+            >Metode Pencadangan Data 3-2-1</a
+          >.
+        </li>
+        <li>
+          Its three bullets: three copies of the data (the original plus two
+          backups); two different kinds of storage medium, with an internal hard
+          disk and an external SSD as the example; one copy kept outside the
+          organisation, ideally isolated from the internet and physically
+          separate from the backups on site.
+        </li>
+        <li>
+          It already goes past the classic rule. It asks for the off-site copy
+          to be air-gapped, and recommends one of its own encrypted USB SSDs for
+          that copy.
+        </li>
+        <li>
+          It recommends scheduling backups daily or weekly, and says backups
+          should be tested regularly so that they can be restored quickly.
+        </li>
+        <li>
+          What it does not give: how far back the copies should go, what happens
+          when a deletion or an encryption reaches every copy at once, who else
+          can reach the cloud copies, any cost, and any procedure for the test
+          it recommends.
+        </li>
+      </ul>
+      <p>
+        Our reading: read as a product page, the emphasis makes sense. The first
+        two copies are things most readers already have; the third is the one
+        Kingston sells hardware for. That does not make the advice wrong. It
+        makes the weighting predictable.
+      </p>
+      <h2 id="where-the-rule-comes-from">
+        Where the rule comes from<button
+          class="permalink"
+          type="button"
+          data-section="where-the-rule-comes-from"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The version most people met is in a US-CERT paper,
+        <a
+          href="https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf"
+          >Data Backup Options</a
+        >, written by Paul Ruggiero and Matthew Heckathorn for Carnegie Mellon
+        and published in 2012. It states the rule in three lines and footnotes
+        it to page 207 of Peter Krogh's
+        <i>The DAM Book: Digital Asset Management for Photographers</i>, second
+        edition, O'Reilly, 2009.
+      </p>
+      <p>
+        Krogh's own account, in a
+        <a
+          href="https://www.backupwrapup.com/peter-krogh-who-coined-the-3-2-1-rule-on-our-podcast/"
+          >2021 interview</a
+        >, is that he coined the phrase while writing the first edition of that
+        book, and that he did not invent the idea of three copies with one
+        off-site; he named it. In the same interview he says two hard drives on
+        the same network are still exposed to many of the same risks, which is a
+        fair warning about the middle number coming from the person who wrote
+        it.
+      </p>
+      <p>
+        So the rule comes from professional photography in the mid-2000s, where
+        the failures to survive were a dead drive, a stolen bag, a flood or a
+        fire, and where the copies were physical things you carried. Our
+        reading: that origin explains both what the rule says and what it leaves
+        out. It is a rule about copies of files, written before ransomware
+        hunted backups, before sync made a deletion instant everywhere, and
+        before most people's second copy was somebody else's disk.
+      </p>
+      <h2 id="what-each-number-is-for">
+        What each number is for<button
+          class="permalink"
+          type="button"
+          data-section="what-each-number-is-for"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <colgroup>
+          <col style="width: 16%" />
+          <col style="width: 42%" />
+          <col style="width: 42%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>The failure it answers</th>
+            <th>What it assumes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Number">3 copies</td>
+            <td data-label="The failure it answers">
+              One copy is destroyed, unreadable or unavailable when you need it.
+            </td>
+            <td data-label="What it assumes">
+              That the copies fail independently, and that you find out before
+              you need them.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Number">2 media</td>
+            <td data-label="The failure it answers">
+              One class of hardware fails, or one device is lost, stolen or
+              dropped.
+            </td>
+            <td data-label="What it assumes">
+              That the medium is a good stand-in for independence.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Number">1 off-site</td>
+            <td data-label="The failure it answers">
+              Fire, flood, theft, a power event, or anything else that takes the
+              room.
+            </td>
+            <td data-label="What it assumes">
+              That the off-site copy is reachable and readable once the room is
+              gone.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Our reading on the middle number: in 2005, a different medium was the
+        practical way to buy a different failure mode, because an external drive
+        and a tape had different electronics, different connectors and different
+        ways to break. In 2026 most personal copies are the same kind of object:
+        flash on a phone, flash in a laptop, and somebody else's disk in a data
+        centre reached through the same account. What "2" should buy now is two
+        independent failure domains and, more importantly, two independent sets
+        of credentials, so that one stolen password cannot delete both. A second
+        SSD bought for the purpose buys less than a second provider with a
+        different login.
+      </p>
+      <h2 id="what-the-rule-does-not-cover">
+        What the rule does not cover<button
+          class="permalink"
+          type="button"
+          data-section="what-the-rule-does-not-cover"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <colgroup>
+          <col style="width: 20%" />
+          <col style="width: 46%" />
+          <col style="width: 34%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Failure</th>
+            <th>Why three copies do not stop it</th>
+            <th>What does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Failure">A deletion or encryption that syncs</td>
+            <td data-label="Why three copies do not stop it">
+              The copies are kept in step by the same service.
+              <a
+                href="https://support.google.com/photos/community-guide/395262566/understand-photo-deletion-in-google-photos?hl=en"
+                >Google's own guide</a
+              >
+              says that with backup on, deleting a photo removes it from the
+              account, the phone and every synced device.
+              <a href="https://support.apple.com/en-us/108782">Apple</a> puts it
+              in one line: changes made on one device change on the others.
+            </td>
+            <td data-label="What does">
+              Versioning or retention on the backup, so a delete cannot reach
+              the older versions; a copy that is not joined to the sync.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Failure">Ransomware that reaches the backups</td>
+            <td data-label="Why three copies do not stop it">
+              <a href="https://www.cisa.gov/stopransomware/ransomware-guide"
+                >CISA</a
+              >
+              says to keep backups offline because many variants look for
+              accessible backups and delete or encrypt them. In a
+              <a
+                href="https://www.sophos.com/en-us/press/press-releases/2024/04/ransomware-payments-increase-500-last-year-finds-sophos-state"
+                >Sophos survey</a
+              >
+              of 2,974 organisations hit by ransomware, 94% said the attackers
+              tried to compromise backups, and 57% of those attempts succeeded.
+            </td>
+            <td data-label="What does">
+              One copy the running machine cannot reach: unplugged, on separate
+              credentials, or immutable.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Failure">Silent corruption</td>
+            <td data-label="Why three copies do not stop it">
+              A copy can exist, be the right size, and be unreadable. Nothing in
+              the rule checks it.
+            </td>
+            <td data-label="What does">
+              Checksums, and reading the data back, not just listing it (see
+              "How to tell that a backup restores").
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Failure">Time</td>
+            <td data-label="Why three copies do not stop it">
+              The rule counts copies, not history.
+              <a href="https://support.apple.com/en-us/104984">Time Machine</a>
+              keeps hourly backups for a day, daily for a month and weekly for
+              earlier months, and deletes the oldest when the disk fills.
+              <a href="https://www.backblaze.com/cloud-backup/pricing"
+                >Backblaze's personal backup</a
+              >
+              includes one year of version history.
+            </td>
+            <td data-label="What does">
+              A decision about how far back you need, and a tool that keeps it.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Failure">Keys</td>
+            <td data-label="Why three copies do not stop it">
+              An encrypted backup is only a backup if the password survives.
+              Apple's Time Machine instructions say the backup password is
+              needed to restore.
+            </td>
+            <td data-label="What does">
+              The password stored somewhere that is not the laptop, and not only
+              in a password manager that syncs to it.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Failure">Restore time</td>
+            <td data-label="Why three copies do not stop it">
+              Three copies say nothing about how long a restore takes, or
+              whether you know how to do it.
+            </td>
+            <td data-label="What does">A rehearsal (see below).</td>
+          </tr>
+          <tr>
+            <td data-label="Failure">Access</td>
+            <td data-label="Why three copies do not stop it">
+              If the same account can delete the original and the backup, the
+              count does not help.
+            </td>
+            <td data-label="What does">
+              Separate credentials for the backup account; immutability where it
+              is offered.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Failure">Completeness</td>
+            <td data-label="Why three copies do not stop it">
+              A copy can be smaller than you think. With Optimize Mac Storage,
+              <a
+                href="https://support.apple.com/guide/photos/optimize-storage-in-photos-on-mac-phta9b4673b4/mac"
+                >Apple</a
+              >
+              keeps smaller versions of photos on the Mac and the originals in
+              iCloud, so a backup of that Mac is not a backup of the originals.
+            </td>
+            <td data-label="What does">
+              Check size and file count against the source, not just that a
+              backup ran.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="the-extensions">
+        The extensions: 3-2-1-1-0, offline and immutable<button
+          class="permalink"
+          type="button"
+          data-section="the-extensions"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Veeam publishes the version most vendors now repeat: three copies, two
+        media, one off-site, one copy offline, air-gapped or immutable, and zero
+        errors (<a
+          href="https://bp.veeam.com/vbr/1_Assessment/A_Infra_Overview/infra_overview.html"
+          >best practice guide</a
+        >). The extra "1" and the "0" are the parts the 2009 rule does not have.
+      </p>
+      <p>
+        The three words in the fourth position are not the same thing, and the
+        difference matters when you are choosing:
+      </p>
+      <ul>
+        <li>
+          <b>Offline</b> means the copy is not reachable with the credentials a
+          running system has. It can still sit in a data centre.
+        </li>
+        <li>
+          <b>Air-gapped</b> means it is physically disconnected, which is what
+          the Kingston post recommends and what an unplugged external drive
+          gives you.
+        </li>
+        <li>
+          <b>Immutable</b> means it cannot be changed or deleted for a period,
+          by anyone. Amazon's object storage makes the strongest version of
+          this: in compliance mode a locked object "can't be overwritten or
+          deleted by any user, including the root user", and the only way to
+          remove it before the retention date is to delete the AWS account (<a
+            href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+            >S3 Object Lock</a
+          >).
+        </li>
+      </ul>
+      <p>
+        CISA adds a caution worth keeping: immutable storage "does not meet
+        compliance criteria for certain regulations and misconfiguration can
+        impose significant cost" (<a
+          href="https://www.cisa.gov/stopransomware/ransomware-guide"
+          >#StopRansomware Guide</a
+        >). Our reading: immutability is the only one of the three that also
+        protects you from your own account being stolen, and the only one that
+        charges you for data you have changed your mind about. Set the retention
+        period to something you would pay for.
+      </p>
+      <p>
+        The "0" is the part that turns a policy into a claim. It says the copies
+        were read back and found complete, which is the subject of the last
+        section.
+      </p>
+      <h2 id="one-person">
+        For one person with a laptop and a phone<button
+          class="permalink"
+          type="button"
+          data-section="one-person"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The rule was written for an archive with a shelf of drives. On one
+        laptop and one phone it translates like this.
+      </p>
+      <table>
+        <colgroup>
+          <col style="width: 17%" />
+          <col style="width: 31%" />
+          <col style="width: 28%" />
+          <col style="width: 24%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>What it is</th>
+            <th>What it covers</th>
+            <th>What it does not</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Layer">The laptop's disk</td>
+            <td data-label="What it is">the working copy</td>
+            <td data-label="What it covers">nothing on its own</td>
+            <td data-label="What it does not">
+              everything, if it is the only copy
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Layer">An external drive at home</td>
+            <td data-label="What it is">
+              Time Machine to a disk at least twice the Mac's size, encrypted
+              (<a href="https://support.apple.com/en-us/104984">Apple</a>)
+            </td>
+            <td data-label="What it covers">
+              drive failure, bad edits, an encryption you notice inside the
+              retention window
+            </td>
+            <td data-label="What it does not">
+              fire, theft, flood, and anything that happens while the disk sits
+              unplugged for months
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Layer">A second drive elsewhere</td>
+            <td data-label="What it is">
+              <a
+                href="https://support.apple.com/guide/mac-help/use-time-machine-to-back-up-to-multiple-disks-mh40739/mac"
+                >Apple supports backing up to several disks</a
+              >
+              and suggests keeping one at a second location
+            </td>
+            <td data-label="What it covers">the room being gone</td>
+            <td data-label="What it does not">
+              a failure you do not notice before the disk is reused
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Layer">A cloud copy with versions</td>
+            <td data-label="What it is">
+              <a href="https://www.backblaze.com/cloud-backup/pricing"
+                >Backblaze personal backup</a
+              >, $99 a year per computer, one year of version history, restore
+              by download or by mail on a USB drive
+            </td>
+            <td data-label="What it covers">
+              the machine being lost or stolen, and mistakes inside the version
+              window
+            </td>
+            <td data-label="What it does not">
+              deletion that syncs to every copy; anything older than the window
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Layer">The phone</td>
+            <td data-label="What it is">
+              <a href="https://support.apple.com/en-us/108771">iCloud Backup</a
+              >, or Google's phone backup
+            </td>
+            <td data-label="What it covers">settings, messages and app data</td>
+            <td data-label="What it does not">
+              photos, once iCloud Photos is on: Apple lists photos among the
+              things iCloud Backup does not include
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Three traps follow from those pages and from the deletion behaviour
+        above.
+      </p>
+      <ol>
+        <li>
+          <b>The phone's photos are usually in one place.</b> With iCloud Photos
+          on, the originals live in iCloud and the phone holds a working set,
+          and the iCloud backup leaves them out. Unless a Mac downloads the
+          originals and is itself backed up, or you keep a separate export,
+          there is one copy, not three.
+        </li>
+        <li>
+          <b>The Mac's library may be previews.</b> With Optimize Mac Storage,
+          the Mac keeps smaller versions and the originals stay in iCloud. A
+          backup of that Mac backs up the previews, and the only full copy is
+          the one in iCloud.
+        </li>
+        <li>
+          <b>Deleting is instant everywhere.</b> Apple's and Google's photo
+          services both propagate a deletion to every signed-in device.
+          Versioning on the backup is what turns that from a catastrophe into an
+          undo.
+        </li>
+      </ol>
+      <p>
+        Our reading: on one person's machines, "2 media" is better read as two
+        companies and two logins. A cloud copy held by the same account that
+        holds the original is one copy with extra steps, and the test is whether
+        an attacker with your password can delete both.
+      </p>
+      <h2 id="what-it-costs">
+        What it costs<button
+          class="permalink"
+          type="button"
+          data-section="what-it-costs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every rate below was read from the provider's own page on 15 Dec 2026.
+        The one-terabyte figures are arithmetic on those rates, done here.
+      </p>
+      <table>
+        <colgroup>
+          <col style="width: 18%" />
+          <col style="width: 42%" />
+          <col style="width: 18%" />
+          <col style="width: 22%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Where the copy lives</th>
+            <th>Published rate</th>
+            <th>1 TB for a month</th>
+            <th>Cost to get 1 TB back</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Where the copy lives">Backblaze B2</td>
+            <td data-label="Published rate">
+              $6.95 per TB per month (<a
+                href="https://www.backblaze.com/cloud-storage/pricing"
+                >pricing</a
+              >)
+            </td>
+            <td data-label="1 TB for a month">$6.95</td>
+            <td data-label="Cost to get 1 TB back">
+              free up to three times the stored data each month
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Where the copy lives">Wasabi</td>
+            <td data-label="Published rate">
+              $7.99 per TB per month, no egress or API charges (<a
+                href="https://wasabi.com/pricing"
+                >pricing</a
+              >)
+            </td>
+            <td data-label="1 TB for a month">$7.99</td>
+            <td data-label="Cost to get 1 TB back">no egress charge</td>
+          </tr>
+          <tr>
+            <td data-label="Where the copy lives">Cloudflare R2</td>
+            <td data-label="Published rate">
+              $0.015 per GB per month, $0.0185 for new subscriptions from 1 Jan
+              2027 (<a href="https://developers.cloudflare.com/r2/pricing/"
+                >pricing</a
+              >)
+            </td>
+            <td data-label="1 TB for a month">$15.00 now, $18.50 after</td>
+            <td data-label="Cost to get 1 TB back">free egress</td>
+          </tr>
+          <tr>
+            <td data-label="Where the copy lives">Amazon S3</td>
+            <td data-label="Published rate">
+              storage rate not checked (see Unverified); egress $0.09 per GB in
+              AWS's worked example for Ireland (<a
+                href="https://aws.amazon.com/s3/pricing/"
+                >pricing</a
+              >)
+            </td>
+            <td data-label="1 TB for a month">not priced here</td>
+            <td data-label="Cost to get 1 TB back">$90</td>
+          </tr>
+          <tr>
+            <td data-label="Where the copy lives">iCloud+ in Indonesia</td>
+            <td data-label="Published rate">
+              Rp 199,000 a month for 2 TB, Rp 59,000 for 200 GB (<a
+                href="https://support.apple.com/en-us/108047"
+                >plans</a
+              >)
+            </td>
+            <td data-label="1 TB for a month">flat, not per TB</td>
+            <td data-label="Cost to get 1 TB back">included</td>
+          </tr>
+          <tr>
+            <td data-label="Where the copy lives">Google One</td>
+            <td data-label="Published rate">
+              $9.99 a month for 2 TB, $1.99 for 100 GB (<a
+                href="https://one.google.com/about/plans"
+                >plans</a
+              >)
+            </td>
+            <td data-label="1 TB for a month">flat, not per TB</td>
+            <td data-label="Cost to get 1 TB back">included</td>
+          </tr>
+          <tr>
+            <td data-label="Where the copy lives">Backblaze Computer Backup</td>
+            <td data-label="Published rate">
+              $99 a year per computer, unlimited, one year of versions (<a
+                href="https://www.backblaze.com/cloud-backup/pricing"
+                >pricing</a
+              >)
+            </td>
+            <td data-label="1 TB for a month">$8.25 equivalent</td>
+            <td data-label="Cost to get 1 TB back">
+              download, or a USB drive by mail
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Two things in that table matter more than the totals. The first is that
+        the cheapest storage and the cheapest restore are not the same provider:
+        the object stores with the lowest monthly rates are the ones that charge
+        $90 to hand a terabyte back, while the ones with free egress charge more
+        per month. The second is that the consumer plans are flat: Rp 199,000 a
+        month for 2 TB costs the same whether you keep 40 GB or 1.9 TB, which
+        makes them the cheapest option for most people and the least flexible.
+      </p>
+      <p>
+        Our reading: price the restore, not the storage. A backup you cannot
+        afford to download is a backup you do not have, and the bill arrives on
+        the worst day.
+      </p>
+      <h2 id="how-to-tell-that-a-backup-restores">
+        How to tell that a backup restores<button
+          class="permalink"
+          type="button"
+          data-section="how-to-tell-that-a-backup-restores"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The rule counts copies. It does not say that any of them opens. CISA
+        asks for backups to be tested "in a disaster recovery scenario" (<a
+          href="https://www.cisa.gov/stopransomware/ransomware-guide"
+          >#StopRansomware Guide</a
+        >), and NIST's control catalogue has a separate item for it,
+        <a href="https://csf.tools/reference/nist-sp-800-53/r5/cp/cp-9/"
+          >CP-9(1) Testing for Reliability and Integrity</a
+        >, with a stronger one for restoring a sample of the data. Both are
+        requirements about testing; the 3-2-1 rule has no such line, which is
+        the gap the "0" in 3-2-1-1-0 was added to fill.
+      </p>
+      <p>
+        The public numbers on how often this goes wrong are about organisations,
+        and they are not reassuring.
+        <a
+          href="https://www.veeam.com/company/press-release/veeam-report-reveals-a-market-wide-shift-from-recovery-confidence-to-proven-data-resilience-amid-ransomware-threats-and-ai-adoption.html"
+          >Veeam's 2026 report</a
+        >
+        found that 90% of the security leaders it surveyed were confident they
+        could recover, while only 28% of organisations hit by ransomware fully
+        recovered all affected data, with an average of 72% recovered. In the
+        Sophos survey, 57% of the attempts to compromise backups succeeded.
+      </p>
+      <p>For one person, four checks in rising order of cost:</p>
+      <ol>
+        <li>
+          <b>Monthly, one file from each copy.</b> Pick a file at random,
+          restore it to a different folder, and open it. This catches the
+          commonest failure, a backup job that has been failing quietly.
+        </li>
+        <li>
+          <b>Monthly, one integrity check of the store.</b> With restic,
+          <code>restic check</code> on its own does not verify that the pack
+          files are unmodified; <code>--read-data</code> reads all of them, and
+          <code>--read-data-subset=10%</code> checks a tenth, which is what
+          makes a monthly check affordable (<a
+            href="https://restic.readthedocs.io/en/stable/045_working_with_repos.html"
+            >restic docs</a
+          >). Other tools have an equivalent. The point is reading bytes back,
+          not listing them.
+        </li>
+        <li>
+          <b>Quarterly, a folder onto another machine.</b> Restore a folder you
+          actually use onto a different computer and work from it for a day.
+          This is where missing permissions, missing keys and wrong paths show
+          up.
+        </li>
+        <li>
+          <b>Yearly, the whole thing.</b> Restore the laptop to an empty disk
+          and use it. Apple publishes
+          <a href="https://support.apple.com/en-us/104984">the instructions</a>
+          for that restore; Backblaze offers restore by mail on a USB drive,
+          which exists because downloading a terabyte over a home connection is
+          not always practical.
+        </li>
+      </ol>
+      <p>
+        Two habits make those checks real. Write the steps down somewhere that
+        is not the machine being restored, and keep the backup password
+        somewhere that is not the machine either. The restore is the only test
+        that counts, and a backup nobody has read back is a hypothesis.
+      </p>
+      <h2 id="the-rule-restated">
+        The rule, restated<button
+          class="permalink"
+          type="button"
+          data-section="the-rule-restated"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Three copies, two of them not in the same failure domain, one of them
+        not reachable by the account that holds the original, and none of them
+        unverified. That is 3-2-1-1-0 in the order that matters to one person,
+        and it keeps the part of the original rule that was right: count your
+        copies, and make sure one of them survives the room.
+      </p>
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>The book itself.</b> I did not read <i>The DAM Book</i>. The
+          attribution rests on the US-CERT footnote to page 207 of the second
+          edition and on Krogh's own account in the 2021 interview. Whether the
+          wording in the 2005 first edition matches the 2009 second is not
+          established here.
+        </li>
+        <li>
+          <b>Amazon S3 storage rates.</b> The pricing page did not yield a
+          per-gigabyte storage rate I could quote with confidence, so the table
+          lists S3's egress rate only, and the $0.09 per GB comes from AWS's own
+          worked example on that page.
+        </li>
+        <li>
+          <b>Indonesian pricing for Google One.</b> The plans page I read showed
+          US dollar prices. Google may bill Indonesian accounts in rupiah at
+          different rates, and I did not check while signed in.
+        </li>
+        <li>
+          <b>Restore speed.</b> No provider's actual restore throughput was
+          measured. The table prices the transfer, not the wait.
+        </li>
+        <li>
+          <b>External drives.</b> No current price for a multi-terabyte drive
+          was checked, so there is no claim about the cheapest per-terabyte
+          option.
+        </li>
+        <li>
+          <b>The ransomware figures.</b> They are survey results about
+          organisations with 100 to 5,000 employees, not a measurement of
+          personal risk. They are the best public numbers found, not a
+          prediction about any one person.
+        </li>
+        <li>
+          <b>Immutability at Indonesian providers.</b> Whether any provider
+          commonly used from Jakarta offers object lock or an equivalent was not
+          checked.
+        </li>
+      </ul>
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Kingston Technology,
+          <a
+            href="https://www.kingston.com/id/blog/data-security/321-data-backup-method"
+            >Metode Pencadangan Data 3-2-1</a
+          >, January 2025 (in Indonesian)
+        </li>
+        <li>
+          Ruggiero and Heckathorn,
+          <a
+            href="https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf"
+            >Data Backup Options</a
+          >, Carnegie Mellon for US-CERT, 2012
+        </li>
+        <li>
+          The Backup Wrap-up,
+          <a
+            href="https://www.backupwrapup.com/peter-krogh-who-coined-the-3-2-1-rule-on-our-podcast/"
+            >Peter Krogh, who coined the 3-2-1 rule</a
+          >, 22 Nov 2021
+        </li>
+        <li>
+          Veeam,
+          <a
+            href="https://bp.veeam.com/vbr/1_Assessment/A_Infra_Overview/infra_overview.html"
+            >3-2-1-1-0 in the Backup and Replication best practice guide</a
+          >
+          and
+          <a href="https://www.veeam.com/blog/321-backup-rule.html"
+            >What is the 3-2-1 backup rule?</a
+          >
+        </li>
+        <li>
+          CISA,
+          <a href="https://www.cisa.gov/stopransomware/ransomware-guide"
+            >#StopRansomware Guide</a
+          >
+        </li>
+        <li>
+          Sophos,
+          <a
+            href="https://www.sophos.com/en-us/press/press-releases/2024/04/ransomware-payments-increase-500-last-year-finds-sophos-state"
+            >Ransomware payments increase 500% in the last year</a
+          >
+          and
+          <a
+            href="https://www.sophos.com/en-us/resources/impact-compromised-backups-ransomware-outcomes"
+            >The impact of compromised backups on ransomware outcomes</a
+          >
+        </li>
+        <li>
+          Veeam,
+          <a
+            href="https://www.veeam.com/company/press-release/veeam-report-reveals-a-market-wide-shift-from-recovery-confidence-to-proven-data-resilience-amid-ransomware-threats-and-ai-adoption.html"
+            >Data Trust and Resilience Report 2026</a
+          >
+        </li>
+        <li>
+          NIST SP 800-53,
+          <a href="https://csf.tools/reference/nist-sp-800-53/r5/cp/cp-9/"
+            >CP-9 System Backup</a
+          >
+        </li>
+        <li>
+          Apple,
+          <a href="https://support.apple.com/en-us/104984"
+            >Back up your Mac with Time Machine</a
+          >,
+          <a
+            href="https://support.apple.com/guide/mac-help/use-time-machine-to-back-up-to-multiple-disks-mh40739/mac"
+            >Back up to multiple disks</a
+          >,
+          <a href="https://support.apple.com/en-us/108771"
+            >Backup methods for iPhone or iPad</a
+          >,
+          <a href="https://support.apple.com/en-us/108782"
+            >Set up and use iCloud Photos</a
+          >,
+          <a
+            href="https://support.apple.com/guide/photos/optimize-storage-in-photos-on-mac-phta9b4673b4/mac"
+            >Optimize storage in Photos on Mac</a
+          >,
+          <a href="https://support.apple.com/en-us/108047"
+            >iCloud+ plans and pricing</a
+          >
+        </li>
+        <li>
+          Google,
+          <a
+            href="https://support.google.com/photos/community-guide/395262566/understand-photo-deletion-in-google-photos?hl=en"
+            >Understand photo deletion in Google Photos</a
+          >, December 2025, and
+          <a href="https://one.google.com/about/plans">Google One plans</a>
+        </li>
+        <li>
+          Backblaze,
+          <a href="https://www.backblaze.com/cloud-storage/pricing"
+            >B2 pricing</a
+          >
+          and
+          <a href="https://www.backblaze.com/cloud-backup/pricing"
+            >Computer Backup pricing</a
+          >
+        </li>
+        <li>
+          Wasabi,
+          <a href="https://wasabi.com/pricing">Hot Cloud Storage pricing</a>
+        </li>
+        <li>
+          Cloudflare,
+          <a href="https://developers.cloudflare.com/r2/pricing/">R2 pricing</a>
+        </li>
+        <li>
+          Amazon,
+          <a href="https://aws.amazon.com/s3/pricing/">S3 pricing</a> and
+          <a
+            href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+            >Locking objects with Object Lock</a
+          >
+        </li>
+        <li>
+          restic,
+          <a
+            href="https://restic.readthedocs.io/en/stable/045_working_with_repos.html"
+            >Working with repositories: checking integrity</a
+          >
+        </li>
+      </ul>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
