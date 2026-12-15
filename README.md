@@ -20,6 +20,25 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Cloud providers by blast radius: what a map can and cannot show](https://vanipy.com/kaji/cloud-blast-radius/) -
+  the question from a group discussion among community organisers, with the names removed: could
+  cloud providers be mapped by blast radius? Read against the providers' own incident reports rather than their marketing:
+  AWS's 19-20 October 2025 us-east-1 event (one DNS record, fourteen and a half hours, EC2 launches
+  dead while every running instance was fine, and Redshift in every Region failing on an IAM call in
+  us-east-1), Microsoft's two Azure Front Door incidents, Cloudflare's 18 November 2025 outage (one
+  permissions change, one file that doubled in size, every machine), and the 2016 Dyn DNS attack.
+  The SLAs read in full: AWS's 99.99% applies only across two Availability Zones and measures "no
+  external connectivity", so a fourteen-hour event where your instances stayed reachable may owe
+  nothing; credits are a percentage of that service's bill in that Region, capped at the refund and
+  named the sole remedy. The failover stampede is sourced to the SRE book, the HotOS metastable-failure
+  paper and Cloudflare's measurement of a 30-times DNS surge when Facebook's routes vanished. On the
+  mapping question the answer is split: your own dependencies can be mapped onto provider failure
+  domains from published IP ranges and ASN data in an afternoon (an ASN check run here shows why that
+  map stops at the edge, and why Netflix's front door says nothing about AWS), while a map of who runs
+  on which cloud cannot be built from public information and would have been wrong about the
+  Cloudflare and Azure incidents, which had no region at all. Ends with what a small service can do,
+  the four Jakarta regions, and an explicit list of what could not be verified. [Source note](docs/cloud-blast-radius.md).
+
 - [Open Factory Spec: software factories as YAML, read](https://vanipy.com/kaji/open-factory-spec/) -
   Warp's v0.1 file format for software factories, published under MIT on 9 December 2026: a
   `factory.yaml` tree of workers, stages, automations, runners, webhooks, scorers and benchmarks,
