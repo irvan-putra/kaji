@@ -12,6 +12,30 @@ from datetime import datetime, timezone
 root = pathlib.Path(__file__).resolve().parent.parent
 
 
+def require_full_history():
+    """Refuse to build in a shallow clone.
+
+    Every page's date comes from the commit that added it, and in a shallow clone the tip commit
+    is the only one git can see, so it looks like the commit that added every file: the whole
+    index comes out dated with the tip's date and ordered by a value that is the same for all of
+    them. That is how site/index.html was committed on 16 December 2026, and the permalink
+    workflow stayed red on it until the page was rebuilt from a full history.
+    """
+    shallow = subprocess.run(
+        ["git", "rev-parse", "--is-shallow-repository"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    if shallow == "true":
+        raise SystemExit(
+            "tools/build_gallery.py: this is a shallow clone, so every page would be dated with "
+            "the tip commit instead of the commit that added it. Fetch the full history first: "
+            "git fetch --unshallow"
+        )
+
+
 def e(s):
     return html.escape(str(s), quote=True)
 
@@ -242,6 +266,8 @@ def home():
         "./",
     )
 
+
+require_full_history()
 
 for p, h in (
     ("site/index.html", home()),
