@@ -201,11 +201,13 @@
         on the Instant Payments Regulation and Regulation (EU) 2024/886, the
         European Parliament's 15 December release on the payment services
         package, miaPOS's AIPS documentation, GNU Taler's own pages and its
-        protocol draft, Apple's own job posting and Axios's report on it. Not
-        done: no browser with WebMCP was opened, no tool was registered, no
-        checkout was started, no site's tools were listed, and no payment was
-        attempted. Every version number below is read from a page that prints
-        it, not measured here.
+        protocol draft, Open Payments' documentation, the Interledger
+        Foundation's availability report and its August 2026 strategic-shift
+        post, Apple's own job posting and Axios's report on it. Not done: no
+        browser with WebMCP was opened, no tool was registered, no checkout was
+        started, no site's tools were listed, and no payment was attempted.
+        Every version number below is read from a page that prints it, not
+        measured here.
       </div>
 
       <h2 id="the-questions">
@@ -305,52 +307,6 @@
         HTML, a crawler, a screen reader, a text browser, or an agent with no
         browser-specific API at all.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>What the page gives an agent</th>
-            <th>Why it survives</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="What the page gives an agent">
-              A URL for each thing that can be done
-            </td>
-            <td data-label="Why it survives">
-              The link is in the markup, so no script has to run to discover it,
-              and the same URL can be requested by anything
-            </td>
-          </tr>
-          <tr>
-            <td data-label="What the page gives an agent">
-              The fields a form expects, by name
-            </td>
-            <td data-label="Why it survives">
-              They are <code>input</code> and <code>select</code> elements with
-              <code>name</code> attributes, not objects in a bundle
-            </td>
-          </tr>
-          <tr>
-            <td data-label="What the page gives an agent">
-              The state after an action, as a page
-            </td>
-            <td data-label="Why it survives">
-              The server answers with HTML, so the result is the next page
-              rather than a JSON body the agent has to re-render
-            </td>
-          </tr>
-          <tr>
-            <td data-label="What the page gives an agent">
-              One interface for people and machines
-            </td>
-            <td data-label="Why it survives">
-              There is no separate agent path to drift out of date, because the
-              agent path is the page
-            </td>
-          </tr>
-        </tbody>
-      </table>
       <p>
         That is a real gain, and it is the cheap half. It also costs almost
         nothing to keep: the markup is what a form already was.
@@ -1123,6 +1079,67 @@
         for anyone to sell, and without a card number to steal is worth having.
         It is just a different product from delegated spending.
       </p>
+      <h2 id="federated-payments">
+        Federated payments, and why they stay small<button
+          class="permalink"
+          type="button"
+          data-section="federated-payments"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The last step out is the one that sounds most like the fediverse: a
+        payment is structured messages, so why can communities not move value
+        the way ActivityPub and Delta Chat federate. The premise is right and
+        the protocol exists. Open Payments, from the Interledger Foundation,
+        uses a wallet address as the identifier; the client reads the
+        recipient's account details, gets a quote from the sender's provider
+        with the amount and its cost, collects the sender's explicit consent
+        through an interactive grant, and creates an outgoing payment against
+        that grant. The two providers settle between themselves and the app
+        never holds the funds. The authorization protocol is GNAP, the API
+        documentation is Apache 2.0, and Rafiki is the reference implementation.
+      </p>
+      <p>
+        The market is the part worth reading carefully, from the foundation's
+        own availability report on the day this note was written: one active
+        financial service provider, GateHub in the EU, holding EUR and USD, with
+        no peers listed; zero per cent of services interoperable; six providers
+        in development; and a discontinued list longer than the live one, with
+        Coil in March 2023, Fynbos in 2024, Chimoney in May 2026, Interledger
+        Wallet in August 2026, and Stronghold and Uphold before them. The
+        foundation itself wrote on 19 August 2026 that it would stop building or
+        operating consumer-facing financial products and wind down the wallet
+        and the cards, keeping the protocol and the grants. The W3C Interledger
+        Payments Community Group, the standards home for the work, closed on 2
+        June 2026; the protocol it standardised, Interledger v4, is stable and
+        the technology continues without it.
+      </p>
+      <p>
+        <b>Federation in payments dies on liquidity, not on protocol.</b> A
+        payment is a message; settling one is a balance sheet. Some node has to
+        hold the float and carry the liability when a transfer fails, and a node
+        that holds other people's money is regulated, which is exactly what the
+        report shows: the one live provider is a licensed European one, and the
+        six behind it are community banks and wallets still in development.
+        ActivityPub federates because a post costs nothing to hold. A balance
+        does, and the cost is a licence, capital and a reconciliation team.
+      </p>
+      <p>
+        One more thing the federated case makes obvious, and it applies to every
+        layer above: no payment protocol prevents embezzlement by somebody who
+        is authorised to spend. What a mandate does is bound a compromised or
+        mistaken agent, and leave a record that can be checked after the fact.
+        The control that stops a person with signing rights from emptying the
+        account is accounting, not protocol: separation of duties,
+        reconciliation, and a limit the spender cannot raise. Which is why the
+        supplies case above ends in an accounting design that happens to use a
+        signed mandate, rather than in a protocol that makes the accounting
+        unnecessary.
+      </p>
       <h2 id="who-is-driving-it">
         Who is driving it, and who is not<button
           class="permalink"
@@ -1426,19 +1443,15 @@
         </li>
         <li>
           <b>If you are building the agent rather than the site:</b> treat the
-          annotations as the site's claim, not as a fact about the action.
-          Confirm the consequential ones yourself, and treat the text inside a
+          annotations as the site's claim, not as a fact about the action,
+          confirm the consequential ones yourself, and treat the text inside a
           tool's response as data, which is what Shopify tells its own agents to
-          do.
-        </li>
-        <li>
-          <b>If the agent is spending on a budget:</b> do not put the limit in
-          the prompt. Put it in the credential, which is a mandate with a
-          ceiling, a category, an expiry and a named set of merchants, and let
-          the routine purchases inside it run without a person while the
-          exceptions come back one at a time. That is the layer that works
-          today, and it is the only one on this page that removes the queue
-          rather than moving it.
+          do. If the agent is spending on a budget, do not put the limit in the
+          prompt. Put it in the credential, which is a mandate with a ceiling, a
+          category, an expiry and a named set of merchants, and let the routine
+          purchases inside it run without a person while the exceptions come
+          back one at a time. That is the layer that works today, and it is the
+          only one on this page that removes the queue rather than moving it.
         </li>
         <li>
           <b>If you are watching the standard:</b> the thing to watch is the
@@ -1707,6 +1720,28 @@
           <a href="https://lsd.gnunet.org/lsd0009/">The GNU Taler Protocol</a>
           (individual Internet-Draft, 18 June 2026); and the project mailing
           list message of July 2026 on post-quantum readiness.
+        </li>
+        <li>
+          Open Payments,
+          <a href="https://openpayments.dev/concepts/op-flow/"
+            >the payment flow</a
+          >, <a href="https://openpayments.dev/apis/">the API reference</a> and
+          <a href="https://rafiki.dev/overview/concepts/open-payments/"
+            >Rafiki</a
+          >; the Interledger Foundation's
+          <a href="https://interledger.github.io/reports/availability"
+            >market availability report</a
+          >
+          and
+          <a
+            href="https://interledger.org/blog/strategic-shift-interledger-foundation/"
+            >A Strategic Shift for Interledger Foundation</a
+          >
+          (19 August 2026); and the W3C notice that the
+          <a href="https://www.w3.org/community/interledger/"
+            >Interledger Payments Community Group</a
+          >
+          closed on 2 June 2026.
         </li>
         <li>
           Apple,

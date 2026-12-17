@@ -46,7 +46,12 @@ _Generated illustration for the public research index, not a research record._
   German licence application after GLS Bank stepped back, and the tension that makes it
   the wrong tool for this job: a system whose payer cannot be identified has nowhere to
   put a mandate, so privacy and delegated spending pull opposite ways and nobody ships
-  both. [Source note](docs/htmx-and-webmcp.md).
+  both; and federated payments, where Open Payments does the thing he asked for
+  (wallet addresses, quotes, GNAP grants, providers settling between themselves) and
+  the foundation's own availability report counts one live provider with no peers, 0
+  per cent interoperability and a discontinued list longer than the live one, because
+  federation in payments dies on liquidity rather than protocol, and no payment layer
+  stops an authorised party from embezzling. [Source note](docs/htmx-and-webmcp.md).
 - [Blind and deaf: giving a text-only model eyes and ears](https://vanipy.com/kaji/sight-and-hearing/) -
   what actually has to sit between a text-only model and the world before it can answer a question
   about a screen or a recording: a screenshot into a hosted vision model, a small vision model on the
