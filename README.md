@@ -20,6 +20,19 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Five design resources from a list, checked one by one](https://vanipy.com/kaji/design-resource-list/) -
+  a forwarded list of five design links, each checked against its own site on 17 December 2026: whether it
+  is live, who runs it, what it costs to use properly, and what is wrong with it. All five are live. Three
+  are galleries of other people's work (land-book, landdding, recent), one sells prompts (sceneai, $49 a
+  month or $199 once, with the prompts themselves behind the paywall) and one sells motion references
+  (60fps, PRO $15 a month, MCP $29 a month on top). The close look is landdding.com, one letter away from
+  land-book.com: a separate site run by different people, not a copy of land-book's listings, but served and
+  filled from Modulify's own infrastructure, with its most prolific contributor submitting Modulify's own
+  product pages, every outbound link tagged `?ref=landdding.com`, placeholder avatars on the profiles, a
+  blog about video editing, and a free tier that limits browsing and carries partner ads. Also set out: what
+  the list leaves out (Lapa Ninja, Httpster, Mobbin, Refero, all checked live), which of the five to open for
+  which job, and what could not be checked. [Source note](docs/design-resource-list.md).
+
 - [Three bendang decisions: coverage, a silent deploy, and broken-only lines](https://vanipy.com/kaji/coverage-and-deploy/) -
   three decisions about the bendang repository, none of them about the game. The first is
   `site/view-3d.js`: 90 open branch arms, 46.92% of statements, and the one file the working rules
