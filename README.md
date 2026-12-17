@@ -20,6 +20,18 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Nordstjernen: a browser built by agents](https://vanipy.com/kaji/nordstjernen/) -
+  an independent browser in C, started on 15 June 2026 and at 1.0.57 in December, built by Andreas Røsdal with
+  three outside contributors and, in the project's own words, "largely by AI coding agents, Claude and Codex".
+  The disclosure is real and specific, and it lives in an article one click from the front page while the README
+  and the front page say only that a team in Norway, Poland and Spain develops it; 26 per cent of the 6,045
+  commits carry an AI signal and 1,146 name a model. The line counts, the 49.4 per cent WPT score and the test262
+  row hold against the tree, the spec-row tally is 159 in the tables, 145 in the sentence above them and 141 on
+  the site, and the article that discloses the method still describes a Qt shell, 127,000 lines and a llama.cpp
+  start page that has been removed. Also set out: the four browsers in the family, what the engine actually does
+  and which of its interfaces are admitted stubs, and how little it is used outside its own releases.
+  [Source note](docs/nordstjernen.md).
+
 - [Soie: a browser engine, checked against its own numbers](https://vanipy.com/kaji/soie/) -
   SliTaz's new web engine, written in plain C99: what it is, who wrote it (Christophe Lincoln with
   Claude, Opencode and local models), and each of the four numbers its page leans on, checked against
