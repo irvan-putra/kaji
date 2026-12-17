@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Soie: a browser engine, checked against its own numbers</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+        margin: 24px 0;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+        max-width: 950px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 17 Dec 2026</nav>
+      <h1>Soie: a browser engine, checked against its own numbers</h1>
+      <p>
+        Soie is a web engine written from scratch in C99 by the people who make
+        SliTaz, the Linux distribution that has fitted on small machines since
+        2006. It parses HTML and CSS, runs JavaScript through QuickJS, plays
+        video through FFmpeg, and comes with a small browser of its own. The
+        page that introduces it leans on four numbers: under 65,000 lines of
+        code, under a megabyte to download, thirteen times less memory than
+        Firefox, and 66 and 53 per cent on a slice of the browser test suite.
+        This note reads that page, then the repository behind it, and checks
+        each number against what is actually in the tree.
+        <b>Checked 17 Dec 2026.</b>
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Read for this note: the site; the Mercurial
+        repository's summary and log at hg.slitaz.org (342 revisions, tip
+        <code>85a7fbc</code> of 12 December 2026); the full source at the GitHub
+        mirror, cloned at <code>0cca51b</code>; the README, AUTHORS, CHANGELOG,
+        DECISIONS.md, TODO.md and manual in that tree;
+        <code>tools/loc.sh</code> run locally;
+        <code>tools/browser-bench.sh</code> and <code>tests/wpt</code> read; the
+        GitHub API for the mirror's counts; SliTaz's own site and forum; and the
+        Hacker News submissions. Not done: nothing was built,
+        <code>make check</code> and the WPT suite were not run, memory and speed
+        were not measured, the 64,548 lines were not read, nothing was installed
+        on SliTaz, the 84 MB Firefox ESR and 2.5 MB installed figures were not
+        checked, and no security audit of my own was made. Everything below is
+        as it stood on 17 December 2026.
+      </div>
+
+      <h2 id="what-it-is">
+        What it is, in plain words<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        A browser engine is the part that turns a web page into pixels. Soie is
+        a new one, in plain C99, with no toolkit inside it and no JavaScript in
+        its core. It is not a product you install instead of Firefox in the
+        usual sense: it is a library first, and the browser is an ordinary
+        consumer of that library. The pieces:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 16%">Piece</th>
+            <th>What it is</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Piece">libsoie</td>
+            <td data-label="What it is">
+              the engine: HTML parsed by the WHATWG algorithm, the CSS cascade,
+              blocks, inline text, tables, flexbox, grid, SVG and the 2D canvas,
+              painted with FreeType and HarfBuzz. Bytes in, a DOM, a box tree
+              and an RGBA buffer out.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Piece">extensions</td>
+            <td data-label="What it is">
+              loadable modules for what a browser needs beyond the engine:
+              cookies, content blocking, WebP, JavaScript through QuickJS, and
+              audio and video through FFmpeg, Media Source Extensions included.
+              The core knows nothing about any of them.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Piece">xsoie, wsoie</td>
+            <td data-label="What it is">
+              two small browsers, one for X11 and one for Wayland. The address
+              bar and the other bars are HTML pages that Soie draws itself.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Piece">SoieView</td>
+            <td data-label="What it is">
+              a GTK 3 widget, which is what Toile, the SliTaz desktop browser,
+              runs on. Toile also builds on WebKitGTK, so the engine is not
+              forced on anyone.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Piece">soie-render</td>
+            <td data-label="What it is">
+              a headless renderer: dumps the DOM, computed styles or the box
+              tree, or writes a PNG of the whole page. It is what the tests use.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Licence: BSD, two clauses, like most SliTaz tools. The current release
+        is 0.2.1 of 9 December 2026, and on SliTaz it installs with
+        <code>spk-add xsoie</code>, split across six packages so that a system
+        takes only what it needs (the engine, each browser, the GTK widget,
+        media, and the development files). The SliTaz release candidate of 4
+        December 2026 ships an xsoie flavour, and Toile runs on Soie by default
+        there.
+      </p>
+      <p>
+        The reason it exists is worth stating plainly, because it is the whole
+        argument. SliTaz still runs on 32-bit PCs. Between 2016 and 2025 every
+        big engine left those machines: Chrome ended 32-bit Linux in 2016,
+        Firefox 144 ended it in October 2025, and the last WebKitGTK SliTaz can
+        build is 2.4.11 from 2016. Rather than ship an unmaintained engine,
+        SliTaz wrote one it can build with the compilers it has. The page also
+        gives a second reason that has nothing to do with old hardware: a
+        browser that needs half a gigabyte takes that memory from everything
+        else, and today everything else includes the models people want to run
+        on their own machine.
+      </p>
+
+      <h2 id="who-makes-it">
+        Who makes it<button
+          class="permalink"
+          type="button"
+          data-section="who-makes-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Christophe Lincoln, known as pankso, who started SliTaz and has
+        maintained it since 2006. The site says he designed the engine, set the
+        constraints (plain C99, old compilers, i486), decided every architecture
+        question and wrote the decisions down, and that Claude wrote the code.
+      </p>
+      <p>
+        The repository's AUTHORS file is a little more precise, and it is worth
+        reading next to that sentence: Christophe Lincoln is named as creator,
+        architect and maintainer, and under "Assistants" it lists "Claude
+        (Anthropic), Opencode and Navette with local models", who "helped write
+        the code and the documentation, under the maintainer's direction and
+        review". So three assistants, not one, and they wrote the documentation
+        too. The site's one-sentence version is not false, but it is flatter
+        than the file.
+      </p>
+      <p>
+        Other people do appear in the history. The GitHub mirror counts 342
+        commits, 327 of them pankso's, and the rest from Otrona (5), madanadam
+        (4) and dmig (2). The changelog names them by what they fixed: Dmitriy
+        Geels for building xsoie only when its libraries are there and for
+        FFmpeg 5 to 9 support, Mehmet Akif for desktop translations, Nicolae for
+        the bug report that led to text fields editing properly in 0.1.8. This
+        is a one-person project with a handful of contributors around it, not a
+        community effort.
+      </p>
+      <p>
+        The repository itself is Mercurial at hg.slitaz.org, like the other
+        SliTaz tools, not on a forge. GitHub carries a read-only mirror that is
+        rebuilt from the Mercurial history with <code>git fast-import</code>,
+        and pull requests there are welcome:
+        <code>tools/pr-import.sh</code> applies one with
+        <code>hg import</code> for review and commits it with its author once
+        approved. The decisions log gives one more reason for avoiding a forge,
+        and I have not checked it: it says Codeberg's terms refuse code written
+        by language models, which Soie is.
+      </p>
+
+      <h2 id="the-week">
+        The week, and the seven weeks after it<button
+          class="permalink"
+          type="button"
+          data-section="the-week"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        "Soie was written in a week by one person and an AI" is the sentence on
+        the page, and for the first release it is true. The history starts on 22
+        October 2026 (106 commits, converted from git with
+        <code>hg convert</code>), and 0.1.0 is tagged six days later, on 28
+        October. What the page does not say is what happened next, and it is the
+        more interesting half:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 16%">Release</th>
+            <th style="width: 18%">Date</th>
+            <th>What moved, in the changelog's own terms</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Release">0.1.0</td>
+            <td data-label="Date">28 Oct 2026</td>
+            <td data-label="What moved">
+              the first public engine: HTML, CSS, blocks, inline text, tables,
+              flexbox, grid, SVG
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Release">0.1.1 to 0.1.4</td>
+            <td data-label="Date">29 Oct to 10 Nov</td>
+            <td data-label="What moved">
+              address-bar spoofing fixed, colormap X servers, HTTP Basic logins,
+              borders and shadows, a whole-engine review and standards pass; WPT
+              flexbox 44% to 66%
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Release">0.1.5 to 0.1.7</td>
+            <td data-label="Date">11 to 14 Nov</td>
+            <td data-label="What moved">
+              shadow DOM, WOFF2 and brotli, sticky and fixed positioning
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Release">0.1.8 to 0.1.11</td>
+            <td data-label="Date">16 to 30 Nov</td>
+            <td data-label="What moved">
+              text fields that edit, speed on a 2011 Atom netbook, translations,
+              iframes without scripts, element scrolling, localStorage on disk;
+              WPT grid 49% to 53%
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Release">0.1.12</td>
+            <td data-label="Date">5 Dec 2026</td>
+            <td data-label="What moved">
+              Content Security Policy, <code>:target</code>, speed work from an
+              audit, manuals in five languages
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Release">0.2.0 and 0.2.1</td>
+            <td data-label="Date">8 and 9 Dec 2026</td>
+            <td data-label="What moved">
+              the 2D canvas (about 4,800 lines: the log counts 59,749 lines
+              before it and 64,518 after), images that load for scripts, XML for
+              scripts, tables as a router's pages need them, then two layout
+              fixes the new SliTaz sites showed
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Fifteen releases in forty-three days, 342 revisions, and a last change
+        on 12 December. So the honest version of the sentence is: the first
+        version was written in a week, and what you download today is seven
+        weeks of near-daily work on top of it. The page does date its 0.1.0
+        entry in the timeline, so a careful reader can see this. But the "how it
+        was built" paragraph sits under the current release and reads as if it
+        describes the whole engine, and it does not.
+      </p>
+
+      <h2 id="the-numbers">
+        The four numbers, checked<button
+          class="permalink"
+          type="button"
+          data-section="the-numbers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Every one of these is checkable from the tree, which is not true of most
+        project pages. Here is what each one means once you check it.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%">What the page says</th>
+            <th>What I found</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What the page says">
+              "Under 65,000 lines of code, blank lines and comments left out:
+              <code>tools/loc.sh</code> counts them."
+            </td>
+            <td data-label="What I found">
+              Running that script at the tip prints 64,548. It counts the
+              <code>.c</code>, <code>.h</code> and <code>.js</code> files of the
+              engine, extensions, shell, browsers, GTK widget and tools, and
+              excludes generated files (<code>ua-css.c</code>,
+              <code>dom-js.c</code>, <code>xdg-*</code>,
+              <code>entities.inc</code>) and the libraries Soie links. So: true
+              by the project's own definition, and the definition is written
+              down in the script's header. For scale, all the
+              <code>.c</code> files alone are 67,548 lines before blank lines
+              and comments are taken out, and the JavaScript is another 8,830.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What the page says">
+              "0.9 MB to download Soie and its X11 browser, against 84 MB for
+              Firefox ESR."
+            </td>
+            <td data-label="What I found">
+              The log records the two packages at 923 KB at 0.2.0 and 923 KB is
+              0.9 MB, so the two agree. The 84 MB Firefox figure and the 2.5 MB
+              installed figure I could not check: SliTaz's package search page
+              answers through JavaScript and would not give me a table, and
+              nothing was installed.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What the page says">
+              "13× less memory than Firefox: 35 MB against 450 MB, on six
+              sites."
+            </td>
+            <td data-label="What I found">
+              The six per-page figures in the table below that sentence average
+              34.8 MB against 449.5 MB, so the headline is the table's own
+              arithmetic and not a separate claim. The method is on the page in
+              full and the script that produced it,
+              <code>tools/browser-bench.sh</code>, is in the tree: each browser
+              on its own Xvfb, a whole process tree sampled in
+              <code>/proc</code>, peak PSS, median of five runs, both browsers
+              taking turns, Firefox on a fresh profile with telemetry, studies,
+              updates, sync and the captive-portal check off. That is a more
+              careful method than most. It is still one machine, one afternoon
+              and six pages, it is the author's own measurement, and nobody has
+              reproduced it.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What the page says">
+              "66% of 100 flexbox reftests and 53% of 100 grid reftests pass."
+            </td>
+            <td data-label="What I found">
+              Literally what the tree does:
+              <code>tests/wpt/reftests.list</code> holds 100 flexbox tests
+              chosen from 656 eligible ones and 100 grid tests from 612, spread
+              evenly over the sorted list at a pinned WPT commit
+              (<code>dee08ed764d2</code>), rendered at 800×600 and compared
+              pixel by pixel with fuzzy ranges honoured the way the standard
+              runner reads them. The page is honest that this is a sample of
+              100. Two things it does not say: the two numbers have not moved
+              since 0.1.4 and 0.1.11 respectively, across five releases; and the
+              <code>tests/wpt/README</code> in the tree still prints 61% and 46%
+              as its "last result", dated 31 October, so a reader who goes to
+              the test directory finds different numbers from the ones on the
+              page.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The page is also careful about how it rounds, and says so where it
+        counts: the log keeps the whole progression, "under 50,000" became
+        "under 55,000", then 60,000, then 65,000 as the engine grew, and the
+        download line moved the same way from "700 KB" to "under 800 KB" to
+        "under 1 MB". A figure that is re-measured and re-worded at each release
+        is a different kind of claim from a number chosen once.
+      </p>
+
+      <h2 id="what-it-does">
+        What it actually does<button
+          class="permalink"
+          type="button"
+          data-section="what-it-does"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        More than the line count suggests, and the evidence for each claim is in
+        the tree rather than in a blog post:
+      </p>
+      <ul>
+        <li>
+          <b>HTML parsing.</b> Follows the WHATWG algorithm and passes the
+          html5lib tree-construction tests, with four documented exceptions in
+          <code>tests/html5lib-known</code>, all about
+          <code>&lt;selectedcontent&gt;</code> mirroring the selected option,
+          which is form state rather than parsing.
+        </li>
+        <li>
+          <b>CSS.</b> The parser, selectors, cascade and computed values pass
+          css-parsing-tests, including all of CSS Color 4. That is a published
+          suite, and the way to run it (<code>make check-css</code>) is in the
+          README.
+        </li>
+        <li>
+          <b>Layout.</b> Blocks, inline text shaped with HarfBuzz, tables,
+          flexbox, grid, SVG and, since 0.2.0, a 2D canvas: paths, gradients,
+          patterns, the 26 composite operations, shadows, text, image data, PNG
+          and JPEG export, and cross-origin tainting. Restyle and layout are
+          incremental, so a page that changes costs what changed.
+        </li>
+        <li>
+          <b>JavaScript.</b> QuickJS, with a DOM, <code>fetch</code>,
+          <code>XMLHttpRequest</code>, workers, shadow DOM, CSP 3, a script time
+          limit, and bytecode compiled at build time. The page says the
+          decisions log records every choice; the log does, over 4,000 lines.
+        </li>
+        <li>
+          <b>Security behaviour you can name.</b> Third-party cookies refused
+          both ways, so no SameSite bookkeeping; a cookie jar that refuses
+          control bytes; scripts' requests following CORS with a preflight; a
+          private-network guard; <code>file://</code> only for what the user
+          opens or what a local page loads; responses framed strictly before a
+          connection is reused; a block list by host name.
+        </li>
+        <li>
+          <b>Media.</b> Audio and video through FFmpeg, with Media Source
+          Extensions, which is enough for YouTube to play. The page's own
+          screenshots show it playing and then stopped by YouTube forty seconds
+          later, and says so.
+        </li>
+        <li>
+          <b>Tests.</b> 106 pages under <code>tests/js</code>, 49 under
+          <code>tests/paint</code>, 16 layout, 8 style, plus unit tests and the
+          html5lib, css-parsing and WPT runs. The README lists the commands and
+          the fact that the local corpus needs no network.
+        </li>
+      </ul>
+
+      <h2 id="what-it-cannot">
+        What it cannot do, and says it cannot<button
+          class="permalink"
+          type="button"
+          data-section="what-it-cannot"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The site keeps a "What Soie does not do yet" list on the front page,
+        above the download, and TODO.md keeps a much longer one. Between them:
+      </p>
+      <ul>
+        <li>
+          no WebGL (<code>getContext('webgl')</code> is null), no IndexedDB, no
+          WebSocket or EventSource;
+        </li>
+        <li>
+          no <code>:hover</code> or <code>:focus</code> styles at all, no
+          <code>@container</code> queries, no multi-column layout, no right to
+          left text or <code>writing-mode</code>, no animated GIFs;
+        </li>
+        <li>
+          no HSTS, and an https page may be redirected to http; HTTP logins are
+          Basic only;
+        </li>
+        <li>
+          no JavaScript inside iframes, and iframes are capped at 16 a page and
+          three deep;
+        </li>
+        <li>
+          no tabs in xsoie or wsoie (Toile has them); form controls are partial,
+          with no multi-select list, no sliding range, no colour or date picker;
+        </li>
+        <li>
+          CSS animations and transitions only partly run: the TODO names a box
+          animated from <code>opacity: 0</code> that stays invisible;
+        </li>
+        <li>
+          Google and YouTube may stop answering after a while, because their bot
+          checks do not trust a JavaScript engine that is not SpiderMonkey or
+          V8. The page puts this first in the list, which is the right order.
+        </li>
+      </ul>
+      <p>
+        A list like this on a project's own front page is rarer than it should
+        be, and it is the single most useful thing there for anyone deciding
+        whether to try it.
+      </p>
+
+      <h2 id="the-log">
+        The engineering log, and what the audits found<button
+          class="permalink"
+          type="button"
+          data-section="the-log"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The part of this project I would point someone at first is not the
+        engine. It is <code>doc/DECISIONS.md</code>, about 4,000 lines described
+        in its own header as "choices a fresh session could not guess from the
+        code", newest at the end of each section, with a rule that a reversed
+        decision is edited in place with the reason rather than left standing.
+        That file is what makes a code base written this way reviewable by a
+        stranger, and it is the difference between "an AI wrote a browser" and
+        "an AI wrote a browser under a constraint list someone can audit".
+      </p>
+      <p>
+        It also records three security passes and a speed audit, and the passes
+        found real things. From the outside audit by Grok in October 2026: a
+        page could read local files through its own resources, and after the fix
+        still navigate itself to <code>file://</code>, which the second pass
+        caught. From the ASan and mutation-fuzzer pass: 2,000 nested divs ran
+        the stack out, 80,000 nested elements took minutes to free,
+        <code>putImageData()</code> converted numbers before taking the buffer's
+        address and a page-supplied <code>valueOf</code> could free it,
+        <code>getImageData()</code> through a context whose element a page had
+        swapped returned heap memory, and <code>history.pushState()</code> took
+        any URL, so a page could put <code>about:settings</code> in the address
+        bar. From the third pass, 4,900 generated pages of hostile CSS: a memory
+        error in <code>paint_borders()</code>, loops that never ended on absurd
+        coordinates, and <code>flex: -1</code> taken as a grow factor. From a
+        review of the shell and network code: a body labelled gzip that was
+        neither gzip nor deflate pinned a fetch thread at 100 per cent, and a
+        JSON response that echoed <code>&lt;script&gt;</code> ran it in the
+        site's origin.
+      </p>
+      <p>
+        None of that is reassuring in the way a marketing page would want. It is
+        reassuring in a better way: an engine that has had three hostile passes
+        and wrote down what each one found is an engine whose author knows what
+        is in it. The page's claim that the code was "reviewed before release by
+        AI models other than the one that wrote the code" matches what the log
+        records, and the log is specific about which defects came from where.
+      </p>
+      <p>
+        What is missing is the evidence itself. <code>GROK-AUDIT.md</code> is
+        cited in the log and is not in the repository. The site survey of 8
+        December, the 55 canvas pages compared against Firefox and the fuzzer
+        are all named with paths under <code>notes/</code>, and TODO.md says
+        plainly that they are not in the tree. So the audits can be read about,
+        not read.
+      </p>
+
+      <h2 id="where-it-drifts">
+        Where the page and the repository disagree<button
+          class="permalink"
+          type="button"
+          data-section="where-it-drifts"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        None of these is a lie, and all of them are the sort of gap a project
+        this young accumulates. They are worth listing because the page is
+        otherwise unusually straight, so the places it is not are informative.
+      </p>
+      <ol>
+        <li>
+          <b>"Claude wrote the code"</b> against AUTHORS naming three
+          assistants, one of which is a set of local models, and saying they
+          wrote the documentation as well.
+        </li>
+        <li>
+          <b>"A second one by Claude Fable 5.1".</b> That model name appears
+          only on the site's front page. The log describes the same audit as
+          "another model" and never names it, so the specific version is not
+          corroborated anywhere in the tree.
+        </li>
+        <li>
+          <b>"Written in a week"</b> against fifteen releases over seven weeks
+          and the 4,800 lines of canvas added in 0.2.0.
+        </li>
+        <li>
+          <b>The WPT numbers</b>: 66% and 53% on the page, 61% and 46% in the
+          test directory's README, dated 31 October.
+        </li>
+        <li>
+          <b>The manual</b> says "This manual describes Soie 0.1.11" while the
+          release is 0.2.1, so it is two releases behind on the page and on
+          doc.slitaz.org. 0.1.12 announced manuals in five languages, and the
+          tree has six files; whether the translations are current is not
+          something I checked.
+        </li>
+        <li>
+          <b>The audit and survey evidence</b> is referenced and absent, as
+          above.
+        </li>
+        <li>
+          <b>The bug link</b> goes to maille.slitaz.org/tags/soie, and on 17
+          December that tag said "No thread yet." The real reports are in the
+          general forum instead, for example a thread of 7 December about a
+          modem-router login page rendering wrongly, solved by pankso in the
+          thread.
+        </li>
+        <li>
+          <b>Two of the three comparison screenshots</b> are labelled Soie
+          0.1.2, which is honest labelling, and TODO.md says they should be
+          retaken with the current version.
+        </li>
+      </ol>
+
+      <h2 id="who-uses-it">
+        Who is using it<button
+          class="permalink"
+          type="button"
+          data-section="who-uses-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Inside SliTaz it is real: it is the engine under Toile, the browser the
+        distribution ships, and the release candidate of 4 December has a
+        flavour built around xsoie. Outside SliTaz it is close to invisible. The
+        GitHub mirror, created on 30 October, had 4 stars, 2 forks, no open
+        issues and four contributors on 17 December. The submission to Hacker
+        News around 5 December got 11 points and one comment, which was
+        enthusiasm rather than use; a second submission on 17 December had one
+        point and no comments. The forum's soie tag is empty.
+      </p>
+      <p>
+        That is not a criticism of the engine. A browser engine that appears,
+        ships inside a twenty-year-old distribution and renders the modern web
+        well enough to be the default there is already an unusual thing. But if
+        you are weighing whether to depend on it, the honest reading of those
+        numbers is that you would be one of the first people outside SliTaz to
+        do so, and the bug reports would be yours to write.
+      </p>
+
+      <h2 id="what-to-take">
+        What to take from it<button
+          class="permalink"
+          type="button"
+          data-section="what-to-take"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Four things worth copying, whichever side of the AI question you are on,
+        and one thing to be careful about. These are my reading, not the
+        project's claims.
+      </p>
+      <ul>
+        <li>
+          <b>The decision log as a first-class artifact.</b> Not a changelog,
+          which says what changed, but a record of why, with the reversed
+          decisions edited rather than left to rot. It is the thing that lets
+          someone who did not write the code argue with it.
+        </li>
+        <li>
+          <b>Naming the assistants.</b> AUTHORS says who wrote what, names the
+          models, and states the review relationship in one sentence. It costs
+          nothing and it makes every other claim on the page easier to trust.
+        </li>
+        <li>
+          <b>The limits list on the front page.</b> Six specific failures, in
+          the reader's terms, above the download.
+        </li>
+        <li>
+          <b>Numbers that are re-measured at each release</b>, with the rounding
+          recorded and the measuring script in the tree. The 13× memory figure
+          is still the author's own, but you can see exactly how it was got.
+        </li>
+      </ul>
+      <p>
+        The thing to be careful about is what a sample can be made to say. 66%
+        of a hundred flexbox tests is a real measurement and a fair one, and it
+        is also not "66% of flexbox works", because the hundred were chosen by
+        an even spread rather than by what real pages use. The project knows
+        this and says "a fixed subset". Anyone quoting the number without that
+        sentence is quoting something the project did not claim. The same goes
+        for a week: the interesting number is not how fast the first version
+        appeared, it is the fifteen releases and three security passes that came
+        after.
+      </p>
+
+      <h2 id="not-checked">
+        What this note did not check<button
+          class="permalink"
+          type="button"
+          data-section="not-checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>Whether it builds and passes its tests.</b> Nothing was compiled.
+          Every "passes" above is the project's own report or a suite named in
+          the tree, not a run of mine.
+        </li>
+        <li>
+          <b>Speed and memory.</b> Not measured. The 13× figure is the author's,
+          on one machine, on six pages.
+        </li>
+        <li>
+          <b>The code itself.</b> I read the log, the changelog, the tests and
+          the build files, not 64,548 lines of C. Nothing here is a code review
+          and nothing here is a security audit.
+        </li>
+        <li>
+          <b>Installation.</b> No SliTaz system was booted, so
+          <code>spk-add xsoie</code>, the 2.5 MB installed size and the
+          comparison with the 84 MB Firefox package are untested here.
+        </li>
+        <li>
+          <b>The historical claims.</b> The timeline of Chrome, WebKitGTK,
+          Firefox and the WebKit compiler requirement is cited on the page with
+          links to the announcements; I did not open each one.
+        </li>
+        <li>
+          <b>The translations</b> in six languages, and the manuals' accuracy
+          against 0.2.1.
+        </li>
+        <li>
+          <b>How it renders anything.</b> No page was loaded in it. The
+          screenshot comparisons are the project's, and two of them are from
+          0.1.2.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>All read on 17 December 2026.</p>
+      <ul>
+        <li>
+          <a href="https://soie.slitaz.org/">soie.slitaz.org</a>, the page
+          itself, for the four headline numbers, the benchmark table, the
+          timeline, the "what it does not do yet" list and the comparison
+          screenshots.
+        </li>
+        <li>
+          <a href="https://hg.slitaz.org/soie/"
+            >The Mercurial repository at hg.slitaz.org/soie</a
+          >, its summary and log, for the 342 revisions, the tip changeset
+          <code>85a7fbc</code> of 12 December 2026 and the release tags.
+        </li>
+        <li>
+          <a href="https://github.com/SliTazOS/soie">The GitHub mirror</a>,
+          cloned at <code>0cca51b</code>, for README.md, AUTHORS,
+          <code>doc/CHANGELOG.md</code>, <code>doc/DECISIONS.md</code>,
+          <code>doc/TODO.md</code>, <code>doc/soie.en.html</code>,
+          <code>tools/loc.sh</code> (run: 64,548),
+          <code>tools/browser-bench.sh</code>, <code>tests/wpt/README</code>,
+          <code>tests/wpt/reftests.list</code>,
+          <code>tests/wpt/run.sh</code> and <code>tests/html5lib-known</code>.
+        </li>
+        <li>
+          <a href="https://api.github.com/repos/SliTazOS/soie"
+            >The GitHub API for that mirror</a
+          >, for stars, forks, issues and contributors, and its
+          <a href="https://api.github.com/repos/SliTazOS/soie/contributors"
+            >contributors endpoint</a
+          >.
+        </li>
+        <li>
+          <a href="https://soie.slitaz.org/releases.atom">The releases feed</a>,
+          for the release dates and the changelog text.
+        </li>
+        <li>
+          <a href="https://doc.slitaz.org/manuals/soie/soie.en.html"
+            >The Soie manual</a
+          >, for what xsoie does and for the "describes Soie 0.1.11" line.
+        </li>
+        <li>
+          <a href="https://www.slitaz.org/en/">slitaz.org</a>, for the
+          distribution's own dates and for the xsoie flavour, and
+          <a href="https://lab.slitaz.org/toile/">the Toile page</a> for the
+          browser built on the engine.
+        </li>
+        <li>
+          <a href="https://maille.slitaz.org/tags/soie">The forum's soie tag</a
+          >, empty on 17 December, and
+          <a href="https://maille.slitaz.org/thread/28">thread 28</a> of 7
+          December, a router login page rendering wrongly.
+        </li>
+        <li>
+          <a href="https://news.ycombinator.com/item?id=50767072"
+            >The Hacker News submission</a
+          >
+          of about 5 December, 11 points and one comment.
+        </li>
+        <li>
+          <a href="https://maille.slitaz.org/thread/25"
+            >The SliTaz 5.1-RC1 announcement</a
+          >
+          of 4 December 2026, for the release candidate that ships the browser.
+        </li>
+      </ul>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>

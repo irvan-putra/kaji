@@ -20,6 +20,17 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Soie: a browser engine, checked against its own numbers](https://vanipy.com/kaji/soie/) -
+  SliTaz's new web engine, written in plain C99: what it is, who wrote it (Christophe Lincoln with
+  Claude, Opencode and local models), and each of the four numbers its page leans on, checked against
+  the repository. The 64,548 lines are real, the 13× memory figure is the author's own measurement
+  with the script in the tree, and the 66% and 53% are a fixed sample of 100 tests each. The week is
+  true of the first release; the current one is fifteen releases and seven weeks later. Also set out:
+  what the decision log records of three security passes and what they found, where the page and the
+  tree disagree (a model name that appears nowhere else, a test README five releases stale, a manual
+  two releases behind, audit evidence referenced but not in the tree, a bug tag with no threads), and
+  how little use it has outside SliTaz. [Source note](docs/soie.md).
+
 - [Five design resources from a list, checked one by one](https://vanipy.com/kaji/design-resource-list/) -
   a forwarded list of five design links, each checked against its own site on 17 December 2026: whether it
   is live, who runs it, what it costs to use properly, and what is wrong with it. All five are live. Three
