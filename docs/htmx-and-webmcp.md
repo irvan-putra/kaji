@@ -1,14 +1,20 @@
-# Readable, not purchasable: what htmx and WebMCP give agents
+# Readable, not purchasable: what an agent needs to buy
 
 Markdown copy of <https://vanipy.com/kaji/htmx-and-webmcp/> . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
 
 Kaji / Research · 17 Dec 2026
 
-A page built with htmx is real HTML: links with URLs, forms with actions and named fields, and no script needed to read any of it. The question is whether that is enough for an agent to do something that matters, like buying, and whether a site that only one browser can talk to still counts. It is enough to find, fill and submit, and it is not enough to know that submitting is spending money. WebMCP adds the part that says so, and every purchase flow shipping on it today still stops at a person. For an agent buying at scale, the part that actually removes the person from the queue is not a browser API at all: it is a payment mandate, enforced by the card network before the money moves. The worry about one vendor is real, but the split is not Google against everyone: WebKit opposes it, Mozilla moved to positive on 16 December and is helping design it, and the work is being re-chartered into a W3C group chaired from outside both browser vendors. **Checked 17 Dec 2026.**
+This is one argument in six parts, run in a single sitting on the evening of 17 December 2026, starting from a question about htmx and WebMCP and ending somewhere else: at the balance sheet. Agents now read pages, so what a page is worth depends on what is in its markup rather than which engine renders it. Real HTML gets an agent to the form, and stops at the meaning. WebMCP adds the meaning, and is one vendor's experiment that another vendor formally opposes. The part that actually decides whether an agent can buy is not in the browser at all: it is a payment mandate, enforced by a network that has a licence to hold the money. Every open alternative in the last part is measured by that same test, which is why the honest answer to "how do we conquer internet and commerce" is a liquidity problem wearing a protocol's clothes. **Checked 17 Dec 2026.**
 
-**Proven vs not.** Read for this note: htmx's documentation and Carson Gross's essay on hypermedia APIs against data APIs; the WebMCP Community Group draft, both the rendered report and the spec source in the repository; the group's own implementation-status file; Chrome's WebMCP overview, its API-updates log and its declarative API page; the blink-dev Intent to Extend Experiment thread of 11 December 2026; the Chrome Platform Status entry; the Mozilla and WebKit standards-position threads and the W3C TAG design review; the draft Agentic Web Working Group charter; the three commerce pages this note leans on, Stripe, Shopify and BigCommerce, plus Commerce.com's press release and Cloudflare's write-up; and, for the payment layer, Mastercard's agentic-tokenisation page, its services arm's note on issuer risk and its July 2026 Signals report, Visa's Intelligent Commerce concepts and workflows pages, the Verifiable Intent and AP2 specifications, the FIDO Alliance's write-up of the two contributions, EMVCo's page on decoupled authentication, Venable's 16 December piece, AP2's site and specification, the FIDO Alliance's announcement of its agentic workstreams, EPI's membership release, the European Central Bank's page on the Instant Payments Regulation and Regulation (EU) 2024/886, the European Parliament's 15 December release on the payment services package, miaPOS's AIPS documentation, GNU Taler's own pages and its protocol draft, Apple's own job posting and Axios's report on it. Not done: no browser with WebMCP was opened, no tool was registered, no checkout was started, no site's tools were listed, and no payment was attempted. Every version number below is read from a page that prints it, not measured here.
+**Proven vs not.** Read for this note: htmx's documentation and Carson Gross's essay on hypermedia APIs against data APIs; the WebMCP Community Group draft, both the rendered report and the spec source in the repository; the group's own implementation-status file; Chrome's WebMCP overview, its API-updates log and its declarative API page; the blink-dev Intent to Extend Experiment thread of 11 December 2026; the Chrome Platform Status entry; the Mozilla and WebKit standards-position threads and the W3C TAG design review; the draft Agentic Web Working Group charter; the Chrome DevTools Protocol's Accessibility domain, for the tree an agent can read instead of the pixels; the three commerce pages this note leans on, Stripe, Shopify and BigCommerce, plus Commerce.com's press release and Cloudflare's write-up; and, for the payment layer, Mastercard's agentic-tokenisation page, its services arm's note on issuer risk and its July 2026 Signals report, Visa's Intelligent Commerce concepts and workflows pages, the Verifiable Intent and AP2 specifications, the FIDO Alliance's announcement of its agentic workstreams, EPI's membership release, the European Central Bank's page on the Instant Payments Regulation and Regulation (EU) 2024/886, the European Parliament's 15 December release on the payment services package, miaPOS's AIPS documentation, GNU Taler's own pages and its protocol draft, Open Payments' documentation, the Interledger Foundation's availability report and its August 2026 strategic-shift post, Apple's own job posting and Axios's report on it. Not done: no browser with WebMCP was opened, no tool was registered, no checkout was started, no site's tools were listed, and no payment was attempted. Every version number below is read from a page that prints it, not measured here.
 
-## The three questions
+## Who is browsing
+
+The question is no longer whether a page renders. It is whether anything other than a person can read it. An agent's repertoire is narrow, and Chrome's own documentation names it: actuation is "the act of an agent simulating manual mouse clicks and text input". That is the whole of what a browser agent can do to a page, and it explains which pages break. A menu that opens on hover has no click to receive. A drag has no equivalent in a click and a keystroke. Content that a script builds only after a pointer event does not exist in the document for anything that reads the document. A person sees a working page; an agent sees the same page with holes in it.
+
+The other route is to skip the pixels. The DevTools protocol's `Accessibility` domain returns the page as a tree of nodes with roles, names and states, which is the tree a screen reader walks, and it is what a page-reading agent should use instead of a screenshot. That is also WebKit's argument further down, that an agent acting for a person is assistive technology: the interface that works for an agent is the one that already works for someone who cannot use a mouse.
+
+So the line is not Chrome against Safari. It is pages whose meaning is in the markup against pages whose meaning is in the interaction. The first survives every engine, every crawler and every agent, and needs nobody's permission. The second needs one engine's cooperation at best, and nothing at worst. Which leaves three questions, and they have three different answers, which is why they are worth separating before the detail below.
 
 The question came in three pieces, and they have three different answers, which is why they are worth separating before any of the detail below.
 
@@ -20,22 +26,15 @@ The question came in three pieces, and they have three different answers, which 
 
 There is a fourth question underneath the third one, which is the one that matters once an agent is buying regularly rather than once: how do you take the person out of the queue without giving the agent the account. That is a payment question, not a browser one, and it has its own section further down.
 
-## What htmx actually buys an agent
+## What htmx buys, and where it stops
+
+Two halves of the same answer: what the markup gives away for free, and the exact place where it runs out.
 
 htmx describes itself as "a library that allows you to access modern browser features directly from HTML, rather than using javascript", and it starts from the anchor tag: a link already tells a browser to issue a GET and load the response. htmx generalises that. Any element can issue a request, any event can trigger one, any HTTP verb can be used, and any element can be the target of the update. On the server side you respond with HTML rather than JSON.
 
 For an agent, the useful part is not the library. It is what the library leaves in place. A page written this way still has an `href` on every link, an `action` and `method` on every form, a `name` on every field, and a URL for every state the application can be in. The `hx-` attributes add a second path on top of that; they do not replace the first. So the page is legible to anything that can read HTML, a crawler, a screen reader, a text browser, or an agent with no browser-specific API at all.
 
-| What the page gives an agent          | Why it survives                                                                                                  |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| A URL for each thing that can be done | The link is in the markup, so no script has to run to discover it, and the same URL can be requested by anything |
-| The fields a form expects, by name    | They are `input` and `select` elements with `name` attributes, not objects in a bundle                           |
-| The state after an action, as a page  | The server answers with HTML, so the result is the next page rather than a JSON body the agent has to re-render  |
-| One interface for people and machines | There is no separate agent path to drift out of date, because the agent path is the page                         |
-
 That is a real gain, and it is the cheap half. It also costs almost nothing to keep: the markup is what a form already was.
-
-## Where the HTML stops
 
 Agents can fill and submit forms today. What they cannot get from the markup is meaning, and the gap is not small: in HTML, "add to cart" and "pay 1,079 dollars" are both a form with a submit button.
 
@@ -49,7 +48,9 @@ Agents can fill and submit forms today. What they cannot get from the markup is 
 
 None of this is htmx's fault, and no amount of HTML fixes it either. That is exactly the argument WebKit makes further down: the gap is in the page's own semantics, and the fix belongs in the layers everyone shares. The people who wrote WebMCP looked at the same gap and reached for a separate declaration instead, which is what the next section is.
 
-## What WebMCP adds
+## What WebMCP adds, and why to be wary
+
+If the page cannot say what its actions mean, something has to. WebMCP is the current attempt, and the rest of this part is why it should be treated as an enhancement rather than a platform.
 
 The draft's abstract is one sentence: "The WebMCP API enables web applications to provide JavaScript-based tools to AI agents." A tool is a name, a natural-language description, an input schema and an output schema, both JSON Schema, and an `execute` callback. The draft restricts the name to 1 to 128 characters of ASCII letters, digits, underscore, hyphen and full stop. Pages register tools on `document.modelContext`, and an agent discovers them with `getTools()` and runs them with `executeTool()`.
 
@@ -59,24 +60,11 @@ Tools carry annotations, and the draft calls them hints, which is the honest wor
 
 Both APIs are gated by a `tools` permissions policy, which defaults to the page's own origin and turns off inside a cross-origin iframe unless the frame is given `allow="tools"`. And the draft defines tools and nothing else: there are no resources and no prompts, so despite the name it is not the Model Context Protocol, a point WebKit makes at length and the spec's own acknowledgements do not contradict.
 
-The cost of adopting it early is the shape of the API, which has moved with every Chrome release since it appeared. This is Chrome's own update log, one row per change, and it is the clearest evidence for why anything built on it needs a feature test rather than an assumption:
+The cost of adopting it early is the shape of the API, which has moved with almost every Chrome release since it appeared: twelve changes between Chrome 147 and 160, including two renames of the object you call, a method that started returning a Promise, and an unregister call replaced by an `AbortSignal`. Chrome's own update log has one row per change, and it is the clearest argument for a feature test rather than an assumption.
 
-| Chrome | What changed                                                                                                                                                                            |
-| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 147    | `provideContext()` and `clearContext()` removed                                                                                                                                         |
-| 148    | `unregisterTool()` replaced by an `AbortSignal` in `registerTool()`                                                                                                                     |
-| 149    | `untrustedContentHint` added to the annotations                                                                                                                                         |
-| 150    | `navigator.modelContext` deprecated in favour of `document.modelContext`                                                                                                                |
-| 151    | `registerTool()` starts returning a Promise                                                                                                                                             |
-| 152    | `navigator.modelContext` removed                                                                                                                                                        |
-| 153    | `execute` receives an `AbortSignal` as its second argument                                                                                                                              |
-| 154    | `consequentialHint` added                                                                                                                                                               |
-| 155    | `executeTool()` accepts an object instead of a JSON string                                                                                                                              |
-| 156    | `ontoolactivated` and `ontoolcancel` move to `document.modelContext`; a `debugging` annotation is added                                                                                 |
-| 159    | `outputSchema` supported in `registerTool()`                                                                                                                                            |
-| 160    | `getTools()` returns `Tool` objects instead of dictionaries, and `waitForToolsUntil()` arrives, with a 10 second cutoff in Chrome so a promise that never settles cannot block an agent |
+## Buying: a mandate, not a browser API
 
-## The purchase case
+This is the part that decides the question. Declared tools make a checkout legible; they do not make it payable at scale. What does that is a mandate, and the mandate lives at the network, not in the page.
 
 Three payment and commerce companies have shipped WebMCP tools, and reading their own pages is the fastest way to see where the line sits. All three stop before the irreversible step, and none of them relies on the agent inferring anything from a button.
 
@@ -93,8 +81,6 @@ Three payment and commerce companies have shipped WebMCP tools, and reading thei
 | BigCommerce | searches the catalog, compares, builds the cart and gets a checkout link                                                             | the shopper opens the link and completes checkout on the store                                                      |
 
 Read together, the three say something narrower than the marketing around agentic commerce suggests. Declared tools make the meaning explicit and the steps reliable, and they still leave the last press to a person. That is a design choice each of them made, not a rule the draft enforces: nothing in the spec requires a confirmation, and the hint only asks for one.
-
-## Buying without a human queue
 
 The case that matters is not a person asking an agent to buy one thing. It is an agent given a budget to keep a business supplied, where reviewing every order is the tedium you were trying to remove. For that, "the agent presses the button and a person confirms" is not a solution, because the person is the queue. The question becomes which limits can be enforced without anyone present.
 
@@ -125,7 +111,9 @@ And the appetite is behind the technology. Mastercard's own July 2026 Signals re
 
 So the vendor split in the payment layer is not the same as the one in the browser layer. In the browser, one vendor ships while another objects and nothing is standard. In payments, both networks are building, and both need the mandate to work. That is also the part of this note that survives WebMCP disappearing: a mandate and a server-side endpoint never needed a browser in the first place.
 
-## Outside the card networks: what is actually open
+## The open alternatives, and their real state
+
+Which leaves the obvious objection: both card networks are American and proprietary, so what exists that is neither. Each of the three answers below is given with its real state rather than its promise, and the state is the point.
 
 Both of those networks are American and proprietary, so the fair follow-up is what exists that is neither. The short answer is unsatisfying: there is no GNU of payments. What exists is an open protocol whose working group the two networks chair, and a European rail with an authentication rule written for a person.
 
@@ -149,8 +137,6 @@ On stablecoins, one fact and no advice: AP2's own samples include a human-not-pr
 
 So what do you actually get if you refuse to bet on one vendor? A mandate format you can adopt without either network's permission, and a rail in Europe that is universal by regulation. What you do not get is a protocol that either network's competitors wrote. The honest version of "open" here is a consortium the incumbents chair, plus a European instant-payment rail whose authentication rule still assumes fingers.
 
-## Taler, and the tension it exposes
-
 If the question is whether there is a free-software payment system that owes nothing to either network, the answer is yes, and it is GNU Taler. It is digital cash in an existing currency, with no blockchain, no mining and no consensus: a payer withdraws coins from an exchange, pays a merchant, and the merchant deposits them, and the exchange cannot link the withdrawal to the deposit. The mechanism is blind signatures, which the protocol draft spells out (an RSA blind signature, with a Clause-Schnorr variant described as experimental). The project states the trade in one line on its own features page: "Customers can stay anonymous, but merchants can not hide their income through payments with GNU Taler". Its full name is Taxable Anonymous Libre Electronic Reserves, and the "taxable" half is not decoration: the merchant is identified, the payer is not, and the system is explicitly not a store of value.
 
 Where it actually runs, from its own operator list: the GNU Project and a demo exchange globally; Taler Operations AG in Switzerland, issuing eCHF; and Verein Soziale Ökonomie in Basel with the regional Netzbon. Taler Operations' own legal notice says it is not supervised by FINMA and that customer assets sit in a segregated bank account without deposit insurance, and today its wallet needs a Swiss IBAN and a +41 mobile number. The first shop to take eCHF, in the project's own announcement, was a coworking space in Biel. Germany is the next attempt and not yet a deployment: Taler Operations AG is being founded in Bochum and its next step is an application to BaFin for an authorisation as an electronic money institution, after GLS Bank, which had been lined up to operate it, withdrew in January 2026 for reasons it describes as internal regulatory challenges and an unrelated reprioritisation. Hungary is in preparation rather than in production: the v1.3 and v1.4 release notes both say the release is about getting ready for a deployment by Magnet bank. There is no euro-area deployment today.
@@ -165,40 +151,36 @@ So the privacy systems and the delegation systems are pulling in opposite direct
 
 Which is the fair verdict on Taler for this question: it is not the answer, because it has no place to put a mandate, and it is not dismissible, because it solves a real problem that Mastercard and Visa do not. A payment that works without registration, without a data trail for anyone to sell, and without a card number to steal is worth having. It is just a different product from delegated spending.
 
-## Who is driving it, and who is not
+The last step out is the one that sounds most like the fediverse: a payment is structured messages, so why can communities not move value the way ActivityPub and Delta Chat federate. The premise is right and the protocol exists. Open Payments, from the Interledger Foundation, uses a wallet address as the identifier; the client reads the recipient's account details, gets a quote from the sender's provider with the amount and its cost, collects the sender's explicit consent through an interactive grant, and creates an outgoing payment against that grant. The two providers settle between themselves and the app never holds the funds. The authorization protocol is GNAP, the API documentation is Apache 2.0, and Rafiki is the reference implementation.
 
-The worry that this is Google's standard is worth taking seriously, and the record is more mixed than either side's summary. Start with the document itself. The copy I read is a Draft Community Group Report dated 16 December 2026, and its status section says plainly that it "is not a W3C Standard nor is it on the W3C Standards Track". The four editors are Brandon Walderman and Samuel Dallstream of Microsoft, and Khushal Sagar and Dominic Farolino of Google. Two companies write it, and one of them ships it.
+The market is the part worth reading carefully, from the foundation's own availability report on the day this note was written: one active financial service provider, GateHub in the EU, holding EUR and USD, with no peers listed; zero per cent of services interoperable; six providers in development; and a discontinued list longer than the live one, with Coil in March 2023, Fynbos in 2024, Chimoney in May 2026, Interledger Wallet in August 2026, and Stronghold and Uphold before them. The foundation itself wrote on 19 August 2026 that it would stop building or operating consumer-facing financial products and wind down the wallet and the cards, keeping the protocol and the grants. The W3C Interledger Payments Community Group, the standards home for the work, closed on 2 June 2026; the protocol it standardised, Interledger v4, is stable and the technology continues without it.
 
-The venue is changing, though, and that is the part most summaries miss. A draft charter for a W3C Agentic Web Working Group names the deliverable "Site Capabilities for Agents", says "the initial input for this deliverable is the WebMCP specification", records its draft state as "WebMCP, adopted from the Web Machine Learning Community Group", and puts expected completion at Q1 2028. Its chairs are Heather Flanagan of Spherical Cow Consulting, Liad Yosef of Ora and Yoav Weiss of Shopify. The charter is still a draft with a placeholder start date, so this is a plan rather than a fact, but it is a plan that moves the work out of a group staffed by the two implementers.
+**Federation in payments dies on liquidity, not on protocol.** A payment is a message; settling one is a balance sheet. Some node has to hold the float and carry the liability when a transfer fails, and a node that holds other people's money is regulated, which is exactly what the report shows: the one live provider is a licensed European one, and the six behind it are community banks and wallets still in development. ActivityPub federates because a post costs nothing to hold. A balance does, and the cost is a licence, capital and a reconciliation team.
 
-The Technical Architecture Group reviewed it early, as an incubation review, and closed it with "proceed with caution" and a "missing: multi-stakeholder support" label. Chromium's intent to extend the experiment says the full TAG review will be requested before shipping, which is the review that has not happened yet.
+One more thing the federated case makes obvious, and it applies to every layer above: no payment protocol prevents embezzlement by somebody who is authorised to spend. What a mandate does is bound a compromised or mistaken agent, and leave a record that can be checked after the fact. The control that stops a person with signing rights from emptying the account is accounting, not protocol: separation of duties, reconciliation, and a limit the spender cannot raise. Which is why the supplies case above ends in an accounting design that happens to use a signed mandate, rather than in a protocol that makes the accounting unnecessary.
 
-| Who                  | Position                                                                                                                                                                                                 | Implementation                                                                     |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Chrome               | origin trial, extended twice; the intent says the plan is to ship on the new API "before 166"                                                                                                            | live in Chrome 149, trial listed as 149 to 166, stage "Prepare to ship"            |
-| Edge                 | follows Chrome's platform support                                                                                                                                                                        | origin trial in Edge 150                                                           |
-| Mozilla              | positive, moved from neutral on 16 December: "It's a nice primitive that works well, even if we find the natural language annotations unsuitable for agents due to the increased prompt injection risks" | none listed, and no timeline in the group's own status file                        |
-| WebKit               | oppose, with the review labels duplication, internationalization, privacy, security, venue, use cases, portability and API design                                                                        | none                                                                               |
-| Opera                | supported                                                                                                                                                                                                | in Opera AI, Opera GX and Opera Air, and in Neon Chat                              |
-| Brave                | supported                                                                                                                                                                                                | in Leo AI from 1.102.2, expected on 5 January 2027                                 |
-| ChatGPT Desktop      | supported                                                                                                                                                                                                | listed as supported in the group's status file                                     |
-| Meta Ray-Ban Display | coming                                                                                                                                                                                                   | off by default, enabled per device in Developer Mode or for wearers in the rollout |
+## How to conquer
 
-WebKit's objection is not a shrug. Its review argues that an agent acting for a person is assistive technology, that a site should not be told an agent is driving, that the same richer semantics should reach screen readers instead of a separate layer, and that the Web Machine Learning group is the wrong room for a question about HTML and ARIA. Its proposed path is to set the proposal aside, stand up a group for agent-assisted user agents, define the problem before the solution, and hold a W3C workshop around TPAC. Mozilla's own reviewer put the caveat in a sentence worth keeping: the primitive is fine, the natural-language annotations are the part that worries them.
+The question underneath all of it was put plainly: payment is basically structured messages, so why can virtual communities not transfer value the way ActivityPub and Delta Chat federate. The premise is right, and the protocols in the last part show it. What stops it is not the messages.
 
-One small trap for anyone checking this later: Chrome Platform Status still prints "Firefox: No signal" and "WebKit: No signal" under Consensus and Standardization, and it was already out of date on the day I read it. Mozilla's position page had said positive for a day by then. A status page is not a position, and neither one is an implementation.
+**Four things an open payment system needs, and none of them is a protocol.**
 
-## If only Chromium ever ships it
+- **A first node with real money in it.** Somebody has to hold the float and carry the liability, which means a licence, capital and a reconciliation team. That is why the one live Open Payments provider is a licensed European one, why GNU Taler's euro launch is waiting on a BaFin authorisation, and why its Swiss operation has to print on its own front page that it is not supervised by FINMA and its customers' money is not deposit-insured.
+- **A liability and dispute model a merchant will accept.** Who eats the loss when the agent is wrong, the merchant ships the wrong thing, or the buyer denies it. AP2's receipts exist because a dispute needs evidence, and the card networks answer this question with decades of chargeback rules that a new rail would have to rebuild from nothing.
+- **A reason for a merchant to accept it before it has users, and for a user to join before it has merchants.** The card networks skip the cold start because they are already installed at both ends. Every open system here is on the wrong side of that loop, and no amount of protocol design moves it.
+- **Interop with the rails people already have.** A payment that only works inside one community is a loyalty scheme. That is why EPI's first move was to join the group where the specifications are written rather than to publish its own, and why AP2 works on cards before it works on bank transfers.
 
-Take the pessimistic case: Chromium ships, WebKit never does, Mozilla's position stays positive without an implementation, and the standard never leaves draft. What did you actually pay for building on it?
+**Adoption follows liquidity, and no open payment protocol has crossed that gap yet.** Nobody switches to a rail that cannot pay their supplier, and a rail cannot pay a supplier until the supplier's bank holds a balance in it. Taler has the cleanest protocol on this page and two deployments, one of them a regional currency. Interledger has the closest thing to the federated idea, and one active provider with no peers. The networks nobody calls open have thousands of banks on both sides of every transaction, which is the asset, and it is not a technical one.
 
-- **Inert tools.** In Safari and Firefox the tools registered on `document.modelContext` do nothing. The page loads, the tools are dead code, and the agent there is back to reading the HTML. So you keep the fallback you would have written anyway, which means the work is duplicated, and Chromium's own intent names that as an ergonomics risk: site authors may need "to duplicate functionality that currently exists to drive the user interface".
-- **The churn.** Twelve API changes between Chrome 147 and 160, two of them renames of the object you call. Every one of them is a chance for a tool that used to work to stop working.
-- **Someone else's schedule.** The trial ran 149 to 156 and was extended to 162, then to 166, with shipping promised on a new API surface that did not exist a year ago. Nothing in that is unreasonable, and none of it is yours to control.
+**What would have to be true.** One regulated node per currency area, holding real float and publishing its dispute record, so a merchant can see what happens when something goes wrong before it signs up. A mandate format that node enforces at authorisation, which means the open layer borrowing the networks' best idea rather than rejecting it. A merchant integration that costs a script tag, which Cloudflare's edge bridge has already shown is possible. And a first merchant whose reason is not idealism: cheaper acceptance, instant settlement, or a customer it cannot reach any other way.
 
-Now take the other case: WebMCP never arrives at all. What is left is markup on your forms that no browser reads, and a script behind a feature test that never passes. If you put it last, that case costs you almost nothing, because the three layers underneath are the site you already had.
+**The order of operations, for anyone who wants to try.** Start as a closed loop with a real balance sheet, which is what a regional currency like the Netzbon is. Publish the mandates and the receipts so that an auditor, not a fan, can check the books. Only then federate, because federation is the step that needs the other side to have liquidity too. Doing it in the other order is how a protocol gets a paper and a discontinued list.
 
-## What to build if you do not want to bet on one vendor
+Both layers end in the same shape. What is open and works is the substrate: HTML, the mandate format, the protocol. What is hard is the thing with a balance sheet. That is where the conquering happens, it is the part no specification can do for you, and it is why the last question in this note is not a technical one.
+
+If you are building the site, the order is the one below. If you are building the agent, treat the annotations as the site's claim, confirm the consequential ones yourself, and put the limit in the credential rather than the prompt.
+
+## What to build, in order
 
 Four layers, in the order that survives the most. The first three need no browser's permission, and the fourth is the one that only Chrome, Edge, Opera, Brave and ChatGPT Desktop can see today.
 
@@ -208,22 +190,6 @@ Four layers, in the order that survives the most. The first three need no browse
 - **WebMCP, behind a feature test.** Chrome's own compatibility pattern is one line, and it is the difference between a progressive enhancement and a bet: `const modelContext = document.modelContext || navigator.modelContext;` Register only when that is not undefined, mark anything that spends money with the consequential hint, and leave the last press to the person.
 
 What is vendor-neutral is the first three layers. What is WebMCP is the fourth, and the fourth is the only one that could disappear without taking the site with it.
-
-## Where the two camps actually disagree
-
-It is tempting to read the split as vendors protecting their products. The reviews are more specific than that, and the disagreement is worth stating in its own terms because it decides what you build.
-
-WebKit's position is that the page's semantics are the problem and the platform's shared layers are the place to fix them, so that the fix reaches screen readers and keyboard users at the same time. Google and Microsoft's position is that inference from a human interface is slow and unreliable, that most of a site's real behaviour lives in its own JavaScript rather than its markup, and that a declared tool is a thin wrapper over what the site already does. Both sides accept that HTML is the substrate, and both want the person to confirm the step that cannot be undone.
-
-So the honest answer to "htmx or WebMCP" is that they answer different questions. htmx answers "can anything read and operate this page", and both camps want that. WebMCP answers "does the page say what its actions mean", and that is the thing under dispute. A site that has the first and not the second is readable and not purchasable, which is the whole of this note in one line.
-
-## What I would do
-
-- **If you are shipping a site this quarter:** layers one to three. Real HTML, structured data, an API or a server-side MCP endpoint. Skip WebMCP. Nothing about it is required to be read or bought from.
-- **If your users are already in Chrome and you want the agents in it to find you:** add the fourth layer behind the feature test, put the consequential hint on anything that spends money, and keep the last press with the person. That is what Stripe, Shopify and BigCommerce each did.
-- **If you are building the agent rather than the site:** treat the annotations as the site's claim, not as a fact about the action. Confirm the consequential ones yourself, and treat the text inside a tool's response as data, which is what Shopify tells its own agents to do.
-- **If the agent is spending on a budget:** do not put the limit in the prompt. Put it in the credential, which is a mandate with a ceiling, a category, an expiry and a named set of merchants, and let the routine purchases inside it run without a person while the exceptions come back one at a time. That is the layer that works today, and it is the only one on this page that removes the queue rather than moving it.
-- **If you are watching the standard:** the thing to watch is the Agentic Web Working Group charter, not the Chrome version. If that group is chartered with WebMCP as its input and Mozilla and Shopify participating, the multi-stakeholder gap the TAG flagged starts to close. If it stalls, the proposal stays one vendor's feature with a W3C logo on the draft.
 
 ## Sources
 
@@ -250,4 +216,6 @@ So the honest answer to "htmx or WebMCP" is that they answer different questions
 - European Parliament, [New EU payment rules for better protection against fraud and hidden fees](https://www.europarl.europa.eu/news/en/press-room/20261210IPR49330/new-eu-payment-rules-for-better-protection-against-fraud-and-hidden-fees) (15 December 2026).
 - miaPOS, [the AIPS protocol](https://miapos.eu/en/docs/rails/aips/) and [agentic paypoint](https://miapos.eu/en/docs/paypoints/agentic/) documentation, read as a vendor's description of its own product.
 - GNU Taler, [home](https://www.taler.net/en/), [features](https://www.taler.net/en/features.html), [the announcement of Taler Operations AG in Bochum](https://www.taler.net/en/news/2026-13.html) and [the first merchant accepting eCHF](https://www.taler.net/en/news/2025-04.html); [Taler Operations AG](https://www.taler-ops.ch/en/index.html) and its legal notice; [eNetzBon](https://www.netzbon.ch/e-netzbon/); [GLS Bank's statement](https://www.gls.de/taler/) on stepping back; [the exchange API documentation](https://docs.taler.net/core/api-exchange.html); [The GNU Taler Protocol](https://lsd.gnunet.org/lsd0009/) (individual Internet-Draft, 18 June 2026); and the project mailing list message of July 2026 on post-quantum readiness.
+- Open Payments, [the payment flow](https://openpayments.dev/concepts/op-flow/), [the API reference](https://openpayments.dev/apis/) and [Rafiki](https://rafiki.dev/overview/concepts/open-payments/); the Interledger Foundation's [market availability report](https://interledger.github.io/reports/availability) and [A Strategic Shift for Interledger Foundation](https://interledger.org/blog/strategic-shift-interledger-foundation/) (19 August 2026); and the W3C notice that the [Interledger Payments Community Group](https://www.w3.org/community/interledger/) closed on 2 June 2026.
+- Chrome DevTools Protocol, [the Accessibility domain](https://chromedevtools.github.io/devtools-protocol/tot/Accessibility/).
 - Apple, [Agentic Experience Strategist](https://jobs.apple.com/en-us/details/200675557/agentic-experience-strategist) (published 3 August 2026), and Axios, [Apple explores selling its products through AI chatbots](https://www.axios.com/2026/12/01/apple-retail-products-agentic-commerce) (1 December 2026).

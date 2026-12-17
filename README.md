@@ -20,33 +20,22 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
-- [Readable, not purchasable: what htmx and WebMCP give agents](https://vanipy.com/kaji/htmx-and-webmcp/) -
-  does a page built as real HTML give an agent enough to buy something, and does a
-  site only one browser can talk to still count. htmx's half is settled: a link with
-  a URL, a form with an action and named fields, readable by anything. What HTML
-  cannot say is which form is the checkout or that pressing it spends money, and that
-  is what WebMCP adds, through tools with a description and a JSON Schema on
-  `document.modelContext`, plus annotations for read-only, untrusted content and
-  consequential actions. Every purchase flow shipping on it, Stripe, Shopify and
-  BigCommerce through Cloudflare, still stops at a person. Also set out: who is
-  actually driving the standard (Microsoft and Google write it, Mozilla moved to
-  positive on 16 December, WebKit opposes it, the W3C TAG said proceed with caution,
-  and a draft Agentic Web Working Group chaired from Shopify, Ora and an independent
-  consultant would take WebMCP in as its first input), the twelve API changes between
-  Chrome 147 and 160, what a site loses if only Chromium ever ships it, the four
-  layers to build instead, and the layer that removes a person from the queue at all:
-  payment mandates, where Mastercard scopes the token, Visa gates the credential, AP2
-  and Verifiable Intent sign what the person authorised, and the 3-D Secure challenge
-  is the part that still has no good answer for an agent; and what is open outside
-  both American card networks, which is AP2, a non-proprietary protocol whose payments
-  working group at the FIDO Alliance Mastercard and Visa chair, EPI and Wero joining
-  that group on 9 December, the EU's instant payments rail and the payment services
-  package Parliament approved on 15 December; and GNU Taler, the free-software digital
-  cash he asked about, set out honestly in both directions, two Swiss deployments and a
-  German licence application after GLS Bank stepped back, and the tension that makes it
-  the wrong tool for this job: a system whose payer cannot be identified has nowhere to
-  put a mandate, so privacy and delegated spending pull opposite ways and nobody ships
-  both. [Source note](docs/htmx-and-webmcp.md).
+- [Readable, not purchasable: what an agent needs to buy](https://vanipy.com/kaji/htmx-and-webmcp/) -
+  one argument in six parts, from a question about htmx and WebMCP to the balance sheet.
+  Who is browsing (an agent's whole repertoire is clicks and typing, so hover menus, drags and
+  script-only content are holes in the page, and the line is markup versus interaction rather
+  than Chrome versus Safari); what htmx buys and where it stops; what WebMCP adds and why to be
+  wary of it (Microsoft and Google write it, Mozilla moved to positive on 16 December, WebKit
+  opposes it on eight grounds, and a draft W3C group chaired from Shopify, Ora and an
+  independent consultant would take it in); buying, where the mandate rather than the browser
+  API decides, with Mastercard scoping the token and Visa gating the credential, and the 3-D
+  Secure challenge still the part with no good answer for an agent; the open alternatives with
+  their real state, AP2 under FIDO's Mastercard and Visa-chaired payments group, EPI and Wero,
+  GNU Taler with two Swiss deployments and no euro one, and Open Payments with one live provider
+  and no peers; and how to conquer, which comes down to a first node with real money in it, a
+  dispute model, the cold start, and interop, because adoption follows liquidity and no open
+  payment protocol has crossed that gap yet. [Source note](docs/htmx-and-webmcp.md).
+
 - [Blind and deaf: giving a text-only model eyes and ears](https://vanipy.com/kaji/sight-and-hearing/) -
   what actually has to sit between a text-only model and the world before it can answer a question
   about a screen or a recording: a screenshot into a hosted vision model, a small vision model on the
