@@ -20,6 +20,16 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Blind and deaf: giving a text-only model eyes and ears](https://vanipy.com/kaji/sight-and-hearing/) -
+  what actually has to sit between a text-only model and the world before it can answer a question
+  about a screen or a recording: a screenshot into a hosted vision model, a small vision model on the
+  phone, the accessibility tree instead of the pixels, or plain OCR, then speech to text, sound-event
+  classification and text to speech. Each route is set out with what it costs, where it breaks and
+  whether it runs on a phone, and the two routes that look free because Android provides them turn out
+  to be a device list that a Galaxy A24 is not on. Token costs come from Claude's and Gemini's own
+  vision pages, model sizes from the GGUF repositories, and nothing here was run.
+  [Source note](docs/sight-and-hearing.md).
+
 - [Nordstjernen: a browser built by agents](https://vanipy.com/kaji/nordstjernen/) -
   an independent browser in C, started on 15 June 2026 and at 1.0.57 in December, built by Andreas Røsdal with
   three outside contributors and, in the project's own words, "largely by AI coding agents, Claude and Codex".
