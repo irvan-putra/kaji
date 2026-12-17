@@ -20,6 +20,33 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Readable, not purchasable: what htmx and WebMCP give agents](https://vanipy.com/kaji/htmx-and-webmcp/) -
+  does a page built as real HTML give an agent enough to buy something, and does a
+  site only one browser can talk to still count. htmx's half is settled: a link with
+  a URL, a form with an action and named fields, readable by anything. What HTML
+  cannot say is which form is the checkout or that pressing it spends money, and that
+  is what WebMCP adds, through tools with a description and a JSON Schema on
+  `document.modelContext`, plus annotations for read-only, untrusted content and
+  consequential actions. Every purchase flow shipping on it, Stripe, Shopify and
+  BigCommerce through Cloudflare, still stops at a person. Also set out: who is
+  actually driving the standard (Microsoft and Google write it, Mozilla moved to
+  positive on 16 December, WebKit opposes it, the W3C TAG said proceed with caution,
+  and a draft Agentic Web Working Group chaired from Shopify, Ora and an independent
+  consultant would take WebMCP in as its first input), the twelve API changes between
+  Chrome 147 and 160, what a site loses if only Chromium ever ships it, the four
+  layers to build instead, and the layer that removes a person from the queue at all:
+  payment mandates, where Mastercard scopes the token, Visa gates the credential, AP2
+  and Verifiable Intent sign what the person authorised, and the 3-D Secure challenge
+  is the part that still has no good answer for an agent; and what is open outside
+  both American card networks, which is AP2, a non-proprietary protocol whose payments
+  working group at the FIDO Alliance Mastercard and Visa chair, EPI and Wero joining
+  that group on 9 December, the EU's instant payments rail and the payment services
+  package Parliament approved on 15 December; and GNU Taler, the free-software digital
+  cash he asked about, set out honestly in both directions, two Swiss deployments and a
+  German licence application after GLS Bank stepped back, and the tension that makes it
+  the wrong tool for this job: a system whose payer cannot be identified has nowhere to
+  put a mandate, so privacy and delegated spending pull opposite ways and nobody ships
+  both. [Source note](docs/htmx-and-webmcp.md).
 - [Blind and deaf: giving a text-only model eyes and ears](https://vanipy.com/kaji/sight-and-hearing/) -
   what actually has to sit between a text-only model and the world before it can answer a question
   about a screen or a recording: a screenshot into a hosted vision model, a small vision model on the
