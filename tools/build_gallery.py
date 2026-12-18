@@ -247,7 +247,6 @@ def home():
     )
     ex = [
         ("Cash and time: synthetic break-even charts", "economics-synthetic/"),
-        ("Tumbuh's first page (draft)", "tumbuh/"),
     ]
     ex = [(t, u, created("examples/" + u)) for t, u in ex]
     ex.sort(key=lambda x: _created_key(x[2]), reverse=True)
