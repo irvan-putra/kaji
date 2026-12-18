@@ -238,6 +238,12 @@ def source_notes_section():
     instead of being copied.
     """
     d = json.loads((root / "gallery" / "source-notes.json").read_text())
+    bendang = (
+        '<p class="lead">Notes about bendang are on that project\'s own site: '
+        '<a href="https://vanipy.com/bendang/">vanipy.com/bendang/</a>.</p>'
+    )
+    if not d["docs"]:
+        return bendang
     items = ""
     for n in d["docs"]:
         summary = ""
@@ -253,8 +259,7 @@ def source_notes_section():
         + '<ul class="index">'
         + items
         + "</ul>"
-        + '<p class="lead">Notes about bendang are on that project\'s own site: '
-        '<a href="https://vanipy.com/bendang/">vanipy.com/bendang/</a>.</p>'
+        + bendang
     )
 
 
