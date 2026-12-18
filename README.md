@@ -20,6 +20,27 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [The slow query: a 2020 profiling guide, checked against the docs](https://vanipy.com/kaji/sql-query-profiling/) -
+  a February 2020 Medium article on profiling SQL queries, taken apart against the PostgreSQL 19
+  manual and the MySQL 8.4 one. What survives: `EXPLAIN` does not run the query and
+  `EXPLAIN ANALYZE` does, with the `BEGIN`/`ROLLBACK` wrapper for statements that write; a plain
+  `CREATE INDEX` can be built and rolled back inside a transaction; indexes trade write speed for
+  read speed. What does not: "Seq Scan is usually bad" (the manual gives the one-page table and the
+  large result set as cases where it wins, and names three table access methods, not two); index
+  scans "usually better" without the bitmap scan that exists for the middle ground; and the
+  article's explanation of index-only scans, which is the load-bearing one, since `Heap Fetches` is
+  about the visibility map and `VACUUM`, not about a wide `varchar` column forcing table reads. The
+  article's diagnosis that the table had no usable index on `agent_id` is also wrong on the docs'
+  own rule: a multicolumn B-tree index is usable through any leading subset of its columns, so the
+  single-column index bought a smaller index, not permission to use one. The advice that is riskier
+  than it reads: building the test index inside a transaction on production locks out writes for
+  the whole build, and `CREATE INDEX CONCURRENTLY` cannot be rolled back that way, so the rollback
+  undoes the index and not the outage. Also what 2020 could not know: `pg_stat_statements` ordered
+  by `total_exec_time` as the first move, `auto_explain` and its timing warning,
+  `log_min_duration_statement`, `BUFFERS` on by default with `ANALYZE`, and PostgreSQL 18's skip
+  scan and asynchronous I/O plus 19's `REPACK`. The article's own numbers (10 seconds to one, 83967
+  heap fetches) are reported as its report, not reproduced. [Source note](docs/sql-query-profiling.md).
+
 - [A key that is an identity: Google's API key binding rule](https://vanipy.com/kaji/service-account-api-keys/) -
   what the organization policy constraint `iam.managed.disableServiceAccountApiKeyCreation` actually
   stops, and why the console shows it Active on an account where nobody set it: the Google-managed
