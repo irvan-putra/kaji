@@ -241,7 +241,7 @@ def source_notes_section():
         summary = ""
         if n.get("summary"):
             summary = f'<p class="summary">{e(n["summary"])}</p>'
-        href = f'https://github.com/irvan-putra/kaji/blob/main/{e(n["path"])}'
+        href = f"https://github.com/irvan-putra/kaji/blob/main/{e(n['path'])}"
         items += f'<li><a href="{href}">{e(n["title"])}</a>{summary}</li>'
 
     return (
