@@ -20,6 +20,20 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Frozen trust: the eMudhra CA keys, and which devices escaped](https://vanipy.com/kaji/emudhra-trust-stores/) -
+  eight intermediate certificate authorities whose P-384 private keys were 47 zero bytes and one
+  small number, recovered from the public certificates in under a second, and what that did to
+  everything that is not an updated browser. Who was exposed by client and device class, with the
+  forged `api.stripe.com` certificate that curl, Python and Node all accepted; the three chain
+  paths and the three dates a frozen device trusts them until (2028, 2039, 2040, read from the
+  certificates themselves); why a microcontroller that carries one root for its own cloud never
+  saw the chain at all, checked in Zephyr's `http_get` sample; the ESP-IDF full bundle as the
+  exception, with the bundle's own header dates showing when `emSign ECC Root CA - G3` arrived and
+  when it left, and the release branches that never had it; the pinning trade-off table a device
+  team can act on; Cloudflare's point that verification sits below the SDK; and why narrow trust
+  plus a tested update path is the only combination that holds, with frozen firmware as the
+  failure mode. [Source note](docs/emudhra-trust-stores.md).
+
 - [Readable, not purchasable: what an agent needs to buy](https://vanipy.com/kaji/htmx-and-webmcp/) -
   one argument in six parts, from a question about htmx and WebMCP to the balance sheet.
   Who is browsing (an agent's whole repertoire is clicks and typing, so hover menus, drags and
