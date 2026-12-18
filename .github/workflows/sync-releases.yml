@@ -42,6 +42,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: tools/build_gallery.py refuses a shallow clone,
+          # because every page's date comes from the commit that added it.
+          # This workflow kept the default depth of 1 after that guard landed
+          # on 16 Dec, so a sync would have aborted at the build step even if
+          # someone had run it.
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
