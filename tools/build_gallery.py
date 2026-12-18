@@ -227,6 +227,31 @@ def notes():
     return "".join(_li(t, u, iso) for t, u, iso in out)
 
 
+def source_notes_section():
+    """Notes that have no published page: Markdown files, and notes on another site.
+
+    They are listed separately from the dated page list on purpose. They are not
+    pages, so they have no commit date to sort by and no URL here; each links to
+    its file in the repository, and the bendang notes point at that site's index
+    instead of being copied.
+    """
+    d = json.loads((root / "gallery" / "source-notes.json").read_text())
+    items = "".join(
+        f'<li><a href="https://github.com/irvan-putra/kaji/blob/main/{e(n["path"])}">{e(n["title"])}</a></li>'
+        for n in d["docs"]
+    )
+    return (
+        h2p("Source notes with no published page", "source-notes")
+        + '<p class="lead">Markdown notes kept in this repository that never became a page. '
+        "They are not published at vanipy.com/kaji/; each link opens the file on GitHub.</p>"
+        + '<ul class="index">'
+        + items
+        + "</ul>"
+        + '<p class="lead">Notes about bendang are on that project\'s own site: '
+        '<a href="https://vanipy.com/bendang/">vanipy.com/bendang/</a>.</p>'
+    )
+
+
 def home():
     hero = '<figure class="hero"><a href="assets/kaji-hero-room.png"><img src="assets/kaji-hero-room.jpg" width="1536" height="1024" alt="AI-generated illustration of a cozy Jakarta home workspace: a desk with a laptop and a Raspberry Pi server, a Baymax plush on a beanbag, alarm clocks, bookshelves and posters"></a><figcaption>AI-generated image (not a photo): an empty room filled in with what an AI assistant knows about Irvan. Tap for the full-size file.</figcaption></figure>'
     body = (
@@ -245,6 +270,7 @@ def home():
         + notes()
         + "</ul>"
     )
+    body += source_notes_section()
     return page(
         "kaji",
         "Research notes, apps and examples from building personal software. Every note and page is indexed below.",
