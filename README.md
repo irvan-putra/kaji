@@ -20,6 +20,18 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [A key that is an identity: Google's API key binding rule](https://vanipy.com/kaji/service-account-api-keys/) -
+  what the organization policy constraint `iam.managed.disableServiceAccountApiKeyCreation` actually
+  stops, and why the console shows it Active on an account where nobody set it: the Google-managed
+  default, separate from the security baseline bundle. An API key bound to a service account
+  authenticates as that service account and does not expire, so the constraint blocks creating one
+  unless the key's API targets sit inside the policy's allowlist, which by default is the Gemini API
+  alone. Also set out: the four reasons Google gives for keeping it on, the fact that an authorization
+  key accepts only an IP restriction, what switching it off at an organization would open for every
+  project underneath, the two shapes of an individual account and which one cannot change the policy
+  at all, and what to do instead for a Gemini key, Vertex AI from a laptop or from CI, and a bound key
+  for anything else. [Source note](docs/service-account-api-keys.md).
+
 - [Frozen trust: the eMudhra CA keys, and which devices escaped](https://vanipy.com/kaji/emudhra-trust-stores/) -
   eight intermediate certificate authorities whose P-384 private keys were 47 zero bytes and one
   small number, recovered from the public certificates in under a second, and what that did to
