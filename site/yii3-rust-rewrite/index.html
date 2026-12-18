@@ -1,0 +1,2145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Why Yii3 stays in PHP, and what that argument leaves out</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+      }
+      code {
+        font-size: 0.9em;
+      }
+      pre {
+        overflow-x: auto;
+        padding: 18px;
+        border-radius: 12px;
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
+      .card {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin: 18px 0;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      figure {
+        margin: 24px 0;
+      }
+      figure svg {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      figcaption {
+        font-size: 14px;
+        color: #597269;
+        margin-top: 8px;
+      }
+      .tag {
+        color: #156c60;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .figure-scroll {
+        overflow-x: auto;
+      }
+      .figure-scroll svg {
+        min-width: 680px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Explainer · 18 Dec 2026</nav>
+      <p class="tag">EXPLAINER · CHECKED 18 DEC 2026 · AI-WRITTEN</p>
+      <h1>Why Yii3 stays in PHP, and what that argument leaves out</h1>
+      <p>
+        Irvan sent this link on 18 Dec 2026 with "Kaji this":
+        <a
+          href="https://www.yiiframework.com/news/864/we-are-not-rewriting-yii3-in-rust"
+          >We are not rewriting Yii3 in Rust</a
+        >, published on Yii's news site the same day. It is a short post with a
+        clear decision and unusually careful numbers, and it is worth reading
+        for the arithmetic alone. It is also answering a narrower question than
+        it seems to, which is why this note spends more space on what it leaves
+        out than on what it says.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> The post is right that Yii3 should stay in PHP,
+        and its reasoning about where response time goes is sound. But the
+        number doing the work, an 11.2× gain, is not a Rust number. It is the
+        gain from keeping PHP in memory between requests, and in the same
+        benchmark two PHP-only runtimes finish ahead of the Rust server. The
+        post never puts its own server in that table. What it also does not
+        answer: what the rewrite would cost, the failure modes that worker mode
+        adds, tail latency, memory safety, and the fact that its strongest
+        argument, about AI agents, is an experiment nobody has run.
+      </div>
+
+      <h2 id="what-the-post-argues">
+        What the post actually argues<button
+          class="permalink"
+          type="button"
+          data-section="what-the-post-argues"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The post makes six claims in order, then a conclusion. Stated in its own
+        terms:
+      </p>
+      <ol>
+        <li>
+          <b>A faster language barely touches a slow request.</b> A shop takes
+          200 ms to answer "Place order": 20 ms of PHP, 180 ms of database and
+          payment service. Making the code 10 times faster leaves 182 ms, a
+          saving of 18 ms. Removing one duplicated 40 ms query saves more than
+          twice as much.
+        </li>
+        <li>
+          <b>The same PHP code can run 11 times faster without leaving PHP.</b>
+          On Rapira, a PHP application server written in Rust, the same Yii3 app
+          served 9,138 requests per second in classic mode and 102,703 in worker
+          mode on a route with no database. On a route reading orders from
+          PostgreSQL, 4,713 against 12,569.
+        </li>
+        <li>
+          <b>Use Rust or C for the one task that eats the CPU.</b> YiiPress, a
+          static site builder on Yii3, highlights code with
+          <code>syntect</code>, a Rust library, through a PHP extension, and
+          ships PHP and the extensions in one executable.
+        </li>
+        <li>
+          <b>Keep the business rules in PHP.</b> A free-shipping rule becomes
+          three named conditions, and a customer's contract can override the
+          minimum with
+          <code>$customer?->contract?->shippingMinimum ?? 5000</code>. Go needs
+          nested nil checks; Rust needs <code>Option</code> to tell "no minimum"
+          from "no contract".
+        </li>
+        <li>
+          <b>Ask what happens when nobody reads the code.</b> An agent told to
+          stop counting gift cards toward free shipping edits
+          <code>subtotal()</code>, the shipping test passes, and the loyalty
+          points quietly drop because they use the same function. The promise
+          that gift cards earn points existed only in an email to customers.
+        </li>
+        <li>
+          <b>So run a benchmark nobody has run.</b> Give the same agent the same
+          change in PHP, Go and Rust, with the shop's full policy including that
+          email, and independent tests for both rules. Count correct changes,
+          cost, tokens, build and test time.
+        </li>
+      </ol>
+      <p>
+        The conclusion follows from claim 1 rather than from claim 2: for a
+        customer, speed is the time to a confirmation; for the shop, speed is
+        also how fast it can change a shipping rule without breaking the loyalty
+        program. Yii3 stays in PHP. Rust already helps run it.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Where the 200 ms goes</th>
+            <th>Today</th>
+            <th>After a 10× faster code layer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Step">PHP code</td>
+            <td data-label="Today">20 ms</td>
+            <td data-label="After a 10× faster code layer">2 ms</td>
+          </tr>
+          <tr>
+            <td data-label="Step">Database and payment service</td>
+            <td data-label="Today">180 ms</td>
+            <td data-label="After a 10× faster code layer">180 ms</td>
+          </tr>
+          <tr>
+            <td data-label="Step">Total</td>
+            <td data-label="Today">200 ms</td>
+            <td data-label="After a 10× faster code layer">182 ms</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The arithmetic checks out, and the shape of it is the most useful thing
+        on the page: the language only matters in proportion to the share of
+        time your own code spends on the CPU. The post's own benchmark shows the
+        same shape from the other side, 11.2× without a database and 2.7× with
+        one.
+      </p>
+
+      <h2 id="who-makes-it">
+        Who makes the argument, and what stands behind the numbers<button
+          class="permalink"
+          type="button"
+          data-section="who-makes-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The post carries no byline. It speaks in the team's voice ("The Yii team
+        tested a Yii3 application on Rapira", "The Yii team works on both"), and
+        Yii's own
+        <a href="https://www.yiiframework.com/team">team page</a> lists
+        Alexander Makarov as project lead since March 2010, alongside volunteer
+        maintainers. Treat it as an official project position rather than one
+        person's blog post, with the usual caveat that official positions are
+        written by whoever does the work.
+      </p>
+      <p>
+        The benchmark it cites is real and public:
+        <a href="https://github.com/Yii3-Benchmarks/app-api"
+          >Yii3-Benchmarks/app-api</a
+        >, created 14 April 2026, BSD-3-Clause, with
+        <a href="https://yii3-benchmarks.github.io/app-api/"
+          >a published report</a
+        >
+        generated 13 October 2026. Its only listed contributor is
+        <code>samdark</code>, which is Makarov's handle. So "the Yii team
+        tested" means the project lead's own lab, on his own machine, and the
+        post's numbers are his. That does not make them wrong. It does mean the
+        post is not citing a third party, and the suite's own run notes should
+        travel with the numbers.
+      </p>
+      <div class="card">
+        <p><b>What the benchmark suite says about itself</b></p>
+        <ul>
+          <li>
+            It is "intended for comparing runtime behavior, not for declaring a
+            universally fastest server", and results depend on the host, Docker
+            version, CPU scheduling and load settings.
+          </li>
+          <li>
+            "Unrelated development containers were running on the benchmark
+            host" during the 5 October 2026 run.
+          </li>
+          <li>
+            Later runtimes were measured in separate sessions, not as a
+            simultaneous controlled A/B test.
+          </li>
+          <li>
+            "All six Rapira scenarios recorded socket-read errors", and those
+            errors reduce the successful requests per second in the report. The
+            post states this too, which is more honest than most benchmark
+            write-ups.
+          </li>
+        </ul>
+      </div>
+      <p>
+        The Rust server in the middle of the argument is also real, and young.
+        <a href="https://rapira.rs/">Rapira</a> is "a PHP application server
+        written in Rust" from the RoadRunner maintainers. Its
+        <a href="https://github.com/rapira-rs/rapira">repository</a> was created
+        on 12 June 2026, its latest release is v0.11.0 from 7 December 2026,
+        eleven days before the post, and it is MIT licensed with 148 stars when
+        this was checked. It embeds the PHP interpreter through PHP's embed SAPI
+        and serves HTTP and gRPC in classic, worker and dispatcher modes.
+      </p>
+      <p>
+        The extension example is real too.
+        <a href="https://github.com/yiipress/highlighter"
+          >yiipress/highlighter</a
+        >
+        is a native PHP extension, written in Rust, that wraps
+        <code>syntect</code> for server-side syntax highlighting, BSD-3-Clause,
+        created 2 May 2026. YiiPress itself is
+        <a href="https://github.com/yiipress/engine"
+          >a Yii3 static site engine</a
+        >
+        that ships as a static binary including its extensions.
+      </p>
+      <p>
+        Two pieces of history the post leans on also hold up. The 2013 April
+        Fools' joke exists:
+        <a
+          href="https://www.yiiframework.com/news/68/yii2-migrates-from-php-to-ruby-april-1st"
+          >Yii2 migrates from PHP to Ruby</a
+        >, 1 April 2013, marked "This is a April Fool news". And the team has
+        paid a rewrite bill itself: Yii2 was "a complete rewrite of Yii", and
+        Yii3 is
+        <a
+          href="https://yiisoft.github.io/docs/guide/intro/upgrade-from-v1.html"
+          >the second full rewrite</a
+        >, in development from 2019 and
+        <a href="https://www.yiiframework.com/news/777/yii3-is-released"
+          >released on 31 December 2025</a
+        >
+        after years of work. Nobody on that team needs a lecture about what a
+        rewrite costs, which makes the missing cost estimate more interesting,
+        not less.
+      </p>
+      <p>
+        One claim in the post could not be checked: that "for years, people
+        suggested rewriting Yii in Go". No link is given and nothing in the
+        public record turned up in this check. It is background, not load
+        bearing.
+      </p>
+
+      <h2 id="the-number">
+        The number that carries the argument is not about Rust<button
+          class="permalink"
+          type="button"
+          data-section="the-number"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The post compares two modes of the same server: Rapira classic, which
+        starts the application for every request, and Rapira worker, which
+        starts it once and keeps it. Both run the same PHP, on the same Rust
+        server. The post says so plainly: "Both modes ran PHP. The difference
+        came from how they ran it."
+      </p>
+      <p>
+        What the post does not show is the rest of that benchmark. The suite
+        runs sixteen runtimes, including four that contain no Rust at all:
+        Workerman, ReactPHP and Amp, which are PHP code, and Swoole, a C++
+        extension for PHP. Here is the no-database route, the one where the post
+        gets its 11.2×.
+      </p>
+      <figure>
+        <div class="figure-scroll">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1000 542"
+            width="1000"
+            height="542"
+            role="img"
+          >
+            <rect width="1000" height="542" fill="#fffdf8" />
+            <text
+              x="210"
+              y="35"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Workerman
+            </text>
+            <rect
+              x="220"
+              y="22"
+              width="700.0"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="928.0"
+              y="35"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              124,311
+            </text>
+            <text
+              x="210"
+              y="65"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Swoole
+            </text>
+            <rect
+              x="220"
+              y="52"
+              width="654.3"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="882.3"
+              y="65"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              116,192
+            </text>
+            <text
+              x="210"
+              y="95"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Rapira dispatcher
+            </text>
+            <rect
+              x="220"
+              y="82"
+              width="627.9"
+              height="18"
+              rx="3"
+              fill="#156c60"
+            />
+            <text
+              x="855.9"
+              y="95"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              111,499
+            </text>
+            <text
+              x="210"
+              y="125"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Rapira worker
+            </text>
+            <rect
+              x="220"
+              y="112"
+              width="578.3"
+              height="18"
+              rx="3"
+              fill="#156c60"
+            />
+            <text
+              x="806.3"
+              y="125"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              102,703
+            </text>
+            <text
+              x="210"
+              y="155"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              ReactPHP
+            </text>
+            <rect
+              x="220"
+              y="142"
+              width="475.5"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="703.5"
+              y="155"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              84,441
+            </text>
+            <text
+              x="210"
+              y="185"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              OxPHP worker
+            </text>
+            <rect
+              x="220"
+              y="172"
+              width="449.3"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="677.3"
+              y="185"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              79,785
+            </text>
+            <text
+              x="210"
+              y="215"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              FrankenPHP worker
+            </text>
+            <rect
+              x="220"
+              y="202"
+              width="375.2"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="603.2"
+              y="215"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              66,624
+            </text>
+            <text
+              x="210"
+              y="245"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Amp
+            </text>
+            <rect
+              x="220"
+              y="232"
+              width="311.8"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="539.8"
+              y="245"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              55,373
+            </text>
+            <text
+              x="210"
+              y="275"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              RoadRunner v3
+            </text>
+            <rect
+              x="220"
+              y="262"
+              width="256.8"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="484.8"
+              y="275"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              45,599
+            </text>
+            <text
+              x="210"
+              y="305"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              RoadRunner v2025
+            </text>
+            <rect
+              x="220"
+              y="292"
+              width="254.8"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="482.8"
+              y="305"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              45,258
+            </text>
+            <text
+              x="210"
+              y="335"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              FreeUnit
+            </text>
+            <rect
+              x="220"
+              y="322"
+              width="64.4"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="292.4"
+              y="335"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              11,445
+            </text>
+            <text
+              x="210"
+              y="365"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              FrankenPHP classic
+            </text>
+            <rect
+              x="220"
+              y="352"
+              width="59.5"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="287.5"
+              y="365"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              10,562
+            </text>
+            <text
+              x="210"
+              y="395"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              PHP-FPM + Nginx
+            </text>
+            <rect
+              x="220"
+              y="382"
+              width="57.8"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="285.8"
+              y="395"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              10,264
+            </text>
+            <text
+              x="210"
+              y="425"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Rapira classic
+            </text>
+            <rect
+              x="220"
+              y="412"
+              width="51.5"
+              height="18"
+              rx="3"
+              fill="#156c60"
+            />
+            <text
+              x="279.5"
+              y="425"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              9,138
+            </text>
+            <text
+              x="210"
+              y="455"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Apache + mod_php
+            </text>
+            <rect
+              x="220"
+              y="442"
+              width="50.3"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="278.3"
+              y="455"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              8,926
+            </text>
+            <text
+              x="210"
+              y="485"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              OxPHP classic
+            </text>
+            <rect
+              x="220"
+              y="472"
+              width="49.3"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="277.3"
+              y="485"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              8,749
+            </text>
+            <rect
+              x="220"
+              y="507"
+              width="12"
+              height="12"
+              rx="2"
+              fill="#156c60"
+            />
+            <text
+              x="238"
+              y="518"
+              font-family="system-ui,sans-serif"
+              font-size="12.5"
+              fill="#3c4a45"
+            >
+              Rapira, the Rust server
+            </text>
+            <rect
+              x="450"
+              y="507"
+              width="12"
+              height="12"
+              rx="2"
+              fill="#c98b3a"
+            />
+            <text
+              x="468"
+              y="518"
+              font-family="system-ui,sans-serif"
+              font-size="12.5"
+              fill="#3c4a45"
+            >
+              PHP or C runtime
+            </text>
+            <rect
+              x="620"
+              y="507"
+              width="12"
+              height="12"
+              rx="2"
+              fill="#9aa8a1"
+            />
+            <text
+              x="638"
+              y="518"
+              font-family="system-ui,sans-serif"
+              font-size="12.5"
+              fill="#3c4a45"
+            >
+              other server
+            </text>
+          </svg>
+        </div>
+        <figcaption>
+          Successful requests per second, Yii3 app, 20 PHP workers, route with
+          no database. Read from the published report of 13 October 2026, sorted
+          by value.
+        </figcaption>
+      </figure>
+      <table>
+        <thead>
+          <tr>
+            <th>Run</th>
+            <th>Requests per second</th>
+            <th>Against Rapira classic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Run">Workerman (PHP)</td>
+            <td data-label="Requests per second">124,311</td>
+            <td data-label="Against Rapira classic">13.6×</td>
+          </tr>
+          <tr>
+            <td data-label="Run">Swoole (C++ extension for PHP)</td>
+            <td data-label="Requests per second">116,192</td>
+            <td data-label="Against Rapira classic">12.7×</td>
+          </tr>
+          <tr>
+            <td data-label="Run">Rapira dispatcher (Rust)</td>
+            <td data-label="Requests per second">111,499</td>
+            <td data-label="Against Rapira classic">12.2×</td>
+          </tr>
+          <tr>
+            <td data-label="Run">Rapira worker (Rust)</td>
+            <td data-label="Requests per second">102,703</td>
+            <td data-label="Against Rapira classic">11.2×</td>
+          </tr>
+          <tr>
+            <td data-label="Run">PHP-FPM + Nginx</td>
+            <td data-label="Requests per second">10,264</td>
+            <td data-label="Against Rapira classic">1.1×</td>
+          </tr>
+          <tr>
+            <td data-label="Run">Rapira classic (Rust)</td>
+            <td data-label="Requests per second">9,138</td>
+            <td data-label="Against Rapira classic">1×</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Two PHP-only runtimes beat the Rust server on the route where the post
+        found its headline number. Workerman is plain PHP with an event loop;
+        Swoole is a C++ extension; neither has a Rust HTTP server in it. If the
+        lesson were "Rust is faster", that ordering would not happen. The lesson
+        the numbers actually support is that keeping the application in memory
+        between requests is worth about 11×, and the language of the server on
+        top is worth single-digit percentages at the top of this field.
+      </p>
+      <p>
+        With PostgreSQL in the path, everything compresses. The whole top six
+        sits between 12,569 and 13,645 requests per second, a spread under 9%,
+        while the classic-mode runs land between 4,713 and 6,029, under half of
+        the leaders.
+      </p>
+      <figure>
+        <div class="figure-scroll">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1000 542"
+            width="1000"
+            height="542"
+            role="img"
+          >
+            <rect width="1000" height="542" fill="#fffdf8" />
+            <text
+              x="210"
+              y="35"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Swoole
+            </text>
+            <rect
+              x="220"
+              y="22"
+              width="700.0"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="928.0"
+              y="35"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              13,645
+            </text>
+            <text
+              x="210"
+              y="65"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Workerman
+            </text>
+            <rect
+              x="220"
+              y="52"
+              width="692.6"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="920.6"
+              y="65"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              13,501
+            </text>
+            <text
+              x="210"
+              y="95"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Rapira dispatcher
+            </text>
+            <rect
+              x="220"
+              y="82"
+              width="662.1"
+              height="18"
+              rx="3"
+              fill="#156c60"
+            />
+            <text
+              x="890.1"
+              y="95"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              12,907
+            </text>
+            <text
+              x="210"
+              y="125"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              FrankenPHP worker
+            </text>
+            <rect
+              x="220"
+              y="112"
+              width="652.0"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="880.0"
+              y="125"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              12,709
+            </text>
+            <text
+              x="210"
+              y="155"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              OxPHP worker
+            </text>
+            <rect
+              x="220"
+              y="142"
+              width="651.8"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="879.8"
+              y="155"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              12,705
+            </text>
+            <text
+              x="210"
+              y="185"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Rapira worker
+            </text>
+            <rect
+              x="220"
+              y="172"
+              width="644.8"
+              height="18"
+              rx="3"
+              fill="#156c60"
+            />
+            <text
+              x="872.8"
+              y="185"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              12,569
+            </text>
+            <text
+              x="210"
+              y="215"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              ReactPHP
+            </text>
+            <rect
+              x="220"
+              y="202"
+              width="561.5"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="789.5"
+              y="215"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              10,946
+            </text>
+            <text
+              x="210"
+              y="245"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              RoadRunner v3
+            </text>
+            <rect
+              x="220"
+              y="232"
+              width="550.1"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="778.1"
+              y="245"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              10,723
+            </text>
+            <text
+              x="210"
+              y="275"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              RoadRunner v2025
+            </text>
+            <rect
+              x="220"
+              y="262"
+              width="544.8"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="772.8"
+              y="275"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              10,619
+            </text>
+            <text
+              x="210"
+              y="305"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Amp
+            </text>
+            <rect
+              x="220"
+              y="292"
+              width="438.2"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="666.2"
+              y="305"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              8,541
+            </text>
+            <text
+              x="210"
+              y="335"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              FreeUnit
+            </text>
+            <rect
+              x="220"
+              y="322"
+              width="318.9"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="546.9"
+              y="335"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              6,217
+            </text>
+            <text
+              x="210"
+              y="365"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              FrankenPHP classic
+            </text>
+            <rect
+              x="220"
+              y="352"
+              width="309.3"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="537.3"
+              y="365"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              6,029
+            </text>
+            <text
+              x="210"
+              y="395"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              PHP-FPM + Nginx
+            </text>
+            <rect
+              x="220"
+              y="382"
+              width="297.9"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="525.9"
+              y="395"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              5,806
+            </text>
+            <text
+              x="210"
+              y="425"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              OxPHP classic
+            </text>
+            <rect
+              x="220"
+              y="412"
+              width="258.8"
+              height="18"
+              rx="3"
+              fill="#9aa8a1"
+            />
+            <text
+              x="486.8"
+              y="425"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              5,044
+            </text>
+            <text
+              x="210"
+              y="455"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Rapira classic
+            </text>
+            <rect
+              x="220"
+              y="442"
+              width="241.8"
+              height="18"
+              rx="3"
+              fill="#156c60"
+            />
+            <text
+              x="469.8"
+              y="455"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              4,713
+            </text>
+            <text
+              x="210"
+              y="485"
+              text-anchor="end"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              Apache + mod_php
+            </text>
+            <rect
+              x="220"
+              y="472"
+              width="103.9"
+              height="18"
+              rx="3"
+              fill="#c98b3a"
+            />
+            <text
+              x="331.9"
+              y="485"
+              font-family="system-ui,sans-serif"
+              font-size="13"
+              fill="#202b29"
+            >
+              2,025
+            </text>
+            <rect
+              x="220"
+              y="507"
+              width="12"
+              height="12"
+              rx="2"
+              fill="#156c60"
+            />
+            <text
+              x="238"
+              y="518"
+              font-family="system-ui,sans-serif"
+              font-size="12.5"
+              fill="#3c4a45"
+            >
+              Rapira, the Rust server
+            </text>
+            <rect
+              x="450"
+              y="507"
+              width="12"
+              height="12"
+              rx="2"
+              fill="#c98b3a"
+            />
+            <text
+              x="468"
+              y="518"
+              font-family="system-ui,sans-serif"
+              font-size="12.5"
+              fill="#3c4a45"
+            >
+              PHP or C runtime
+            </text>
+            <rect
+              x="620"
+              y="507"
+              width="12"
+              height="12"
+              rx="2"
+              fill="#9aa8a1"
+            />
+            <text
+              x="638"
+              y="518"
+              font-family="system-ui,sans-serif"
+              font-size="12.5"
+              fill="#3c4a45"
+            >
+              other server
+            </text>
+          </svg>
+        </div>
+        <figcaption>
+          The same suite on the route that reads orders and customers from
+          PostgreSQL. The gap between worker-mode runtimes nearly disappears;
+          the gap between worker and classic mode does not.
+        </figcaption>
+      </figure>
+      <p>
+        This is not an argument against Rapira. It is the argument the post
+        itself makes in claim 1, applied to its own benchmark: once a request
+        spends most of its time waiting, the runtime's language stops being the
+        lever. The post's readers are left with the impression that Rust bought
+        the 11×, when the same table shows that a PHP event loop did slightly
+        better and a C++ extension did nearly as well. The honest headline would
+        be "worker mode is 11× faster, and Rust is a good way to get it".
+      </p>
+      <p>
+        The usual benchmark caveats apply, and they apply to the comparison
+        above as much as to the post: one host, one application, one route,
+        socket-read errors on every Rapira run, unrelated containers on the
+        machine, sessions run on different days. Requests per second is not
+        cost. None of that changes the ordering, because the ordering is between
+        runtimes measured in the same session with the same application.
+      </p>
+
+      <h2 id="what-it-leaves-out">
+        What the post does not answer<button
+          class="permalink"
+          type="button"
+          data-section="what-it-leaves-out"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        These are gaps rather than mistakes. The post is short and does not
+        claim to be a decision framework, but people will use it as one, so the
+        missing parts are worth naming.
+      </p>
+      <h3>1. What the rewrite costs, and who pays for it</h3>
+      <p>
+        There is no estimate anywhere: no engineer-months, no period of two
+        parallel codebases, no hiring, no migration of the ecosystem around a
+        framework. The post says the right thing twice, "at scale, those savings
+        could justify a rewrite" and "the first step is to measure both response
+        time and server costs", but then does not run that measurement, even
+        though its own benchmark records CPU and memory per runtime and the post
+        quotes only requests per second. The team also knows the answer from
+        experience: Yii3 is a rewrite that ran from 2019 to the end of 2025.
+      </p>
+      <h3>2. The failure modes that worker mode adds</h3>
+      <p>
+        The 11× comes from a process that keeps state between requests, which
+        means state can leak between requests. Rapira's
+        <a href="https://rapira.rs/docs/frameworks/yii3">Yii3 guide</a> says an
+        application service holding request state must register a reset
+        callback, and that <code>max_requests</code> recycling does not replace
+        resetting that state. That is a new class of bug that classic mode
+        cannot have.
+      </p>
+      <p>
+        There is a smaller tension too. Claim 5 rests on PHP's edit loop: "PHP
+        compiles code automatically, so the agent can run a test after each edit
+        without a separate build step." That is true of the CLI. In the worker
+        configuration that produces the 11×, a code change needs a server
+        restart before the next request sees it, and the benchmark's own
+        production profile disables OPcache timestamp checks, with a README note
+        to restart the runtime after changing PHP files. The post recommends the
+        mode that gives the speed and, in the next section, the loop that the
+        mode makes slower. Both are true; the tension is not mentioned.
+      </p>
+      <h3>3. Tail latency, garbage collection and concurrency</h3>
+      <p>
+        The 200 ms argument is about averages. The best-documented rewrite from
+        a garbage-collected runtime to Rust was not about averages at all:
+        Discord's Read States service had latency and CPU spikes roughly every
+        two minutes, traced to Go forcing a garbage collection run, and the
+        rewrite removed the collector from the path. If a team is rewriting for
+        p99 or for long-lived connections, the post has nothing to say, because
+        its framing is throughput and average response time.
+      </p>
+      <h3>4. Memory safety and security</h3>
+      <p>
+        Not mentioned once. For many teams it is the actual reason to consider
+        Rust, and it is the one argument that a benchmark cannot settle either
+        way. It is also the argument PHP answers differently: a request-scoped
+        process throws its state away, so some classes of bug die with the
+        request. That trade is worth a paragraph in a post about staying in PHP.
+      </p>
+      <h3>5. The two-language tax</h3>
+      <p>
+        One sentence covers it: a PHP extension can handle the one hot task. The
+        cost behind that sentence is a per-platform build, an ABI to keep in
+        step with PHP minor versions, a second toolchain in CI, and a release
+        process that ships native code. YiiPress shows the pattern can be done
+        well. It does not show it is free.
+      </p>
+
+      <h2 id="the-code-comparison">
+        The code comparison measures style, not language<button
+          class="permalink"
+          type="button"
+          data-section="the-code-comparison"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Claim 4 is illustrated with three snippets, and the PHP one is a small
+        domain model while the other two are written to look bad. The Go version
+        is three nested <code>if</code> statements. The Rust version is shorter,
+        but it assumes the contract exists, and its own comment admits the
+        assumption: "This example uses an empty contract for guests and
+        customers without a contract."
+      </p>
+      <p>
+        Written by someone trying to make the call site readable, the same rule
+        looks like this:
+      </p>
+      <pre><code>// Rust: two Options, collapsed at the call site
+let minimum = customer
+    .and_then(|c| c.contract)
+    .and_then(|c| c.shipping_minimum)
+    .unwrap_or(5000);</code></pre>
+      <pre><code>// Go: the nil handling moves into a method, written once
+minimum := customer.ShippingMinimumOr(5000)</code></pre>
+      <p>
+        The gap that remains is ceremony, not comprehension: the Rust version
+        states the distinction between "no contract", "no minimum" and "a
+        minimum" in the type, and the Go version hides the same checks behind a
+        method. The post's real point is a design point, and it is right: naming
+        each condition beats nesting conditions. But that design is available in
+        Rust and Go too, and the PHP snippet is good because someone modelled
+        the domain, not because the file ends in <code>.php</code>. A reader
+        deciding whether to rewrite should not take a snippet contest as
+        evidence about a language.
+      </p>
+
+      <h2 id="the-agent-question">
+        The agent question is the real one, and it is still open<button
+          class="permalink"
+          type="button"
+          data-section="the-agent-question"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Claim 5 is the most interesting thing in the post, because almost nobody
+        writing about rewrites considers who will maintain the code next. The
+        scenario is specific and believable: a shared
+        <code>subtotal()</code> with two meanings, a test that only covers one,
+        and a promise that lives in an email rather than in the code.
+      </p>
+      <p>
+        Two things follow that the post does not say. First, that failure is a
+        domain-boundary failure, not a PHP failure. The fix is to stop one
+        function from meaning two things, which in a typed language is a newtype
+        (<code>Subtotal</code> versus <code>SubtotalIncludingGiftCards</code>)
+        and in any language is a separate function with a name that says which
+        one it is. A Rust rewrite with the same shared function would have the
+        same bug, and the compiler would not catch it.
+      </p>
+      <p>
+        Second, the argument runs in both directions. A compiled language gives
+        an agent a free check on every edit: the type checker and the borrow
+        checker reject whole classes of change before any test runs, and the
+        post itself notes that "a useful compiler error can save the agent a
+        whole round of edits". Whether that outweighs a build step is exactly
+        what the post's proposed benchmark would measure. It has not been run,
+        and no results are published with the post, so the claim that agents do
+        better in PHP is currently an intuition with a good story behind it.
+      </p>
+      <p>
+        If someone does run it, the protocol in the post is close to right, and
+        worth stating as a test rather than a demo: one task, one policy
+        document that includes the email, several runs per language, independent
+        tests for shipping and loyalty points, and three outcomes per run (fully
+        correct, partly correct, wrong). Report cost per fully correct change,
+        wall-clock time to it, and the failure modes, not tokens alone. The
+        interesting result is not which language wins; it is how often an agent
+        finds the second rule at all.
+      </p>
+
+      <h2 id="beyond-yii">
+        What this means beyond Yii<button
+          class="permalink"
+          type="button"
+          data-section="beyond-yii"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Strip the framework names and the post is a decision procedure for any
+        working codebase that someone wants to rewrite in a faster language. In
+        the order worth trying:
+      </p>
+      <ol>
+        <li>
+          <b>Find where the time goes.</b> If most of the response is waiting on
+          a database, a network call or a queue, the language is not the lever.
+          This is Amdahl's law with a stopwatch, and it is the post's best
+          contribution.
+        </li>
+        <li>
+          <b>Change the runtime before the language.</b> Keep the application in
+          memory, turn on OPcache, fix the N+1 query, pool connections. This is
+          where the 11× actually came from, and it needs no rewrite.
+        </li>
+        <li>
+          <b>If one task eats the CPU, isolate it.</b> An extension, a sidecar
+          service, or a library with bindings, in whatever faster language fits.
+          Accept the build and ABI cost knowingly. YiiPress's highlighter is the
+          pattern done properly.
+        </li>
+        <li>
+          <b>Rewrite components, not products.</b> The public wins are small,
+          self-contained and hot: Discord's Read States, not Discord. The
+          cautionary tale is old and still accurate: Netscape rewrote a browser
+          from scratch and lost the market while doing it. Amazon's Prime Video
+          cost reduction of 90% is often told as a language story and is not
+          one; it came from moving a microservice design back to a monolith.
+        </li>
+        <li>
+          <b>Keep the change loop fast where the rules live.</b> If the business
+          logic is what changes every week, that is where a fast edit-test cycle
+          and a language the whole team can read matters most, which is the
+          post's conclusion stated without the framework.
+        </li>
+        <li>
+          <b
+            >If agents will write the code, measure it rather than assume it.</b
+          >
+          The post's proposed experiment is the right shape and has no results
+          yet. Until it does, "agents do better in PHP" is a hypothesis.
+        </li>
+      </ol>
+      <table>
+        <thead>
+          <tr>
+            <th>What you observe</th>
+            <th>What to change first</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What you observe">
+              Per-request bootstrap dominates the CPU profile
+            </td>
+            <td data-label="What to change first">
+              Worker mode on the server you already have
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What you observe">
+              One function or one library takes most of the CPU
+            </td>
+            <td data-label="What to change first">
+              A native extension or a small service in a faster language
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What you observe">
+              Database or network waits dominate the response
+            </td>
+            <td data-label="What to change first">
+              Queries, indexes, caching, connection handling
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What you observe">
+              p99 spikes and pauses, average is fine
+            </td>
+            <td data-label="What to change first">
+              The allocator or runtime, or that one service
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What you observe">
+              Policy changes weekly and every change is risky
+            </td>
+            <td data-label="What to change first">
+              The shape of the domain code, in whatever language the team reads
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        One pattern is worth naming because it is where this argument actually
+        landed in the industry: keep the language, invest in the runtime. PHP
+        has done it with persistent servers (Rapira, FrankenPHP, RoadRunner,
+        Swoole, Workerman) and Ruby did it with
+        <a href="https://shopify.engineering/ruby-yjit-is-production-ready"
+          >YJIT</a
+        >, roughly 20% faster on railsbench, upstreamed into Ruby 3.1 and
+        production-ready in 3.2. Neither community rewrote its applications.
+        Both made the thing under the application faster.
+      </p>
+      <p>
+        JIT is the lever the post never mentions, and it is worth knowing what
+        it does and does not buy. The
+        <a href="https://wiki.php.net/rfc/jit">PHP 8 JIT RFC</a> measured
+        WordPress at 326 requests per second with the JIT against 315 without. A
+        separate 2020 test of a Laravel application found 63.6 to 69.5 requests
+        per second across JIT modes, and in another run the JIT was slower than
+        no JIT at all. Compiled code does not make a database answer sooner,
+        which is the post's own point.
+      </p>
+      <p>
+        Related notes:
+        <a href="../rust-bioinformatics-from-python/"
+          >Rust bioinformatics from Python</a
+        >
+        is what adopting Rust for one job looks like in practice,
+        <a href="../sql-query-profiling/">the slow query</a>
+        covers the 180 ms half of the post's example, and
+        <a href="../agent-overthinking/">a coding agent that keeps analyzing</a>
+        is the other side of claim 5.
+      </p>
+
+      <h2 id="verified">
+        What is verified, and what is not<button
+          class="permalink"
+          type="button"
+          data-section="verified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Claim</th>
+            <th>Status on 18 Dec 2026</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Claim">
+              The post exists, dated 18 Dec 2026, with no byline, on Yii's
+              official news site
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Verified by reading the page and the news index
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              9,138 and 102,703 requests per second; 4,713 and 12,569
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Verified: identical to the Rapira classic and worker rows in the
+              published benchmark report
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              "20 workers", and the 5% below-target rule for the figures
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Verified in the suite's configuration and report definitions
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              "All Rapira runs recorded socket read errors"
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Verified: the report's run notes say all six Rapira scenarios did
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              A 2013 April Fools' announcement of a Yii2 rewrite in Ruby
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Verified: news item 68, 1 April 2013
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Rapira is a Rust PHP application server by the RoadRunner
+              maintainers
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Verified: rapira.rs and the repository, created 12 June 2026,
+              v0.11.0 on 7 December 2026
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              YiiPress highlights code with a Rust library through a PHP
+              extension
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Verified: yiipress/highlighter, Rust, wrapping syntect, BSD-3
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Two PHP-only runtimes beat the Rust server in the same benchmark
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Verified in the report: Workerman 124,311 and Swoole 116,192 on
+              the no-database route
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              "For years, people suggested rewriting Yii in Go"
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Unverified: no source in the post, nothing found in this check
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Agents make correct changes more often, or more cheaply, in PHP
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Unverified: proposed as a benchmark, no results published
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">
+              Rust reduces CPU and memory, so a rewrite might pay for itself at
+              scale
+            </td>
+            <td data-label="Status on 18 Dec 2026">
+              Unverified in the post: the suite records CPU and memory, the post
+              quotes neither
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">The 200 ms order-response profile</td>
+            <td data-label="Status on 18 Dec 2026">
+              A hypothetical used to make an arithmetic point, not a measurement
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Limits of this note: no benchmark was run here. Every number above is
+        read from the published report and its raw result files, with the
+        suite's own caveats attached. The ordering of Workerman and Swoole
+        against Rapira is from sessions on the same host and the same
+        application, but not a controlled A/B, and requests per second says
+        nothing about cost per request.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a
+            href="https://www.yiiframework.com/news/864/we-are-not-rewriting-yii3-in-rust"
+            >Yii, We are not rewriting Yii3 in Rust</a
+          >
+          (18 December 2026) - the post itself: the 200 ms example, the two
+          Rapira figures, the YiiPress extension, the three code snippets, the
+          loyalty-points scenario and the proposed agent benchmark.
+        </li>
+        <li>
+          <a href="https://yii3-benchmarks.github.io/app-api/"
+            >Yii3 application-server benchmark report</a
+          >
+          (generated 13 October 2026) - the sixteen runtimes, the per-route
+          summary tables, the run notes about socket-read errors and unrelated
+          containers, and the definition of the throughput cap.
+        </li>
+        <li>
+          <a href="https://github.com/Yii3-Benchmarks/app-api"
+            >Yii3-Benchmarks/app-api</a
+          >
+          - the suite's README: 20 workers, OPcache settings, JIT disabled,
+          worker recycling, and the statement that it compares runtime behavior
+          rather than declaring a fastest server.
+        </li>
+        <li>
+          <a href="https://rapira.rs/">Rapira</a>,
+          <a href="https://rapira.rs/docs/frameworks/yii3"
+            >Rapira's Yii3 page</a
+          >
+          and <a href="https://github.com/rapira-rs/rapira">the repository</a> -
+          the embed SAPI design, classic, worker and dispatcher modes, the
+          state-reset requirement, the restart-after-edit note, and the release
+          history.
+        </li>
+        <li>
+          <a
+            href="https://yiisoft.github.io/docs/guide/tutorial/using-yii-with-rapira.html"
+            >Yii3 documentation, using Yii with Rapira</a
+          >
+          - the official runner, worker configuration with
+          <code>max_requests</code>, and the warning that worker and dispatcher
+          modes keep state.
+        </li>
+        <li>
+          <a href="https://github.com/yiipress/highlighter"
+            >yiipress/highlighter</a
+          >
+          and <a href="https://github.com/yiipress/engine">yiipress/engine</a> -
+          the Rust PHP extension wrapping syntect, and the static binary that
+          bundles PHP and its extensions.
+        </li>
+        <li>
+          <a href="https://www.yiiframework.com/team">Yii team</a>,
+          <a
+            href="https://www.yiiframework.com/news/68/yii2-migrates-from-php-to-ruby-april-1st"
+            >the 2013 April Fools' post</a
+          >,
+          <a href="https://www.yiiframework.com/news/777/yii3-is-released"
+            >Yii3 is released</a
+          >
+          (31 December 2025) and
+          <a
+            href="https://yiisoft.github.io/docs/guide/intro/upgrade-from-v1.html"
+            >the upgrade guide</a
+          >
+          - who maintains Yii, the Ruby joke, and Yii3 as the second full
+          rewrite.
+        </li>
+        <li>
+          <a
+            href="https://discord.com/blog/why-discord-is-switching-from-go-to-rust"
+            >Discord, why Discord is switching from Go to Rust</a
+          >
+          (4 February 2020) - the Read States service, two-minute latency and
+          CPU spikes traced to Go's garbage collector, and a rewrite of a small
+          self-contained service.
+        </li>
+        <li>
+          <a href="https://shopify.engineering/ruby-yjit-is-production-ready"
+            >Shopify, Ruby 3.2's YJIT is production-ready</a
+          >
+          (17 January 2023) - roughly 20% faster on railsbench, upstreamed into
+          Ruby, and the case for making the interpreter faster instead of
+          rewriting applications.
+        </li>
+        <li>
+          <a href="https://wiki.php.net/rfc/jit">PHP RFC: JIT</a> and
+          <a href="https://stitcher.io/blog/jit-in-real-life-web-applications"
+            >stitcher.io, JIT performance in real-life web applications</a
+          >
+          (2 July 2020) - WordPress at 326 against 315 requests per second, and
+          a Laravel application at 63.6 to 69.5 across JIT modes, with one run
+          slower than no JIT.
+        </li>
+        <li>
+          <a
+            href="https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/"
+            >Joel Spolsky, Things You Should Never Do, Part I</a
+          >
+          (6 April 2000) - the Netscape rewrite, and why reading code feels
+          worse than it is.
+        </li>
+        <li>
+          <a
+            href="https://www.infoq.com/news/2023/05/prime-ec2-ecs-saves-costs/"
+            >InfoQ, Prime Video switched from serverless to EC2 and ECS to save
+            costs</a
+          >
+          (3 May 2023) - the 90% reduction that came from architecture rather
+          than from a language.
+        </li>
+      </ul>
+      <footer>
+        Desk note, 18 Dec 2026. Written from public sources and the published
+        benchmark report; no benchmark was run for this note. Not sponsored; no
+        affiliate links.
+      </footer>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
