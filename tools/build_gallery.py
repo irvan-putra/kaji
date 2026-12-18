@@ -55,7 +55,7 @@ p.lead{color:var(--mu);margin:.3em 0 1em}a{color:var(--ac)}nav a{margin-right:14
 [hidden]{display:none!important}.app-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:560px;margin:12px 0 20px}.app-filter{font:inherit;font-size:.7rem;line-height:1.25;min-height:84px;padding:8px 2px;background:var(--card);color:var(--fg);border:1px solid var(--ln);border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow-wrap:anywhere}.app-filter img,.app-filter .ph{width:44px;height:44px;border-radius:10px}.app-filter[aria-pressed=true],.filter-toolbar .btn[aria-pressed=true]{border:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card))}.app-filter:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.filter-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.filter-toolbar p{margin:0;color:var(--mu);font-size:.85rem}.filter-toolbar .btn{font:inherit;cursor:pointer;background:var(--card);color:var(--ac)}
 .hero{margin:.6em 0 1.2em}.hero img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--ln)}.hero figcaption{color:var(--mu);font-size:.8rem;margin-top:.4em}
 footer{margin-top:2.4em;color:var(--mu);font-size:.85rem}
-ul.index{padding-left:1.2em}ul.index li{margin:5px 0}ul.index time{color:var(--mu);font-size:.8rem;margin-left:.4em;white-space:nowrap}
+ul.index{padding-left:1.2em}ul.index li{margin:5px 0}ul.index time{color:var(--mu);font-size:.8rem;margin-left:.4em;white-space:nowrap}ul.index p.summary{margin:3px 0 0;color:var(--mu);font-size:.92rem;max-width:80ch}
 h2 .permalink{margin-left:.55rem;padding:0 .4rem;border:1px solid transparent;border-radius:5px;background:none;color:var(--mu);font:inherit;font-size:.9rem;line-height:1.4;cursor:pointer;vertical-align:middle}
 h2 .permalink:hover,h2 .permalink:focus-visible{border-color:var(--ac);color:var(--ac)}"""
 PERMALINK_JS = """<script>
@@ -236,10 +236,14 @@ def source_notes_section():
     instead of being copied.
     """
     d = json.loads((root / "gallery" / "source-notes.json").read_text())
-    items = "".join(
-        f'<li><a href="https://github.com/irvan-putra/kaji/blob/main/{e(n["path"])}">{e(n["title"])}</a></li>'
-        for n in d["docs"]
-    )
+    items = ""
+    for n in d["docs"]:
+        summary = ""
+        if n.get("summary"):
+            summary = f'<p class="summary">{e(n["summary"])}</p>'
+        href = f'https://github.com/irvan-putra/kaji/blob/main/{e(n["path"])}'
+        items += f'<li><a href="{href}">{e(n["title"])}</a>{summary}</li>'
+
     return (
         h2p("Source notes with no published page", "source-notes")
         + '<p class="lead">Markdown notes kept in this repository that never became a page. '
