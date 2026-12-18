@@ -207,11 +207,13 @@ def _created_html(iso):
     return f' <time datetime="{e(iso)}">{e(d.strftime("%d %b %Y, %H:%M").lstrip("0"))}</time>'
 
 
-def _li(t, u, iso):
-    return f'<li><a href="{e(u)}">{e(t)}</a>{_created_html(iso)}</li>'
+def _li(t, u, iso, summary=""):
+    para = f'<p class="summary">{e(summary)}</p>' if summary else ""
+    return f'<li><a href="{e(u)}">{e(t)}</a>{_created_html(iso)}{para}</li>'
 
 
 def notes():
+    summaries = json.loads((root / "gallery" / "page-summaries.json").read_text())
     out = []
     for f in sorted((root / "site").rglob("index.html")):
         rel = f.relative_to(root / "site")
@@ -224,7 +226,9 @@ def notes():
         out.append((t, str(rel.parent) + "/", created("site/" + str(rel))))
     out.sort(key=lambda x: x[0].lower())
     out.sort(key=lambda x: _created_key(x[2]), reverse=True)
-    return "".join(_li(t, u, iso) for t, u, iso in out)
+    return "".join(
+        _li(t, u, iso, summaries.get(u.strip("/"), "")) for t, u, iso in out
+    )
 
 
 def source_notes_section():
