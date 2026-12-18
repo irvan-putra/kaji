@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Android app updates without the APK hunt</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+      }
+      code {
+        font-size: 0.9em;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
+      .card {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin: 18px 0;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      figure {
+        margin: 24px 0;
+      }
+      figure svg {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      figure img {
+        display: block;
+        max-width: 420px;
+        width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      figcaption {
+        font-size: 14px;
+        color: #597269;
+        margin-top: 8px;
+      }
+      .tag {
+        color: #156c60;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">Kaji</a> / Android app updates without the APK hunt
+      </nav>
+      <p class="tag">SOURCE NOTE · AI-WRITTEN</p>
+      <h1>Android app updates without the APK hunt</h1>
+
+      <p>
+        Research note, checked 16 Nov 2026 against current Android, Play Console
+        and F-Droid documentation. Written for personal or side-loaded apps,
+        where there is no store operations team and every update so far meant
+        downloading an APK and tapping through the install screen by hand.
+      </p>
+      <p>
+        Every route ends at the same place: Android installs a new APK over the
+        old one. What differs is who downloads it, how many taps it costs, and
+        whether the signing key survives.
+      </p>
+      <h2 id="the-rules-that-decide-every-route">
+        The rules that decide every route<button
+          class="permalink"
+          type="button"
+          data-section="the-rules-that-decide-every-route"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ol>
+        <li>
+          <strong
+            >Android treats the signing key as part of the app's
+            identity.</strong
+          >
+          An update normally needs the same package name, a higher version code,
+          and a matching signature; then it installs over the old version and
+          keeps its data. A signature that matches neither the installed key nor
+          a valid v3 rotation lineage is refused
+          (<code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>), and the usual way
+          forward is uninstalling first. Two escape hatches exist, both easier
+          before disaster: a v3 rotation lineage, created while the old key
+          still exists (see below), and Play App Signing, where Google holds the
+          app signing key and a lost upload key can be reset. Without either, a
+          lost key means losing the ability to update the app at all.
+        </li>
+        <li>
+          <strong>Prompt-free updates are conditional, not automatic.</strong>
+          Since Android 12 an installer can update an app without showing the
+          install screen only when every condition holds: it sets
+          <code>USER_ACTION_NOT_REQUIRED</code>, the app being updated targets a
+          recent API level (API 29+ on Android 12, 30+ on 13, 31+ on 14, 33+ on
+          15, 34+ on 16, 35+ on Android 17), the installer is the app's
+          installer of record or update owner, or the app is updating itself,
+          and the installer declares the
+          <code>UPDATE_PACKAGES_WITHOUT_USER_ACTION</code> permission. Anything
+          missing brings back the one-tap install screen. The target-API
+          requirement keeps advancing and Android always keeps the right to
+          prompt (the official docs tell apps to expect
+          <code>STATUS_PENDING_USER_ACTION</code>), so every route must handle a
+          prompt gracefully; &quot;zero taps&quot; below always means the normal
+          case under these conditions, not a guarantee.
+        </li>
+        <li>
+          <strong>What an uninstall costs is per-app.</strong> Check the app's
+          own backup settings before treating a reinstall as cheap: an app that
+          disables Android backup and device transfer and has no export feature
+          loses everything it stored when it is uninstalled. An app that only
+          caches remote data costs a re-setup, not data.
+        </li>
+        <li>
+          <strong>No route removes the first manual step.</strong> The very
+          first install of an app, plus the one-time &quot;allow installs from
+          this source&quot; grant in the normal sideload flow, always happen by
+          hand. The grant can be revoked any time in Settings.
+        </li>
+      </ol>
+      <h2 id="the-five-routes-compared">
+        The five routes compared<button
+          class="permalink"
+          type="button"
+          data-section="the-five-routes-compared"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ol>
+        <li>
+          <strong>Updater inside the app.</strong> Prompt-free in the normal
+          case once built in: an app updating itself satisfies the self-update
+          condition above, and no new accounts are needed. Setup: updater code
+          in the app plus a build source it can fetch. Catch: it has to be built
+          and maintained, and the signing key must be kept safe for the app's
+          whole life. If new builds live anywhere private, the fetch route must
+          not leak a credential - baking a token into an APK (especially one
+          with public source) hands it to everyone, so private delivery has to
+          be solved first.
+        </li>
+        <li>
+          <strong>Obtainium.</strong> Prompt-free in the normal case after its
+          first update of each app. A free app, installed from GitHub or
+          F-Droid, no new accounts. It is built around watching public release
+          pages such as GitHub releases. Setup: install it and add the app's
+          release URL. Catch: normally one prompted update before it takes over
+          as installer of record.
+        </li>
+        <li>
+          <strong>Own F-Droid repo.</strong> Prompt-free in the normal case
+          after the first update, no new accounts, but you run the repository.
+          F-Droid client 1.19 added unattended updates on Android 12+ for
+          everyone, no root needed. Self-hosted F-Droid repos are typically set
+          up as public HTTP repositories, so check what your hosting exposes
+          before pointing one at builds you consider private. Catch: a whole
+          repository for a handful of personal apps.
+        </li>
+        <li>
+          <strong>Google Play tracks.</strong> Prompt-free in the normal case:
+          Play auto-updates. Needs a Google developer account ($25 one-time
+          registration with identity verification). Two gates are easy to
+          confuse: the internal track reaches only testers you list and has no
+          tester-count requirement, while personal accounts created after 13 Nov
+          2023 must additionally run a closed test with at least 12 testers
+          opted in continuously for 14 days before they can apply for production
+          access. Catch: Google's rules apply to personal apps too. Moving an
+          existing sideloaded app to Play does not force a reinstall if you
+          still hold its signing key: Play App Signing enrollment for existing
+          apps lets you transfer a copy of your original key with the PEPK tool.
+          For an ordinary sideloaded app with no Play enrollment and no usable
+          rotation lineage, a lost original key is what forces the
+          uninstall-and-reinstall path.
+        </li>
+        <li>
+          <strong>Manual APK.</strong> Download plus install screen, every
+          release. No accounts and zero setup; no app store is needed.
+          Distribution privacy depends on where the APK is hosted and who can
+          fetch it. Catch: the APK hunt every release, which is the thing this
+          note exists to escape.
+        </li>
+      </ol>
+      <p>
+        Why &quot;after its first update&quot;: Android skips the prompt only
+        for the installer that put the app there (the installer of record or
+        update owner), or for an app updating itself. So a new installer
+        normally shows the usual install screen once - the F-Droid project
+        describes its unattended updates the same way, working &quot;after the
+        first install or first update&quot; - and then owns future updates,
+        subject to the eligibility conditions in rule 2.
+      </p>
+      <h2 id="the-escape-hatch-when-a-key-is-about-to-be-lost">
+        The escape hatch when a key is about to be lost<button
+          class="permalink"
+          type="button"
+          data-section="the-escape-hatch-when-a-key-is-about-to-be-lost"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A v3 signature rotation lineage lets a new key update an installed build
+        in place, but it can only be created while the old key still exists:
+        <code>apksigner rotate</code> needs both keys. Builds then carry the new
+        key plus the lineage, and Android 13 (API 33) or later installs them as
+        normal updates. Google explicitly recommends against relying on key
+        rotation on Android 12 (API 31) and earlier, so this path depends on the
+        device's Android version. For an app distributed by sideloading, with no
+        Play App Signing enrollment and no other retained signing path, once the
+        old key is gone that door is shut and the next update costs an
+        uninstall.
+      </p>
+      <p>
+        The durable takeaways are boring: keep one signing key per app, keep it
+        backed up somewhere that outlives any single machine, and decide the
+        update route before the first install, because the cheapest moment to
+        set it up is before there is data to lose.
+      </p>
+      <h2 id="what-still-needs-a-tap-whatever-you-pick">
+        What still needs a tap, whatever you pick<button
+          class="permalink"
+          type="button"
+          data-section="what-still-needs-a-tap-whatever-you-pick"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The very first install of each app, plus the one-time &quot;install
+          unknown apps&quot; permission for whatever installs or updates it.
+        </li>
+        <li>
+          Normally, the first update handled by any new installer: it must own
+          one prompted update before Android lets it work quietly, when the
+          rule-2 conditions are met at all.
+        </li>
+        <li>
+          Play Protect may scan sideloaded APKs and occasionally asks for
+          confirmation.
+        </li>
+        <li>
+          Android can always fall back to the install screen, so every route
+          needs to handle a prompt gracefully.
+        </li>
+      </ul>
+      <h2 id="where-this-lands">
+        Where this lands<button
+          class="permalink"
+          type="button"
+          data-section="where-this-lands"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        For a personal app with public source builds, a small self-updater
+        inside the app plus one durably stored signing key is a strong fit: no
+        new accounts, no stores, updates that arrive by themselves when the
+        eligibility conditions hold. Obtainium is a solid no-code fallback for
+        public builds. Google Play removes the manual work too, but not the
+        overhead: a $25 fee, identity verification, the closed-test gate before
+        production access for new personal accounts, and ongoing policy
+        obligations. Whichever route wins, the signing key's safety is the part
+        that cannot be rebuilt later.
+      </p>
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a
+            href="https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setRequireUserAction(int)"
+            >Android Developers: PackageInstaller user-action conditions</a
+          >
+        </li>
+        <li>
+          <a href="https://developer.android.com/studio/publish/app-signing"
+            >Android Developers: Sign your app (key loss and Play App
+            Signing)</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://source.android.com/docs/security/features/apksigning/v3"
+            >AOSP: APK signature scheme v3 and key rotation</a
+          >
+          ·
+          <a href="https://developer.android.com/tools/apksigner"
+            >Android Developers: apksigner</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://support.google.com/googleplay/android-developer/answer/9842756?hl=en"
+            >Play Console Help: use Play App Signing (existing-app enrollment
+            via PEPK)</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en"
+            >Play Console Help: testing requirements for personal accounts</a
+          >
+          ·
+          <a
+            href="https://support.google.com/googleplay/android-developer/answer/14659200?hl=en"
+            >Play Console Help: $25 registration and verification</a
+          >
+        </li>
+        <li>
+          <a href="https://f-droid.org/2024/02/08/twif.html"
+            >F-Droid: unattended updates on Android 12+</a
+          >
+          ·
+          <a href="https://github.com/ImranR98/Obtainium"
+            >Obtainium on GitHub</a
+          >
+        </li>
+      </ul>
+      <h2 id="illustration">
+        Illustration<button
+          class="permalink"
+          type="button"
+          data-section="illustration"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <img
+          src="assets/android-updates.png"
+          alt="Illustration of a phone with an app-update symbol, made for this comparison. It is not an installed-build screenshot."
+        />
+      </p>
+      <p>
+        <em
+          >Illustration created for this app-update comparison; it is not an
+          installed-build screenshot or evidence that an update route was tested
+          on a device.</em
+        >
+      </p>
+
+      <h2 id="shizuku">
+        Shizuku as an option<button
+          class="permalink"
+          type="button"
+          data-section="shizuku"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Read from the project's README on 2026-11-16:
+        <a href="https://github.com/RikkaApps/Shizuku"
+          >github.com/RikkaApps/Shizuku</a
+        >, developer docs at
+        <a href="https://github.com/RikkaApps/Shizuku-API">Shizuku-API</a>.
+      </p>
+      <ul>
+        <li>
+          Shizuku has the user start a server once, through root or ADB, and
+          then lets other apps call Android system APIs with that higher
+          permission through it, instead of running slow shell commands.
+        </li>
+        <li>
+          For an app that wants smoother self-updates outside a store, Shizuku
+          can be started with root or with ADB, so a phone without root can use
+          it only if the user can set up a supported ADB start. That setup is
+          extra work for the user and its steps were not checked here. Whether
+          it fits a given update flow was not tested; compare it with the plain
+          installer prompt, F-Droid and Obtainium notes above.
+        </li>
+      </ul>
+      <footer>
+        Source note:
+        <a
+          href="https://github.com/irvan-putra/kaji/blob/main/docs/android-app-updates.md"
+          >docs/android-app-updates.md</a
+        >. Check dates are part of the content; the note's own scope and limits
+        section says what was and was not verified.
+      </footer>
+      <p
+        style="
+          font-size: 14px;
+          color: #597269;
+          font-family: system-ui, sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
