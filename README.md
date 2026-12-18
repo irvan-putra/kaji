@@ -4,17 +4,26 @@ Research notes from building personal software, written up so they are useful be
 
 Each note states when its facts were checked, links the official pages it relied on, and separates what is verified from what is still a proposal. Free tiers, platform rules and fees change without notice, so treat the check dates as part of the content.
 
-## Recovered examples and visuals
+## What is in this repository
 
-The [`examples/`](examples/README.md) directory keeps a conflict-resolution concept. Pages that belong to a project moved to that project's own repo: the recipe boxes and the Indomie card are in [masak](https://vanipy.com/masak/), and the archived Tumbuh workshop landing-page draft is in [tumbuh](https://vanipy.com/tumbuh/first-page-draft/), where its signup controls stay disabled. Conflict screenshots are concepts using invented items and names.
+- `docs/`: the source notes in Markdown, for the pages that have one. Some notes never became a page; some pages have no source note.
+- `site/`: the published pages, one directory each, served at <https://vanipy.com/kaji/>. `site/apk/`, `site/web/` and `site/honesty/` are generated from `gallery/*.json`.
+- `gallery/` and `tools/`: the JSON behind those generated pages, and the scripts that build them, check section permalinks and sync app cards from releases.
+- `examples/`: standalone source examples that belong to no project. One conflict-resolution concept today; its screens are invented, not built UI.
 
-This repo also includes illustrations alongside the Android-update, application-ID, zero-cash, and conflict-resolution research notes. They are explicitly labeled as illustrations, not product screenshots or measured evidence.
+Pages that belong to a project live in that project's own repo: the recipe boxes and the Indomie card are in [masak](https://vanipy.com/masak/), and the archived Tumbuh workshop landing-page draft is in [tumbuh](https://vanipy.com/tumbuh/first-page-draft/), where its signup controls stay disabled.
+
+## Checks
+
+`npm ci` installs the Node tools, `pip install -r requirements-dev.txt` the Python ones, and `npm run format`, `lint`, `html`, `css`, `markdown`, `python`, `yaml` and `permalinks` run them. CI runs all of them in **Code checks**; **Check section permalinks** rebuilds the generated pages and fails if the committed ones are stale, then confirms every section heading carries its copy-permalink button; **sync cards from releases** refreshes the app cards every six hours and deploys.
 
 ## Research index illustration
 
 ![An open blank notebook with blank index cards and tags on a desk.](docs/assets/illustrations/research-index-notebook.jpg)
 
 _Generated illustration for the public research index, not a research record._
+
+This repo also includes illustrations alongside the Android-update, application-ID, zero-cash, and conflict-resolution research notes. They are explicitly labeled as illustrations, not product screenshots or measured evidence.
 
 ## Notes
 
