@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FLiTo: a photo to a 3D object in one step</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+      }
+      code {
+        font-size: 0.9em;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
+      .card {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin: 18px 0;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      figure {
+        margin: 24px 0;
+      }
+      figure svg {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      figcaption {
+        font-size: 14px;
+        color: #597269;
+        margin-top: 8px;
+      }
+      .tag {
+        color: #156c60;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">Kaji</a> /
+        <a href="../dust3d-and-blender/">Dust3D and Blender</a> / FLiTo
+      </nav>
+      <p class="tag">
+        APPLE MODEL · WEIGHTS OUT 15 DEC 2026 · PAPER NOT PUBLISHED · AI-WRITTEN
+        · CHECKED 18 DEC 2026
+      </p>
+      <h1>FLiTo: a photo to a 3D object in one step</h1>
+      <p>
+        Irvan sent Caleb Fahlgren&#x27;s post on 18 Dec 2026 and asked for a
+        note on it plus a roadmap line in Denyut and Daya. This page covers what
+        the post says, what FLiTo actually is, the numbers Apple published and
+        where two of Apple&#x27;s own pages disagree, what it takes to run, and
+        the licence. Every number here is the source&#x27;s own measurement:
+        nothing on this page was run, and the paper is not out yet.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> FLiTo is Apple&#x27;s one-step image-to-3D model.
+        One 518&times;518 photo goes in, a cloud of 3D Gaussians comes out in
+        0.2&nbsp;s on an NVIDIA B200 or 3.2&nbsp;s on a MacBook with an M5 Max,
+        with a mesh available from the same run. It is the 25-step LiTo teacher
+        folded into a single pass. It runs on a Mac with Apple silicon or a
+        Linux box with an NVIDIA GPU, and on no phone, so it is a thing to try
+        at home, not a thing to put in an app. The weights are released for
+        research use, which is the part that decides whether anything can ship.
+      </div>
+
+      <h2 id="the-post">
+        The post, and what it says<button
+          class="permalink"
+          type="button"
+          data-section="the-post"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The post is by Caleb Fahlgren,
+        <a href="https://x.com/calebfahlgren/status/2133614002139988278"
+          >@calebfahlgren</a
+        >, a software and product engineer at Hugging Face, posted 17 Dec 2026
+        at 17:23 UTC, which is 18 Dec at 00:23 in Jakarta. It says Apple just
+        released FLiTo, that it turns one image into 3D in a single step, that
+        anyone who liked Idol will like this (Idol is another image-to-3D model,
+        from speridlabs, which Caleb had already wrapped in a command-line tool
+        called idol-mlx), and that his M3 Max generated and saved a duck&#x27;s
+        882,112 splats in 10.17&nbsp;s. The link goes to
+        <a href="https://huggingface.co/apple/FLiTo"
+          >apple/FLiTo on Hugging Face</a
+        >.
+      </p>
+      <p>
+        The replies are worth reading with it. One person asked how it compares
+        to Tripo, a commercial image-to-3D service, and Caleb said he had not
+        compared them and that FLiTo is easy to run and fast on Macs. Another
+        person tried it for a couple of hours with images generated by Nano
+        Banana 3 and Flux Klein 3 and never got anything like the video in the
+        post, and asked what his pipeline was. Nobody in that thread answered.
+        So the post is one person&#x27;s result on one duck, and the thread
+        contains one failure to reproduce it.
+      </p>
+      <p>
+        What the post does not say: that the weights are for research use, that
+        the demo needs a Mac with Apple silicon or an NVIDIA GPU, or that the
+        paper behind the model has not been published. All three matter more
+        than the 10.17 seconds.
+      </p>
+
+      <h2 id="what-it-is">
+        What FLiTo is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        FLiTo builds on LiTo (Surface Light Field Tokenization), Apple&#x27;s
+        earlier 3D representation, accepted at ICLR 2026. LiTo turns an object
+        into a small set of latent tokens that describe shape and appearance
+        together as the viewpoint changes, including specular reflections, and a
+        decoder turns those tokens into 3D Gaussians, the translucent blobs that
+        draw the object from any angle. A flow-matching network generated those
+        tokens from a photo in 25 sampling steps. That is the expensive part:
+        about three minutes on a Mac.
+      </p>
+      <p>
+        FLiTo is that teacher distilled into a student that does the same in one
+        pass. The paper&#x27;s claim is about how: the authors say image-to-3D
+        models degrade quickly when steps are cut, distillation or not, and they
+        derive a training objective that unifies reconstructing the input image
+        with matching the teacher&#x27;s distribution, then add 2D supervision
+        on top of it, feature-distribution matching, semantic consistency and
+        human preference. The result, in Apple&#x27;s words, is a single-step
+        generator that cuts FID by 47% against the strongest baseline while
+        running in 67.5&nbsp;ms on a B200 and 2.5&nbsp;s on an M5 Max MacBook.
+      </p>
+      <figure>
+        <svg
+          viewBox="0 0 920 300"
+          role="img"
+          aria-label="Pipeline diagram: one photo is cropped to 518 by 518 and has its background removed, the FLiTo one-step generator produces LiTo latent tokens in a single pass, and the LiTo decoder turns those tokens into 3D Gaussians with view-dependent appearance and, optionally, a mesh. The 25-step teacher is used only for training."
+        >
+          <rect
+            x="10"
+            y="60"
+            width="130"
+            height="90"
+            rx="10"
+            fill="#fffdf8"
+            stroke="#b9c4bc"
+          />
+          <text
+            x="24"
+            y="90"
+            font-family="system-ui, sans-serif"
+            font-size="14"
+            fill="#202b29"
+          >
+            one photo
+          </text>
+          <text
+            x="24"
+            y="110"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            any camera
+          </text>
+          <text
+            x="24"
+            y="130"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            one object
+          </text>
+
+          <line
+            x1="140"
+            y1="105"
+            x2="185"
+            y2="105"
+            stroke="#156c60"
+            stroke-width="2.5"
+          />
+          <polygon points="185,99 196,105 185,111" fill="#156c60" />
+
+          <rect
+            x="196"
+            y="60"
+            width="150"
+            height="90"
+            rx="10"
+            fill="#fffdf8"
+            stroke="#b9c4bc"
+          />
+          <text
+            x="210"
+            y="90"
+            font-family="system-ui, sans-serif"
+            font-size="14"
+            fill="#202b29"
+          >
+            518 &times; 518 crop
+          </text>
+          <text
+            x="210"
+            y="110"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            background
+          </text>
+          <text
+            x="210"
+            y="130"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            removed first
+          </text>
+
+          <line
+            x1="346"
+            y1="105"
+            x2="391"
+            y2="105"
+            stroke="#156c60"
+            stroke-width="2.5"
+          />
+          <polygon points="391,99 402,105 391,111" fill="#156c60" />
+
+          <rect
+            x="402"
+            y="45"
+            width="170"
+            height="120"
+            rx="10"
+            fill="#e1ece6"
+            stroke="#156c60"
+            stroke-width="2"
+          />
+          <text
+            x="416"
+            y="78"
+            font-family="system-ui, sans-serif"
+            font-size="14"
+            font-weight="600"
+            fill="#156c60"
+          >
+            FLiTo 1-step
+          </text>
+          <text
+            x="416"
+            y="98"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#202b29"
+          >
+            4.1 GB checkpoint
+          </text>
+          <text
+            x="416"
+            y="118"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#202b29"
+          >
+            0.2 s on a B200
+          </text>
+          <text
+            x="416"
+            y="138"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#202b29"
+          >
+            3.2 s on an M5 Max
+          </text>
+
+          <line
+            x1="572"
+            y1="105"
+            x2="617"
+            y2="105"
+            stroke="#156c60"
+            stroke-width="2.5"
+          />
+          <polygon points="617,99 628,105 617,111" fill="#156c60" />
+
+          <rect
+            x="628"
+            y="60"
+            width="150"
+            height="90"
+            rx="10"
+            fill="#fffdf8"
+            stroke="#b9c4bc"
+          />
+          <text
+            x="642"
+            y="90"
+            font-family="system-ui, sans-serif"
+            font-size="14"
+            fill="#202b29"
+          >
+            LiTo tokens
+          </text>
+          <text
+            x="642"
+            y="110"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            shape plus
+          </text>
+          <text
+            x="642"
+            y="130"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            appearance
+          </text>
+
+          <line
+            x1="778"
+            y1="105"
+            x2="805"
+            y2="105"
+            stroke="#156c60"
+            stroke-width="2.5"
+          />
+          <polygon points="805,99 816,105 805,111" fill="#156c60" />
+
+          <rect
+            x="816"
+            y="30"
+            width="94"
+            height="70"
+            rx="10"
+            fill="#fffdf8"
+            stroke="#b9c4bc"
+          />
+          <text
+            x="826"
+            y="55"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#202b29"
+          >
+            3D Gaussians
+          </text>
+          <text
+            x="826"
+            y="73"
+            font-family="system-ui, sans-serif"
+            font-size="11"
+            fill="#597269"
+          >
+            view-dependent
+          </text>
+          <text
+            x="826"
+            y="89"
+            font-family="system-ui, sans-serif"
+            font-size="11"
+            fill="#597269"
+          >
+            colour
+          </text>
+
+          <rect
+            x="816"
+            y="112"
+            width="94"
+            height="70"
+            rx="10"
+            fill="#fffdf8"
+            stroke="#b9c4bc"
+            stroke-dasharray="5 4"
+          />
+          <text
+            x="826"
+            y="137"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#202b29"
+          >
+            mesh
+          </text>
+          <text
+            x="826"
+            y="155"
+            font-family="system-ui, sans-serif"
+            font-size="11"
+            fill="#597269"
+          >
+            PBR work in
+          </text>
+          <text
+            x="826"
+            y="171"
+            font-family="system-ui, sans-serif"
+            font-size="11"
+            fill="#597269"
+          >
+            progress
+          </text>
+
+          <rect
+            x="196"
+            y="200"
+            width="376"
+            height="70"
+            rx="10"
+            fill="none"
+            stroke="#c1440e"
+            stroke-dasharray="6 5"
+          />
+          <text
+            x="210"
+            y="226"
+            font-family="system-ui, sans-serif"
+            font-size="13"
+            fill="#c1440e"
+          >
+            the 25-step LiTo teacher is training only
+          </text>
+          <text
+            x="210"
+            y="248"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            5.1 s on a B200, 188 s on an M5 Max, at 25 steps
+          </text>
+        </svg>
+        <figcaption>
+          Our diagram of the pipeline the model card and repository describe.
+          Nothing here was run; the times are Apple&#x27;s.
+        </figcaption>
+      </figure>
+
+      <h2 id="numbers">
+        The numbers, and where they disagree<button
+          class="permalink"
+          type="button"
+          data-section="numbers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Apple publishes the same model twice with different timings, which is
+        the first thing to know before quoting a number.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>B200</th>
+            <th>M5 Max MacBook</th>
+            <th>What it measures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Source">Project page</td>
+            <td data-label="B200">67.5 ms</td>
+            <td data-label="M5 Max MacBook">2.5 s</td>
+            <td data-label="What it measures">
+              Stated as the single-step generator&#x27;s speed, next to the FID
+              claim.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Source">Model card and repository</td>
+            <td data-label="B200">0.2 s</td>
+            <td data-label="M5 Max MacBook">3.2 s</td>
+            <td data-label="What it measures">
+              Input image to 3D Gaussians, tokens plus decoding, averaged over
+              50 Objaverse objects, excluding background removal and saving.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Source">Caleb&#x27;s post</td>
+            <td data-label="B200">not stated</td>
+            <td data-label="M5 Max MacBook">10.17 s, on an M3 Max</td>
+            <td data-label="What it measures">
+              One duck, 882,112 splats, generated and saved. A slower chip than
+              the M5 Max, and the save is included.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The gap between 67.5&nbsp;ms and 0.2&nbsp;s is not a rounding error: the
+        model card is explicit that its time includes decoding the tokens into
+        Gaussians and excludes background removal and saving, while the project
+        page states only that the generator runs in 67.5&nbsp;ms. Our reading is
+        that the project page times token generation and the card times the
+        whole path to a viewable object. Apple does not say so, so treat the
+        card numbers as the ones that match what you will feel when you use it.
+        The 10.17&nbsp;s in the post is a third data point, on older hardware
+        and with the file written to disk.
+      </p>
+      <p>
+        The 47% FID improvement cannot be checked at all. The paper is not on
+        arXiv as of 18 Dec 2026, the repository&#x27;s arXiv badge is still a
+        placeholder, and the model card&#x27;s BibTeX entry is a TODO. Nobody
+        outside Apple can name the strongest baseline it beats. The field is
+        also not empty: <a href="https://arxiv.org/abs/2611.34141">Spe3DUp</a>,
+        posted 25 Nov 2026, distils the same kind of teacher with its own
+        trajectory method and reports a 7.7&times; end-to-end speedup, on a
+        different pipeline. Fast image-to-3D is a race with several runners, and
+        a 47% FID claim from one of them is a claim until the paper lands.
+      </p>
+
+      <h2 id="what-you-get">
+        What comes out, and what does not<button
+          class="permalink"
+          type="button"
+          data-section="what-you-get"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The output is a 3D Gaussian splat: a few hundred thousand translucent
+        blobs, each with a position, a shape, a colour and an opacity, which the
+        renderer layers to draw the object from any angle. Because the colour
+        depends on the viewing direction, reflections and highlights hold
+        together as the camera moves, which is what LiTo was built for. The same
+        run can also produce a mesh, a lattice of triangles that modelling
+        software and game engines read, from a voxel decoder fine-tuned on mesh
+        occupancy. The version with physically based materials is released as a
+        preview and off by default, and Apple&#x27;s own README warns to expect
+        triangle soups where the geometry is complex.
+      </p>
+      <p>
+        What it is not: not a clean CAD model, not a watertight surface, not
+        rigged, and not a scene. The demo that generates a room does it object
+        by object, calling the model once per object. One photo of one thing is
+        the unit of work.
+      </p>
+      <p>
+        Inputs are 518&times;518, so the photo is cropped and resized first, and
+        the default background remover is BRIA RMBG-2.0, which is licensed for
+        non-commercial use. The checkpoints themselves range from 0.33&nbsp;GB
+        (the O-Voxel head) to 8.6&nbsp;GB (the first stage of the DMD training
+        recipe); the one-step generator is 4.1&nbsp;GB and includes the
+        tokenizer.
+      </p>
+
+      <h2 id="running-it">
+        What it takes to run, and the licence<button
+          class="permalink"
+          type="button"
+          data-section="running-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Two machines are supported. A Mac with Apple silicon on macOS 14 or
+        later runs the demo through MLX, with setup taking a few minutes. A
+        Linux machine with an NVIDIA GPU runs the demo and the training recipes;
+        the environment is written for A100, H100 and B200 cards, tested on a
+        B200, wants CUDA 12.8 and driver R570 or newer, and takes about 25
+        minutes to set up for the demo alone or about 2.5 hours with training,
+        most of it compiling CUDA extensions. Environment management is pixi,
+        pinned to Python 3.11 and PyTorch 2.9.1. There is no Android build and
+        no arm64 Linux path, so a phone is not a target, and the demo is a local
+        web page on the machine doing the work.
+      </p>
+      <p>
+        The licence is where the enthusiasm should stop. The checkpoints are
+        released under the Apple Machine Learning Research Model licence, and
+        the repository&#x27;s LICENSE grants a personal, non-exclusive right to
+        use, reproduce, modify and redistribute the software, requires the
+        notice to stay, forbids using Apple&#x27;s name or marks to endorse
+        anything, and grants no patent rights. That text does not contain the
+        word &quot;commercial&quot;. Two independent write-ups read it as
+        research only and say the weights cannot be used in commercial products
+        or services. The safe reading is the cautious one: try it, do not ship
+        it, and read the licence yourself before anything else. Two other
+        licences travel with it: the background remover is non-commercial, and
+        DINOv2, which the model downloads at runtime, is Apache-2.0.
+      </p>
+      <div class="card">
+        <b>The practical version.</b> A Mac with an M-series chip and 16&nbsp;GB
+        or more of memory can run this today with no account, no payment and no
+        network after the weights download. A Linux box without an NVIDIA GPU
+        cannot. A phone cannot, at any speed.
+      </div>
+
+      <h2 id="llm-tool">
+        The part that matters for a chatbot<button
+          class="permalink"
+          type="button"
+          data-section="llm-tool"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Apple&#x27;s project page has a section called &quot;FLiTo as a 3D
+        generation tool for LLMs&quot;, and it is the most interesting thing on
+        it. They photographed a break room seven times, had Claude write a
+        coarse three.js scene for the room, then had Claude call FLiTo once per
+        object to generate the individual pieces, all on a Mac. The point is not
+        the room. The point is that a model can be a tool inside an agent loop
+        when one call is fast enough to sit inside a conversation, and that is
+        the difference between 3.2 seconds and the teacher&#x27;s 188.
+      </p>
+      <p>
+        That is also the honest limit of the demo: the agent is doing the
+        planning and the assembly, and the model does one narrow thing well. A
+        tool that returns a 4.1&nbsp;GB generator&#x27;s worth of geometry per
+        call still needs a place to run, and on a phone there is no such place.
+      </p>
+
+      <h2 id="where-this-goes">
+        Where this goes<button
+          class="permalink"
+          type="button"
+          data-section="where-this-goes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Denyut and Daya each carry a roadmap line for this, and the plans live
+        in those repositories rather than here:
+        <a href="https://github.com/irvan-putra/denyut">Denyut</a> and
+        <a href="https://github.com/irvan-putra/daya">Daya</a>. Both are ideas
+        with nothing built.
+      </p>
+
+      <h2 id="open">
+        What is not verified<button
+          class="permalink"
+          type="button"
+          data-section="open"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The paper is not published. Every quality number, including the 47%
+          FID cut and its unnamed baseline, is Apple&#x27;s own measurement and
+          cannot be checked.
+        </li>
+        <li>
+          Nothing was run for this page. No install, no image, no splat, no
+          timing on any machine.
+        </li>
+        <li>
+          The 67.5&nbsp;ms versus 0.2&nbsp;s gap is our reading of two Apple
+          pages, not a statement from Apple.
+        </li>
+        <li>
+          The licence reading is ours. The text grants a personal, non-exclusive
+          licence and does not use the word commercial; the research-only
+          reading comes from secondary coverage, and only a lawyer settles it.
+        </li>
+        <li>
+          Whether a phone could display a 900,000-Gaussian splat at an
+          interactive rate is untested here, and irrelevant to FLiTo itself,
+          which has no mobile path.
+        </li>
+        <li>
+          Caleb&#x27;s 10.17&nbsp;s is one result on one object, and the same
+          thread contains one person who could not reproduce his output at all.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://x.com/calebfahlgren/status/2133614002139988278"
+            >Caleb Fahlgren, post on FLiTo</a
+          >, 17 Dec 2026 17:23 UTC. Read through a mirror of the post, with its
+          replies, on 18 Dec 2026.
+        </li>
+        <li>
+          <a href="https://huggingface.co/apple/FLiTo"
+            >apple/FLiTo on Hugging Face</a
+          >
+          - the model card: the 0.2&nbsp;s and 3.2&nbsp;s timings and what they
+          include, the checkpoint table and sizes, the 518&times;518 input, the
+          licence note, and the TODO BibTeX.
+        </li>
+        <li>
+          <a href="https://github.com/apple-aiml-research/ml-flito"
+            >apple-aiml-research/ml-flito</a
+          >
+          - the repository: hardware prerequisites, setup times, the demo, the
+          PBR mesh preview and its warning, and the LICENSE.
+        </li>
+        <li>
+          <a href="https://apple-aiml-research.github.io/ml-flito/"
+            >FLiTo project page</a
+          >
+          - the abstract, the 67.5&nbsp;ms and 2.5&nbsp;s figures, the FID
+          claim, and the break-room demo with Claude.
+        </li>
+        <li>
+          <a href="https://apple-aiml-research.github.io/ml-lito/"
+            >LiTo project page</a
+          >
+          and the <a href="https://arxiv.org/abs/2603.11047">LiTo paper</a>,
+          March 2026 - the tokenizer FLiTo distils, and the TRELLIS comparisons.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2611.34141">Spe3DUp</a>, 25 Nov 2026 -
+          another fast image-to-3D distillation, with a 7.7&times; end-to-end
+          speedup on its own pipeline.
+        </li>
+        <li>
+          <a href="https://ai-oriens.com/en/news/apple-flito-image-to-3d/"
+            >ORIENS, Apple releases weights of FLiTo</a
+          >, 16 Dec 2026, and
+          <a
+            href="https://pasqualepillitteri.it/en/news/43919/apple-flito-one-photo-3d-object-single-step"
+            >Pasquale Pillitteri</a
+          >, 18 Dec 2026 - the research-only licence reading, the 4.1&nbsp;GB
+          one-step weight, and the Idol, Meshy and SHARP comparisons. Secondary
+          coverage, used only for the licence reading and for what it says about
+          the paper being unpublished.
+        </li>
+      </ul>
+
+      <footer>
+        Note written 18 Dec 2026 from Apple&#x27;s project page, model card and
+        repository, and Caleb Fahlgren&#x27;s post. Nothing was run. Not
+        sponsored; no affiliate links.
+      </footer>
+      <p
+        style="
+          font-size: 14px;
+          color: #597269;
+          font-family: system-ui, sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
