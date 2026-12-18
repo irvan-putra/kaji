@@ -50,7 +50,17 @@ _Generated illustration for the public research index, not a research record._
   the identity problem stays, and a forged spam run becomes outbound spam. Also the honest numbers
   on double opt-in: GetResponse's 2022 comparison of 2.76 billion newsletters has it costing about
   three quarters of the signups and lowering neither complaints nor bounces, so its case is a
-  consent record, not deliverability.
+  consent record, not deliverability. Four points he raised after reading it are answered as well:
+  an instruction beside the link and the browser-level subscribe standard that does not exist, with
+  what such a standard would have to specify; whether mailto really removes the server or only moves
+  it (it moves it, unless list software already reads `+subscribe@`); why a web request waits
+  seconds while a mail queue waits days, which is an availability win that costs the click-time
+  confirmation; and whether a bot can click the confirmation link too (it can, so double opt-in
+  proves control of a mailbox rather than a person). Also a section on RSS as the third option, which needs
+  no address and no consent record because it pulls, and whose decline is a run of reader removals
+  rather than a protocol failure (Safari 6 in 2012, Google Reader in 2013, Firefox 64 in 2018, and
+  Chrome never shipping one), landing on a hybrid: a feed for readers who will not give an address, a
+  confirmed list for those who will, and a mailto fallback for a broken form or a mail-only agent.
 
 - [Pepper's Ghost: a floating image you can build at home](https://vanipy.com/kaji/pepper-ghost/) -
   Instinct's write-up, at Irvan's request, of Pepper's ghost as a hobby build: the 45-degree
