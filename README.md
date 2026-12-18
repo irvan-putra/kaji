@@ -6,7 +6,7 @@ Each note states when its facts were checked, links the official pages it relied
 
 ## Recovered examples and visuals
 
-The [`examples/`](examples/README.md) directory keeps an archived Tumbuh workshop landing-page draft and a conflict-resolution concept. The recipe boxes that used to sit beside them now live in their own repo, [masak](https://vanipy.com/masak/). The Tumbuh example is not an active offer; its signup controls are disabled. Conflict screenshots are concepts using invented items and names.
+The [`examples/`](examples/README.md) directory keeps a conflict-resolution concept. Pages that belong to a project moved to that project's own repo: the recipe boxes and the Indomie card are in [masak](https://vanipy.com/masak/), and the archived Tumbuh workshop landing-page draft is in [tumbuh](https://vanipy.com/tumbuh/first-page-draft/), where its signup controls stay disabled. Conflict screenshots are concepts using invented items and names.
 
 The [synthetic break-even charts](https://vanipy.com/kaji/economics-synthetic/) are a separate public-safe adaptation of an already-public hypothetical example. They are not the original private-valued comparisons.
 
