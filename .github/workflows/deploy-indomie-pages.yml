@@ -1,12 +1,10 @@
-name: Deploy Indomie and synthetic Kaji pages to GitHub Pages
+name: Deploy synthetic Kaji pages to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
       - ".github/workflows/deploy-indomie-pages.yml"
-      - "examples/indomie/**"
-      - "examples/cook/**"
       - "examples/economics-synthetic/**"
       - "examples/tumbuh/**"
       - "site/**"
@@ -27,7 +25,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: https://vanipy.com/kaji/indomie/
+      url: https://vanipy.com/kaji/
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -40,14 +38,6 @@ jobs:
           fetch-depth: 0
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Stage the spec at the /indomie path
-        run: |
-          mkdir -p public/indomie
-          cp -R examples/indomie/. public/indomie/
-      - name: Stage the cook collection
-        run: |
-          mkdir -p public/cook
-          cp -R examples/cook/. public/cook/
       - name: Stage the synthetic break-even page
         run: |
           mkdir -p public/economics-synthetic

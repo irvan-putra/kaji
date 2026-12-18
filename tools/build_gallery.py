@@ -233,7 +233,7 @@ def home():
         hero
         + "<div class='grid'><div class='card'><h3>Apps</h3><p>APK downloads, icons and status for every Android app.</p><div>"
         + btn("Open", "apk/", True)
-        + "</div></div><div class='card'><h3>Web examples</h3><p>Animate, the cook recipe boxes, Indomie, charts and concept pages.</p><div>"
+        + "</div></div><div class='card'><h3>Web examples</h3><p>Animate, charts and concept pages.</p><div>"
         + btn("Open", "web/", True)
         + "</div></div><div class='card'><h3>Research notes</h3><p>Cross-project notes in the repository.</p><div>"
         + btn("Read", "https://github.com/irvan-putra/kaji#notes")
@@ -246,8 +246,6 @@ def home():
         + "</ul>"
     )
     ex = [
-        ("Indomie Mi Goreng: the customizable recipe box", "indomie/"),
-        ("Kaji cook: customizable recipe boxes", "cook/"),
         ("Cash and time: synthetic break-even charts", "economics-synthetic/"),
         ("Tumbuh's first page (draft)", "tumbuh/"),
     ]

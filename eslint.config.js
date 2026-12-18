@@ -6,7 +6,6 @@ module.exports = [
   {
     files: ["site/**/*.js", "examples/**/*.js"],
     // vendored third-party library (Tangle, mootools), not our code
-    ignores: ["examples/indomie/tangle/lib/**"],
     languageOptions: {
       sourceType: "script",
       ecmaVersion: 2022,
