@@ -22,7 +22,9 @@ SITE = ROOT / "site"
 SUMMARIES = ROOT / "gallery" / "page-summaries.json"
 SKIP_TOP = {"apk", "web", "assets"}
 MIN_LENGTH = 40
-PLACEHOLDER = re.compile(r"^\s*(todo|tbd|n/?a|description|summary|placeholder|fixme)\b", re.I)
+PLACEHOLDER = re.compile(
+    r"^\s*(todo|tbd|n/?a|description|summary|placeholder|fixme)\b", re.I
+)
 
 
 def index_pages():
@@ -54,7 +56,10 @@ def main():
         if not text.strip():
             problems.append(f"empty description: {slug}")
         elif len(text.strip()) < MIN_LENGTH:
-            problems.append(f"description too short to say anything ({len(text.strip())} chars): {slug}")
+            problems.append(
+                "description too short to say anything "
+                f"({len(text.strip())} chars): {slug}"
+            )
         elif PLACEHOLDER.match(text):
             problems.append(f"placeholder description: {slug}")
 
