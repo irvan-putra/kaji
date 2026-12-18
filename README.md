@@ -20,6 +20,21 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [A coding agent that keeps analyzing: one complaint, four failures](https://vanipy.com/kaji/agent-overthinking/) -
+  a developer group chat asked whether editing `AGENT.md` or adding a plugin
+  stops a coding agent from circling in analysis. The note splits that one
+  complaint into four measured failures: overthinking, overacting, re-planning
+  after context compaction, and repeating a call that returns the same result.
+  Then the levers in the order worth trying: the effort setting and a turn cap,
+  a check that returns pass or fail, smaller issues, and a short instruction
+  file. The two 2026 studies of `AGENTS.md` are reconciled (no general success
+  gain and over 20% more cost in one, 28.64% faster and 16.58% fewer output
+  tokens in the other, because they measured different files). Also what
+  "lazydev" actually is in its three unrelated forms, and why "Chinese models
+  circle" is not what the loop research found: DeLoop reports loops in Qwen,
+  Llama and Gemini agents alike, and ties them to context compression.
+  [Source note](docs/agent-overthinking.md).
+
 - [The slow query: a 2020 guide, checked against the docs](https://vanipy.com/kaji/sql-query-profiling/) -
   a February 2020 Medium article on profiling SQL queries, taken apart against the PostgreSQL 19
   manual and the MySQL 8.4 one. What survives: `EXPLAIN` does not run the query and
