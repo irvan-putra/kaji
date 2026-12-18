@@ -26,8 +26,8 @@ notice, so treat the check dates as part of the content.
 
 The [`examples/`](examples/README.md) directory keeps three distinct Indomie variants together: the
 user-selected tabular recipe-box card, the
-[customizable Tangle recipe box](https://vanipy.com/kaji/indomie/) based on the card's 500 ml
-recipe, and the separate [400 ml engineering spec](https://vanipy.com/kaji/indomie/instinct/)
+[customizable Tangle recipe box](https://vanipy.com/masak/indomie/) based on the card's 500 ml
+recipe, and the separate [400 ml engineering spec](https://vanipy.com/masak/indomie/instinct/)
 preserved under its own path. They are distinct versions, not one reconciled recipe. The directory
 also contains an archived Tumbuh workshop landing-page draft and a conflict-resolution concept. The
 Tumbuh example is not an active offer; its signup controls are disabled. Conflict screenshots are
