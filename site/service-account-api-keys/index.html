@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A key that is an identity: Google's API key binding rule</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+        margin: 24px 0;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+        max-width: 950px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 18 Dec 2026</nav>
+      <h1>A key that is an identity: Google's API key binding rule</h1>
+      <p>
+        Google Cloud shows one constraint as Active that most people never set:
+        Block service account API key bindings. It stops an API key from being
+        turned into a credential that authenticates as a service account and
+        never expires. This note sets out what the constraint actually blocks,
+        the exception that lets a Gemini key through untouched, what switching
+        it off would open for every project underneath, and what to do on an
+        individual account, where there may be nothing to switch off at all.
+        <b>Checked 18 Dec 2026.</b>
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Read for this note, all of it Google's own
+        documentation, on 18 December 2026: the Organization Policy constraint
+        reference and its list of constraints with a Google-managed default;
+        Restrict IAM service account usage; Manage API keys; Best practices for
+        managing API keys; the Gemini API key page; the secure enterprise
+        foundation controls; the security baseline page; the standalone
+        organization and organization resource pages; the Organization Policy
+        release notes; and the Authentication methods overview. Every rule and
+        error message below is quoted from those pages. Nothing was run: no
+        project was created, no organization policy was changed, no API key was
+        created, and no <code>gcloud</code> command in this note was executed.
+        Where a claim rests on the documentation alone, the Unverified section
+        says so.
+      </div>
+
+      <h2 id="the-constraint">
+        The constraint, and why it is already on<button
+          class="permalink"
+          type="button"
+          data-section="the-constraint"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The console calls it <b>Block service account API key bindings</b>. The
+        constraint id is
+        <code>constraints/iam.managed.disableServiceAccountApiKeyCreation</code
+        >. The two names disagree: the display name says bindings, the id says
+        creation. What it stops is the creation of a key that is bound to a
+        service account. There is no separate binding object to switch off, and
+        searching the documentation for "bindings" leads to the permissions that
+        let you make one, not to the switch.
+      </p>
+      <p>
+        It is a managed constraint, meaning a constraint built on the custom
+        organization policy platform and set to true or false, and it appears on
+        Google's list of constraints that carry a Google-managed default
+        behavior which restricts an operation. The consequence is stated plainly
+        on that page: if the default restricts an operation, the operation is
+        restricted "even if you never explicitly defined an organization
+        policy". To allow it, someone has to write a policy that overrides the
+        parent.
+      </p>
+      <p>
+        That is why the row reads Active on an account where nobody remembers
+        setting anything. An organization policy on a resource is either
+        configured there, inherited from a parent, or the Google-managed
+        default, and the console shows the effective state of all three. The
+        Inactive rows in the same list are the constraints whose default is
+        permissive. Active is not evidence that someone at the company turned
+        this one on.
+      </p>
+      <p>
+        It is worth separating this from the security baseline, because the two
+        get blamed for each other. Google enforces a bundle of seven policies on
+        every organization created on or after 3 May 2024, and that bundle
+        includes disabling service account key creation and upload. This
+        constraint is not in that bundle. Its Active state comes from the
+        managed default on the constraint itself, which is why it shows up the
+        same way on an organization that never wrote a policy at all.
+      </p>
+      <p>
+        The siblings are easy to mix up, and three of them are about a different
+        kind of credential:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Constraint</th>
+            <th>What it governs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>iam.managed.disableServiceAccountApiKeyCreation</code>
+            </td>
+            <td>
+              API keys bound to a service account, the subject of this note
+            </td>
+          </tr>
+          <tr>
+            <td><code>iam.managed.disableServiceAccountKeyCreation</code></td>
+            <td>
+              Downloadable JSON keys for a service account, and Cloud Storage
+              HMAC keys
+            </td>
+          </tr>
+          <tr>
+            <td><code>iam.managed.disableServiceAccountKeyUpload</code></td>
+            <td>Uploading an external public key to a service account</td>
+          </tr>
+          <tr>
+            <td><code>iam.managed.disableServiceAccountCreation</code></td>
+            <td>Creating service accounts at all</td>
+          </tr>
+          <tr>
+            <td><code>iam.managed.disableAccessPolicyBinding</code></td>
+            <td>Binding a V3 access policy to a resource</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="what-an-authorization-key-is">
+        What an authorization key is<button
+          class="permalink"
+          type="button"
+          data-section="what-an-authorization-key-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Google splits API keys in two. A standard key associates a request with
+        a project for billing and quota and does not identify a principal, so
+        IAM cannot check whether the caller is allowed to do the operation. An
+        authorization key is bound to a service account, and a request made with
+        it "is processed as if you used the bound service account to make the
+        request". Google's own one-liner: it "operates in a similar fashion to a
+        long-lived access token".
+      </p>
+      <p>
+        Two APIs are named as supporting authorization keys: AI Platform
+        (<code>aiplatform.googleapis.com</code>) and the Gemini API
+        (<code>generativelanguage.googleapis.com</code>). An API key has no JSON
+        file. The string is the credential, and the only thing that identifies
+        which service account it acts as is the binding.
+      </p>
+      <p>
+        Two details matter for anyone who audits these. Requests authenticated
+        with an authorization key are not recorded in service account usage
+        metrics, which is exactly where a lot of teams look to see which service
+        account is doing what. And this is no longer a side road: Google AI
+        Studio has created every new key as an authorization key since 28 May
+        2026, and the Gemini API now rejects unrestricted standard keys. A
+        personal project that just wants a Gemini key is creating one of these,
+        which is why the constraint turns up in ordinary developer questions and
+        not only in enterprise ones.
+      </p>
+
+      <h2 id="what-it-blocks">
+        What it blocks, exactly<button
+          class="permalink"
+          type="button"
+          data-section="what-it-blocks"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The constraint reference states it in one sentence: when enforced, it
+        "disables creation of API Keys bound to service accounts, unless the API
+        Key's API targets are non-empty and exclusively limited to the
+        allowedServices".
+      </p>
+      <p>
+        Three things follow from that wording. It blocks creation, not use:
+        existing keys keep working, because Google's service account constraints
+        are not retroactive. It has an exception, and the exception is the whole
+        of the constraint's useful surface: a key whose API targets are
+        non-empty and all inside the policy's allowed list is allowed. And the
+        default allowed list is a single entry,
+        <code>generativelanguage.googleapis.com</code>, so a key restricted to
+        the Gemini API passes with no policy change at all.
+      </p>
+      <p>Failing it looks like this:</p>
+      <pre><code>FAILED_PRECONDITION: Operation denied by org policy:
+["constraints/iam.managed.disableServiceAccountApiKeyCreation":
+"When enforced, disables creation of API Keys bound to service accounts."]</code></pre>
+      <p>
+        Making one at all takes three permissions beyond ordinary key work: API
+        Keys Admin, Service Account User, and Service Account API Key Binding
+        Admin. The third is the one specific to this: it is the permission that
+        decides who can turn a key into an identity.
+      </p>
+      <p>
+        The allowlist is recent. The Organization Policy release notes date the
+        <code>allowedServices</code> parameter to 30 June 2026, which is what
+        turned the constraint from an off switch into a narrow allowlist. Before
+        that it was enforce or not, with no middle setting, and that is the
+        shape most of the advice written about it still assumes.
+      </p>
+
+      <h2 id="why-google-ships-it-on">
+        Why Google ships it on<button
+          class="permalink"
+          type="button"
+          data-section="why-google-ships-it-on"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Google is not ambiguous about these keys. From the API keys page: "For
+        APIs that create or manage resources in Google Cloud, don't use
+        authorization keys in production. Only use authorization keys to
+        accelerate initial exploration of Google Cloud."
+      </p>
+      <p>
+        The best-practices page gives the reasons, and they are the ones that
+        answer "why is switching it off dangerous":
+      </p>
+      <ul>
+        <li>
+          API keys are sent alongside requests, so they are more likely to be
+          exposed or logged than a credential that is exchanged for a token.
+        </li>
+        <li>
+          API keys are bearer credentials. Whoever steals an authorization key
+          authenticates as that service account and reaches everything the
+          service account can reach.
+        </li>
+        <li>
+          Authorization keys obscure the identity of the end user in audit logs.
+          The log names the service account, not the person or the workload that
+          used the key.
+        </li>
+        <li>
+          They do not expire. The secure enterprise catalogue says it directly:
+          "These keys don't expire and aren't recommended for production
+          environments."
+        </li>
+      </ul>
+      <p>
+        The restriction surface is narrow as well. Of the four application
+        restrictions Google documents, websites, IP addresses, Android apps and
+        iOS apps, only IP addresses can be applied to an authorization key.
+        There is no referrer check and no app-signing check to fall back on.
+      </p>
+      <p>
+        The one exception Google names is the Gemini API in production, on the
+        argument that it does not create resources in a project. The same page
+        adds the condition that comes with it: make sure the service account the
+        key is bound to holds no IAM roles. The exception is safe because the
+        identity behind the key can do nothing but call that API.
+      </p>
+      <p>
+        The constraint also appears in Google's secure enterprise foundation
+        catalogue as a required control, mapped to NIST 800-53 AC-3, AC-6, CM-7
+        and IA-5, with the note that the service account key creation constraint
+        does not cover it. Two different credentials, two different switches,
+        and closing one does not close the other.
+      </p>
+
+      <h2 id="turning-it-off">
+        What turning it off would open<button
+          class="permalink"
+          type="button"
+          data-section="turning-it-off"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        An organization policy is set at an organization, a folder or a project,
+        and everything below inherits it. The switch is therefore not scoped to
+        the one key somebody is trying to make. Turning it off at the
+        organization turns it off for every project underneath, including the
+        ones whose owners never hear about it.
+      </p>
+      <p>
+        Off means the allowlist stops mattering. Any principal holding the three
+        permissions above can mint a key, bound to any service account it can
+        act as, usable against any API that accepts one. That credential does
+        not expire, cannot be narrowed to a website or an app, does not appear
+        in service account usage metrics, and will be attributed to the service
+        account in the audit log. Revoking it means finding it and deleting it.
+      </p>
+      <p>
+        The difference worth holding on to is this: a leaked standard key costs
+        quota and money, and a leaked authorization key costs whatever the bound
+        service account can reach. The constraint is the line between "an API
+        key is a project's quota handle" and "an API key is a password to a
+        robot that holds IAM roles". That is the whole reason it is on by
+        default.
+      </p>
+      <p>
+        If the blocker is a specific API rather than the constraint as such, the
+        narrow move is the same policy with that service added to the allowlist,
+        at the project rather than the organization. In the console it is Manage
+        policy, override the parent, add a rule, leave enforcement On and enter
+        the service under the user-defined value. With <code>gcloud</code> it is
+        a policy file:
+      </p>
+      <pre><code>name: projects/PROJECT_ID/policies/iam.managed.disableServiceAccountApiKeyCreation
+spec:
+  rules:
+  - enforce: true
+    parameters:
+      allowedServices:
+      - aiplatform.googleapis.com</code></pre>
+      <p>
+        and the same file with the enforcement flipped, if it ever comes to
+        that:
+      </p>
+      <pre><code>name: projects/PROJECT_ID/policies/iam.managed.disableServiceAccountApiKeyCreation
+spec:
+  rules:
+  - enforce: false</code></pre>
+      <p>
+        Both are applied with
+        <code>gcloud org-policies set-policy spec.yaml --update-mask spec</code
+        >. Setting a policy requires the Organization policy administrator role,
+        <code>roles/orgpolicy.policyAdmin</code>, on the resource where the
+        policy is being written.
+      </p>
+
+      <h2 id="individual-account">
+        On an individual account<button
+          class="permalink"
+          type="button"
+          data-section="individual-account"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the part that decides whether the question has an answer at all.
+        A personal Google account does not automatically mean no organization.
+        Google creates a standalone organization when someone signs up for
+        Google Cloud with a Google account: no Cloud Identity, no DNS domain,
+        the account owner made Organization Owner and Organization
+        Administrator, and projects created there sit under an organization
+        resource and inherit its policies. That is why the Organization policies
+        page opens for an individual account in the first place, and why the row
+        is there to read.
+      </p>
+      <p>
+        Older projects can sit under "No organization" instead. Google's words:
+        standalone organizations "aren't available for existing Google Cloud
+        accounts", and changing this policy "requires an organization resource.
+        Projects without an organization aren't supported." On a project under
+        No organization there is no policy to edit. The Google-managed default
+        is the whole policy, and it cannot be overridden, so the row cannot be
+        made Inactive by anyone.
+      </p>
+      <p>
+        With a standalone organization the override is possible in principle,
+        because the account holder is the organization administrator. It takes
+        two steps that the documentation does not put in one place: grant
+        <code>roles/orgpolicy.policyAdmin</code> to the account, which the
+        organization administrator can do, then write the policy at the project.
+        Whether it is a good idea is the previous section. The narrower version,
+        a project-level policy that adds the one service you need to the
+        allowlist, gets the same result for the API you are trying to reach and
+        leaves every other project on the default.
+      </p>
+      <p>
+        If the project is under No organization and a bound key is genuinely
+        required, the only route is to create an organization and move the
+        project into it. Cloud Identity Free gives an organization resource and
+        needs a domain you control. That is a larger change than the problem,
+        and it is not something to do for one key.
+      </p>
+
+      <h2 id="what-to-do-instead">
+        What to do instead, by what you actually need<button
+          class="permalink"
+          type="button"
+          data-section="what-to-do-instead"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>What you need</th>
+            <th>What to do</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A Gemini API key</td>
+            <td>
+              Create it in Google AI Studio. New keys there are authorization
+              keys, already restricted to the Gemini API.
+            </td>
+            <td>
+              The Gemini API is the default allowlist entry, so nothing has to
+              change. Keep the key restricted and out of client code.
+            </td>
+          </tr>
+          <tr>
+            <td>To call Vertex AI from your machine or a server</td>
+            <td>
+              Application Default Credentials with your own user credentials, or
+              service account impersonation. No key.
+            </td>
+            <td>
+              Google's authentication guidance puts impersonation and ADC ahead
+              of keys, and neither is affected by this constraint.
+            </td>
+          </tr>
+          <tr>
+            <td>To call Vertex AI from CI</td>
+            <td>Workload Identity Federation.</td>
+            <td>
+              A federated identity instead of a long-lived secret, so there is
+              nothing to leak or rotate.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              A bound key for another API, and you control the organization
+            </td>
+            <td>
+              Set a project-level policy with that service in
+              <code>allowedServices</code>, then put an IP restriction on the
+              key.
+            </td>
+            <td>
+              The narrowest form that works, and the only restriction an
+              authorization key accepts is IP.
+            </td>
+          </tr>
+          <tr>
+            <td>A JSON service account key instead</td>
+            <td>
+              Check <code>iam.managed.disableServiceAccountKeyCreation</code>
+              first.
+            </td>
+            <td>
+              It is a different constraint, enforced by default for
+              organizations created on or after 3 May 2024, and it is a
+              persistent credential either way.
+            </td>
+          </tr>
+          <tr>
+            <td>A tutorial that says to switch the constraint off</td>
+            <td>
+              Run it in a throwaway project, or find the step that needs the key
+              and replace that step.
+            </td>
+            <td>
+              Google's own framing for these keys is first exploration, not
+              production.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The useful question to ask back is what the key is for. Every row above
+        replaces the key with either a credential that expires or an identity
+        that gets logged, which is the direction Google is already pushing the
+        Gemini API, and it is why the constraint exists rather than being an
+        oversight someone needs to work around.
+      </p>
+
+      <h2 id="unverified">
+        What this note did not establish<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Whether a given console row reads Active because of the Google-managed
+          default or because of an explicit policy inherited from above. The
+          documentation says both produce the effective state; no real policy
+          was inspected for this note.
+        </li>
+        <li>
+          Whether a standalone organization can write this policy before the
+          account grants itself <code>roles/orgpolicy.policyAdmin</code>. The
+          role is documented as required; the console flow was not tried.
+        </li>
+        <li>
+          Whether a project under No organization has any supported path at all.
+          The documentation says such projects are not supported for this
+          change, and that was not tested.
+        </li>
+        <li>
+          The full list of APIs that accept authorization keys. Google's page
+          says the list "includes" AI Platform and the Gemini API, which reads
+          as partial.
+        </li>
+        <li>
+          How the Gemini API's fast-acting enforcement against leaked
+          authorization keys behaves in practice. That is a vendor description,
+          not something measured here.
+        </li>
+        <li>
+          The exact console labels and button order on the Organization policies
+          page in December 2026. This note follows the documented flow rather
+          than a screenshot.
+        </li>
+        <li>
+          Nothing was created or changed to write this: no project, no
+          organization policy, no key, no <code>gcloud</code> call.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Google Cloud,
+          <a
+            href="https://docs.cloud.google.com/organization-policy/reference/org-policy-constraints"
+            >Organization policy constraints</a
+          >, including the list of automatically enforced constraints.
+        </li>
+        <li>
+          Google Cloud,
+          <a
+            href="https://docs.cloud.google.com/organization-policy/restrict-service-accounts"
+            >Restrict IAM service account usage</a
+          >, updated 10 December 2026.
+        </li>
+        <li>
+          Google Cloud,
+          <a href="https://docs.cloud.google.com/docs/authentication/api-keys"
+            >Manage API keys</a
+          >.
+        </li>
+        <li>
+          Google Cloud,
+          <a
+            href="https://docs.cloud.google.com/docs/authentication/api-keys-best-practices"
+            >Best practices for managing API keys</a
+          >, updated 16 December 2026.
+        </li>
+        <li>
+          Google Cloud,
+          <a
+            href="https://docs.cloud.google.com/organization-policy/release-notes"
+            >Organization Policy Service release notes</a
+          >, entry for 30 June 2026.
+        </li>
+        <li>
+          Google Cloud,
+          <a
+            href="https://docs.cloud.google.com/organization-policy/apply-policies"
+            >Apply organization policies</a
+          >.
+        </li>
+        <li>
+          Google Cloud,
+          <a
+            href="https://docs.cloud.google.com/docs/security/security-best-practices-catalog/secure-enterprise-foundations"
+            >Secure enterprise foundation controls</a
+          >.
+        </li>
+        <li>
+          Google Cloud,
+          <a
+            href="https://docs.cloud.google.com/resource-manager/docs/manage-baseline-constraints"
+            >Manage Google Cloud security baseline constraints</a
+          >, updated 10 December 2026.
+        </li>
+        <li>
+          Google Cloud,
+          <a
+            href="https://docs.cloud.google.com/resource-manager/docs/standalone-organization-overview"
+            >Set up standalone organizations</a
+          >, updated 10 December 2026, and
+          <a
+            href="https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization"
+            >Set up a Google Cloud organization resource</a
+          >, updated 3 December 2026.
+        </li>
+        <li>
+          Google Cloud,
+          <a href="https://docs.cloud.google.com/docs/authentication"
+            >Authentication methods</a
+          >, updated 17 December 2026, and
+          <a
+            href="https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys"
+            >Best practices for managing service account keys</a
+          >.
+        </li>
+        <li>
+          Google AI for Developers,
+          <a href="https://ai.google.dev/gemini-api/docs/api-key"
+            >Using Gemini API keys</a
+          >.
+        </li>
+      </ul>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
