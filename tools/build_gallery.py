@@ -226,9 +226,7 @@ def notes():
         out.append((t, str(rel.parent) + "/", created("site/" + str(rel))))
     out.sort(key=lambda x: x[0].lower())
     out.sort(key=lambda x: _created_key(x[2]), reverse=True)
-    return "".join(
-        _li(t, u, iso, summaries.get(u.strip("/"), "")) for t, u, iso in out
-    )
+    return "".join(_li(t, u, iso, summaries.get(u.strip("/"), "")) for t, u, iso in out)
 
 
 def source_notes_section():
