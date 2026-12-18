@@ -20,6 +20,18 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Colour cycling: Mark Ferrari's still images that move](https://vanipy.com/kaji/mark-ferrari-color-cycling/) -
+  Gregory Wieber's 63-second Short on 18 Dec 2026 explaining how Mark Ferrari's 1990s landscapes
+  animate without a single pixel moving. The technique is palette cycling: one 640 x 480 image of
+  256 colour indices, a palette, and a list of cycle ranges. Checked against the published scene
+  files, the video's numbers hold: the waterfall range it highlights really is slots 196-202, one of
+  sixteen cycle rows in the night waterfall, six of them seven-slot bands at one rate, which is the
+  stacked construction Ferrari describes in his GDC talk. Two simplifications: 256 colours is a
+  display format, and the constraint behind the technique was floppy space and slow CPUs rather than
+  memory; and the snow cycles in ten-slot bands, not the two slots the overlay highlights. Also who
+  Ferrari is, where the art shipped, and how to build the effect today with an MIT-licensed editor.
+  [Source note](docs/mark-ferrari-color-cycling.md).
+
 - [Why Yii3 stays in PHP, and what that argument leaves out](https://vanipy.com/kaji/yii3-rust-rewrite/) -
   the Yii team's 18 December post on not rewriting Yii3 in Rust, read against the benchmark it
   comes from. The 200 ms argument is sound and the arithmetic checks out; the 11.2x it leans on
