@@ -245,17 +245,6 @@ def home():
         + notes()
         + "</ul>"
     )
-    ex = [
-        ("Cash and time: synthetic break-even charts", "economics-synthetic/"),
-    ]
-    ex = [(t, u, created("examples/" + u)) for t, u in ex]
-    ex.sort(key=lambda x: _created_key(x[2]), reverse=True)
-    body += (
-        h2p("Examples", "examples")
-        + '<ul class="index">'
-        + "".join(_li(t, u, iso) for t, u, iso in ex)
-        + "</ul>"
-    )
     return page(
         "kaji",
         "Research notes, apps and examples from building personal software. Every note and page is indexed below.",

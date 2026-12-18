@@ -8,8 +8,6 @@ Each note states when its facts were checked, links the official pages it relied
 
 The [`examples/`](examples/README.md) directory keeps a conflict-resolution concept. Pages that belong to a project moved to that project's own repo: the recipe boxes and the Indomie card are in [masak](https://vanipy.com/masak/), and the archived Tumbuh workshop landing-page draft is in [tumbuh](https://vanipy.com/tumbuh/first-page-draft/), where its signup controls stay disabled. Conflict screenshots are concepts using invented items and names.
 
-The [synthetic break-even charts](https://vanipy.com/kaji/economics-synthetic/) are a separate public-safe adaptation of an already-public hypothetical example. They are not the original private-valued comparisons.
-
 This repo also includes illustrations alongside the Android-update, application-ID, zero-cash, and conflict-resolution research notes. They are explicitly labeled as illustrations, not product screenshots or measured evidence.
 
 ## Research index illustration
@@ -19,6 +17,14 @@ This repo also includes illustrations alongside the Android-update, application-
 _Generated illustration for the public research index, not a research record._
 
 ## Notes
+
+- [Cash and time: two break-evens, one hypothetical download](https://vanipy.com/kaji/economics-synthetic/) -
+  the zero-cash break-even method run once on invented inputs: a $15 download, 35 hours at an assumed
+  $12/hour. Cash is positive at ten sales while the hours are still unpaid, and time only pays back at
+  35 sales on Gumroad's fees or 32 on Lemon Squeezy's. Every figure was recomputed on 18 Dec 2026 and
+  both platforms' fee pages re-read the same day: the rates behind the charts had not moved, Discover's
+  30% cut and the $20,000/month 5% tier are now on the page, and payout fees stay outside the model.
+  [Source note](docs/economics-synthetic.md).
 
 - [Colour cycling: Mark Ferrari's still images that move](https://vanipy.com/kaji/mark-ferrari-color-cycling/) -
   Gregory Wieber's 63-second Short on 18 Dec 2026 explaining how Mark Ferrari's 1990s landscapes
