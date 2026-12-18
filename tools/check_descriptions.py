@@ -32,7 +32,9 @@ def index_pages():
         rel = f.relative_to(SITE)
         if len(rel.parts) == 1 or rel.parts[0] in SKIP_TOP:
             continue
-        title = re.search(r"<title>(.*?)</title\s*>", f.read_text(errors="ignore"), re.S)
+        title = re.search(
+            r"<title>(.*?)</title\s*>", f.read_text(errors="ignore"), re.S
+        )
         if not title:
             continue
         out[str(rel.parent)] = title.group(1).strip()
