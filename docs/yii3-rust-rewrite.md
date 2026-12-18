@@ -4,7 +4,7 @@
 
 [Kaji](../) / Explainer / Rewriting in a faster language
 
-Irvan's ask on 18 Dec 2026, in his words: "Kaji this: https://www.yiiframework.com/news/864/we-are-not-rewriting-yii3-in-rust". The page reads the post in full, checks its numbers against the benchmark suite it comes from, and separates the author's claims from what is verifiable.
+Irvan's ask on 18 Dec 2026, in his words: "Kaji this", with [the Yii post](https://www.yiiframework.com/news/864/we-are-not-rewriting-yii3-in-rust). The page reads it in full, checks its numbers against the benchmark suite it comes from, and separates the author's claims from what is verifiable.
 
 ## What the post says
 
