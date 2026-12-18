@@ -20,6 +20,16 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Pepper's Ghost: a floating image you can build at home](https://vanipy.com/kaji/pepper-ghost/) -
+  Instinct's write-up, at Irvan's request, of Pepper's ghost as a hobby build: the 45-degree
+  glass and hidden-screen optics, why plain glass gives a pale doubled ghost and a coated sheet
+  or one-way film does not, five builds costed from a free plastic sheet up to a TV stage, the
+  parts and prices seen on 18 Dec 2026 in Jakarta (A4 frame with glass Rp46,200, 3 mm acrylic
+  50x60 cm Rp89,000, one-way film Rp31,000, 3 mm clear glass about Rp90,000 per m2), and what
+  is worth making with it: a teleprompter for his talks, a haunted case for game night, a
+  talking portrait paired with the standup ball. Idea stage; nothing bought or built.
+  [Source note](docs/pepper-ghost.md).
+
 - [A coding agent that keeps analyzing: one complaint, four failures](https://vanipy.com/kaji/agent-overthinking/) -
   a developer group chat asked whether editing `AGENT.md` or adding a plugin
   stops a coding agent from circling in analysis. The note splits that one
