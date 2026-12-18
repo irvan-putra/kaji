@@ -133,8 +133,10 @@
         font-size: 0.9em;
       }
       h3 {
-        font-size: 21px;
-        margin-top: 36px;
+        font:
+          500 22px/1.3 Georgia,
+          serif;
+        margin-top: 44px;
       }
       .callout {
         padding: 22px;
@@ -211,8 +213,12 @@
         gets: a page might be able to detect that a mailto click did nothing; AI
         assistants have removed the friction the mailto was supposed to have;
         and if any message arriving at an address like news@ counts as a
-        subscription, the parsing problem disappears. This note takes the three
-        in turn.
+        subscription, the parsing problem disappears. Five more came after he
+        read the first version: an instruction beside the link and the browser
+        standard behind it, whether the mailto really removes the server, how a
+        web request's patience compares with a mail queue's, whether a bot can
+        click the confirmation link too, and whether a feed makes a better third
+        route. This note takes them in turn.
       </p>
       <div class="callout">
         <b>Short version.</b> A signup form is not there to add a step. It is
@@ -223,7 +229,9 @@
         deliverability trick: the largest public comparison found it does not
         lower complaints or bounces, and it costs about three quarters of the
         signups. What it buys is a verified address and a consent record, which
-        is a legal and social problem rather than a statistical one.
+        is a legal and social problem rather than a statistical one. Both routes
+        can be automated, so the confirmation step is the one that carries the
+        weight either way: it proves control of a mailbox, not a person.
       </div>
 
       <h2 id="what-this-is">
@@ -747,6 +755,121 @@
         mail.
       </p>
 
+      <h2 id="instruction-and-standard">
+        An instruction beside the link, and the standard that does not
+        exist<button
+          class="permalink"
+          type="button"
+          data-section="instruction-and-standard"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        His first point after reading it: "maybe an instruction near mailto will
+        do the trick for AI agent and human visitor? Kind of wish there is a web
+        standard for newsletter subscription that browser can adopt." The
+        instruction works, and it works better than it sounds, because a link
+        can already carry the command. The browser-level part does not exist,
+        and the useful question is what it would have to say.
+      </p>
+      <p>What a page can declare today:</p>
+      <ul>
+        <li>
+          <b>The command, inside the link.</b> RFC 6068 defines
+          <code>subject</code>, <code>body</code>, <code>cc</code> and
+          <code>in-reply-to</code> in a mailto URI, and requires a client to
+          build the message from the subject and the body. So the link can open
+          a mail window with "subscribe" in the subject and the address already
+          in the body. The instruction is then the prefilled message, not a
+          sentence asking the visitor to write one.
+        </li>
+        <li>
+          <b>The channel, in a header.</b> RFC 2369's List-Subscribe says where
+          to subscribe and asks for a mailto option beside any other protocol. A
+          client or an agent that reads headers does not have to parse the page
+          at all.
+        </li>
+        <li>
+          <b>The endpoint, in a link relation.</b> <code>rel=subscribe</code> is
+          an experimental rel value in the IndieWeb for pointing a home page at
+          a subscription endpoint. It is used on a handful of personal sites,
+          and no browser does anything with it.
+        </li>
+        <li>
+          <b>The action, for an agent.</b> WebMCP, from the section above, is
+          the nearest thing to a typed subscribe declaration an agent can call,
+          and it is a Chrome experiment that needs JavaScript.
+        </li>
+        <li>
+          <b>Not this one.</b> The only <code>subscribe</code> a browser itself
+          exposes is <code>PushManager.subscribe</code>, which registers for Web
+          Push notifications from the site. It needs a service worker, it is not
+          about email, and it is not a mailing list.
+        </li>
+      </ul>
+      <p>
+        What is missing is the part his wish is really about: an action the
+        browser understands, with a place to put it, that reports back. Nothing
+        in the HTML standard, RFC 2369, RFC 6068 or RFC 8058 defines one, and
+        the search behind this note found no published proposal for it.
+      </p>
+      <p>
+        If one were designed today, these are the pieces it would have to
+        specify:
+      </p>
+      <ul>
+        <li>
+          <b>One declaration, with the list's identity.</b> A stable list ID,
+          the mailto URI, the HTTPS endpoint, and which one the page prefers, in
+          one place that a browser, a page script and an agent can all read.
+        </li>
+        <li>
+          <b>The words.</b> What the visitor is agreeing to, carried with the
+          request, so the record the site stores is the wording the visitor saw
+          and not a summary of it written later.
+        </li>
+        <li>
+          <b>The confirmation, in the protocol.</b> The step that makes the
+          subscription real should be part of the standard rather than left to
+          each site to invent, or the standard only automates the unconfirmed
+          case.
+        </li>
+        <li>
+          <b>A result.</b> The browser has to learn whether the subscription was
+          confirmed, not only that a window opened. This is the piece a mailto
+          cannot supply today, and a standard without it is a prettier mailto.
+        </li>
+        <li>
+          <b>The exit, on the same route.</b> One-click unsubscribe already
+          exists as an HTTPS POST with a mailto alternative in the headers; the
+          subscribe half needs the matching declaration.
+        </li>
+        <li>
+          <b>Abuse rules.</b> A per-address throttle, and the rule that only
+          someone who can read the mailbox can complete a subscription.
+        </li>
+        <li>
+          <b>A form an agent can read.</b> The same declaration as a typed
+          action, so an assistant does not have to scrape a page for an address,
+          which is what it does now.
+        </li>
+        <li>
+          <b>Somewhere for it to live.</b> An affordance beside the address bar
+          is where a browser-level version would earn its place, because the
+          browser already holds the visitor's address and knows whether they are
+          signed in.
+        </li>
+      </ul>
+      <p>
+        Until something like that exists, the instruction is the practical
+        version, and it costs one line: put the command in the link, and a
+        sentence beside it saying what to send. That helps a person who does not
+        know what to write and an agent that would otherwise guess.
+      </p>
+
       <h2 id="inbox-rule">
         If any message to news@ is a subscription<button
           class="permalink"
@@ -904,6 +1027,58 @@
         wearing a technical hat.
       </p>
 
+      <h3 id="bot-confirmation">Can a bot click the confirmation link too?</h3>
+      <p>
+        His fourth point: "Web form and clicking the confirmation link can also
+        be automated." Yes, completely. A bot submits the form with an address
+        it controls, then reads that mailbox over IMAP or a disposable-inbox API
+        and follows the link. Nothing in the flow asks for a person.
+      </p>
+      <p>
+        So double opt-in does not prove humanity, and it never could. What it
+        proves is control of that mailbox at that moment. That is a smaller
+        claim than "a real person wants your newsletter", and it is the claim
+        the law and the list actually need.
+      </p>
+      <p>What it still stops, that an unconfirmed mailto does not:</p>
+      <ul>
+        <li>
+          <b>Someone else's address.</b> A bot can subscribe its own mailbox. It
+          cannot confirm one it cannot read, so the forged run that subscribes a
+          few thousand strangers stops at the confirmation step.
+        </li>
+        <li>
+          <b>Typos and dead addresses</b>, caught before they reach the list and
+          bounce against your sending reputation.
+        </li>
+        <li>
+          <b>A fait accompli.</b> An unconfirmed message has already joined the
+          list. A confirmation is only a request, so it can be throttled per
+          address and dropped.
+        </li>
+        <li>
+          <b>The record.</b> The timestamp and the wording shown are stored at
+          the moment the link is followed, which is the moment the person or the
+          bot agreed.
+        </li>
+      </ul>
+      <p>
+        The limit is worth saying plainly. A bot with a thousand mailboxes is a
+        thousand genuine subscribers, and nothing in the confirmation notices.
+        The only things that would are rate limits, a proof of work or a
+        captcha, and those are exactly the gates that shut out the assistant he
+        was asking about. That is the trade, and it is why the confirmation step
+        is the fair gate: a person and an agent can both complete it, and
+        neither can complete it for someone else.
+      </p>
+      <p>
+        It also means the form and the mailto are not different in bot
+        resistance. Both are automatable, and a mailto with a confirmation is as
+        automated as a form with one. What separates them is who writes first
+        and what the site knows at the click, not whether a machine can do the
+        work.
+      </p>
+
       <h2 id="where-he-wins">
         Where his instinct wins<button
           class="permalink"
@@ -924,10 +1099,15 @@
           exists.
         </li>
         <li>
-          <b>It costs nothing to run.</b> No form handler, no database, no page.
-          For a one-person newsletter that is a real advantage, and the
-          confirmation step can be a reply rather than a link, which is how
-          Mailman and Google Groups do it.
+          <b
+            >It costs nothing to run, if something already reads the address.</b
+          >
+          No form handler, no database, no page, because the list software you
+          already run accepts the subscribe by mail. For a one-person newsletter
+          on top of Mailman, Google Groups or Groups.io that is a real
+          advantage, and the confirmation step can be a reply rather than a
+          link. Without that software the cost comes back as an inbox to read,
+          which the next section is about.
         </li>
         <li>
           <b>The visitor keeps their own copy.</b> A sent message in their
@@ -980,6 +1160,153 @@
         </li>
       </ul>
 
+      <h2 id="server-cost">
+        Does mailto remove the server?<button
+          class="permalink"
+          type="button"
+          data-section="server-cost"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        His second point: "Form still works without JavaScript but then it add
+        the web server of the page to process the form." That is right, and the
+        mailto does not remove the cost. It moves it. A form needs an endpoint.
+        A mailto needs something to read the mailbox, and unless a program is
+        already reading that address, nothing happens at all.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>What you already run</th>
+            <th>What the form needs</th>
+            <th>What the mailto needs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What you already run">
+              List software that speaks email: Mailman, Google Groups, Groups.io
+            </td>
+            <td data-label="What the form needs">
+              A page and something to post it to, or the list software's own
+              form
+            </td>
+            <td data-label="What the mailto needs">
+              Nothing new. The list software already reads
+              <code>+subscribe@</code> and sends the confirmation
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What you already run">
+              A hosted newsletter service
+            </td>
+            <td data-label="What the form needs">
+              The embed form or the API the service publishes
+            </td>
+            <td data-label="What the mailto needs">
+              Whatever inbound address the service offers, which was not checked
+              for this note
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What you already run">Neither</td>
+            <td data-label="What the form needs">
+              A hosted form endpoint, which is someone else's server
+            </td>
+            <td data-label="What the mailto needs">
+              A mailbox someone has to read, which is the handler you were
+              avoiding
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The middle row is where most one-person newsletters sit. A hosted
+        service gives you a form endpoint because that is the path it sells;
+        whether it also accepts a subscribe by email is a product question, and
+        this note did not check it.
+      </p>
+      <p>
+        Where the work lands is not the same size either. A form endpoint
+        validates the address while the person is still on the page, rate limits
+        by address and by IP, stores the wording and the time, and issues the
+        token for the confirmation. An inbox gives you free text: the subscribe
+        request, a support question, an invoice, an unsubscribe and a forged
+        spam run all arrive in one queue, and telling them apart is the parsing
+        this design was meant to avoid.
+      </p>
+      <p>
+        The case where the mailto genuinely costs nothing is the first row, and
+        Groups.io shows how small it can be: send an empty message to
+        <code>groupname+subscribe@groups.io</code>, and it replies with a
+        confirmation request you must answer before you join. If the group's
+        owner has turned off joining by email, the message bounces instead. That
+        is a subscription with no page, no handler and no code, because someone
+        else already runs the server.
+      </p>
+
+      <h2 id="timeouts">
+        Seconds on the web, days in the mail queue<button
+          class="permalink"
+          type="button"
+          data-section="timeouts"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        His third point is about time: "a web server has a much shorter timeout
+        than mail processing does." That is the clearest technical advantage the
+        mailto has, and it is worth stating without hedging.
+      </p>
+      <p>
+        A form's work has to finish while the visitor is waiting on the
+        connection, which is seconds, and less at a proxy in front of the app.
+        Anything slower has to be acknowledged at once and queued behind that
+        acknowledgement, and if the endpoint does not answer in time the visitor
+        gets an error page. Mail has no such deadline. A message is handed to a
+        submission server and then passed from queue to queue: store and
+        forward, with retries on any temporary failure. RFC 5321's sending
+        strategy asks a sender to wait before retrying, with intervals of at
+        least 30 minutes, and to keep trying for 4 to 5 days before giving up;
+        Postfix's default queue lifetime is 5 days. So a subscribe message can
+        sit in a queue for minutes with nobody watching, and the receiving side
+        can take as long as it likes.
+      </p>
+      <p>
+        That is availability a form cannot match. The mailto path does not need
+        an endpoint that answers in a second, it does not stop working when the
+        site is down, and the mail can be handled by a different machine from
+        the one serving the page.
+      </p>
+      <p>
+        The other side of it is what the same property costs. Because nothing
+        answers at the click, the site cannot confirm the subscription at the
+        moment it is made. A form knows its submission landed and can say "check
+        your inbox" honestly. A mailto does not even know the message arrived,
+        and will not know for minutes, so the confirmation email is still
+        required. The confirmation was already the recommendation on this page
+        for other reasons; the timeout is a second reason, not an escape from
+        it.
+      </p>
+      <p>
+        Failures also get quieter. A form fails loudly: an error page, a retry,
+        a line in the log with the request attached. Mail fails quietly. A
+        bounce goes back to the sender, not to the site, so the site learns
+        about a dead address only if it reads its own bounces, and it may not
+        have been the sender at all. A message caught by a spam filter is
+        accepted and dropped. A forged From address means the bounce lands in a
+        stranger's inbox. The visitor, meanwhile, sees a sent message and
+        assumes they are subscribed, which is the worst failure of the set,
+        because it looks like success to the only person who could retry.
+      </p>
+
       <h2 id="shape">
         If you want email-first anyway, the shape that works<button
           class="permalink"
@@ -1022,6 +1349,148 @@
         </li>
       </ul>
 
+      <h2 id="rss">
+        RSS, the third option<button
+          class="permalink"
+          type="button"
+          data-section="rss"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        His fifth point is about RSS: he wonders whether a hybrid is best, and
+        he noticed the other thing that has changed: "browsers have been
+        removing RSS support". That matters, because a feed is the one subscribe
+        mechanism this page had not covered, and it is different in kind from
+        the other three.
+      </p>
+      <p>
+        A feed needs no address. The reader pulls, and the publisher pushes
+        nothing and holds nothing. There is no list, so there is no consent
+        record to keep, no unsubscribe duty, no bounce, no complaint and nothing
+        to leak. That is the whole legal and social problem above, gone rather
+        than solved. The price is the other side of the same coin: the publisher
+        never learns who is reading, cannot tell a person from an aggregator in
+        the fetch log, and cannot reach a reader who has stopped checking.
+      </p>
+      <p>
+        The protocol was never the problem. Atom is an IETF standard, RSS 2.0 is
+        a published specification, and HTML defines feed autodiscovery: a
+        <code>link rel="alternate" type="application/rss+xml"</code> in the head
+        of a page, which browsers once turned into a feed button beside the
+        address bar. That button is exactly the browser-level affordance the
+        email world is missing, and it existed.
+      </p>
+      <p>Then the readers went away, in a short stretch:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Who</th>
+            <th>What happened</th>
+            <th>When</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Who">Safari</td>
+            <td data-label="What happened">
+              The built-in reader and the RSS button were removed in Safari 6
+            </td>
+            <td data-label="When">July 2012</td>
+          </tr>
+          <tr>
+            <td data-label="Who">Google Reader</td>
+            <td data-label="What happened">
+              Announced in March, powered down on 1 July
+            </td>
+            <td data-label="When">2013</td>
+          </tr>
+          <tr>
+            <td data-label="Who">Chrome</td>
+            <td data-label="What happened">
+              Never shipped a built-in reader. Feed subscription came from
+              Google's RSS Subscription Extension, an add-on
+            </td>
+            <td data-label="When">from 2010</td>
+          </tr>
+          <tr>
+            <td data-label="Who">Firefox</td>
+            <td data-label="What happened">
+              Feed preview and Live Bookmarks became add-ons only in Firefox 64
+            </td>
+            <td data-label="When">11 December 2018</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Each of those is a product decision, not a protocol failure.
+        Autodiscovery still works if a reader is installed; what died was the
+        moment a page could offer a feed to someone who did not already have a
+        reader. A newsletter took that job by default, because it needs no
+        reader and it asks for an address.
+      </p>
+      <p>
+        Two things follow. A feed is the best route for the reader who will not
+        give an address, and for an agent, which can fetch one without having an
+        identity at all. And the decline is a reminder that a subscribe route
+        survives on being visible: the email route's missing browser affordance
+        is the same gap that closed RSS, one layer down.
+      </p>
+
+      <h2 id="hybrid">
+        The hybrid: a feed, a list, and a mailto<button
+          class="permalink"
+          type="button"
+          data-section="hybrid"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        So yes, a hybrid is the honest answer, and it is three routes with three
+        different jobs.
+      </p>
+      <ul>
+        <li>
+          <b>A feed for the people who will not give an address.</b> One XML
+          file, no endpoint, no consent record, nothing to leak. It also serves
+          agents and anyone who wants to watch without being watched. Publish it
+          with the autodiscovery link on the page so a reader can find it.
+        </li>
+        <li>
+          <b>A confirmed email list for the people who will.</b> That is where
+          the record, the delivery guarantee and the unsubscribe obligation
+          live. Single opt-in is the cheap version and the one the numbers
+          favour; the confirmation is what buys the record, so take it.
+        </li>
+        <li>
+          <b>A mailto fallback beside the form.</b> It costs one line, it works
+          when the endpoint is down or JavaScript is off, and it gives an agent
+          with only a mail account a way in. Point it at a command address, put
+          the command in the prefilled subject, and answer with a confirmation.
+        </li>
+      </ul>
+      <p>
+        What that arrangement avoids is choosing for the visitor. The form stays
+        the default, the feed is there for someone who will not hand over an
+        address, and the mailto covers the case where neither of the other two
+        can run.
+      </p>
+      <p>
+        What it costs is upkeep and one dishonest temptation. Three routes are
+        three things to keep working, three places where the promise of an
+        unsubscribe has to be kept, and one number that must not be added up: a
+        feed fetch is not a subscriber, so keep it out of the list count. The
+        feed also has no way to tell you it broke, the same quiet failure the
+        mailto has, and the answer is the same in both cases: a check that
+        fetches your own feed and fails when it stops parsing.
+      </p>
+
       <h2 id="not-checked">
         What is not checked<button
           class="permalink"
@@ -1059,6 +1528,36 @@
         <li>
           Google's sender guidelines are quoted as published. They apply to mail
           sent to Gmail recipients and are not a universal rule.
+        </li>
+        <li>
+          No browser interface for subscribing was found: the HTML standard, RFC
+          2369, RFC 6068 and RFC 8058 were read for this note and none defines
+          one. That is a search of those documents, not proof that no proposal
+          exists anywhere.
+        </li>
+        <li>
+          Whether the hosted newsletter services people actually use accept an
+          inbound subscribe address was not checked. The email-first systems
+          checked here are Mailman, Google Groups and Groups.io.
+        </li>
+        <li>
+          Groups.io's join-by-email flow is read from its members manual, not
+          run. The bounce it describes when a group has turned the feature off
+          was not triggered.
+        </li>
+        <li>
+          The bot that reads a mailbox and confirms a subscription is reasoning
+          from the flow. No bot was written for this note.
+        </li>
+        <li>
+          No RSS usage number is offered. The claim that feeds declined rests on
+          the reader removals listed, not on subscriber counts, which no one
+          publishes.
+        </li>
+        <li>
+          The feed as a route for agents, and the hybrid itself, are reasoning
+          from the design. Neither was built or measured for this note, and no
+          agent was pointed at a feed here.
         </li>
       </ul>
 
@@ -1215,6 +1714,108 @@
           >
           (2011, archived) - the older comparison reporting 48.3% fewer bounces,
           cited only to show how much the numbers moved between eras.
+        </li>
+        <li>
+          <a href="https://www.rfc-editor.org/info/rfc6068/">RFC 6068</a> - the
+          <code>subject</code> and <code>body</code> fields of a mailto URI, and
+          the requirement that a client build the message from them.
+        </li>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/API/PushManager/subscribe"
+            >MDN, PushManager.subscribe</a
+          >
+          - the browser's push subscription, which is notifications from a site
+          and not a mailing list.
+        </li>
+        <li>
+          <a href="https://indieweb.org/rel-subscribe"
+            >IndieWeb, rel-subscribe</a
+          >
+          - the experimental rel value for pointing a page at a subscription
+          endpoint, and the handful of sites that use it.
+        </li>
+        <li>
+          <a
+            href="https://groups.io/helpcenter/manual/membersmanual/joining_leaving_groups/joining_groups_by_email.htm"
+            >Groups.io, joining a group by email</a
+          >
+          - the <code>groupname+subscribe@groups.io</code> address, the empty
+          message it accepts, the confirmation request that must be answered,
+          and the delivery failure when a group has turned email joining off.
+        </li>
+        <li>
+          <a href="https://www.rfc-editor.org/info/rfc5321/">RFC 5321</a> - the
+          store-and-forward model and the sending strategy in section 4.5.4.1:
+          delay before retrying, intervals of at least 30 minutes, and 4 to 5
+          days before giving up.
+        </li>
+        <li>
+          <a href="https://www.postfix.org/postconf.5.html"
+            >Postfix, postconf</a
+          >
+          - <code>maximal_queue_lifetime</code>, whose default of 5 days is the
+          queue patience a subscribe message gets on a default install.
+        </li>
+        <li>
+          <a href="https://www.w3.org/TR/websub/">W3C, WebSub</a> - the closest
+          thing the web has to a standard subscription protocol: a
+          Recommendation, hub-validated, and server to server for feeds, with no
+          browser interface and nothing about email lists.
+        </li>
+        <li>
+          <a href="https://www.rfc-editor.org/info/rfc4287/">RFC 4287</a> -
+          Atom, the IETF's feed format, and the sibling of RSS 2.0 as a
+          syndication protocol.
+        </li>
+        <li>
+          <a href="https://www.rssboard.org/rss-specification"
+            >RSS 2.0 specification</a
+          >
+          - the published format the other half of the feed world uses.
+        </li>
+        <li>
+          <a href="https://blog.whatwg.org/feed-autodiscovery"
+            >WHATWG blog, feed autodiscovery</a
+          >
+          - the link type added to HTML so a page can point at its own feed,
+          which is what a browser's feed button read.
+        </li>
+        <li>
+          <a href="https://www.firefox.com/en-US/firefox/64.0/releasenotes/"
+            >Firefox 64 release notes</a
+          >
+          and
+          <a
+            href="https://support.mozilla.org/en-US/kb/feed-reader-replacements-firefox"
+            >Mozilla's feed reader replacements page</a
+          >
+          - feed preview and Live Bookmarks removed in Firefox 64 on 11 December
+          2018, and available only as add-ons after that.
+        </li>
+        <li>
+          <a
+            href="https://www.macworld.com/article/218621/clearing_up_mountain_lion_confusion.html"
+            >Macworld, clearing up Mountain Lion confusion</a
+          >
+          - Safari 6's removal of the RSS feature in July 2012, and the error it
+          shows instead.
+        </li>
+        <li>
+          <a
+            href="https://blog.google/company-news/inside-google/company-announcements/a-second-spring-of-cleaning/"
+            >Google, a second spring of cleaning</a
+          >
+          - the 13 March 2013 announcement that Google Reader would be retired
+          on 1 July 2013.
+        </li>
+        <li>
+          <a
+            href="http://googlesystem.blogspot.com/2010/06/on-google-chromes-lack-of-native.html"
+            >Google System, on Chrome's lack of native feed support</a
+          >
+          (2010) - Chrome as the one popular browser that neither detected nor
+          previewed feeds, and the extension that stood in for it.
         </li>
       </ul>
       <footer>
