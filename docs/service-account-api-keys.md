@@ -4,7 +4,7 @@ Markdown copy of <https://vanipy.com/kaji/service-account-api-keys/> . Built wit
 
 Kaji / Research · 18 Dec 2026
 
-Google Cloud shows one constraint as Active that most people never set: Block service account API key bindings. It stops an API key from being turned into a credential that authenticates as a service account and never expires. This note sets out what the constraint actually blocks, the exception that lets a Gemini key through untouched, what switching it off would open for every project underneath, and what to do on an individual account, where there may be nothing to switch off at all. **Checked 18 Dec 2026.**
+Google Cloud shows one constraint as Active that most people never set: Block service account API key bindings. It stops an API key from being turned into a credential that authenticates as a service account and never expires. This note sets out what the constraint actually blocks, the exception that lets a Gemini key through untouched, what switching it off would open for every project underneath, and the two parts of the answer for an individual account: whether the policy can be changed there at all, and the sanctioned way to call Vertex AI from an application outside Google Cloud, with the walkthrough most people follow checked against Google's own documentation. **Checked 18 Dec 2026.**
 
 ## The constraint, and why it is already on
 
@@ -107,24 +107,81 @@ Both are applied with `gcloud org-policies set-policy spec.yaml --update-mask sp
 
 This is the part that decides whether the question has an answer at all. A personal Google account does not automatically mean no organization. Google creates a standalone organization when someone signs up for Google Cloud with a Google account: no Cloud Identity, no DNS domain, the account owner made Organization Owner and Organization Administrator, and projects created there sit under an organization resource and inherit its policies. That is why the Organization policies page opens for an individual account in the first place, and why the row is there to read.
 
+The console is where this becomes concrete. The Organization policies page is reached from an organization selector, and the constraint row belongs to that organization, so a project that shows this page at all has an organization resource above it, and the override is possible in principle. What the row does not tell you is who set it, which is why the default matters: nobody did.
+
 Older projects can sit under "No organization" instead. Google's words: standalone organizations "aren't available for existing Google Cloud accounts", and changing this policy "requires an organization resource. Projects without an organization aren't supported." On a project under No organization there is no policy to edit. The Google-managed default is the whole policy, and it cannot be overridden, so the row cannot be made Inactive by anyone.
 
 With a standalone organization the override is possible in principle, because the account holder is the organization administrator. It takes two steps that the documentation does not put in one place: grant `roles/orgpolicy.policyAdmin` to the account, which the organization administrator can do, then write the policy at the project. Whether it is a good idea is the previous section. The narrower version, a project-level policy that adds the one service you need to the allowlist, gets the same result for the API you are trying to reach and leaves every other project on the default.
 
 If the project is under No organization and a bound key is genuinely required, the only route is to create an organization and move the project into it. Cloud Identity Free gives an organization resource and needs a domain you control. That is a larger change than the problem, and it is not something to do for one key.
 
-## What to do instead, by what you actually need
+## Calling Vertex AI from an external app
 
-| What you need                                                 | What to do                                                                                                  | Why                                                                                                                                               |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A Gemini API key                                              | Create it in Google AI Studio. New keys there are authorization keys, already restricted to the Gemini API. | The Gemini API is the default allowlist entry, so nothing has to change. Keep the key restricted and out of client code.                          |
-| To call Vertex AI from your machine or a server               | Application Default Credentials with your own user credentials, or service account impersonation. No key.   | Google's authentication guidance puts impersonation and ADC ahead of keys, and neither is affected by this constraint.                            |
-| To call Vertex AI from CI                                     | Workload Identity Federation.                                                                               | A federated identity instead of a long-lived secret, so there is nothing to leak or rotate.                                                       |
-| A bound key for another API, and you control the organization | Set a project-level policy with that service in `allowedServices`, then put an IP restriction on the key.   | The narrowest form that works, and the only restriction an authorization key accepts is IP.                                                       |
-| A JSON service account key instead                            | Check `iam.managed.disableServiceAccountKeyCreation` first.                                                 | It is a different constraint, enforced by default for organizations created on or after 3 May 2024, and it is a persistent credential either way. |
-| A tutorial that says to switch the constraint off             | Run it in a throwaway project, or find the step that needs the key and replace that step.                   | Google's own framing for these keys is first exploration, not production.                                                                         |
+This is the goal that sends most people to this constraint, and the one it does not stand in the way of. Calling Vertex AI from an app outside Google Cloud takes a service account with the narrowest role that does the job, and credentials the app presents at run time. Google's authentication page for the Gemini platform, which is the API behind `aiplatform.googleapis.com`, names three places those credentials can come from, and the order is the recommendation.
 
-The useful question to ask back is what the key is for. Every row above replaces the key with either a credential that expires or an identity that gets logged, which is the direction Google is already pushing the Gemini API, and it is why the constraint exists rather than being an oversight someone needs to work around.
+1. **Workload Identity Federation.** Google's words: "The preferred method to set up authentication from outside of Google Cloud." The app trades its own platform identity, an AWS role, a GitHub Actions job, an OIDC token from any provider, for short-lived Google credentials. Nothing long-lived is stored in the app.
+
+2. **Impersonation.** A principal holding Service Account Token Creator on the service account mints short-lived access tokens for it. Locally that is `gcloud auth application-default login --impersonate-service-account=SERVICE_ACCT_EMAIL`, which writes an ADC file the Go, Java, Node.js and Python libraries can read. The token expires, and the log records who asked for it.
+
+3. **A service account key file.** Download a JSON key, point `GOOGLE_APPLICATION_CREDENTIALS` at it, and the client libraries pick it up. Google's own framing of when: "If you cannot use a user account or service account impersonation for local development, you can use a service account key." It is the fallback, and it is a password that never expires.
+
+The setup in front of all three is the same two commands:
+
+```bash
+gcloud iam service-accounts create my-app \
+  --display-name="External app"
+gcloud projects add-iam-policy-binding PROJECT_ID \
+  --member="serviceAccount:my-app@PROJECT_ID.iam.gserviceaccount.com" \
+  --role=roles/aiplatform.user
+```
+
+Two notes on that role. It is the predefined role for using Vertex AI rather than administering it, and an app that only makes prediction calls can be narrower still with a custom role holding `aiplatform.endpoints.predict`. And the console no longer calls it Vertex AI User: the same role ID now displays as Agent Platform User, so a tutorial that says "grant Vertex AI User" and a console that offers "Agent Platform User" are the same step.
+
+Now the constraint's position, which is narrower than the question assumes. It does not touch any of the three routes above. It blocks creating an API key that is bound to a service account, and a key file, an impersonated token and a federated credential are three other kinds of credential, none of them an API key.
+
+Where it does bite is a specific shape of tutorial. The Gemini platform accepts API keys for two methods only, `generateContent` and `streamGenerateContent`. Anything else on that API cannot be called with an API key at all. So the blocked case is an app making one of those two calls, following a guide that says "create an API key", and wanting the key bound to a service account so the call carries an identity. That is exactly what the constraint refuses, and the fix is to move the app to ADC rather than to open the constraint for every project underneath.
+
+The constraint that usually bites instead is the sibling. Downloading a JSON service account key is governed by `iam.managed.disableServiceAccountKeyCreation`, part of the baseline Google enforces on organizations created on or after 3 May 2024. On a new personal account that is the switch that says no to "create key", and it says no for the same reason: the file is a password that never expires. Its answer is the same shape, which is why the order above matters.
+
+What "using a service account properly" comes down to, then, is four things: one service account per app, the narrowest role that works, a credential that expires rather than a file that does not, and no Owner or Editor on the service account. If the app runs on Google Cloud, attach the service account to the resource and the app holds no credential at all.
+
+## The walkthrough, checked step by step
+
+Vectorize publishes a how-to for connecting its RAG pipeline to Vertex AI, and it is the shape most people will follow: enable the API, create a service account, give it a role, download a JSON key, paste the key into the other service. That is an external app in exactly the sense above, so it is worth walking through. Read against Google's documentation, two of its four steps hold as written, one role choice will not work for prediction, and the last step is the one an individual account is most likely to be stopped at.
+
+| Step                       | What the guide says                                                                                                                                                           | Checked against Google                                                                                                                                                                                                                                                                                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Enable the API             | APIs and Services, search for Vertex AI, click Enable. The step heading says Cloud Storage, which reads like a copy-paste slip, because the action it describes is Vertex AI. | Holds. The API has to be enabled on the project before a call will work.                                                                                                                                                                                                                                                                                       |
+| Create the service account | APIs and Services, Credentials, Create credentials, Service account.                                                                                                          | Holds. It is one of the documented ways to do it; `gcloud iam service-accounts create` is the same thing from a terminal.                                                                                                                                                                                                                                      |
+| Grant a role               | Grant the service account the Viewer role.                                                                                                                                    | Does not hold for this job. Google documents Vertex AI User (`roles/aiplatform.user`, now displayed as Agent Platform User) for using Vertex AI, and a custom role carrying `aiplatform.endpoints.predict` for prediction only. Viewer is read-only and does not carry that permission, so expect the first call to be refused even though the account exists. |
+| Create a JSON key          | Open the Keys tab, Add key, Create new key, JSON, then save the downloaded file.                                                                                              | Holds as a mechanism, and is the step most likely to fail on an individual account: creating a JSON key is what `iam.managed.disableServiceAccountKeyCreation` blocks, and that one is enforced by default on organizations created on or after 3 May 2024.                                                                                                    |
+
+So steps 1 and 2 are fine, step 3 needs the right role, and step 4 is where the account type decides the outcome. On a project under a standalone organization created at signup, step 4 is likely to be refused. If the integration will accept an identity instead of a key file, use impersonation or federation and skip it.
+
+If the integration only accepts a key file, that is the integration's limit and not Google's, and the key becomes the defensible exception: a service account of its own, only `aiplatform.endpoints.predict`, a key you can rotate and delete, and the understanding that the file is now a long-lived secret sitting in someone else's system. That is the case where a key is a reasonable answer. It is also the case Google warns about.
+
+Nothing in this walkthrough meets the constraint the question started from. It creates a service account key, which is the sibling constraint. The API key binding constraint appears only in a different tutorial, the kind that says "create an API key" and hands the string to a client library.
+
+### Which error you actually got
+
+The two constraints are one word apart in the console and produce different messages, so the message is the fastest way to tell which one refused you.
+
+| The message                                                                                                                 | The constraint                                                                | What it means                                                                                      |
+| --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `FAILED_PRECONDITION: Key creation is not allowed on this service account.`                                                 | `iam.managed.disableServiceAccountKeyCreation`                                | The JSON key download. Nothing to do with the constraint this note is about.                       |
+| `FAILED_PRECONDITION: Operation denied by org policy: ["constraints/iam.managed.disableServiceAccountApiKeyCreation": ...]` | `iam.managed.disableServiceAccountApiKeyCreation`, the one this note is about | An API key being bound to a service account. Switch the app to ADC rather than opening the policy. |
+
+## The short version
+
+| What you need                                                     | What to do                                                                                                  | Why                                                                                                                                               |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| To call Vertex AI from an app outside Google Cloud                | Service account plus Workload Identity Federation, impersonation, or a key file as the last resort.         | None of the three is an API key, so this constraint never enters the picture.                                                                     |
+| A Gemini API key                                                  | Create it in Google AI Studio. New keys there are authorization keys, already restricted to the Gemini API. | The Gemini API is the default allowlist entry, so nothing has to change. Keep the key restricted and out of client code.                          |
+| A bound API key for another API, and you control the organization | Set a project-level policy with that service in `allowedServices`, then put an IP restriction on the key.   | The narrowest form that works, and the only restriction an authorization key accepts is IP.                                                       |
+| A JSON service account key instead                                | Check `iam.managed.disableServiceAccountKeyCreation` first.                                                 | It is a different constraint, enforced by default for organizations created on or after 3 May 2024, and it is a persistent credential either way. |
+| A tutorial that says to switch the constraint off                 | Run it in a throwaway project, or find the step that needs the key and replace that step.                   | Google's own framing for these keys is first exploration, not production.                                                                         |
+
+The useful question to ask back is what the key is for. Every row above replaces a long-lived secret with either a credential that expires or an identity that gets logged, which is the direction Google is already pushing the Gemini API, and it is why the constraint exists rather than being an oversight someone needs to work around.
 
 ## What this note did not establish
 
@@ -133,6 +190,12 @@ The useful question to ask back is what the key is for. Every row above replaces
 - Whether a standalone organization can write this policy before the account grants itself `roles/orgpolicy.policyAdmin`. The role is documented as required; the console flow was not tried.
 
 - Whether a project under No organization has any supported path at all. The documentation says such projects are not supported for this change, and that was not tested.
+
+- Whether a JSON service account key is actually blocked on a standalone organization. The baseline applies to organizations created on or after 3 May 2024 and a standalone organization is created at signup, but no personal project was tested for this note.
+
+- Whether every external app can avoid a key file. Workload Identity Federation needs the app's platform to issue a token Google can verify, and an app on a host that cannot do that may still need the key, which is why the documentation keeps the key as the last option.
+
+- That the Viewer role fails at a prediction call. The permission list is documented and Viewer is read-only, but no call was made to see the refusal.
 
 - The full list of APIs that accept authorization keys. Google's page says the list "includes" AI Platform and the Gemini API, which reads as partial.
 
@@ -164,4 +227,12 @@ The useful question to ask back is what the key is for. Every row above replaces
 
 - Google Cloud, [Authentication methods](https://docs.cloud.google.com/docs/authentication), updated 17 December 2026, and [Best practices for managing service account keys](https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys).
 
+- Google Cloud, [Authenticate to Gemini platform](https://docs.cloud.google.com/vertex-ai/docs/authentication), updated 15 December 2026, and [Set up ADC for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment).
+
+- Google Cloud, [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation), and [Service account impersonation](https://docs.cloud.google.com/iam/docs/impersonating-service-accounts).
+
+- Google Cloud, [Vertex AI access control](https://cloud.google.com/vertex-ai/generative-ai/docs/access-control) for the predefined roles.
+
 - Google AI for Developers, [Using Gemini API keys](https://ai.google.dev/gemini-api/docs/api-key).
+
+- Vectorize, [How to Create a GCP Service Account for use with Google Vertex AI](https://docs.vectorize.io/build-deploy/external-service-setup/how-to/google-vertex-ai/create-a-gcp-service-account-for-google-vertex-ai/), read 18 December 2026 as the third-party walkthrough this note checks, not as an authority.
