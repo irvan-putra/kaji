@@ -20,7 +20,7 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
-- [The slow query: a 2020 profiling guide, checked against the docs](https://vanipy.com/kaji/sql-query-profiling/) -
+- [The slow query: a 2020 guide, checked against the docs](https://vanipy.com/kaji/sql-query-profiling/) -
   a February 2020 Medium article on profiling SQL queries, taken apart against the PostgreSQL 19
   manual and the MySQL 8.4 one. What survives: `EXPLAIN` does not run the query and
   `EXPLAIN ANALYZE` does, with the `BEGIN`/`ROLLBACK` wrapper for statements that write; a plain

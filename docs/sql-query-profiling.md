@@ -1,4 +1,4 @@
-# The slow query: a 2020 profiling guide, checked against the docs
+# The slow query: a 2020 guide, checked against the docs
 
 Markdown copy of <https://vanipy.com/kaji/sql-query-profiling/> . Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
 
