@@ -27,7 +27,10 @@ _Generated illustration for the public research index, not a research record._
   parts and prices seen on 18 Dec 2026 in Jakarta (A4 frame with glass Rp46,200, 3 mm acrylic
   50x60 cm Rp89,000, one-way film Rp31,000, 3 mm clear glass about Rp90,000 per m2), and what
   is worth making with it: a teleprompter for his talks, a haunted case for game night, a
-  talking portrait paired with the standup ball. Idea stage; nothing bought or built.
+  talking portrait paired with the standup ball. It also answers why a teleprompter needs the
+  45-degree sheet instead of a big monitor or TV: eye contact survives only a few centimetres
+  of offset at arm's length, glass is the one thing the camera can look through, and a larger
+  screen further away shows no more words per glance. Idea stage; nothing bought or built.
   [Source note](docs/pepper-ghost.md).
 
 - [A coding agent that keeps analyzing: one complaint, four failures](https://vanipy.com/kaji/agent-overthinking/) -
