@@ -20,6 +20,18 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [FLiTo: a photo to a 3D object in one step](https://vanipy.com/kaji/flito/) -
+  Apple's one-step image-to-3D model, read from Caleb Fahlgren's post of 17 Dec 2026 and from Apple's
+  own pages. What it is: LiTo's 25-step teacher distilled into one pass, 518 x 518 photo in, 3D
+  Gaussians with view-dependent colour and an optional mesh out. The timings disagree between two
+  Apple pages (67.5 ms on a B200 on the project page, 0.2 s on the model card, which counts the
+  decode and excludes background removal and saving), the 47% FID cut cannot be checked because the
+  paper is not published, and the weights are research-only, so the honest answer to "can I use
+  this" is try it, do not ship it. Also the part that matters for a chatbot: Apple's own break-room
+  demo where Claude wrote the three.js scene and called FLiTo once per object, which only works
+  because one call is 3.2 seconds and not 188.
+  [Source note](docs/flito.md).
+
 - [Newsletter signup: the form, the mailto, and what each proves](https://vanipy.com/kaji/newsletter-form-vs-mailto/) -
   why a newsletter takes an address in a form instead of a mailto that the visitor sends first,
   written from Irvan's three objections. Whether a page can detect that a mailto did nothing (the
