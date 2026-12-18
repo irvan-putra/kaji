@@ -1,10 +1,24 @@
 name: sync cards from releases
-# Manual. Run after an app release:
+# Scheduled every 6 hours, and on demand.
+#
+# It used to be manual only, and that is exactly how the gallery fell behind:
+# bidik shipped 0.1.37 through 0.1.39 on 17 Dec, nobody ran the sync, and its
+# card still read 0.1.17 when patuh's run went red on 18 Dec. A card that only
+# moves when someone remembers is drift waiting to happen, so the same script
+# now runs itself. It writes only when a release is newer or different, so a
+# quiet run makes no commit.
+#
 #   gh workflow run sync-releases.yml -R irvan-putra/kaji -f apply=true
-# Default is a dry run. It writes only to this repo with the built-in token
-# (no other repo, no extra secret). A push made with the built-in token does
-# not start other workflows, so the last step starts the Pages deploy itself.
+#
+# On demand the default is still a dry run. It writes only to this repo with
+# the built-in token (no other repo, no extra secret). A push made with the
+# built-in token does not start other workflows, so the last step starts the
+# Pages deploy itself.
 on:
+  schedule:
+    # Every 6 hours: a release can leave the card stale for at most a few
+    # hours, and a quiet run costs a few API calls and no commit.
+    - cron: "0 */6 * * *"
   workflow_dispatch:
     inputs:
       apply:
@@ -34,14 +48,15 @@ jobs:
       - name: sync
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          APPLY: ${{ inputs.apply }}
+          # A scheduled run always applies; a manual run applies only on request.
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
           ONLY: ${{ inputs.only }}
         run: |
           args=""
           [ "$APPLY" = "true" ] && args="--apply"
           python3 tools/sync_releases.py $args --only "$ONLY"
       - name: commit, push, deploy
-        if: ${{ inputs.apply }}
+        if: ${{ github.event_name == 'schedule' || inputs.apply }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
