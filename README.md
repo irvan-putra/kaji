@@ -20,6 +20,17 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Newsletter signup: the form, the mailto, and what each proves](https://vanipy.com/kaji/newsletter-form-vs-mailto/) -
+  why a newsletter takes an address in a form instead of a mailto that the visitor sends first,
+  written from Irvan's three objections. Whether a page can detect that a mailto did nothing (the
+  blur hack, what Chromium exposes and what it deliberately does not, and why a Gmail handler moves
+  focus without sending anything), what an AI assistant changes and what it does not, and the
+  strongest objection: if any message to news@ counts as a subscription the parser disappears but
+  the identity problem stays, and a forged spam run becomes outbound spam. Also the honest numbers
+  on double opt-in: GetResponse's 2022 comparison of 2.76 billion newsletters has it costing about
+  three quarters of the signups and lowering neither complaints nor bounces, so its case is a
+  consent record, not deliverability.
+
 - [Pepper's Ghost: a floating image you can build at home](https://vanipy.com/kaji/pepper-ghost/) -
   Instinct's write-up, at Irvan's request, of Pepper's ghost as a hobby build: the 45-degree
   glass and hidden-screen optics, why plain glass gives a pale doubled ghost and a coated sheet

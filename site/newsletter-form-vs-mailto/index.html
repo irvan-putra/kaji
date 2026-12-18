@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Newsletter signup: the form, the mailto, and what each proves</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+      }
+      code {
+        font-size: 0.9em;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
+      .card {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin: 18px 0;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      figure {
+        margin: 24px 0;
+      }
+      figure svg {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      figcaption {
+        font-size: 14px;
+        color: #597269;
+        margin-top: 8px;
+      }
+      .tag {
+        color: #156c60;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .figure-scroll {
+        overflow-x: auto;
+      }
+      .figure-scroll svg {
+        min-width: 680px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Explainer · 18 Dec 2026</nav>
+      <p class="tag">EXPLAINER · CHECKED 18 DEC 2026 · AI-WRITTEN</p>
+      <h1>
+        Newsletter signup: the form, the mailto, and what each one can prove
+      </h1>
+      <p>
+        Irvan asked on 18 Dec 2026, in his words: "i have been wondering why
+        websites accept input email address for newsletter subscribe rather than
+        it becomes a mailto which will add the email address to the email client
+        because the visitor is the one sending email first". He then pushed back
+        three times, and each objection is worth more than the answer it usually
+        gets: a page might be able to detect that a mailto click did nothing; AI
+        assistants have removed the friction the mailto was supposed to have;
+        and if any message arriving at an address like news@ counts as a
+        subscription, the parsing problem disappears. This note takes the three
+        in turn.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> A signup form is not there to add a step. It is
+        there to make a record, and to keep someone else's address out of your
+        list. A mailto can be made to work, and the systems that do email-first
+        subscription properly, Mailman and Google Groups, still send a
+        confirmation before they add anyone. Double opt-in is not a
+        deliverability trick: the largest public comparison found it does not
+        lower complaints or bounces, and it costs about three quarters of the
+        signups. What it buys is a verified address and a consent record, which
+        is a legal and social problem rather than a statistical one.
+      </div>
+
+      <h2 id="what-this-is">
+        What the question is<button
+          class="permalink"
+          type="button"
+          data-section="what-this-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Three designs get called "subscribe", and they fail in different places.
+        The table is about the moment of the click, since that is where the
+        argument is.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Design</th>
+            <th>Who writes first</th>
+            <th>What the site learns at that moment</th>
+            <th>What it can prove later</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Design">Signup form, single opt-in</td>
+            <td data-label="Who writes first">The visitor, into your page</td>
+            <td data-label="What the site learns">
+              The address, typed and validated, plus the time, the page and the
+              wording shown
+            </td>
+            <td data-label="What it can prove">
+              That a browser submitted this address. Not that its owner did
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Design">Form plus confirmation email</td>
+            <td data-label="Who writes first">
+              The visitor, then they click a link in their inbox
+            </td>
+            <td data-label="What the site learns">
+              The same, then a link click tied to a token you issued
+            </td>
+            <td data-label="What it can prove">
+              That whoever can read that mailbox asked to be on the list
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Design">mailto: link</td>
+            <td data-label="Who writes first">
+              The visitor, in their own mail client, to your address
+            </td>
+            <td data-label="What the site learns">Nothing at all</td>
+            <td data-label="What it can prove">
+              That a message arrived claiming to come from an address
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Design">Email to a command address</td>
+            <td data-label="Who writes first">
+              The visitor, to news@ or news+subscribe@
+            </td>
+            <td data-label="What the site learns">Nothing at all</td>
+            <td data-label="What it can prove">
+              The same as above, plus whatever the message body says
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The last two rows are where his question lives, and the fourth one is
+        where his strongest objection lives, so most of this page is about it.
+      </p>
+
+      <figure>
+        <div class="figure-scroll">
+          <svg
+            viewBox="0 0 880 460"
+            role="img"
+            aria-label="Two flows side by side. In the mailto flow the page can only guess that focus moved; after the click it cannot see whether a message was written or sent. In the form flow the site's own server records the submission and sends the confirmation, so every step leaves a record."
+          >
+            <defs>
+              <marker
+                id="arrow"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0,0 L10,5 L0,10 z" fill="#156c60" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="880" height="460" fill="#fffdf8" />
+            <text
+              x="20"
+              y="40"
+              font-family="system-ui, sans-serif"
+              font-size="13"
+              font-weight="700"
+              letter-spacing="0.08em"
+              fill="#156c60"
+            >
+              MAILTO LINK
+            </text>
+            <g
+              font-family="system-ui, sans-serif"
+              font-size="14"
+              fill="#202b29"
+              text-anchor="middle"
+            >
+              <rect
+                x="20"
+                y="70"
+                width="170"
+                height="80"
+                rx="10"
+                fill="#f4f1eb"
+                stroke="#d9dfda"
+              />
+              <text x="105" y="115">Click the mailto</text>
+              <rect
+                x="220"
+                y="70"
+                width="190"
+                height="80"
+                rx="10"
+                fill="#f4f1eb"
+                stroke="#d9dfda"
+              />
+              <text x="315" y="97">Browser hands the</text>
+              <text x="315" y="116">URL to the OS or</text>
+              <text x="315" y="135">a web handler</text>
+              <rect
+                x="470"
+                y="70"
+                width="170"
+                height="80"
+                rx="10"
+                fill="#f4f1eb"
+                stroke="#d9dfda"
+                stroke-dasharray="6 5"
+              />
+              <text x="555" y="97">Compose window</text>
+              <text x="555" y="116">opens, maybe</text>
+              <rect
+                x="670"
+                y="70"
+                width="190"
+                height="80"
+                rx="10"
+                fill="#f4f1eb"
+                stroke="#d9dfda"
+                stroke-dasharray="6 5"
+              />
+              <text x="765" y="97">Message written</text>
+              <text x="765" y="116">and sent, maybe</text>
+            </g>
+            <line
+              x1="190"
+              y1="110"
+              x2="216"
+              y2="110"
+              stroke="#156c60"
+              stroke-width="2"
+              marker-end="url(#arrow)"
+            />
+            <line
+              x1="410"
+              y1="110"
+              x2="466"
+              y2="110"
+              stroke="#156c60"
+              stroke-width="2"
+              marker-end="url(#arrow)"
+            />
+            <line
+              x1="640"
+              y1="110"
+              x2="666"
+              y2="110"
+              stroke="#156c60"
+              stroke-width="2"
+              marker-end="url(#arrow)"
+            />
+            <line
+              x1="440"
+              y1="56"
+              x2="440"
+              y2="180"
+              stroke="#156c60"
+              stroke-width="2"
+              stroke-dasharray="7 6"
+            />
+            <text
+              x="448"
+              y="196"
+              font-family="system-ui, sans-serif"
+              font-size="12.5"
+              fill="#156c60"
+            >
+              the page's view ends here
+            </text>
+            <text
+              x="20"
+              y="222"
+              font-family="system-ui, sans-serif"
+              font-size="13"
+              fill="#597269"
+            >
+              Two unknowns after the click: was a message written, and was it
+              sent.
+            </text>
+            <text
+              x="20"
+              y="288"
+              font-family="system-ui, sans-serif"
+              font-size="13"
+              font-weight="700"
+              letter-spacing="0.08em"
+              fill="#156c60"
+            >
+              SIGNUP FORM
+            </text>
+            <g
+              font-family="system-ui, sans-serif"
+              font-size="14"
+              fill="#202b29"
+              text-anchor="middle"
+            >
+              <rect
+                x="20"
+                y="318"
+                width="170"
+                height="80"
+                rx="10"
+                fill="#e1ece6"
+                stroke="#d9dfda"
+              />
+              <text x="105" y="363">Submit the form</text>
+              <rect
+                x="220"
+                y="318"
+                width="190"
+                height="80"
+                rx="10"
+                fill="#e1ece6"
+                stroke="#d9dfda"
+              />
+              <text x="315" y="345">Server checks it,</text>
+              <text x="315" y="364">stores it as pending</text>
+              <rect
+                x="470"
+                y="318"
+                width="170"
+                height="80"
+                rx="10"
+                fill="#e1ece6"
+                stroke="#d9dfda"
+              />
+              <text x="555" y="345">Confirmation</text>
+              <text x="555" y="364">email arrives</text>
+              <rect
+                x="670"
+                y="318"
+                width="190"
+                height="80"
+                rx="10"
+                fill="#e1ece6"
+                stroke="#d9dfda"
+              />
+              <text x="765" y="345">Link click, then</text>
+              <text x="765" y="364">a subscriber record</text>
+            </g>
+            <line
+              x1="190"
+              y1="358"
+              x2="216"
+              y2="358"
+              stroke="#156c60"
+              stroke-width="2"
+              marker-end="url(#arrow)"
+            />
+            <line
+              x1="410"
+              y1="358"
+              x2="466"
+              y2="358"
+              stroke="#156c60"
+              stroke-width="2"
+              marker-end="url(#arrow)"
+            />
+            <line
+              x1="640"
+              y1="358"
+              x2="666"
+              y2="358"
+              stroke="#156c60"
+              stroke-width="2"
+              marker-end="url(#arrow)"
+            />
+            <text
+              x="20"
+              y="428"
+              font-family="system-ui, sans-serif"
+              font-size="13"
+              fill="#597269"
+            >
+              Every step leaves a record you can show, and the site sends the
+              first message.
+            </text>
+          </svg>
+        </div>
+        <figcaption>
+          The same click, and two different amounts of knowledge. The dashed
+          boxes are the part the page has to guess about. The confirmation step
+          in the lower row is the one the email-first design can do by reply
+          instead of by link. On a phone the diagram scrolls sideways.
+        </figcaption>
+      </figure>
+
+      <h2 id="detection">
+        Can a page tell that a mailto did nothing?<button
+          class="permalink"
+          type="button"
+          data-section="detection"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Partly, with hacks, and never in a way a site can rely on. The mechanism
+        explains why. When a mailto link is clicked the browser does not
+        navigate: it takes the URL, escapes it, and hands it to the operating
+        system, which looks up the registered handler for <code>mailto:</code>
+        and starts it. If the handler is a web app, the browser opens it in a
+        tab. Either way the page that holds the link gets no return value, no
+        event and no error. The call is fire and forget, and the mail client is
+        a different program that the page has no handle on.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Signal</th>
+            <th>What it actually shows</th>
+            <th>How it fails</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Signal">
+              <code>blur</code> and <code>focus</code> on the window
+            </td>
+            <td data-label="What it shows">
+              Something else took focus: a mail app window, a new webmail tab,
+              the phone's app switcher
+            </td>
+            <td data-label="How it fails">
+              Also fires when the visitor alt-tabs for their own reasons. May
+              not fire when the client opens inside the same window, or on a
+              phone at all
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Signal">
+              <code>visibilitychange</code> and <code>document.hidden</code>
+            </td>
+            <td data-label="What it shows">The tab went to the background</td>
+            <td data-label="How it fails">
+              A webmail handler in a new tab leaves the original tab visible,
+              and browsers do not report every kind of occlusion
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Signal">
+              <code>pagehide</code> and <code>beforeunload</code>
+            </td>
+            <td data-label="What it shows">The page is being replaced</td>
+            <td data-label="How it fails">
+              A mailto handoff does not replace the page, so these usually stay
+              silent
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Signal">The DevTools console</td>
+            <td data-label="What it shows">
+              Chrome writes "Failed to launch 'mailto:' because the scheme does
+              not have a registered handler", or "Launched external handler for
+              'mailto:...'"
+            </td>
+            <td data-label="How it fails">
+              Page JavaScript cannot read the console, so this helps a developer
+              and no one else
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Signal">
+              <code>navigator.registerProtocolHandler</code>
+            </td>
+            <td data-label="What it shows">
+              Lets a page register itself as the mailto handler, which is how
+              Gmail takes over the link
+            </td>
+            <td data-label="How it fails">
+              There is no getter for what is registered. The spec and MDN list
+              register and unregister only
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The blur hack is the one people ship. It was written up on Stack
+        Overflow in 2015 and by an agency in 2016, and it works often enough to
+        be worth having. It also stopped working on purpose: Chromium's external
+        protocol handler is the code that decides, and the check that a handler
+        exists never reaches the page. In the Chromium report that tracked it, a
+        Microsoft engineer wrote that detecting local protocol handlers is
+        intentionally not possible from JavaScript, for privacy and security
+        reasons, and later reported that a Chrome 89 change had made the blur
+        hack work again, calling it "a privacy bug that enables protocol
+        detection". So the signal exists only where a browser has failed to
+        close it.
+      </p>
+      <p>
+        Two more things shrink the guess. Chrome treats mailto specially, with a
+        comment in its source saying the scheme is allowed explicitly because of
+        its ubiquity, but it also keeps an anti-flood flag: after one launch it
+        refuses a second programmatic one with "Not allowed to launch ...
+        because a user gesture is required", so a page cannot test the handler
+        by trying twice. And in his own case, where Gmail opens, Gmail has
+        registered itself as the mailto handler, so the click produces a Gmail
+        compose tab. Focus moves. Nothing has been sent.
+      </p>
+      <p>
+        What a page can conclude, then: sometimes that something took focus.
+        Never that a message was composed, and never that it was sent. The only
+        party that knows a message exists is the server that receives it.
+      </p>
+
+      <h2 id="blind-spot">
+        What the page can never see, even when the mailto worked<button
+          class="permalink"
+          type="button"
+          data-section="blind-spot"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Suppose the detection were perfect and the page knew a compose window
+        had opened. It still would not know what happened next. The visitor can
+        open the window and close it, send from a different account than the one
+        the link prefilled, leave the message in drafts, have it caught by your
+        spam filter, send it to the wrong address in the same domain, or send it
+        tomorrow.
+      </p>
+      <p>
+        That is why a mailto-only subscribe has no confirmation state, no error
+        state and no attribution. The form has all three, and it has them
+        because it does not wait for the visitor's mail client: the site sends
+        the first message itself.
+      </p>
+      <p>
+        There is a fairness point in the other direction. A form's "check your
+        inbox" is a promise, not proof. Single opt-in records that a browser
+        submitted an address and does not know who typed it. The step that turns
+        the promise into proof is the confirmation email, and the email-first
+        design can do exactly the same step, by mail instead of by link.
+      </p>
+
+      <h2 id="assistants">
+        Does an AI assistant change the friction?<button
+          class="permalink"
+          type="button"
+          data-section="assistants"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>For one part of the argument yes, and for the part that matters no.</p>
+      <p>
+        What changes is the strongest practical case against mailto, which was
+        never friction in the abstract but the visitor with no mail client
+        configured. That case is weaker now. An assistant with a mail account
+        can send the message without a desktop client, and an assistant with a
+        browser can fill a form without a person typing. Both routes are open to
+        it.
+      </p>
+      <p>
+        What does not change: the message still arrives as free text from an
+        address nobody verified, the site still cannot answer at the moment of
+        the click, and the assistant still has to be told which address to
+        subscribe. An assistant asked to "subscribe me to this" has to answer
+        the same question a form asks, and a form asks it in a labelled field
+        with a name it can read.
+      </p>
+      <p>
+        The platform is moving toward forms rather than away from them. Chrome's
+        WebMCP proposal lets a page mark up an ordinary HTML form so an agent
+        sees a named tool with typed parameters, through attributes such as
+        <code>toolname</code> and <code>tooldescription</code>, instead of
+        guessing at fields; Google's own guidance frames structured forms as the
+        surface agents should use. That is the opposite of a trend toward
+        handing an agent a mailto string.
+      </p>
+      <p>
+        Where he is right: a form that only works with JavaScript, or that hides
+        behind a captcha, is a wall for an assistant, and a mailto is not. That
+        is an argument for forms that degrade, not for replacing forms with
+        mail.
+      </p>
+
+      <h2 id="inbox-rule">
+        If any message to news@ is a subscription<button
+          class="permalink"
+          type="button"
+          data-section="inbox-rule"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the strongest of the three, and it does what he says it does: it
+        removes the parser. A rule that any message to this address is a
+        subscription needs no template, no body parsing and no subject
+        convention. What it keeps is the identity problem, and it adds an
+        outbound one.
+      </p>
+      <p>
+        <b>What the From header proves.</b> SPF, DKIM and DMARC authenticate the
+        domain that sent a message. They do not authenticate the owner of the
+        mailbox, and they say nothing about an address named inside the body. A
+        From address is a claim by the sender, and on a domain without a strict
+        policy it is a claim anyone can make. Forwarding breaks SPF alignment, a
+        shared or delegated mailbox means the person pressing send is not
+        necessarily the subscriber, and "subscribe me, but at my work address"
+        is a normal request that the rule cannot express.
+      </p>
+      <p>
+        <b>The spam run that becomes outbound spam.</b> A public address
+        receives spam, and spam forges From addresses. Under this rule a forged
+        run of a few thousand messages subscribes a few thousand strangers, and
+        your next newsletter is the spam. Gmail publishes a spam rate threshold
+        of 0.3% for senders and says it will limit or block senders who exceed
+        it. A form cannot be made to subscribe a third party, and a form can be
+        rate limited, which an inbox cannot.
+      </p>
+      <p>
+        <b>Someone else's address.</b> This is not hypothetical. It is a design
+        decision every email-first system has had to make. Mailman's email
+        interface documents the option to "request subscription of an address
+        other than the sender of the command", and documents that the request is
+        answered with a confirmation before anyone joins. Google Groups'
+        <code>+subscribe</code> command sends a confirmation email and waits for
+        a reply or a click. The two systems with the most experience of email
+        subscription both refuse to treat an arriving message as consent.
+      </p>
+      <p>
+        <b>The record of what was agreed.</b> An inbound message is evidence
+        that an address wrote something. It is not evidence of what it agreed to
+        receive. Indonesia's data protection law asks for more: Article 24
+        requires a controller to be able to show proof of consent, Articles 21
+        and 22 require the purpose to be communicated and the consent to be
+        recorded, and Article 7(1) of the GDPR says the same for Europe. The UK
+        regulator's guidance lists what the record has to contain: who
+        consented, when, what they were told at the time, how they consented,
+        and whether they have withdrawn. A mailbox shows one of those five.
+      </p>
+      <p>
+        <b>The inbox is a mixed queue.</b> news@ collects press releases, tips,
+        complaints, invoices, legal notices, unsubscribe requests and spam. A
+        rule that any message is a subscription turns all of them into
+        subscriptions, and every one of them then needs a person or a rule to
+        tell them apart, which is the work the form was doing.
+      </p>
+      <p>
+        <b>Typos, bounces and duplicates.</b> A form checks the address while
+        the person is still on the page. A mailto and an inbox do not. A
+        mistyped From address is accepted, and you find out at send time, as a
+        bounce against your sending reputation. The same person writing from a
+        phone and from a laptop is two rows, and Gmail's dots and plus tags make
+        one person look like three.
+      </p>
+      <p>
+        <b>Unsubscribes come back as free text too.</b> A reply saying "please
+        remove me" is the same parsing problem on the way out, and the rules are
+        stricter there. CAN-SPAM requires a working opt-out that takes no step
+        beyond a reply or a single web page, honoured within ten business days.
+        Gmail has required one-click unsubscribe from high volume senders since
+        2024, and one-click is defined as an HTTPS POST, so a web endpoint is
+        needed whatever the subscribe route is. mailto stays a valid additional
+        unsubscribe URI, and a good fallback to include.
+      </p>
+
+      <h2 id="double-opt-in">
+        What double opt-in buys, and what it does not<button
+          class="permalink"
+          type="button"
+          data-section="double-opt-in"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        It is worth separating the two, because the usual sales pitch oversells
+        it. The largest public comparison is GetResponse's, over 2.76 billion
+        newsletters sent by its customers in 2022.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Single opt-in</th>
+            <th>Double opt-in</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Metric">Signups from a form visit</td>
+            <td data-label="Single opt-in">1.28%</td>
+            <td data-label="Double opt-in">0.33%</td>
+          </tr>
+          <tr>
+            <td data-label="Metric">Open rate</td>
+            <td data-label="Single opt-in">27.36%</td>
+            <td data-label="Double opt-in">35.72%</td>
+          </tr>
+          <tr>
+            <td data-label="Metric">Click-through rate</td>
+            <td data-label="Single opt-in">2.36%</td>
+            <td data-label="Double opt-in">4.19%</td>
+          </tr>
+          <tr>
+            <td data-label="Metric">Unsubscribe rate</td>
+            <td data-label="Single opt-in">0.09%</td>
+            <td data-label="Double opt-in">0.11%</td>
+          </tr>
+          <tr>
+            <td data-label="Metric">Bounce rate</td>
+            <td data-label="Single opt-in">2.14%</td>
+            <td data-label="Double opt-in">2.38%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        So the honest accounting: double opt-in raises engagement and costs
+        about three quarters of the signups, and in that data it did not lower
+        complaints, did not lower unsubscribes, and made no clear difference to
+        bounces. An older Mailchimp comparison from 2011 reported the opposite
+        on bounces, 48.3% lower, and is best read as a historical note from a
+        different era of list hygiene.
+      </p>
+      <p>
+        What it buys in every version of the data: an address that someone can
+        receive mail at, a timestamped record of the exact wording they agreed
+        to, a check that catches typos before they reach the list, and a barrier
+        against someone else subscribing a person who never asked. Gmail's
+        sender guidance asks for it in one line: "Confirm each recipient's email
+        address before subscribing them".
+      </p>
+      <p>
+        None of that is a deliverability trick. It is a legal and social problem
+        wearing a technical hat.
+      </p>
+
+      <h2 id="where-he-wins">
+        Where his instinct wins<button
+          class="permalink"
+          type="button"
+          data-section="where-he-wins"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Email is a legitimate subscribe channel.</b> RFC 2369 defines
+          List-Subscribe and List-Unsubscribe as mailto commands, and asks for a
+          mailto option beside any other protocol so that people without web
+          access are not cut out. The standards assume email subscription
+          exists.
+        </li>
+        <li>
+          <b>It costs nothing to run.</b> No form handler, no database, no page.
+          For a one-person newsletter that is a real advantage, and the
+          confirmation step can be a reply rather than a link, which is how
+          Mailman and Google Groups do it.
+        </li>
+        <li>
+          <b>The visitor keeps their own copy.</b> A sent message in their
+          mailbox is their evidence of what they asked for, which a form does
+          not give them.
+        </li>
+        <li>
+          <b>The visitor going first is a real signal.</b> A message arriving
+          proves the address can send. A form proves only that someone typed it.
+        </li>
+        <li>
+          <b>An assistant with only a mail account can use it.</b> Not every
+          agent has a browser and a form, and the mail route needs no
+          JavaScript.
+        </li>
+      </ul>
+
+      <h2 id="where-it-does-not">
+        Where it does not<button
+          class="permalink"
+          type="button"
+          data-section="where-it-does-not"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          An arriving message does not prove the address belongs to the person
+          who sent it, and it does not record what they agreed to.
+        </li>
+        <li>
+          It makes the inbox the consent record, so every message becomes one,
+          including the ones that are not subscriptions.
+        </li>
+        <li>It turns a forged spam run into outbound mail from your domain.</li>
+        <li>
+          It mixes subscribe requests with every other reason people write to an
+          address.
+        </li>
+        <li>
+          It cannot validate, rate limit or attribute anything at the click,
+          because the page sees nothing.
+        </li>
+        <li>
+          At volume it needs the same HTTPS endpoint for one-click unsubscribe
+          that the form needs.
+        </li>
+      </ul>
+
+      <h2 id="shape">
+        If you want email-first anyway, the shape that works<button
+          class="permalink"
+          type="button"
+          data-section="shape"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        His design is workable. It is roughly what mailing lists have done since
+        the 1990s, and it needs five rules rather than a web application.
+      </p>
+      <ul>
+        <li>
+          <b>Use a command address, not a plain one.</b>
+          <code>news+subscribe@</code> separates "join" from "write to us", and
+          it is the convention Google Groups and Mailman users already know.
+        </li>
+        <li>
+          <b>Answer every subscribe request with a confirmation.</b> By reply or
+          by link, and store the address, the time and the wording. The
+          confirmation is the consent record.
+        </li>
+        <li>
+          <b>Put both routes in the headers.</b> List-Unsubscribe carrying an
+          HTTPS one-click URI and a mailto URI, so a client can pick.
+        </li>
+        <li>
+          <b>Keep the form as the default and the mailto as the fallback.</b>
+          The fallback is the part his argument is really asking for, and it
+          costs one line of markup.
+        </li>
+        <li>
+          <b>Treat a "subscribe" reply as a request, not a subscription.</b> It
+          gets the same confirmation as everything else, which is also what
+          stops a forged message from joining anyone.
+        </li>
+      </ul>
+
+      <h2 id="not-checked">
+        What is not checked<button
+          class="permalink"
+          type="button"
+          data-section="not-checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          No browser test was run for this note. The blur behavior is read from
+          the Chromium source and from write-ups, not measured across browsers
+          and phones on 18 Dec 2026.
+        </li>
+        <li>
+          No A/B test of our own. The signup numbers are GetResponse's, a vendor
+          that sells list growth, and they are 2022 data.
+        </li>
+        <li>
+          The UU PDP articles are read from the statute text. This is not legal
+          advice, and the implementing regulation, PP 33/2026, was not read in
+          full.
+        </li>
+        <li>
+          How many visitors actually lack a mailto handler is unknown, and no
+          number is offered for it here.
+        </li>
+        <li>
+          The forged spam run becoming subscriptions is reasoning from the
+          design, not an observed incident on any particular list.
+        </li>
+        <li>
+          Google's sender guidelines are quoted as published. They apply to mail
+          sent to Gmail recipients and are not a universal rule.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://support.google.com/mail/answer/81126?hl=en"
+            >Gmail, Email sender guidelines</a
+          >
+          - the 2024 sender requirements, the 0.3% spam rate threshold, the
+          one-click unsubscribe requirement above 5,000 messages a day, and the
+          subscription guidance that says to confirm each recipient's address
+          before subscribing them.
+        </li>
+        <li>
+          <a href="https://support.google.com/a/users/answer/10563581?hl=en"
+            >Google Workspace, use mail commands to interact with groups</a
+          >
+          - the <code>+subscribe</code> command and the confirmation email it
+          sends, which must be answered before anyone joins.
+        </li>
+        <li>
+          <a
+            href="https://docs.mailman3.org/projects/mailman/en/latest/src/mailman/commands/docs/membership.html"
+            >GNU Mailman, membership changes via email</a
+          >
+          - the join and subscribe commands, the confirmation step, and the
+          <code>address=</code> option that requests subscription of an address
+          other than the sender's.
+        </li>
+        <li>
+          <a href="https://www.rfc-editor.org/info/rfc2369/">RFC 2369</a> - the
+          List-Subscribe and List-Unsubscribe headers, their mailto command
+          syntax, and the request that a mailto option be included beside other
+          protocols.
+        </li>
+        <li>
+          <a href="https://www.rfc-editor.org/info/rfc8058/">RFC 8058</a> -
+          one-click unsubscribe as an HTTPS POST with List-Unsubscribe-Post, and
+          the note that the header may also carry a mailto URI.
+        </li>
+        <li>
+          <a
+            href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+            >FTC, CAN-SPAM Act compliance guide</a
+          >
+          - the opt-out requirements: a reply or a single page, no extra steps,
+          honoured within ten business days, and the mechanism kept working for
+          30 days.
+        </li>
+        <li>
+          <a
+            href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"
+            >GDPR, Article 7</a
+          >
+          - the requirement to be able to demonstrate consent, and to make
+          withdrawal as easy as giving it.
+        </li>
+        <li>
+          <a
+            href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/how-should-we-obtain-record-and-manage-consent"
+            >ICO, how should we obtain, record and manage consent</a
+          >
+          - the list of what a consent record has to contain: who, when, what
+          they were told, how, and whether they have withdrawn.
+        </li>
+        <li>
+          <a
+            href="https://peraturan.bpk.go.id/Download/224884/UU_Nomor_27_Tahun_2022.pdf"
+            >UU 27/2022 on personal data protection</a
+          >
+          - Articles 20 to 24: the lawful bases, the information owed before
+          consent, consent given in writing or recorded, and the duty to show
+          proof of consent.
+        </li>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/registerProtocolHandler"
+            >MDN, Navigator.registerProtocolHandler</a
+          >
+          - how a web app registers for mailto, and that the interface has
+          register and unregister only.
+        </li>
+        <li>
+          <a
+            href="https://chromium.googlesource.com/chromium/src/+/refs/heads/main/chrome/browser/external_protocol/external_protocol_handler.cc"
+            >Chromium, external_protocol_handler.cc</a
+          >
+          - the console messages for a missing handler and a launched one, the
+          anti-flood flag and its "user gesture is required" error, and the
+          comment that mailto is allowed explicitly because of its ubiquity.
+        </li>
+        <li>
+          <a
+            href="https://stackoverflow.com/questions/7214686/detecting-when-mailto-failed"
+            >Stack Overflow, detecting when mailto failed</a
+          >
+          and
+          <a
+            href="https://www.uncinc.nl/en/news/dealing-mailto-links-if-no-mail-client-available"
+            >Unc Inc, dealing with mailto links if no mail client is
+            available</a
+          >
+          (2016) - the blur heuristic as written up for developers.
+        </li>
+        <li>
+          <a
+            href="https://stackoverflow.com/questions/64658489/detect-custom-protocol-handler-in-chrome-86"
+            >Stack Overflow, detect custom protocol handler in Chrome</a
+          >
+          - the Chromium bug reference and the report from a Microsoft engineer
+          that handler detection is intentionally impossible from JavaScript,
+          and that a Chrome 89 change made the blur hack work again as a privacy
+          bug.
+        </li>
+        <li>
+          <a
+            href="https://developer.chrome.com/blog/getting-gmail-to-handle-all-mailto-links-with-registerprotocolhandler"
+            >Chrome for Developers, getting Gmail to handle all mailto links</a
+          >
+          - how Gmail becomes the mailto handler, which is the case where a
+          click opens a webmail tab.
+        </li>
+        <li>
+          <a href="https://developer.chrome.com/docs/ai/webmcp/declarative-api"
+            >Chrome for Developers, WebMCP declarative API</a
+          >
+          - the <code>toolname</code> and <code>tooldescription</code> form
+          attributes that turn an ordinary form into a tool an agent can call,
+          and the guidance on when a form is suitable.
+        </li>
+        <li>
+          <a
+            href="https://www.getresponse.com/blog/single-opt-in-vs-double-opt-in"
+            >GetResponse, single opt-in vs double opt-in</a
+          >
+          - the 2.76 billion newsletter comparison from 2022, with signup, open,
+          click, unsubscribe and bounce rates for both methods. A vendor study.
+        </li>
+        <li>
+          <a
+            href="https://web.archive.org/web/20150502064827/https:/blog.mailchimp.com/double-opt-in-vs-single-opt-in-stats/"
+            >Mailchimp, double opt-in vs single opt-in stats</a
+          >
+          (2011, archived) - the older comparison reporting 48.3% fewer bounces,
+          cited only to show how much the numbers moved between eras.
+        </li>
+      </ul>
+      <footer>
+        Desk note, 18 Dec 2026. Written from public sources; no live browser
+        test was run. Not sponsored; no affiliate links.
+      </footer>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
