@@ -1,0 +1,28 @@
+<!-- Source note for https://vanipy.com/kaji/yii3-rust-rewrite/ . AI-written (Instinct); not everything reviewed by Irvan. -->
+
+# Why Yii3 stays in PHP, and what that argument leaves out
+
+[Kaji](../) / Explainer / Rewriting in a faster language
+
+Irvan's ask on 18 Dec 2026, in his words: "Kaji this: https://www.yiiframework.com/news/864/we-are-not-rewriting-yii3-in-rust". The page reads the post in full, checks its numbers against the benchmark suite it comes from, and separates the author's claims from what is verifiable.
+
+## What the post says
+
+- **The argument in six steps.** A 200 ms order response spends 20 ms in PHP and 180 ms waiting, so a 10× faster code layer saves 18 ms; the same PHP runs 11.2× faster in a worker mode (9,138 → 102,703 requests per second, no database) and 2.7× faster with PostgreSQL (4,713 → 12,569); use Rust or C for the one task that eats the CPU (YiiPress highlights code with a syntect extension); keep business rules in PHP where `?->` and `??` read better than nested nil checks; consider what happens when nobody reads the code (an agent edits `subtotal()`, shipping passes, loyalty points break); and run a benchmark that gives the same agent the same change in PHP, Go and Rust with independent tests.
+- **Who says it.** No byline. Published on Yii's official news site in the team's voice. Alexander Makarov (samdark) is project lead since March 2010. The benchmark the post cites, Yii3-Benchmarks/app-api, is maintained by samdark alone, so "the Yii team tested" is one maintainer's lab, not a third party. The suite says it compares runtime behavior rather than crowning a fastest server, notes unrelated development containers on the host, separate sessions rather than a controlled A/B, and socket-read errors in all six Rapira scenarios. The post repeats that last caveat, which is more than most benchmark write-ups do.
+- **What stands behind the numbers.** Rapira is a Rust PHP application server by the RoadRunner maintainers: repository created 12 June 2026, latest release v0.11.0 on 7 December 2026, MIT, embed SAPI, classic, worker and dispatcher modes. The syntect example is real: yiipress/highlighter, Rust, BSD-3, created 2 May 2026. The 2013 April Fools' Ruby post exists (news 68, 1 April 2013). Yii3 is the second full rewrite, in development from 2019 and released 31 December 2025, so the team has paid a rewrite bill itself.
+- **The number that carries the argument is not a Rust number.** The same report has sixteen runtimes. On the no-database route, Workerman (PHP) reaches 124,311 and Swoole (a C++ extension) 116,192, both ahead of Rapira worker's 102,703 and Rapira dispatcher's 111,499; PHP-FPM is 10,264 and Rapira classic 9,138. With PostgreSQL the top six sit between 12,569 and 13,645, a spread under 9%, and the classic runs are four to six times behind. The 11× is worker mode; the server's language is worth single-digit percentages at the top of this field. The post never puts its own server in that table.
+- **What the post leaves out.** What a rewrite costs (no estimate, and no CPU or memory figure even though the suite records both); the failure modes worker mode adds (services must register state resetters, and a code change needs a server restart, which sits in tension with the post's claim that PHP's no-build-step loop helps agents); tail latency and garbage collection, which is what Discord's Go-to-Rust rewrite was actually about; memory safety and security, not mentioned once; the cost of shipping a native extension; and the fact that the AI-agent benchmark is proposed, not run.
+- **The code comparison measures style.** The PHP snippet is a small domain model, the Go one is nested `if`s, and the Rust one assumes the contract exists by its own admission. Written fairly, Rust collapses two `Option`s with `and_then` and Go hides the nil checks in a method. The remaining gap is ceremony, not comprehension, and the post's real point (name each condition) is a design point available in any of the three languages.
+- **Beyond Yii.** Find where the time goes; change the runtime before the language; isolate the one hot task; rewrite components, not products (Discord's Read States, not Discord; Netscape's rewrite as the caution; Prime Video's 90% came from architecture, not language); keep the change loop fast where the rules live; and if agents will write the code, measure it. The industry pattern this argument lands on is keeping the language and investing in the runtime: PHP's persistent servers, Ruby's YJIT at roughly 20% on railsbench. JIT, which the post never mentions, buys little for request-bound apps: the PHP 8 RFC measured WordPress at 326 against 315 requests per second, and a 2020 Laravel test found 63.6 to 69.5 across modes, with one run slower than no JIT.
+
+## Open
+
+- No benchmark was run for this note. Every figure is read from the published report and its raw result files.
+- The ordering of Workerman and Swoole against Rapira comes from sessions on the same host and application, but not a controlled A/B; requests per second is not cost.
+- "For years, people suggested rewriting Yii in Go" is unverified: no source in the post, nothing found in this check.
+- Whether agents make correct changes more often or more cheaply in PHP is untested; the post proposes the experiment and publishes no results.
+- The 200 ms order profile is a hypothetical used for arithmetic, not a measurement.
+- The OxPHP and FreeUnit runtimes in the charts are grouped as "other server" because their implementations were not checked.
+
+Live page: <https://vanipy.com/kaji/yii3-rust-rewrite/>

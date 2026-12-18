@@ -20,6 +20,15 @@ _Generated illustration for the public research index, not a research record._
 
 ## Notes
 
+- [Why Yii3 stays in PHP, and what that argument leaves out](https://vanipy.com/kaji/yii3-rust-rewrite/) -
+  the Yii team's 18 December post on not rewriting Yii3 in Rust, read against the benchmark it
+  comes from. The 200 ms argument is sound and the arithmetic checks out; the 11.2x it leans on
+  is worker mode rather than Rust, and in the same report two PHP-only runtimes finish ahead of
+  the Rust server. Also the gaps: what a rewrite costs, the state-leak and restart failure modes
+  worker mode adds, tail latency, memory safety, a code comparison that measures style rather
+  than language, and an AI-agent benchmark that is proposed but never run.
+  [Source note](docs/yii3-rust-rewrite.md).
+
 - [FLiTo: a photo to a 3D object in one step](https://vanipy.com/kaji/flito/) -
   Apple's one-step image-to-3D model, read from Caleb Fahlgren's post of 17 Dec 2026 and from Apple's
   own pages. What it is: LiTo's 25-step teacher distilled into one pass, 518 x 518 photo in, 3D
