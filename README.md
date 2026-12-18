@@ -29,8 +29,13 @@ _Generated illustration for the public research index, not a research record._
   alone. Also set out: the four reasons Google gives for keeping it on, the fact that an authorization
   key accepts only an IP restriction, what switching it off at an organization would open for every
   project underneath, the two shapes of an individual account and which one cannot change the policy
-  at all, and what to do instead for a Gemini key, Vertex AI from a laptop or from CI, and a bound key
-  for anything else. [Source note](docs/service-account-api-keys.md).
+  at all, and the route that the constraint does not stand in the way of: a service account plus
+  Workload Identity Federation, impersonation, or a key file as the last resort, for calling Vertex AI
+  from an app outside Google Cloud. Also the two methods the Gemini platform accepts API keys for, the
+  console rename of `roles/aiplatform.user`, and what "use a service account properly" comes down to.
+  The third-party walkthrough for connecting an external app is walked through step by step: the
+  Viewer role it asks for is read-only and will not make a prediction call, and the JSON key step is
+  the one an individual account is stopped at, by the sibling constraint. [Source note](docs/service-account-api-keys.md).
 
 - [Frozen trust: the eMudhra CA keys, and which devices escaped](https://vanipy.com/kaji/emudhra-trust-stores/) -
   eight intermediate certificate authorities whose P-384 private keys were 47 zero bytes and one
