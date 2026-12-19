@@ -43,7 +43,9 @@ def test_a_button_outside_the_heading_does_not_count(tmp_path):
 
 
 def test_the_css_and_the_click_handler_must_be_there(tmp_path):
-    body = '<h2 id="one">One <button class="permalink" data-section="one">#</button></h2>'
+    body = (
+        '<h2 id="one">One <button class="permalink" data-section="one">#</button></h2>'
+    )
     assert perma.check_file(page(tmp_path, body)) == [
         "the permalink CSS rule (h2 .permalink) is missing",
         'the permalink click handler (closest(".permalink")) is missing',

@@ -26,7 +26,9 @@ def test_pages_lists_html_under_the_site_nested_and_sorted(tmp_path):
     page(tmp_path, "b.html", "<title>b</title>")
     page(tmp_path, "deep/a.html", "<title>a</title>")
     (tmp_path / "notes.md").write_text("# not a page", encoding="utf-8")
-    found = [path.relative_to(tmp_path).as_posix() for path in check_titles.pages(tmp_path)]
+    found = [
+        path.relative_to(tmp_path).as_posix() for path in check_titles.pages(tmp_path)
+    ]
     assert found == ["b.html", "deep/a.html"]
 
 

@@ -17,7 +17,10 @@ def site(root: Path, files: dict[str, str]) -> Path:
 
 
 def test_links_in_html_reads_href_and_src():
-    assert check_links.links_in_html('<a href="/x/">x</a><img src="y.jpg">') == ["/x/", "y.jpg"]
+    assert check_links.links_in_html('<a href="/x/">x</a><img src="y.jpg">') == [
+        "/x/",
+        "y.jpg",
+    ]
 
 
 def test_links_in_markdown_leaves_fenced_code_alone():
@@ -27,9 +30,13 @@ def test_links_in_markdown_leaves_fenced_code_alone():
 
 def test_slug_and_anchors_follow_the_github_way():
     assert check_links.slug("How it is built") == "how-it-is-built"
-    assert check_links.slug("`npm run check` and the rest") == "npm-run-check-and-the-rest"
+    assert (
+        check_links.slug("`npm run check` and the rest") == "npm-run-check-and-the-rest"
+    )
     assert check_links.anchors_in_html('<p id="a"></p>') == {"a"}
-    assert check_links.anchors_in_markdown("# One\n\n## Two words\n\n```\n# not a heading\n```\n") == {"one", "two-words"}
+    assert check_links.anchors_in_markdown(
+        "# One\n\n## Two words\n\n```\n# not a heading\n```\n"
+    ) == {"one", "two-words"}
 
 
 def test_a_page_is_served_from_its_own_url_not_its_place_on_disk(tmp_path):
