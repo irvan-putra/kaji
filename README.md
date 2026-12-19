@@ -15,7 +15,12 @@ Pages that belong to a project live in that project's own repo: the recipe boxes
 
 ## Checks
 
-`npm ci` installs the Node tools, `pip install -r requirements-dev.txt` the Python ones, and `npm run format`, `lint`, `html`, `css`, `markdown`, `python`, `yaml` and `permalinks` run them. CI runs all of them in **Code checks**; **Check section permalinks** rebuilds the generated pages and fails if the committed ones are stale, then confirms every section heading carries its copy-permalink button; **sync cards from releases** refreshes the app cards every six hours and deploys.
+`npm ci` installs the Node tools, `pip install -r requirements-dev.txt` the Python ones, and `npm run check` runs every check there is, in the order `tools/check_groups.json` lists them:
+
+- **files** - `format`, `lint`, `html`, `css`, `markdown`, `python`, `yaml`, `permalinks`, `descriptions`: the source, checked file type by file type.
+- **page** - `titles`, `size`, `links`, `a11y`: the 187 pages as they ship. Every page has a title; each page is measured raw and gzip against its own budget in `tools/size_budget.json`; every local link and fragment resolves (external links are counted and left alone); and axe-core, in headless Chrome, reads each page for what a screen reader would miss.
+
+CI runs the two groups as two jobs in **Code checks**; **Check section permalinks** rebuilds the generated pages and fails if the committed ones are stale, then confirms every section heading carries its copy-permalink button; **sync cards from releases** refreshes the app cards every six hours and deploys.
 
 ## Research index illustration
 
