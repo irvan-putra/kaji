@@ -296,29 +296,34 @@ def home():
     )
 
 
-require_full_history()
+def main():
+    require_full_history()
 
-for p, h in (
-    ("site/index.html", home()),
-    ("site/apk/index.html", apps()),
-    ("site/web/index.html", web()),
-):
-    f = root / p
-    f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(h)
+    for p, h in (
+        ("site/index.html", home()),
+        ("site/apk/index.html", apps()),
+        ("site/web/index.html", web()),
+    ):
+        f = root / p
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(h)
 
-# The generated pages follow the same formatting rules as the rest of the repo: run the pinned
-# prettier so a regeneration never dirties the format check.
-subprocess.run(
-    [
-        "npx",
-        "prettier",
-        "--write",
-        "site/index.html",
-        "site/apk/index.html",
-        "site/web/index.html",
-    ],
-    cwd=root,
-    check=True,
-)
-print("ok")
+    # The generated pages follow the same formatting rules as the rest of the repo: run the pinned
+    # prettier so a regeneration never dirties the format check.
+    subprocess.run(
+        [
+            "npx",
+            "prettier",
+            "--write",
+            "site/index.html",
+            "site/apk/index.html",
+            "site/web/index.html",
+        ],
+        cwd=root,
+        check=True,
+    )
+    print("ok")
+
+
+if __name__ == "__main__":
+    main()
