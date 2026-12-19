@@ -245,6 +245,37 @@
         stroke: #e6c5a8;
         stroke-width: 3.4;
       }
+      .busway {
+        fill: none;
+        vector-effect: non-scaling-stroke;
+        stroke: #b4482f;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .busbadge {
+        fill: #b4482f;
+        pointer-events: none;
+      }
+      .buslabel {
+        fill: #fff;
+        font:
+          700 10px/1 system-ui,
+          sans-serif;
+        text-anchor: middle;
+        dominant-baseline: central;
+        pointer-events: none;
+      }
+      .ring {
+        fill: none;
+        stroke: #55605a;
+        stroke-width: 1.4;
+        stroke-dasharray: 3 2.6;
+        pointer-events: none;
+      }
+      .mapinfo-bus {
+        margin-top: 6px;
+      }
       .pin {
         cursor: pointer;
       }
@@ -497,6 +528,7 @@
             aria-describedby="map-help"
           >
             <g id="map-base"></g>
+            <g id="map-bus"></g>
             <g id="map-pins"></g>
           </svg>
           <div class="mapctl">
@@ -543,10 +575,184 @@
           >, ODbL. No coordinate here is a survey: each one is OpenStreetMap's
           address lookup of the address printed below, so a pin sits on the
           building, in the street or in the area that address names, and the
-          panel says which.
+          panel says which. The red lines are the busway corridors that stop
+          within 900 m of a place here, drawn from TransJakarta's route data on
+          the same day, and a pin with a dashed ring around it has no busway
+          stop that close; the bus section below says what reaches it.
         </figcaption>
       </figure>
       <ol class="places" id="places"></ol>
+
+      <h2 id="getting-there">
+        Getting there by bus<button
+          class="permalink"
+          type="button"
+          data-section="getting-there"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        TransJakarta runs three different things under one name, and the
+        difference matters when you are carrying a part across the city. The
+        busway is what the operator's feed files as BRT: corridors 1 to 14, with
+        variants like 3H and 10H, on lanes of their own with the stops in the
+        middle of the road. Its other buses run the same fare card on ordinary
+        roads, filed as Angkutan Umum Integrasi. Mikrotrans, the routes numbered
+        JAK.xx, are the angkot and minibuses. Only the first counts as a busway
+        stop in the table below; the other two are named as what they are.
+      </p>
+      <p>
+        Six of the fourteen places have a busway stop within 900 m, about a
+        ten-minute walk: Kreatif 3D at both of its addresses, FOMU, Layerhaus,
+        IndoCart at Harco Mangga Dua and Klix3d. The other eight are reached by
+        something else, and the table says what. A TransJakarta bus on an
+        ordinary road covers Indoestri (3E, 85 m), 3D Zaiku (8D, at the door)
+        and Jakarta Creative Hub (5F and 8C, 350 m). DJL has both: 3E at 840 m
+        and the angkot JAK.80 at 640 m. Raja3D and Evolusi 3D are angkot only,
+        JAK.43B at 230 m and JAK.51 at 1.2 km. The two outside Jakarta are on
+        the intercity routes: the S11 to IndoCart in BSD, 1.1 km, and the D11
+        near Filamen, 1.1 km away in a straight line with no footpath that
+        OpenStreetMap can find, which is why that one is a Gojek ride.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Place</th>
+            <th>Nearest busway stop</th>
+            <th>Walk</th>
+            <th>Busway routes</th>
+            <th>What else reaches it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Place">DJL Print</td>
+            <td data-label="Nearest busway stop">Sumur Bor</td>
+            <td data-label="Walk">1.9 km</td>
+            <td data-label="Busway routes">3, 3F</td>
+            <td data-label="What else reaches it">
+              3E and JAK.52 stop on Jl. Rawa Bengkel, 840 m from the door;
+              JAK.80, 640 m
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Place">Filamen</td>
+            <td data-label="Nearest busway stop">Flyover Raya Bogor</td>
+            <td data-label="Walk">7.3 km</td>
+            <td data-label="Busway routes">7, 7F</td>
+            <td data-label="What else reaches it">
+              D11, 1.1 km away in a straight line, but no footpath reaches it
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Place">Kreatif 3D</td>
+            <td data-label="Nearest busway stop">Museum Sejarah Jakarta</td>
+            <td data-label="Walk">150 m</td>
+            <td data-label="Busway routes">1, 12, 3H</td>
+            <td data-label="What else reaches it">—</td>
+          </tr>
+          <tr>
+            <td data-label="Place">Kreatif 3D, second address</td>
+            <td data-label="Nearest busway stop">Bandengan</td>
+            <td data-label="Walk">400 m</td>
+            <td data-label="Busway routes">12</td>
+            <td data-label="What else reaches it">—</td>
+          </tr>
+          <tr>
+            <td data-label="Place">FOMU</td>
+            <td data-label="Nearest busway stop">Damai</td>
+            <td data-label="Walk">820 m</td>
+            <td data-label="Busway routes">2A, 3, 3F, 3H, 8</td>
+            <td data-label="What else reaches it">—</td>
+          </tr>
+          <tr>
+            <td data-label="Place">Layerhaus</td>
+            <td data-label="Nearest busway stop">Harmoni Arah Utara</td>
+            <td data-label="Walk">640 m</td>
+            <td data-label="Busway routes">1, 3H</td>
+            <td data-label="What else reaches it">—</td>
+          </tr>
+          <tr>
+            <td data-label="Place">Evolusi 3D</td>
+            <td data-label="Nearest busway stop">CBD Ciledug</td>
+            <td data-label="Walk">4.9 km</td>
+            <td data-label="Busway routes">13</td>
+            <td data-label="What else reaches it">JAK.51, 1.2 km</td>
+          </tr>
+          <tr>
+            <td data-label="Place">3D Zaiku Indonesia</td>
+            <td data-label="Nearest busway stop">Pos Pengumben</td>
+            <td data-label="Walk">1.7 km</td>
+            <td data-label="Busway routes">8</td>
+            <td data-label="What else reaches it">
+              8D and JAK.53 at the door, 15 m
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Place">IndoCart, Harco Mangga Dua</td>
+            <td data-label="Nearest busway stop">Gunung Sahari</td>
+            <td data-label="Walk">830 m</td>
+            <td data-label="Busway routes">5, 12, 10H</td>
+            <td data-label="What else reaches it">—</td>
+          </tr>
+          <tr>
+            <td data-label="Place">IndoCart, BSD</td>
+            <td data-label="Nearest busway stop">CBD Ciledug</td>
+            <td data-label="Walk">11 km</td>
+            <td data-label="Busway routes">13</td>
+            <td data-label="What else reaches it">S11, 1.1 km</td>
+          </tr>
+          <tr>
+            <td data-label="Place">Raja3D</td>
+            <td data-label="Nearest busway stop">Kampung Melayu</td>
+            <td data-label="Walk">1.6 km</td>
+            <td data-label="Busway routes">5, 5C, 7, 11</td>
+            <td data-label="What else reaches it">JAK.43B, 230 m; 5N, 250 m</td>
+          </tr>
+          <tr>
+            <td data-label="Place">Klix3d</td>
+            <td data-label="Nearest busway stop">Pasar Baru Timur</td>
+            <td data-label="Walk">520 m</td>
+            <td data-label="Busway routes">5, 10H</td>
+            <td data-label="What else reaches it">—</td>
+          </tr>
+          <tr>
+            <td data-label="Place">Indoestri Makerspace</td>
+            <td data-label="Nearest busway stop">Jembatan Baru</td>
+            <td data-label="Walk">2.5 km</td>
+            <td data-label="Busway routes">2A, 3, 3F</td>
+            <td data-label="What else reaches it">3E, 85 m</td>
+          </tr>
+          <tr>
+            <td data-label="Place">Jakarta Creative Hub</td>
+            <td data-label="Nearest busway stop">Tosari</td>
+            <td data-label="Walk">1.2 km</td>
+            <td data-label="Busway routes">1, 6A, 6B</td>
+            <td data-label="What else reaches it">5F and 8C, 350 m</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The stops and corridors come from TransJakarta's own GTFS feed,
+        downloaded on 19 December 2026, and each walk is OpenStreetMap's foot
+        routing from the pin to the stop, so it follows streets and footbridges
+        rather than a straight line. 900 m is the cut-off used here, ten to
+        twelve minutes at an ordinary pace; the distances are in the table so
+        that you can use a different one. A stop in the feed means the operator
+        schedules a bus to it. Nothing here was ridden, and a route can be
+        diverted at short notice.
+      </p>
+      <p>
+        The map above draws those corridors in red, along the road each bus
+        takes, with the corridor number on the line: 1, 2, 3, 5, 8, 10 and 12,
+        the seven that stop at a place here. Where a corridor has several
+        routes, the line is the one that stops at these places, so corridor 3 is
+        drawn as 3H and corridor 10 as 10H. A pin with a dashed ring is one of
+        the eight with no busway stop within 900 m.
+      </p>
 
       <h2 id="print-services">
         Print services, cheapest rate first<button
@@ -1167,6 +1373,18 @@
       </h2>
       <ul>
         <li>
+          <a href="https://gtfs.transjakarta.co.id/files/file_gtfs.zip"
+            >TransJakarta's GTFS feed</a
+          >: stops, routes and which route stops where, downloaded 19 December
+          2026.
+        </li>
+        <li>
+          <a href="https://routing.openstreetmap.de/"
+            >OpenStreetMap's foot routing</a
+          >: the walking distance from each pin to each stop, asked 19 December
+          2026.
+        </li>
+        <li>
           <a href="https://djl.co.id/pricelist-djl/">DJL pricelist</a>: PLA and
           PETG rates, Rp50,000 minimum, build volume and address, read 19
           December 2026.
@@ -1457,6 +1675,82 @@
             -6.19718,
             "building",
             "https://jakartacreativehub.jakarta.go.id/about",
+          ],
+        ];
+        // The nearest busway stop to each place, the walk from the door in
+        // metres, the busway routes that stop there, and what reaches it when
+        // no busway stop is within 900 m. Stops and routes from TransJakarta's
+        // GTFS feed on 19 December 2026; walks from OpenStreetMap's foot
+        // routing.
+        const BUS = [
+          [
+            "Sumur Bor",
+            1864,
+            "3 and 3F",
+            "3E and JAK.52 stop on Jl. Rawa Bengkel, 840 m from the door, and JAK.80 640 m",
+          ],
+          [
+            "Flyover Raya Bogor",
+            7300,
+            "7 and 7F",
+            "D11 stops 1.1 km away in a straight line, but no footpath reaches it: the workshop is inside an industrial area",
+          ],
+          ["Museum Sejarah Jakarta", 153, "1, 12 and 3H", ""],
+          [
+            "Bandengan",
+            401,
+            "12",
+            "3D stops on Bandengan Selatan, 400 m from the door",
+          ],
+          [
+            "Damai",
+            822,
+            "2A, 3, 3F, 3H and 8",
+            "JAK.56 stops 400 m from the door",
+          ],
+          [
+            "Harmoni Arah Utara",
+            640,
+            "1 and 3H",
+            "JAK.13 stops 920 m from the door",
+          ],
+          ["CBD Ciledug", 4920, "13", "JAK.51 stops 1.2 km from the door"],
+          [
+            "Pos Pengumben",
+            1698,
+            "8",
+            "8D and JAK.53 stop at the door, 15 m away",
+          ],
+          [
+            "Gunung Sahari",
+            830,
+            "5, 12 and 10H",
+            "JAK.33 stops 610 m from the door",
+          ],
+          ["CBD Ciledug", 11400, "13", "S11 stops 1.1 km from the door"],
+          [
+            "Kampung Melayu",
+            1648,
+            "5, 5C, 7 and 11",
+            "JAK.43B stops 230 m from the door, and 5N 250 m",
+          ],
+          [
+            "Pasar Baru Timur",
+            520,
+            "5 and 10H",
+            "12B stops 410 m from the door",
+          ],
+          [
+            "Jembatan Baru",
+            2542,
+            "2A, 3 and 3F",
+            "3E stops at Gedung OT, 85 m from the door",
+          ],
+          [
+            "Tosari",
+            1239,
+            "1, 6A and 6B",
+            "5F and 8C stop 350 m from the door",
           ],
         ];
         const AREAS = [
@@ -1895,6 +2189,58 @@
             "106.7145,-6.1554 106.7071,-6.1558",
           ],
         };
+        // The busway corridors that stop within 900 m of a place on this page,
+        // each along the road its bus takes: corridor number and the route's
+        // geometry, from TransJakarta's GTFS feed on 19 December 2026. Where a
+        // corridor has several routes, this is the one that stops at these
+        // places: 3H for corridor 3, 10H for corridor 10.
+        // The busway corridors that stop within 900 m of a place on this page,
+        // each along the road its bus takes: corridor number, the route's
+        // geometry, and the point on it nearest the place it serves, where its
+        // number goes. From TransJakarta's GTFS feed on 19 December 2026. Where a
+        // corridor has several routes, this is the one that stops at these
+        // places: 3H for corridor 3, 10H for corridor 10.
+        const CORRIDORS = [
+          [
+            "1",
+            "106.8114,-6.1354 106.8111,-6.1343 106.8146,-6.1332 106.8155,-6.1366 106.8136,-6.1375 106.8164,-6.1474 106.8216,-6.1702 106.8231,-6.1716 106.8233,-6.2009 106.822,-6.2085 106.8195,-6.2136 106.7996,-6.2295 106.7994,-6.2289 106.8187,-6.2141 106.8216,-6.2091 106.823,-6.2008 106.823,-6.1957 106.8225,-6.195 106.8229,-6.1943 106.8228,-6.1718 106.8213,-6.1705 106.8161,-6.1467 106.8132,-6.1366 106.8118,-6.1368 106.8114,-6.1354",
+            [106.8111, -6.1343],
+          ],
+          [
+            "12",
+            [
+              "106.882,-6.1096 106.8887,-6.11",
+              "106.8888,-6.1504 106.8886,-6.1503",
+              "106.8864,-6.1412 106.874,-6.1375 106.8569,-6.1403 106.8585,-6.1489 106.8566,-6.1518 106.8451,-6.1539 106.8438,-6.1553 106.8441,-6.157 106.8475,-6.1565 106.8347,-6.1603 106.8373,-6.1591 106.8343,-6.1475 106.8319,-6.135 106.8138,-6.1386 106.8132,-6.1366 106.8117,-6.1369 106.8109,-6.1342 106.8071,-6.1352 106.8069,-6.1361 106.7929,-6.1374 106.7915,-6.1178 106.7846,-6.1178 106.7848,-6.1158 106.7912,-6.1157",
+            ],
+            [106.8069, -6.1361],
+          ],
+          [
+            "2",
+            "106.8886,-6.1719 106.8801,-6.1668 106.8766,-6.1665 106.8725,-6.1678 106.859,-6.1738 106.8454,-6.1752 106.8416,-6.1791 106.8345,-6.1834 106.8331,-6.1823 106.8322,-6.1804 106.8243,-6.1806 106.831,-6.1802 106.8305,-6.1787 106.8317,-6.179 106.8301,-6.1729 106.8334,-6.1708 106.8316,-6.1681 106.83,-6.1683 106.8254,-6.1674 106.8211,-6.1677 106.8187,-6.1697 106.8108,-6.1711 106.8104,-6.1658 106.7876,-6.1668 106.7848,-6.1658 106.779,-6.1649 106.7703,-6.1616 106.7695,-6.161 106.7686,-6.1586 106.767,-6.1576 106.7621,-6.1585 106.754,-6.1561 106.7396,-6.1547 106.7307,-6.1549 106.7209,-6.1528 106.7307,-6.1548 106.7396,-6.1545 106.7542,-6.156 106.762,-6.1584 106.7671,-6.1575 106.7687,-6.1586 106.7703,-6.1614 106.7792,-6.1648 106.7849,-6.1656 106.7881,-6.1667 106.8107,-6.1656 106.8111,-6.1709 106.8188,-6.1695 106.8212,-6.1673 106.8256,-6.167 106.8307,-6.168 106.8347,-6.1661 106.8358,-6.1682 106.8331,-6.1698 106.8341,-6.173 106.8327,-6.1746 106.8325,-6.1762 106.8312,-6.1767 106.8325,-6.1808 106.8338,-6.1826 106.8392,-6.1806 106.8431,-6.1777 106.8455,-6.175 106.8594,-6.1735 106.8727,-6.1675 106.8766,-6.1663 106.8805,-6.1668 106.8888,-6.1716",
+            [106.779, -6.1649],
+          ],
+          [
+            "3",
+            "106.7752,-6.1633 106.7793,-6.1649 106.7812,-6.1648 106.7887,-6.1668 106.8107,-6.1656 106.8111,-6.1709 106.819,-6.1694 106.8206,-6.1678 106.8161,-6.1467 106.8132,-6.1367 106.8117,-6.1369 106.8111,-6.1343 106.8146,-6.1332 106.8155,-6.1365 106.8149,-6.1369",
+            [106.8206, -6.1678],
+          ],
+          [
+            "5",
+            "106.8304,-6.1276 106.8307,-6.1273 106.8307,-6.1297 106.8344,-6.1472 106.8433,-6.1833 106.8506,-6.1961 106.8571,-6.2027 106.8614,-6.2131 106.8664,-6.2157 106.8682,-6.2202 106.8681,-6.2233 106.8671,-6.2246",
+            [106.8344, -6.1472],
+          ],
+          [
+            "8",
+            "106.8348,-6.1662 106.8358,-6.1683 106.833,-6.1697 106.8316,-6.1681 106.83,-6.1683 106.8254,-6.1674 106.8213,-6.1677 106.8187,-6.1697 106.8086,-6.1715 106.7957,-6.1798 106.7947,-6.1779 106.7886,-6.1722 106.7877,-6.1697 106.7878,-6.1669 106.7848,-6.1658 106.779,-6.1649 106.7703,-6.1616 106.7695,-6.161 106.7686,-6.1586 106.7671,-6.1577 106.7631,-6.1585 106.7634,-6.1662 106.7654,-6.171 106.7666,-6.1797 106.7686,-6.1857 106.7692,-6.2013 106.7696,-6.2055 106.7706,-6.2091 106.7728,-6.2139 106.7741,-6.2155 106.7783,-6.2188 106.785,-6.2224 106.7909,-6.2285 106.7887,-6.2322 106.7842,-6.2363 106.7814,-6.2477 106.7819,-6.2601 106.7836,-6.2633 106.7836,-6.2678 106.7834,-6.2633 106.7818,-6.2605 106.7812,-6.2477 106.7825,-6.2437 106.783,-6.2388 106.7841,-6.2362 106.7883,-6.2325 106.7906,-6.2284 106.7847,-6.2224 106.7783,-6.219 106.7743,-6.2159 106.7726,-6.2138 106.7705,-6.2091 106.7694,-6.2053 106.7684,-6.1856 106.7664,-6.1795 106.7652,-6.171 106.7631,-6.1658 106.7631,-6.1584 106.7673,-6.1576 106.7688,-6.1587 106.7703,-6.1613 106.7792,-6.1648 106.7849,-6.1656 106.7886,-6.1668 106.7884,-6.1691 106.7892,-6.1717 106.7963,-6.1792 106.8087,-6.1714 106.8189,-6.1695 106.821,-6.1673 106.8256,-6.167 106.8307,-6.168 106.8348,-6.1662",
+            [106.779, -6.1649],
+          ],
+          [
+            "10",
+            "106.8821,-6.1094 106.8828,-6.1095 106.8824,-6.1103 106.8805,-6.1098 106.8758,-6.1122 106.8654,-6.1205 106.8533,-6.1261 106.8311,-6.1307 106.8344,-6.1472 106.8386,-6.1638 106.835,-6.1659 106.8357,-6.1684 106.833,-6.1697 106.8316,-6.1681 106.83,-6.1683 106.8254,-6.1674 106.821,-6.1677 106.819,-6.1696 106.8084,-6.1716 106.7964,-6.1795 106.797,-6.1825 106.7974,-6.1937 106.7987,-6.1991 106.8019,-6.2055 106.8085,-6.2133 106.813,-6.2199 106.8137,-6.2196 106.8128,-6.2192 106.7993,-6.2295 106.7994,-6.229 106.8098,-6.2213 106.8111,-6.2183 106.808,-6.2135 106.8014,-6.2054 106.7984,-6.1994 106.7973,-6.1947 106.7964,-6.1813 106.7956,-6.1797 106.8086,-6.1714 106.8188,-6.1695 106.8212,-6.1673 106.8256,-6.167 106.8309,-6.168 106.8382,-6.1638 106.8309,-6.1304 106.8444,-6.128 106.8447,-6.1272 106.8546,-6.1246 106.862,-6.1208 106.8627,-6.1208 106.8629,-6.1216 106.8662,-6.1199 106.8761,-6.112 106.8807,-6.1095 106.8821,-6.1094",
+            [106.8344, -6.1472],
+          ],
+        ];
         const poly = (text) =>
           text.split(" ").map((point) => point.split(",").map(Number));
         const coast = poly(BASE.coast);
@@ -1968,6 +2314,19 @@
         trunk.forEach((road) => add(road, "trunk"));
         motorway.forEach((road) => add(road, "motorway"));
 
+        // The busway corridors, in world coordinates like the base, so they
+        // move and zoom with it: over the roads and under the pins.
+        const busG = document.getElementById("map-bus");
+        const corridors = CORRIDORS.map(([number, geometry, anchor]) => {
+          const runs = (Array.isArray(geometry) ? geometry : [geometry]).map(
+            poly,
+          );
+          runs.forEach((points) =>
+            busG.append(node("path", { class: "busway", d: line(points) })),
+          );
+          return { number, runs, anchor };
+        });
+
         // The street map is OpenStreetMap's own tiles, fetched only when the
         // reader presses the button for them, so opening the page asks no other
         // server for anything. The sketch underneath stays: a tile that does not
@@ -2030,6 +2389,9 @@
           });
           const number = node("text", { class: "num" });
           number.textContent = String(i + 1);
+          if (BUS[i][1] > 900) {
+            pin.append(node("circle", { class: "ring", r: 15 }));
+          }
           pin.append(node("circle", { class: "dot", r: 10 }), number);
           pinsG.append(pin);
           const label = node("text", { class: "pinlabel" });
@@ -2051,6 +2413,16 @@
           label.textContent = name;
           pinsG.append(label);
           return { label, lon, lat };
+        });
+
+        // The corridor number, on a badge that sits on its line and moves along
+        // the line to the first spot where it is not on top of a pin or a name.
+        const badges = corridors.map((corridor) => {
+          const badge = node("rect", { class: "busbadge", rx: 3, height: 14 });
+          const text = node("text", { class: "buslabel" });
+          text.textContent = corridor.number;
+          pinsG.append(badge, text);
+          return { corridor, badge, text };
         });
 
         const scale = node("g", { class: "scale" });
@@ -2077,11 +2449,11 @@
         const render = () => {
           const [w, h] = size();
           svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-          baseG.setAttribute(
-            "transform",
+          const transform =
             `translate(${w / 2 - view.x * view.k} ${h / 2 - view.y * view.k}) ` +
-              `scale(${view.k / K0})`,
-          );
+            `scale(${view.k / K0})`;
+          baseG.setAttribute("transform", transform);
+          busG.setAttribute("transform", transform);
           const boxes = [];
           // A label goes to the right of its pin, or to the left when the right
           // side would run off the map, and is dropped when it would sit on
@@ -2158,6 +2530,61 @@
             mark.label.setAttribute("x", box.x + 2);
             mark.label.setAttribute("y", y + 4);
             mark.label.style.display = "";
+          });
+          badges.forEach(({ corridor, badge, text }) => {
+            badge.style.display = "none";
+            text.style.display = "none";
+            const width = 7 + text.textContent.length * 6.4;
+            const runs = corridor.runs
+              .filter((run) => run.length > 1)
+              .map((run) => run.map(([lon, lat]) => screen(lon, lat)));
+            if (!runs.length) return;
+            const [ax, ay] = screen(corridor.anchor[0], corridor.anchor[1]);
+            let start = null;
+            let gap = Infinity;
+            runs.forEach((run) => {
+              run.forEach(([x, y], index) => {
+                const near = Math.hypot(x - ax, y - ay);
+                if (near < gap) {
+                  gap = near;
+                  start = { run, index };
+                }
+              });
+            });
+            // From the point nearest the place, the badge walks along its own
+            // line, both ways, to the first spot that is clear of pins and names.
+            const { run, index: from } = start;
+            // The badge goes on its line, and where the line is crowded it steps
+            // to the side of it, so that a corridor number is not lost to a name.
+            let placed = false;
+            for (const side of [0, 1, -1, 2, -2]) {
+              for (let step = 0; step < run.length && !placed; step += 1) {
+                const offset =
+                  step === 0 ? 0 : (step % 2 ? -1 : 1) * Math.ceil(step / 2);
+                const index =
+                  (((from + offset) % run.length) + run.length) % run.length;
+                const [x, y] = run[index];
+                const [px, py] = run[(index - 1 + run.length) % run.length];
+                const [nx, ny] = run[(index + 1) % run.length];
+                const length = Math.hypot(nx - px, ny - py) || 1;
+                const across = side * 11;
+                const bx = x + ((ny - py) / length) * across;
+                const by = y - ((nx - px) / length) * across;
+                if (bx < 12 || by < 12 || bx > w - 12 || by > h - 12) continue;
+                const spot = { x: bx - width / 2, y: by - 7, w: width, h: 14 };
+                if (!clear(boxes, spot)) continue;
+                boxes.push(spot);
+                badge.setAttribute("x", spot.x);
+                badge.setAttribute("y", spot.y);
+                badge.setAttribute("width", width);
+                badge.style.display = "";
+                text.setAttribute("x", bx);
+                text.setAttribute("y", by + 0.5);
+                text.style.display = "";
+                placed = true;
+              }
+              if (placed) break;
+            }
           });
           areaLabels.forEach((area) => {
             area.label.style.display = "none";
@@ -2241,6 +2668,16 @@
           const how = document.createElement("p");
           how.className = "mapinfo-how";
           how.textContent = HOW[place[6]];
+          const [stop, metres, routes, other] = BUS[i];
+          const walk =
+            metres >= 1000 ? `${(metres / 1000).toFixed(1)} km` : `${metres} m`;
+          const bus = document.createElement("p");
+          bus.className = "mapinfo-bus";
+          bus.textContent =
+            metres <= 900
+              ? `Busway: ${routes} stop at ${stop}, ${walk} from the door.`
+              : `No busway stop within 900 m: the nearest is ${stop}, ` +
+                `${walk} away. ${other}.`;
           const links = document.createElement("p");
           links.className = "mapinfo-links";
           const page = document.createElement("a");
@@ -2250,7 +2687,7 @@
           osm.href = `https://www.openstreetmap.org/?mlat=${place[5]}&mlon=${place[4]}#map=17/${place[5]}/${place[4]}`;
           osm.textContent = "Open in OpenStreetMap";
           links.append(page, document.createTextNode(" · "), osm);
-          info.replaceChildren(name, what, where, how, links);
+          info.replaceChildren(name, what, where, how, bus, links);
           if (centre) {
             const [x, y] = world(place[4], place[5]);
             view.x = x;
