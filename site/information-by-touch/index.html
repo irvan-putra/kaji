@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Getting information without looking or listening</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 52px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p,
+      li {
+        max-width: 900px;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 16px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 900px;
+      }
+      .verified {
+        font-weight: 600;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">Kaji</a> /
+        <a href="../hardware-ideas/">Hardware ideas</a> / Information by touch
+      </nav>
+      <h1>Getting information without looking or listening</h1>
+      <p>
+        Irvan's ask, 19 Dec 2026, in his words: "getting visual information
+        without looking at screens or hearing it, for example if in crowd". Idea
+        stage: nothing here was bought or built. Prices are single listings seen
+        on 19 Dec 2026, not checkout totals.
+      </p>
+      <div class="callout">
+        <b>The short answer.</b> Touch is good at two things: a direction, and
+        an alert. It is bad at text. The research that works is a vibrating belt
+        that tells you which way north is, and the products that exist cost from
+        $249 to €3,645. Reading words by touch is braille, and the hardware for
+        that starts at $5,900 for a display or $100 to $150 per character cell.
+        A single motor on a strap, buzzing patterns from the phone, is a weekend
+        build and the honest place to start.
+      </div>
+      <h2 id="carries">
+        What touch can actually carry<button
+          class="permalink"
+          type="button"
+          data-section="carries"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The four kinds of information, roughly in the order touch handles them.
+      </p>
+      <ul>
+        <li>
+          <b>A direction.</b> Strong. A motor on the side you should turn toward
+          is understood almost immediately, and it is the one thing a belt can
+          say continuously without asking for attention.
+        </li>
+        <li>
+          <b>An alert.</b> Strong. "Something happened, and it is this urgent"
+          is a short pattern, and a phone already does it in a pocket. The open
+          question is whether he can tell patterns apart through a crowd.
+        </li>
+        <li>
+          <b>A short status.</b> Medium. A few named states (message waiting,
+          call, timer done, someone at the door) fit in distinguishable patterns
+          if the number stays small.
+        </li>
+        <li>
+          <b>Text or a picture.</b> Weak, and the only working channel is
+          braille, which needs moving pins. Vibration cannot spell words at
+          reading speed; that is why braille displays exist and cost what they
+          cost.
+        </li>
+      </ul>
+      <h2 id="proven">
+        What is proven<button
+          class="permalink"
+          type="button"
+          data-section="proven"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <h3>Direction through the waist</h3>
+      <p>
+        The feelSpace belt is the reference device: a ring of vibrators around
+        the waist, with the one pointing north buzzing. It has been studied for
+        years rather than sold on a landing page. Schmidt and colleagues trained
+        27 people for six weeks with the belt and compared them with a control
+        group, and the belt group acquired significantly more accurate cardinal
+        and survey knowledge, measured in pointing, distance and rotation
+        estimates, with a smaller gain in route knowledge ([Brain Sciences, 25
+        Apr 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10216147/)). Earlier
+        long-term work looked at how the belt changes spatial perception and the
+        brain ([PLOS One,
+        2016](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0166647)),
+        and a 2015 study described the sensorimotor change of wearing it
+        ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4154453/)).
+      </p>
+      <p>
+        The bought version is the feelSpace naviBelt, and the price is the
+        argument for building one: €3,644.86 net at an Austrian assistive-tech
+        dealer
+        ([AccessHub](https://accesshub.at/en/produkte/feelspace-naviguertel-orientation-belt/))
+        and £2,394 at a UK one
+        ([Comproom](https://www.comproom.co.uk/product/navibelt)). The cheaper
+        commercial take is the Wayband, a wrist band that navigates by vibration
+        alone, $249 ([haptic.works](https://haptic.works/wayband),
+        [coverage](https://www.dudeiwantthat.com/gear/gadgets/wayband-haptic-navigation-app-wristband)).
+      </p>
+      <h3>Alerts and patterns</h3>
+      <p>
+        Tactons are the research name for structured vibration messages, and the
+        work on them is about how many a person can tell apart. Brewster and
+        Brown's first study looked at roughness, created by amplitude-modulated
+        sinusoids ([WHC 2005](https://doi.org/10.1109/whc.2005.6)); a later
+        experiment measured recognition of patterns built from frequency,
+        amplitude, waveform and timing ([WHC
+        2013](https://doi.org/10.1109/whc.2013.6548433)). A CSCW study of ten
+        simple alerts built from four basic signals found users read urgency
+        from them consistently
+        ([2013](https://dl.acm.org/doi/10.1145/2441776.2441946)), and a PLOS One
+        study tested how quickly haptic icons are learned
+        ([2019](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0225053)).
+        Our reading of the numbers: four to six patterns is a comfortable set,
+        and beyond that people need training.
+      </p>
+      <h3>Text, which means braille</h3>
+      <p>
+        Experienced braille readers read at about 100 to 120 words per minute
+        against 200 to 300 for visual reading
+        ([Science.lu](https://www.science.lu/fr/take-challenge-do-yourself/challenge-how-difficult-it-read-braille)).
+        The hardware is the wall: a refreshable cell is commonly $100 to $150,
+        which is why a 40-cell line costs thousands ([Hardware
+        Recommendations](https://hardwarerecs.stackexchange.com/questions/18264/where-can-i-find-display-cells-for-a-braille-keyboard-display),
+        [Hackaday
+        project](https://hackaday.io/project/191181-electromechanical-refreshable-braille-module)).
+        The Dot Pad X, a multi-line braille and tactile-graphics display, is
+        $5,900
+        ([ATGuys](https://atguys.com/products/dot-pad-smart-tactile-graphics-and-braille-display))
+        or £6,495 ([VisionAid](https://www.visionaid.co.uk/dot-pad-x)). A 2025
+        UIST paper, MagnePins, proposes a modular DIY refreshable display, which
+        is the one sign that the cell price could fall
+        ([talk](https://www.youtube.com/watch?v=KqWBjqGEdGI)).
+      </p>
+      <h3>The two famous devices that are not a plan</h3>
+      <p>
+        BrainPort V100 sent a camera's image to the tongue as electrical
+        stimulation and was cleared by the FDA as a vision aid in 2015
+        ([Bloomberg](https://www.bloomberg.com/news/articles/2015-06-19/now-blind-americans-can-see-with-device-atop-their-tongues),
+        [Popular
+        Science](https://www.popsci.com/fda-allows-marketing-device-lets-blind-see-their-tongues/));
+        by 2017 fewer than 200 had shipped ([The New
+        Yorker](https://www.newyorker.com/magazine/2017/05/15/seeing-with-your-tongue)).
+        A haptic vest like the bHaptics TactSuit is $480 to $565
+        ([bHaptics](https://www.bhaptics.com/tactsuit/)) and is built for games,
+        not for carrying information discreetly in a crowd.
+      </p>
+      <h2 id="builds">
+        What to build, cheapest first<button
+          class="permalink"
+          type="button"
+          data-section="builds"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Costed from the parts below. Nothing here was built; the first rung is
+        free and answers the only question that matters before soldering, which
+        is how many patterns he can tell apart while standing in a crowd.
+      </p>
+      <ol>
+        <li>
+          <b>A. Rp0, the phone he already carries.</b> Android sets a vibration
+          pattern per contact and per app, and a phone in a pocket is already a
+          one-motor haptic display. Before building anything, give four contacts
+          four patterns and see whether he can name them without looking. If he
+          cannot, a belt will not fix it.
+        </li>
+        <li>
+          <b>B. About Rp125,000, one motor on a strap.</b> ESP32-C3 SuperMini
+          (Rp49,500), a vibration motor module (Rp12,000), a 500 mAh cell
+          (Rp58,000), a TP4056 charger (Rp6,000) and a strap. The phone sends a
+          pattern over Bluetooth and the band buzzes it. The firmware is his:
+          none of the projects below ships a phone-to-band alert app, and that
+          app is most of the work.
+        </li>
+        <li>
+          <b>C. About Rp200,000, four motors, a compass.</b> The same board with
+          four motors around the wrist or in a strap, and the phone's heading
+          choosing which one buzzes. This is the smallest version of the
+          feelSpace idea and the one that fits in a crowd without a belt.
+        </li>
+        <li>
+          <b>D. About Rp350,000, eight motors around the waist.</b> Eight motors
+          (Rp96,000), an elastic belt (Rp64,000), the board, the cell and the
+          charger, plus a driver stage because eight motors cannot hang off the
+          ESP32's pins. This is the honest feelSpace clone; the studies above
+          used a belt of this shape, and the training took six weeks.
+        </li>
+        <li>
+          <b>E. Not a build: reading words.</b> A braille display is $5,900 for
+          the Dot Pad X, or $100 to $150 per cell. Building one is a different
+          project from a vibrating band, and the 2025 MagnePins work is the only
+          affordable design we found.
+        </li>
+      </ol>
+      <h2 id="parts">
+        Parts and prices seen 19 Dec 2026<button
+          class="permalink"
+          type="button"
+          data-section="parts"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Vibration motor module, 3.3 to 5 V with a MOSFET driver: Rp12,000
+          ([Easyware](https://www.tokopedia.com/easyware-id/mini-alarm-dc-vibration-motor-module)).
+          This is the cheapest way to get a motor that the ESP32 can switch.
+        </li>
+        <li>
+          10 mm flat linear vibration motor, 3 V: Rp15,000, out of stock ([Azzam
+          Arduino](https://www.tokopedia.com/azzamarduino/micro-dc-linear-vibration-motor-3v-10x2mm-vibrator-flat-motor-getar-1732575693871220400)).
+          Coin motors are the part that is always either out of stock or sold in
+          a pack of fifty.
+        </li>
+        <li>
+          DRV2605L haptic driver: $7.95 from Adafruit ([product
+          page](https://www.adafruit.com/product/2305)); we found no Indonesian
+          listing on 19 Dec, so an import is the realistic route. It plays
+          stored haptic waveforms instead of plain buzzes, which is what makes
+          patterns repeatable.
+        </li>
+        <li>
+          ESP32-C3 SuperMini: Rp49,500 ([rein id store,
+          Surabaya](https://www.tokopedia.com/reinid/esp32-c3-esp-32-super-mini-tiny-small-board-type-c-usb-wifi-bluetooth)).
+        </li>
+        <li>
+          Lithium cell 500 mAh: Rp58,000 ([Sumber Battery, Jakarta
+          Barat](https://www.tokopedia.com/arenabattery/baterai-lithium-polymer-500mah-3-7volt-1-85wh-1730809082861159968)).
+          TP4056 Type-C charger: Rp6,000 ([PCB
+          Jogja](https://www.tokopedia.com/pcbjogja/modul-charger-type-c-tp4056-1a-5v-lithium-battery-charging-board-1732042668410308265)).
+        </li>
+        <li>
+          Elastic belt: Rp64,000 ([Fcho
+          Shop](https://www.tokopedia.com/fchoshoop/ikat-pinggang-pria-anyaman-strech-elastis-melar-karet-belt-pria-2024-1730322240960955433)).
+          A strap that does not slip is the difference between feeling eight
+          motors and feeling three.
+        </li>
+      </ul>
+      <h2 id="projects">
+        Open source to copy or fork<button
+          class="permalink"
+          type="button"
+          data-section="projects"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        All of these are student or hobby projects, and none of them looked
+        tested beyond the demo in its own video. They are useful for the wiring
+        and the motor placement, not as finished firmware.
+      </p>
+      <ul>
+        <li>
+          [cygann/umbelt-hw](https://github.com/cygann/umbelt-hw), the hardware
+          files for Umbelt, a sensory-substitution belt worn under a normal
+          belt. The closest match to build D.
+        </li>
+        <li>
+          [kreeti22/HapticGuide](https://github.com/kreeti22/HapticGuide), a
+          wearable haptic navigation system with a written specification.
+        </li>
+        <li>
+          [riley1159/NavBand](https://github.com/riley1159/NavBand), an iOS app
+          sending turn commands over BLE to an ESP32 band. The phone half is
+          what build C needs.
+        </li>
+        <li>
+          [GeorgiaGriffin/hapsvision](https://github.com/GeorgiaGriffin/hapsvision),
+          navigation moved from the ears to the wrist, for loud streets.
+        </li>
+        <li>
+          [h07jonas/O.A.S.I.S.](https://github.com/h07jonas/O.A.S.I.S.) and
+          [Bhaveshcoding/modular_navigator](https://github.com/Bhaveshcoding/modular_navigator),
+          obstacle sensing with ultrasonic sensors plus a haptic output.
+        </li>
+      </ul>
+      <h2 id="limits">
+        The limits, plainly<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>It is silent to everyone else.</b> That is the point in a crowd: no
+          screen to look at, no earpiece to lose, nothing that leaks a
+          notification to the people around him.
+        </li>
+        <li>
+          <b>Motors need contact.</b> A loose strap turns eight motors into a
+          vague buzz, and a crowd means a jacket, a bag strap and a moving body.
+        </li>
+        <li>
+          <b>Patterns are learned, not read.</b> The research above shows a
+          small set works; it does not show that a new set is obvious on day
+          one. The feelSpace training was six weeks.
+        </li>
+        <li>
+          <b>Battery.</b> Eight motors at once draw far more than the BLE radio.
+          The 35 mA advertising figure from our own ESP32-C3 measurement ([Kokok
+          egg](../sleep-beacon/)) covers the radio only; the motors are extra
+          and we did not measure them.
+        </li>
+        <li>
+          <b>Not for safety.</b> A haptic band is not a way to cross a street or
+          work near traffic. Every project above says some version of this, and
+          it is the right thing to say.
+        </li>
+      </ul>
+      <h2 id="open">
+        Open<button
+          class="permalink"
+          type="button"
+          data-section="open"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Which information he wants first: a direction, an alert, or a message.
+          Each is a different build, and only the first two are within reach of
+          a vibrating motor.
+        </li>
+        <li>
+          Wrist or waist. The wrist is easy to wear and easy to notice; the
+          waist is where the direction studies were done.
+        </li>
+        <li>
+          How many patterns he can tell apart in a crowd is untested, and it is
+          the number that decides whether this is a band or a toy.
+        </li>
+        <li>
+          Nothing on this page was built, and no motor, strap or battery was
+          bought.
+        </li>
+      </ul>
+      <footer>
+        Desk notes, 19 Dec 2026, from Irvan's ask that day. Prices are single
+        listings seen on 19 Dec 2026, not checkout totals, and shipping is
+        extra. Not sponsored; no affiliate links.
+      </footer>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>

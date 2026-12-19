@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Typing without touching a keyboard or a screen</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 52px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p,
+      li {
+        max-width: 900px;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 16px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 900px;
+      }
+      .verified {
+        font-weight: 600;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">Kaji</a> /
+        <a href="../hardware-ideas/">Hardware ideas</a> / Typing without touch
+      </nav>
+      <h1>Typing without touching a keyboard or a screen</h1>
+      <p>
+        Irvan's ask, 19 Dec 2026, in his words: "typing in something without
+        touching keyboards or tapping screens, for example if my hand on my
+        sockets". Idea stage: nothing here was bought or built. Prices are
+        single listings seen on 19 Dec 2026, not checkout totals.
+      </p>
+      <div class="callout">
+        <b>The short answer.</b> Three ways to type hands-free are already on
+        his phone and cost nothing: voice, the Morse code keyboard built into
+        Gboard, and Camera Switches, which turns facial gestures into taps. A
+        wearable keyboard costs $99 to $199 and takes weeks of practice before
+        it beats a thumb. The DIY versions on this page are a weekend of
+        soldering plus firmware, and the honest reason to build one is a hand
+        that is dirty, gloved or holding something, not speed.
+      </div>
+      <h2 id="already">
+        What already works, for free<button
+          class="permalink"
+          type="button"
+          data-section="already"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        All three of these are settings on the phone he already has. They are
+        listed first because a hands-free setup that needs no soldering and no
+        pocket space is the one that survives a working day.
+      </p>
+      <h3>Voice, the fastest option by a wide margin</h3>
+      <p>
+        The Stanford comparison of speech and keyboard input on phones is still
+        the cleanest number: English typists typed at a median of 52.8 words per
+        minute and spoke at a median of 163.4, and the gap held in Chinese (40.5
+        against 115.2) ([the study's own
+        table](https://hci.stanford.edu/research/speech/ddply_measures.html),
+        [paper](https://arxiv.org/abs/1608.07323), 2016). Speech wins even after
+        correcting its errors. Gboard has a voice key on every layout, and its
+        on-device recognition can work without a data plan once the language is
+        downloaded, which we have not checked on his phone. The limit is the one
+        he would hit first: voice is not private, and it is useless in noise, so
+        it does not solve a socket in a workshop with a radio on, and it does
+        not solve a crowd.
+      </p>
+      <h3>Morse code, on two big buttons</h3>
+      <p>
+        Gboard ships a Morse code layout: a dot key and a dash key, and the
+        keyboard assembles the letters as you tap. Google's help page says it is
+        available for English (United States) on Android 5.0 and higher ([Gboard
+        help](https://support.google.com/gboard/answer/9011881)), and it arrived
+        on iOS in July 2018 ([Google's
+        announcement](https://blog.google/products-and-platforms/products/search/making-morse-code-available-more-gboard/),
+        [The
+        Verge](https://www.theverge.com/2018/7/11/17561958/google-gboard-morse-code-communication-feature)).
+        Two targets the size of a thumb mean he can hit them without looking,
+        which is the part that matters when the screen is in a pocket. Speed is
+        the cost: Morse typing is slow, and this page has no measured rate for
+        his own hands. Treat any speed claim, including ours, as unverified.
+      </p>
+      <h3>Facial gestures, no hands at all</h3>
+      <p>
+        Camera Switches, added in Android 12, uses the front camera to watch for
+        one gesture that moves the highlight and a second that selects
+        ([Google's help
+        page](https://support.google.com/accessibility/android/answer/11150722),
+        [announcement](https://blog.google/company-news/outreach-and-initiatives/accessibility/making-android-more-accessible/),
+        23 Sep 2021). Google built it for people with motor and speech
+        disabilities, and it does the whole phone, not just typing. It needs the
+        phone propped up and facing him, which is a different posture from
+        working on a wall.
+      </p>
+      <h3>Any switch he can press with something else</h3>
+      <p>
+        Switch Access scans the screen and takes a selection from one or more
+        external switches ([Android
+        help](https://support.google.com/accessibility/android/answer/6122836)).
+        A switch is just a device that sends a keystroke, so a foot pedal or a
+        big arcade button works, and that is the cheapest hardware on this page.
+      </p>
+      <h3>On a PC, head and eyes</h3>
+      <p>
+        Enable Viacam moves the pointer from head movement through an ordinary
+        webcam, free and open source (GPLv3, 175 stars,
+        [cmauri/eviacam](https://github.com/cmauri/eviacam),
+        [eviacam.crea-si.com](https://eviacam.crea-si.com/)). OptiKey does the
+        same with an eye tracker and adds a full on-screen keyboard with
+        prediction, also free (GPLv3, 4,436 stars,
+        [OptiKey/OptiKey](https://github.com/OptiKey/OptiKey),
+        [optikey.org](https://www.optikey.org/)); the tracker is the expensive
+        half and we did not price one in Indonesia.
+      </p>
+      <h2 id="wearables">
+        Keyboards you wear<button
+          class="permalink"
+          type="button"
+          data-section="wearables"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        These exist as products, so the first question is whether one of them
+        already does what he wants before any soldering starts.
+      </p>
+      <ul>
+        <li>
+          <b>TapXR, $149.</b> A wrist band that reads finger taps on any surface
+          and pairs as a keyboard. The maker claims "70+ WPM with one hand"
+          ([tapwithus.com](https://www.tapwithus.com/tapxr-2/), [shop
+          price](https://shop.tapwithus.com/)). Reviews are consistent that it
+          works and needs practice: kbd.news called it "a fun gadget but works
+          best within its closed ecosystem" ([review, 22 Apr
+          2024](https://kbd.news/TapXR-review-2352.html)), and the earlier
+          finger-worn Tap Strap ($99 today) drew the same complaint from
+          AppleInsider in 2019
+          ([review](https://appleinsider.com/articles/19/09/15/review-the-tap-strap-keyboard-is-a-unique-but-complicated-solution-to-typing)).
+          The 70 wpm figure is the maker's, not a measured average.
+        </li>
+        <li>
+          <b>Twiddler3, $199.</b> A one-handed chording keyboard with a
+          thumbstick, sold by Tek Gear
+          ([listing](https://www.tekgear.com/twiddler3-light-orange.html)). This
+          is the one with published numbers: Georgia Tech's wearable group
+          trained novices to 47 words per minute on it, with one participant at
+          67 ([Lyons, Gane, Starner and Catrambone,
+          2005](http://wearables.cc.gatech.edu/publications/twiddler-novice-abstract.html),
+          [expert study, ISWC
+          2004](https://dl.acm.org/doi/10.1109/ISWC.2004.19)). 47 wpm is close
+          to a phone keyboard's 52.8 median, after training.
+        </li>
+        <li>
+          <b>CharaChorder, price unverified.</b> A chorded keyboard that types
+          whole words in one motion; the company's own comparisons and press
+          coverage talk about 250 wpm ([Tom's Hardware,
+          2022](https://www.tomshardware.com/news/charachorder-lite-chording-keyboard-now-available-for-anyone),
+          [their FAQ](https://docs.charachorder.com/FAQs.html)). Both are the
+          maker's framing, and we did not find a local price or an independent
+          measurement.
+        </li>
+        <li>
+          <b>ARTSEY, free design.</b> Eight keys in a 2x4 grid, chorded, meant
+          to be learned in an afternoon and used with one hand
+          ([artsey.io](https://artsey.io/), firmware at
+          [artseyio/qmk-artsey](https://github.com/artseyio/qmk-artsey), 31
+          stars). This is the layout worth copying for a DIY pad: eight switches
+          is a build he can finish in an evening.
+        </li>
+        <li>
+          <b>Projection keyboards: skip.</b> The laser keyboard has been on sale
+          for fifteen years and reviews have not improved. WIRED scored the
+          Celluon Magic Cube 3/10 in 2011 and printed its own typos
+          ([review](https://www.wired.com/2011/10/celluon/)); it needs a flat,
+          non-reflective surface, which is the opposite of a socket. That review
+          is old and the category has not changed enough to re-test here.
+        </li>
+      </ul>
+      <h2 id="research">
+        What is still research<button
+          class="permalink"
+          type="button"
+          data-section="research"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The interesting ideas are the ones that read the body instead of a
+        surface: silent speech and muscle signals. None of them is a product he
+        can buy, and the gap between the demo and a build is the reason.
+      </p>
+      <ul>
+        <li>
+          <b>Silent speech (AlterEgo).</b> MIT Media Lab put electrodes on the
+          face and jaw and decoded internally spoken words, reporting 92% median
+          word accuracy ([IUI 2018
+          paper](https://www.media.mit.edu/publications/alterego-IUI/), [MIT
+          News](https://news.mit.edu/2018/computer-system-transcribes-words-users-speak-silently-0404)).
+          The accuracy came with a small vocabulary, and the coverage at the
+          time described its conversation mode as a handful of words and phrases
+          ([MIT Technology
+          Review](https://www.technologyreview.com/2018/04/27/143171/say-goodbye-to-alexa-and-hello-to-gadgets-listening-to-the-voice-inside-your-head/)).
+        </li>
+        <li>
+          <b>Muscle signals at the wrist (Meta).</b> Reality Labs published a
+          wristband sEMG interface in Nature in July 2025
+          ([paper](https://www.nature.com/articles/s41586-025-09255-w)), and
+          released emg2qwerty, 1,135 sessions from 108 people and 346 hours of
+          wrist sEMG recorded while they touch-typed
+          ([arXiv](https://arxiv.org/abs/2410.20081),
+          [code](https://github.com/facebookresearch/emg2qwerty), [Meta's
+          note](https://ai.meta.com/blog/open-sourcing-surface-electromyography-datasets-neurips-2024/)).
+          The dataset is public, which makes it the one research path a hobbyist
+          can actually stand on.
+        </li>
+        <li>
+          <b>One-channel EMG at home is not that.</b> The MyoWare 2.0 kit is the
+          usual starting point and it is listed at Rp2,430,000 in Surabaya
+          ([digiwarestore](https://digiwarestore.com/id/sensor-other/myoware-20-muscle-sensor-basic-kit-296344.html)),
+          with a cheaper single-channel development kit at Rp355,800 ([freelab
+          Jakarta on
+          Tokopedia](https://www.tokopedia.com/freelab-jakarta/myoelectric-muscle-signal-sensor-emg-development-kit-sensor-otot-esp)).
+          One channel reads a whole muscle, not which finger moved; the wrist
+          work above needs many channels and a trained model per person. Our
+          reading: worth an experiment, not worth expecting typing from.
+        </li>
+      </ul>
+      <h2 id="builds">
+        What to build, cheapest first<button
+          class="permalink"
+          type="button"
+          data-section="builds"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Each build is costed from the parts listed below, and none of them was
+        built. The ladder starts at free because the free rung is the one that
+        answers whether he wants this at all.
+      </p>
+      <ol>
+        <li>
+          <b>A. Rp0, software only.</b> Set up Gboard's Morse layout, Gboard's
+          voice key and Camera Switches, then try each with dirty hands for a
+          day. If two thumb-sized buttons already do the job, nothing below is
+          needed.
+        </li>
+        <li>
+          <b>B. About Rp55,000, one big button over Bluetooth.</b> An ESP32-C3
+          SuperMini (Rp49,500) and a TTP223 touch pad (Rp3,000), powered from a
+          USB power bank, running firmware that turns held and tapped presses
+          into Morse and sends them as keystrokes. Two open projects do the
+          firmware half: morsel turns a single switch into BLE HID commands
+          ([derekyerger/morsel](https://github.com/derekyerger/morsel)) and
+          MorseItBLE bridges a real CW key
+          ([joshmarvel/MorseItBLE](https://github.com/joshmarvel/MorseItBLE), 10
+          stars). A mechanical Sanwa button (Rp24,850) replaces the touch pad if
+          he wears gloves, because a capacitive pad needs skin.
+        </li>
+        <li>
+          <b>C. About Rp115,000, the same button, untethered.</b> Add a 500 mAh
+          lithium cell (Rp58,000) and a TP4056 charging board (Rp6,000). On our
+          own ESP32-C3 measurement from the Kokok egg, about 35 mA while
+          advertising, a 500 mAh cell is roughly 14 hours of being connected
+          ([the measurement](../sleep-beacon/)); that is arithmetic on someone
+          else's number, not a test of this build.
+        </li>
+        <li>
+          <b>D. About Rp140,000, eight pads in the ARTSEY layout.</b> The same
+          board plus eight TTP223 pads (about Rp24,000) wired to the ARTSEY
+          chords, so one hand types letters without moving. With arcade buttons
+          instead of pads the switches alone are about Rp199,000. This is the
+          build that could beat Morse on speed, and the one that needs the most
+          practice.
+        </li>
+        <li>
+          <b>E. About Rp150,000, a ring that reads hand motion.</b> ESP32-C3, an
+          MPU-6050 (Rp31,208), a cell and a charger, in a 3D-printed or sugru
+          ring shell, sending keystrokes over BLE. Two open projects are close
+          to this: Intring (ESP32-C3 ring with IMU, BLE HID and OTA,
+          [weierruisi/Intring](https://github.com/weierruisi/Intring)) and
+          AirRing ([K2K22K2K22/AirRing](https://github.com/K2K22K2K22/AirRing)).
+          The BNO085 (Rp663,000) is the accurate sensor and turns this into a
+          Rp780,000 build; the MPU-6050 drifts, so air-writing recognition is
+          the part that will not work first try.
+        </li>
+        <li>
+          <b>F. About Rp2.5M, muscle signals.</b> MyoWare 2.0 (Rp2,430,000) on
+          the forearm or jaw with an ESP32 reading it. Expect a signal he can
+          see on a serial plot, not letters.
+        </li>
+      </ol>
+      <h2 id="parts">
+        Parts and prices seen 19 Dec 2026<button
+          class="permalink"
+          type="button"
+          data-section="parts"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          ESP32-C3 SuperMini: Rp49,500 ([rein id store,
+          Surabaya](https://www.tokopedia.com/reinid/esp32-c3-esp-32-super-mini-tiny-small-board-type-c-usb-wifi-bluetooth));
+          the same board is Rp53,000 at
+          [isee](https://www.tokopedia.com/isee/esp32-c3-supermini-development-board-dengan-wifi-dan-bluetooth-built-in-4m-flash-memory-esp32-1738329104479323653)
+          and Rp57,000 at [Bintang Esok
+          Tech](https://www.tokopedia.com/bintang-esok-tech/esp32-c3-esp32-c3-supermini-wifi-2-4ghz-bluetooth-5-0-usb-type-c-development-board-modul-1737316096382305515-1737316074154329323).
+        </li>
+        <li>
+          MPU-6050 module: Rp31,208 ([semutin,
+          Depok](https://www.tokopedia.com/semutin-official/modul-axis-gyro-mpu-6050-gy-521-gy521-mpu6050-6dof-module-accelerome));
+          Rp59,000 at
+          [Fujistorem](https://www.tokopedia.com/fujistorem/mpu6050-sensor-accelerometer-gyroscope).
+        </li>
+        <li>
+          BNO085 9-DoF module: Rp663,000, listed as used ([Sartono
+          Aksesoris](https://www.tokopedia.com/sartonoaksesoris/bno085-ar-vr-imu-high-accuracy-9-axis-9dof-ahrs-sensor-module-1734022518775252447));
+          Rp700,000 new at
+          [Ovato](https://www.tokopedia.com/ovato/gy-bno080-bno085-ar-vr-imu-high-accuracy-nine-axis-9dof-ahrs-sensor-module-1732799364877223554).
+        </li>
+        <li>
+          MPR121 capacitive touch breakout: Rp150,000 ([Indo
+          Ware](https://www.tokopedia.com/indo-ware/mpr121-capacitive-touch-sensor-breakout-board)).
+          A 4x3 MPR121 keypad was listed at Rp49,607 on a search page the same
+          day; that one we did not open, so treat the lower figure as a lead.
+        </li>
+        <li>
+          Flex sensor 2.2 inch: Rp318,500, out of stock
+          ([Tokobeetrona](https://tokobeetrona.com/produk/flex-sensor-2-2-original));
+          Rp348,000 in Surabaya
+          ([digiwarestore](https://digiwarestore.com/en/sensor-other/flex-sensor-22-inch-296422.html)).
+          Two of these cost more than the board, which is why a glove build
+          starts to look expensive.
+        </li>
+        <li>
+          TTP223 touch pad: Rp3,000
+          ([Temins](https://www.tokopedia.com/temins/sensor-sentuh-tp223-touch-sensor-capacitive-module-ttp-223));
+          Rp11,250 at [DI
+          Electronics](https://www.tokopedia.com/dielectronics/ttp223-single-1-channel-touch-sensor-module).
+        </li>
+        <li>
+          Sanwa 30 mm arcade button: Rp24,850
+          ([digiwarestore](https://digiwarestore.com/id/switch/sanwa-30mm-push-button-for-arcade-game-joystick-controller-344224.html)).
+        </li>
+        <li>
+          USB foot switch, metal, HID: Rp336,400
+          ([IndoForge](https://www.tokopedia.com/indoforge/usb-foot-switch-keyboard-pedal-for-hid-pc-computer-usb-sss-1731947764184876675)).
+          This is the bought version of build B and needs no firmware.
+        </li>
+        <li>
+          INMP441 I2S microphone: Rp35,000
+          ([Easyware](https://www.tokopedia.com/easyware-id/modul-mikrofon-i2s-inmp441-mems-omnidirectional-24-bit-digital-microphone-untuk-esp32-voice-recognition-1738024102828738079-1738024103943833119)),
+          for a voice build that runs offline.
+        </li>
+        <li>
+          Lithium cell 500 mAh: Rp58,000 ([Sumber Battery, Jakarta
+          Barat](https://www.tokopedia.com/arenabattery/baterai-lithium-polymer-500mah-3-7volt-1-85wh-1730809082861159968)).
+          TP4056 Type-C charger: Rp6,000 ([PCB
+          Jogja](https://www.tokopedia.com/pcbjogja/modul-charger-type-c-tp4056-1a-5v-lithium-battery-charging-board-1732042668410308265)).
+        </li>
+      </ul>
+      <h2 id="projects">
+        Open source to copy or fork<button
+          class="permalink"
+          type="button"
+          data-section="projects"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          [T-vK/ESP32-BLE-Keyboard](https://github.com/T-vK/ESP32-BLE-Keyboard),
+          3,213 stars, C++. The library that makes an ESP32 pair as a keyboard.
+          Every build above uses it or something like it.
+        </li>
+        <li>
+          [weierruisi/Intring](https://github.com/weierruisi/Intring), an
+          ESP32-C3 ring with trackball, air mouse, IMU gestures, BLE HID and OTA
+          updates. The closest thing to a finished wearable he could rebuild.
+        </li>
+        <li>
+          [K2K22K2K22/AirRing](https://github.com/K2K22K2K22/AirRing), ESP32 and
+          MPU-6050 with conductive finger contacts, streaming to a desktop app.
+          A cleaner reference for the sensor side than the ring shell.
+        </li>
+        <li>
+          [GeekFantasy/bluego-esp32](https://github.com/GeekFantasy/bluego-esp32),
+          BLE HID with a PAJ7620 gesture sensor and MPU-6500; Chinese-language
+          docs, v2 adds an e-ink screen and a trackball.
+        </li>
+        <li>
+          [artseyio/qmk-artsey](https://github.com/artseyio/qmk-artsey), 31
+          stars. The eight-key layout as QMK firmware, to port onto a DIY pad.
+        </li>
+        <li>
+          [OptiKey/OptiKey](https://github.com/OptiKey/OptiKey), 4,436 stars,
+          and [cmauri/eviacam](https://github.com/cmauri/eviacam), 175 stars.
+          Both free, both mature, both for a PC rather than a phone.
+        </li>
+        <li>
+          [facebookresearch/emg2qwerty](https://github.com/facebookresearch/emg2qwerty),
+          Meta's public sEMG typing dataset and baselines. The only route into
+          the wrist-sensing idea without a lab.
+        </li>
+      </ul>
+      <h2 id="proven">
+        What is proven and what is not<button
+          class="permalink"
+          type="button"
+          data-section="proven"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Claim</th>
+            <th>Status</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Claim">Speech beats thumb typing on a phone</td>
+            <td data-label="Status">Measured, 32 participants</td>
+            <td data-label="Source">
+              163.4 against 52.8 wpm median, English (Stanford, 2016)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Claim">One-handed chording reaches phone speed</td>
+            <td data-label="Status">Measured, 47 wpm for novices</td>
+            <td data-label="Source">Twiddler study, 2005</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">A wrist keyboard types 70+ wpm</td>
+            <td data-label="Status">Maker's claim</td>
+            <td data-label="Source">TapXR product page</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">A chorded keyboard reaches 250 wpm</td>
+            <td data-label="Status">Maker's claim, unverified</td>
+            <td data-label="Source">CharaChorder press and FAQ</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">Gboard Morse and Camera Switches work</td>
+            <td data-label="Status">Shipped features, documented</td>
+            <td data-label="Source">Google help pages</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">Typing from wrist muscle signals</td>
+            <td data-label="Status">Research, dataset public</td>
+            <td data-label="Source">emg2qwerty, Nature 2025</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">A DIY ring types reliably</td>
+            <td data-label="Status">Not shown anywhere we found</td>
+            <td data-label="Source">Our reading of the two ring repos</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="limits">
+        The limits, plainly<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Speed is not the reason to do this.</b> Every hands-free method on
+          this page is slower than a thumb except voice, which is not private.
+          The reason is a hand that cannot reach a screen.
+        </li>
+        <li>
+          <b>Nothing electronic belongs in a live socket.</b> A ring, a wire or
+          a battery on the hand while working on mains wiring is a hazard we are
+          not qualified to sign off, and a metal ring is a short circuit waiting
+          for a live conductor. The honest reading: use voice or a foot switch
+          there, not a wearable.
+        </li>
+        <li>
+          <b>Gloves break the cheap parts.</b> A TTP223 pad and a phone screen
+          both need skin. A mechanical button works through a glove; a
+          capacitive pad does not.
+        </li>
+        <li>
+          <b>BLE HID bypasses the phone keyboard.</b> Once the device pairs as a
+          keyboard, it sends characters directly and Gboard's Morse layout is no
+          longer involved, so the Morse decoding has to live in the firmware.
+        </li>
+        <li>
+          <b>Battery and pairing.</b> The 14 hours in build C is our arithmetic
+          on the Kokok egg's 35 mA advertising measurement, not a measurement of
+          this build. Pairing is also a step he has to redo when the phone
+          restarts.
+        </li>
+      </ul>
+      <h2 id="open">
+        Open<button
+          class="permalink"
+          type="button"
+          data-section="open"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          What he actually wants to type: short commands, a note, or a whole
+          message. Short commands need one button; a message needs a keyboard.
+        </li>
+        <li>
+          Whether his hands are gloved or bare when they are busy, which decides
+          between a button and a touch pad.
+        </li>
+        <li>
+          Whether the phone is in a pocket or propped up, which decides whether
+          Camera Switches or voice is even reachable.
+        </li>
+        <li>
+          Morse speed for his own hands is unmeasured, and so is every DIY
+          gesture build. Nothing on this page was built or timed.
+        </li>
+      </ul>
+      <footer>
+        Desk notes, 19 Dec 2026, from Irvan's ask that day. Prices are single
+        listings seen on 19 Dec 2026, not checkout totals, and shipping is
+        extra. Not sponsored; no affiliate links.
+      </footer>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
