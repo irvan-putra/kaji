@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A tool that talks back</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+        img {
+          border-radius: 10px;
+        }
+      }
+
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      img {
+        display: block;
+        width: 100%;
+        border-radius: 16px;
+        margin: 30px 0;
+        max-width: 800px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .card {
+        padding: 22px;
+        border: 1px solid #d9dfda;
+        background: #fffdf8;
+        border-radius: 14px;
+        min-width: 0;
+      }
+      .card h3 {
+        font-size: 23px;
+        margin: 0 0 12px;
+      }
+      code {
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      @media (max-width: 700px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 19 Dec 2026</nav>
+      <h1>A tool that talks back</h1>
+      <p>
+        An 18-second short by Hammer And A Dream, posted 18 December 2026: three
+        tools, each with a small blue face strapped to it, complaining in the
+        tool's own voice while a person uses them badly. The module behind it is
+        being sold as Spirit, a Kickstarter that has not opened yet. This note
+        keeps what the short shows, how the thing is built, how much of it is
+        actually AI, and what a copy costs in parts.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> The gadget is a small box with an animated face, a
+        motion sensor, a speaker and a stack of recorded lines, held on with
+        magnets. The level knows how crooked you are, the hammer counts its
+        hits, the caulk gun feels each squeeze, and each one has something to
+        say about it. <b>What is AI:</b> the voices are made with ElevenLabs and
+        saved as clips; the device runs no model and needs no internet.
+        <b>What a copy takes:</b> about Rp256,000 in parts, and a much larger
+        amount of writing, because the personality is the product and the
+        electronics are a state machine.
+      </div>
+
+      <h2 id="what-the-short-shows">
+        What the 18 seconds show<button
+          class="permalink"
+          type="button"
+          data-section="what-the-short-shows"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Three clips in order, each with a white caption:
+        <b>#1 The Spirit Caulk</b>, <b>#2 The Spirit Hammer</b>,
+        <b>#3 The Spirit Level</b>, and after each one,
+        <b>Next Tool Incoming...</b> The module is a dark box a little wider
+        than a matchbox with a blue face on it, two eyes and a mouth that moves.
+        On the caulk gun it sits on the barrel, on the hammer it rides the head,
+        on the level it is clamped along the frame next to the vial.
+      </p>
+      <p>
+        There is no narration and no build footage. The only voice is the
+        tool's, and that is the joke. "I'm a level, not a miracle worker" is the
+        line the channel keeps quoting. The rest of the eighteen seconds is
+        shouting about toes, about a man who ends up in China, and about speed:
+        it is not a race, and are you trying to do the whole house. YouTube's
+        own captions censor the swearing, which is roughly how the clean cut
+        ships.
+      </p>
+      <p>
+        What the audience did with it was not anger. The comments under the
+        short, read on 19 December 2026, are jokes and orders: "the machine
+        spirit is angry" with 2.4K likes, "Smash, next question" with 1.8K,
+        "This is what I want smart tools to be" with 272, and a run of comments
+        naming the cartoon character they think the voice is. One asks the
+        practical question the video never answers: will the final product need
+        an external device to run the AI, or will it be all local.
+      </p>
+
+      <h2 id="the-numbers">
+        The numbers<button
+          class="permalink"
+          type="button"
+          data-section="the-numbers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>Number</th>
+            <th>Where it comes from</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What">The channel</td>
+            <td data-label="Number">30.1K subscribers, 243 videos</td>
+            <td data-label="Where it comes from">
+              the channel page, 19 December 2026
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              "Ragebaiting my level...", 2 December 2026, 0:10
+            </td>
+            <td data-label="Number">
+              7,744,436 views; 2,328 times the channel's usual upload; trending
+              in 8 countries, best #13 in Canada
+            </td>
+            <td data-label="Where it comes from">
+              viralshooter, a third-party tracker, figures as of 17 December
+              2026
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              "Ragebaiting All My Tools...", 18 December 2026, 0:18
+            </td>
+            <td data-label="Number">
+              38,441 views 11 hours after it went up, 47 times the channel's
+              usual; 23K likes and 482 comments when read on 19 December
+            </td>
+            <td data-label="Where it comes from">
+              viralshooter for the views, the video page for likes and comments
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              "I Built An AI Level Just To Ragebait It…", 4 December 2026, 5:25
+            </td>
+            <td data-label="Number">about 20K views</td>
+            <td data-label="Where it comes from">
+              the channel page, 19 December 2026
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The last row is the one to sit with. The five-minute video that shows
+        the soldering, the parts and the failures has a fraction of the views of
+        a ten-second clip of the finished thing being shouted at. The build is
+        the proof. The joke is the product.
+      </p>
+
+      <h2 id="the-pun-is-the-format">
+        The pun is the format<button
+          class="permalink"
+          type="button"
+          data-section="the-pun-is-the-format"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A spirit level is a level with a spirit in the bubble. Put a face on one
+        and the name turns literal: The Spirit Level. The caulk gun and the
+        hammer follow the pattern, and the product takes the name for itself,
+        Spirit. That is the whole idea, and it is why the format moved from tool
+        to tool without changing. The joke is not "a level that talks". It is
+        "your level has a spirit in it, and it has opinions about your shelf".
+      </p>
+      <p>
+        The word in the title, ragebait, normally means a video built to make
+        viewers angry. Here the tool is what gets baited into rage: he uses it
+        wrong on purpose and it snaps. That double meaning does real work,
+        because it gives a ten-second video a plot: a person with a tool, a tool
+        with a grievance, and no resolution.
+      </p>
+
+      <h2 id="how-the-build-works">
+        How the build works<button
+          class="permalink"
+          type="button"
+          data-section="how-the-build-works"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The build video lists the parts in passing as it goes: a display, a
+        lithium cell into a charge controller, an accelerometer, a DFPlayer, an
+        Arduino Nano as the brain, and a speaker. Version one was bulky, so he
+        laid out a custom board and cut the size in half. The line that matters
+        is "everything worked the same": the display shows the face, the
+        accelerometer decides when to talk, the DFPlayer plays a clip from a
+        card.
+      </p>
+      <p>
+        The product version, from the Kickstarter page: a 2.42 inch OLED face,
+        magnets in the back plus a steel plate for tools that are not magnetic,
+        USB-C charging, and one button that walks through modes, voices, volume
+        and rating. Five modes at launch. Level reads how close you are and how
+        long you leave it crooked. Hammer counts every hit and notices the wild
+        swings. Caulk gun feels each squeeze and whether you are rushing the
+        bead. Tape measure reacts to the blade snapping back and to being
+        dropped. Universal is being picked up, set down, shaken, dropped or
+        ignored, on anything from a drill to a coffee mug. Several voices ship
+        with it, starting with Abby, the one in the videos, and two scripts:
+        PG-13, which is the default, and Rated R, four clicks away.
+      </p>
+      <img
+        src="anatomy.svg"
+        alt="A flow of four steps: sense with an accelerometer, decide on a small board, say it through a DFPlayer and speaker with a face on the display, and hold it on with magnets. Beside it, what counts as an event for five tools."
+      />
+      <p>
+        <i
+          >The module is the same five parts whatever it sits on. Only the rule
+          for what counts as an event changes.</i
+        >
+      </p>
+
+      <h2 id="what-is-actually-ai">
+        What is actually AI in it<button
+          class="permalink"
+          type="button"
+          data-section="what-is-actually-ai"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The campaign carries an explicit "Use of AI" section, and it is more
+        specific than most: the voices come from ElevenLabs' licensed library on
+        a paid plan that allows commercial use, and every line is saved onto the
+        device as a recorded clip, so Spirit does not run AI, connect to the
+        internet or make up lines on its own. He writes the personalities and
+        the jokes, with AI writing tools used to brainstorm and expand the line
+        packs, and he reviews every line before it goes on a device. Firmware
+        and circuit board were written with AI coding assistants and tested by
+        hand on real hardware. Talk mode, where Spirit would hold a real
+        conversation, is a stretch goal at 250,000 dollars.
+      </p>
+      <p>
+        So the thing on the level is not a model. It is a state machine with a
+        good script and a face. The "AI level" in the build video's title is a
+        joke about the level having a personality, wrapped around a running bit
+        where his assistant Jarvis refuses to explain how it works. The comments
+        ask whether it runs locally because the video never says; the campaign
+        page does.
+      </p>
+      <p>
+        That is the part worth copying. The charm comes from written lines
+        landing at the right moment, not from generation. A copy needs no model
+        at all, which is why the parts list below is short and the writing list
+        is long.
+      </p>
+
+      <h2 id="building-one">
+        Building one<button
+          class="permalink"
+          type="button"
+          data-section="building-one"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Parts for the closest cheap copy, prices seen on Tokopedia on 19
+        December 2026. The display here is 0.96 inch, far smaller than the
+        product's 2.42 inch face, because that is the size I could price.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Part</th>
+            <th>Price</th>
+            <th>Where</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Part">Arduino Nano V3, CH340</td>
+            <td data-label="Price">Rp42,500</td>
+            <td data-label="Where">
+              <a
+                href="https://www.tokopedia.com/javatechnology/arduino-nano-v3-ch340-atmega328p-5v-mini-usb-dbd85"
+                >Java Technology</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">MPU-6050 accelerometer and gyro module</td>
+            <td data-label="Price">Rp48,700</td>
+            <td data-label="Where">
+              <a
+                href="https://www.tokopedia.com/reinid/mpu-6050-6-axis-gyroscope-accelerometer-sensor-module-mpu6050-1729850315173561768"
+                >rein id store</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">DFPlayer Mini, MP3 from a microSD card</td>
+            <td data-label="Price">
+              Rp24,000 (Rp19,000 at MyCNC, Rp16,200 at Tekno Supplai)
+            </td>
+            <td data-label="Where">
+              <a
+                href="https://www.tokopedia.com/ichibot/open-source-mini-mp3-player-mini-player-mp3"
+                >ichibot</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">OLED 0.96 inch, I2C, blue</td>
+            <td data-label="Price">Rp41,300</td>
+            <td data-label="Where">
+              <a
+                href="https://www.tokopedia.com/deel-electronic/lcd-oled-0-96-blue-module-display-oled-0-96-inch-i2c-lcd-oled-biru"
+                >DEEL Electronic</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">Speaker, 8 ohm 2 W, 28 by 40 mm</td>
+            <td data-label="Price">Rp21,000</td>
+            <td data-label="Where">
+              <a
+                href="https://www.tokopedia.com/nnaudio/speaker-kecil-28-40-speaker-speaker-8-ohm-2-w"
+                >nnaudio</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">Lithium cell, 3.7 V, 1000 mAh</td>
+            <td data-label="Price">Rp75,000 (Rp79,000 at Arenabattery)</td>
+            <td data-label="Where">
+              <a
+                href="https://www.tokopedia.com/3celectronic/523450-li-ion-3-7v-1000mah-protection-baterai-charge-mp3-mp5-gps-hp"
+                >3C Electronic</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">TP4056 charging module</td>
+            <td data-label="Price">Rp3,890 (Rp3,700 at Fortuna Jogja)</td>
+            <td data-label="Where">
+              <a
+                href="https://www.tokopedia.com/mirorim/tp4056-usb-type-c-18650-battery-charging-module-lithium-ion-protection-1733026812069971001"
+                >mirorim</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part"><b>Total</b></td>
+            <td data-label="Price"><b>Rp256,390</b></td>
+            <td data-label="Where">
+              before shipping, wire, a microSD card and a mount
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Two cheaper routes. Leave the display out and it is an angry voice box
+        for about Rp215,000, with no face to animate. Run it from a power bank
+        in a pocket instead of the cell and charger and it is about Rp177,500
+        with the small screen. A 2.42 inch OLED module, the size the product
+        uses, exists; I did not price one.
+      </p>
+      <p>
+        What the firmware has to do, in order: read the accelerometer; decide
+        which state it is in, whether that is tilt past a threshold, an impact
+        over some g, a squeeze, or being picked up; debounce so that one swing
+        is one event and not forty; pick a line for the state; play it through
+        the DFPlayer from files on the card; animate the face for the length of
+        the clip. That is a few hundred lines of code, and the difficulty sits
+        in the numbers: thresholds, cooldowns, and a rule that stops it saying
+        the same thing twice.
+      </p>
+      <p>
+        Two decisions to make before buying anything. The voice: record your
+        own, or use a licensed library the way the campaign does. Cloning a
+        voice you do not have rights to is the one way to make this unshareable,
+        and a paid commercial plan is what makes a library voice legal. And the
+        mount: magnets on a steel plate is the product's answer, and it is the
+        right one for a tool you are going to drop.
+      </p>
+
+      <h2 id="what-is-hard">
+        What is hard<button
+          class="permalink"
+          type="button"
+          data-section="what-is-hard"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>The writing is the product.</b> Five modes and several voices ship
+          at launch, and the build video mentions 20 personalities for the level
+          alone. That is a lot of lines, each one written to be funny the second
+          time and still usable on a job site.
+        </li>
+        <li>
+          <b>It gets old.</b> A recorded gadget has a finite number of jokes.
+          The product's answer is personality packs and free updates, which is a
+          promise about continuing work rather than a feature you can ship.
+        </li>
+        <li>
+          <b>Sound on a real site.</b> A hammer is loud. Speaker size and
+          battery life are both listed as TBD on the campaign page, which is the
+          honest state of a prototype.
+        </li>
+        <li>
+          <b>Every tool is a different mount.</b> A level has a vial you must
+          not cover, a caulk gun has a rod that moves, and a hammer is the thing
+          you hit with.
+        </li>
+        <li>
+          <b>The trigger has to feel instant.</b> The line has to land with the
+          event. A DFPlayer takes a moment to start a track, so the state has to
+          be caught early: react as the tilt crosses the threshold, not after
+          the swing has finished.
+        </li>
+        <li>
+          <b>It is a tease.</b> The Kickstarter says "launching soon" with no
+          price, no delivery date and no funding figure shown, and the goal is
+          described as deliberately low without a number. Nothing here is
+          buyable yet.
+        </li>
+      </ul>
+
+      <h2 id="where-it-fits">
+        Where it fits with the other notes<button
+          class="permalink"
+          type="button"
+          data-section="where-it-fits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The glove and the sewn jacket in
+        <a href="../typing-without-touching/">typing without touching</a> are
+        input you wear, and their problem is that a human has to learn them.
+        This is output you stick on a tool, and its problem is that a writer has
+        to give it something to say. The
+        <a href="../novelty-keyboards/">novelty keyboards</a> note is the same
+        bargain from the other side: a joke object that still has to work. This
+        one is a joke object that has to react.
+      </p>
+      <p>
+        It is also the cheapest version of a thing already on
+        <a href="../hardware-ideas/">the hardware ideas page</a>. The
+        <a href="../standup-ball/">standup ball</a> wants a soft body with a mic
+        and a speaker that talks to a room; this wants a hard body with an
+        accelerometer and a speaker that talks to one person. Same recipe,
+        different body, and the Spirit build is the one with a parts list that
+        fits in a pocket budget.
+      </p>
+
+      <h2 id="unverified">
+        What I could not verify<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The prototype's display. It reads as a small blue face in the frames;
+          the campaign says 2.42 inch OLED for the product, which does not look
+          like what is in the video.
+        </li>
+        <li>
+          Whether the prototype's lines are recorded clips or generated live.
+          The build video shows a DFPlayer, which plays files from a card, so
+          recorded is the likely answer; the video never says it.
+        </li>
+        <li>
+          The prototype's sensor, battery life and how loud it actually is. None
+          of the three is stated anywhere I could read.
+        </li>
+        <li>
+          The comment reading is a sample from one afternoon, not a study of the
+          whole thread.
+        </li>
+        <li>
+          The view figures for the first short come from a third-party tracker,
+          not from YouTube.
+        </li>
+        <li>
+          Nothing here was built, recorded or measured. The parts total is list
+          prices before shipping, and no 2.42 inch display was priced.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.youtube.com/shorts/egW00hiaZ0I"
+            >Ragebaiting All My Tools...</a
+          >, Hammer And A Dream, 0:18, published 18 December 2026. Read as
+          YouTube's auto-captions, ten frames in a browser, and the comment
+          panel, on 19 December 2026.
+        </li>
+        <li>
+          <a href="https://www.youtube.com/watch?v=NsHiDWr_XDE"
+            >I Built An AI Level Just To Ragebait It…</a
+          >, 5:25, published 4 December 2026. Read as the description and the
+          auto-caption transcript.
+        </li>
+        <li>
+          <a
+            href="https://www.kickstarter.com/projects/hammerandadream/spirit-by-hammer-and-a-dream-the-gadget-that-roasts-you"
+            >Spirit by Hammer And A Dream: The Gadget That Roasts You</a
+          >, Kickstarter, launching soon, page read 19 December 2026.
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@HammerAndADream">@HammerAndADream</a
+          >, 30.1K subscribers and 243 videos on 19 December 2026.
+        </li>
+        <li>
+          <a href="https://viralshooter.com/v/BiYPN3wTjUQ"
+            >viralshooter on the first short</a
+          >
+          and
+          <a href="https://viralshooter.com/v/egW00hiaZ0I">on this one</a>, for
+          the view counts and the comparison with the channel's usual.
+        </li>
+        <li>
+          The seven Tokopedia listings linked in the parts table, prices checked
+          19 December 2026.
+        </li>
+      </ul>
+    </main>
+
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
