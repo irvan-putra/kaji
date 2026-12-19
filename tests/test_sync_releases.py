@@ -56,9 +56,6 @@ def test_the_densities_ladder_is_used_when_there_is_no_drawable_icon(monkeypatch
         {"path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png"},
     ]
 
-    def api(path):
-        return {"tree": tree} if "git/trees" in path else {"download_url": "https://x/i.png"}
-
     seen = []
 
     def api(path):
