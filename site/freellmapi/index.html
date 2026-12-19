@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FreeLLMAPI: 87 free tiers behind one endpoint</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font:
+          600 17px/1.3 system-ui,
+          sans-serif;
+        margin: 0 0 6px;
+      }
+      p {
+        max-width: 950px;
+      }
+      li {
+        max-width: 950px;
+        margin: 10px 0;
+      }
+      code {
+        font-size: 0.9em;
+        background: #ece9e1;
+        padding: 0.1em 0.3em;
+        border-radius: 4px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #5d675f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      .callout {
+        max-width: 950px;
+        margin: 26px 0;
+        padding: 20px 24px;
+        background: #dfece6;
+        border-radius: 14px;
+      }
+      .callout p {
+        margin: 0;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 14px 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      figure {
+        margin: 34px 0 0;
+      }
+      figcaption {
+        max-width: 950px;
+        margin-top: 14px;
+        font-size: 14px;
+        color: #5d675f;
+      }
+      .flow {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr auto 1fr;
+        gap: 10px;
+        align-items: stretch;
+        max-width: 950px;
+        margin-bottom: 12px;
+      }
+      .fbox {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .fbox p {
+        margin: 0;
+        font-size: 14px;
+        color: #4a554d;
+      }
+      .farrow {
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        color: #5d675f;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-width: 950px;
+      }
+      .chip {
+        font-size: 13px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        border: 1px solid;
+        background: #fffdf8;
+      }
+      .chip b {
+        font-weight: 600;
+      }
+      .ok {
+        border-color: #156c60;
+        background: #dfece6;
+      }
+      .warn {
+        border-color: #8a5a12;
+        background: #f6e9d2;
+      }
+      .bad {
+        border-color: #9c2f18;
+        background: #f4dcd6;
+      }
+      .note {
+        max-width: 950px;
+        font-size: 14px;
+        color: #5d675f;
+      }
+      @media (max-width: 700px) {
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          display: none;
+        }
+        td {
+          border: 0;
+          padding: 4px 14px;
+        }
+        td::before {
+          content: attr(data-label) ": ";
+          font-weight: 600;
+          color: #55605a;
+        }
+        tr {
+          border-bottom: 1px solid #d9dfda;
+          padding: 10px 0;
+        }
+        .flow {
+          grid-template-columns: 1fr;
+        }
+        .farrow {
+          transform: rotate(90deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 19 Dec 2026</nav>
+      <h1>FreeLLMAPI: 87 free tiers behind one endpoint</h1>
+      <p>
+        Irvan sent this on 19 December 2026 with just "Kaji this". What follows
+        is read from the repository itself, at version 0.16.78 (commit c26072b,
+        19 December 2026): its README, its docs and its own source. Two facts
+        shape everything else. The inference is free because the providers' free
+        tiers pay for it, and the project earns from a subscription to the
+        catalog that keeps the model list current. Whether pooling those tiers
+        behind a proxy stays inside each provider's terms is a separate
+        question, and the repository answers it in one table and one disclaimer.
+        The page ends with what adding it would change for Denyut and Daya.
+      </p>
+      <div class="callout">
+        <p>
+          <b
+            >A self-hosted router that turns 87 providers' free tiers into one
+            OpenAI-compatible endpoint, MIT-licensed, 66,982 stars and 10,143
+            forks on 19 December 2026.</b
+          >
+          Nobody pays per token: the providers' free tiers do, which is why
+          using it costs a machine and nothing else. The project's own revenue
+          is the catalog subscription, $19 a year or $49 once, which keeps the
+          model list live; free installs get the same list on a monthly snapshot
+          about 303 models behind. On the terms question the repository is
+          unusually direct: it publishes a provider-by-provider verdict table,
+          names Cohere as a hard no, marks Google, NVIDIA, Cloudflare and Z.ai
+          as caution or ambiguous, and says the provider's terms still apply
+          when the traffic is proxied through the project, with the user
+          responsible for complying.
+        </p>
+      </div>
+
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One repository with a server, a dashboard, a CLI, a desktop app and
+        mobile apps. The server is Node and SQLite, the keys it holds are
+        encrypted with AES-256-GCM, and the container image is built for both
+        amd64 and arm64, so it runs on a Raspberry Pi. Around it: an Electron
+        desktop app, a Google Play app, an App Store app, and
+        <code>npx freellmapi setup-claude</code> for pointing coding agents at
+        it. The licence is MIT, held by Tashfeen Ahmed; the repository was
+        created on 21 April 2026 and had 71 open issues when this was written.
+      </p>
+      <p>
+        The catalog is the product: 87 providers, 736 model families and 1,313
+        free endpoints, split as 1,137 chat, 29 image, 41 audio, 68 embeddings,
+        19 transcription, 6 video and 13 decision endpoints. The provider
+        registry under <code>server/src/providers</code> holds 76 files, each
+        one an adapter for a service whose free tier it knows how to talk to. On
+        top of those, any OpenAI-compatible endpoint can be added by hand, which
+        is how a local llama.cpp or Ollama server joins the same pool.
+      </p>
+      <p>
+        The API surface is deliberately boring: <code>/v1</code> speaks the
+        OpenAI chat completions shape, with an Anthropic Messages surface and a
+        Gemini surface alongside it. A request can name a model,
+        <code>auto</code>, <code>auto:fast</code> or <code>auto:smart</code>,
+        and every response carries an <code>X-Routed-Via</code> header naming
+        the provider and model that actually served it.
+      </p>
+
+      <h2 id="caps">
+        How it stays under the caps<button
+          class="permalink"
+          type="button"
+          data-section="caps"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Stacking free tiers is easy to describe and hard to keep working,
+        because every provider meters differently and punishes you in a
+        different currency. The quota engine tracks four sliding windows for
+        every combination of provider, model and key: requests per minute,
+        requests per day, tokens per minute and tokens per day. Two details
+        matter. Google's daily windows reset at midnight Pacific rather than on
+        a rolling 24 hours, and some providers meter one pool for the whole
+        account rather than per model, which the code models separately:
+        OpenRouter's free routes share a pool of 1,000 requests a day, or 50
+        under ten credits; Cloudflare gives 10,000 neurons a day per account,
+        metered locally at 9,000; NVIDIA NIM allows 40 requests a minute across
+        all models.
+      </p>
+      <p>
+        Requests in flight take a lease, so twenty parallel calls cannot all
+        read the same unspent counter and blow through the limit together. When
+        a provider answers 429 the pair is benched on a ladder: 90 seconds for a
+        per-minute limit, then 2 minutes, 10 minutes, an hour, a day. A stated
+        <code>Retry-After</code> or an explicit daily-quota error overrides the
+        ladder, a 402 or 403 benches the key for a day, and a background probe
+        clears guessed benches early once the provider recovers. The limits
+        themselves are learned from error bodies as well as from documentation,
+        which is the part that keeps it working when a provider changes a cap
+        without announcing it.
+      </p>
+      <p>
+        Routing on top of that is a scoring problem: models are ranked by
+        reliability, speed and measured intelligence, with a bandit layer that
+        learns per task, and the router picks the best healthy candidate that is
+        under its limits. The documentation gives the formula and the state
+        machine in
+        <a
+          href="https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/architecture/01-routing-and-bandit-scoring.md"
+          >01-routing-and-bandit-scoring.md</a
+        >.
+      </p>
+
+      <h2 id="money">
+        The money, and who pays<button
+          class="permalink"
+          type="button"
+          data-section="money"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Four parties pay for four different things, and the project is honest
+        about only one of them being a business.
+      </p>
+      <figure>
+        <div class="flow">
+          <div class="fbox">
+            <h3>The providers</h3>
+            <p>
+              87 free tiers pay the GPU bill. You bring one account per
+              provider.
+            </p>
+          </div>
+          <div class="farrow" aria-hidden="true">→</div>
+          <div class="fbox">
+            <h3>Your router</h3>
+            <p>
+              Node and SQLite on your own machine. You pay for the machine, not
+              the tokens.
+            </p>
+          </div>
+          <div class="farrow" aria-hidden="true">→</div>
+          <div class="fbox">
+            <h3>Your apps</h3>
+            <p>One key, one URL, any OpenAI-compatible client.</p>
+          </div>
+        </div>
+        <div class="flow">
+          <div class="fbox">
+            <h3>Premium subscribers</h3>
+            <p>$19 a year, or $49 once for life.</p>
+          </div>
+          <div class="farrow" aria-hidden="true">→</div>
+          <div class="fbox">
+            <h3>The catalog service</h3>
+            <p>
+              Signed model list, refreshed twice a day, which pays for the daily
+              model testing.
+            </p>
+          </div>
+          <div class="farrow" aria-hidden="true">→</div>
+          <div class="fbox">
+            <h3>Free installs</h3>
+            <p>Same list, monthly snapshot, about 303 models behind.</p>
+          </div>
+        </div>
+        <figcaption>
+          Who pays whom. The top row is the inference path and costs the user
+          nothing per token; the bottom row is the project's own funding, and
+          the only part of it that is a product.
+        </figcaption>
+      </figure>
+      <table>
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>Who pays</th>
+            <th>How much</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What">The inference</td>
+            <td data-label="Who pays">
+              The providers, out of their free tiers
+            </td>
+            <td data-label="How much">
+              $0 to the user. The providers' own GPU cost is not disclosed.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">The router</td>
+            <td data-label="Who pays">The user, on their own machine</td>
+            <td data-label="How much">
+              Whatever the machine costs. A rented 2 vCPU, 4 GB server is about
+              Rp131,000 a month at Hetzner's November 2026 price.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">The live catalog</td>
+            <td data-label="Who pays">Premium subscribers</td>
+            <td data-label="How much">
+              $19 a year, or $49 once for lifetime, through Stripe with Link as
+              merchant of record, tax included.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">One provider's replies</td>
+            <td data-label="Who pays">Advertisers, through Kado</td>
+            <td data-label="How much">
+              Sponsored offers inside an opt-in chat model. Off unless you
+              choose it.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <b>The arithmetic behind the headline.</b> 10.1 billion tokens a month
+        is the sum of the monthly budgets the catalog lists, divided across
+        1,313 endpoints, which is about 7.7 million tokens per endpoint per
+        month, or about 116 million per provider. That matches how the README
+        describes a single free tier: "a few million tokens a month, a few
+        thousand requests a day". The individual caps are what you feel in
+        practice, and the code carries them with dates: Groq's
+        <code>gpt-oss-120b</code> allows 1,000 requests a day but only 8,000
+        tokens a minute; FreeAI gives 30,000 tokens a day and 1,000 requests a
+        month; xKiro allows 5 million tokens a day across all its free models;
+        Cloudflare's 10,000 neurons a day is capped at 9,000 by the router to
+        leave room for mistakes.
+      </p>
+      <p>
+        <b>What premium buys.</b> The router pulls a signed model catalog from
+        <code>api.freellmapi.co</code> twice a day, verifies it against a pinned
+        Ed25519 public key over the exact bytes received, and applies new
+        models, quota changes and provider fixes. Premium gets the live feed;
+        free installs get the monthly snapshot, so a model reaches them 30 days
+        after it joins the live one. The README says the free build currently
+        sits about 303 models behind, and that nothing expires or is crippled.
+        The router itself stays MIT-licensed and free, and the only outbound
+        request in the whole design is that catalog fetch, carrying the licence
+        key as a bearer token. The catalog server never sees prompts,
+        completions or provider keys.
+      </p>
+      <p>
+        <b>What the project does not say.</b> The repository publishes no usage
+        numbers, no revenue and no hosting bill. The project's own site claims
+        "Loved by 1M+ users" and lists 1,820 models across 112 providers, while
+        the README in the same repository says 87 providers and 1,313 endpoints.
+        The site is the newer number and the README lags it; the user count has
+        no support in the repository at all, so treat it as marketing.
+      </p>
+
+      <h2 id="terms">
+        The terms question<button
+          class="permalink"
+          type="button"
+          data-section="terms"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the part that decides whether the thing is usable rather than
+        just clever, and the repository does not hide from it. Its disclaimer
+        says the project is for personal experimentation and learning, not
+        production; that free tiers are not a stable inference substrate; that
+        you should swap in a paid API before shipping anything real; and that
+        "your relationship with each upstream provider is governed by the terms
+        you accepted when you created your account", which still apply when the
+        traffic is proxied, with the user responsible for complying.
+      </p>
+      <p>
+        Under that sits a provider-by-provider review, dated May 2026, of
+        whether a self-hosted, single-user, personal-use proxy fits each
+        provider's terms. Thirteen providers are assessed; the catalog carries
+        87.
+      </p>
+      <figure>
+        <div class="chips">
+          <span class="chip ok"><b>Groq</b> likely OK</span>
+          <span class="chip ok"><b>Cerebras</b> likely OK</span>
+          <span class="chip ok"><b>Mistral</b> likely OK</span>
+          <span class="chip ok"><b>OpenRouter</b> likely OK</span>
+          <span class="chip ok"><b>Zhipu</b> likely OK</span>
+          <span class="chip ok"><b>Ollama Cloud</b> likely OK</span>
+          <span class="chip ok"><b>OVH</b> likely OK</span>
+          <span class="chip ok"><b>AI Horde</b> likely OK</span>
+          <span class="chip warn"><b>Google Gemini</b> caution</span>
+          <span class="chip warn"><b>NVIDIA NIM</b> caution</span>
+          <span class="chip warn"><b>Z.ai</b> caution</span>
+          <span class="chip warn"><b>Cloudflare</b> ambiguous</span>
+          <span class="chip bad"><b>Cohere</b> avoid</span>
+        </div>
+        <figcaption>
+          The repository's own verdicts, May 2026: eight likely fine, four
+          caution or ambiguous, one avoid. The other 74 providers in the catalog
+          have no published verdict.
+        </figcaption>
+      </figure>
+      <p>
+        The reasoning in the table is specific enough to be worth reading.
+        Cohere is out because its terms still forbid "personal, family or
+        household purposes". NVIDIA is a caution because its trial terms say
+        "evaluation only, not production". Google is a caution because a March
+        2026 change narrows the scope to "professional or business purposes, not
+        for consumer use", which the review calls defensible for a developer
+        proxy but new. Z.ai is a caution because an anti-traffic-redirection
+        clause could plausibly be read against a proxy. OpenRouter is fine
+        because the no-resale and no-competing-service clauses do not touch a
+        private single-user proxy. AI Horde is fine because it is a community
+        commons run by a non-profit with documented anonymous access.
+      </p>
+      <p>
+        The rules of thumb the review ends on are the design constraints of the
+        whole project: one account per provider, no reselling, no sharing your
+        endpoint with other humans, and don't hammer a free tier as a paid
+        production backend. Two of those are enforced by the architecture. There
+        is no multi-tenant auth, deliberately, and no billing: the project is
+        single-user by design, which is also why it says not to expose it to the
+        internet. One of them is not enforced: the router happily holds several
+        keys for the same provider and picks the one with the most headroom,
+        which is exactly the tooling that would let someone multiply a cap the
+        review says should be one account's. The repository states the rule and
+        leaves the enforcement to the person, which is consistent with a project
+        whose disclaimer puts the responsibility there.
+      </p>
+      <p>
+        <b>The honest summary.</b> As published, single-user self-hosting looks
+        within terms for eight of the thirteen providers examined, uncertain for
+        four, and out of bounds for one. For the other 74 the repository says
+        nothing, so each one is an unread contract. The review is also a reading
+        of terms, not legal advice, and it is six months old in a field where
+        Google's own terms changed in March.
+      </p>
+
+      <h2 id="the-number">
+        What the 10.1 billion is, and is not<button
+          class="permalink"
+          type="button"
+          data-section="the-number"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The number is a budget, not a measurement. Each catalog row carries a
+        monthly token budget as a label; where a row has no label but a concrete
+        daily token cap, the code multiplies that cap by 30. Sum the rows and
+        you get the headline. Nothing in the repository measures what the fleet
+        actually delivered, and the docs are blunt about why the ceiling moves:
+        the strongest free models have the smallest daily allowances, so the
+        endpoint's effective intelligence drops as the day goes on and recovers
+        as the windows reset. Latency varies with whichever provider answers.
+        There is no SLA by definition. Free tiers are tightened, loosened and
+        removed without notice, and the fix only arrives with the next catalog
+        sync, which is up to 30 days later on a free install.
+      </p>
+      <p>
+        The limitations list is worth quoting for what it rules out: no
+        sustained access to frontier models, variable latency, and "if you need
+        reliability, use a paid provider with a contract". A project whose own
+        documentation says that is telling you what it is for.
+      </p>
+
+      <h2 id="denyut-daya">
+        What it would mean for Denyut and Daya<button
+          class="permalink"
+          type="button"
+          data-section="denyut-daya"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Irvan asked whether his two projects could use it. Both already have the
+        seam for it, and for both the question is not whether it plugs in but
+        what it would replace.
+      </p>
+      <p>
+        <b>Denyut.</b> The decision from November 2026 is on-device Gemma on the
+        phone, text-only first, no cloud fallback, with the model download
+        explicit and not bundled in the APK. The hosted route was rejected at
+        the same time, and the reason recorded then is the relevant one here:
+        Google's unpaid API terms forbid personal and confidential data.
+        Denyut's messages, notes and reminders are exactly that.
+      </p>
+      <p>
+        Technically, adding a pooled endpoint is a setting, not a project.
+        <code>denyut/models.py</code> already has an
+        <code>OpenAICompatibleBackend</code> taking a base URL, a model name and
+        an API key from the environment, with the default pointed at a local
+        llama.cpp server on <code>http://localhost:8080/v1</code>. Point it at a
+        router on <code>http://&lt;host&gt;:3001/v1</code> with the model set to
+        <code>auto</code> and it works. What it changes is everything the
+        November decision was about. The router is Node and SQLite, so it does
+        not run on the phone: it would sit on a server, which means every
+        message that needs a model leaves the device, and the free-tier terms
+        now govern his notes and chats. FreeLLMAPI's own review puts Google at
+        caution for consumer use and Cohere out of bounds entirely, and 74 of
+        its 87 providers are unassessed. The cost is a server (about Rp131,000 a
+        month rented, or the credit he already has), plus reliability that his
+        own docs say not to build on. What it would buy is a far better model
+        than a 1B to 3B model on a Galaxy A24, with no download. The rules,
+        notes and reminders would not change: they work offline with no model at
+        all. So it is a config block and a reversal. If he ever wants cloud for
+        Denyut, a paid API whose terms allow his use is the version that does
+        not contradict the reason he chose local.
+      </p>
+      <p>
+        <b>Daya.</b> Daya has five text-to-recipe routes today: a deterministic
+        one built from rules, grammar and a Bayes classifier; the browser's own
+        model where it exists, which today is some desktop Chrome installs and
+        nothing on Android or iOS; a small in-page WASM model, SmolLM2-360M at
+        219 MB, which answered correctly once in 68 seconds; a small classifier
+        in front of the deterministic route; and a copy-paste prompt for any
+        chatbot. Generated pages keep everything in the browser, and the compose
+        page validates every route's output and retries at most three times.
+      </p>
+      <p>
+        A pooled endpoint would be a sixth route, or a replacement for the
+        in-page model: the compose page calls <code>localhost:3001/v1</code>
+        when it is reachable. Daya already wrote the precedent for that in issue
+        #6, for an image model service: it "would need a documented local-port
+        exception and a test that no other host is reachable". What it buys is a
+        bigger model than 219 MB and seconds instead of 68, with no download,
+        while the validator still gates the recipe. What it costs is the
+        property that the compose page works offline, unless the route is opt-in
+        and falls back to the other five, plus a router running on the machine,
+        which is fine on his desktop and not on a phone. The text that would
+        leave the browser is a description of an app he wants, which is lower
+        stakes than Denyut's notes, and the compiled page is unchanged: the
+        model still only writes the recipe. Daya is the better fit of the two,
+        because the route is one of several, the fallback is already the design,
+        and nothing has to leave the browser unless he opts in.
+      </p>
+
+      <h2 id="limits">
+        What this leaves out<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Nothing was run.</b> No router was installed, no provider key was
+          added and no request was made. Everything here is read from the
+          repository and the project's own site.
+        </li>
+        <li>
+          <b>The 10.1 billion is the project's number,</b> computed from its own
+          catalog budgets as described above. It is not a measurement.
+        </li>
+        <li>
+          <b>The terms table is the repository's reading,</b> dated May 2026 and
+          explicitly not legal advice. The providers' terms themselves were not
+          read for this page.
+        </li>
+        <li>
+          <b>Star and fork counts are the GitHub API</b> at 18:36 WIB on 19
+          December 2026, and the version is the latest commit at clone time.
+          Both move daily.
+        </li>
+        <li>
+          <b>The provider count is a moving target.</b> The README says 87, the
+          site says 112, and the adapters in the repository are 76 files.
+          Different snapshots of a catalog that changes weekly.
+        </li>
+        <li>
+          <b>Nothing here judges output quality.</b> Whether the models behind
+          the endpoint are good enough for a given job is a separate question,
+          and the project's own answer is that it depends on the time of day.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/tashfeenahmed/freellmapi"
+            >The repository</a
+          >, read at commit c26072b, 19 December 2026:
+          <code>README.md</code> for the catalog counts, the premium tiers and
+          the disclaimer; <code>LICENSE</code> for MIT;
+          <code>server/src/services/catalog-sync.ts</code> for the signed
+          catalog, the pinned Ed25519 key and the licence calls;
+          <code>server/src/lib/crypto.ts</code> for AES-256-GCM key storage;
+          <code>server/src/lib/budget.ts</code> for how a monthly budget is
+          derived when a row has none.
+        </li>
+        <li>
+          <a
+            href="https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/architecture/00-high-level-index.md"
+            >The architecture index</a
+          >: the limitations list and the Terms of Service review with its
+          provider table and rules of thumb.
+        </li>
+        <li>
+          <a
+            href="https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/architecture/02-quota-and-cooldown-engine.md"
+            >The quota and cooldown engine</a
+          >: the four windows, leases, provider-wide pools and the cooldown
+          ladder, with the per-provider caps cited here.
+        </li>
+        <li>
+          <a
+            href="https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/providers/kado.md"
+            >The Kado note</a
+          >: the one opt-in, sponsored chat model in the catalog.
+        </li>
+        <li>
+          <a href="https://freellmapi.co/pricing.html">The pricing page</a>: $19
+          a year and $49 once, Stripe with Link as merchant of record, tax
+          included; and the project's
+          <a href="https://freellmapi.co/">home page</a> for the 112-provider,
+          1,820-model and "1M+ users" claims that the README does not support.
+        </li>
+        <li>
+          <a href="https://api.github.com/repos/tashfeenahmed/freellmapi"
+            >The GitHub API</a
+          >: 66,982 stars, 10,143 forks, 71 open issues, created 21 April 2026.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/denyut">Denyut</a>:
+          <code>denyut/models.py</code> for the OpenAI-compatible backend and
+          its default base URL, and the README for the on-device, no-cloud
+          direction.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/daya">Daya</a>: the README for
+          the five text-to-recipe routes, and issue #6 for the local-port
+          exception that a network route would need.
+        </li>
+        <li>
+          <a href="https://vanipy.com/kaji/free-hosting/"
+            >The free hosting note</a
+          >: Hetzner's November 2026 price, about Rp131,000 a month for a 2
+          vCPU, 4 GB server.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
