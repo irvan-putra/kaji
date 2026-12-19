@@ -41,12 +41,15 @@ def joint_signal(names, joints):
     A = np.zeros((len(names), len(names)))
     for joint in joints:
         members = [m for m in joint["members"] if m in index]
+        if len(members) < 2:  # a step nobody here shares says nothing
+            continue
         weight = 1.0 / (len(members) - 1)
         for i, a in enumerate(members):
             for b in members[i + 1 :]:
                 A[index[a], index[b]] += weight
                 A[index[b], index[a]] += weight
-    return A / A.max()
+    top = A.max()
+    return A / top if top > 0 else A  # no shared step at all: no signal, not a nan
 
 
 def text_signal(names, skills):
@@ -70,7 +73,8 @@ def text_signal(names, skills):
     Xc = Xc / np.maximum(np.linalg.norm(Xc, axis=1, keepdims=True), 1e-9)
     B = np.clip(Xc @ Xc.T, 0, None)
     np.fill_diagonal(B, 0.0)
-    return B / B.max()
+    top = B.max()
+    return B / top if top > 0 else B  # nothing shared at all: no signal, not a nan
 
 
 def layout(names, A, B, w_joint=0.6, w_text=0.4, iterations=2600):
