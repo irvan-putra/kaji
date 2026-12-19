@@ -8,6 +8,12 @@ Page: <https://vanipy.com/kaji/jakarta-3d-print-shops/>
 
 For one small part, print it instead of buying a printer. A 20-gram PLA part costs about Rp16,000 to Rp50,000 from a print service; a starter machine plus a spool is about Rp3 million, so ownership only wins past roughly 90 to 270 parts of that size, before your own time, failed prints and electricity. Cheapest rates: DJL Rp550 a gram for black or white PLA, Filamen Rp800 a gram, both under a Rp100,000 minimum; Kreatif 3D from Rp900. FOMU has no minimum at all. Buy from IndoCart, Raja3D or Klix3d if you want a shop in Jakarta that services what it sells.
 
+## Map
+
+Every place here that publishes an address is on one map of Jakarta and its edges: fourteen pins, seven print services (Kreatif 3D twice, once per address), five shops (IndoCart twice) and two makerspaces. TekLab and Stayhomestore publish no address, so they are not on it.
+
+The base map is OpenStreetMap's coastline, main rivers, toll roads and arterials, simplified and written into the page, so opening the page asks no other server for anything. A Street map button swaps in OpenStreetMap's own tiles when the reader asks for them. Coordinates are OpenStreetMap's address lookup of each address on 19 December 2026, not a survey: a pin sits on the building, in the street or in the area its address names, and the panel says which.
+
 ## Print services
 
 - DJL Print, Jl. Rawa Bengkel No. 29, Pegadungan, Cengkareng, Jakarta Barat, Mon–Sat 08.00–17.00: PLA Rp550/g black or white, Rp750/g colour, PETG Rp750/g, minimum Rp50,000 per order, build volume 35 × 35 × 35 cm, support counted in the weight.
