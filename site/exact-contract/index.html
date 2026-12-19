@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exact and Contract: agents, not people | Kaji</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
+      }
+      main {
+        padding-bottom: 24px;
+      }
+      h1 {
+        font:
+          clamp(2rem, 6vw, 3rem)/1.1 Georgia,
+          serif;
+        margin: 0.45em 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 0 0 12px;
+        line-height: 1.35;
+      }
+      h3 {
+        font-size: 1rem;
+        margin: 14px 0 4px;
+      }
+      a {
+        color: #176b60;
+      }
+      p {
+        margin: 0.55em 0 0.9em;
+      }
+      button,
+      textarea,
+      input {
+        font: inherit;
+      }
+      button {
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .permalink {
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
+      }
+      .tag {
+        font-size: 0.85rem;
+        color: #5a5347;
+        margin: 0 0 6px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #d8d4cb;
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 16px 0;
+      }
+      .card.info {
+        background: #fbfaf5;
+      }
+      .options {
+        border: 0;
+        padding: 0;
+        margin: 10px 0 0;
+      }
+      .options legend {
+        font-weight: 650;
+        padding: 0;
+        margin-bottom: 6px;
+      }
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 8px 0;
+      }
+      .choice input {
+        margin-top: 5px;
+      }
+      .option-desc {
+        display: block;
+        color: #4a4640;
+        font-size: 0.94rem;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 62px;
+        border: 1px solid #cfcabf;
+        border-radius: 7px;
+        padding: 9px;
+        background: #fbfaf5;
+      }
+      .note-label {
+        display: block;
+        font-size: 0.9rem;
+        color: #5a5347;
+        margin: 10px 0 4px;
+      }
+      .note {
+        background: #f3efe2;
+        border-left: 4px solid #9a541a;
+        padding: 10px 14px;
+        border-radius: 0 7px 7px 0;
+      }
+      .sources {
+        margin-top: 10px;
+        font-size: 0.92rem;
+      }
+      .sources a {
+        margin-right: 12px;
+      }
+      .review-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #review-text {
+        min-height: 120px;
+        margin-top: 8px;
+      }
+      #copy-status {
+        color: #5a5347;
+        font-size: 0.9rem;
+      }
+      summary {
+        cursor: pointer;
+        padding: 8px 0;
+        font-weight: 650;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
+      }
+      @media (max-width: 400px) {
+        body {
+          padding: 14px;
+        }
+        .card {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Breadcrumb"><a href="../">Kaji</a> / Research</nav>
+    <main>
+      <p class="tag">Reading note · Language design · 19 Dec 2026</p>
+      <h1>Exact and Contract: a language written for agents to read</h1>
+      <p>
+        The Pragmatic Engineer's deepdive into Exact, published 15 December
+        2026, is the other side of the argument on
+        <a href="../ast-everything/">everything becomes a tree</a>. There the
+        question was whether a language can have one canonical tree; here the
+        question is who the language is for. Charlie Cheever's answer is that it
+        is not for a person. This note is read from the PDF of the article,
+        nothing else, and nothing here was tested.
+      </p>
+
+      <section class="card">
+        <h2 id="short-version">
+          Short version<button
+            type="button"
+            class="permalink"
+            data-section="short-version"
+            aria-label="Copy link to Short version"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Cheever, the co-founder and CEO of Expo, built a new language called
+          Contract and a framework called Exact in about three months, mostly
+          alone, with colleagues at Expo contributing. It targets web, iOS,
+          Android, Windows, Mac and Linux and claims native-equivalent
+          performance; it is open source and built in the open. The design
+          principles are the interesting part: error messages are a product for
+          programs rather than for people, humans are not expected to write the
+          language at all, and as much as possible is checked at compile time so
+          a failure teaches the agent something.
+        </p>
+        <p>
+          Chris Lattner, in a conversation the article opens with, had said the
+          opposite a year earlier: do not optimise for the model, because
+          reading the code is what matters. The article's answer is not that
+          Lattner was wrong about reading, but that teams now generate so much
+          code that nobody reads it, so the thing to optimise for changed.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="what-exact-is">
+          What Exact and Contract are<button
+            type="button"
+            class="permalink"
+            data-section="what-exact-is"
+            aria-label="Copy link to What Exact and Contract are"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Exact is a cross-platform framework, and Contract is the language it
+          is written in. The claims in the article are large: native-equivalent
+          performance on six platforms, a JavaScript engine of its own that is
+          about as fast as Meta's Hermes, and a codebase shared across all of
+          them. Cheever built it in roughly three months instead of the years it
+          would have taken before agents, which is the article's framing for why
+          the question is worth asking now.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="the-bets">
+          The three bets in the language<button
+            type="button"
+            class="permalink"
+            data-section="the-bets"
+            aria-label="Copy link to The three bets in the language"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <ul>
+          <li>
+            <strong>Error messages are for programs.</strong> They carry stable
+            IDs, JSON output where it helps, and a lookup tool an agent can call
+            when it does not understand one:
+            <code>contract vocab &lt;name&gt;</code>
+            answers "what is this and how do I use it" for any word in the
+            language. Messages state general principles, not just the immediate
+            fault. The article's example: an agent writes a React-style
+            <code>onClick</code> and is told that <code>onClick</code> is
+            <code>press</code> here, and why handlers are named for their event.
+          </li>
+          <li>
+            <strong>Humans are not expected to write it.</strong> The syntax is
+            deliberately close to languages agents already know, Python for the
+            shape and CSS for positioning, so a model arrives with priors rather
+            than starting cold.
+          </li>
+          <li>
+            <strong>Front-load the checking.</strong> Following Rust, as much as
+            possible is checked at compile time, so a wrong program fails before
+            it runs and the failure becomes context the agent can act on. The
+            article also reports that Cheever treats specs, not code, as the
+            source of truth for the system.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 id="lattner">
+          Lattner's objection, and what the article does with it<button
+            type="button"
+            class="permalink"
+            data-section="lattner"
+            aria-label="Copy link to Lattner's objection, and what the article does with it"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          The piece opens with a conversation from a year earlier. Lattner, who
+          created Swift, said: "I don't think that optimizing for the LLM is the
+          right thing to do at all because the [most] important thing is reading
+          the code. AI has made it way easier to crank out the code than it ever
+          has been. And so what I care about [in new languages] is expressivity
+          (...) and readability."
+        </p>
+        <p>
+          The article does not refute that. It says the premise moved: many
+          teams now generate so much code that human review is becoming less
+          common, so a language whose reader is a model is no longer absurd.
+          Both statements can be true at once, and which one governs depends on
+          whether a person is going to read the output.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="meets-the-tree-page">
+          Where this meets the tree page<button
+            type="button"
+            class="permalink"
+            data-section="meets-the-tree-page"
+            aria-label="Copy link to Where this meets the tree page"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          The <a href="../ast-everything/">tree note</a> is about canonicity: a
+          code grammar is designed so a program has one syntax tree, which is
+          what makes it hashable and checkable, and a sentence has several
+          analyses. Contract is a data point on the code side of that line. Its
+          compile-time checking is the canonical tree being put to work, and its
+          error messages are what a canonical tree lets a compiler say
+          precisely: here is the node, here is the rule, here is what to write
+          instead.
+        </p>
+        <p>
+          The two pages disagree about the audience, not the machinery. Cheever
+          optimises for a reader that never gets tired and never needs the code
+          to be pretty; the tree note's argument is that whatever reads the
+          tree, the tree has to be one tree. An agent-first language still needs
+          the canonicity, and it needs it more, because the compiler's messages
+          are the only review the code gets.
+        </p>
+      </section>
+
+      <section class="card info">
+        <h2 id="limits">
+          Limits<button
+            type="button"
+            class="permalink"
+            data-section="limits"
+            aria-label="Copy link to Limits"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Everything here is the article's reporting of Cheever's claims. The
+          performance figures, the JavaScript engine comparison and the
+          three-month timeline were not tested for this note, and the article
+          itself is paid, so the source is the PDF rather than a public page.
+          Nothing was installed, built or run. The "nobody reads the code"
+          premise is the article's, not a measurement, and it is the one claim
+          the whole design rests on.
+        </p>
+      </section>
+
+      <section class="card info">
+        <h2 id="sources">
+          Source<button
+            type="button"
+            class="permalink"
+            data-section="sources"
+            aria-label="Copy link to Source"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          One source: "One dev, a new language, three months: the story of
+          Exact" by Gergely Orosz and Ivan Klaric, The Pragmatic Engineer, 15
+          December 2026, paid, read from the PDF on 19 December 2026. The
+          Lattner quotation is the article quoting a conversation from a year
+          earlier, and the
+          <code>contract vocab</code> example and the error message text are the
+          article's own examples.
+        </p>
+      </section>
+    </main>
+    <script>
+      "use strict";
+      for (const card of cards) {
+        const note = card.querySelector("[data-note]");
+        const state = saved[card.dataset.card] || {};
+        for (const input of card.querySelectorAll("input")) {
+          if (input.type === "checkbox")
+            input.checked = !!state[input.value] && state.checked === true;
+          else if (input.value === state.choice) input.checked = true;
+        }
+        if (note && typeof state.note === "string") note.value = state.note;
+      }
+      function refresh() {
+        const data = {};
+        const lines = ["Kaji review: which repos get cetakan's checks"];
+        // Nothing is written into the review until he acts: an empty box says nothing, where a
+        // list of "skip" lines would look like a decision he had already made.
+        const skipped = [];
+        let acted = false;
+        for (const card of cards) {
+          const note = card.querySelector("[data-note]");
+          const box = card.querySelector('input[type="checkbox"]');
+          const radio = card.querySelector('input[type="radio"]:checked');
+          const comment = note ? note.value.trim() : "";
+          if (box) {
+            data[card.dataset.card] = {
+              checked: box.checked,
+              note: note.value,
+            };
+            if (box.checked) {
+              acted = true;
+              lines.push(`${card.dataset.title}: do it`);
+            } else skipped.push(card.dataset.title);
+          } else if (radio) {
+            acted = true;
+            data[card.dataset.card] = { choice: radio.value, note: note.value };
+            lines.push(
+              `${card.dataset.title}: ${radio.value}. ${radio.dataset.label}`,
+            );
+          }
+          if (comment) lines.push(`${card.dataset.title} note: ${comment}`);
+        }
+        if (skipped.length && skipped.length < 8)
+          lines.push(`Not now: ${skipped.join(", ")}`);
+        output.value = acted || lines.length > 1 ? lines.join("\n") : "";
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {}
+      }
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      document.addEventListener("click", async (e) => {
+        const button = e.target.closest(".permalink");
+        if (!button) return;
+        const url = new URL(location.href);
+        url.hash = button.dataset.section;
+        history.replaceState(null, "", url);
+        const copied = await copy(url.href);
+        button.textContent = copied ? "Copied" : "#";
+        if (copied)
+          setTimeout(() => {
+            button.textContent = "#";
+          }, 1400);
+      });
+    </script>
+  </body>
+</html>
