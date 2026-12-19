@@ -35,6 +35,21 @@ The disclaimer: personal experimentation, not production; free tiers are not a s
 
 Two of those are architectural: no multi-tenant auth and no billing. One is not: the router holds several keys per provider and picks the one with most headroom, which is the tooling to multiply a cap the review says is one account's. The other 74 providers are unassessed, and the review is a reading of terms, not legal advice.
 
+## Compared with the alternatives
+
+Eight others, each read from its own site or repository on 19 December 2026, not from freellmapi's comparison page.
+
+- **OpenRouter**: account and card for credits; keys on their servers; hosted; free models 20 RPM and 50 requests a day, 1,000 a day once $10 of credits has been bought; credits at provider price with no markup plus a 5.5% fee on card purchases.
+- **Requesty**: account, no card; hosted; 200 requests a day on free models; 600+ paid models at provider price plus 5%, same key; EU data residency.
+- **LLM Gateway**: account, no card; hosted or self-hosted (AGPLv3 core); $0 plan with 300+ models across 40+ providers, BYOK included, metadata-only logs; credits with a 5% platform fee.
+- **Bytez**: account, card only for credits; hosted; open models up to 7B with one concurrent request at $0; credits at provider price plus 2%, expiring four weeks after purchase.
+- **freellmpool**: no account for the keyless routes; keys on your machine; local Python tool (CLI, proxy, MCP); 24 providers, 118 routes, with OVHcloud, Kilo Gateway and LLM7 needing no key; MIT.
+- **FreeRouter**: account plus your own provider keys; hosted mediation layer over 30+ gateways; no allowance of its own; free during the preview, and the company's other arm is AdsRouter, which sells ads.
+- **Ficelle**: no account, no card; keys on your machine; local; free core routes OpenRouter and Nous free models with paid fallback off in code; Pro maintains the wider 13-provider pool, price not published on the pages read; core is BSL 1.1.
+- **FreeLLMs** (freellms.net): no account, no key on the community tier; hosted on donated GPU time; four listed open models, rate-limited, no number published; described as free forever. Not to be confused with FreeLLM (Devansh-365/freellm), a self-hosted MIT gateway over ten providers.
+
+Two of the nine answer with nothing at all, freellmpool's keyless routes and FreeLLMs' community tier. Paying has three shapes: a markup on provider price (OpenRouter 5.5% on purchases, Requesty 5%, LLM Gateway 5%), a platform fee with expiring credits (Bytez 2%), or a subscription for the maintained list (freellmapi $19/$49, Ficelle Pro). Two are ad-funded: FreeRouter's AdsRouter and freellmapi's Kado.
+
 ## What it would mean for Denyut and Daya
 
 Denyut decided on-device Gemma in November 2026, text-only, no cloud fallback, explicit model download; the hosted route was rejected then because Google's unpaid API terms forbid personal and confidential data. The seam exists (`OpenAICompatibleBackend(base_url, model, api_key_env)`, default `http://localhost:8080/v1`), so pointing it at a router is a config block. But the router is Node and SQLite and does not run on the phone, so every model reply would leave the device, and the free-tier terms would govern his notes and chats. Cost: a server at about Rp131,000/month or his existing credit, plus no SLA. Gain: a much better model than a 1B-3B on a Galaxy A24. Rules, notes and reminders are unaffected: they work offline with no model.
