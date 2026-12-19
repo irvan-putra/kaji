@@ -120,3 +120,17 @@ def test_main_writes_the_three_drawings_and_prints_the_numbers(
         path = tmp_path / "out" / f"v{variant}.svg"
         assert path.is_file()
         assert "<svg" in path.read_text(encoding="utf-8")
+
+
+def test_two_chips_on_one_spot_are_pushed_apart():
+    P = np.array([[0.0, 0.0], [0.0, 0.0], [200.0, 200.0], [400.0, 400.0]])
+    Q = land.fit(P, NAMES)
+    assert not np.allclose(Q[0], Q[1])
+
+
+def test_a_name_too_wide_for_the_phone_stays_where_it_was():
+    names = ["A" * 90, "Bikes"]
+    P = np.array([[0.0, 0.0], [300.0, 300.0]])
+    Q = land.fit(P, names)
+    assert Q.shape == (2, 2)
+    assert Q[0, 0] >= land.PAD

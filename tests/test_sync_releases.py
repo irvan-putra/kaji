@@ -262,3 +262,12 @@ def test_an_icon_that_cannot_be_fetched_is_a_problem_not_a_crash(
     )
     assert sync.main() == 0
     assert "PROBLEM kaji: icon fetch failed" in capsys.readouterr().out
+
+
+def test_a_card_already_at_that_release_and_checksum_is_left_alone(
+    tmp_path, monkeypatch, capsys
+):
+    card = dict(CARD, version="1.2.3", sha256="ab" * 32)
+    repo(tmp_path, monkeypatch, [card])
+    assert sync.main() == 0
+    assert "would change 0 app(s)" in capsys.readouterr().out
