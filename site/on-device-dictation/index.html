@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A free dictation app that runs on the phone</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+        img {
+          border-radius: 10px;
+        }
+      }
+
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      img {
+        display: block;
+        width: 100%;
+        border-radius: 16px;
+        margin: 30px 0;
+        max-width: 800px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .card {
+        padding: 22px;
+        border: 1px solid #d9dfda;
+        background: #fffdf8;
+        border-radius: 14px;
+        min-width: 0;
+      }
+      .card h3 {
+        font-size: 23px;
+        margin: 0 0 12px;
+      }
+      code {
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      @media (max-width: 700px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 19 Dec 2026</nav>
+      <h1>A free dictation app that runs on the phone</h1>
+      <p>
+        A 40-second short by The Diff, posted 17 December 2026, about Google AI
+        Edge Eloquent: a dictation app that runs its speech model on the phone
+        instead of a server, costs nothing, and is pitched against Wispr Flow at
+        15 dollars a month. This note keeps what the short actually shows, what
+        the app does, the two-model trick behind it, the catches the short
+        leaves out, and what to install instead on an Android phone, because
+        Eloquent has no Android version.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> The app is real, free, and does the work on the
+        device. The short is an advertisement in the shape of a comparison: the
+        narration is an AI voice, most of the footage is Google's own launch
+        video, and the hands-on test it points at is a separate one-minute video
+        with 540 views. The part worth keeping is the build, not the pitch:
+        transcribe, fix the names against your own word list, then let a small
+        language model rewrite the transcript into what you meant. Two small
+        models, not one big one, at the sizes already listed on
+        <a href="../models/">the models page</a>. On Android none of this
+        installs, and the nearest free thing that does is FUTO Keyboard.
+      </div>
+
+      <h2 id="what-the-short-shows">
+        What the 40 seconds show<button
+          class="permalink"
+          type="button"
+          data-section="what-the-short-shows"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Eleven frames were sampled in a browser, from 1 to 39 seconds, and the
+        audio was read as YouTube's auto-captions. The video is the creator's
+        own text slides, large type on a pale blue background, cut against clips
+        from Google's launch film, each clip labelled with a small caption such
+        as <i>Google's launch video, 0:12-0:19</i>. Nothing in it is filmed by
+        the channel: no phone in a hand, no microphone, no screen recording of
+        the app being used.
+      </p>
+      <p>The narration runs in one line:</p>
+      <ul>
+        <li>"Google has Whisperflow scared. It runs with no internet, and it's free. It's called Eloquent."</li>
+        <li>"You ramble, um, wait, actually, and it types what you meant."</li>
+        <li>"But here's what Whisperflow can't do. Turn on airplane mode. It still works."</li>
+        <li>"Want to see it before you install? My quick test is in the related video."</li>
+        <li>"The AI lives on your device, not in the cloud. Your voice never gets uploaded. No servers, no account, nothing sent."</li>
+        <li>"One catch. Switch on-device mode on first. iPhone and Mac today. And no monthly bill."</li>
+      </ul>
+      <p>
+        The slides say the same thing louder: the Google logo next to the words
+        Wispr Flow, then <i>It's called</i> over a card reading Google AI Edge
+        Eloquent, then <i>The AI lives on your DEVICE, not in the cloud</i>,
+        then <i>NO SERVERS. NO ACCOUNT. NOTHING SENT.</i>, then a phone outline
+        captioned <i>IPHONE</i>, then <i>NO MONTHLY BILL.</i> with "Wispr Flow
+        15 dollars a month" fading out under a blue "$0". The one-minute test it
+        points at is a separate upload, "This New Google App Just Changed Voice
+        Typing Forever", which had 540 views when the channel page was read.
+      </p>
+      <p>
+        Read as a piece of work, it is a summary of Google's own launch
+        material with a competitor's name on the hook. That is worth knowing
+        before treating anything in it as a test result. The description is
+        honest about part of it: the voice is AI-generated, and the Google
+        footage is credited as short excerpts used for commentary.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>The short's claim</th>
+            <th>What the sources say</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="The short's claim">It is free</td>
+            <td data-label="What the sources say">
+              True. The App Store listing says free, no subscription, no usage
+              limits.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="The short's claim">It works with no internet</td>
+            <td data-label="What the sources say">
+              True for dictation and polishing. Google's own listing adds that
+              some advanced optional features need the cloud.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="The short's claim">"Nothing sent"</td>
+            <td data-label="What the sources say">
+              True only with cloud mode off, and the public pages do not agree
+              on which mode is the default. See
+              <a href="#the-catches">the catches</a>.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="The short's claim">"iPhone and Mac today"</td>
+            <td data-label="What the sources say">
+              True, and it is the important line. iOS and iPadOS since April
+              2026, macOS since 3 June 2026. No Android app exists.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="The short's claim">Against Wispr Flow's price</td>
+            <td data-label="What the sources say">
+              Wispr Flow Pro is 15 dollars a person a month, or 12 billed
+              yearly, and it has a free tier with a weekly dictation allowance.
+              The comparison is fair on price and unfair on reach: Wispr Flow
+              runs on Mac, Windows, iPhone and Android.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="what-eloquent-is">
+        What the app actually is<button
+          class="permalink"
+          type="button"
+          data-section="what-eloquent-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Google AI Edge Eloquent is one of the apps on Google's AI Edge page,
+        listed by Google Labs as an experiment, next to the AI Edge Gallery
+        showcase and Foresight, a meeting-notes app for the Mac. It transcribes
+        speech and then rewrites the transcript: filler words, false starts and
+        spoken corrections come out, and names it recognises from your own
+        dictionary get fixed. The polished text is copied to the clipboard.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>Detail</th>
+            <th>Where it comes from</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What">Price</td>
+            <td data-label="Detail">
+              Free, no subscription, no usage limits, no in-app purchases
+            </td>
+            <td data-label="Where it comes from">
+              App Store listing, read 19 December 2026
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">Platforms</td>
+            <td data-label="Detail">
+              iPhone and iPad (iOS and iPadOS 16 or later), Apple Vision
+              (visionOS 1 or later), and a macOS app since 3 June 2026
+            </td>
+            <td data-label="Where it comes from">
+              App Store listing; Google Developers Blog, 3 June 2026
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">Size and rating</td>
+            <td data-label="Detail">140.2 MB, 4.1 out of 5 from 34 ratings</td>
+            <td data-label="Where it comes from">
+              App Store listing, read 19 December 2026
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">What it does</td>
+            <td data-label="Detail">
+              Live transcription, polish on stop, styles (key points, formal,
+              short, long), a personal dictionary, audio and video file
+              transcription with no length cap since 1.4.0, history and word
+              counts
+            </td>
+            <td data-label="Where it comes from">
+              App Store listing and version history; Google's AI Edge page as
+              quoted by Exaful, 12 December 2026
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">On the Mac</td>
+            <td data-label="Detail">
+              A customisable hotkey dictates into whichever app has focus, the
+              whole feature set runs on the device, and Voice Edit rewrites
+              selected text from a spoken instruction using Gemma 4 12B
+            </td>
+            <td data-label="Where it comes from">
+              Google Developers Blog, 3 June 2026
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">Languages</td>
+            <td data-label="Detail">
+              The 1.4.0 release notes name 15 dictation languages, including
+              Indonesian. The listing still declares English, and Google's FAQ
+              still says English only.
+            </td>
+            <td data-label="Where it comes from">
+              App Store version history; the listing's language field; the
+              FAQ as quoted by Exaful, 12 December 2026
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">Android</td>
+            <td data-label="Detail">
+              No app. An early App Store description mentioned one, and Google
+              removed the reference.
+            </td>
+            <td data-label="Where it comes from">
+              TechCrunch, 7 April 2026; Android Authority, 25 June 2026
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="the-two-model-trick">
+        The trick is two models, not one<button
+          class="permalink"
+          type="button"
+          data-section="the-two-model-trick"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A dictation app that only transcribes gives you what you said. Eloquent
+        gives you what you meant, and it does that with a pipeline of small
+        models rather than one large one. Cormac Brick of Google described the
+        design in a talk at AI Engineer Europe 2026, as the conference write-up
+        reports it: a speech recognition model produces a raw transcript, your
+        personal vocabulary supplies the names and terms you are likely to use,
+        and a small language model rewrites the result, trained to drop
+        interjections, fix similar-sounding words against the vocabulary, and
+        resolve spoken revisions such as "scratch that".
+      </p>
+      <p>
+        Brick described both the recognition model and the polishing model as
+        unpublished derivatives of the Gemma 3 270M lineage. The training recipe
+        is the interesting part for anyone building something similar: a larger
+        cloud model generates synthetic examples of the behaviour you want, the
+        small model is fine-tuned on them, and the result is quantised until it
+        runs on a phone. That is 270 million parameters for the polish step,
+        which is the size the
+        <a href="../models/#gemma-3-270m-it">models page</a> already lists at
+        237 MB in a 2-bit quantisation, under Gemma terms rather than Apache
+        2.0.
+      </p>
+      <img
+        src="pipeline.svg"
+        alt="Four steps in a row: speak into the microphone, transcribe with a speech model, fix names against your own vocabulary, polish with a small language model, then paste. The middle three run on the device. A dashed box notes that an optional cloud mode exists for some features, and a note says iPhone, iPad and Mac only, no Android."
+      />
+      <p>
+        <i
+          >Splitting recognition from rewriting is what makes the rest possible:
+          the raw transcript can be kept, and each half can be improved without
+          the other.</i
+        >
+      </p>
+      <p>
+        Two consequences follow from the split, and both show up in the app.
+        Because the raw transcript still exists, there is a copy button next to
+        "Original Text", so you can check what the polishing model changed. And
+        because the polishing model is a small language model rather than a
+        transcriber, it can be pointed at jobs that are not transcription at
+        all: on the Mac, Voice Edit takes a selected paragraph and a spoken
+        instruction and rewrites the paragraph, which is the same model doing
+        the same kind of work on text that came from somewhere else.
+      </p>
+
+      <h2 id="what-it-costs">
+        What it costs<button
+          class="permalink"
+          type="button"
+          data-section="what-it-costs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Both products are free at the bottom. The difference is where the work
+        happens and what the ceiling is.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Google AI Edge Eloquent</th>
+            <th>Wispr Flow</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Plan">Free tier</td>
+            <td data-label="Google AI Edge Eloquent">
+              Free, no subscription, no usage limit
+            </td>
+            <td data-label="Wispr Flow">
+              Free, with a weekly dictation allowance and a notetaker with
+              30-day history
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Plan">Paid tier</td>
+            <td data-label="Google AI Edge Eloquent">None</td>
+            <td data-label="Wispr Flow">
+              Pro, 15 dollars a person a month, or 12 billed yearly: unlimited
+              dictation and history
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Plan">Platforms</td>
+            <td data-label="Google AI Edge Eloquent">iPhone, iPad, Mac</td>
+            <td data-label="Wispr Flow">Mac, Windows, iPhone, Android</td>
+          </tr>
+          <tr>
+            <td data-label="Plan">Where the work happens</td>
+            <td data-label="Google AI Edge Eloquent">
+              On the device, with an optional cloud mode for some features
+            </td>
+            <td data-label="Wispr Flow">
+              On Wispr's servers; the product is a service
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Plan">What you pay in hardware</td>
+            <td data-label="Google AI Edge Eloquent">
+              140 MB for the app plus a model download, and the battery cost of
+              running the model on the phone
+            </td>
+            <td data-label="Wispr Flow">
+              A network connection, and the account
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Wispr Flow's own numbers are on its pricing page, read 19 December 2026.
+        Its home page lists Mac, Windows, iPhone and Android, which is the line
+        that matters most for anyone on Android: the paid product is the one
+        that runs there.
+      </p>
+
+      <h2 id="the-catches">
+        The catches the short leaves out<button
+          class="permalink"
+          type="button"
+          data-section="the-catches"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>No Android app.</b> Google has never shipped one. Android Authority
+          tested Eloquent in June 2026 and noted the gap, arguing that Gboard's
+          advanced voice dictation already covers Android. That is true only on
+          Pixel phones, which is the next catch.
+        </li>
+        <li>
+          <b>On iPhone it is not a keyboard yet.</b> The App Store description
+          says "Keyboard coming soon", so dictation happens inside the app and
+          the result goes to the clipboard for pasting. The Mac version does
+          have the system-wide hotkey.
+        </li>
+        <li>
+          <b>The language list is contradictory.</b> Version 1.4.0, on 13 August
+          2026, added 14 languages and names Indonesian among them, for 15 in
+          total. The listing still declares English as its only language, and
+          Google's FAQ still says English only. The release notes are the more
+          specific claim and the newer one; treat Indonesian as worth trying
+          rather than as promised.
+        </li>
+        <li>
+          <b>Region limits at launch.</b> PCMag and PhoneArena both reported in
+          April 2026 that the app was not available in the UK, Switzerland or
+          the European Economic Area, pending regulatory approval. That was not
+          re-checked for this note, and the short's own "not yet available in
+          the EU" line comes from the same period.
+        </li>
+        <li>
+          <b>"Nothing sent" depends on a switch.</b> Google's listing says some
+          advanced optional features require the cloud. TechCrunch, in April
+          2026, described turning cloud mode off to get local-only processing,
+          which reads as cloud being on unless you change it. The short says
+          "switch on-device mode on first", which reads the other way. The
+          public pages do not settle which is the default today, so check the
+          setting before trusting the claim.
+        </li>
+        <li>
+          <b>The dictionary can be built from your Google account.</b> Signing
+          in is optional and only feeds the vocabulary, and Google says the
+          dictionary is processed on the device. It is still a permission worth
+          knowing you granted.
+        </li>
+        <li>
+          <b>Polishing can change meaning.</b> That is what it is for, and it is
+          also the risk. The raw transcript is one button away; the app assumes
+          you will look when a sentence matters.
+        </li>
+        <li>
+          <b>An independent test was not impressed.</b> Android Authority ran
+          the Mac app with the 2-billion-parameter model and concluded it could
+          not replace Wispr Flow. That is one tester's view of one model size on
+          one machine, not a benchmark, but it is the only hands-on account
+          found.
+        </li>
+      </ul>
+
+      <h2 id="on-an-android-phone">
+        What to install on an Android phone instead<button
+          class="permalink"
+          type="button"
+          data-section="on-an-android-phone"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the part that matters if the phone in your pocket is not an
+        iPhone, and the honest answer is that none of the options below is
+        Eloquent. They are the free, on-device pieces that exist.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <h3>FUTO Keyboard</h3>
+          <p>
+            A keyboard built to stay offline: no internet permission, swipe
+            typing, and voice typing with Whisper running on the phone. Free,
+            Android 7 or later, 140.2 MB, and the code is under the FUTO Source
+            First License 1.1, which is source-available rather than an
+            open-source licence.
+          </p>
+          <p>
+            <a href="https://keyboard.futo.org/">keyboard.futo.org</a>
+          </p>
+        </div>
+        <div class="card">
+          <h3>FUTO Voice Input</h3>
+          <p>
+            The same engine as a standalone app, for people who want to keep
+            their own keyboard. It plugs into HeliBoard, FlorisBoard,
+            AnySoftKeyboard, the AOSP keyboard and a few proprietary ones. FUTO
+            now points most people at the keyboard, which has voice built in.
+          </p>
+          <p>
+            <a href="https://github.com/futo-org/voice-input">futo-org/voice-input</a>
+          </p>
+        </div>
+        <div class="card">
+          <h3>Gboard, with limits</h3>
+          <p>
+            Every Android phone can dictate through Gboard, and Google says the
+            speech stays on the device except when you use "Fix it". The
+            advanced voice typing that adds voice commands and automatic
+            punctuation needs a Pixel 6 or newer, and "Fix it" needs a Pixel 8,
+            a US account, English and a network.
+          </p>
+          <p>
+            <a href="https://support.google.com/gboard/answer/11197787"
+              >Google's Gboard help page</a
+            >
+          </p>
+        </div>
+        <div class="card">
+          <h3>The polishing half</h3>
+          <p>
+            Google AI Edge Gallery is on Google Play and runs Gemma models
+            locally on Android, so the second stage of Eloquent's pipeline can
+            be reproduced: dictate with FUTO, paste into Gallery, ask for the
+            same text with the filler gone. It is two apps instead of one, which
+            is exactly the seam Eloquent hides.
+          </p>
+          <p>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery"
+              >AI Edge Gallery on Google Play</a
+            >
+          </p>
+        </div>
+      </div>
+      <p>
+        A first try costs nothing and takes about fifteen minutes: install FUTO
+        Keyboard, set it as the input method, dictate one paragraph, then
+        dictate the same paragraph with Gboard and compare. If the difference
+        matters, the polishing step is the next thing to add.
+      </p>
+
+      <h2 id="related">
+        Where it fits with the other notes<button
+          class="permalink"
+          type="button"
+          data-section="related"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The <a href="../models/">models page</a> is the same subject from the
+        other end: it lists Gemma 3 270M IT at 237 MB in a 2-bit quantisation
+        and Whisper base at 145.2 MB, which are the two model sizes this
+        pipeline is built from. Eloquent is what those sizes look like when
+        somebody ships them as a product instead of a download.
+      </p>
+      <p>
+        <a href="../consumer-ai-subscriptions/">What consumer AI subscriptions
+        allow</a> covers the paid side of the same question: what a monthly
+        plan buys, and what it forbids. Wispr Flow at 15 dollars a month is the
+        straightforward version of that trade, a service you pay for; Eloquent
+        moves the cost to the phone in your pocket.
+      </p>
+      <p>
+        <a href="../voice-packets/">Voice packets</a> follows a voice from the
+        microphone to the other end of a call and stops at the codec. This note
+        follows the same microphone in the other direction, into text, and the
+        interesting step is the one after transcription.
+      </p>
+      <p>
+        None of today's hardware notes connect to this one. The
+        <a href="../typing-without-touching/">glove and the sewn jacket</a>, the
+        <a href="../novelty-keyboards/">novelty keyboards</a> and the
+        <a href="../talking-tools/">talking tools</a> are all about input you
+        wear or hold; this is input you speak, and the hard part is the model
+        rather than the object.
+      </p>
+
+      <h2 id="unverified">
+        What I could not verify<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The short's view count. YouTube did not show it on the page; the 511
+          likes and 19 comments were read there on 19 December 2026.
+        </li>
+        <li>
+          Whether Eloquent is still unavailable in the UK, Switzerland and the
+          EEA. The sources are from April 2026 and were not re-checked.
+        </li>
+        <li>
+          Which mode is the default, on-device or cloud. Two public sources read
+          it opposite ways.
+        </li>
+        <li>
+          How well Indonesian dictation actually works, and whether the 1.4.0
+          language list is accurate for a non-English language.
+        </li>
+        <li>
+          The Mac app's system requirements for Voice Edit, which runs Gemma 4
+          12B. Google's page points at the model card's spec requirement and
+          does not state a machine.
+        </li>
+        <li>
+          Anything measured. Nothing here was installed, dictated into or
+          timed; every number comes from a page, and no audio was transcribed
+          for this note.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.youtube.com/shorts/c6YTnxaa47I"
+            >Free Wispr Flow Alternative: Google Eloquent Works Offline</a
+          >, The Diff, 0:40, published 17 December 2026. Read as YouTube's
+          auto-captions and eleven frames sampled in a browser on 19 December
+          2026.
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@WatchTheDiff/shorts">@WatchTheDiff</a
+          >, 2.38K subscribers and 72 videos on 19 December 2026, for the
+          related one-minute test and its 540 views.
+        </li>
+        <li>
+          <a href="https://apps.apple.com/us/app/google-ai-edge-eloquent/id6756505519"
+            >Google AI Edge Eloquent on the App Store</a
+          >: description, price, size, rating, language field and version
+          history, read 19 December 2026.
+        </li>
+        <li>
+          <a
+            href="https://developers.googleblog.com/en/bringing-gemma-4-12b-to-your-laptop-unlocking-local-agentic-workflows-with-google-ai-edge/"
+            >Bringing Gemma 4 12B to your Laptop</a
+          >, Google Developers Blog, 3 June 2026: the macOS app, the hotkey,
+          Voice Edit, and the claim that the desktop version runs entirely
+          on-device.
+        </li>
+        <li>
+          <a href="https://exaful.com/blog/google-ai-edge-eloquent-foresight-guide"
+            >Google AI Edge Eloquent and Foresight: A Guide to Google's
+            On-Device AI Apps</a
+          >, 12 December 2026: Google's AI Edge page as captured that day, the
+          release history, and the AI Engineer Europe 2026 talk by Cormac Brick
+          on the two-model pipeline. A secondary source; its Google quotations
+          are the useful part.
+        </li>
+        <li>
+          <a
+            href="https://techcrunch.com/2026/04/07/google-quietly-releases-an-offline-first-ai-dictation-app-on-ios/"
+            >Google quietly launched an AI dictation app that works offline</a
+          >, TechCrunch, 7 April 2026, including the removal of the Android
+          reference and the cloud-mode switch.
+        </li>
+        <li>
+          <a
+            href="https://www.androidauthority.com/google-ai-edge-eloquent-vs-wispr-flow-3678620/"
+            >I tried Google's AI dictation app, but it couldn't replace Wispr
+            Flow</a
+          >, Android Authority, 25 June 2026.
+        </li>
+        <li>
+          <a href="https://uk.pcmag.com/mobile-apps/164261/looking-for-a-free-speech-to-text-tool-googles-new-ai-app-could-be-the-answer"
+            >Looking for a Free Speech-to-Text Tool?</a
+          >, PCMag, April 2026, and
+          <a href="https://www.phonearena.com/news/your-iphone-now-listens-better_id179489"
+            >PhoneArena</a
+          >, same week, for the UK, Switzerland and EEA limits.
+        </li>
+        <li>
+          <a href="https://wisprflow.ai/pricing">Wispr Flow pricing</a> and its
+          home page, read 19 December 2026.
+        </li>
+        <li>
+          <a href="https://support.google.com/gboard/answer/11197787"
+            >Use advanced voice typing features</a
+          >, Google Gboard help: the Pixel 6 requirement, and the Pixel 8, US
+          and network conditions for "Fix it".
+        </li>
+        <li>
+          <a href="https://keyboard.futo.org/">FUTO Keyboard</a> and
+          <a href="https://github.com/futo-org/voice-input">FUTO Voice Input</a
+          >, for the licence, the offline claim and the supported keyboards.
+        </li>
+        <li>
+          <a
+            href="https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery"
+            >Google AI Edge Gallery</a
+          > on Google Play, for Gemma models running locally on Android.
+        </li>
+      </ul>
+    </main>
+
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
