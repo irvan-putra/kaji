@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Which repos get cetakan's checks | Kaji</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
+      }
+      main {
+        padding-bottom: 24px;
+      }
+      h1 {
+        font:
+          clamp(2rem, 6vw, 3rem)/1.1 Georgia,
+          serif;
+        margin: 0.45em 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 0 0 12px;
+        line-height: 1.35;
+      }
+      h3 {
+        font-size: 1rem;
+        margin: 14px 0 4px;
+      }
+      a {
+        color: #176b60;
+      }
+      p {
+        margin: 0.55em 0 0.9em;
+      }
+      button,
+      textarea,
+      input {
+        font: inherit;
+      }
+      button {
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .permalink {
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
+      }
+      .tag {
+        font-size: 0.85rem;
+        color: #5a5347;
+        margin: 0 0 6px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #d8d4cb;
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 16px 0;
+      }
+      .card.info {
+        background: #fbfaf5;
+      }
+      .options {
+        border: 0;
+        padding: 0;
+        margin: 10px 0 0;
+      }
+      .options legend {
+        font-weight: 650;
+        padding: 0;
+        margin-bottom: 6px;
+      }
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 8px 0;
+      }
+      .choice input {
+        margin-top: 5px;
+      }
+      .option-desc {
+        display: block;
+        color: #4a4640;
+        font-size: 0.94rem;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 62px;
+        border: 1px solid #cfcabf;
+        border-radius: 7px;
+        padding: 9px;
+        background: #fbfaf5;
+      }
+      .note-label {
+        display: block;
+        font-size: 0.9rem;
+        color: #5a5347;
+        margin: 10px 0 4px;
+      }
+      .note {
+        background: #f3efe2;
+        border-left: 4px solid #9a541a;
+        padding: 10px 14px;
+        border-radius: 0 7px 7px 0;
+      }
+      .sources {
+        margin-top: 10px;
+        font-size: 0.92rem;
+      }
+      .sources a {
+        margin-right: 12px;
+      }
+      .review-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #review-text {
+        min-height: 120px;
+        margin-top: 8px;
+      }
+      #copy-status {
+        color: #5a5347;
+        font-size: 0.9rem;
+      }
+      summary {
+        cursor: pointer;
+        padding: 8px 0;
+        font-weight: 650;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
+      }
+      @media (max-width: 400px) {
+        body {
+          padding: 14px;
+        }
+        .card {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Breadcrumb"><a href="../">Kaji</a> / Review</nav>
+    <main>
+      <p class="tag">Decision review · Repo checks · 19 Dec 2026</p>
+      <h1>Which repos get cetakan's checks?</h1>
+      <p>
+        The checks are already in cetakan and running on every push:
+        <a href="https://github.com/irvan-putra/cetakan/pull/9"
+          >pull request 9</a
+        >
+        (merged), live at
+        <a href="https://vanipy.com/cetakan/">vanipy.com/cetakan</a>. That is a
+        template, so the question now is which of your other repos gain from
+        copying the same setup into them.
+      </p>
+      <p>
+        The order below is by what the checks would catch today, from each
+        repo's contents, not by how interesting the project is. Tick the repos
+        you want done, in this order or another, and answer the one real
+        decision. Add notes anywhere. Nothing is sent anywhere: the page keeps
+        choices in this browser, and you copy the review back when you are
+        ready.
+      </p>
+      <p class="actions-top"><a href="#your-review">Jump to your review</a></p>
+      <div id="review-form">
+        <section
+          class="card"
+          aria-labelledby="fantasi"
+          data-card="fantasi"
+          data-title="1. fantasi"
+        >
+          <h2 id="fantasi">
+            1. fantasi<button
+              type="button"
+              class="permalink"
+              data-section="fantasi"
+              aria-label="Copy link to fantasi"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">11 JS files · 5 pages · no workflows at all</p>
+          <p>
+            <strong>Gets:</strong> the whole JavaScript group (lint, format,
+            types, coverage, duplication, mutation) and the page checks
+            (accessibility, size budget, titles, links). It is the most
+            JavaScript of your repos with the least checking: nothing runs on a
+            push today.
+          </p>
+          <p>
+            <strong>Costs:</strong> the first workflow and a pinned toolchain, a
+            size budget per page, and tests before the coverage gate can mean
+            anything.
+          </p>
+          <fieldset class="options">
+            <legend>Do this one?</legend>
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="fantasi"
+                value="yes"
+                data-label="Adopt in this order"
+              /><span
+                ><strong>Yes, adopt</strong
+                ><span class="option-desc"
+                  >Copy the setup in, in this order.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-fantasi">Note</label
+          ><textarea id="note-fantasi" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="kenong"
+          data-card="kenong"
+          data-title="2. kenong"
+        >
+          <h2 id="kenong">
+            2. kenong<button
+              type="button"
+              class="permalink"
+              data-section="kenong"
+              aria-label="Copy link to kenong"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">50 JS files · 20 test files · no workflows</p>
+          <p>
+            <strong>Gets:</strong> the same JavaScript group. Its 20 test files
+            are what a coverage gate and mutation testing turn from "tests
+            exist" into "tests hold".
+          </p>
+          <p>
+            <strong>Costs:</strong> the gate will find gaps on the first run;
+            expect real work closing them rather than a clean first push.
+          </p>
+          <fieldset class="options">
+            <legend>Do this one?</legend>
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="kenong"
+                value="yes"
+                data-label="Adopt in this order"
+              /><span
+                ><strong>Yes, adopt</strong
+                ><span class="option-desc"
+                  >Copy the setup in, in this order.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-kenong">Note</label
+          ><textarea id="note-kenong" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="kaji"
+          data-card="kaji"
+          data-title="3. kaji"
+        >
+          <h2 id="kaji">
+            3. kaji<button
+              type="button"
+              class="permalink"
+              data-section="kaji"
+              aria-label="Copy link to kaji"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">
+            187 pages · 1 JS file · 6 Python files · already has code-checks
+          </p>
+          <p>
+            <strong>Gets:</strong> the page checks it does not have:
+            accessibility over 187 pages, a size budget, a crawl of the deployed
+            site for links, and titles. The code checks it mostly has already.
+          </p>
+          <p>
+            <strong>Costs:</strong> accessibility over 187 pages will find real
+            work, this page's own repo included. There are no tests, so the
+            coverage gate has to start off.
+          </p>
+          <fieldset class="options">
+            <legend>Do this one?</legend>
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="kaji"
+                value="yes"
+                data-label="Adopt in this order"
+              /><span
+                ><strong>Yes, adopt</strong
+                ><span class="option-desc"
+                  >Copy the setup in, in this order.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-kaji">Note</label
+          ><textarea id="note-kaji" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="himpun"
+          data-card="himpun"
+          data-title="4. himpun"
+        >
+          <h2 id="himpun">
+            4. himpun<button
+              type="button"
+              class="permalink"
+              data-section="himpun"
+              aria-label="Copy link to himpun"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">419 pages · no JS · no workflows</p>
+          <p>
+            <strong>Gets:</strong> the largest page surface you own, checked:
+            accessibility, titles, links and size over 419 pages. Nothing checks
+            them today.
+          </p>
+          <p>
+            <strong>Costs:</strong> the most a11y findings of any repo here, and
+            no code checks to gain, so only the page half is worth copying.
+          </p>
+          <fieldset class="options">
+            <legend>Do this one?</legend>
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="himpun"
+                value="yes"
+                data-label="Adopt in this order"
+              /><span
+                ><strong>Yes, adopt</strong
+                ><span class="option-desc"
+                  >Copy the setup in, in this order.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-himpun">Note</label
+          ><textarea id="note-himpun" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="denyut"
+          data-card="denyut"
+          data-title="5. denyut"
+        >
+          <h2 id="denyut">
+            5. denyut<button
+              type="button"
+              class="permalink"
+              data-section="denyut"
+              aria-label="Copy link to denyut"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">43 Python files · 20 test files · no coverage gate</p>
+          <p>
+            <strong>Gets:</strong> pytest under coverage at 100%, plus the ruff
+            and pyright pair, which is the half of cetakan's list that applies
+            to a Python repo.
+          </p>
+          <p>
+            <strong>Costs:</strong> the 100% bar is real work on a codebase this
+            size, and the JavaScript group stays unused.
+          </p>
+          <fieldset class="options">
+            <legend>Do this one?</legend>
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="denyut"
+                value="yes"
+                data-label="Adopt in this order"
+              /><span
+                ><strong>Yes, adopt</strong
+                ><span class="option-desc"
+                  >Copy the setup in, in this order.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-denyut">Note</label
+          ><textarea id="note-denyut" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="daya"
+          data-card="daya"
+          data-title="6. daya"
+        >
+          <h2 id="daya">
+            6. daya<button
+              type="button"
+              class="permalink"
+              data-section="daya"
+              aria-label="Copy link to daya"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">29 Python files · 14 test files · 12 pages</p>
+          <p>
+            <strong>Gets:</strong> the Python group and the page checks, the one
+            repo here where both halves of the list have something to measure.
+          </p>
+          <p>
+            <strong>Costs:</strong> coverage gaps to close on 29 files, and a
+            size budget per page.
+          </p>
+          <fieldset class="options">
+            <legend>Do this one?</legend>
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="daya"
+                value="yes"
+                data-label="Adopt in this order"
+              /><span
+                ><strong>Yes, adopt</strong
+                ><span class="option-desc"
+                  >Copy the setup in, in this order.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-daya">Note</label
+          ><textarea id="note-daya" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="masak"
+          data-card="masak"
+          data-title="7. masak"
+        >
+          <h2 id="masak">
+            7. masak<button
+              type="button"
+              class="permalink"
+              data-section="masak"
+              aria-label="Copy link to masak"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">12 pages · 6 JS files · deploys only</p>
+          <p>
+            <strong>Gets:</strong> lint on its JavaScript and accessibility,
+            size, links and titles on twelve pages.
+          </p>
+          <p>
+            <strong>Costs:</strong> tests first, or the coverage gate stays off;
+            it is a small repo, so the work is small too.
+          </p>
+          <fieldset class="options">
+            <legend>Do this one?</legend>
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="masak"
+                value="yes"
+                data-label="Adopt in this order"
+              /><span
+                ><strong>Yes, adopt</strong
+                ><span class="option-desc"
+                  >Copy the setup in, in this order.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-masak">Note</label
+          ><textarea id="note-masak" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="tuju"
+          data-card="tuju"
+          data-title="8. tuju"
+        >
+          <h2 id="tuju">
+            8. tuju<button
+              type="button"
+              class="permalink"
+              data-section="tuju"
+              aria-label="Copy link to tuju"
+            >
+              #
+            </button>
+          </h2>
+          <p class="tag">19 Python files · 6 test files · 10 pages</p>
+          <p>
+            <strong>Gets:</strong> the Python group and the page checks, at the
+            end of the order because its checks already run in their own
+            workflows.
+          </p>
+          <p>
+            <strong>Costs:</strong> moving those checks onto one list is the
+            work; the coverage bar is close with six test files already there.
+          </p>
+          <fieldset class="options">
+            <legend>Do this one?</legend>
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="tuju"
+                value="yes"
+                data-label="Adopt in this order"
+              /><span
+                ><strong>Yes, adopt</strong
+                ><span class="option-desc"
+                  >Copy the setup in, in this order.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-tuju">Note</label
+          ><textarea id="note-tuju" data-note></textarea>
+        </section>
+        <section
+          class="card"
+          aria-labelledby="gate"
+          data-card="gate"
+          data-title="The coverage gate"
+        >
+          <h2 id="gate">
+            The one real decision: the coverage gate<button
+              type="button"
+              class="permalink"
+              data-section="gate"
+              aria-label="Copy link to the coverage gate"
+            >
+              #
+            </button>
+          </h2>
+          <p>
+            cetakan fails a push when any line, branch or function is untested.
+            That is right for a template that ships with its tests, and it is a
+            wall for a repo with none: kaji and himpun have no tests at all, so
+            the first push after copying the setup would be red, and every push
+            after it too, until tests exist. Every other repo in the list has
+            some tests, so the gate is work there, not a wall.
+          </p>
+          <fieldset class="options">
+            <legend>Which way for the repos with no tests?</legend>
+            <label class="choice"
+              ><input
+                type="radio"
+                name="gate"
+                value="A"
+                data-label="Off until the first tests exist"
+              /><span
+                ><strong>A. Off until the first tests exist</strong
+                ><span class="option-desc"
+                  >The group still runs lint, format, types, duplication and the
+                  page checks; the coverage step joins when the first test file
+                  lands. Nothing is red for a reason nobody can fix today.</span
+                ></span
+              ></label
+            >
+            <label class="choice"
+              ><input
+                type="radio"
+                name="gate"
+                value="B"
+                data-label="On from day one"
+              /><span
+                ><strong>B. On from day one</strong
+                ><span class="option-desc"
+                  >Every push is red until tests exist, and the red is the
+                  reminder. Honest, and loud for however long it takes.</span
+                ></span
+              ></label
+            >
+          </fieldset>
+          <label class="note-label" for="note-gate">Note</label
+          ><textarea id="note-gate" data-note></textarea>
+        </section>
+        <section class="card info" aria-labelledby="nottransfer">
+          <h2 id="nottransfer">
+            What does not transfer, and why<button
+              type="button"
+              class="permalink"
+              data-section="nottransfer"
+              aria-label="Copy link to what does not transfer"
+            >
+              #
+            </button>
+          </h2>
+          <h3>The visual check</h3>
+          <p>
+            It compares screenshots against committed baselines, so every design
+            change breaks it until someone re-records them. In a template that
+            is every change a user makes; it belongs to a site whose design has
+            settled, not to the thing that starts sites.
+          </p>
+          <h3>The mutation check, as written</h3>
+          <p>
+            It plants faults and runs <code>node --test</code>, so it is a
+            JavaScript tool. denyut, daya and tuju would need a pytest-based
+            equivalent, which is a different tool rather than this one.
+          </p>
+          <h3>The coverage gate at 100% from day one</h3>
+          <p>
+            For a repo with no tests it is a permanent red. That is the decision
+            above, not a detail.
+          </p>
+          <h3>The Android, Kotlin and Rust workflows</h3>
+          <p>
+            They are separate templates in cetakan. For a native repo the
+            JavaScript and page groups are dead weight, and those repos already
+            carry their own native checks. The size budget numbers and the
+            pinned toolchain lock are per-repo: the shape transfers, the values
+            do not.
+          </p>
+        </section>
+        <section class="card info" aria-labelledby="limits">
+          <h2 id="limits">
+            Limits<button
+              type="button"
+              class="permalink"
+              data-section="limits"
+              aria-label="Copy link to limits"
+            >
+              #
+            </button>
+          </h2>
+          <p>
+            The costs are estimates from file counts, not from running the
+            checks inside those repos. The counts are each repo's default branch
+            on 19 December 2026, from its file tree, with tests counted by
+            filename.
+          </p>
+          <p>
+            "Already has code-checks" means the workflow file exists. I did not
+            read those runs, so I cannot say whether they pass. The
+            accessibility check needs Chrome on the runner; GitHub's own runners
+            have it and others may not. Nothing here comes from your private
+            repos, and no check was run against any of these eight repos to
+            produce this page.
+          </p>
+        </section>
+        <section class="card" aria-labelledby="your-review">
+          <h2 id="your-review">
+            Your review<button
+              type="button"
+              class="permalink"
+              data-section="your-review"
+              aria-label="Copy link to your review"
+            >
+              #
+            </button>
+          </h2>
+          <div class="review-actions">
+            <button type="button" id="copy-review">
+              Copy my review as text</button
+            ><span id="copy-status" aria-live="polite"></span>
+          </div>
+          <label class="note-label" for="review-text"
+            >Review text (also copyable by hand)</label
+          ><textarea id="review-text" readonly></textarea>
+        </section>
+      </div>
+    </main>
+    <script>
+      "use strict";
+      const key = "kaji.repo-checks.v1";
+      const cards = [...document.querySelectorAll("[data-card]")];
+      const output = document.getElementById("review-text");
+      const status = document.getElementById("copy-status");
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(key) || "{}") || {};
+      } catch {}
+      for (const card of cards) {
+        const note = card.querySelector("[data-note]");
+        const state = saved[card.dataset.card] || {};
+        for (const input of card.querySelectorAll("input")) {
+          if (input.type === "checkbox")
+            input.checked = !!state[input.value] && state.checked === true;
+          else if (input.value === state.choice) input.checked = true;
+        }
+        if (note && typeof state.note === "string") note.value = state.note;
+      }
+      function refresh() {
+        const data = {};
+        const lines = ["Kaji review: which repos get cetakan's checks"];
+        for (const card of cards) {
+          const note = card.querySelector("[data-note]");
+          const box = card.querySelector('input[type="checkbox"]');
+          const radio = card.querySelector('input[type="radio"]:checked');
+          const comment = note ? note.value.trim() : "";
+          if (box) {
+            data[card.dataset.card] = {
+              checked: box.checked,
+              note: note.value,
+            };
+            lines.push(
+              `${card.dataset.title}: ${box.checked ? "do it" : "skip"}`,
+            );
+          } else if (radio) {
+            data[card.dataset.card] = { choice: radio.value, note: note.value };
+            lines.push(
+              `${card.dataset.title}: ${radio.value}. ${radio.dataset.label}`,
+            );
+          }
+          if (comment) lines.push(`${card.dataset.title} note: ${comment}`);
+        }
+        output.value = lines.length > 1 ? lines.join("\n") : "";
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {}
+      }
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      document.getElementById("review-form").addEventListener("input", () => {
+        refresh();
+        status.textContent = "";
+      });
+      document
+        .getElementById("copy-review")
+        .addEventListener("click", async () => {
+          refresh();
+          if (!output.value) {
+            status.textContent = "Tick a repo or answer the gate first.";
+            return;
+          }
+          if (await copy(output.value)) {
+            status.textContent = "Copied. Paste it into your chat.";
+            return;
+          }
+          output.focus();
+          output.select();
+          status.textContent = "Text selected. Copy it from the text box.";
+        });
+      document.addEventListener("click", async (e) => {
+        const button = e.target.closest(".permalink");
+        if (!button) return;
+        const url = new URL(location.href);
+        url.hash = button.dataset.section;
+        history.replaceState(null, "", url);
+        const copied = await copy(url.href);
+        button.textContent = copied ? "Copied" : "#";
+        if (copied)
+          setTimeout(() => {
+            button.textContent = "#";
+          }, 1400);
+      });
+      refresh();
+    </script>
+  </body>
+</html>
