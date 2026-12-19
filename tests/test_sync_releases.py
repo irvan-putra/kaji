@@ -36,6 +36,7 @@ def test_the_first_semver_release_with_a_sha256_apk_wins(monkeypatch):
         ],
     )
     rel = sync.latest_release("app")
+    assert rel is not None
     assert rel["version"] == "1.2.3"
     assert rel["sha256"] == "ab" * 32
     assert rel["tag"] == "v1.2.3"
