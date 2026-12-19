@@ -1,6 +1,6 @@
 # 3D printer shops and print services in Jakarta
 
-Sources: the shops' and services' own pages, read in a browser on 19 December 2026. Every price is the seller's published number; nothing was bought, printed or visited. The per-gram comparisons are arithmetic on those published rates.
+Sources: the shops' and services' own pages, read in a browser on 19 December 2026. Every price is the seller's published number; nothing was bought, printed or visited. The per-gram comparisons are arithmetic on those published rates. The bus stops, routes and corridors come from TransJakarta's own GTFS feed (<https://gtfs.transjakarta.co.id/files/file_gtfs.zip>, downloaded 19 December 2026) and the walking distances from OpenStreetMap's foot routing; nothing was ridden.
 
 Page: <https://vanipy.com/kaji/jakarta-3d-print-shops/>
 
@@ -13,6 +13,34 @@ For one small part, print it instead of buying a printer. A 20-gram PLA part cos
 Every place here that publishes an address is on one map of Jakarta and its edges: fourteen pins, seven print services (Kreatif 3D twice, once per address), five shops (IndoCart twice) and two makerspaces. TekLab and Stayhomestore publish no address, so they are not on it.
 
 The base map is OpenStreetMap's coastline, main rivers, toll roads and arterials, simplified and written into the page, so opening the page asks no other server for anything. A Street map button swaps in OpenStreetMap's own tiles when the reader asks for them. Coordinates are OpenStreetMap's address lookup of each address on 19 December 2026, not a survey: a pin sits on the building, in the street or in the area its address names, and the panel says which.
+
+## Getting there by bus
+
+TransJakarta's feed files three different services, and only the first is the busway. BRT is the corridors, 1 to 14 with variants like 3H and 10H, on lanes of their own with the stops in the middle of the road. Angkutan Umum Integrasi is the same operator's buses on ordinary roads, same fare card. Mikrotrans, the routes numbered JAK.xx, are the angkot and minibuses. The table on the page counts only the first as a busway stop.
+
+Six of the fourteen places have a busway stop within 900 m, about a ten-minute walk:
+
+- Kreatif 3D, Jl. Cengkeh: Museum Sejarah Jakarta, 150 m, corridors 1, 12 and 3H.
+- Kreatif 3D, Bandengan Selatan: Bandengan, 400 m, corridor 12.
+- FOMU: Damai, 820 m, corridors 2A, 3, 3F, 3H and 8.
+- Layerhaus: Harmoni Arah Utara, 640 m, corridors 1 and 3H.
+- IndoCart, Harco Mangga Dua: Gunung Sahari, 830 m, corridors 5, 12 and 10H.
+- Klix3d: Pasar Baru Timur, 520 m, corridors 5 and 10H.
+
+The other eight, and what reaches them:
+
+- DJL Print: 3E and JAK.52 stop on Jl. Rawa Bengkel, 840 m from the door, and JAK.80 640 m; the nearest busway stop is Sumur Bor, 1.9 km.
+- Filamen: the D11 stops 1.1 km away in a straight line but no footpath reaches it from the workshop; the nearest busway stop is 7.3 km away. A Gojek ride.
+- Evolusi 3D: JAK.51, 1.2 km; the nearest busway stop is CBD Ciledug, 4.9 km.
+- 3D Zaiku Indonesia: 8D and JAK.53 stop at the door; the nearest busway stop is Pos Pengumben, 1.7 km.
+- IndoCart, BSD: the S11, 1.1 km; the nearest busway stop is CBD Ciledug, 11 km.
+- Raja3D: JAK.43B, 230 m, and 5N, 250 m; the nearest busway stop is Kampung Melayu, 1.6 km.
+- Indoestri Makerspace: 3E stops at Gedung OT, 85 m; the nearest busway stop is Jembatan Baru, 2.5 km.
+- Jakarta Creative Hub: 5F and 8C, 350 m; the nearest busway stop is Tosari, 1.2 km.
+
+The map draws the seven busway corridors that stop at a place here: 1, 2, 3, 5, 8, 10 and 12. Each line is the route of that corridor which stops at these places, so corridor 3 is drawn as 3H and corridor 10 as 10H, along the road the bus takes. The geometry is the feed's shapes, simplified to a tolerance of 40 m and written into the page like the base map, so opening the page still asks no other server for anything; inlining the corridors took the page from 26.4 to 31.2 KB gzipped and its size budget was raised to match. Pins for the eight places with no busway stop within 900 m carry a dashed ring.
+
+900 m is a choice, not a rule of the operator's: it is ten to twelve minutes at an ordinary pace, and the distances are in the table so a different cut-off can be read off it. A stop in the feed means the operator schedules a bus to it, not that one came while this was written.
 
 ## Print services
 
@@ -56,3 +84,5 @@ Creality Ender-3 V3 SE Rp2,880,000 (IndoCart); Bambu Lab A1 mini Rp4,199,000 uni
 - Whether Indoestri's day pass includes a 3D printer, or whether it has one.
 - Evolusi 3D's per-gram rates.
 - Resin cost per kilogram, so resin machines are priced here but not costed.
+- Whether each place is reached as the feed says: no ride was taken, and the feed's stop list is the operator's schedule data, not a survey of what runs today. A route can be diverted at short notice.
+- Which stop a rider would actually choose. The nearest busway stop was picked by straight-line distance, and the walk is OpenStreetMap's foot routing from the pin to that stop; another stop a few metres further may have a shorter walk or the corridor you want.
