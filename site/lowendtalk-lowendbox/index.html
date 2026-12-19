@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LowEndTalk and LowEndBox: how the cheap VPS market works</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(30px, 4.6vw, 48px)/1.15 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 26px;
+      }
+      h2 {
+        font:
+          500 28px/1.25 Georgia,
+          serif;
+        margin: 60px 0 20px;
+      }
+      h3 {
+        font-size: 1.02rem;
+        margin: 26px 0 6px;
+      }
+      p,
+      ul,
+      ol {
+        max-width: 900px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+        margin: 14px 0 22px;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 12px 14px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .note {
+        background: #fffdf8;
+        border-left: 4px solid #9a541a;
+        padding: 12px 16px;
+        margin: 18px 0;
+        max-width: 900px;
+      }
+      .note p {
+        margin: 0.3em 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 26px;
+          margin-top: 44px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          border: 1px solid #d9dfda;
+          margin-bottom: 12px;
+          background: #fffdf8;
+        }
+        td {
+          border: 0;
+          padding: 8px 12px;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: #5c6b66;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Low-end hosting · 19 Dec 2026</nav>
+      <h1>LowEndTalk and LowEndBox: how the cheap VPS market works</h1>
+      <p>
+        Two sites, one market. <strong>LowEndBox</strong> is a blog that
+        publishes cheap hosting offers. <strong>LowEndTalk</strong> is the forum
+        where the providers and their customers argue about them. Both belong to
+        the same owner, and together they are where a ten-dollar-a-year server
+        comes from.
+      </p>
+      <p>
+        This note reads what the two sites say about themselves and their rules,
+        what a realistic price buys in December 2026, what to check before
+        paying, and how the cheap end fails. Checked 19 December 2026. No server
+        was bought, no provider was contacted and no benchmark was run.
+      </p>
+      <h2 id="short-version">
+        The short version<button
+          class="permalink"
+          type="button"
+          data-section="short-version"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Site</th>
+            <th>What it is</th>
+            <th>Who can post offers, and at what cost</th>
+            <th>What you actually read</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Site">LowEndBox (LEB)</td>
+            <td data-label="What it is">
+              A deals blog, publishing offers since 2008.
+            </td>
+            <td data-label="Who can post, at what cost">
+              Providers submit free; editors choose what to publish. One
+              published offer per provider every 30 days.
+            </td>
+            <td data-label="What you read">
+              A written post: provider blurb, specs, price, coupon, location,
+              test IP, looking glass, order link, then reader comments.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Site">LowEndTalk (LET)</td>
+            <td data-label="What it is">
+              The community forum: reviews, troubleshooting, offers, requests,
+              industry talk.
+            </td>
+            <td data-label="Who can post, at what cost">
+              A $100 per 6 months Patron Provider tag is required to open an
+              offer thread, one per brand every 14 days. Reps can reply to
+              request threads with a free Host Rep tag.
+            </td>
+            <td data-label="What you read">
+              A thread the provider paid to open, and the replies it cannot
+              delete.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Site">ServerVerify</td>
+            <td data-label="What it is">
+              A public benchmark database run by the same owner.
+            </td>
+            <td data-label="Who can post, at what cost">
+              Anyone can submit results; providers get a page.
+            </td>
+            <td data-label="What you read">
+              CPU, disk and network numbers for real instances, not the
+              advertised spec sheet.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="two-sites">
+        The two sites, and who owns them<button
+          class="permalink"
+          type="button"
+          data-section="two-sites"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        LowEndBox was founded in 2008, when a VPS cost $20 to $30 a month and a
+        blog devoted to finding the cheap ones was a novelty. LowEndTalk began
+        as its companion forum; the community's own glossary counts a fourteenth
+        birthday for it in 2024, which puts its start at 2010. Both are now
+        owned by Jon Biloh through WNY IT Services, Inc., which also runs
+        ServerVerify and LowEndBoxTV.
+      </p>
+      <p>
+        The About page gives the family 6 million monthly pageviews, more than 2
+        million forum posts, 8,000 published offers and 1,200 featured
+        providers. Those are the site's own figures, not an audit.
+      </p>
+      <p>
+        The difference that matters to a buyer is editorial against social.
+        LowEndBox is curated: somebody read the offer and decided to publish it,
+        which is a filter but also a favour to the provider. LowEndTalk is not:
+        anyone can answer, and the answer stays. The forum's own rules say it
+        does not delete posts or accounts, so a provider's history, good and
+        bad, is searchable by name.
+      </p>
+      <p>
+        One asymmetry is worth knowing because it explains the tone of each
+        place. Publishing on LowEndBox is free to the provider. Opening an offer
+        thread on LowEndTalk costs $100 every six months. A LowEndBox post is an
+        advert that passed an editor; a LowEndTalk thread is an advert with a
+        comment section the provider paid to open.
+      </p>
+      <p>
+        LowEndTalk also has a <em>Requests</em> category, where a member
+        describes the box they want and providers answer in public. For a
+        specific need, that is a more direct route than reading a hundred
+        offers.
+      </p>
+      <h2 id="offer-anatomy">
+        How an offer is put together<button
+          class="permalink"
+          type="button"
+          data-section="offer-anatomy"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The posting rules on both sites are the best description of what a
+        legitimate offer looks like, because they were written to stop the
+        tricks.
+      </p>
+      <ul>
+        <li>
+          <strong>The specs are mandatory.</strong> CPU, memory, storage,
+          bandwidth, port speed, virtualization, datacenter location, and test
+          IPs or a looking glass. An offer with no test IP and no looking glass
+          is one you cannot measure before paying.
+        </li>
+        <li>
+          <strong>The price must be the real one.</strong> Currency stated,
+          price per plan, the total per billing period, and the recurring price
+          after any discount. The thread title has to reflect how the customer
+          will actually pay, which bans "from $1" headlines built on a
+          three-year prepay.
+        </li>
+        <li>
+          <strong>Price ceilings.</strong> LowEndTalk allows VPS and VDS offers
+          at $10 a month recurring or less. LowEndBox allows unmanaged VPS at
+          $10, shared hosting at $7, reseller at $12, dedicated at $200 and GPU
+          at $300 a month.
+        </li>
+        <li>
+          <strong>Term limits by provider age.</strong> A provider in business
+          under a year may sell at most a quarter at a time; older providers may
+          sell up to three years. That is a buyer protection written into the
+          forum rules: a new host cannot take three years of your money.
+        </li>
+        <li>
+          <strong>Frequency caps.</strong> One offer per brand every 14 days on
+          LowEndTalk, one every 30 days on LowEndBox. A provider posting every
+          fortnight is following the rules, not signalling trouble.
+        </li>
+        <li>
+          <strong>What LowEndBox refuses.</strong> Lifetime offers in general,
+          "limited stock" except in unusual cases, IPv6 allocations smaller than
+          a /64, and any terms of service with a non-disparagement clause. The
+          last one is the interesting refusal: a host may not forbid you from
+          writing a bad review.
+        </li>
+      </ul>
+      <p>
+        Giveaways and "double your bandwidth for a review" are part of the
+        culture. The community glossary names the second one as a thread-bumping
+        mechanic. A prize draw is not a quality signal, and a provider that
+        needs one is buying attention.
+      </p>
+      <h2 id="prices">
+        What a realistic price buys<button
+          class="permalink"
+          type="button"
+          data-section="prices"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        These are offers as LowEndBox published them in its $1 and $2 lists,
+        last updated November 2026. Rupiah at the 18 December 2026 reference
+        rate of Rp18,404.5 per dollar. Stock and coupons change; nothing here is
+        a recommendation or a test.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Box as published</th>
+            <th>Price</th>
+            <th>Per year in rupiah</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Box">
+              CloudServer: 1 vCPU, 1GB, 20GB SSD, 1TB, KVM
+            </td>
+            <td data-label="Price">$10.00/year</td>
+            <td data-label="Rupiah">Rp 184,000</td>
+          </tr>
+          <tr>
+            <td data-label="Box">
+              DediRock: 1 vCPU, 768MB, 10GB SSD, 1TB, KVM
+            </td>
+            <td data-label="Price">$10.18/year</td>
+            <td data-label="Rupiah">Rp 187,000</td>
+          </tr>
+          <tr>
+            <td data-label="Box">
+              RackNerd: 1 vCPU, 768MB, 10GB SSD, 1TB, KVM (listed out of stock)
+            </td>
+            <td data-label="Price">$10.28/year</td>
+            <td data-label="Rupiah">Rp 189,000</td>
+          </tr>
+          <tr>
+            <td data-label="Box">
+              Server Host: 1 vCPU, 1GB, 15GB, unmetered port
+            </td>
+            <td data-label="Price">$11.00/year</td>
+            <td data-label="Rupiah">Rp 202,000</td>
+          </tr>
+          <tr>
+            <td data-label="Box">RackNerd: 1 vCPU, 1.5GB, 30GB RAID-10, 3TB</td>
+            <td data-label="Price">$16.88/year</td>
+            <td data-label="Rupiah">Rp 311,000</td>
+          </tr>
+          <tr>
+            <td data-label="Box">RackNerd: 2 vCPU, 2GB, 25GB RAID-10, 4TB</td>
+            <td data-label="Price">$20.98/year</td>
+            <td data-label="Rupiah">Rp 386,000</td>
+          </tr>
+          <tr>
+            <td data-label="Box">Server Host: 1 vCPU, 2GB, 30GB</td>
+            <td data-label="Price">$21.88/year</td>
+            <td data-label="Rupiah">Rp 403,000</td>
+          </tr>
+          <tr>
+            <td data-label="Box">
+              CloudServer: 1 vCPU, 2GB, 50GB SSD, 5TB, New York
+            </td>
+            <td data-label="Price">$23.88/year</td>
+            <td data-label="Rupiah">Rp 439,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Two cheaper shapes exist and both cost you something. Skrime sells a 1GB
+        KVM box in the Netherlands at €0.99 a month IPv6-only, or €1.49 with an
+        IPv4 address, billed monthly. A NAT VPS goes for $5.50 a year, but it
+        shares one IPv4 address across customers through port mapping, so the
+        box is reachable only on the ports you are given. For a monitor that
+        only makes outbound checks, either can work. For anything that must be
+        reached on a normal port, neither does.
+      </p>
+      <p>
+        The context for all of it: the community still calls anything up to $7 a
+        month a low end box, and most of these offers are a tenth of that. One
+        step up, Hetzner's cost-optimized cloud starts at €5.99 a month
+        excluding VAT, which is roughly the yearly price of a $12 box for a
+        single month. That gap is the whole reason this market exists.
+      </p>
+      <h2 id="before-paying">
+        Before you pay<button
+          class="permalink"
+          type="button"
+          data-section="before-paying"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ol>
+        <li>
+          <strong>Read the terms and the acceptable use policy.</strong> What is
+          banned (torrents, adult, game servers, mail, TOR), what the CPU limit
+          is, and whether there is a clause forbidding bad reviews. The policies
+          are the number one place a cheap deal turns into a cancelled service.
+        </li>
+        <li>
+          <strong>Find the recurring price.</strong> A first-year price and a
+          renewal price are different numbers, and a coupon that only applies
+          once is the most common surprise in this market.
+        </li>
+        <li>
+          <strong>Establish who runs it and for how long.</strong> LowEndTalk
+          requires a company registration and public WHOIS for a Patron Provider
+          tag; LowEndBox requires public WHOIS for providers under 12 months.
+          Use both, then check the domain's age.
+        </li>
+        <li>
+          <strong>Search the forum for the provider's name.</strong> Read the
+          last pages of the thread, not the first. The first page is the launch;
+          the last pages are how it went.
+        </li>
+        <li>
+          <strong>Ping the test IP from where you are.</strong> The looking
+          glass exists for this. A box in Los Angeles routed through Europe is
+          worse than a box in Frankfurt routed straight, and the map will not
+          tell you.
+        </li>
+        <li>
+          <strong>Check what is included, not advertised.</strong> A dedicated
+          IPv4 or a shared NAT address, a /64 of IPv6, port 25 blocked or
+          liftable, snapshots and backups, reverse DNS, custom ISO, out-of-band
+          console. Each one is a separate question with this class of provider.
+        </li>
+        <li>
+          <strong>Look for a benchmark.</strong> ServerVerify has public results
+          per provider, and threads often carry a YABS run. Advertised cores say
+          nothing about stolen time.
+        </li>
+        <li>
+          <strong>Choose the payment method for its dispute window.</strong>
+          PayPal disputes run 180 days; a credit card has chargeback rights.
+          Crypto has neither.
+        </li>
+        <li>
+          <strong>Prepay only what you can afford to lose.</strong> The
+          three-year discount is real, and so is the chance you never see year
+          two.
+        </li>
+      </ol>
+      <h2 id="failure-modes">
+        How the cheap end fails<button
+          class="permalink"
+          type="button"
+          data-section="failure-modes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The community has a word for a provider that dies: <em>deadpool</em>.
+        LowEndBox's own retrospective, published in March 2026, reads four cases
+        and the pattern behind them.
+      </p>
+      <ul>
+        <li>
+          <strong>DediPath, 2023.</strong> Years of history, a dozen locations,
+          an advertiser on the site. Customers were told on 31 August 2023 that
+          operations ended that day, with less than 24 hours to migrate. Size is
+          not safety.
+        </li>
+        <li>
+          <strong>NexusBytes, 2021 to 2023.</strong> A one-man band. The
+          operator got sick, his only colleague left, and servers went offline
+          when bills stopped being paid. Another provider kept the company's
+          email alive for months at his own expense. One person is a single
+          point of failure no matter how good they are.
+        </li>
+        <li>
+          <strong>MyW, 2024 to 2025.</strong> Lifetime deals on thin margins;
+          when the owner lost his job the business could not stand alone. One
+          member calculated he had lost $4,100 across lifetime deals from two
+          providers.
+        </li>
+        <li>
+          <strong>DataIdeas, 2025.</strong> The counter-example. The owner gave
+          notice, let customers buy their hardware at market price, and refunded
+          the unused part of prepaid annual contracts. A graceful shutdown is
+          possible, which is why "unforeseen circumstances" is rarely the whole
+          story.
+        </li>
+      </ul>
+      <p>
+        The article's own count: of 569 offers it reviewed over two years, 25
+        came from providers that later deadpooled, 4.4%, or 2.8% if DediPath is
+        excluded. That is LowEndBox's study of its own archive, not an
+        independent audit, but it is the only number of its kind published.
+      </p>
+      <p>
+        The shape repeats. An aggressive launch with prices slightly too good,
+        then support times slipping, then the owner going quiet on the forum,
+        then either a short-notice email or the servers simply stopping. The
+        warning usually appears on LowEndTalk weeks or months before the email,
+        in a thread titled something is wrong with this provider.
+      </p>
+      <div class="note">
+        <p>
+          What you actually lose: the data, if the backup lives on the same
+          provider; the prepaid term, if you paid for three years; and the card
+          details you left behind. The retrospective repeats a rumour that
+          DediPath's customer database was being sold. That is a rumour, not a
+          confirmed fact, and the page says so.
+        </p>
+      </div>
+      <p>
+        One thing the price quietly removes is support. A provider selling a $12
+        year cannot afford to spend an hour on your ticket; the margin does not
+        exist. That is not a scandal, it is the product. Judge it as an
+        unmanaged box, keep your own backups, and treat every answer as a
+        favour.
+      </p>
+      <h2 id="your-box">
+        The box this note was written for<button
+          class="permalink"
+          type="button"
+          data-section="your-box"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The reason to read any of this is a small always-on machine, and the
+        machine has been deferred for a month. Two jobs are candidates for it.
+      </p>
+      <p>
+        <strong>A monitor.</strong> Monika, the open-source uptime checker,
+        watching the demo site, the API and the domains, sending an alert when
+        one stops answering. It is small, it makes outbound requests, and it
+        needs nothing but a stable address. Half a gigabyte of memory is enough.
+      </p>
+      <p>
+        <strong>The demo backend itself.</strong> A Node app with a DeltaChat
+        core, payment callbacks and a public chat. Bigger, stateful, and the
+        thing people look at, so an outage is visible rather than private. One
+        to two gigabytes, with a volume and an offsite dump.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>What it gives</th>
+            <th>What it costs</th>
+            <th>What it costs you in work</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Option">Oracle Always Free</td>
+            <td data-label="What it gives">
+              Up to 4 Arm cores and 24GB RAM across instances, 200GB of block
+              storage, two AMD micro VMs, no SLA.
+            </td>
+            <td data-label="What it costs">Nothing.</td>
+            <td data-label="Work">
+              Signup and card verification, region capacity that is not
+              guaranteed, no support ticket when it breaks.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Option">A $12 to $20 a year box</td>
+            <td data-label="What it gives">
+              1 vCPU, 1GB, 10 to 30GB, 1 to 3TB of transfer, one IPv4.
+            </td>
+            <td data-label="What it costs">Rp 220,000 to Rp 370,000 a year.</td>
+            <td data-label="Work">
+              You own the rebuild, the backup and the migration. The provider
+              may vanish.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Option">The prepaid platform already in use</td>
+            <td data-label="What it gives">
+              A managed runtime that is already deployed and already understood.
+            </td>
+            <td data-label="What it costs">
+              Credit that runs out on its own schedule.
+            </td>
+            <td data-label="Work">
+              None until the credit ends, then a migration with a deadline.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        My reading: put the monitor on a $12 to $20 a year 1GB box first. It is
+        the job that tolerates a provider dying, because a dead monitor costs a
+        checker and no data, and it is the job that proves whether the provider
+        is any good before anything important lives there. Keep the uptime check
+        in the project's own repo pointed at whatever host the monitor runs on,
+        so the monitor is itself monitored from somewhere else.
+      </p>
+      <p>
+        Move the demo backend only with an offsite dump and the rebuild runbook
+        that already exists in its repo, and buy the term a year at a time so
+        the worst case is one year of prepaid hosting. The Oracle free machine
+        is a much bigger box for no money, and it is still the right answer for
+        the backend if the signup is acceptable, because 24GB of memory absorbs
+        a demo that grows.
+      </p>
+      <p>
+        Either way the test is the same: can the box be rebuilt from the repo in
+        an hour, with the data restored from somewhere the provider cannot
+        reach? If yes, the cheap end is a good deal. If no, it is a bet.
+      </p>
+      <h2 id="unverified">
+        What this note could not check<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>No server was bought, no provider was contacted, no test ran.</li>
+        <li>
+          The LowEnd Score stars printed on LowEndBox's curated lists have no
+          published method. Treat them as editorial, not measured.
+        </li>
+        <li>
+          The 4.4% deadpool rate is LowEndBox's own 2023 study of its own
+          offers, as reported in its 2026 retrospective.
+        </li>
+        <li>
+          Prices and stock come from lists updated in November 2026 and one
+          March 2026 post. Coupons expire and offers sell out.
+        </li>
+        <li>
+          Whether an Indonesian card or PayPal account is accepted by any
+          particular provider was not tested. Each offer lists its own payment
+          methods.
+        </li>
+        <li>
+          Latency from Jakarta to the US and Europe is an estimate in this note,
+          not a measurement.
+        </li>
+        <li>
+          Oracle's region capacity and signup requirements from Indonesia were
+          not checked.
+        </li>
+      </ul>
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ol>
+        <li>
+          <a href="https://lowendbox.com/about/">LowEndBox: About</a> and
+          <a href="https://lowendbox.com/submit-an-offer/">Submit an offer</a>:
+          founding year, owner, the family's own figures, the free-submission
+          rule, price ceilings, one offer per 30 days, refused offer types.
+        </li>
+        <li>
+          <a
+            href="https://lowendtalk.com/discussion/153228/lowendtalk-selling-rules-updated-august-2026"
+            >LowEndTalk Selling Rules, updated August 2026</a
+          >: the $100 per 6 months Patron Provider tag, one offer per 14 days,
+          the $10 VPS ceiling, billing-term limits by provider age, required
+          specs and pricing disclosure.
+        </li>
+        <li>
+          <a href="https://lowendbox.com/blog/1-vps-1-usd-vps-per-month/"
+            >LowEndBox: $1 VPS</a
+          >
+          and
+          <a
+            href="https://lowendbox.com/blog/2-usd-vps-cheap-vps-under-2-month/"
+            >$2 VPS</a
+          >, both updated November 2026: the prices in the table.
+        </li>
+        <li>
+          <a
+            href="https://lowendbox.com/blog/awesome-deals-in-the-netherlands-from-skrime-e0-99-month-gets-you-a-1gb-vps/"
+            >LowEndBox: Skrime €0.99/month</a
+          >, March 2026: IPv6-only and IPv4 pricing.
+        </li>
+        <li>
+          <a href="https://lowendtalk.com/categories/offers"
+            >LowEndTalk Offers</a
+          >
+          and
+          <a href="https://lowendtalk.com/categories/requests">Requests</a>:
+          current thread titles, NAT and giveaway offers.
+        </li>
+        <li>
+          <a
+            href="https://lowendbox.com/blog/deep-lore-on-the-leb-provider-graveyard-lessons-from-every-major-deadpool-of-the-last-few-years/"
+            >LowEndBox: the provider graveyard</a
+          >, March 2026: DediPath, NexusBytes, MyW, DataIdeas, the 4.4% figure,
+          the dispute windows and the backup rule.
+        </li>
+        <li>
+          <a
+            href="https://www.datacenterdynamics.com/en/news/us-hosting-firm-dedipath-abruptly-ceases-operations-with-less-than-24-hours-notice-to-customers/"
+            >Data Center Dynamics: DediPath ceases operations</a
+          >, September 2023.
+        </li>
+        <li>
+          <a
+            href="https://lowendbox.com/blog/before-you-click-buy-on-that-hosting-deal-read-this-checklist-and-avoid-the-1-mistake-people-make/"
+            >LowEndBox: the pre-purchase checklist</a
+          >
+          and
+          <a
+            href="https://lowendbox.com/blog/when-consider-a-provider-be-alert-to-these-six-red-flags-on-their-web-site/"
+            >six red flags</a
+          >: terms, looking glass, recurring price, blocked ports, testimonials,
+          geographies.
+        </li>
+        <li>
+          <a
+            href="https://lowendbox.com/blog/lowendlore-a-community-glossary-for-the-confused/"
+            >LowEndLore glossary</a
+          >: the $7 ceiling, deadpool, summerhost, double your bandwidth, YABS.
+        </li>
+        <li>
+          <a
+            href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"
+            >Oracle: Always Free Resources</a
+          >
+          and
+          <a href="https://www.oracle.com/cloud/free/faq/">the Free Tier FAQ</a
+          >: the 4 OCPU and 24GB Arm allowance, 200GB of block storage, no SLA,
+          one account per person.
+        </li>
+        <li>
+          <a href="https://www.hetzner.com/cloud/">Hetzner Cloud</a>: the €5.99
+          per month cost-optimized starting price, excluding VAT.
+        </li>
+        <li>
+          <a
+            href="https://databoks.katadata.co.id/en/market/statistics/32ec67c22c32882/rupiah-exchange-rate-strengthens-to-idr-184045-per-us-dollar-friday-18-december-2026"
+            >Katadata: rupiah reference rate, 18 December 2026</a
+          >: Rp18,404.5 per dollar.
+        </li>
+      </ol>
+      <footer>
+        <a href="../">Kaji</a> · Public information only. No account information
+        or private recommendations are included. Offers, prices and providers
+        change without notice.
+      </footer>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
