@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Everything becomes a tree: what already exists | Kaji</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
+      }
+      main {
+        padding-bottom: 24px;
+      }
+      h1 {
+        font:
+          clamp(2rem, 6vw, 3rem)/1.1 Georgia,
+          serif;
+        margin: 0.45em 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 0 0 12px;
+        line-height: 1.35;
+      }
+      h3 {
+        font-size: 1rem;
+        margin: 14px 0 4px;
+      }
+      a {
+        color: #176b60;
+      }
+      p {
+        margin: 0.55em 0 0.9em;
+      }
+      button,
+      textarea,
+      input {
+        font: inherit;
+      }
+      button {
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .permalink {
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
+      }
+      .tag {
+        font-size: 0.85rem;
+        color: #5a5347;
+        margin: 0 0 6px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #d8d4cb;
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 16px 0;
+      }
+      .card.info {
+        background: #fbfaf5;
+      }
+      .options {
+        border: 0;
+        padding: 0;
+        margin: 10px 0 0;
+      }
+      .options legend {
+        font-weight: 650;
+        padding: 0;
+        margin-bottom: 6px;
+      }
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 8px 0;
+      }
+      .choice input {
+        margin-top: 5px;
+      }
+      .option-desc {
+        display: block;
+        color: #4a4640;
+        font-size: 0.94rem;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 62px;
+        border: 1px solid #cfcabf;
+        border-radius: 7px;
+        padding: 9px;
+        background: #fbfaf5;
+      }
+      .note-label {
+        display: block;
+        font-size: 0.9rem;
+        color: #5a5347;
+        margin: 10px 0 4px;
+      }
+      .note {
+        background: #f3efe2;
+        border-left: 4px solid #9a541a;
+        padding: 10px 14px;
+        border-radius: 0 7px 7px 0;
+      }
+      .sources {
+        margin-top: 10px;
+        font-size: 0.92rem;
+      }
+      .sources a {
+        margin-right: 12px;
+      }
+      .review-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #review-text {
+        min-height: 120px;
+        margin-top: 8px;
+      }
+      #copy-status {
+        color: #5a5347;
+        font-size: 0.9rem;
+      }
+      summary {
+        cursor: pointer;
+        padding: 8px 0;
+        font-weight: 650;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
+      }
+      @media (max-width: 400px) {
+        body {
+          padding: 14px;
+        }
+        .card {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Breadcrumb"><a href="../">Kaji</a> / Research</nav>
+    <main>
+      <p class="tag">Reading note · Language design · 19 Dec 2026</p>
+      <h1>Everything becomes a tree: what already exists</h1>
+      <p>
+        The idea is a language where everything becomes an abstract syntax tree,
+        human languages included, so that a small model can act on the tree
+        instead of a large model guessing at the sentence. Before picking a
+        shape, this is what already exists on both halves, read from the primary
+        sources on 19 December 2026. Nothing here was built or measured.
+      </p>
+
+      <section class="card">
+        <h2 id="short-version">
+          Short version<button
+            type="button"
+            class="permalink"
+            data-section="short-version"
+            aria-label="Copy link to Short version"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          The code half is the easy half, and Unison shows why: give the
+          language one grammar and the syntax tree is canonical, so you can hash
+          it and make the hash the identity of the definition. The
+          human-language half already has trees and graphs at scale, but not one
+          tree per sentence: a sentence has several parses, and which one is
+          right depends on things outside the sentence. That is the wall.
+          Everything else on this page is a way around it, and the way around it
+          that actually closed the gap is a controlled subset with an
+          unambiguous grammar, not a parser for all of English.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="universal-dependencies">
+          Universal Dependencies: trees for nearly 200 languages<button
+            type="button"
+            class="permalink"
+            data-section="universal-dependencies"
+            aria-label="Copy link to Universal Dependencies: trees for nearly 200 languages"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          UD is a project of cross-linguistically consistent treebanks:
+          collections of sentences annotated for morphology and syntax, built on
+          a universal inventory of categories and relations, with
+          language-specific extensions where a language needs them. After more
+          than a decade it covers nearly 200 human languages, and it describes
+          itself as the largest body of consistently annotated morphosyntactic
+          data for that range of languages, with the annotation quality varying
+          between treebanks.
+        </p>
+        <p>
+          What it gives an AST-everything design: a real, published node
+          inventory for syntax in many languages, with the same relation names
+          doing the same work across them. What it does not give: one tree per
+          sentence. A treebank records the analysis its annotators chose, and
+          the guidelines exist because the choice is not automatic.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="amr">
+          AMR: the meaning, as a graph<button
+            type="button"
+            class="permalink"
+            data-section="amr"
+            aria-label="Copy link to AMR: the meaning, as a graph"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Abstract Meaning Representation pairs English sentences with readable
+          semantic graphs, and the AMR Bank has been released repeatedly, AMR
+          2.0 at 39,260 sentences and AMR 3.0 after it. It is the natural
+          companion to a syntax tree: the tree says how the sentence is built,
+          the graph says what it means, and the graph is where two sentences
+          that mean the same thing can meet.
+        </p>
+        <p>
+          The cost is the same as UD's: the graph is an annotation, produced by
+          people and by parsers trained on those people, and the mapping from a
+          sentence to its graph is not a function that a grammar decides.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="ace">
+          Attempto Controlled English: the subset that is unambiguous<button
+            type="button"
+            class="permalink"
+            data-section="ace"
+            aria-label="Copy link to Attempto Controlled English: the subset that is unambiguous"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          ACE is the most directly useful precedent for the idea. It is a rich
+          subset of standard English designed to serve as a knowledge
+          representation language, with a small set of construction and
+          interpretation rules that say how ACE differs from full English.
+          Because the subset is defined, a text in it parses into logic without
+          the ambiguity full English carries, and the project ships tools,
+          including an editor that helps a person write correct ACE without
+          learning the rules first.
+        </p>
+        <p>
+          That is the shape that works: not "parse English", but "define a
+          language that looks like English and has one reading", then grow it.
+          The price is the same as any controlled language's: the person writing
+          has to stay inside the subset, and everything outside it is refused
+          rather than guessed at.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="unison">
+          Unison: what content addressing actually buys<button
+            type="button"
+            class="permalink"
+            data-section="unison"
+            aria-label="Copy link to Unison: what content addressing actually buys"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Unison's big idea is one sentence: each definition is identified by a
+          hash of its syntax tree. Code is content-addressed. Names are
+          separately stored metadata that do not affect the hash, dependencies
+          are replaced by their hashes, and the hash therefore pins down the
+          exact implementation and everything it uses. Names can be repointed;
+          the contents of an address never change.
+        </p>
+        <p>
+          If the question is whether to follow Unison's steps, the honest answer
+          is that they are steps for the code half, and they are worth taking
+          there for reasons that have nothing to do with human language:
+          identity without names, dependencies that cannot drift, and a codebase
+          that can be stored and compared as data. They do not transfer to the
+          sentence half, because a hash needs a canonical tree to hash, and a
+          sentence does not have one.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="the-wall">
+          The wall: code trees are canonical, sentence parses are not<button
+            type="button"
+            class="permalink"
+            data-section="the-wall"
+            aria-label="Copy link to The wall: code trees are canonical, sentence parses are not"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          A programming language's grammar is designed so that a program has one
+          syntax tree. That is what makes Unison's hash meaningful, and it is a
+          design choice, not a fact about text. A sentence in a human language
+          has several analyses, and the choice between them depends on context
+          the sentence does not carry: what was said before, what the world is
+          like, what the speaker is doing. That is why work in this area reaches
+          for BERT-style models: they avoid committing to one tree.
+        </p>
+        <p>
+          So an "AST everything" language has to choose one of two projects, and
+          they are different projects:
+        </p>
+        <ul>
+          <li>
+            <strong>A controlled language</strong>, where the human half is a
+            subset with one reading, so the tree is canonical and everything
+            else on this page applies. ACE is the working example.
+          </li>
+          <li>
+            <strong>A tree that tolerates readings</strong>, where the AST holds
+            alternatives with scores rather than one analysis, and the model's
+            job is to choose. UD and AMR are the raw material, and nothing in
+            them is canonical.
+          </li>
+        </ul>
+        <p>
+          The first is smaller and provable; the second is larger and never
+          settles. A design that says "everything becomes an AST" without saying
+          which of these it means will end up with the second while claiming the
+          first.
+        </p>
+      </section>
+
+      <section class="card info">
+        <h2 id="sources">
+          Sources<button
+            type="button"
+            class="permalink"
+            data-section="sources"
+            aria-label="Copy link to Sources"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          All read on 19 December 2026. Nothing was parsed, trained or measured
+          for this note, so every claim is the source's own statement about
+          itself.
+        </p>
+        <ul>
+          <li>
+            <a href="https://universaldependencies.org/introduction.html"
+              >Universal Dependencies: short introduction</a
+            >: the treebanks, the nearly 200 languages, the universal inventory
+            with language-specific extensions.
+          </li>
+          <li>
+            <a href="https://amr.isi.edu/">Abstract Meaning Representation</a>:
+            the AMR Bank, AMR 2.0 at 39,260 sentences, AMR 3.0.
+          </li>
+          <li>
+            <a href="https://attempto.ifi.uzh.ch/site/">Attempto Project</a>:
+            ACE as a rich subset of English used as a knowledge representation
+            language, its construction and interpretation rules, and the editor.
+          </li>
+          <li>
+            <a href="https://unison-lang.org/docs/the-big-idea/"
+              >Unison: the big idea</a
+            >: definitions identified by the hash of their syntax tree, names as
+            separate metadata, dependencies pinned by hash.
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      "use strict";
+      for (const card of cards) {
+        const note = card.querySelector("[data-note]");
+        const state = saved[card.dataset.card] || {};
+        for (const input of card.querySelectorAll("input")) {
+          if (input.type === "checkbox")
+            input.checked = !!state[input.value] && state.checked === true;
+          else if (input.value === state.choice) input.checked = true;
+        }
+        if (note && typeof state.note === "string") note.value = state.note;
+      }
+      function refresh() {
+        const data = {};
+        const lines = ["Kaji review: which repos get cetakan's checks"];
+        // Nothing is written into the review until he acts: an empty box says nothing, where a
+        // list of "skip" lines would look like a decision he had already made.
+        const skipped = [];
+        let acted = false;
+        for (const card of cards) {
+          const note = card.querySelector("[data-note]");
+          const box = card.querySelector('input[type="checkbox"]');
+          const radio = card.querySelector('input[type="radio"]:checked');
+          const comment = note ? note.value.trim() : "";
+          if (box) {
+            data[card.dataset.card] = {
+              checked: box.checked,
+              note: note.value,
+            };
+            if (box.checked) {
+              acted = true;
+              lines.push(`${card.dataset.title}: do it`);
+            } else skipped.push(card.dataset.title);
+          } else if (radio) {
+            acted = true;
+            data[card.dataset.card] = { choice: radio.value, note: note.value };
+            lines.push(
+              `${card.dataset.title}: ${radio.value}. ${radio.dataset.label}`,
+            );
+          }
+          if (comment) lines.push(`${card.dataset.title} note: ${comment}`);
+        }
+        if (skipped.length && skipped.length < 8)
+          lines.push(`Not now: ${skipped.join(", ")}`);
+        output.value = acted || lines.length > 1 ? lines.join("\n") : "";
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {}
+      }
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      document.addEventListener("click", async (e) => {
+        const button = e.target.closest(".permalink");
+        if (!button) return;
+        const url = new URL(location.href);
+        url.hash = button.dataset.section;
+        history.replaceState(null, "", url);
+        const copied = await copy(url.href);
+        button.textContent = copied ? "Copied" : "#";
+        if (copied)
+          setTimeout(() => {
+            button.textContent = "#";
+          }, 1400);
+      });
+    </script>
+  </body>
+</html>
