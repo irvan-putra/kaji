@@ -12,7 +12,7 @@ A ring of latch needles turns yarn into a tube, one round per turn of a crank. T
 
 - White plastic machine with a blue needle ring and a purple row counter, on a table surrounded by crocheted toys.
 - Striped tube in cream, grey, mustard, orange and rust; colour changed between stripes.
-- A crocheted bunny dropped into the ring rides around while she cranks (the gag a commenter mentions).
+- A crocheted bunny stands inside the ring in several frames and is in a different position in each, so it rides around with the machine; a commenter's favourite moment is a phone spinning in there, which I did not catch in the sampled frames.
 - Finish: tube off the needles, top gathered and closed, brown faux fur pompom, small metal "Hoop & Home" tag sewn on.
 - The video carries a Shop card and "Earns commission".
 - The auto-captions are short, garbled fragments ("instead of clinging", "roll it here", "okay, retro"); the video demonstrates rather than explains.
