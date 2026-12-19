@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Books, records, film, cartridges: making and playing them</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+      li {
+        max-width: 950px;
+        margin: 10px 0;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      .callout {
+        max-width: 950px;
+        margin: 26px 0;
+        padding: 20px 24px;
+        background: #dfece6;
+        border-radius: 14px;
+      }
+      .callout p {
+        margin: 0;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 14px 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      figure {
+        margin: 34px 0 0;
+      }
+      figcaption {
+        max-width: 950px;
+        margin-top: 14px;
+        font-size: 14px;
+        color: #5d675f;
+      }
+      .ladder {
+        max-width: 950px;
+        padding: 24px 26px;
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 14px;
+      }
+      .ladder .row {
+        display: grid;
+        grid-template-columns: 240px 1fr 110px;
+        gap: 12px;
+        align-items: center;
+        margin: 9px 0;
+        font-size: 14px;
+      }
+      .ladder .track {
+        position: relative;
+        height: 18px;
+        border-left: 1px solid #d9dfda;
+      }
+      .ladder .bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 18px;
+        border-radius: 4px;
+      }
+      .ladder .dot {
+        position: absolute;
+        top: 5px;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .ladder .val {
+        text-align: right;
+        color: #4a554d;
+        white-space: nowrap;
+      }
+      .ladder .scale {
+        grid-column: 2 / 3;
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #5d675f;
+        border-top: 1px solid #d9dfda;
+        padding-top: 4px;
+      }
+      .b-book {
+        background: #156c60;
+      }
+      .b-record {
+        background: #b4482f;
+      }
+      .b-film {
+        background: #3c6e9a;
+      }
+      .b-cart {
+        background: #6b4c8a;
+      }
+      .viewers {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        max-width: 950px;
+      }
+      .vcard {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 14px;
+        padding: 16px 18px;
+      }
+      .vcard h3 {
+        margin: 0 0 8px;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .vcard p {
+        margin: 0 0 8px;
+        font-size: 14px;
+      }
+      .vcard .need {
+        font-weight: 600;
+      }
+      .vcard .cost {
+        color: #4a554d;
+      }
+      @media (max-width: 700px) {
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          display: none;
+        }
+        td {
+          border: 0;
+          padding: 4px 14px;
+        }
+        td::before {
+          content: attr(data-label) ": ";
+          font-weight: 600;
+          color: #55605a;
+        }
+        tr {
+          border-bottom: 1px solid #d9dfda;
+          padding: 10px 0;
+        }
+        .ladder .row {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .ladder .val {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 19 Dec 2026</nav>
+      <h1>Books, records, film, cartridges: making and playing them</h1>
+      <p>
+        Irvan asked on 19 December 2026 how hard it is to create physical media
+        and to view it, with real examples of people doing it, for four things:
+        books, vinyl records, analogue film and game cartridges. Both halves are
+        below, because they are not the same problem. For each one: the tools
+        and skills it asks for, what it costs, the smallest order anyone will
+        sell you, and what the person at the other end needs to play it. Prices
+        are the sellers' own, read on 19 December 2026 unless the text says
+        otherwise, in the currency they publish. Nothing was bought, and no
+        quote was requested.
+      </p>
+      <div class="callout">
+        <p>
+          <b
+            >A book is the only one of the four you can make a single copy of
+            for about $7 and hand to someone who needs no equipment at all.</b
+          >
+          A record starts at 100 copies and about $1,000, or one at a time from
+          someone with a cutting lathe. Film starts at one cartridge, but the
+          picture is finished before you see it, and showing it without a lab
+          means a projector plus print stock bought 4,000 feet at a time. A
+          cartridge is the cheapest object per unit and the most expensive to
+          start: about $12 a board at 25 boards, and $10,000 to $20,000 for a
+          mould if the shell has to be yours.
+        </p>
+      </div>
+
+      <h2 id="side-by-side">
+        The four, side by side<button
+          class="permalink"
+          type="button"
+          data-section="side-by-side"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Medium</th>
+            <th>Smallest order</th>
+            <th>What that costs</th>
+            <th>To play it</th>
+            <th>Doing it now</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Medium">Book</td>
+            <td data-label="Smallest order">
+              1 copy, print on demand; 50 at a riso shop; 100 at an offset
+              printer
+            </td>
+            <td data-label="What that costs">
+              $6.99 for a 200-page paperback; a $150 minimum order at a riso
+              shop; under $1 a copy at 1,000 offset
+            </td>
+            <td data-label="To play it">eyes and light</td>
+            <td data-label="Doing it now">
+              Craig Mod; Secret Riso Club; Diskette Press
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Medium">Record</td>
+            <td data-label="Smallest order">
+              20 from a lathe cutter; 100 from a plant, 200 at Third Man, 500 at
+              Furnace
+            </td>
+            <td data-label="What that costs">
+              $495 for an A/B lacquer set, then $999 to $1,535 for 100 records,
+              jackets not always included
+            </td>
+            <td data-label="To play it">
+              a turntable, a phono stage and a stylus in good shape
+            </td>
+            <td data-label="Doing it now">
+              Gotta Groove; Third Man; Peter King (stopped); Johnny Electric
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Medium">Analogue film</td>
+            <td data-label="Smallest order">
+              1 Super 8 cartridge; a 16mm print order starts at 4,000 ft
+            </td>
+            <td data-label="What that costs">
+              $65.99 for 100 ft of 16mm stock, plus $115 to process and scan it;
+              £124 for one Super 8 cartridge shot, processed and scanned
+            </td>
+            <td data-label="To play it">
+              a projector for reversal film, or a scan; negative film cannot be
+              projected at all
+            </td>
+            <td data-label="Doing it now">
+              Straight 8; Cinelab; On8mil; Pro8mm
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Medium">Game cartridge</td>
+            <td data-label="Smallest order">
+              25 boards; a shell of your own needs a mould
+            </td>
+            <td data-label="What that costs">
+              $310.50 to $698.70 for 25 boards, $3.50 a shell, $1 a label
+            </td>
+            <td data-label="To play it">
+              a Game Boy, a $239.99 FPGA handheld, or a $49.99 dumper
+            </td>
+            <td data-label="Doing it now">
+              insideGadgets; Incube8 Games; Analogue; Epilogue
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="smallest-order">
+        The smallest order each one will sell you<button
+          class="permalink"
+          type="button"
+          data-section="smallest-order"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The gap between the smallest thing you can buy and the smallest thing a
+        plant will run is where most of the difficulty sits. Each row is the
+        number in that medium's own unit: copies, records, cartridges or feet of
+        film.
+      </p>
+      <figure>
+        <div class="ladder">
+          <div class="row">
+            <span>Book, print on demand</span>
+            <span class="track"><span class="dot b-book"></span></span>
+            <span class="val">1 copy</span>
+          </div>
+          <div class="row">
+            <span>Book, riso edition</span>
+            <span class="track"
+              ><span class="bar b-book" style="width: 42.5%"></span
+            ></span>
+            <span class="val">50 copies</span>
+          </div>
+          <div class="row">
+            <span>Book, offset</span>
+            <span class="track"
+              ><span class="bar b-book" style="width: 50%"></span
+            ></span>
+            <span class="val">100 copies</span>
+          </div>
+          <div class="row">
+            <span>Record, lathe cut</span>
+            <span class="track"
+              ><span class="bar b-record" style="width: 32.5%"></span
+            ></span>
+            <span class="val">20 records</span>
+          </div>
+          <div class="row">
+            <span>Record, pressed</span>
+            <span class="track"
+              ><span class="bar b-record" style="width: 50%"></span
+            ></span>
+            <span class="val">100 records</span>
+          </div>
+          <div class="row">
+            <span>Record, Third Man</span>
+            <span class="track"
+              ><span class="bar b-record" style="width: 57.5%"></span
+            ></span>
+            <span class="val">200 records</span>
+          </div>
+          <div class="row">
+            <span>Film, one cartridge</span>
+            <span class="track"><span class="dot b-film"></span></span>
+            <span class="val">1 cartridge</span>
+          </div>
+          <div class="row">
+            <span>Film, 16mm prints</span>
+            <span class="track"
+              ><span class="bar b-film" style="width: 90%"></span
+            ></span>
+            <span class="val">4,000 ft</span>
+          </div>
+          <div class="row">
+            <span>Cartridge, boards</span>
+            <span class="track"
+              ><span class="bar b-cart" style="width: 34.9%"></span
+            ></span>
+            <span class="val">25 boards</span>
+          </div>
+          <div class="row">
+            <span></span>
+            <span class="scale"
+              ><span>1</span><span>10</span><span>100</span><span>1,000</span
+              ><span>10,000</span></span
+            >
+            <span></span>
+          </div>
+        </div>
+        <figcaption>
+          The axis runs from 1 to 10,000 on a log scale, so equal steps are ten
+          times as many, and a single copy is the dot at the left rather than a
+          bar. The 4,000 ft row is the print stock minimum, not a count of
+          prints: at 400 ft for eleven minutes of 16mm, it is about eleven
+          prints of an eleven-minute film.
+        </figcaption>
+      </figure>
+
+      <h2 id="books">
+        Books: one copy is $7, and the printing is not the hard part<button
+          class="permalink"
+          type="button"
+          data-section="books"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>What it takes.</b> A text, a page design, a cover, and a decision
+        about how the book is held together. None of it is exotic: LaTeX if the
+        book is mostly words, Affinity Publisher or InDesign if it is pictures
+        and captions, and a print-on-demand shop that takes the PDF and posts
+        you one copy. What is hard is the edit. A 200-page book is a design job
+        before it is a printing job, and the proof is where you find out that
+        the running heads collide with the chapter numbers.
+      </p>
+      <p>
+        <b>Print on demand.</b> Lulu's calculator puts a 200-page 6×9
+        black-and-white paperback at $6.99 a copy, a case-wrapped hardcover of
+        the same extent at $15.68 and the same paperback with colour inside at
+        $10.83. There is no minimum. Retail distribution adds a one-time $4.99
+        review fee and a proof copy you buy and approve yourself. The calculator
+        needs a browser, so those three figures were read from it on 7 December
+        2026 rather than today.
+      </p>
+      <p>
+        <b>Offset.</b> A hundred copies is the smallest run most offset printers
+        will take, and the per-copy price falls fast as the run grows.
+        QinPrinting's card, dated April 2026, prices softcovers from $0.89 to
+        $17.00 a book across 200 to 3,000 copies, delivered duty paid, and says
+        the best value starts at 500.
+      </p>
+      <p>
+        <b>Riso.</b> A risograph prints one ink colour per pass through a
+        stencil duplicator, so a two-colour zine goes through the machine twice
+        and the registration between passes is the craft. Secret Riso Club takes
+        a 50-copy minimum edition and a $150 minimum order.
+      </p>
+      <p>
+        <b>The clearest account of the money</b> is Craig Mod's, on making Koya
+        Bound with Dan Rubin. They took a walk on the Kumano Kodo, built the
+        book, and went to Blurb for print on demand: they were quoted $70 to $80
+        a unit at a minimum of 200 copies, for a book that could sell at about
+        $100. At 200 copies, they went to offset in Japan instead, printed
+        1,000, and the unit cost came to about $30. They sold about $60,000
+        worth at $100 a copy and split roughly $35,000 each, which he works out
+        at about $20 an hour once the hours are counted. The printing was never
+        the problem. The five months of editing, spec'ing paper and running a
+        Kickstarter were.
+      </p>
+      <p>
+        <b>The other end.</b> Nothing. A book needs light and eyes, and it still
+        works when the power is out. That is the whole reason the other three
+        are harder.
+      </p>
+      <ul>
+        <li>
+          <b>Craig Mod</b>, on the production and economics of Koya Bound:
+          <a href="https://craigmod.com/onmargins/006/"
+            >craigmod.com/onmargins/006</a
+          >.
+        </li>
+        <li>
+          <b>Secret Riso Club</b>, a riso shop in New York with a published
+          minimum:
+          <a href="https://secretrisoclub.com/get-a-quote"
+            >secretrisoclub.com/get-a-quote</a
+          >.
+        </li>
+        <li>
+          <b>Diskette Press</b>, a small press that prints zines on demand:
+          <a href="https://diskettepress.com/pages/hire-us"
+            >diskettepress.com/pages/hire-us</a
+          >.
+        </li>
+      </ul>
+
+      <h2 id="records">
+        Records: $495 before the first record, then a run of 100<button
+          class="permalink"
+          type="button"
+          data-section="records"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Pressing.</b> The audio is mastered for the format first: the cutting
+        engineer sets groove spacing and depth, and decides how loud a side can
+        be, because a long loud side cuts shallower grooves and plays back
+        worse. Two lacquers are cut, one per side; each is silvered and plated
+        into a stamper; test pressings come back for approval; then the run.
+        Independent Mastering in Nashville publishes $247.50 a side, $495 for an
+        A/B set, and $450 an hour for lacquer mastering and test cuts. Third Man
+        Pressing's FAQ explains why plating has two flavours: with two-step
+        plating the mother degrades after about ten sets of stampers, while
+        three-step plating can press up to 100,000 records before the lacquers
+        are recut. All of that is paid once, which is why 100 records cost $13
+        to $21 each and 500 cost $5 to $6.
+      </p>
+      <p>
+        <b>Lathe cutting</b> is the other route: one disc at a time, in real
+        time, with no plating and no press. A 7-inch at 33⅓ holds six minutes a
+        side and at 45 rpm four and a half. Johnny Electric in New Zealand
+        embosses mono onto polycarbonate with a handmade tungsten stylus, and
+        says plainly that the groove geometry differs from a pressed record and
+        that it may need care to play back. Peter King, who had cut records in
+        New Zealand since the 1980s with a minimum run of 20 and a 12-inch at
+        NZ$16, has stopped, because of his eyesight.
+      </p>
+      <p>
+        <b>The minimum and the money.</b> Most plants start at 100 records;
+        Third Man's minimum is 200, United Record Pressing's 300 per colour,
+        Furnace's 500. At the plants that publish prices, 100 records cost $999
+        to $1,535 and 500 cost about $2,060 to $2,995, but the quote has to be
+        read line by line: Disc Makers' $999 is in Euro jackets while Gotta
+        Groove's $1,535 is records only, and adding standard jackets there takes
+        100 records to $2,085, or $20.85 a record, against $5.31 each at 500.
+        Lead times run one to four months; United says about eight weeks to test
+        pressings and about eight more after approval. On-demand pressing
+        services will make one record at a time as orders arrive, at a higher
+        unit cost and with no stock to hold.
+      </p>
+      <p>
+        <b>The other end.</b> A turntable, a phono stage, and a stylus in decent
+        condition. The phono stage is not optional: the record was cut with the
+        RIAA curve and playback has to undo it. This is also the only one of the
+        four objects that wears out from being used. Every play drags a diamond
+        through the groove, and a worn or badly aligned stylus damages the
+        record it plays. That is a running cost a book does not have.
+      </p>
+      <ul>
+        <li>
+          <b>Gotta Groove Records</b>, Cleveland, 100 minimum, price card
+          published:
+          <a href="https://www.gottagrooverecords.com/"
+            >gottagrooverecords.com</a
+          >.
+        </li>
+        <li>
+          <b>Third Man Pressing</b>, Detroit, 200 minimum and in-house lacquer
+          and plating:
+          <a href="https://www.thirdmanpressing.com/faq"
+            >thirdmanpressing.com/faq</a
+          >.
+        </li>
+        <li>
+          <b>Johnny Electric</b>, New Zealand lathe cuts, one at a time:
+          <a href="http://johnnyelectric.co.nz/lathecuts/"
+            >johnnyelectric.co.nz/lathecuts</a
+          >.
+        </li>
+        <li>
+          <b>Peter King Lathe Cut Records</b>, the one-man shop that cut for New
+          Zealand's underground for forty years and has closed:
+          <a href="http://peterkinglathecutrecords.co.nz/info.htm"
+            >peterkinglathecutrecords.co.nz/info.htm</a
+          >.
+        </li>
+        <li>
+          <b>Independent Mastering</b>, Nashville, for the lacquer rates:
+          <a href="https://independentmastering.com/pricing.html"
+            >independentmastering.com/pricing.html</a
+          >.
+        </li>
+      </ul>
+
+      <h2 id="film">
+        Analogue film: one cartridge, then a lab, then a way to show it<button
+          class="permalink"
+          type="button"
+          data-section="film"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>What it takes.</b> A camera, stock, a lab, and something to show it
+        on. Kodak is effectively the supplier: its motion picture price catalog,
+        effective 28 August 2026, still lists 16mm camera films and the Super 8
+        cartridge, and Straight 8's rules say there are six types of Super 8
+        stock still manufactured.
+      </p>
+      <p>
+        <b>Length is fixed by the cartridge.</b> A 100 ft roll of 16mm runs 2
+        minutes 46 seconds at 24 fps; 400 ft runs 11 minutes 6 seconds in Super
+        16. One Super 8 cartridge runs about 3 minutes 10 seconds at 18 fps,
+        which is why Straight 8, the annual competition where the whole film is
+        shot in order, in camera, on one cartridge, with no editing at all, is
+        built around that number. It is also why the entry fee excludes the
+        film: you buy your own cartridge, shoot it, and post it to Cinelab in
+        London, still unprocessed.
+      </p>
+      <p>
+        <b>Money.</b> Vision3 250D in 16mm, 100 ft, is $65.99 at Adorama.
+        Cinelab charges $115 to process and scan 100 ft to 1080p, $120 to 2K and
+        $175 to 4K; 400 ft is $160, $180 and $260. Super 8 processing alone is
+        $25 a cartridge for colour negative or black-and-white reversal and $30
+        for Ektachrome, and Pro8mm charges $30 a roll with no scan. On8mil in
+        London sells a Super 8 cartridge shot, processed and scanned in HD for
+        £124 excluding VAT, and scans 8mm film from £31.80 with a 50 ft minimum.
+      </p>
+      <p>
+        <b>Waiting is part of the process.</b> Labs run each chemistry on a
+        schedule, not on demand: Cinelab runs colour negative Super 8 daily,
+        black-and-white weekly, Ektachrome every two to four weeks, and
+        black-and-white negative every six months, with a two to six month
+        turnaround on that last one.
+      </p>
+      <p>
+        <b>The other end is where film is genuinely harder.</b> Reversal film,
+        which is Ektachrome and Tri-X, can go straight into a projector.
+        Negative film cannot be projected at all; Pro8mm's processing page says
+        it plainly: "Negative film must be scanned as it can not be projected."
+        So the common path is a scan, and the finished object is a file with a
+        film original behind it.
+      </p>
+      <p>
+        Projection has its own minimum. Kodak still lists 16mm print film, but
+        in 2,000 ft rolls, and the catalog says 16mm intermediate and print
+        films are packed two rolls to a can with minimum orders of two rolls.
+        That is 4,000 ft, about eleven prints of an eleven-minute film, before
+        anyone has watched it once. The projector is a separate purchase on top.
+      </p>
+      <ul>
+        <li>
+          <b>Straight 8</b>, the one-cartridge competition, screened at the BFI
+          IMAX: <a href="https://www.straight8.net/">straight8.net</a>, and the
+          BFI's note on the 2026 edition:
+          <a
+            href="https://www.bfi.org.uk/news/entries-open-2026-straight-8-filmmaking-competition"
+            >bfi.org.uk</a
+          >.
+        </li>
+        <li>
+          <b>Cinelab</b>, Boston, 8mm, 16mm and 35mm processing and scanning:
+          <a href="https://www.cinelab.com/pricing2/">cinelab.com/pricing2</a>.
+        </li>
+        <li>
+          <b>On8mil</b>, London, frame-by-frame scanning on a Film Fabriek
+          Mueller HDS+: <a href="https://www.on8mil.com/">on8mil.com</a>.
+        </li>
+        <li>
+          <b>Pro8mm</b>, Burbank, processing and scanning in one building:
+          <a href="https://www.pro8mm.com/products/super-8-processing"
+            >pro8mm.com</a
+          >.
+        </li>
+      </ul>
+
+      <h2 id="cartridges">
+        Cartridges: $12 a board, and $10,000 for the plastic<button
+          class="permalink"
+          type="button"
+          data-section="cartridges"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>What it takes.</b> A game, a board, a shell, a label, and a console
+        to test on. The game half has never been cheaper: GB Studio is a free,
+        drag-and-drop Game Boy game maker that exports a ROM, and insideGadgets'
+        boards emulate the MBC5 mapper that GB Studio's output expects.
+      </p>
+      <p>
+        <b>The boards.</b> insideGadgets in Australia assembles flash carts to
+        order. Twenty-five pieces of a 32KB to 4MB board costs $310.50 to
+        $698.70, which is about $12 to $28 a board, and that is the PCB only: no
+        shell, no label. At 250 pieces the board falls to $10 for 32KB and $23
+        for 4MB, with shells at $3.50, labels at $1 and a five to six week
+        turnaround from payment. They say they have assembled more than 5,000
+        carts this way.
+      </p>
+      <p>
+        <b>The shell is the expensive part,</b> and it is the same problem NES
+        homebrew has had for a decade: an injection mould costs $10,000 to
+        $20,000, while the plastic per shell is cents. That figure is a 2019
+        nesdev forum number, kept because the order of magnitude has not
+        changed. Below a few thousand cartridges nobody makes their own shell;
+        they buy someone else's.
+      </p>
+      <p>
+        <b>Publishing.</b> If none of that is what you want to spend a month on,
+        Incube8 Games has published cartridge releases for 8-bit handhelds since
+        2021, about thirty games, turnkey, and sells them at retail: PachiPals
+        for Game Boy Color is $49.99.
+      </p>
+      <p>
+        <b>The other end.</b> A working Game Boy, or an Analogue Pocket at
+        $239.99, which plays 2,780+ Game Boy, Game Boy Color and Game Boy
+        Advance cartridges on FPGAs rather than an emulator, or a $49.99 GB
+        Operator that reads the cartridge over USB and plays it on a computer.
+        The cartridge has a battery in it for saves, and those die.
+      </p>
+      <ul>
+        <li>
+          <b>insideGadgets</b>, Australia, boards from 25 pieces:
+          <a
+            href="https://shop.insidegadgets.com/product/custom-gameboy-flash-cart/"
+            >shop.insidegadgets.com</a
+          >.
+        </li>
+        <li>
+          <b>Incube8 Games</b>, cartridge publisher since 2021:
+          <a href="https://incube8games.com/pages/about-us">incube8games.com</a
+          >.
+        </li>
+        <li>
+          <b>Epilogue</b>, the GB Operator that plays and flashes carts from a
+          PC:
+          <a href="https://www.epilogue.co/product/gb-operator"
+            >epilogue.co/product/gb-operator</a
+          >.
+        </li>
+        <li>
+          <b>Analogue Pocket</b>:
+          <a href="https://www.analogue.co/pocket">analogue.co/pocket</a>.
+        </li>
+      </ul>
+
+      <h2 id="viewers">
+        What the viewer needs<button
+          class="permalink"
+          type="button"
+          data-section="viewers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The making half ends with a box of objects. The viewing half starts with
+        whatever the person receiving one already owns, and it is a different
+        list for each medium.
+      </p>
+      <figure>
+        <div class="viewers">
+          <div class="vcard">
+            <h3>Book</h3>
+            <p class="need">Nothing but light.</p>
+            <p class="cost">
+              No device, no consumable, no power. The only failure is physical:
+              water, glue, and the spine.
+            </p>
+          </div>
+          <div class="vcard">
+            <h3>Record</h3>
+            <p class="need">Turntable, phono stage, stylus.</p>
+            <p class="cost">
+              A wear item in the playback path: a worn stylus damages the record
+              it plays, and every play is a diamond in the groove.
+            </p>
+          </div>
+          <div class="vcard">
+            <h3>Analogue film</h3>
+            <p class="need">A projector, or a scan.</p>
+            <p class="cost">
+              Reversal stock projects; negative cannot, so a scan is the usual
+              path. A 2K scan of 100 ft of 16mm is $120; 8mm scanning starts at
+              £31.80 for 50 ft.
+            </p>
+          </div>
+          <div class="vcard">
+            <h3>Cartridge</h3>
+            <p class="need">A console, or something that acts like one.</p>
+            <p class="cost">
+              $239.99 for an FPGA handheld that plays the original carts, or
+              $49.99 for a dumper that plays them on a computer.
+            </p>
+          </div>
+        </div>
+        <figcaption>
+          What is needed on the viewing side, with the price where there is one.
+          The book is the only one that needs nothing bought.
+        </figcaption>
+      </figure>
+
+      <h2 id="common">
+        What the four have in common<button
+          class="permalink"
+          type="button"
+          data-section="common"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>A fixed cost that does not scale.</b> Plates, lacquers and
+          stampers, a mould, a lab's chemistry. This is why the first copy is
+          always the expensive one and the hundredth is not, and why every one
+          of these trades pushes you toward a bigger run than you wanted.
+        </li>
+        <li>
+          <b>A person in the middle.</b> A cutter with a lathe, a lab that runs
+          Ektachrome every other week, a plant with a queue. Peter King stopped
+          cutting records because his eyesight went, and there was no second
+          supplier for that pair of hands.
+        </li>
+        <li>
+          <b>The object outlives the tooling.</b> A pressed record plays on a
+          turntable made forty years earlier. A cartridge plays on a console
+          from 1989 or on a modern FPGA copy of it. A book needs nothing at all.
+          Film is the exception: the projector is the fragile part, and the
+          negative is not viewable without one.
+        </li>
+        <li>
+          <b>What one person cannot do alone.</b> You can make one book alone,
+          and one lathe cut if you own a lathe. You cannot make one pressed
+          record, one 16mm print, or one moulded shell alone.
+        </li>
+      </ul>
+
+      <h2 id="limits">
+        What this leaves out<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>List prices, not quotes.</b> Nothing was bought or requested. No
+          shipping, tax, or Indonesian import duty is in any figure, and those
+          can be a large share of a small run.
+        </li>
+        <li>
+          <b>Currencies are as published</b>: US dollars unless marked, plus
+          pounds and New Zealand dollars. They are not converted.
+        </li>
+        <li>
+          <b>Kodak's catalog would not give up its price columns</b> as text, so
+          stock prices come from a retailer, and the catalog is cited only for
+          formats, run times and minimum order rules.
+        </li>
+        <li>
+          <b>The cartridge mould figure is from 2019</b>, a forum number rather
+          than a current quote, and tooling prices have probably moved.
+        </li>
+        <li>
+          <b>No Indonesian suppliers were surveyed.</b> Every lab and printer
+          here is American, British, German or Japanese, so a local run would
+          price differently.
+        </li>
+        <li>
+          <b>A lathe cut is not a pressed record.</b> Quieter, often mono, a
+          different groove geometry, and not every turntable tracks it well.
+          Cheaper and one-off, but a different object.
+        </li>
+        <li>
+          <b>Quality is not measured here.</b> Nothing on this page says what a
+          $0.89 book or a lathe cut sounds or feels like. Only what it costs and
+          what it needs.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.lulu.com/pricing">Lulu's pricing calculator</a>
+          and
+          <a href="https://aistackguides.com/blog/lulu-fees-2026"
+            >a December 2026 reading of it</a
+          >: $6.99, $15.68 and $10.83 per copy, the $4.99 distribution review
+          fee, and the 5% discount at 100 to 499 copies.
+        </li>
+        <li>
+          <a href="https://www.qinprinting.com/book-printing-cost/"
+            >QinPrinting's 2026 book printing guide</a
+          >: a 100-copy minimum, and $0.89 to $17.00 a softcover across 200 to
+          3,000 copies, DDP.
+        </li>
+        <li>
+          <a href="https://craigmod.com/onmargins/006/"
+            >Craig Mod on making Koya Bound</a
+          >: the $70 to $80 print-on-demand quote at a 200 minimum, the 1,000
+          copy offset run in Japan at about $30 a unit, and the $100 cover
+          price.
+        </li>
+        <li>
+          <a href="https://secretrisoclub.com/get-a-quote">Secret Riso Club</a>:
+          a 50-copy minimum edition and a $150 minimum order.
+        </li>
+        <li>
+          <a href="https://www.pophatch.com/blog/vinyl-pressing-cost"
+            >PopHatch's December 2026 pressing cost survey</a
+          >, which verified each plant's own page: the 100, 200, 300 and 500
+          minimums, the $999 to $1,535 prices for 100 records, and the one to
+          four month lead times.
+        </li>
+        <li>
+          <a href="https://www.thirdmanpressing.com/faq"
+            >Third Man Pressing's FAQ</a
+          >: the 200 minimum, and the two-step and three-step plating
+          explanation.
+        </li>
+        <li>
+          <a href="https://independentmastering.com/pricing.html"
+            >Independent Mastering's rate card</a
+          >: $247.50 a lacquer side, $495 an A/B set, $450 an hour for lacquer
+          mastering.
+        </li>
+        <li>
+          <a href="http://peterkinglathecutrecords.co.nz/info.htm"
+            >Peter King Lathe Cut Records</a
+          >: a 20-copy minimum, NZ$16 for a 12-inch, and the closure notice; and
+          <a href="http://johnnyelectric.co.nz/lathecuts/">Johnny Electric</a>:
+          one-at-a-time polycarbonate embossing and its side timings.
+        </li>
+        <li>
+          <a
+            href="https://www.kodak.com/content/pdfs/motion/Kodak-Motion-Picture-Products-Price-Catalog-US.pdf"
+            >Kodak's motion picture price catalog, effective 28 August 2026</a
+          >: the 16mm and Super 8 formats, the 2m46s and 11m06s run times, the
+          2,000 ft print film rolls and the two-roll minimum order.
+        </li>
+        <li>
+          <a
+            href="https://www.adorama.com/l/Photography/Film-and-Darkroom-Equipment/Film/Kodak~Motion-Picture-Film"
+            >Adorama</a
+          >: $65.99 for 100 ft of Vision3 250D in 16mm.
+        </li>
+        <li>
+          <a href="https://www.cinelab.com/pricing2/">Cinelab's price list</a>:
+          the 16mm process-and-scan prices, the Super 8 process-only prices, and
+          the chemistry schedules.
+        </li>
+        <li>
+          <a href="https://www.pro8mm.com/products/super-8-processing">Pro8mm</a
+          >: $30 a roll for processing without a scan, and the statement that
+          negative film cannot be projected.
+        </li>
+        <li>
+          <a href="https://www.on8mil.com/product/8mm-film-archive-scan/"
+            >On8mil's 8mm scan</a
+          >: from £31.80 with a 50 ft minimum; and its
+          <a
+            href="https://www.on8mil.com/product/kodak-vision-3-200t-super-8-incl-film-processing-hd-scan/"
+            >Super 8 all-inclusive package</a
+          >: £124 excluding VAT.
+        </li>
+        <li>
+          <a href="https://www.straight8.net/">Straight 8</a> and its
+          <a href="https://portal.straight8.net/docs/straight-8-2026-rules.pdf"
+            >2026 rules</a
+          >: one cartridge, in-camera, about 3m10s at 18 fps, and the six
+          manufactured Super 8 stocks.
+        </li>
+        <li>
+          <a
+            href="https://shop.insidegadgets.com/product/custom-gameboy-flash-cart/"
+            >insideGadgets' custom cart listing</a
+          >: 25-piece pricing, the 250-piece board prices, $3.50 shells, $1
+          labels and the five to six week turnaround.
+        </li>
+        <li>
+          <a href="https://incube8games.com/pages/about-us">Incube8 Games</a>:
+          turnkey cartridge publishing since 2021; and
+          <a href="https://www.epilogue.co/product/gb-operator"
+            >Epilogue's GB Operator</a
+          >: $49.99; and
+          <a href="https://store.analogue.co/products/analogue-pocket-white"
+            >Analogue Pocket</a
+          >: $239.99.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
