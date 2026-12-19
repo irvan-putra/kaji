@@ -10,7 +10,7 @@ The recording has no transcript. An hour after the stream ended, YouTube offered
 
 ## The session
 
-Codex Community Online Meetup, Saturday 19 December 2026, 16:00 to 17:30 WIB, online. Hosted by Naufaldi, the local Codex Ambassador, organised by Codex Community Events, supported by Zero One Group. One talk from 16:00 to 17:00, then a live Q&A to 17:30, in Bahasa Indonesia, free with registration approved rather than open. The talk is "Vibe Engineering: Designing harnesses, guardrails, and specs for Codex" by Doni Rubiagatra, Partner at Zero One Group. The recording is 102 minutes on the MOFON channel, published 19 December 2026, 76 views when the page was written.
+Codex Community Online Meetup, Saturday 19 December 2026, 16:00 to 17:30 WIB, online. Hosted by Naufaldi, the local Codex Ambassador, organised by Codex Community Events, supported by Zero One Group. One talk from 16:00 to 17:00, then a live Q&A to 17:30, in Bahasa Indonesia, free with registration approved rather than open. The talk is "Vibe Engineering: Designing harnesses, guardrails, and specs for Codex" by Doni Rubiagatra, Partner at Zero One Group. The recording is 102 minutes on the MOFON channel (<https://youtube.com/@mofon_fe>), published 19 December 2026, 76 views when the page was written.
 
 ## The three terms, without claiming the talk's argument
 
