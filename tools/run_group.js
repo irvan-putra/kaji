@@ -23,7 +23,12 @@ function stepsFor(config, name) {
   if (name === "all") return Object.values(config.groups).flat();
   const steps = config.groups[name];
   if (!steps) {
-    throw new Error("run_group: no group named " + name + ". Groups: all, " + Object.keys(config.groups).join(", "));
+    throw new Error(
+      "run_group: no group named " +
+        name +
+        ". Groups: all, " +
+        Object.keys(config.groups).join(", "),
+    );
   }
   return steps;
 }
@@ -36,7 +41,13 @@ function stepsFor(config, name) {
 function main(name, opts = {}) {
   const o = {
     config: JSON.parse(fs.readFileSync(CONFIG, "utf8")),
-    run: (step) => (spawnSync("npm", ["run", "--silent", step], { stdio: "inherit", cwd: ROOT }).status === 0 ? 0 : 1),
+    run: (step) =>
+      spawnSync("npm", ["run", "--silent", step], {
+        stdio: "inherit",
+        cwd: ROOT,
+      }).status === 0
+        ? 0
+        : 1,
     ...opts,
   };
   for (const step of stepsFor(o.config, name)) {
