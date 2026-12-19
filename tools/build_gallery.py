@@ -49,7 +49,7 @@ p.lead{color:var(--mu);margin:.3em 0 1em}a{color:var(--ac)}nav a{margin-right:14
 .card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .top{display:flex;gap:12px;align-items:center}.top img,.ph{width:64px;height:64px;border-radius:14px;flex:none}
 .ph{background:var(--ln);display:grid;place-items:center;font-weight:700;font-size:1.6rem;color:var(--mu)}
-.card h3{margin:0;font-size:1.05rem}.tag{font-size:.78rem;color:var(--mu)}.card p{margin:0;color:var(--mu);font-size:.92rem;overflow-wrap:anywhere}
+.card h3,.card h2{margin:0;font-size:1.05rem}.tag{font-size:.78rem;color:var(--mu)}.card p{margin:0;color:var(--mu);font-size:.92rem;overflow-wrap:anywhere}
 .btn{display:inline-block;padding:7px 12px;border-radius:8px;border:1px solid var(--ac);text-decoration:none;font-size:.92rem;margin:4px 6px 0 0}
 .btn.main{background:var(--ac);color:var(--bg)}code{font-size:.72rem;word-break:break-all;color:var(--mu)}
 [hidden]{display:none!important}.app-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:560px;margin:12px 0 20px}.app-filter{font:inherit;font-size:.7rem;line-height:1.25;min-height:84px;padding:8px 2px;background:var(--card);color:var(--fg);border:1px solid var(--ln);border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow-wrap:anywhere}.app-filter img,.app-filter .ph{width:44px;height:44px;border-radius:10px}.app-filter[aria-pressed=true],.filter-toolbar .btn[aria-pressed=true]{border:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card))}.app-filter:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.filter-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.filter-toolbar p{margin:0;color:var(--mu);font-size:.85rem}.filter-toolbar .btn{font:inherit;cursor:pointer;background:var(--card);color:var(--ac)}
@@ -267,11 +267,17 @@ def home():
     hero = '<figure class="hero"><a href="assets/kaji-hero-room.png"><img src="assets/kaji-hero-room.jpg" width="1536" height="1024" alt="AI-generated illustration of a cozy Jakarta home workspace: a desk with a laptop and a Raspberry Pi server, a Baymax plush on a beanbag, alarm clocks, bookshelves and posters"></a><figcaption>AI-generated image (not a photo): an empty room filled in with what an AI assistant knows about Irvan. Tap for the full-size file.</figcaption></figure>'
     body = (
         hero
-        + "<div class='grid'><div class='card'><h3>Apps</h3><p>APK downloads, icons and status for every Android app.</p><div>"
+        + "<div class='grid'><div class='card'>"
+        + h2p("Apps", "apps-card")
+        + "<p>APK downloads, icons and status for every Android app.</p><div>"
         + btn("Open", "apk/", True)
-        + "</div></div><div class='card'><h3>Web examples</h3><p>Animate, charts and concept pages.</p><div>"
+        + "</div></div><div class='card'>"
+        + h2p("Web examples", "web-examples-card")
+        + "<p>Animate, charts and concept pages.</p><div>"
         + btn("Open", "web/", True)
-        + "</div></div><div class='card'><h3>Research notes</h3><p>Cross-project notes in the repository.</p><div>"
+        + "</div></div><div class='card'>"
+        + h2p("Research notes", "research-notes-card")
+        + "<p>Cross-project notes in the repository.</p><div>"
         + btn("Read", "https://github.com/irvan-putra/kaji#notes")
         + "</div></div></div>"
     )
