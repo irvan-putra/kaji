@@ -24,6 +24,20 @@ Shares of 2,604 cells of about 500 m across, about 651 km², whose centre falls 
 
 Station counts: 252 busway stations, from the routes the operator's feed files as BRT; 13 MRT stations, Lebak Bulus to Bundaran HI; 27 LRT stations, LRT Jakarta and LRT Jabodebek together.
 
+## The last mile by Gojek
+
+A ten-minute walk leaves three quarters of the city out; the shortest ride Gojek sells closes most of that gap. It is four kilometres: Keputusan Menteri Perhubungan KP 667/2022 sets a minimum fare for the first four kilometres, charged as a minimum rather than a per-kilometre rate below that distance. In Zone II, Jakarta, Bogor, Depok, Tangerang and Bekasi, that minimum is Rp10,200 to Rp11,200. On top of it a rider pays Gojek's Rp2,000 application fee, and Gojek's own tariff illustration of 1 July 2026 puts a regular GoRide at Rp11,500 of travel plus that fee, Rp13,500 in total, with the cheap service at Rp9,000 after its promotion. So the shortest ride is four kilometres for about Rp11,000 to Rp13,500.
+
+Four kilometres of riding is not four kilometres as the crow flies: over 20 random pairs of points in Jakarta between two and six kilometres apart, the driving route on OpenStreetMap's road network was 1.65 times the straight line at the median, so the shortest ride reaches about 2,424 m in a straight line from the station.
+
+| Reach from the station                          | Straight line | Busway | MRT  | LRT  | Any of the three |
+| ----------------------------------------------- | ------------- | ------ | ---- | ---- | ---------------- |
+| a ten-minute walk                               | 552 m         | 23%    | 1.7% | 3.1% | 24%              |
+| a fifteen-minute walk                           | 828 m         | 35%    | 3.5% | 6.3% | 38%              |
+| a ten-minute walk, then the shortest Gojek ride | 2,976 m       | 78%    | 16%  | 34%  | 83%              |
+
+With a ride attached the MRT's 16% and the LRT's 34% stop being curiosities: a station two and a half kilometres away is inside the shortest ride. The ride does not settle whether one comes, how long it takes or what surge does to the price, and the 1.65 factor comes from a car profile on the road network, which is a proxy for a motorbike.
+
 ## Where nothing reaches
 
 Three areas hold most of the 76% of Jakarta that no station of the three reaches within a ten-minute walk. The names are what a reverse lookup of each area's centre returns, not a district boundary.
@@ -42,6 +56,7 @@ The rest is small pockets: Tebet and the blocks between corridors 5, 6 and 7, ab
 - The circles are not isochrones. A river, a toll road or a rail line without a crossing can put a station inside the circle and a long walk outside it. About half of the real walks are longer than the circle suggests.
 - The sea mask is a coastline, not a land survey.
 - MRT is the north-south line as it runs today; lines under construction are not in the station data.
+- The Gojek ride is a price, not a promise: whether a driver takes a four-kilometre trip, how long it takes and what surge does are outside the page.
 
 ## Method
 
