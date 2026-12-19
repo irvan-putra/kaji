@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Turning a window into a projector screen</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+        img {
+          border-radius: 10px;
+        }
+      }
+
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      img {
+        display: block;
+        width: 100%;
+        border-radius: 16px;
+        margin: 30px 0;
+        max-width: 800px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .card {
+        padding: 22px;
+        border: 1px solid #d9dfda;
+        background: #fffdf8;
+        border-radius: 14px;
+        min-width: 0;
+      }
+      .card h3 {
+        font-size: 23px;
+        margin: 0 0 12px;
+      }
+      code {
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      @media (max-width: 700px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 19 Dec 2026</nav>
+      <h1>Turning a window into a projector screen</h1>
+      <p>
+        A twelve-second short by Flipdaddie, posted 12 December 2026: a frosted
+        shower curtain is taped to the inside of a window, a projector sits
+        behind it in the dining room, and the window becomes a Christmas scene
+        for anyone walking past. This note keeps what the video shows, what the
+        trick actually depends on, and what it costs to do the same here.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> The screen is a frosted shower curtain, about
+        Rp75,000. The trick is rear projection, and it is old: Halloween display
+        people have been doing exactly this since at least 2016, and AtmosFX
+        sells purpose-made window material for 10 to 25 US dollars. The
+        projector is the whole bill. A 3,000 lumen unit rents for Rp400,000 a
+        day, which is the cheapest way to find out whether your window and your
+        room work. <b>Proven vs not:</b> the transcript and six frames were read
+        from the video on 19 December 2026, and every price below was read off a
+        live listing the same day. Nothing was built or measured here, and the
+        brightness figures are arithmetic from published lumen numbers, not a
+        test.
+      </div>
+
+      <h2 id="what-it-shows">
+        What the short shows<button
+          class="permalink"
+          type="button"
+          data-section="what-it-shows"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        It opens outside at night: a house with white siding, two clipped
+        bushes, and one window glowing with a cartoon snowman on a blue
+        background of snowflakes. A person in white stands on the porch next to
+        it. Then it cuts inside, where that person hangs a white translucent
+        sheet over the same window. A close-up follows: a small black projector
+        on a wooden table, a hand pressing the button on its top, the power
+        cable plugged into the back.
+      </p>
+      <p>
+        The inside shot is the useful one. The sheet is stretched across the
+        window, bright blue with a red bow and the snowman, and the ordinary
+        curtains still hang at the sides. From the back the picture is brighter
+        and more saturated than you would expect, and the window frame sits in
+        front of it like a mount. Then the camera is outside again, and the same
+        window reads like stained glass from the lawn.
+      </p>
+      <p>
+        The narration, from YouTube's auto-captions: "Did you know if you cut a
+        frosted shower curtain and tape it to your window, you can use a
+        projector to project holiday scenes outside your window. This is what it
+        looks like from the inside, and this is what it looks like on the
+        outside. Such a fun idea with Christmas just around the corner."
+      </p>
+      <p>
+        The post carries YouTube's "Earns commission" label, which marks a
+        shoppable or affiliate product link. The description is empty and the
+        linked product is not visible signed out, so the projector in the video
+        is not identified here. The account's other recent clips are Christmas
+        decor ideas; two of them are candle projects.
+      </p>
+
+      <h2 id="the-trick-is-old">
+        The trick is older than the video<button
+          class="permalink"
+          type="button"
+          data-section="the-trick-is-old"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Projecting onto a diffuser hung in a window is standard practice in the
+        Halloween decorating scene, and the forum posts say the same thing the
+        short does. A 2016 thread recommends a frosted shower-curtain liner
+        stapled to a wooden frame and shrunk with a heat gun to pull out the
+        wrinkles. A 2023 thread settles on a plain white shower-curtain liner
+        from a supermarket as the best material people had tried, with the
+        caveat that no material hides the projector's hot spot completely.
+      </p>
+      <p>
+        There is a commercial version too. AtmosFX sells Window Projection
+        Material, 10 dollars on sale and 25 dollars at the regular price when
+        checked, along with all-in-one kits built around ViewSonic projectors.
+        For anyone mapping a scene onto a window properly, Kaleidal's guide,
+        updated 9 November 2026, covers rear-projection film or frosted window
+        film on the glass, flipping the picture, masking around window bars, and
+        2,000 to 3,000 lumens at night.
+      </p>
+      <p>
+        So what is new here is the format, not the technique: twelve seconds, a
+        bathroom curtain instead of purpose-made material, and an image that
+        reads from the street. The interesting part is the arithmetic behind it,
+        which the video does not give.
+      </p>
+
+      <h2 id="what-makes-it-work">
+        What makes it work<button
+          class="permalink"
+          type="button"
+          data-section="what-makes-it-work"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <strong>The screen has to scatter light, not pass it.</strong> Clear
+          glass sends the beam straight through to a small bright patch on the
+          far side. A frosted sheet spreads each point of the picture over a
+          wide angle, so the whole window glows and it looks the same from the
+          street at either end of the house.
+        </li>
+        <li>
+          <strong>Rear projection mirrors the picture.</strong> The street sees
+          it flipped left to right, because you are looking at the back of it.
+          Most projectors have a rear or ceiling-rear position that flips it,
+          and both Epson and ViewSonic document it. The other route is to flip
+          the file: <code>ffmpeg -i in.mp4 -vf hflip -c:a copy out.mp4</code>.
+          It matters for words and for anything with a direction. Snow does not
+          care.
+        </li>
+        <li>
+          <strong>The hot spot is the honest defect.</strong> A bright circle in
+          the middle of the picture is the lens showing through the screen.
+          Thicker or purpose-made material spreads it out, and moving the
+          projector above or below the line of sight hides it from the street. A
+          thin liner will always have one.
+        </li>
+        <li>
+          <strong>Brightness decides whether it reads at all.</strong> The
+          Kaleidal guide puts 2,000 to 3,000 lumens as plenty after dark. That
+          is the argument for a used office projector over a pocket one: the
+          used Epson below is 2,700 lumens, and the popular mini projectors are
+          180 to 450 ANSI lumens, a different class of device wearing the same
+          word.
+        </li>
+        <li>
+          <strong>Throw distance sets the room.</strong> The Epson EB-X200 needs
+          1.48 to 1.77 metres of distance per metre of picture width, with a
+          minimum of 1.71 metres. A 1.2 metre wide window wants 1.8 to 2.1
+          metres of clear room behind the glass. In a shallow room, use a
+          short-throw projector or a smaller window.
+        </li>
+        <li>
+          <strong>Black is nothing, and that is the trick.</strong> The good
+          content is bright shapes on a pure black background, so the parts of
+          the window with no picture stay dark and the room behind does not show
+          through. That is also why the room's own lights have to be off.
+        </li>
+      </ul>
+      <p>
+        The arithmetic, which is arithmetic and not a measurement. 2,700 lumens
+        spread over a 1.2 by 1.4 metre sheet is about 1,600 lux at the sheet.
+        Even if the diffuser throws away half of it, that is far brighter than a
+        street-lit wall, which is why the window reads from the road. A 180 ANSI
+        mini projector on a 0.75 by 0.8 metre sheet is about 300 lux before the
+        diffuser: dim, but not nothing on a dark street. The loss through the
+        material is a guess in both numbers.
+      </p>
+
+      <h2 id="what-it-costs">
+        What it costs here<button
+          class="permalink"
+          type="button"
+          data-section="what-it-costs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Prices read off the linked Tokopedia and Familion listings on 19
+        December 2026. They drift, and the used units are sold as seen.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Part</th>
+            <th>Pick</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Part">Projector, bought used</td>
+            <td data-label="Pick">
+              Epson EB-X200, 2,700 lumens, XGA, HDMI. The listing says "minus:
+              colour ghosting" and gives no warranty, which matters more than
+              usual here: a saturated blue scene is exactly where colour
+              ghosting shows.
+              <a
+                href="https://www.tokopedia.com/vivasd/proyektor-epson-eb-x200-hdmi-1731130251814077722"
+                >vivasd</a
+              >
+            </td>
+            <td data-label="Price">Rp2,150,000</td>
+          </tr>
+          <tr>
+            <td data-label="Part">Projector, bought used, brighter</td>
+            <td data-label="Pick">
+              Epson EB-X12. The listing says 3,000 lumens; ProjectorCentral's
+              datasheet for the same model says 2,800.
+              <a
+                href="https://www.tokopedia.com/intimediatamamadiun/proyektor-epson-eb-x12-3000-lumens-garansi-1-bulan-b6726"
+                >Intimedia</a
+              >
+            </td>
+            <td data-label="Price">Rp2,300,000</td>
+          </tr>
+          <tr>
+            <td data-label="Part">Projector, rented</td>
+            <td data-label="Pick">
+              A 3,000 lumen unit, daily, availability confirmed by the vendor
+              rather than by the page.
+              <a href="https://familion.id/sewa/proyektor-3000-lumen"
+                >Familion</a
+              >
+            </td>
+            <td data-label="Price">Rp400,000 a day</td>
+          </tr>
+          <tr>
+            <td data-label="Part">Projector, pocket</td>
+            <td data-label="Pick">
+              Magcubic HY300, 180 ANSI lumens, used. New units in other colours
+              are Rp704,000 to Rp732,000.
+              <a
+                href="https://www.tokopedia.com/yantobalap1/proyektor-hy300-smart-projector-180-ansi-lumens-hd-1080p-bluetooth5-0-1g-8g-android-11-0-terlaris-1732164521000928580"
+                >yantobalap1</a
+              >
+            </td>
+            <td data-label="Price">Rp652,513</td>
+          </tr>
+          <tr>
+            <td data-label="Part">Projector, pocket, brighter</td>
+            <td data-label="Pick">
+              Wanbo T2 Max, 450 ANSI lumens.
+              <a
+                href="https://www.tokopedia.com/fotolabid/wanbo-projector-t2-max-1080p"
+                >Fotolab</a
+              >
+            </td>
+            <td data-label="Price">Rp2,859,000</td>
+          </tr>
+          <tr>
+            <td data-label="Part">The screen</td>
+            <td data-label="Pick">
+              Frosted PEVA shower curtain, 180 by 180 cm. More than a window
+              needs, so there is room to cut and rehang.
+              <a
+                href="https://www.tokopedia.com/fantasy-official/fantasy-shower-curtain-peva-180x180-cm-tirai-kamar-mandi-plastik-ramah-lingkungan-1731236723427673680"
+                >Fantasy</a
+              >
+            </td>
+            <td data-label="Price">Rp75,000</td>
+          </tr>
+          <tr>
+            <td data-label="Part">The screen, stuck to the glass</td>
+            <td data-label="Pick">
+              Frosted window film, 120 cm wide, sold by the piece. Flatter than
+              a curtain and it peels off after the season.
+              <a
+                href="https://www.tokopedia.com/tamariska7/sticker-kaca-es-buram-sandblast-polos-promo-murah-polos-120cm"
+                >Tamarisk</a
+              >
+            </td>
+            <td data-label="Price">Rp34,898</td>
+          </tr>
+          <tr>
+            <td data-label="Part">The screen, purpose made</td>
+            <td data-label="Pick">
+              AtmosFX Window Projection Material, 10 dollars on sale, 25 dollars
+              regular. Shipping to Indonesia not checked.
+              <a href="https://atmosfx.com/products/window-projection-material"
+                >AtmosFX</a
+              >
+            </td>
+            <td data-label="Price">$10 to $25</td>
+          </tr>
+          <tr>
+            <td data-label="Part">Tape</td>
+            <td data-label="Pick">
+              3M PE foam double tape, 24 mm by 4 m.
+              <a
+                href="https://www.tokopedia.com/pusat-isolasi/double-tape-3m-pe-foam-24mm-x-4-meter"
+                >Pusat Isolasi</a
+              >
+            </td>
+            <td data-label="Price">Rp25,000</td>
+          </tr>
+          <tr>
+            <td data-label="Part">Timer</td>
+            <td data-label="Pick">
+              Digital plug timer, so the show runs from dusk to bedtime without
+              anyone remembering.
+              <a
+                href="https://www.tokopedia.com/tomsmandiri/stop-kontak-digital-timer-steker-waktu-otomatis-lcd-2-inch"
+                >Toms Mandiri</a
+              >
+            </td>
+            <td data-label="Price">Rp125,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Two totals. A weekend trial, with the projector rented: about Rp625,000
+        for the rental, the curtain, the tape and the timer. Owning it, with the
+        used Epson: about Rp2,375,000, of which the projector is 90 percent. The
+        curtain is not the expense, and that is the part the short makes look
+        like the idea.
+      </p>
+
+      <h2 id="what-goes-wrong">
+        What goes wrong<button
+          class="permalink"
+          type="button"
+          data-section="what-goes-wrong"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <strong>Wrinkles.</strong> A crease in the sheet is a dark line
+          through the picture. Stretch it flat, tape all four edges, or warm it
+          with a hair dryer until it shrinks tight. The Halloween threads use
+          staples on a wooden frame and a heat gun.
+        </li>
+        <li>
+          <strong>The sheet has to touch the glass.</strong> A gap lets room
+          light leak around the edges and puts a second reflection behind the
+          first. Tape it to the glass or the frame, not to a curtain rail.
+        </li>
+        <li>
+          <strong>Any light in the room washes it out.</strong> The room behind
+          the screen has to be dark, including the hallway door.
+        </li>
+        <li>
+          <strong>Window bars and mullions cut the picture.</strong> Either mask
+          the video to the panes, or accept the frame sitting in front of the
+          image. The video accepts it, and it looks fine because the frame reads
+          as part of the window.
+        </li>
+        <li>
+          <strong>Lamp hours.</strong> A used lamp projector's lamp is a
+          consumable and the listings do not say how many hours are on it. A
+          replacement lamp costs a good fraction of the projector.
+        </li>
+        <li>
+          <strong>Heat and noise.</strong> A lamp projector blows hot air and
+          hums for hours in the middle of the room.
+        </li>
+        <li>
+          <strong>Daytime.</strong> None of this works in daylight. It is a
+          dusk-to-bedtime display, which is what the timer plug is for.
+        </li>
+        <li>
+          <strong>The beam owns the room.</strong> Nobody can walk between the
+          projector and the window while it runs, and the projector needs mains
+          power at that spot.
+        </li>
+        <li>
+          <strong>It is a display for the street.</strong> Whether a bright
+          moving window is a gift to the neighbours or a nuisance is a judgment
+          about the street, not about the hardware.
+        </li>
+      </ul>
+
+      <h2 id="try-it">
+        The cheapest way to find out<button
+          class="permalink"
+          type="button"
+          data-section="try-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ol>
+        <li>
+          <strong>Try the glass you already have.</strong> Plenty of Indonesian
+          windows are frosted or patterned glass, and frosted glass is the
+          diffuser. Project straight onto it from inside before buying anything.
+          Untested here, but it costs nothing to check.
+        </li>
+        <li>
+          <strong>Then a sheet.</strong> Tape a translucent liner to the glass
+          with the double tape, turn the room lights off, and look at the window
+          from the street rather than from the doorway.
+        </li>
+        <li>
+          <strong>Rent before buying.</strong> Rp400,000 for a day of a 3,000
+          lumen unit answers the two questions that matter: is the room deep
+          enough, and is the window big enough to be worth it.
+        </li>
+        <li>
+          <strong>Flip it.</strong> Rear mode in the projector menu, or the
+          ffmpeg line above.
+        </li>
+        <li>
+          <strong>Pick content with a black background.</strong> Snow, a sleigh,
+          stars, a fireplace with nothing around it. AtmosFX sells decorations
+          made for this; there are loops on YouTube; ffmpeg loops a short clip
+          into an evening.
+        </li>
+        <li>
+          <strong>Put it on a timer</strong> so it starts at dusk and stops when
+          the street goes quiet.
+        </li>
+      </ol>
+
+      <h2 id="related">
+        Related notes<button
+          class="permalink"
+          type="button"
+          data-section="related"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the output end of the same trade as
+        <a href="../typing-without-touching/">typing without touching</a>, where
+        the glove and the sewn jacket are cheap parts around one hard problem:
+        the body. Here the parts are a Rp75,000 curtain and a rented projector,
+        and the hard problem is light. The
+        <a href="../novelty-keyboards/">novelty keyboards</a> note lands on the
+        same lesson from the other side: the visible object is the cheap part,
+        and whatever sits behind it is the bill.
+      </p>
+
+      <h2 id="unverified">
+        What this page does not show<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The projector model. It is a small black unit on a table, and the
+          post's product link is not visible signed out.
+        </li>
+        <li>
+          Whether the video flipped the image. The snowman is symmetric and
+          nothing in the projection is text, so a mirrored frame would look the
+          same.
+        </li>
+        <li>
+          The window's size. The throw distances above assume a 1.2 metre wide
+          window.
+        </li>
+        <li>
+          Any measurement. Nothing was built, projected or photographed here.
+          The lux figures are arithmetic from published lumen numbers, and the
+          loss through the diffuser is a guess.
+        </li>
+        <li>
+          Whether the purpose-made material is better than the curtain in a
+          window this size. The forums disagree about hot spots, and nobody here
+          has compared them side by side.
+        </li>
+        <li>
+          Prices and stock. All of them are 19 December 2026 readings of live
+          listings, and the cheapest used projector is sold as seen with a
+          stated colour fault.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.youtube.com/shorts/VbUa9PmmHMQ"
+            >The short itself</a
+          >, Flipdaddie, 0:12, posted 12 December 2026, 986,814 views, 14K likes
+          and 86 comments when checked on 19 December 2026. Read as YouTube's
+          auto-captions plus six sampled frames, so the wording above is the
+          caption track, not a transcript made by hand.
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@Flipdaddie">The account</a>: a
+          seasonal decor feed, with two other Christmas idea clips on its page.
+        </li>
+        <li>
+          <a href="https://kaleidal.app/guides/christmas-window-projection/"
+            >Kaleidal, "Christmas window projection"</a
+          >, updated 9 November 2026: the materials table, the flip, the
+          masking, the 2,000 to 3,000 lumen guidance, the hot spot and the timer
+          plug.
+        </li>
+        <li>
+          Halloween Forum,
+          <a
+            href="https://www.halloweenforum.com/threads/anybody-used-ikea-teresia-fine-mesh-sheer-curtains-for-projector-screen.146760/"
+            >the 2016 thread on sheer curtains and shower-curtain liners</a
+          >, and
+          <a href="https://www.halloweenforum.com/posts/2665714/"
+            >the 2023 thread on rear-projection materials</a
+          >: the liner on a stapled frame, the heat gun, and the hot spot nobody
+          fully solves.
+        </li>
+        <li>
+          <a href="https://atmosfx.com/products/window-projection-material"
+            >AtmosFX Window Projection Material</a
+          >, and
+          <a
+            href="https://atmosfx.com/blogs/community/comparing-the-atmoskit-atmoskit-plus-halloween-and-the-atmoskit-hd"
+            >its kit comparison</a
+          >, which says the all-in-one kits ship with ViewSonic projectors.
+        </li>
+        <li>
+          <a
+            href="https://www.projectisle.com.au/Projector/Product/Epson-EB-X200-Projector-Specifications.aspx?ProdID=51360"
+            >Epson EB-X200 specifications</a
+          >: 2,700 lumens, XGA, throw ratio 1.48 to 1.77:1, minimum throw
+          distance 1.71 m. And
+          <a href="https://www.projectorcentral.com/pdf/projector_spec_6675.pdf"
+            >ProjectorCentral's EB-X12 datasheet</a
+          >: 2,800 lumens.
+        </li>
+        <li>
+          Projection modes, for the flip:
+          <a
+            href="https://files.support.epson.com/docid/cpd6/cpd65128/EN/Basic_Use/Tasks/projection_mode_changing_menu_eb1485fi.html"
+            >Epson's projection mode page</a
+          >
+          and
+          <a
+            href="https://www.viewsonic.com/global/support/article?articleId=33000222286"
+            >ViewSonic's note on flipping or mirroring the image</a
+          >.
+        </li>
+        <li>
+          Prices, all checked 19 December 2026:
+          <a
+            href="https://www.tokopedia.com/vivasd/proyektor-epson-eb-x200-hdmi-1731130251814077722"
+            >EB-X200</a
+          >,
+          <a
+            href="https://www.tokopedia.com/intimediatamamadiun/proyektor-epson-eb-x12-3000-lumens-garansi-1-bulan-b6726"
+            >EB-X12</a
+          >,
+          <a
+            href="https://www.tokopedia.com/yantobalap1/proyektor-hy300-smart-projector-180-ansi-lumens-hd-1080p-bluetooth5-0-1g-8g-android-11-0-terlaris-1732164521000928580"
+            >HY300</a
+          >,
+          <a
+            href="https://www.tokopedia.com/fotolabid/wanbo-projector-t2-max-1080p"
+            >Wanbo T2 Max</a
+          >,
+          <a
+            href="https://www.tokopedia.com/fantasy-official/fantasy-shower-curtain-peva-180x180-cm-tirai-kamar-mandi-plastik-ramah-lingkungan-1731236723427673680"
+            >PEVA curtain</a
+          >,
+          <a
+            href="https://www.tokopedia.com/tamariska7/sticker-kaca-es-buram-sandblast-polos-promo-murah-polos-120cm"
+            >frosted film</a
+          >,
+          <a
+            href="https://www.tokopedia.com/pusat-isolasi/double-tape-3m-pe-foam-24mm-x-4-meter"
+            >double tape</a
+          >,
+          <a
+            href="https://www.tokopedia.com/tomsmandiri/stop-kontak-digital-timer-steker-waktu-otomatis-lcd-2-inch"
+            >timer plug</a
+          >, and
+          <a href="https://familion.id/sewa/proyektor-3000-lumen"
+            >the 3,000 lumen rental</a
+          >.
+        </li>
+      </ul>
+    </main>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
