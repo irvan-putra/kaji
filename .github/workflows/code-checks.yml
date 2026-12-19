@@ -76,5 +76,9 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 22
+      # The accessibility check reads axe-core out of node_modules, so this job installs what the
+      # checks job installs before it runs a check that needs a package.
+      - name: Install the check tools
+        run: npm ci --legacy-peer-deps
       - name: Titles, size budget, links
         run: npm run check:page
