@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jakarta by short walk: what the busway, MRT and LRT reach</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      .callout {
+        max-width: 950px;
+        margin: 26px 0;
+        padding: 20px 24px;
+        background: #dfece6;
+        border-radius: 14px;
+      }
+      .callout p {
+        margin: 0;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 14px 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      .mapfig {
+        margin: 30px 0 0;
+      }
+      .mapbox {
+        max-width: 780px;
+        border: 1px solid #d9dfda;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #f4f1eb;
+      }
+      #coverage {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .sea {
+        fill: #dbe7ee;
+      }
+      .buswayfill {
+        fill: #b4482f;
+        fill-opacity: 0.14;
+        stroke: none;
+      }
+      .mrtfill {
+        fill: #1f6f8b;
+        fill-opacity: 0.3;
+      }
+      .lrtfill {
+        fill: #6b4fa0;
+        fill-opacity: 0.3;
+      }
+      .buswaydot {
+        fill: #b4482f;
+      }
+      .mrtdot {
+        fill: #1f6f8b;
+      }
+      .lrtdot {
+        fill: #6b4fa0;
+      }
+      .area {
+        fill: #55605a;
+        font:
+          600 11px/1 system-ui,
+          sans-serif;
+        letter-spacing: 0.08em;
+        paint-order: stroke;
+        stroke: #f4f1eb;
+        stroke-width: 3px;
+      }
+      .scaletext {
+        fill: #3f4a43;
+        font:
+          600 11px/1 system-ui,
+          sans-serif;
+        paint-order: stroke;
+        stroke: #f4f1eb;
+        stroke-width: 3px;
+      }
+      .scalebar {
+        stroke: #3f4a43;
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 14px;
+      }
+      .legend li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .swatch {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .swatch.busway {
+        background: rgb(180 72 47 / 30%);
+      }
+      .swatch.mrt {
+        background: rgb(31 111 139 / 45%);
+      }
+      .swatch.lrt {
+        background: rgb(107 79 160 / 45%);
+      }
+      figcaption {
+        max-width: 780px;
+        font-size: 14px;
+        color: #55605a;
+        margin-top: 12px;
+      }
+      @media (max-width: 700px) {
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          display: none;
+        }
+        td {
+          border: 0;
+          padding: 4px 14px;
+        }
+        td::before {
+          content: attr(data-label) ": ";
+          font-weight: 600;
+          color: #55605a;
+        }
+        tr {
+          border-bottom: 1px solid #d9dfda;
+          padding: 10px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 19 Dec 2026</nav>
+      <h1>Jakarta by short walk: what the busway, MRT and LRT reach</h1>
+      <p>
+        Irvan asked for this on 19 December 2026: a map of Jakarta covered by a
+        short walk from TransJakarta, MRT and LRT. What follows is that map and
+        the arithmetic behind it, at three walk lengths, with the parts of the
+        city that no station of the three reaches named rather than left blank.
+      </p>
+      <div class="callout">
+        <p>
+          <b
+            >About a quarter of Jakarta, 24%, is within a ten-minute walk of a
+            busway stop, an MRT station or an LRT station.</b
+          >
+          The busway does nearly all of it: 23% of the city on its own, against
+          1.7% for the MRT and 3.1% for the LRT. Three areas hold most of what
+          is left: Pasar Rebo and the south-east, Kembangan and the west, and
+          Cilincing and the north-east.
+        </p>
+      </div>
+
+      <h2 id="map">
+        The map<button
+          class="permalink"
+          type="button"
+          data-section="map"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Each circle is the straight-line radius that a ten-minute walk comes to
+        on the street, 552 m, around one station: 252 busway stations, 13 MRT
+        stations and 27 LRT stations. Where a circle covers a patch of the city,
+        that patch is inside the walk. Where no circle reaches, it is not.
+      </p>
+      <figure class="mapfig">
+        <div class="mapbox">
+          <svg
+            id="coverage"
+            viewBox="0 0 760 733"
+            role="img"
+            aria-label="Map of Jakarta with a ten-minute walk circle around every busway, MRT and LRT station"
+          >
+            <path
+              class="sea"
+              d="M-14.7 -215.5L5.8 -194.8L22.5 -182.8L35.1 -178.1L37.5 -180.7L39.3 -179.4L40.6 -170.7L46.1 -160.5L47.4 -153.4L48.7 -162.3L51.6 -152.7L54.5 -155.0L62.4 -152.9L65.0 -121.5L67.1 -121.2L68.4 -105.3L69.2 -128.6L71.8 -142.4L72.6 -135.4L77.3 -131.7L78.1 -67.0L99.3 -27.0L99.6 -33.8L101.2 -29.3L111.1 -15.4L114.3 -6.3L123.4 5.5L127.1 2.4L134.4 11.8L134.7 9.4L137.3 13.6L139.4 11.5L145.7 15.4L146.0 18.3L148.9 16.2L156.5 17.8L159.3 14.4L160.9 16.5L162.0 12.8L170.9 11.5L185.3 22.0L192.6 23.6L203.4 15.7L206.5 20.7L208.3 10.2L209.7 12.3L222.0 21.2L226.2 22.8L226.4 24.1L228.3 18.9L234.3 27.0L235.6 23.0L238.2 28.0L239.8 23.0L241.4 19.9L255.5 35.6L260.8 35.6L274.9 14.4L276.2 34.0L277.5 -2.6L285.7 -5.5L290.4 27.2L291.9 36.7L293.8 0.3L296.4 -2.1L298.0 4.5L301.1 29.9L301.4 -0.8L301.6 4.2L303.0 7.9L303.0 7.3L303.7 13.1L306.6 12.6L306.6 6.5L307.9 19.1L309.5 -1.0L311.1 -1.3L312.9 18.1L320.5 55.5L325.2 57.3L326.5 66.0L331.5 66.8L332.3 72.3L332.8 63.6L334.1 72.0L336.8 67.6L339.6 63.9L344.9 65.2L346.5 51.8L373.7 55.8L380.5 68.1L390.7 67.6L392.6 69.9L396.5 67.6L404.9 73.8L405.4 71.5L413.0 72.3L413.3 68.3L414.6 74.9L416.2 68.1L422.7 63.6L423.2 65.7L427.7 66.0L429.3 63.4L429.3 57.6L441.3 56.3L441.3 44.3L441.6 50.3L442.9 61.3L442.9 53.4L443.7 40.6L444.2 49.2L452.1 48.7L453.1 54.5L455.0 51.1L460.7 39.3L462.0 51.3L464.9 51.1L465.2 47.7L467.8 49.8L468.8 43.2L489.0 26.4L502.4 17.5L508.7 18.3L509.7 9.2L509.7 -1.8L511.3 4.5L512.9 8.6L514.2 0.8L516.3 2.9L517.1 29.9L518.1 -0.5L521.0 29.9L522.0 2.6L528.1 2.9L528.6 30.1L532.0 30.4L533.0 5.8L539.1 30.9L539.9 6.0L543.5 30.9L544.6 6.3L577.1 31.4L577.1 7.3L580.5 35.1L582.6 23.6L584.2 17.5L584.2 13.4L588.1 10.2L590.7 22.3L590.7 17.5L600.4 9.4L601.2 13.1L602.8 10.2L613.0 10.7L614.0 24.6L614.8 21.7L616.6 14.4L617.2 23.3L641.5 5.2L786.2 -5485.6L-26.2 -5485.6Z"
+            />
+            <circle class="buswayfill" cx="242.4" cy="375.2" r="13.1" />
+            <circle class="buswayfill" cx="539.3" cy="125.4" r="13.1" />
+            <circle class="buswayfill" cx="500.6" cy="392.2" r="13.1" />
+            <circle class="buswayfill" cx="682.4" cy="307.7" r="13.1" />
+            <circle class="buswayfill" cx="331.3" cy="105.8" r="13.1" />
+            <circle class="buswayfill" cx="361.1" cy="229.9" r="13.1" />
+            <circle class="buswayfill" cx="517.6" cy="191.1" r="13.1" />
+            <circle class="buswayfill" cx="461.5" cy="308.7" r="13.1" />
+            <circle class="buswayfill" cx="475.9" cy="455.1" r="13.1" />
+            <circle class="buswayfill" cx="517.1" cy="313.2" r="13.1" />
+            <circle class="buswayfill" cx="486.9" cy="111.5" r="13.1" />
+            <circle class="buswayfill" cx="398.9" cy="384.1" r="13.1" />
+            <circle class="buswayfill" cx="282.2" cy="100.5" r="13.1" />
+            <circle class="buswayfill" cx="313.7" cy="86.4" r="13.1" />
+            <circle class="buswayfill" cx="437.9" cy="388.3" r="13.1" />
+            <circle class="buswayfill" cx="493.5" cy="253.5" r="13.1" />
+            <circle class="buswayfill" cx="456.5" cy="117.3" r="13.1" />
+            <circle class="buswayfill" cx="381.0" cy="208.4" r="13.1" />
+            <circle class="buswayfill" cx="494.3" cy="406.6" r="13.1" />
+            <circle class="buswayfill" cx="333.1" cy="101.9" r="13.1" />
+            <circle class="buswayfill" cx="409.1" cy="293.5" r="13.1" />
+            <circle class="buswayfill" cx="310.6" cy="108.1" r="13.1" />
+            <circle class="buswayfill" cx="406.7" cy="212.9" r="13.1" />
+            <circle class="buswayfill" cx="495.3" cy="254.5" r="13.1" />
+            <circle class="buswayfill" cx="384.2" cy="101.3" r="13.1" />
+            <circle class="buswayfill" cx="361.4" cy="212.6" r="13.1" />
+            <circle class="buswayfill" cx="218.6" cy="236.4" r="13.1" />
+            <circle class="buswayfill" cx="506.3" cy="314.0" r="13.1" />
+            <circle class="buswayfill" cx="397.6" cy="210.8" r="13.1" />
+            <circle class="buswayfill" cx="578.9" cy="241.9" r="13.1" />
+            <circle class="buswayfill" cx="340.4" cy="109.5" r="13.1" />
+            <circle class="buswayfill" cx="520.7" cy="257.4" r="13.1" />
+            <circle class="buswayfill" cx="411.4" cy="218.1" r="13.1" />
+            <circle class="buswayfill" cx="347.2" cy="152.4" r="13.1" />
+            <circle class="buswayfill" cx="274.4" cy="188.0" r="13.1" />
+            <circle class="buswayfill" cx="350.4" cy="163.4" r="13.1" />
+            <circle class="buswayfill" cx="485.6" cy="193.0" r="13.1" />
+            <circle class="buswayfill" cx="475.1" cy="316.0" r="13.1" />
+            <circle class="buswayfill" cx="465.2" cy="202.4" r="13.1" />
+            <circle class="buswayfill" cx="416.4" cy="388.3" r="13.1" />
+            <circle class="buswayfill" cx="534.1" cy="201.1" r="13.1" />
+            <circle class="buswayfill" cx="514.2" cy="511.1" r="13.1" />
+            <circle class="buswayfill" cx="108.0" cy="154.2" r="13.1" />
+            <circle class="buswayfill" cx="586.8" cy="231.2" r="13.1" />
+            <circle class="buswayfill" cx="443.4" cy="149.8" r="13.1" />
+            <circle class="buswayfill" cx="328.4" cy="330.2" r="13.1" />
+            <circle class="buswayfill" cx="470.7" cy="255.8" r="13.1" />
+            <circle class="buswayfill" cx="495.8" cy="314.5" r="13.1" />
+            <circle class="buswayfill" cx="353.8" cy="307.7" r="13.1" />
+            <circle class="buswayfill" cx="347.0" cy="344.3" r="13.1" />
+            <circle class="buswayfill" cx="386.3" cy="109.5" r="13.1" />
+            <circle class="buswayfill" cx="385.8" cy="331.5" r="13.1" />
+            <circle class="buswayfill" cx="412.8" cy="217.9" r="13.1" />
+            <circle class="buswayfill" cx="382.9" cy="219.7" r="13.1" />
+            <circle class="buswayfill" cx="516.5" cy="38.2" r="13.1" />
+            <circle class="buswayfill" cx="297.2" cy="379.4" r="13.1" />
+            <circle class="buswayfill" cx="362.2" cy="233.6" r="13.1" />
+            <circle class="buswayfill" cx="392.6" cy="186.2" r="13.1" />
+            <circle class="buswayfill" cx="479.3" cy="367.6" r="13.1" />
+            <circle class="buswayfill" cx="494.8" cy="289.3" r="13.1" />
+            <circle class="buswayfill" cx="435.0" cy="266.6" r="13.1" />
+            <circle class="buswayfill" cx="294.3" cy="248.2" r="13.1" />
+            <circle class="buswayfill" cx="403.8" cy="186.2" r="13.1" />
+            <circle class="buswayfill" cx="302.4" cy="214.5" r="13.1" />
+            <circle class="buswayfill" cx="546.4" cy="62.3" r="13.1" />
+            <circle class="buswayfill" cx="379.2" cy="480.2" r="13.1" />
+            <circle class="buswayfill" cx="495.0" cy="558.3" r="13.1" />
+            <circle class="buswayfill" cx="317.1" cy="98.5" r="13.1" />
+            <circle class="buswayfill" cx="401.2" cy="176.2" r="13.1" />
+            <circle class="buswayfill" cx="467.8" cy="387.5" r="13.1" />
+            <circle class="buswayfill" cx="352.5" cy="552.0" r="13.1" />
+            <circle class="buswayfill" cx="253.2" cy="412.9" r="13.1" />
+            <circle class="buswayfill" cx="477.5" cy="352.7" r="13.1" />
+            <circle class="buswayfill" cx="479.6" cy="315.8" r="13.1" />
+            <circle class="buswayfill" cx="139.2" cy="156.1" r="13.1" />
+            <circle class="buswayfill" cx="380.8" cy="469.5" r="13.1" />
+            <circle class="buswayfill" cx="321.8" cy="377.6" r="13.1" />
+            <circle class="buswayfill" cx="283.3" cy="211.6" r="13.1" />
+            <circle class="buswayfill" cx="445.0" cy="207.9" r="13.1" />
+            <circle class="buswayfill" cx="228.0" cy="490.2" r="13.1" />
+            <circle class="buswayfill" cx="541.4" cy="257.9" r="13.1" />
+            <circle class="buswayfill" cx="336.8" cy="330.2" r="13.1" />
+            <circle class="buswayfill" cx="348.3" cy="111.5" r="13.1" />
+            <circle class="buswayfill" cx="447.9" cy="83.0" r="13.1" />
+            <circle class="buswayfill" cx="370.8" cy="223.9" r="13.1" />
+            <circle class="buswayfill" cx="511.8" cy="256.3" r="13.1" />
+            <circle class="buswayfill" cx="426.1" cy="299.5" r="13.1" />
+            <circle class="buswayfill" cx="380.5" cy="299.0" r="13.1" />
+            <circle class="buswayfill" cx="453.6" cy="388.6" r="13.1" />
+            <circle class="buswayfill" cx="501.6" cy="357.9" r="13.1" />
+            <circle class="buswayfill" cx="303.7" cy="348.0" r="13.1" />
+            <circle class="buswayfill" cx="560.0" cy="310.3" r="13.1" />
+            <circle class="buswayfill" cx="280.4" cy="82.0" r="13.1" />
+            <circle class="buswayfill" cx="429.5" cy="257.7" r="13.1" />
+            <circle class="buswayfill" cx="370.3" cy="498.6" r="13.1" />
+            <circle class="buswayfill" cx="323.4" cy="311.3" r="13.1" />
+            <circle class="buswayfill" cx="392.3" cy="205.5" r="13.1" />
+            <circle class="buswayfill" cx="385.5" cy="360.6" r="13.1" />
+            <circle class="buswayfill" cx="349.9" cy="163.4" r="13.1" />
+            <circle class="buswayfill" cx="284.3" cy="126.5" r="13.1" />
+            <circle class="buswayfill" cx="499.0" cy="242.2" r="13.1" />
+            <circle class="buswayfill" cx="453.6" cy="387.5" r="13.1" />
+            <circle class="buswayfill" cx="280.9" cy="211.0" r="13.1" />
+            <circle class="buswayfill" cx="119.0" cy="156.6" r="13.1" />
+            <circle class="buswayfill" cx="437.9" cy="387.8" r="13.1" />
+            <circle class="buswayfill" cx="353.5" cy="177.3" r="13.1" />
+            <circle class="buswayfill" cx="305.8" cy="388.3" r="13.1" />
+            <circle class="buswayfill" cx="468.1" cy="388.3" r="13.1" />
+            <circle class="buswayfill" cx="571.6" cy="310.5" r="13.1" />
+            <circle class="buswayfill" cx="107.4" cy="355.1" r="13.1" />
+            <circle class="buswayfill" cx="487.7" cy="395.1" r="13.1" />
+            <circle class="buswayfill" cx="643.4" cy="318.7" r="13.1" />
+            <circle class="buswayfill" cx="359.3" cy="522.6" r="13.1" />
+            <circle class="buswayfill" cx="561.1" cy="257.9" r="13.1" />
+            <circle class="buswayfill" cx="481.2" cy="254.5" r="13.1" />
+            <circle class="buswayfill" cx="361.9" cy="266.8" r="13.1" />
+            <circle class="buswayfill" cx="505.8" cy="377.3" r="13.1" />
+            <circle class="buswayfill" cx="496.9" cy="255.3" r="13.1" />
+            <circle class="buswayfill" cx="225.9" cy="374.7" r="13.1" />
+            <circle class="buswayfill" cx="497.9" cy="256.1" r="13.1" />
+            <circle class="buswayfill" cx="451.3" cy="283.1" r="13.1" />
+            <circle class="buswayfill" cx="362.7" cy="286.5" r="13.1" />
+            <circle class="buswayfill" cx="257.4" cy="375.5" r="13.1" />
+            <circle class="buswayfill" cx="534.6" cy="143.2" r="13.1" />
+            <circle class="buswayfill" cx="361.7" cy="243.8" r="13.1" />
+            <circle class="buswayfill" cx="473.6" cy="437.0" r="13.1" />
+            <circle class="buswayfill" cx="293.8" cy="236.2" r="13.1" />
+            <circle class="buswayfill" cx="490.1" cy="521.6" r="13.1" />
+            <circle class="buswayfill" cx="327.8" cy="199.3" r="13.1" />
+            <circle class="buswayfill" cx="293.3" cy="248.5" r="13.1" />
+            <circle class="buswayfill" cx="198.1" cy="373.1" r="13.1" />
+            <circle class="buswayfill" cx="169.0" cy="158.4" r="13.1" />
+            <circle class="buswayfill" cx="277.0" cy="173.1" r="13.1" />
+            <circle class="buswayfill" cx="473.6" cy="553.8" r="13.1" />
+            <circle class="buswayfill" cx="479.8" cy="331.0" r="13.1" />
+            <circle class="buswayfill" cx="341.5" cy="319.7" r="13.1" />
+            <circle class="buswayfill" cx="375.0" cy="424.2" r="13.1" />
+            <circle class="buswayfill" cx="500.6" cy="214.7" r="13.1" />
+            <circle class="buswayfill" cx="545.4" cy="50.0" r="13.1" />
+            <circle class="buswayfill" cx="347.5" cy="346.7" r="13.1" />
+            <circle class="buswayfill" cx="204.4" cy="181.7" r="13.1" />
+            <circle class="buswayfill" cx="537.0" cy="310.8" r="13.1" />
+            <circle class="buswayfill" cx="298.8" cy="379.4" r="13.1" />
+            <circle class="buswayfill" cx="382.9" cy="377.1" r="13.1" />
+            <circle class="buswayfill" cx="219.9" cy="260.0" r="13.1" />
+            <circle class="buswayfill" cx="516.8" cy="562.7" r="13.1" />
+            <circle class="buswayfill" cx="341.7" cy="129.6" r="13.1" />
+            <circle class="buswayfill" cx="270.5" cy="189.1" r="13.1" />
+            <circle class="buswayfill" cx="421.9" cy="243.5" r="13.1" />
+            <circle class="buswayfill" cx="501.6" cy="207.4" r="13.1" />
+            <circle class="buswayfill" cx="361.7" cy="256.6" r="13.1" />
+            <circle class="buswayfill" cx="609.8" cy="314.5" r="13.1" />
+            <circle class="buswayfill" cx="300.6" cy="79.3" r="13.1" />
+            <circle class="buswayfill" cx="450.8" cy="121.0" r="13.1" />
+            <circle class="buswayfill" cx="359.3" cy="362.9" r="13.1" />
+            <circle class="buswayfill" cx="546.9" cy="87.7" r="13.1" />
+            <circle class="buswayfill" cx="402.8" cy="225.4" r="13.1" />
+            <circle class="buswayfill" cx="532.8" cy="257.9" r="13.1" />
+            <circle class="buswayfill" cx="444.2" cy="272.1" r="13.1" />
+            <circle class="buswayfill" cx="316.6" cy="338.3" r="13.1" />
+            <circle class="buswayfill" cx="372.1" cy="412.1" r="13.1" />
+            <circle class="buswayfill" cx="266.0" cy="363.7" r="13.1" />
+            <circle class="buswayfill" cx="345.9" cy="196.4" r="13.1" />
+            <circle class="buswayfill" cx="348.6" cy="154.2" r="13.1" />
+            <circle class="buswayfill" cx="89.9" cy="151.9" r="13.1" />
+            <circle class="buswayfill" cx="508.9" cy="185.6" r="13.1" />
+            <circle class="buswayfill" cx="495.0" cy="557.5" r="13.1" />
+            <circle class="buswayfill" cx="325.0" cy="311.9" r="13.1" />
+            <circle class="buswayfill" cx="292.7" cy="234.4" r="13.1" />
+            <circle class="buswayfill" cx="358.0" cy="360.3" r="13.1" />
+            <circle class="buswayfill" cx="453.6" cy="206.6" r="13.1" />
+            <circle class="buswayfill" cx="233.8" cy="509.0" r="13.1" />
+            <circle class="buswayfill" cx="345.1" cy="142.2" r="13.1" />
+            <circle class="buswayfill" cx="164.8" cy="370.5" r="13.1" />
+            <circle class="buswayfill" cx="183.2" cy="369.5" r="13.1" />
+            <circle class="buswayfill" cx="258.4" cy="450.9" r="13.1" />
+            <circle class="buswayfill" cx="438.2" cy="200.0" r="13.1" />
+            <circle class="buswayfill" cx="363.5" cy="513.2" r="13.1" />
+            <circle class="buswayfill" cx="576.3" cy="255.0" r="13.1" />
+            <circle class="buswayfill" cx="703.1" cy="309.8" r="13.1" />
+            <circle class="buswayfill" cx="443.9" cy="274.9" r="13.1" />
+            <circle class="buswayfill" cx="301.1" cy="280.2" r="13.1" />
+            <circle class="buswayfill" cx="210.7" cy="373.9" r="13.1" />
+            <circle class="buswayfill" cx="382.4" cy="202.4" r="13.1" />
+            <circle class="buswayfill" cx="667.2" cy="311.9" r="13.1" />
+            <circle class="buswayfill" cx="545.4" cy="62.3" r="13.1" />
+            <circle class="buswayfill" cx="388.9" cy="288.3" r="13.1" />
+            <circle class="buswayfill" cx="475.1" cy="438.6" r="13.1" />
+            <circle class="buswayfill" cx="375.3" cy="190.4" r="13.1" />
+            <circle class="buswayfill" cx="297.2" cy="381.0" r="13.1" />
+            <circle class="buswayfill" cx="221.4" cy="289.6" r="13.1" />
+            <circle class="buswayfill" cx="249.0" cy="502.2" r="13.1" />
+            <circle class="buswayfill" cx="388.4" cy="350.3" r="13.1" />
+            <circle class="buswayfill" cx="377.4" cy="365.8" r="13.1" />
+            <circle class="buswayfill" cx="461.0" cy="260.3" r="13.1" />
+            <circle class="buswayfill" cx="380.5" cy="376.8" r="13.1" />
+            <circle class="buswayfill" cx="627.4" cy="316.8" r="13.1" />
+            <circle class="buswayfill" cx="263.4" cy="378.1" r="13.1" />
+            <circle class="buswayfill" cx="428.7" cy="130.4" r="13.1" />
+            <circle class="buswayfill" cx="53.7" cy="155.5" r="13.1" />
+            <circle class="buswayfill" cx="479.6" cy="542.0" r="13.1" />
+            <circle class="buswayfill" cx="379.5" cy="438.3" r="13.1" />
+            <circle class="buswayfill" cx="353.0" cy="177.3" r="13.1" />
+            <circle class="buswayfill" cx="500.3" cy="187.5" r="13.1" />
+            <circle class="buswayfill" cx="236.1" cy="179.1" r="13.1" />
+            <circle class="buswayfill" cx="228.8" cy="308.7" r="13.1" />
+            <circle class="buswayfill" cx="79.4" cy="156.6" r="13.1" />
+            <circle class="buswayfill" cx="436.3" cy="167.3" r="13.1" />
+            <circle class="buswayfill" cx="416.7" cy="234.6" r="13.1" />
+            <circle class="buswayfill" cx="481.7" cy="389.1" r="13.1" />
+            <circle class="buswayfill" cx="374.0" cy="282.3" r="13.1" />
+            <circle class="buswayfill" cx="594.6" cy="312.6" r="13.1" />
+            <circle class="buswayfill" cx="453.6" cy="135.9" r="13.1" />
+            <circle class="buswayfill" cx="359.6" cy="289.9" r="13.1" />
+            <circle class="buswayfill" cx="253.4" cy="424.2" r="13.1" />
+            <circle class="buswayfill" cx="475.9" cy="197.4" r="13.1" />
+            <circle class="buswayfill" cx="381.3" cy="310.0" r="13.1" />
+            <circle class="buswayfill" cx="297.4" cy="370.5" r="13.1" />
+            <circle class="buswayfill" cx="242.7" cy="323.1" r="13.1" />
+            <circle class="buswayfill" cx="391.3" cy="135.4" r="13.1" />
+            <circle class="buswayfill" cx="212.0" cy="208.2" r="13.1" />
+            <circle class="buswayfill" cx="381.0" cy="85.4" r="13.1" />
+            <circle class="buswayfill" cx="368.7" cy="386.7" r="13.1" />
+            <circle class="buswayfill" cx="279.1" cy="169.7" r="13.1" />
+            <circle class="buswayfill" cx="257.4" cy="331.0" r="13.1" />
+            <circle class="buswayfill" cx="515.5" cy="175.4" r="13.1" />
+            <circle class="buswayfill" cx="374.5" cy="372.6" r="13.1" />
+            <circle class="buswayfill" cx="382.6" cy="380.2" r="13.1" />
+            <circle class="buswayfill" cx="293.0" cy="186.7" r="13.1" />
+            <circle class="buswayfill" cx="445.8" cy="94.3" r="13.1" />
+            <circle class="buswayfill" cx="527.5" cy="513.5" r="13.1" />
+            <circle class="buswayfill" cx="476.4" cy="339.6" r="13.1" />
+            <circle class="buswayfill" cx="266.0" cy="187.2" r="13.1" />
+            <circle class="buswayfill" cx="381.8" cy="318.7" r="13.1" />
+            <circle class="buswayfill" cx="62.9" cy="336.7" r="13.1" />
+            <circle class="buswayfill" cx="543.5" cy="39.5" r="13.1" />
+            <circle class="buswayfill" cx="288.0" cy="149.3" r="13.1" />
+            <circle class="buswayfill" cx="484.8" cy="426.3" r="13.1" />
+            <circle class="buswayfill" cx="495.3" cy="268.4" r="13.1" />
+            <circle class="buswayfill" cx="101.4" cy="354.8" r="13.1" />
+            <circle class="buswayfill" cx="191.0" cy="162.9" r="13.1" />
+            <circle class="buswayfill" cx="401.2" cy="383.9" r="13.1" />
+            <circle class="buswayfill" cx="369.5" cy="107.6" r="13.1" />
+            <circle class="buswayfill" cx="276.2" cy="54.5" r="13.1" />
+            <circle class="buswayfill" cx="343.8" cy="376.8" r="13.1" />
+            <circle class="buswayfill" cx="559.8" cy="217.9" r="13.1" />
+            <circle class="buswayfill" cx="544.6" cy="208.7" r="13.1" />
+            <circle class="buswayfill" cx="277.3" cy="384.6" r="13.1" />
+            <circle class="buswayfill" cx="425.1" cy="298.8" r="13.1" />
+            <circle class="buswayfill" cx="496.4" cy="327.8" r="13.1" />
+            <circle class="buswayfill" cx="382.4" cy="191.1" r="13.1" />
+            <circle class="buswayfill" cx="456.8" cy="297.2" r="13.1" />
+            <circle class="mrtfill" cx="297.2" cy="376.5" r="13.1" />
+            <circle class="mrtfill" cx="361.7" cy="252.7" r="13.1" />
+            <circle class="mrtfill" cx="361.1" cy="277.0" r="13.1" />
+            <circle class="mrtfill" cx="358.2" cy="298.8" r="13.1" />
+            <circle class="mrtfill" cx="348.3" cy="314.2" r="13.1" />
+            <circle class="mrtfill" cx="323.9" cy="333.6" r="13.1" />
+            <circle class="mrtfill" cx="307.9" cy="344.8" r="13.1" />
+            <circle class="mrtfill" cx="296.4" cy="391.5" r="13.1" />
+            <circle class="mrtfill" cx="293.8" cy="421.0" r="13.1" />
+            <circle class="mrtfill" cx="294.3" cy="449.6" r="13.1" />
+            <circle class="mrtfill" cx="294.3" cy="480.2" r="13.1" />
+            <circle class="mrtfill" cx="281.7" cy="517.1" r="13.1" />
+            <circle class="mrtfill" cx="235.6" cy="508.8" r="13.1" />
+            <circle class="lrtfill" cx="512.6" cy="518.2" r="13.1" />
+            <circle class="lrtfill" cx="579.2" cy="168.6" r="13.1" />
+            <circle class="lrtfill" cx="563.2" cy="194.3" r="13.1" />
+            <circle class="lrtfill" cx="546.2" cy="215.5" r="13.1" />
+            <circle class="lrtfill" cx="540.9" cy="232.0" r="13.1" />
+            <circle class="lrtfill" cx="540.4" cy="254.3" r="13.1" />
+            <circle class="lrtfill" cx="600.7" cy="163.4" r="13.1" />
+            <circle class="lrtfill" cx="451.0" cy="388.8" r="13.1" />
+            <circle class="lrtfill" cx="402.3" cy="385.2" r="13.1" />
+            <circle class="lrtfill" cx="380.5" cy="299.3" r="13.1" />
+            <circle class="lrtfill" cx="385.8" cy="331.5" r="13.1" />
+            <circle class="lrtfill" cx="522.6" cy="561.7" r="13.1" />
+            <circle class="lrtfill" cx="552.2" cy="730.3" r="13.1" />
+            <circle class="lrtfill" cx="729.1" cy="418.2" r="13.1" />
+            <circle class="lrtfill" cx="699.5" cy="423.1" r="13.1" />
+            <circle class="lrtfill" cx="636.6" cy="426.0" r="13.1" />
+            <circle class="lrtfill" cx="388.4" cy="350.3" r="13.1" />
+            <circle class="lrtfill" cx="528.3" cy="599.1" r="13.1" />
+            <circle class="lrtfill" cx="368.2" cy="287.5" r="13.1" />
+            <circle class="lrtfill" cx="469.1" cy="388.6" r="13.1" />
+            <circle class="lrtfill" cx="530.2" cy="395.1" r="13.1" />
+            <circle class="lrtfill" cx="421.1" cy="297.7" r="13.1" />
+            <circle class="lrtfill" cx="432.9" cy="280.4" r="13.1" />
+            <circle class="lrtfill" cx="458.6" cy="262.1" r="13.1" />
+            <circle class="lrtfill" cx="486.7" cy="254.0" r="13.1" />
+            <circle class="lrtfill" cx="517.6" cy="256.9" r="13.1" />
+            <circle class="lrtfill" cx="488.0" cy="395.1" r="13.1" />
+            <circle class="buswaydot" cx="242.4" cy="375.2" r="1.9" />
+            <circle class="buswaydot" cx="539.3" cy="125.4" r="1.9" />
+            <circle class="buswaydot" cx="500.6" cy="392.2" r="1.9" />
+            <circle class="buswaydot" cx="682.4" cy="307.7" r="1.9" />
+            <circle class="buswaydot" cx="331.3" cy="105.8" r="1.9" />
+            <circle class="buswaydot" cx="361.1" cy="229.9" r="1.9" />
+            <circle class="buswaydot" cx="517.6" cy="191.1" r="1.9" />
+            <circle class="buswaydot" cx="461.5" cy="308.7" r="1.9" />
+            <circle class="buswaydot" cx="475.9" cy="455.1" r="1.9" />
+            <circle class="buswaydot" cx="517.1" cy="313.2" r="1.9" />
+            <circle class="buswaydot" cx="486.9" cy="111.5" r="1.9" />
+            <circle class="buswaydot" cx="398.9" cy="384.1" r="1.9" />
+            <circle class="buswaydot" cx="282.2" cy="100.5" r="1.9" />
+            <circle class="buswaydot" cx="313.7" cy="86.4" r="1.9" />
+            <circle class="buswaydot" cx="437.9" cy="388.3" r="1.9" />
+            <circle class="buswaydot" cx="493.5" cy="253.5" r="1.9" />
+            <circle class="buswaydot" cx="456.5" cy="117.3" r="1.9" />
+            <circle class="buswaydot" cx="381.0" cy="208.4" r="1.9" />
+            <circle class="buswaydot" cx="494.3" cy="406.6" r="1.9" />
+            <circle class="buswaydot" cx="333.1" cy="101.9" r="1.9" />
+            <circle class="buswaydot" cx="409.1" cy="293.5" r="1.9" />
+            <circle class="buswaydot" cx="310.6" cy="108.1" r="1.9" />
+            <circle class="buswaydot" cx="406.7" cy="212.9" r="1.9" />
+            <circle class="buswaydot" cx="495.3" cy="254.5" r="1.9" />
+            <circle class="buswaydot" cx="384.2" cy="101.3" r="1.9" />
+            <circle class="buswaydot" cx="361.4" cy="212.6" r="1.9" />
+            <circle class="buswaydot" cx="218.6" cy="236.4" r="1.9" />
+            <circle class="buswaydot" cx="506.3" cy="314.0" r="1.9" />
+            <circle class="buswaydot" cx="397.6" cy="210.8" r="1.9" />
+            <circle class="buswaydot" cx="578.9" cy="241.9" r="1.9" />
+            <circle class="buswaydot" cx="340.4" cy="109.5" r="1.9" />
+            <circle class="buswaydot" cx="520.7" cy="257.4" r="1.9" />
+            <circle class="buswaydot" cx="411.4" cy="218.1" r="1.9" />
+            <circle class="buswaydot" cx="347.2" cy="152.4" r="1.9" />
+            <circle class="buswaydot" cx="274.4" cy="188.0" r="1.9" />
+            <circle class="buswaydot" cx="350.4" cy="163.4" r="1.9" />
+            <circle class="buswaydot" cx="485.6" cy="193.0" r="1.9" />
+            <circle class="buswaydot" cx="475.1" cy="316.0" r="1.9" />
+            <circle class="buswaydot" cx="465.2" cy="202.4" r="1.9" />
+            <circle class="buswaydot" cx="416.4" cy="388.3" r="1.9" />
+            <circle class="buswaydot" cx="534.1" cy="201.1" r="1.9" />
+            <circle class="buswaydot" cx="514.2" cy="511.1" r="1.9" />
+            <circle class="buswaydot" cx="108.0" cy="154.2" r="1.9" />
+            <circle class="buswaydot" cx="586.8" cy="231.2" r="1.9" />
+            <circle class="buswaydot" cx="443.4" cy="149.8" r="1.9" />
+            <circle class="buswaydot" cx="328.4" cy="330.2" r="1.9" />
+            <circle class="buswaydot" cx="470.7" cy="255.8" r="1.9" />
+            <circle class="buswaydot" cx="495.8" cy="314.5" r="1.9" />
+            <circle class="buswaydot" cx="353.8" cy="307.7" r="1.9" />
+            <circle class="buswaydot" cx="347.0" cy="344.3" r="1.9" />
+            <circle class="buswaydot" cx="386.3" cy="109.5" r="1.9" />
+            <circle class="buswaydot" cx="385.8" cy="331.5" r="1.9" />
+            <circle class="buswaydot" cx="412.8" cy="217.9" r="1.9" />
+            <circle class="buswaydot" cx="382.9" cy="219.7" r="1.9" />
+            <circle class="buswaydot" cx="516.5" cy="38.2" r="1.9" />
+            <circle class="buswaydot" cx="297.2" cy="379.4" r="1.9" />
+            <circle class="buswaydot" cx="362.2" cy="233.6" r="1.9" />
+            <circle class="buswaydot" cx="392.6" cy="186.2" r="1.9" />
+            <circle class="buswaydot" cx="479.3" cy="367.6" r="1.9" />
+            <circle class="buswaydot" cx="494.8" cy="289.3" r="1.9" />
+            <circle class="buswaydot" cx="435.0" cy="266.6" r="1.9" />
+            <circle class="buswaydot" cx="294.3" cy="248.2" r="1.9" />
+            <circle class="buswaydot" cx="403.8" cy="186.2" r="1.9" />
+            <circle class="buswaydot" cx="302.4" cy="214.5" r="1.9" />
+            <circle class="buswaydot" cx="546.4" cy="62.3" r="1.9" />
+            <circle class="buswaydot" cx="379.2" cy="480.2" r="1.9" />
+            <circle class="buswaydot" cx="495.0" cy="558.3" r="1.9" />
+            <circle class="buswaydot" cx="317.1" cy="98.5" r="1.9" />
+            <circle class="buswaydot" cx="401.2" cy="176.2" r="1.9" />
+            <circle class="buswaydot" cx="467.8" cy="387.5" r="1.9" />
+            <circle class="buswaydot" cx="352.5" cy="552.0" r="1.9" />
+            <circle class="buswaydot" cx="253.2" cy="412.9" r="1.9" />
+            <circle class="buswaydot" cx="477.5" cy="352.7" r="1.9" />
+            <circle class="buswaydot" cx="479.6" cy="315.8" r="1.9" />
+            <circle class="buswaydot" cx="139.2" cy="156.1" r="1.9" />
+            <circle class="buswaydot" cx="380.8" cy="469.5" r="1.9" />
+            <circle class="buswaydot" cx="321.8" cy="377.6" r="1.9" />
+            <circle class="buswaydot" cx="283.3" cy="211.6" r="1.9" />
+            <circle class="buswaydot" cx="445.0" cy="207.9" r="1.9" />
+            <circle class="buswaydot" cx="228.0" cy="490.2" r="1.9" />
+            <circle class="buswaydot" cx="541.4" cy="257.9" r="1.9" />
+            <circle class="buswaydot" cx="336.8" cy="330.2" r="1.9" />
+            <circle class="buswaydot" cx="348.3" cy="111.5" r="1.9" />
+            <circle class="buswaydot" cx="447.9" cy="83.0" r="1.9" />
+            <circle class="buswaydot" cx="370.8" cy="223.9" r="1.9" />
+            <circle class="buswaydot" cx="511.8" cy="256.3" r="1.9" />
+            <circle class="buswaydot" cx="426.1" cy="299.5" r="1.9" />
+            <circle class="buswaydot" cx="380.5" cy="299.0" r="1.9" />
+            <circle class="buswaydot" cx="453.6" cy="388.6" r="1.9" />
+            <circle class="buswaydot" cx="501.6" cy="357.9" r="1.9" />
+            <circle class="buswaydot" cx="303.7" cy="348.0" r="1.9" />
+            <circle class="buswaydot" cx="560.0" cy="310.3" r="1.9" />
+            <circle class="buswaydot" cx="280.4" cy="82.0" r="1.9" />
+            <circle class="buswaydot" cx="429.5" cy="257.7" r="1.9" />
+            <circle class="buswaydot" cx="370.3" cy="498.6" r="1.9" />
+            <circle class="buswaydot" cx="323.4" cy="311.3" r="1.9" />
+            <circle class="buswaydot" cx="392.3" cy="205.5" r="1.9" />
+            <circle class="buswaydot" cx="385.5" cy="360.6" r="1.9" />
+            <circle class="buswaydot" cx="349.9" cy="163.4" r="1.9" />
+            <circle class="buswaydot" cx="284.3" cy="126.5" r="1.9" />
+            <circle class="buswaydot" cx="499.0" cy="242.2" r="1.9" />
+            <circle class="buswaydot" cx="453.6" cy="387.5" r="1.9" />
+            <circle class="buswaydot" cx="280.9" cy="211.0" r="1.9" />
+            <circle class="buswaydot" cx="119.0" cy="156.6" r="1.9" />
+            <circle class="buswaydot" cx="437.9" cy="387.8" r="1.9" />
+            <circle class="buswaydot" cx="353.5" cy="177.3" r="1.9" />
+            <circle class="buswaydot" cx="305.8" cy="388.3" r="1.9" />
+            <circle class="buswaydot" cx="468.1" cy="388.3" r="1.9" />
+            <circle class="buswaydot" cx="571.6" cy="310.5" r="1.9" />
+            <circle class="buswaydot" cx="107.4" cy="355.1" r="1.9" />
+            <circle class="buswaydot" cx="487.7" cy="395.1" r="1.9" />
+            <circle class="buswaydot" cx="643.4" cy="318.7" r="1.9" />
+            <circle class="buswaydot" cx="359.3" cy="522.6" r="1.9" />
+            <circle class="buswaydot" cx="561.1" cy="257.9" r="1.9" />
+            <circle class="buswaydot" cx="481.2" cy="254.5" r="1.9" />
+            <circle class="buswaydot" cx="361.9" cy="266.8" r="1.9" />
+            <circle class="buswaydot" cx="505.8" cy="377.3" r="1.9" />
+            <circle class="buswaydot" cx="496.9" cy="255.3" r="1.9" />
+            <circle class="buswaydot" cx="225.9" cy="374.7" r="1.9" />
+            <circle class="buswaydot" cx="497.9" cy="256.1" r="1.9" />
+            <circle class="buswaydot" cx="451.3" cy="283.1" r="1.9" />
+            <circle class="buswaydot" cx="362.7" cy="286.5" r="1.9" />
+            <circle class="buswaydot" cx="257.4" cy="375.5" r="1.9" />
+            <circle class="buswaydot" cx="534.6" cy="143.2" r="1.9" />
+            <circle class="buswaydot" cx="361.7" cy="243.8" r="1.9" />
+            <circle class="buswaydot" cx="473.6" cy="437.0" r="1.9" />
+            <circle class="buswaydot" cx="293.8" cy="236.2" r="1.9" />
+            <circle class="buswaydot" cx="490.1" cy="521.6" r="1.9" />
+            <circle class="buswaydot" cx="327.8" cy="199.3" r="1.9" />
+            <circle class="buswaydot" cx="293.3" cy="248.5" r="1.9" />
+            <circle class="buswaydot" cx="198.1" cy="373.1" r="1.9" />
+            <circle class="buswaydot" cx="169.0" cy="158.4" r="1.9" />
+            <circle class="buswaydot" cx="277.0" cy="173.1" r="1.9" />
+            <circle class="buswaydot" cx="473.6" cy="553.8" r="1.9" />
+            <circle class="buswaydot" cx="479.8" cy="331.0" r="1.9" />
+            <circle class="buswaydot" cx="341.5" cy="319.7" r="1.9" />
+            <circle class="buswaydot" cx="375.0" cy="424.2" r="1.9" />
+            <circle class="buswaydot" cx="500.6" cy="214.7" r="1.9" />
+            <circle class="buswaydot" cx="545.4" cy="50.0" r="1.9" />
+            <circle class="buswaydot" cx="347.5" cy="346.7" r="1.9" />
+            <circle class="buswaydot" cx="204.4" cy="181.7" r="1.9" />
+            <circle class="buswaydot" cx="537.0" cy="310.8" r="1.9" />
+            <circle class="buswaydot" cx="298.8" cy="379.4" r="1.9" />
+            <circle class="buswaydot" cx="382.9" cy="377.1" r="1.9" />
+            <circle class="buswaydot" cx="219.9" cy="260.0" r="1.9" />
+            <circle class="buswaydot" cx="516.8" cy="562.7" r="1.9" />
+            <circle class="buswaydot" cx="341.7" cy="129.6" r="1.9" />
+            <circle class="buswaydot" cx="270.5" cy="189.1" r="1.9" />
+            <circle class="buswaydot" cx="421.9" cy="243.5" r="1.9" />
+            <circle class="buswaydot" cx="501.6" cy="207.4" r="1.9" />
+            <circle class="buswaydot" cx="361.7" cy="256.6" r="1.9" />
+            <circle class="buswaydot" cx="609.8" cy="314.5" r="1.9" />
+            <circle class="buswaydot" cx="300.6" cy="79.3" r="1.9" />
+            <circle class="buswaydot" cx="450.8" cy="121.0" r="1.9" />
+            <circle class="buswaydot" cx="359.3" cy="362.9" r="1.9" />
+            <circle class="buswaydot" cx="546.9" cy="87.7" r="1.9" />
+            <circle class="buswaydot" cx="402.8" cy="225.4" r="1.9" />
+            <circle class="buswaydot" cx="532.8" cy="257.9" r="1.9" />
+            <circle class="buswaydot" cx="444.2" cy="272.1" r="1.9" />
+            <circle class="buswaydot" cx="316.6" cy="338.3" r="1.9" />
+            <circle class="buswaydot" cx="372.1" cy="412.1" r="1.9" />
+            <circle class="buswaydot" cx="266.0" cy="363.7" r="1.9" />
+            <circle class="buswaydot" cx="345.9" cy="196.4" r="1.9" />
+            <circle class="buswaydot" cx="348.6" cy="154.2" r="1.9" />
+            <circle class="buswaydot" cx="89.9" cy="151.9" r="1.9" />
+            <circle class="buswaydot" cx="508.9" cy="185.6" r="1.9" />
+            <circle class="buswaydot" cx="495.0" cy="557.5" r="1.9" />
+            <circle class="buswaydot" cx="325.0" cy="311.9" r="1.9" />
+            <circle class="buswaydot" cx="292.7" cy="234.4" r="1.9" />
+            <circle class="buswaydot" cx="358.0" cy="360.3" r="1.9" />
+            <circle class="buswaydot" cx="453.6" cy="206.6" r="1.9" />
+            <circle class="buswaydot" cx="233.8" cy="509.0" r="1.9" />
+            <circle class="buswaydot" cx="345.1" cy="142.2" r="1.9" />
+            <circle class="buswaydot" cx="164.8" cy="370.5" r="1.9" />
+            <circle class="buswaydot" cx="183.2" cy="369.5" r="1.9" />
+            <circle class="buswaydot" cx="258.4" cy="450.9" r="1.9" />
+            <circle class="buswaydot" cx="438.2" cy="200.0" r="1.9" />
+            <circle class="buswaydot" cx="363.5" cy="513.2" r="1.9" />
+            <circle class="buswaydot" cx="576.3" cy="255.0" r="1.9" />
+            <circle class="buswaydot" cx="703.1" cy="309.8" r="1.9" />
+            <circle class="buswaydot" cx="443.9" cy="274.9" r="1.9" />
+            <circle class="buswaydot" cx="301.1" cy="280.2" r="1.9" />
+            <circle class="buswaydot" cx="210.7" cy="373.9" r="1.9" />
+            <circle class="buswaydot" cx="382.4" cy="202.4" r="1.9" />
+            <circle class="buswaydot" cx="667.2" cy="311.9" r="1.9" />
+            <circle class="buswaydot" cx="545.4" cy="62.3" r="1.9" />
+            <circle class="buswaydot" cx="388.9" cy="288.3" r="1.9" />
+            <circle class="buswaydot" cx="475.1" cy="438.6" r="1.9" />
+            <circle class="buswaydot" cx="375.3" cy="190.4" r="1.9" />
+            <circle class="buswaydot" cx="297.2" cy="381.0" r="1.9" />
+            <circle class="buswaydot" cx="221.4" cy="289.6" r="1.9" />
+            <circle class="buswaydot" cx="249.0" cy="502.2" r="1.9" />
+            <circle class="buswaydot" cx="388.4" cy="350.3" r="1.9" />
+            <circle class="buswaydot" cx="377.4" cy="365.8" r="1.9" />
+            <circle class="buswaydot" cx="461.0" cy="260.3" r="1.9" />
+            <circle class="buswaydot" cx="380.5" cy="376.8" r="1.9" />
+            <circle class="buswaydot" cx="627.4" cy="316.8" r="1.9" />
+            <circle class="buswaydot" cx="263.4" cy="378.1" r="1.9" />
+            <circle class="buswaydot" cx="428.7" cy="130.4" r="1.9" />
+            <circle class="buswaydot" cx="53.7" cy="155.5" r="1.9" />
+            <circle class="buswaydot" cx="479.6" cy="542.0" r="1.9" />
+            <circle class="buswaydot" cx="379.5" cy="438.3" r="1.9" />
+            <circle class="buswaydot" cx="353.0" cy="177.3" r="1.9" />
+            <circle class="buswaydot" cx="500.3" cy="187.5" r="1.9" />
+            <circle class="buswaydot" cx="236.1" cy="179.1" r="1.9" />
+            <circle class="buswaydot" cx="228.8" cy="308.7" r="1.9" />
+            <circle class="buswaydot" cx="79.4" cy="156.6" r="1.9" />
+            <circle class="buswaydot" cx="436.3" cy="167.3" r="1.9" />
+            <circle class="buswaydot" cx="416.7" cy="234.6" r="1.9" />
+            <circle class="buswaydot" cx="481.7" cy="389.1" r="1.9" />
+            <circle class="buswaydot" cx="374.0" cy="282.3" r="1.9" />
+            <circle class="buswaydot" cx="594.6" cy="312.6" r="1.9" />
+            <circle class="buswaydot" cx="453.6" cy="135.9" r="1.9" />
+            <circle class="buswaydot" cx="359.6" cy="289.9" r="1.9" />
+            <circle class="buswaydot" cx="253.4" cy="424.2" r="1.9" />
+            <circle class="buswaydot" cx="475.9" cy="197.4" r="1.9" />
+            <circle class="buswaydot" cx="381.3" cy="310.0" r="1.9" />
+            <circle class="buswaydot" cx="297.4" cy="370.5" r="1.9" />
+            <circle class="buswaydot" cx="242.7" cy="323.1" r="1.9" />
+            <circle class="buswaydot" cx="391.3" cy="135.4" r="1.9" />
+            <circle class="buswaydot" cx="212.0" cy="208.2" r="1.9" />
+            <circle class="buswaydot" cx="381.0" cy="85.4" r="1.9" />
+            <circle class="buswaydot" cx="368.7" cy="386.7" r="1.9" />
+            <circle class="buswaydot" cx="279.1" cy="169.7" r="1.9" />
+            <circle class="buswaydot" cx="257.4" cy="331.0" r="1.9" />
+            <circle class="buswaydot" cx="515.5" cy="175.4" r="1.9" />
+            <circle class="buswaydot" cx="374.5" cy="372.6" r="1.9" />
+            <circle class="buswaydot" cx="382.6" cy="380.2" r="1.9" />
+            <circle class="buswaydot" cx="293.0" cy="186.7" r="1.9" />
+            <circle class="buswaydot" cx="445.8" cy="94.3" r="1.9" />
+            <circle class="buswaydot" cx="527.5" cy="513.5" r="1.9" />
+            <circle class="buswaydot" cx="476.4" cy="339.6" r="1.9" />
+            <circle class="buswaydot" cx="266.0" cy="187.2" r="1.9" />
+            <circle class="buswaydot" cx="381.8" cy="318.7" r="1.9" />
+            <circle class="buswaydot" cx="62.9" cy="336.7" r="1.9" />
+            <circle class="buswaydot" cx="543.5" cy="39.5" r="1.9" />
+            <circle class="buswaydot" cx="288.0" cy="149.3" r="1.9" />
+            <circle class="buswaydot" cx="484.8" cy="426.3" r="1.9" />
+            <circle class="buswaydot" cx="495.3" cy="268.4" r="1.9" />
+            <circle class="buswaydot" cx="101.4" cy="354.8" r="1.9" />
+            <circle class="buswaydot" cx="191.0" cy="162.9" r="1.9" />
+            <circle class="buswaydot" cx="401.2" cy="383.9" r="1.9" />
+            <circle class="buswaydot" cx="369.5" cy="107.6" r="1.9" />
+            <circle class="buswaydot" cx="276.2" cy="54.5" r="1.9" />
+            <circle class="buswaydot" cx="343.8" cy="376.8" r="1.9" />
+            <circle class="buswaydot" cx="559.8" cy="217.9" r="1.9" />
+            <circle class="buswaydot" cx="544.6" cy="208.7" r="1.9" />
+            <circle class="buswaydot" cx="277.3" cy="384.6" r="1.9" />
+            <circle class="buswaydot" cx="425.1" cy="298.8" r="1.9" />
+            <circle class="buswaydot" cx="496.4" cy="327.8" r="1.9" />
+            <circle class="buswaydot" cx="382.4" cy="191.1" r="1.9" />
+            <circle class="buswaydot" cx="456.8" cy="297.2" r="1.9" />
+            <circle class="mrtdot" cx="297.2" cy="376.5" r="1.9" />
+            <circle class="mrtdot" cx="361.7" cy="252.7" r="1.9" />
+            <circle class="mrtdot" cx="361.1" cy="277.0" r="1.9" />
+            <circle class="mrtdot" cx="358.2" cy="298.8" r="1.9" />
+            <circle class="mrtdot" cx="348.3" cy="314.2" r="1.9" />
+            <circle class="mrtdot" cx="323.9" cy="333.6" r="1.9" />
+            <circle class="mrtdot" cx="307.9" cy="344.8" r="1.9" />
+            <circle class="mrtdot" cx="296.4" cy="391.5" r="1.9" />
+            <circle class="mrtdot" cx="293.8" cy="421.0" r="1.9" />
+            <circle class="mrtdot" cx="294.3" cy="449.6" r="1.9" />
+            <circle class="mrtdot" cx="294.3" cy="480.2" r="1.9" />
+            <circle class="mrtdot" cx="281.7" cy="517.1" r="1.9" />
+            <circle class="mrtdot" cx="235.6" cy="508.8" r="1.9" />
+            <circle class="lrtdot" cx="512.6" cy="518.2" r="1.9" />
+            <circle class="lrtdot" cx="579.2" cy="168.6" r="1.9" />
+            <circle class="lrtdot" cx="563.2" cy="194.3" r="1.9" />
+            <circle class="lrtdot" cx="546.2" cy="215.5" r="1.9" />
+            <circle class="lrtdot" cx="540.9" cy="232.0" r="1.9" />
+            <circle class="lrtdot" cx="540.4" cy="254.3" r="1.9" />
+            <circle class="lrtdot" cx="600.7" cy="163.4" r="1.9" />
+            <circle class="lrtdot" cx="451.0" cy="388.8" r="1.9" />
+            <circle class="lrtdot" cx="402.3" cy="385.2" r="1.9" />
+            <circle class="lrtdot" cx="380.5" cy="299.3" r="1.9" />
+            <circle class="lrtdot" cx="385.8" cy="331.5" r="1.9" />
+            <circle class="lrtdot" cx="522.6" cy="561.7" r="1.9" />
+            <circle class="lrtdot" cx="552.2" cy="730.3" r="1.9" />
+            <circle class="lrtdot" cx="729.1" cy="418.2" r="1.9" />
+            <circle class="lrtdot" cx="699.5" cy="423.1" r="1.9" />
+            <circle class="lrtdot" cx="636.6" cy="426.0" r="1.9" />
+            <circle class="lrtdot" cx="388.4" cy="350.3" r="1.9" />
+            <circle class="lrtdot" cx="528.3" cy="599.1" r="1.9" />
+            <circle class="lrtdot" cx="368.2" cy="287.5" r="1.9" />
+            <circle class="lrtdot" cx="469.1" cy="388.6" r="1.9" />
+            <circle class="lrtdot" cx="530.2" cy="395.1" r="1.9" />
+            <circle class="lrtdot" cx="421.1" cy="297.7" r="1.9" />
+            <circle class="lrtdot" cx="432.9" cy="280.4" r="1.9" />
+            <circle class="lrtdot" cx="458.6" cy="262.1" r="1.9" />
+            <circle class="lrtdot" cx="486.7" cy="254.0" r="1.9" />
+            <circle class="lrtdot" cx="517.6" cy="256.9" r="1.9" />
+            <circle class="lrtdot" cx="488.0" cy="395.1" r="1.9" />
+            <text class="area" x="484.8" y="117.8">JAKARTA UTARA</text>
+            <text class="area" x="131.0" y="157.1">JAKARTA BARAT</text>
+            <text class="area" x="419.3" y="274.9">JAKARTA PUSAT</text>
+            <text class="area" x="288.3" y="510.6">JAKARTA SELATAN</text>
+            <text class="area" x="642.1" y="405.9">JAKARTA TIMUR</text>
+            <line
+              class="scalebar"
+              x1="18"
+              y1="707"
+              x2="136.40227936902937"
+              y2="707"
+            />
+            <text class="scaletext" x="18" y="699">5 km</text>
+          </svg>
+        </div>
+        <ul class="legend">
+          <li>
+            <span class="swatch busway"></span>TransJakarta busway station
+          </li>
+          <li><span class="swatch mrt"></span>MRT station</li>
+          <li><span class="swatch lrt"></span>LRT station</li>
+        </ul>
+        <figcaption>
+          Circles at 552 m, the straight-line distance a ten-minute walk comes
+          to on Jakarta's street network. The coastline is OpenStreetMap's,
+          drawn into the page; nothing here is fetched when the page opens.
+        </figcaption>
+      </figure>
+
+      <h2 id="walk">
+        What a short walk means here<button
+          class="permalink"
+          type="button"
+          data-section="walk"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Ten minutes at an ordinary pace is about 800 m of walking. The map does
+        not route a walk from every point in the city: it draws a straight-line
+        radius that stands for those 800 m, and the conversion between the two
+        is measured rather than assumed. For 24 walks routed in Jakarta on the
+        same day, from a place to its nearest busway stop on OpenStreetMap's
+        foot paths, the street distance was 1.45 times the straight line at the
+        median (the middle half ran from 1.34 to 1.54). So 800 m on the street
+        is about 550 m in a straight line, and the circles are 552 m.
+      </p>
+      <p>
+        The gap between the two is the thing to keep in mind: a straight line
+        crosses rivers, toll roads and rail lines that a walk has to go around.
+        A station can sit inside the circle and still be a twenty-minute walk
+        from a particular address, and a place just outside a circle can have a
+        short walk to the same station. The circles are a summary of the city,
+        not a route from your door.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Walk</th>
+            <th>On the street</th>
+            <th>Straight line</th>
+            <th>Busway</th>
+            <th>MRT</th>
+            <th>LRT</th>
+            <th>Any of the three</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Walk">5 min</td>
+            <td data-label="On the street">about 400 m</td>
+            <td data-label="Straight line">276 m</td>
+            <td data-label="Busway">8%</td>
+            <td data-label="MRT">0.3%</td>
+            <td data-label="LRT">0.9%</td>
+            <td data-label="Any of the three">8%</td>
+          </tr>
+          <tr>
+            <td data-label="Walk">10 min</td>
+            <td data-label="On the street">about 800 m</td>
+            <td data-label="Straight line">552 m</td>
+            <td data-label="Busway">23%</td>
+            <td data-label="MRT">1.7%</td>
+            <td data-label="LRT">3.1%</td>
+            <td data-label="Any of the three">24%</td>
+          </tr>
+          <tr>
+            <td data-label="Walk">15 min</td>
+            <td data-label="On the street">about 1,200 m</td>
+            <td data-label="Straight line">828 m</td>
+            <td data-label="Busway">35%</td>
+            <td data-label="MRT">3.5%</td>
+            <td data-label="LRT">6.3%</td>
+            <td data-label="Any of the three">38%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Those shares are of 2,604 cells of about 500 m across whose centre falls
+        inside Jakarta's boundary and on land, about 651 km². The cell counts as
+        covered when a station of that mode is within the straight-line radius
+        of its centre, so a cell on the edge of a circle can be counted when
+        part of it is not covered.
+      </p>
+
+      <h2 id="gaps">
+        Where nothing reaches<button
+          class="permalink"
+          type="button"
+          data-section="gaps"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Three areas hold most of the 76% of Jakarta that no station of the three
+        reaches within a ten-minute walk. They are the outer edges of the city,
+        and the names below are what a reverse lookup of each area's centre
+        returns, not a district boundary.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Where</th>
+            <th>Size</th>
+            <th>What it is</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Area">Pasar Rebo and the south-east</td>
+            <td data-label="Where">around -6.295, 106.857</td>
+            <td data-label="Size">about 190 km²</td>
+            <td data-label="What it is">
+              the wedge between the Ciliwung and the Jagorawi toll road, out to
+              the Depok border: Pasar Minggu, Jagakarsa, Ciracas, Cipayung. No
+              busway corridor runs through it, and the LRT Jabodebek only clips
+              its eastern edge.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Area">Kembangan and the west</td>
+            <td data-label="Where">around -6.162, 106.749</td>
+            <td data-label="Size">about 135 km²</td>
+            <td data-label="What it is">
+              west of the outer ring road: Kembangan, Kebon Jeruk, Srengseng,
+              Meruya, out towards Tangerang. Corridor 8 and the Daan Mogot
+              corridors pass north and south of it.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Area">Cilincing and the north-east</td>
+            <td data-label="Where">around -6.152, 106.921</td>
+            <td data-label="Size">about 130 km²</td>
+            <td data-label="What it is">
+              the port and industrial edge: Cilincing, Sukapura, Marunda,
+              Rorotan, Cakung. Corridor 10 runs along its western side and
+              stops.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The rest of the uncovered city is small pockets: Tebet and the blocks
+        between corridors 5, 6 and 7 (about 8 km²), the stretch between Kalibata
+        and Pasar Minggu, and the land inside the Pluit and Ancol reclamation
+        that the coast mask still counts.
+      </p>
+
+      <h2 id="limits">
+        What this leaves out<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>The angkot and the ordinary buses are not counted.</b> Mikrotrans,
+          the routes numbered JAK.xx, and TransJakarta's non-busway buses reach
+          far more of the city than the busway does, in smaller vehicles and at
+          lower frequency. Counting them would paint nearly the whole city as
+          covered, which is true in a way that says little about getting
+          anywhere quickly.
+        </li>
+        <li>
+          <b>KRL is not counted either.</b> The commuter rail reaches Bekasi,
+          Depok, Tangerang and Bogor, and has stations inside several of the
+          areas marked as gaps here.
+        </li>
+        <li>
+          <b>A station is not a service.</b> Nothing here counts frequency,
+          hours, crowding or whether the bus actually stops. The station data is
+          a schedule, not a promise.
+        </li>
+        <li>
+          <b>The circles are not isochrones.</b> A real walk goes around what it
+          cannot cross. The 1.45 factor is the median of 24 measured walks, so
+          about half of the real walks are longer than the circle suggests.
+        </li>
+        <li>
+          <b>The sea mask is a coastline, not a land survey.</b> Cells over
+          Jakarta Bay are excluded by the coastline drawn from OpenStreetMap;
+          reclaimed land north of it is counted as covered city.
+        </li>
+        <li>
+          <b>MRT is the north-south line as it runs today,</b> Lebak Bulus to
+          Bundaran HI, and LRT is LRT Jakarta and LRT Jabodebek together. Lines
+          under construction are not in the station data.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://gtfs.transjakarta.co.id/files/file_gtfs.zip"
+            >TransJakarta's GTFS feed</a
+          >, downloaded 19 December 2026: the 252 busway stations, from the
+          routes the operator files as BRT.
+        </li>
+        <li>
+          <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, read 19
+          December 2026: the 13 MRT and 27 LRT stations, the coastline, and the
+          city boundary.
+        </li>
+        <li>
+          <a href="https://routing.openstreetmap.de/"
+            >OpenStreetMap's foot routing</a
+          >: the 24 walks that turn a walk length into a straight-line radius,
+          routed 19 December 2026. The walks themselves are on
+          <a href="../jakarta-3d-print-shops/">the 3D print shops page</a>.
+        </li>
+        <li>
+          <a href="https://nominatim.openstreetmap.org/">Nominatim</a>: the
+          boundary polygon and the area names in the gaps table, looked up 19
+          December 2026.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
