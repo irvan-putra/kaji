@@ -20,4 +20,7 @@ def test_anchor_on_its_own_page(tmp_path):
     root = site(tmp_path, {"bend/index.html": '<h2 id="one">One</h2>'})
     page = root / "bend/index.html"
     assert check_links.resolve("#one", page, root) == (True, "")
-    assert check_links.resolve("#gone", page, root) == (False, "no id or heading with that anchor on this page")
+    assert check_links.resolve("#gone", page, root) == (
+        False,
+        "no id or heading with that anchor on this page",
+    )

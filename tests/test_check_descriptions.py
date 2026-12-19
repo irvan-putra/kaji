@@ -47,7 +47,10 @@ def test_an_empty_or_too_short_description_fails(tmp_path, monkeypatch, capsys):
     assert "empty description: bend" in capsys.readouterr().err
     build(tmp_path, {"bend": "Bend"}, {"bend": "Too short."}, monkeypatch)
     assert desc.main() == 1
-    assert "description too short to say anything (10 chars): bend" in capsys.readouterr().err
+    assert (
+        "description too short to say anything (10 chars): bend"
+        in capsys.readouterr().err
+    )
 
 
 def test_a_placeholder_fails(tmp_path, monkeypatch, capsys):
@@ -57,13 +60,20 @@ def test_a_placeholder_fails(tmp_path, monkeypatch, capsys):
 
 
 def test_a_description_for_a_page_that_is_gone_fails(tmp_path, monkeypatch, capsys):
-    build(tmp_path, {"bend": "Bend"}, {"bend": LONG, "gone": LONG + " Gone."}, monkeypatch)
+    build(
+        tmp_path, {"bend": "Bend"}, {"bend": LONG, "gone": LONG + " Gone."}, monkeypatch
+    )
     assert desc.main() == 1
     assert "description for a page that does not exist: gone" in capsys.readouterr().err
 
 
 def test_a_duplicate_description_fails(tmp_path, monkeypatch, capsys):
-    build(tmp_path, {"bend": "Bend", "short": "Short"}, {"bend": LONG, "short": LONG.upper()}, monkeypatch)
+    build(
+        tmp_path,
+        {"bend": "Bend", "short": "Short"},
+        {"bend": LONG, "short": LONG.upper()},
+        monkeypatch,
+    )
     assert desc.main() == 1
     assert "duplicate description: short and bend" in capsys.readouterr().err
 
