@@ -218,3 +218,14 @@ def test_the_build_writes_three_pages_and_runs_prettier(tmp_path, monkeypatch, c
     assert calls[-1][0][:3] == ["npx", "prettier", "--write"]
     assert calls[-1][1]["cwd"] == root
     assert capsys.readouterr().out.strip() == "ok"
+
+
+def test_a_shallow_clone_stops_the_build(tmp_path, monkeypatch):
+    repo(tmp_path, monkeypatch)
+    monkeypatch.setattr(gallery.subprocess, "run", git_says("true\n"))
+    try:
+        gallery.require_full_history()
+    except SystemExit as stop:
+        assert "shallow" in str(stop.code)
+    else:
+        raise AssertionError("expected the build to refuse")
