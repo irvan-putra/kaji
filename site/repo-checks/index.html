@@ -722,6 +722,10 @@
       function refresh() {
         const data = {};
         const lines = ["Kaji review: which repos get cetakan's checks"];
+        // Nothing is written into the review until he acts: an empty box says nothing, where a
+        // list of "skip" lines would look like a decision he had already made.
+        const skipped = [];
+        let acted = false;
         for (const card of cards) {
           const note = card.querySelector("[data-note]");
           const box = card.querySelector('input[type="checkbox"]');
@@ -732,10 +736,12 @@
               checked: box.checked,
               note: note.value,
             };
-            lines.push(
-              `${card.dataset.title}: ${box.checked ? "do it" : "skip"}`,
-            );
+            if (box.checked) {
+              acted = true;
+              lines.push(`${card.dataset.title}: do it`);
+            } else skipped.push(card.dataset.title);
           } else if (radio) {
+            acted = true;
             data[card.dataset.card] = { choice: radio.value, note: note.value };
             lines.push(
               `${card.dataset.title}: ${radio.value}. ${radio.dataset.label}`,
@@ -743,7 +749,9 @@
           }
           if (comment) lines.push(`${card.dataset.title} note: ${comment}`);
         }
-        output.value = lines.length > 1 ? lines.join("\n") : "";
+        if (skipped.length && skipped.length < 8)
+          lines.push(`Not now: ${skipped.join(", ")}`);
+        output.value = acted || lines.length > 1 ? lines.join("\n") : "";
         try {
           localStorage.setItem(key, JSON.stringify(data));
         } catch {}
