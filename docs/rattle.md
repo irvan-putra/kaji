@@ -1,7 +1,7 @@
 # Rattle
 
 A reading note on Anthropic's Rattle language, published 17 December 2026, read on 19 December 2026.
-The page is https://vanipy.com/kaji/rattle/ and the source is `site/rattle/index.html`.
+The page is <https://vanipy.com/kaji/rattle/> and the source is `site/rattle/index.html`.
 
 What it covers: what a verified build guarantees (three statements from the threat model), what is
 still trusted (the repository's own list, including AnTT's kernel and the unverified executable),
