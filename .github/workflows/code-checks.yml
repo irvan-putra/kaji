@@ -34,6 +34,10 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
       - name: Install Python dev tools
         run: pip install -r requirements-dev.txt
       - name: Set up Node
@@ -83,3 +87,20 @@ jobs:
         run: npm ci --legacy-peer-deps
       - name: Titles, size budget, links
         run: npm run check:page
+
+  python:
+    # The python group: pyright over tools/ and tests/, then pytest under coverage with the gate at
+    # 100. Its own job so the gate's number is visible on its own, and so a Python-only change does
+    # not wait behind the page checks.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Python dev tools
+        run: pip install -r requirements-dev.txt
+      - name: Types and tests under the coverage gate
+        run: npm run check:python

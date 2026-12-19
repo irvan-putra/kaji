@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any, cast
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -34,7 +35,7 @@ def test_measure_page_counts_the_page_and_its_assets(tmp_path):
         tmp_path,
         {"index.html": '<script src="app.js"></script>', "app.js": "let a = 1;\n"},
     )
-    measured = check_size.measure_page(root / "index.html")
+    measured = cast("dict[str, Any]", check_size.measure_page(root / "index.html"))
     assert measured["files"]["app.js"]["raw"] == len("let a = 1;\n")
     assert measured["total"]["raw"] == len('<script src="app.js"></script>') + len(
         "let a = 1;\n"
