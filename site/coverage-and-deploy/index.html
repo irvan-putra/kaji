@@ -114,7 +114,7 @@
       }
       .muted {
         font-size: 0.9rem;
-        color: #596967;
+        color: #55605a;
       }
       .scroll {
         overflow-x: auto;
@@ -122,7 +122,7 @@
       footer {
         font-size: 0.85rem;
         margin-top: 32px;
-        color: #596967;
+        color: #55605a;
       }
       @media (max-width: 620px) {
         body {
@@ -136,1049 +136,1067 @@
   </head>
   <body>
     <nav><a href="../">Kaji</a> / bendang coverage and deploy review</nav>
-    <p class="tag">
-      DECISION PAGE · NOTHING IN THE REPOSITORY CHANGES UNTIL YOU PICK · FACTS
-      CHECKED 16 DEC 2026
-    </p>
-    <h1>
-      Three bendang decisions: what the coverage counts, a deploy that published
-      nothing, and lines that only run when something is already broken
-    </h1>
-
-    <p>
-      Three decisions about the bendang repository are waiting on you. None is
-      about the game. All three are about how the project measures itself and
-      what it reports when it deploys. This page sets out the facts, what each
-      answer costs, and what each one leaves unmeasured.
-    </p>
-    <p>
-      Nothing in the repository was changed to write this. The only thing
-      written is this page.
-    </p>
-
-    <h2 id="where-it-stands">
-      Where the coverage stands<button
-        type="button"
-        class="permalink"
-        data-section="where-it-stands"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      Issue #2, titled Code checks, is open, and it stays open until you say
-      otherwise. Its goal, in its own words: every JavaScript file the coverage
-      report measures reads 100% on statements, branches, functions and lines,
-      in one merged report, with no ignore comments and nothing excluded. The
-      site counts, because the issue says every file. On 14 December the issue
-      was narrowed to the tools alone, with the site moved to a new issue #33,
-      and you rejected that: splitting it to make one issue closable is the
-      accounting trick you said you did not want. #33 is closed and the site is
-      back in scope. Python is already at 100.
-    </p>
-    <p>
-      On 16 December at 04:20 WIB, main was 0520b08 and the whole suite read
-      99.40 statements, 95.92 branches, 97.79 functions and 99.40 lines. At
-      00:25 the same suite read 95.52 branches on 53824d6; the sittings in
-      between closed the checkers' own failure paths, which is what the third
-      decision below is about.
-    </p>
-    <p>
-      The open branch arms, by file, from that same merged report. They come to
-      305 across every file the report measures; the table names every file with
-      more than two, and the rest carry one or two each.
-    </p>
-    <div class="scroll">
-      <table class="tbl">
-        <tbody>
-          <tr>
-            <th>File</th>
-            <th>Open branch arms</th>
-            <th>Note</th>
-          </tr>
-          <tr>
-            <td><code>site/view-3d.js</code></td>
-            <td>87</td>
-            <td>The first decision. 46.92% of statements.</td>
-          </tr>
-          <tr>
-            <td><code>site/events-serve.js</code></td>
-            <td>41</td>
-            <td>Cards and voyages</td>
-          </tr>
-          <tr>
-            <td><code>tools/page_smoke_check.js</code></td>
-            <td>37</td>
-            <td>98.91 statements, 89.75 branches. The third decision.</td>
-          </tr>
-          <tr>
-            <td><code>tools/page_harness.js</code></td>
-            <td>27</td>
-            <td>98.9 statements, 91.59 branches</td>
-          </tr>
-          <tr>
-            <td><code>site/notes/rules-graph/graph.js</code></td>
-            <td>10</td>
-            <td>The rules graph harness</td>
-          </tr>
-          <tr>
-            <td><code>site/game-turn.js</code></td>
-            <td>9</td>
-            <td>Turn order and arrivals</td>
-          </tr>
-          <tr>
-            <td><code>site/sim-districts.js</code></td>
-            <td>8</td>
-            <td>Districts</td>
-          </tr>
-          <tr>
-            <td><code>site/events-fog.js</code></td>
-            <td>7</td>
-            <td>Fog of war</td>
-          </tr>
-          <tr>
-            <td><code>tools/unit_tests.js</code></td>
-            <td>7</td>
-            <td>The rules tests</td>
-          </tr>
-          <tr>
-            <td><code>tools/build_walkthrough.js</code></td>
-            <td>7</td>
-            <td>The walkthrough builder</td>
-          </tr>
-          <tr>
-            <td><code>tools/crawl_live_tests.js</code></td>
-            <td>6</td>
-            <td>The crawl's own tests</td>
-          </tr>
-          <tr>
-            <td><code>tools/checker_tests.js</code></td>
-            <td>6</td>
-            <td>The checkers' own tests</td>
-          </tr>
-          <tr>
-            <td><code>site/events-modern.js</code></td>
-            <td>6</td>
-            <td>Modern-era cards</td>
-          </tr>
-          <tr>
-            <td><code>site/events-choose.js</code></td>
-            <td>6</td>
-            <td>Card choices</td>
-          </tr>
-          <tr>
-            <td><code>site/sim-time.js</code></td>
-            <td>6</td>
-            <td>Time and turns</td>
-          </tr>
-          <tr>
-            <td><code>site/events-hints.js</code></td>
-            <td>5</td>
-            <td>Ending hints. The third decision.</td>
-          </tr>
-          <tr>
-            <td><code>site/game-cards.js</code></td>
-            <td>4</td>
-            <td>Card text and links</td>
-          </tr>
-          <tr>
-            <td><code>site/events-loss.js</code></td>
-            <td>3</td>
-            <td>Settlement loss</td>
-          </tr>
-          <tr>
-            <td><code>tools/check_page_refs.js</code></td>
-            <td>3</td>
-            <td>The page reference checker</td>
-          </tr>
-          <tr>
-            <td><code>tools/build_world_tiles.js</code></td>
-            <td>3</td>
-            <td>The tile builder</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 id="one-file-out-of-bounds">
-      Why one file is out of bounds, and why that blocks the issue<button
-        type="button"
-        class="permalink"
-        data-section="one-file-out-of-bounds"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      <code>site/view-3d.js</code> is 1,766 lines and 45 functions. It draws the
-      3D view: the globe, the morph from the globe into the flat disc, and the
-      dive into Indonesia. The game loads it, so it is live code and not a
-      leftover. It reads 46.92% of statements and carries 90 open branch arms,
-      which is the largest single block left in the issue.
-    </p>
-    <p>
-      The measurement runs in jsdom with a stub canvas. That is your call of 12
-      December, recorded in the issue: the drawing and page code is measured in
-      jsdom, and there is no browser harness and none is wanted. A test against
-      a stub canvas can prove that the code took a branch and called a drawing
-      function with these numbers. It cannot prove that the picture is right.
-    </p>
-    <p>
-      The one real 3D failure found so far was only findable by looking at
-      pixels. In issue #34, comment 7695508668, the dive view paints a grey wall
-      between the globe and the flat map: at the middle of the morph the frame
-      is 98.4% land-grey. The hunt narrowed it to one shared
-      <code>ctx.fill()</code> at <code>view-3d.js:819</code> that paints
-      whatever path the context happens to hold. That issue stays open as a
-      question, because the harness has a stub canvas and nobody has looked at
-      the pixels. So the file that is out of bounds is also the file with a
-      known drawing bug that the bounds cannot see.
-    </p>
-    <div class="note">
-      <b>The conflict in one sentence.</b> The working rules and that comment
-      put <code>site/view-3d.js</code> out of bounds on purpose, and issue #2's
-      closing condition says nothing is out. As it stands, #2 cannot close:
-      either the number reaches 100% with one file outside it, which the closing
-      condition forbids, or the file is covered, which the working rules forbid.
-    </div>
-
-    <h2 id="option-a-keep-it-out">
-      Decision 1, option A: keep it out, and write the exclusion down<button
-        type="button"
-        class="permalink"
-        data-section="option-a-keep-it-out"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      The exclusion stops being a rule nobody wrote down and becomes part of the
-      issue.
-    </p>
-    <h3>What it means</h3>
-    <p>
-      The closing condition changes to "every measured file reads 100%", and it
-      names <code>site/view-3d.js</code> as the one file outside the
-      measurement, with the reason: the harness has a stub canvas, the view is
-      judged on pixels, and the known drawing bug in it is tracked in #34. The
-      coverage config keeps the file out. The issue can close when everything
-      else is at 100%.
-    </p>
-    <h3>What it costs</h3>
-    <p>
-      One edit to the issue text, and no code. After that, the 100% means 100%
-      of the files that are measured, so the number cannot be compared with a
-      project that counts everything. It is also an exception, and your standing
-      rule on this repository is no exceptions: "I don't want anything out of
-      checks" and "i hope no more exception in test". Written down and signed by
-      you, an exception stops being a quiet one. It does not stop being an
-      exception.
-    </p>
-    <h3>What stays unmeasured</h3>
-    <p>
-      All 90 arms: the camera tilt and yaw, the globe to disc to dive stages,
-      the projection, the polygon densification, the glyph updates, the snapping
-      between views. A change that breaks any of it ships green. The grey wall
-      in #34 stays invisible to the number, exactly as it is now.
-    </p>
-
-    <h2 id="option-b-cover-it">
-      Decision 1, option B: bring it in and cover the 90 arms<button
-        type="button"
-        class="permalink"
-        data-section="option-b-cover-it"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      The file joins the measurement like every other file, and the 90 arms get
-      tests.
-    </p>
-    <h3>What it means</h3>
-    <p>
-      Tests build a scene, set a tilt, run the morph stages, project the
-      polygons, snap the view, and assert the numbers each step produces. Every
-      arm gets a state that reaches it, inside the same jsdom harness that
-      measures the rest.
-    </p>
-    <h3>What it costs</h3>
-    <p>
-      90 of the 292 named open arms, close to a third of what is left, in a
-      1,766 line file. Because there is no real canvas, each test asserts the
-      arguments of drawing calls, which makes the tests a second copy of the
-      geometry: every change to the view means changing the test with it. This
-      is the largest single item in the issue, and it is days of work rather
-      than a commit.
-    </p>
-    <h3>What stays unmeasured</h3>
-    <p>
-      The picture. A covered branch proves a fill was called; it does not prove
-      the fill landed in the right place, and the grey wall sat under a line
-      that was already covered. The stub canvas also drifts from the browser: a
-      test can pass while the page is wrong.
-    </p>
-
-    <h2 id="option-c-split">
-      Decision 1, option C: split it, and say why for the rest<button
-        type="button"
-        class="permalink"
-        data-section="option-c-split"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>Two halves, with the line between them drawn and written down.</p>
-    <h3>What it means</h3>
-    <p>
-      The 90 arms are sorted in two. The ones that run on state get tests: mode
-      switches, view snapping, entering and leaving the canvas, the glyph
-      update, the checks for a live game. The ones that only exist inside a draw
-      pass with a real context are named in a written list with the reason and
-      stay out. The coverage config carries the split, per function where it
-      can.
-    </p>
-    <h3>What it costs</h3>
-    <p>
-      The sorting itself, which means reading all 90 arms and deciding which
-      side each belongs to, plus ignore comments that carry a reason. That is
-      still an exception mechanism, the kind you said you did not want, only a
-      smaller and more precise one. It also needs upkeep: new code in the file
-      has to be sorted into the right side, or the number drifts back.
-    </p>
-    <h3>What stays unmeasured</h3>
-    <p>
-      Whatever lands on the drawing side, which is likely to include the shared
-      <code>ctx.fill()</code> at line 819 that paints the grey wall. The split
-      does not tell you whether the dive draws right either. It tells you that
-      more of the code ran.
-    </p>
-    <p class="muted">
-      If you want a fourth answer, say so in the notes: delete the arms that
-      cannot be reached rather than exclude them. The project has done that
-      before, when a line no input could reach was deleted on 15 December. It
-      does not fit here, because these arms are reachable in a browser and
-      unreachable only in the harness, so deleting them would delete the view.
-    </p>
-
-    <h2 id="the-deploy">
-      The deploy that went green and published nothing<button
-        type="button"
-        class="permalink"
-        data-section="the-deploy"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      On 15 December the Pages deploy ran three times in twelve minutes while
-      three commits landed. The middle run is the one that matters.
-    </p>
-    <ul>
-      <li>
-        Run 49450593686 started at 09:54 WIB (02:54 UTC) and concluded
-        <b>success</b>. It was triggered by the Code checks run for
-        <code>c08ea6b</code>, and its checkout step named that commit, not the
-        branch tip.
-      </li>
-      <li>
-        By the time it ran, main was at <code>5e43e62</code>. Its second step,
-        "Only the tip of main is deployed", compared the two, found they
-        differed, and set <code>deploy=false</code> with a notice naming both
-        commits.
-      </li>
-      <li>
-        Every later step was skipped: the rules tests, the golden-path walk,
-        configuring Pages, uploading the artifact, both deploy attempts. Nothing
-        was published, and the job still concluded success.
-      </li>
-      <li>
-        The run before it (49449688502, for <code>c08ea6b</code>, 09:47) was
-        stopped by the same guard. The run after it (49451330547, for
-        <code>5e43e62</code>, 09:59) published.
-      </li>
-      <li>
-        GitHub's deployment record for the skipped run says <b>success</b> and
-        names <code>5e43e62</code>, the run's own commit, not
-        <code>c08ea6b</code>, the commit it checked out. Read on 16 December:
-        deployment 8555669296, in progress at 02:54:07 and success at 02:54:13.
-      </li>
-      <li>
-        The crawl (<code>crawl-live.yml</code>) runs after a deploy run
-        concludes success and asks the live site for every page the tree
-        carries, plus every internal reference, with a cache-busting query. So
-        it can catch the consequence, a page in the tree that is not live. It is
-        report-only and cannot fail, and it says nothing about a deploy that
-        skipped, because in the runs list and in the deployment record that
-        deploy succeeded.
-      </li>
-    </ul>
-    <p>
-      The guard itself is not the bug. It exists because on 14 December an older
-      run published a tree from before a deletion over the newer one, and you
-      asked for it on 11 December. What is open is what a stopped run should
-      look like from outside.
-    </p>
-
-    <h2 id="deploy-a-fail">
-      Decision 2, option A: make the job fail when the guard stops it<button
-        type="button"
-        class="permalink"
-        data-section="deploy-a-fail"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>A run that decides to do nothing stops saying it succeeded.</p>
-    <h3>What it means</h3>
-    <p>
-      When the guard finds main has moved on, the step exits non-zero, so the
-      run shows red on main instead of green.
-    </p>
-    <h3>What it costs</h3>
-    <p>
-      During a burst of merges the red is normal: on 15 December this would have
-      been two red runs in twelve minutes, and it will happen every time two
-      commits land close together. A red mark on main is what you watch for real
-      failures, and this would put one there on purpose. The crawl is triggered
-      by a green deploy, so it would stop running after those runs as well.
-      Whether GitHub also flips the deployment record's status to failed when
-      the job fails is not proven here; it would take one run to see.
-    </p>
-    <h3>What stays unmeasured</h3>
-    <p>
-      Nothing about publishing. The record's sha is still the run's commit, not
-      the commit that was checked out.
-    </p>
-
-    <h2 id="deploy-b-record">
-      Decision 2, option B: leave the job green, make the record name the commit
-      it checked out<button
-        type="button"
-        class="permalink"
-        data-section="deploy-b-record"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      The run stays green, because nothing went wrong, and the record stops
-      naming the wrong commit.
-    </p>
-    <h3>What it means</h3>
-    <p>
-      A step creates the deployment for the commit actually checked out, or
-      writes that sha into the deployment's description and the run summary, so
-      the record names <code>c08ea6b</code> and not <code>5e43e62</code>.
-    </p>
-    <h3>What it costs</h3>
-    <p>
-      A small step in the workflow, plus something that proves the record names
-      the right commit. Creating a second deployment risks two records per run,
-      one from GitHub for the environment and one from the step, which is its
-      own confusion. Writing the sha into the description is cheaper and weaker:
-      the text is right and the deployment's own sha field still points at the
-      run's commit. There is a cleaner version of the same idea: move the
-      environment declaration to a second job that only runs when the tip
-      matched, so a skipped deploy creates no deployment record at all. That
-      means splitting the workflow in two jobs, and it has not been tried.
-    </p>
-    <h3>What stays unmeasured</h3>
-    <p>
-      Whether anything was published. A green run still reads as a deploy in the
-      runs list, and the person reading it still has to open the record to learn
-      that it published nothing. That is the confusion that happened.
-    </p>
-
-    <h2 id="deploy-c-both">
-      Decision 2, option C: both<button
-        type="button"
-        class="permalink"
-        data-section="deploy-c-both"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>The stop becomes visible, and the record becomes true.</p>
-    <h3>What it means</h3>
-    <p>
-      Option A and option B together: the guard fails the job, and the
-      deployment record names the commit that was checked out.
-    </p>
-    <h3>What it costs</h3>
-    <p>
-      Both costs above, and one decision they raise together: a red run whose
-      record correctly says which commit it did not deploy. That reads as two
-      answers to one event. Either the failure carries the reason in its name,
-      so it reads as a stop and not as a break, or the pair is more confusing
-      than either half alone.
-    </p>
-    <h3>What stays unmeasured</h3>
-    <p>
-      Whether the site is current. Only the crawl answers that, and it is
-      report-only.
-    </p>
-    <div class="note">
-      <b>The cause underneath all three.</b> The race is not a fault of the
-      trigger. It is what happens when several commits land within minutes and
-      the runs finish out of order, and any per-commit deploy has it. The guard
-      is the answer to the race. What is left to decide is only what a stopped
-      run should look like from outside: a stop, a true record, or both. None of
-      the three makes a skipped deploy publish; the next run for the newer
-      commit does that, and on 15 December it did, at 09:59.
-    </div>
-
-    <h2 id="broken-only-lines">
-      The lines that can only run when something is already broken<button
-        type="button"
-        class="permalink"
-        data-section="broken-only-lines"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      A checker has lines that exist only to say the checker did not catch what
-      it should. Those lines run when the thing being checked misbehaves, and
-      they cannot run in a passing run, because a passing run is the case where
-      nothing misbehaves. Coverage counts a branch as covered only when both
-      sides of it run, so those sides stay open, and they are what is left in
-      the two checker files below.
-    </p>
-    <p>The three places this is left, in the order the audit lists them:</p>
-    <ul>
-      <li>
-        <code>site/events-serve.js</code> 760-761: the two defaults for a
-        diplomatic "no" answer. Every card that can be answered defines both of
-        its costs, so a card that reaches the answer always has one, and the
-        default is never used. Unreachable for any input the game can produce.
-      </li>
-      <li>
-        <code>site/events-hints.js</code> 75: a guard on a map layer that is a
-        module constant. The layer cannot be missing at that point, so the
-        guard's false side cannot happen.
-      </li>
-      <li>
-        <code>tools/page_harness.js</code> 2555, and the class it stands for:
-        the fallback that runs <code>data-regency.js</code> by hand when the
-        harness did not run the tag. Boot always runs the tags it finds, so the
-        fallback never fires. The same class is most of the 37 arms left in
-        <code>tools/page_smoke_check.js</code>: the failure side of the
-        checker's own assertions, and the complaint sentences in its fakes
-        block, which only print if a fake misbehaves.
-      </li>
-    </ul>
-
-    <h2 id="broken-a-delete">
-      Decision 3, option A: delete them<button
-        type="button"
-        class="permalink"
-        data-section="broken-a-delete"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      The lines go, and the number becomes true because there is less to count.
-    </p>
-    <h3>What it means</h3>
-    <p>
-      Delete the two diplomatic "no" defaults, the guard on the constant layer,
-      and the regency fallback. In the checker, delete the assertion sentences
-      that cannot fire. You accepted deleting code no input can reach on 15
-      December, when a line in the checker was deleted for exactly this reason,
-      so this is that decision again, at a larger size.
-    </p>
-    <h3>What it costs</h3>
-    <p>
-      The guards go with the lines. If a card is ever written without both
-      costs, or the layer ever stops being a constant, nothing catches it at
-      that point and it fails later and somewhere else. For the checker it is
-      worse: those sentences are its alarms, so deleting them does not make a
-      regression less likely to be caught, it makes it caught without a message
-      saying which check failed.
-    </p>
-    <h3>What stays unmeasured</h3>
-    <p>
-      Nothing. This is the option that makes the number honest by removing code
-      rather than by measuring it. For the two <code>events-serve.js</code>
-      defaults it is also the right answer on its own: a default for an answer
-      the data cannot give is a line that will never be read.
-    </p>
-
-    <h2 id="broken-b-restructure">
-      Decision 3, option B: restructure so a test can reach each one<button
-        type="button"
-        class="permalink"
-        data-section="broken-b-restructure"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p class="tag">RECOMMENDED</p>
-    <p>Every one of these lines keeps its work and gains a way to be run.</p>
-    <h3>What it means</h3>
-    <p>
-      Pass the map layer in as an argument, so a test can hand it a broken one.
-      Give the harness fallback its input, a document whose script tag was not
-      run, so a test can call it. Give each checker case its input as an
-      argument, so a deliberately wrong input drives the complaint and the
-      sentence is asserted to land where it should. The last one is not a
-      proposal: the copy-link drive in <code>tools/page_smoke_check.js</code>
-      was changed exactly this way on 16 December, and the site's full output
-      stayed byte for byte identical afterwards, which is how it was checked.
-    </p>
-    <h3>What it costs</h3>
-    <p>
-      Work, and each piece of it is a change to code that is already green. The
-      guard keeps its protection and gains a test; the fallback keeps working
-      and gains a caller; each checker case gains a second run. It is one or two
-      sittings, not a commit. Some of it will not pay: a sentence that can only
-      print when the checker is broken needs a deliberately broken input of its
-      own, and that is a case per sentence.
-    </p>
-    <h3>What stays unmeasured</h3>
-    <p>
-      Whatever is not restructured. A case that is not written stays open, and
-      it is listed in the audit by file and line rather than counted as done.
-      That list is short now and it does not get shorter by itself.
-    </p>
-
-    <h2 id="broken-c-ignore">
-      Decision 3, option C: leave them, and count them with a deliberately
-      broken run<button
-        type="button"
-        class="permalink"
-        data-section="broken-c-ignore"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-    <p>
-      Nothing in the game or the harness changes, and the number reaches 100.
-    </p>
-    <h3>What it means</h3>
-    <p>
-      The coverage script runs the checker once more with inputs that break it
-      on purpose, under <code>|| true</code>, so the failure lines run and are
-      counted. The issue names what that mode does and why it exists.
-    </p>
-    <h3>What it costs</h3>
-    <p>
-      <code>|| true</code> means a real regression in that mode is ignored. The
-      coverage script already ignores one command this way, the one that asks
-      the checker for a page it does not have, so the shape is not new. What is
-      new is the size: that one line checks a mistyped page name, and this would
-      be the checker's own alarms. It changes what CI ignores, and that is the
-      only one of the three options that does.
-    </p>
-    <h3>What stays unmeasured</h3>
-    <p>
-      Whether the alarms still mean anything. The report would say 100% while a
-      check may have stopped complaining, and nothing in the run would say so.
-    </p>
-    <div class="note">
-      <b>The plain version.</b> A makes the number true by deleting code. B
-      makes it true by testing the code. C makes it look true without doing
-      either, and pays for it by making CI ignore a failure. A and B are both
-      defensible and B is the one I would pick, with A for the two
-      <code>events-serve.js</code> defaults, which protect nothing. C is yours
-      alone to choose, because it is the one that changes what CI ignores.
-    </div>
-
-    <h2 id="your-decisions">
-      Your decisions<button
-        type="button"
-        class="permalink"
-        data-section="your-decisions"
-        aria-label="Copy link to this section"
-      >
-        #
-      </button>
-    </h2>
-
-    <h3>1. What happens to site/view-3d.js and the 90 arms</h3>
-    <section class="card">
-      <label class="choice"
-        ><input
-          type="radio"
-          name="view3d"
-          value="Keep it out and write the exclusion into the closing condition"
-        />A. Keep it out, and write the exclusion into the closing
-        condition</label
-      >
-      <p>
-        The issue names the file as the one thing outside the measurement, with
-        the reason, and closes when everything else is at 100%. No code. The
-        100% then means 100% of the measured files, and it is an exception to
-        your no-exceptions rule.
+    <main>
+      <p class="tag">
+        DECISION PAGE · NOTHING IN THE REPOSITORY CHANGES UNTIL YOU PICK · FACTS
+        CHECKED 16 DEC 2026
       </p>
-      <input
-        type="text"
-        class="optnote"
-        data-for="view3d"
-        data-opt="Keep it out and write the exclusion into the closing condition"
-        placeholder="Your note for this option"
-        aria-label="Your note for keeping the file out"
-      />
-    </section>
-    <section class="card">
-      <label class="choice"
-        ><input
-          type="radio"
-          name="view3d"
-          value="Bring it in and cover the 90 arms"
-        />B. Bring it in and cover the 90 arms</label
-      >
-      <p>
-        The file is measured like every other file and gets tests for all 90
-        arms in jsdom. About a third of what is left in the issue, days of work,
-        and the tests become a second copy of the geometry. The pixels stay
-        unproven.
-      </p>
-      <input
-        type="text"
-        class="optnote"
-        data-for="view3d"
-        data-opt="Bring it in and cover the 90 arms"
-        placeholder="Your note for this option"
-        aria-label="Your note for covering the 90 arms"
-      />
-    </section>
-    <section class="card">
-      <label class="choice"
-        ><input
-          type="radio"
-          name="view3d"
-          value="Split it, cover what state can drive, exclude the rest with a reason"
-        />C. Split it: cover what state can drive, exclude the rest with a
-        written reason</label
-      >
-      <p>
-        The arms that run on state get tests. The ones that only exist inside a
-        draw pass are listed with a reason and stay out. A smaller, written
-        exception, with upkeep, and the drawing side still goes unproven.
-      </p>
-      <input
-        type="text"
-        class="optnote"
-        data-for="view3d"
-        data-opt="Split it, cover what state can drive, exclude the rest with a reason"
-        placeholder="Your note for this option"
-        aria-label="Your note for splitting the file"
-      />
-    </section>
+      <h1>
+        Three bendang decisions: what the coverage counts, a deploy that
+        published nothing, and lines that only run when something is already
+        broken
+      </h1>
 
-    <h3>2. What a deploy that stops without publishing should look like</h3>
-    <section class="card">
-      <label class="choice"
-        ><input
-          type="radio"
-          name="deploy"
-          value="Fail the job when the guard stops it"
-        />A. Fail the job when the guard stops it</label
-      >
       <p>
-        A stopped deploy shows red on main. Visible at once, and it puts a red
-        mark on main every time two commits land close together. The record
-        still names the run's commit.
+        Three decisions about the bendang repository are waiting on you. None is
+        about the game. All three are about how the project measures itself and
+        what it reports when it deploys. This page sets out the facts, what each
+        answer costs, and what each one leaves unmeasured.
       </p>
-      <input
-        type="text"
-        class="optnote"
-        data-for="deploy"
-        data-opt="Fail the job when the guard stops it"
-        placeholder="Your note for this option"
-        aria-label="Your note for failing the job"
-      />
-    </section>
-    <section class="card">
-      <label class="choice"
-        ><input
-          type="radio"
-          name="deploy"
-          value="Leave it green and make the deployment record name the checked-out commit"
-        />B. Leave it green, and make the deployment record name the commit it
-        checked out</label
-      >
       <p>
-        The run stays green and the record names the commit that was checked
-        out. Small change. A green run still reads as a deploy, so the reader
-        still has to open the record to see that nothing was published.
+        Nothing in the repository was changed to write this. The only thing
+        written is this page.
       </p>
-      <input
-        type="text"
-        class="optnote"
-        data-for="deploy"
-        data-opt="Leave it green and make the deployment record name the checked-out commit"
-        placeholder="Your note for this option"
-        aria-label="Your note for fixing the record"
-      />
-    </section>
-    <section class="card">
-      <label class="choice"
-        ><input
-          type="radio"
-          name="deploy"
-          value="Both: fail the job and fix the record"
-        />C. Both: fail the job and fix the record</label
-      >
-      <p>
-        The stop is visible and the record is true. It costs both of the above,
-        and it raises one thing to settle: how a red run with a correct record
-        should read, so the pair does not look like two answers to one event.
-      </p>
-      <input
-        type="text"
-        class="optnote"
-        data-for="deploy"
-        data-opt="Both: fail the job and fix the record"
-        placeholder="Your note for this option"
-        aria-label="Your note for doing both"
-      />
-    </section>
 
-    <h3>3. The lines that can only run when something is already broken</h3>
-    <section class="card">
-      <label class="choice"
-        ><input
-          type="radio"
-          name="broken"
-          value="Delete the unreachable lines"
-        />A. Delete them</label
-      >
-      <p>
-        The two diplomatic "no" defaults, the guard on the constant layer and
-        the regency fallback go, and the checker's sentences that cannot fire go
-        with them. The number becomes true because there is less code. The
-        guards go too, and a regression would be caught without a message saying
-        which check failed.
-      </p>
-      <input
-        type="text"
-        class="optnote"
-        data-for="broken"
-        data-opt="Delete the unreachable lines"
-        placeholder="Your note for this option"
-        aria-label="Your note for deleting the lines"
-      />
-    </section>
-    <section class="card">
-      <label class="choice"
-        ><input
-          type="radio"
-          name="broken"
-          value="Restructure so a test can reach each one"
-        />B. Restructure so a test can reach each one (recommended)</label
-      >
-      <p>
-        The layer is passed in, the fallback gets its input, and each checker
-        case gets its input as an argument so a wrong one drives the complaint.
-        The copy-link drive was already done this way on 16 December with the
-        site's output unchanged. One or two sittings, every line keeps its work,
-        and whatever is not restructured stays listed in the audit.
-      </p>
-      <input
-        type="text"
-        class="optnote"
-        data-for="broken"
-        data-opt="Restructure so a test can reach each one"
-        placeholder="Your note for this option"
-        aria-label="Your note for restructuring"
-      />
-    </section>
-    <section class="card">
-      <label class="choice"
-        ><input
-          type="radio"
-          name="broken"
-          value="Leave them and count them with a deliberately broken run"
-        />C. Leave them, and count them with a deliberately broken run under
-        <code>|| true</code></label
-      >
-      <p>
-        Nothing in the code changes and the number reaches 100. CI then ignores
-        a failure in that mode, so a check that quietly stopped complaining
-        would read as covered. This is the only option that changes what CI
-        ignores, and it is the one no recommendation is marked on.
-      </p>
-      <input
-        type="text"
-        class="optnote"
-        data-for="broken"
-        data-opt="Leave them and count them with a deliberately broken run"
-        placeholder="Your note for this option"
-        aria-label="Your note for counting them with a broken run"
-      />
-    </section>
-
-    <h3>4. Anything else</h3>
-    <p>
-      <textarea
-        id="notes"
-        placeholder="Anything you want to add, change or rule out"
-        aria-label="Overall notes"
-      ></textarea>
-    </p>
-
-    <p>
-      <button type="button" id="copy">Copy my review as text</button>
-      <span class="muted" id="status"></span>
-    </p>
-    <p>
-      <textarea
-        id="result"
-        readonly
-        aria-label="Your review as text"
-      ></textarea>
-    </p>
-
-    <footer>
-      <p>
-        Sources, read 16 Dec 2026:
-        <a href="https://github.com/irvan-putra/bendang/issues/2"
-          >issue #2, Code checks</a
-        >, including its comment of 16 Dec 00:25 WIB with the open arms by file;
-        <a
-          href="https://github.com/irvan-putra/bendang/issues/34#issuecomment-7695508668"
-          >issue #34, comment 7695508668</a
+      <h2 id="where-it-stands">
+        Where the coverage stands<button
+          type="button"
+          class="permalink"
+          data-section="where-it-stands"
+          aria-label="Copy link to this section"
         >
-        on the grey wall in the dive;
-        <a
-          href="https://github.com/irvan-putra/bendang/actions/runs/49450593686"
-          >deploy run 49450593686</a
-        >
-        and
-        <a
-          href="https://github.com/irvan-putra/bendang/actions/runs/49451330547"
-          >run 49451330547</a
-        >;
-        <a
-          href="https://github.com/irvan-putra/bendang/blob/main/.github/workflows/pages.yml"
-          >.github/workflows/pages.yml</a
-        >
-        and
-        <a
-          href="https://github.com/irvan-putra/bendang/blob/main/.github/workflows/crawl-live.yml"
-          >crawl-live.yml</a
-        >. The deployment record and its statuses were read through the
-        repository API on 16 Dec 2026 (deployment 8555669296). The repository
-        side is
-        <a href="https://github.com/irvan-putra/bendang">irvan-putra/bendang</a
-        >.
+          #
+        </button>
+      </h2>
+      <p>
+        Issue #2, titled Code checks, is open, and it stays open until you say
+        otherwise. Its goal, in its own words: every JavaScript file the
+        coverage report measures reads 100% on statements, branches, functions
+        and lines, in one merged report, with no ignore comments and nothing
+        excluded. The site counts, because the issue says every file. On 14
+        December the issue was narrowed to the tools alone, with the site moved
+        to a new issue #33, and you rejected that: splitting it to make one
+        issue closable is the accounting trick you said you did not want. #33 is
+        closed and the site is back in scope. Python is already at 100.
       </p>
       <p>
-        Built with AI assistance (Instinct and others). Not everything has been
-        reviewed by Irvan.
+        On 16 December at 04:20 WIB, main was 0520b08 and the whole suite read
+        99.40 statements, 95.92 branches, 97.79 functions and 99.40 lines. At
+        00:25 the same suite read 95.52 branches on 53824d6; the sittings in
+        between closed the checkers' own failure paths, which is what the third
+        decision below is about.
       </p>
-    </footer>
+      <p>
+        The open branch arms, by file, from that same merged report. They come
+        to 305 across every file the report measures; the table names every file
+        with more than two, and the rest carry one or two each.
+      </p>
+      <div class="scroll">
+        <table class="tbl">
+          <tbody>
+            <tr>
+              <th>File</th>
+              <th>Open branch arms</th>
+              <th>Note</th>
+            </tr>
+            <tr>
+              <td><code>site/view-3d.js</code></td>
+              <td>87</td>
+              <td>The first decision. 46.92% of statements.</td>
+            </tr>
+            <tr>
+              <td><code>site/events-serve.js</code></td>
+              <td>41</td>
+              <td>Cards and voyages</td>
+            </tr>
+            <tr>
+              <td><code>tools/page_smoke_check.js</code></td>
+              <td>37</td>
+              <td>98.91 statements, 89.75 branches. The third decision.</td>
+            </tr>
+            <tr>
+              <td><code>tools/page_harness.js</code></td>
+              <td>27</td>
+              <td>98.9 statements, 91.59 branches</td>
+            </tr>
+            <tr>
+              <td><code>site/notes/rules-graph/graph.js</code></td>
+              <td>10</td>
+              <td>The rules graph harness</td>
+            </tr>
+            <tr>
+              <td><code>site/game-turn.js</code></td>
+              <td>9</td>
+              <td>Turn order and arrivals</td>
+            </tr>
+            <tr>
+              <td><code>site/sim-districts.js</code></td>
+              <td>8</td>
+              <td>Districts</td>
+            </tr>
+            <tr>
+              <td><code>site/events-fog.js</code></td>
+              <td>7</td>
+              <td>Fog of war</td>
+            </tr>
+            <tr>
+              <td><code>tools/unit_tests.js</code></td>
+              <td>7</td>
+              <td>The rules tests</td>
+            </tr>
+            <tr>
+              <td><code>tools/build_walkthrough.js</code></td>
+              <td>7</td>
+              <td>The walkthrough builder</td>
+            </tr>
+            <tr>
+              <td><code>tools/crawl_live_tests.js</code></td>
+              <td>6</td>
+              <td>The crawl's own tests</td>
+            </tr>
+            <tr>
+              <td><code>tools/checker_tests.js</code></td>
+              <td>6</td>
+              <td>The checkers' own tests</td>
+            </tr>
+            <tr>
+              <td><code>site/events-modern.js</code></td>
+              <td>6</td>
+              <td>Modern-era cards</td>
+            </tr>
+            <tr>
+              <td><code>site/events-choose.js</code></td>
+              <td>6</td>
+              <td>Card choices</td>
+            </tr>
+            <tr>
+              <td><code>site/sim-time.js</code></td>
+              <td>6</td>
+              <td>Time and turns</td>
+            </tr>
+            <tr>
+              <td><code>site/events-hints.js</code></td>
+              <td>5</td>
+              <td>Ending hints. The third decision.</td>
+            </tr>
+            <tr>
+              <td><code>site/game-cards.js</code></td>
+              <td>4</td>
+              <td>Card text and links</td>
+            </tr>
+            <tr>
+              <td><code>site/events-loss.js</code></td>
+              <td>3</td>
+              <td>Settlement loss</td>
+            </tr>
+            <tr>
+              <td><code>tools/check_page_refs.js</code></td>
+              <td>3</td>
+              <td>The page reference checker</td>
+            </tr>
+            <tr>
+              <td><code>tools/build_world_tiles.js</code></td>
+              <td>3</td>
+              <td>The tile builder</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-    <script>
-      const inputs = [...document.querySelectorAll("input,textarea")];
-      const KEY = "coverage-and-deploy-review-v2";
-      try {
-        const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-        inputs.forEach((e, i) => {
-          if (e.type === "radio" || e.type === "checkbox")
-            e.checked = saved[i] === true;
-          else e.value = saved[i] || "";
-        });
-      } catch {}
+      <h2 id="one-file-out-of-bounds">
+        Why one file is out of bounds, and why that blocks the issue<button
+          type="button"
+          class="permalink"
+          data-section="one-file-out-of-bounds"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <code>site/view-3d.js</code> is 1,766 lines and 45 functions. It draws
+        the 3D view: the globe, the morph from the globe into the flat disc, and
+        the dive into Indonesia. The game loads it, so it is live code and not a
+        leftover. It reads 46.92% of statements and carries 90 open branch arms,
+        which is the largest single block left in the issue.
+      </p>
+      <p>
+        The measurement runs in jsdom with a stub canvas. That is your call of
+        12 December, recorded in the issue: the drawing and page code is
+        measured in jsdom, and there is no browser harness and none is wanted. A
+        test against a stub canvas can prove that the code took a branch and
+        called a drawing function with these numbers. It cannot prove that the
+        picture is right.
+      </p>
+      <p>
+        The one real 3D failure found so far was only findable by looking at
+        pixels. In issue #34, comment 7695508668, the dive view paints a grey
+        wall between the globe and the flat map: at the middle of the morph the
+        frame is 98.4% land-grey. The hunt narrowed it to one shared
+        <code>ctx.fill()</code> at <code>view-3d.js:819</code> that paints
+        whatever path the context happens to hold. That issue stays open as a
+        question, because the harness has a stub canvas and nobody has looked at
+        the pixels. So the file that is out of bounds is also the file with a
+        known drawing bug that the bounds cannot see.
+      </p>
+      <div class="note">
+        <b>The conflict in one sentence.</b> The working rules and that comment
+        put <code>site/view-3d.js</code> out of bounds on purpose, and issue
+        #2's closing condition says nothing is out. As it stands, #2 cannot
+        close: either the number reaches 100% with one file outside it, which
+        the closing condition forbids, or the file is covered, which the working
+        rules forbid.
+      </div>
 
-      function pick(name) {
-        const s = document.querySelector("input[name=" + name + "]:checked");
-        return s ? s.value : "Not selected";
-      }
-      function noteFor(name) {
-        const sel = pick(name);
-        const e = document.querySelector(
-          'input.optnote[data-for="' +
-            name +
-            '"][data-opt="' +
-            sel.replace(/"/g, '\\"') +
-            '"]',
-        );
-        const v = e ? e.value.trim() : "";
-        return v ? "\n  note: " + v : "";
-      }
-      function text() {
-        const notes = document.querySelector("#notes").value.trim();
-        return (
-          "bendang coverage and deploy review (16 Dec 2026)\n" +
-          "view-3d.js and the 90 arms: " +
-          pick("view3d") +
-          noteFor("view3d") +
-          "\nA deploy that stops without publishing: " +
-          pick("deploy") +
-          noteFor("deploy") +
-          "\nLines that can only run when something is already broken: " +
-          pick("broken") +
-          noteFor("broken") +
-          "\nNotes: " +
-          (notes || "None") +
-          "\nNothing changes in the repository until this comes back."
-        );
-      }
-      function update() {
-        document.querySelector("#result").value = text();
+      <h2 id="option-a-keep-it-out">
+        Decision 1, option A: keep it out, and write the exclusion down<button
+          type="button"
+          class="permalink"
+          data-section="option-a-keep-it-out"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The exclusion stops being a rule nobody wrote down and becomes part of
+        the issue.
+      </p>
+      <h3>What it means</h3>
+      <p>
+        The closing condition changes to "every measured file reads 100%", and
+        it names <code>site/view-3d.js</code> as the one file outside the
+        measurement, with the reason: the harness has a stub canvas, the view is
+        judged on pixels, and the known drawing bug in it is tracked in #34. The
+        coverage config keeps the file out. The issue can close when everything
+        else is at 100%.
+      </p>
+      <h3>What it costs</h3>
+      <p>
+        One edit to the issue text, and no code. After that, the 100% means 100%
+        of the files that are measured, so the number cannot be compared with a
+        project that counts everything. It is also an exception, and your
+        standing rule on this repository is no exceptions: "I don't want
+        anything out of checks" and "i hope no more exception in test". Written
+        down and signed by you, an exception stops being a quiet one. It does
+        not stop being an exception.
+      </p>
+      <h3>What stays unmeasured</h3>
+      <p>
+        All 90 arms: the camera tilt and yaw, the globe to disc to dive stages,
+        the projection, the polygon densification, the glyph updates, the
+        snapping between views. A change that breaks any of it ships green. The
+        grey wall in #34 stays invisible to the number, exactly as it is now.
+      </p>
+
+      <h2 id="option-b-cover-it">
+        Decision 1, option B: bring it in and cover the 90 arms<button
+          type="button"
+          class="permalink"
+          data-section="option-b-cover-it"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The file joins the measurement like every other file, and the 90 arms
+        get tests.
+      </p>
+      <h3>What it means</h3>
+      <p>
+        Tests build a scene, set a tilt, run the morph stages, project the
+        polygons, snap the view, and assert the numbers each step produces.
+        Every arm gets a state that reaches it, inside the same jsdom harness
+        that measures the rest.
+      </p>
+      <h3>What it costs</h3>
+      <p>
+        90 of the 292 named open arms, close to a third of what is left, in a
+        1,766 line file. Because there is no real canvas, each test asserts the
+        arguments of drawing calls, which makes the tests a second copy of the
+        geometry: every change to the view means changing the test with it. This
+        is the largest single item in the issue, and it is days of work rather
+        than a commit.
+      </p>
+      <h3>What stays unmeasured</h3>
+      <p>
+        The picture. A covered branch proves a fill was called; it does not
+        prove the fill landed in the right place, and the grey wall sat under a
+        line that was already covered. The stub canvas also drifts from the
+        browser: a test can pass while the page is wrong.
+      </p>
+
+      <h2 id="option-c-split">
+        Decision 1, option C: split it, and say why for the rest<button
+          type="button"
+          class="permalink"
+          data-section="option-c-split"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>Two halves, with the line between them drawn and written down.</p>
+      <h3>What it means</h3>
+      <p>
+        The 90 arms are sorted in two. The ones that run on state get tests:
+        mode switches, view snapping, entering and leaving the canvas, the glyph
+        update, the checks for a live game. The ones that only exist inside a
+        draw pass with a real context are named in a written list with the
+        reason and stay out. The coverage config carries the split, per function
+        where it can.
+      </p>
+      <h3>What it costs</h3>
+      <p>
+        The sorting itself, which means reading all 90 arms and deciding which
+        side each belongs to, plus ignore comments that carry a reason. That is
+        still an exception mechanism, the kind you said you did not want, only a
+        smaller and more precise one. It also needs upkeep: new code in the file
+        has to be sorted into the right side, or the number drifts back.
+      </p>
+      <h3>What stays unmeasured</h3>
+      <p>
+        Whatever lands on the drawing side, which is likely to include the
+        shared
+        <code>ctx.fill()</code> at line 819 that paints the grey wall. The split
+        does not tell you whether the dive draws right either. It tells you that
+        more of the code ran.
+      </p>
+      <p class="muted">
+        If you want a fourth answer, say so in the notes: delete the arms that
+        cannot be reached rather than exclude them. The project has done that
+        before, when a line no input could reach was deleted on 15 December. It
+        does not fit here, because these arms are reachable in a browser and
+        unreachable only in the harness, so deleting them would delete the view.
+      </p>
+
+      <h2 id="the-deploy">
+        The deploy that went green and published nothing<button
+          type="button"
+          class="permalink"
+          data-section="the-deploy"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        On 15 December the Pages deploy ran three times in twelve minutes while
+        three commits landed. The middle run is the one that matters.
+      </p>
+      <ul>
+        <li>
+          Run 49450593686 started at 09:54 WIB (02:54 UTC) and concluded
+          <b>success</b>. It was triggered by the Code checks run for
+          <code>c08ea6b</code>, and its checkout step named that commit, not the
+          branch tip.
+        </li>
+        <li>
+          By the time it ran, main was at <code>5e43e62</code>. Its second step,
+          "Only the tip of main is deployed", compared the two, found they
+          differed, and set <code>deploy=false</code> with a notice naming both
+          commits.
+        </li>
+        <li>
+          Every later step was skipped: the rules tests, the golden-path walk,
+          configuring Pages, uploading the artifact, both deploy attempts.
+          Nothing was published, and the job still concluded success.
+        </li>
+        <li>
+          The run before it (49449688502, for <code>c08ea6b</code>, 09:47) was
+          stopped by the same guard. The run after it (49451330547, for
+          <code>5e43e62</code>, 09:59) published.
+        </li>
+        <li>
+          GitHub's deployment record for the skipped run says <b>success</b> and
+          names <code>5e43e62</code>, the run's own commit, not
+          <code>c08ea6b</code>, the commit it checked out. Read on 16 December:
+          deployment 8555669296, in progress at 02:54:07 and success at
+          02:54:13.
+        </li>
+        <li>
+          The crawl (<code>crawl-live.yml</code>) runs after a deploy run
+          concludes success and asks the live site for every page the tree
+          carries, plus every internal reference, with a cache-busting query. So
+          it can catch the consequence, a page in the tree that is not live. It
+          is report-only and cannot fail, and it says nothing about a deploy
+          that skipped, because in the runs list and in the deployment record
+          that deploy succeeded.
+        </li>
+      </ul>
+      <p>
+        The guard itself is not the bug. It exists because on 14 December an
+        older run published a tree from before a deletion over the newer one,
+        and you asked for it on 11 December. What is open is what a stopped run
+        should look like from outside.
+      </p>
+
+      <h2 id="deploy-a-fail">
+        Decision 2, option A: make the job fail when the guard stops it<button
+          type="button"
+          class="permalink"
+          data-section="deploy-a-fail"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>A run that decides to do nothing stops saying it succeeded.</p>
+      <h3>What it means</h3>
+      <p>
+        When the guard finds main has moved on, the step exits non-zero, so the
+        run shows red on main instead of green.
+      </p>
+      <h3>What it costs</h3>
+      <p>
+        During a burst of merges the red is normal: on 15 December this would
+        have been two red runs in twelve minutes, and it will happen every time
+        two commits land close together. A red mark on main is what you watch
+        for real failures, and this would put one there on purpose. The crawl is
+        triggered by a green deploy, so it would stop running after those runs
+        as well. Whether GitHub also flips the deployment record's status to
+        failed when the job fails is not proven here; it would take one run to
+        see.
+      </p>
+      <h3>What stays unmeasured</h3>
+      <p>
+        Nothing about publishing. The record's sha is still the run's commit,
+        not the commit that was checked out.
+      </p>
+
+      <h2 id="deploy-b-record">
+        Decision 2, option B: leave the job green, make the record name the
+        commit it checked out<button
+          type="button"
+          class="permalink"
+          data-section="deploy-b-record"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The run stays green, because nothing went wrong, and the record stops
+        naming the wrong commit.
+      </p>
+      <h3>What it means</h3>
+      <p>
+        A step creates the deployment for the commit actually checked out, or
+        writes that sha into the deployment's description and the run summary,
+        so the record names <code>c08ea6b</code> and not <code>5e43e62</code>.
+      </p>
+      <h3>What it costs</h3>
+      <p>
+        A small step in the workflow, plus something that proves the record
+        names the right commit. Creating a second deployment risks two records
+        per run, one from GitHub for the environment and one from the step,
+        which is its own confusion. Writing the sha into the description is
+        cheaper and weaker: the text is right and the deployment's own sha field
+        still points at the run's commit. There is a cleaner version of the same
+        idea: move the environment declaration to a second job that only runs
+        when the tip matched, so a skipped deploy creates no deployment record
+        at all. That means splitting the workflow in two jobs, and it has not
+        been tried.
+      </p>
+      <h3>What stays unmeasured</h3>
+      <p>
+        Whether anything was published. A green run still reads as a deploy in
+        the runs list, and the person reading it still has to open the record to
+        learn that it published nothing. That is the confusion that happened.
+      </p>
+
+      <h2 id="deploy-c-both">
+        Decision 2, option C: both<button
+          type="button"
+          class="permalink"
+          data-section="deploy-c-both"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>The stop becomes visible, and the record becomes true.</p>
+      <h3>What it means</h3>
+      <p>
+        Option A and option B together: the guard fails the job, and the
+        deployment record names the commit that was checked out.
+      </p>
+      <h3>What it costs</h3>
+      <p>
+        Both costs above, and one decision they raise together: a red run whose
+        record correctly says which commit it did not deploy. That reads as two
+        answers to one event. Either the failure carries the reason in its name,
+        so it reads as a stop and not as a break, or the pair is more confusing
+        than either half alone.
+      </p>
+      <h3>What stays unmeasured</h3>
+      <p>
+        Whether the site is current. Only the crawl answers that, and it is
+        report-only.
+      </p>
+      <div class="note">
+        <b>The cause underneath all three.</b> The race is not a fault of the
+        trigger. It is what happens when several commits land within minutes and
+        the runs finish out of order, and any per-commit deploy has it. The
+        guard is the answer to the race. What is left to decide is only what a
+        stopped run should look like from outside: a stop, a true record, or
+        both. None of the three makes a skipped deploy publish; the next run for
+        the newer commit does that, and on 15 December it did, at 09:59.
+      </div>
+
+      <h2 id="broken-only-lines">
+        The lines that can only run when something is already broken<button
+          type="button"
+          class="permalink"
+          data-section="broken-only-lines"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A checker has lines that exist only to say the checker did not catch
+        what it should. Those lines run when the thing being checked misbehaves,
+        and they cannot run in a passing run, because a passing run is the case
+        where nothing misbehaves. Coverage counts a branch as covered only when
+        both sides of it run, so those sides stay open, and they are what is
+        left in the two checker files below.
+      </p>
+      <p>The three places this is left, in the order the audit lists them:</p>
+      <ul>
+        <li>
+          <code>site/events-serve.js</code> 760-761: the two defaults for a
+          diplomatic "no" answer. Every card that can be answered defines both
+          of its costs, so a card that reaches the answer always has one, and
+          the default is never used. Unreachable for any input the game can
+          produce.
+        </li>
+        <li>
+          <code>site/events-hints.js</code> 75: a guard on a map layer that is a
+          module constant. The layer cannot be missing at that point, so the
+          guard's false side cannot happen.
+        </li>
+        <li>
+          <code>tools/page_harness.js</code> 2555, and the class it stands for:
+          the fallback that runs <code>data-regency.js</code> by hand when the
+          harness did not run the tag. Boot always runs the tags it finds, so
+          the fallback never fires. The same class is most of the 37 arms left
+          in <code>tools/page_smoke_check.js</code>: the failure side of the
+          checker's own assertions, and the complaint sentences in its fakes
+          block, which only print if a fake misbehaves.
+        </li>
+      </ul>
+
+      <h2 id="broken-a-delete">
+        Decision 3, option A: delete them<button
+          type="button"
+          class="permalink"
+          data-section="broken-a-delete"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The lines go, and the number becomes true because there is less to
+        count.
+      </p>
+      <h3>What it means</h3>
+      <p>
+        Delete the two diplomatic "no" defaults, the guard on the constant
+        layer, and the regency fallback. In the checker, delete the assertion
+        sentences that cannot fire. You accepted deleting code no input can
+        reach on 15 December, when a line in the checker was deleted for exactly
+        this reason, so this is that decision again, at a larger size.
+      </p>
+      <h3>What it costs</h3>
+      <p>
+        The guards go with the lines. If a card is ever written without both
+        costs, or the layer ever stops being a constant, nothing catches it at
+        that point and it fails later and somewhere else. For the checker it is
+        worse: those sentences are its alarms, so deleting them does not make a
+        regression less likely to be caught, it makes it caught without a
+        message saying which check failed.
+      </p>
+      <h3>What stays unmeasured</h3>
+      <p>
+        Nothing. This is the option that makes the number honest by removing
+        code rather than by measuring it. For the two
+        <code>events-serve.js</code>
+        defaults it is also the right answer on its own: a default for an answer
+        the data cannot give is a line that will never be read.
+      </p>
+
+      <h2 id="broken-b-restructure">
+        Decision 3, option B: restructure so a test can reach each one<button
+          type="button"
+          class="permalink"
+          data-section="broken-b-restructure"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p class="tag">RECOMMENDED</p>
+      <p>Every one of these lines keeps its work and gains a way to be run.</p>
+      <h3>What it means</h3>
+      <p>
+        Pass the map layer in as an argument, so a test can hand it a broken
+        one. Give the harness fallback its input, a document whose script tag
+        was not run, so a test can call it. Give each checker case its input as
+        an argument, so a deliberately wrong input drives the complaint and the
+        sentence is asserted to land where it should. The last one is not a
+        proposal: the copy-link drive in <code>tools/page_smoke_check.js</code>
+        was changed exactly this way on 16 December, and the site's full output
+        stayed byte for byte identical afterwards, which is how it was checked.
+      </p>
+      <h3>What it costs</h3>
+      <p>
+        Work, and each piece of it is a change to code that is already green.
+        The guard keeps its protection and gains a test; the fallback keeps
+        working and gains a caller; each checker case gains a second run. It is
+        one or two sittings, not a commit. Some of it will not pay: a sentence
+        that can only print when the checker is broken needs a deliberately
+        broken input of its own, and that is a case per sentence.
+      </p>
+      <h3>What stays unmeasured</h3>
+      <p>
+        Whatever is not restructured. A case that is not written stays open, and
+        it is listed in the audit by file and line rather than counted as done.
+        That list is short now and it does not get shorter by itself.
+      </p>
+
+      <h2 id="broken-c-ignore">
+        Decision 3, option C: leave them, and count them with a deliberately
+        broken run<button
+          type="button"
+          class="permalink"
+          data-section="broken-c-ignore"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Nothing in the game or the harness changes, and the number reaches 100.
+      </p>
+      <h3>What it means</h3>
+      <p>
+        The coverage script runs the checker once more with inputs that break it
+        on purpose, under <code>|| true</code>, so the failure lines run and are
+        counted. The issue names what that mode does and why it exists.
+      </p>
+      <h3>What it costs</h3>
+      <p>
+        <code>|| true</code> means a real regression in that mode is ignored.
+        The coverage script already ignores one command this way, the one that
+        asks the checker for a page it does not have, so the shape is not new.
+        What is new is the size: that one line checks a mistyped page name, and
+        this would be the checker's own alarms. It changes what CI ignores, and
+        that is the only one of the three options that does.
+      </p>
+      <h3>What stays unmeasured</h3>
+      <p>
+        Whether the alarms still mean anything. The report would say 100% while
+        a check may have stopped complaining, and nothing in the run would say
+        so.
+      </p>
+      <div class="note">
+        <b>The plain version.</b> A makes the number true by deleting code. B
+        makes it true by testing the code. C makes it look true without doing
+        either, and pays for it by making CI ignore a failure. A and B are both
+        defensible and B is the one I would pick, with A for the two
+        <code>events-serve.js</code> defaults, which protect nothing. C is yours
+        alone to choose, because it is the one that changes what CI ignores.
+      </div>
+
+      <h2 id="your-decisions">
+        Your decisions<button
+          type="button"
+          class="permalink"
+          data-section="your-decisions"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <h3>1. What happens to site/view-3d.js and the 90 arms</h3>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="view3d"
+            value="Keep it out and write the exclusion into the closing condition"
+          />A. Keep it out, and write the exclusion into the closing
+          condition</label
+        >
+        <p>
+          The issue names the file as the one thing outside the measurement,
+          with the reason, and closes when everything else is at 100%. No code.
+          The 100% then means 100% of the measured files, and it is an exception
+          to your no-exceptions rule.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="view3d"
+          data-opt="Keep it out and write the exclusion into the closing condition"
+          placeholder="Your note for this option"
+          aria-label="Your note for keeping the file out"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="view3d"
+            value="Bring it in and cover the 90 arms"
+          />B. Bring it in and cover the 90 arms</label
+        >
+        <p>
+          The file is measured like every other file and gets tests for all 90
+          arms in jsdom. About a third of what is left in the issue, days of
+          work, and the tests become a second copy of the geometry. The pixels
+          stay unproven.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="view3d"
+          data-opt="Bring it in and cover the 90 arms"
+          placeholder="Your note for this option"
+          aria-label="Your note for covering the 90 arms"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="view3d"
+            value="Split it, cover what state can drive, exclude the rest with a reason"
+          />C. Split it: cover what state can drive, exclude the rest with a
+          written reason</label
+        >
+        <p>
+          The arms that run on state get tests. The ones that only exist inside
+          a draw pass are listed with a reason and stay out. A smaller, written
+          exception, with upkeep, and the drawing side still goes unproven.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="view3d"
+          data-opt="Split it, cover what state can drive, exclude the rest with a reason"
+          placeholder="Your note for this option"
+          aria-label="Your note for splitting the file"
+        />
+      </section>
+
+      <h3>2. What a deploy that stops without publishing should look like</h3>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="deploy"
+            value="Fail the job when the guard stops it"
+          />A. Fail the job when the guard stops it</label
+        >
+        <p>
+          A stopped deploy shows red on main. Visible at once, and it puts a red
+          mark on main every time two commits land close together. The record
+          still names the run's commit.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="deploy"
+          data-opt="Fail the job when the guard stops it"
+          placeholder="Your note for this option"
+          aria-label="Your note for failing the job"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="deploy"
+            value="Leave it green and make the deployment record name the checked-out commit"
+          />B. Leave it green, and make the deployment record name the commit it
+          checked out</label
+        >
+        <p>
+          The run stays green and the record names the commit that was checked
+          out. Small change. A green run still reads as a deploy, so the reader
+          still has to open the record to see that nothing was published.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="deploy"
+          data-opt="Leave it green and make the deployment record name the checked-out commit"
+          placeholder="Your note for this option"
+          aria-label="Your note for fixing the record"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="deploy"
+            value="Both: fail the job and fix the record"
+          />C. Both: fail the job and fix the record</label
+        >
+        <p>
+          The stop is visible and the record is true. It costs both of the
+          above, and it raises one thing to settle: how a red run with a correct
+          record should read, so the pair does not look like two answers to one
+          event.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="deploy"
+          data-opt="Both: fail the job and fix the record"
+          placeholder="Your note for this option"
+          aria-label="Your note for doing both"
+        />
+      </section>
+
+      <h3>3. The lines that can only run when something is already broken</h3>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="broken"
+            value="Delete the unreachable lines"
+          />A. Delete them</label
+        >
+        <p>
+          The two diplomatic "no" defaults, the guard on the constant layer and
+          the regency fallback go, and the checker's sentences that cannot fire
+          go with them. The number becomes true because there is less code. The
+          guards go too, and a regression would be caught without a message
+          saying which check failed.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="broken"
+          data-opt="Delete the unreachable lines"
+          placeholder="Your note for this option"
+          aria-label="Your note for deleting the lines"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="broken"
+            value="Restructure so a test can reach each one"
+          />B. Restructure so a test can reach each one (recommended)</label
+        >
+        <p>
+          The layer is passed in, the fallback gets its input, and each checker
+          case gets its input as an argument so a wrong one drives the
+          complaint. The copy-link drive was already done this way on 16
+          December with the site's output unchanged. One or two sittings, every
+          line keeps its work, and whatever is not restructured stays listed in
+          the audit.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="broken"
+          data-opt="Restructure so a test can reach each one"
+          placeholder="Your note for this option"
+          aria-label="Your note for restructuring"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="broken"
+            value="Leave them and count them with a deliberately broken run"
+          />C. Leave them, and count them with a deliberately broken run under
+          <code>|| true</code></label
+        >
+        <p>
+          Nothing in the code changes and the number reaches 100. CI then
+          ignores a failure in that mode, so a check that quietly stopped
+          complaining would read as covered. This is the only option that
+          changes what CI ignores, and it is the one no recommendation is marked
+          on.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="broken"
+          data-opt="Leave them and count them with a deliberately broken run"
+          placeholder="Your note for this option"
+          aria-label="Your note for counting them with a broken run"
+        />
+      </section>
+
+      <h3>4. Anything else</h3>
+      <p>
+        <textarea
+          id="notes"
+          placeholder="Anything you want to add, change or rule out"
+          aria-label="Overall notes"
+        ></textarea>
+      </p>
+
+      <p>
+        <button type="button" id="copy">Copy my review as text</button>
+        <span class="muted" id="status"></span>
+      </p>
+      <p>
+        <textarea
+          id="result"
+          readonly
+          aria-label="Your review as text"
+        ></textarea>
+      </p>
+
+      <footer>
+        <p>
+          Sources, read 16 Dec 2026:
+          <a href="https://github.com/irvan-putra/bendang/issues/2"
+            >issue #2, Code checks</a
+          >, including its comment of 16 Dec 00:25 WIB with the open arms by
+          file;
+          <a
+            href="https://github.com/irvan-putra/bendang/issues/34#issuecomment-7695508668"
+            >issue #34, comment 7695508668</a
+          >
+          on the grey wall in the dive;
+          <a
+            href="https://github.com/irvan-putra/bendang/actions/runs/49450593686"
+            >deploy run 49450593686</a
+          >
+          and
+          <a
+            href="https://github.com/irvan-putra/bendang/actions/runs/49451330547"
+            >run 49451330547</a
+          >;
+          <a
+            href="https://github.com/irvan-putra/bendang/blob/main/.github/workflows/pages.yml"
+            >.github/workflows/pages.yml</a
+          >
+          and
+          <a
+            href="https://github.com/irvan-putra/bendang/blob/main/.github/workflows/crawl-live.yml"
+            >crawl-live.yml</a
+          >. The deployment record and its statuses were read through the
+          repository API on 16 Dec 2026 (deployment 8555669296). The repository
+          side is
+          <a href="https://github.com/irvan-putra/bendang"
+            >irvan-putra/bendang</a
+          >.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+
+      <script>
+        const inputs = [...document.querySelectorAll("input,textarea")];
+        const KEY = "coverage-and-deploy-review-v2";
         try {
-          localStorage.setItem(
-            KEY,
-            JSON.stringify(
-              Object.fromEntries(
-                inputs.map((e, i) => [
-                  i,
-                  e.type === "radio" || e.type === "checkbox"
-                    ? e.checked
-                    : e.value,
-                ]),
-              ),
-            ),
-          );
+          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+          inputs.forEach((e, i) => {
+            if (e.type === "radio" || e.type === "checkbox")
+              e.checked = saved[i] === true;
+            else e.value = saved[i] || "";
+          });
         } catch {}
-      }
-      inputs.forEach((e) => e.addEventListener("input", update));
-      update();
-      document.querySelector("#copy").onclick = async () => {
+
+        function pick(name) {
+          const s = document.querySelector("input[name=" + name + "]:checked");
+          return s ? s.value : "Not selected";
+        }
+        function noteFor(name) {
+          const sel = pick(name);
+          const e = document.querySelector(
+            'input.optnote[data-for="' +
+              name +
+              '"][data-opt="' +
+              sel.replace(/"/g, '\\"') +
+              '"]',
+          );
+          const v = e ? e.value.trim() : "";
+          return v ? "\n  note: " + v : "";
+        }
+        function text() {
+          const notes = document.querySelector("#notes").value.trim();
+          return (
+            "bendang coverage and deploy review (16 Dec 2026)\n" +
+            "view-3d.js and the 90 arms: " +
+            pick("view3d") +
+            noteFor("view3d") +
+            "\nA deploy that stops without publishing: " +
+            pick("deploy") +
+            noteFor("deploy") +
+            "\nLines that can only run when something is already broken: " +
+            pick("broken") +
+            noteFor("broken") +
+            "\nNotes: " +
+            (notes || "None") +
+            "\nNothing changes in the repository until this comes back."
+          );
+        }
+        function update() {
+          document.querySelector("#result").value = text();
+          try {
+            localStorage.setItem(
+              KEY,
+              JSON.stringify(
+                Object.fromEntries(
+                  inputs.map((e, i) => [
+                    i,
+                    e.type === "radio" || e.type === "checkbox"
+                      ? e.checked
+                      : e.value,
+                  ]),
+                ),
+              ),
+            );
+          } catch {}
+        }
+        inputs.forEach((e) => e.addEventListener("input", update));
         update();
-        try {
-          await navigator.clipboard.writeText(text());
-          document.querySelector("#status").textContent = "Copied.";
-        } catch {
-          document.querySelector("#result").select();
-          document.querySelector("#status").textContent =
-            "Select and copy the text below.";
-        }
-      };
-      document.addEventListener("click", async (event) => {
-        const button = event.target.closest(".permalink");
-        if (!button) return;
-        const original = button.textContent;
-        const url =
-          location.origin + location.pathname + "#" + button.dataset.section;
-        try {
-          await navigator.clipboard.writeText(url);
-          button.textContent = "Copied";
-        } catch {
-          button.textContent = "Copy failed";
-        }
-        window.setTimeout(() => {
-          button.textContent = original;
-        }, 1600);
-      });
-    </script>
+        document.querySelector("#copy").onclick = async () => {
+          update();
+          try {
+            await navigator.clipboard.writeText(text());
+            document.querySelector("#status").textContent = "Copied.";
+          } catch {
+            document.querySelector("#result").select();
+            document.querySelector("#status").textContent =
+              "Select and copy the text below.";
+          }
+        };
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
   </body>
 </html>
