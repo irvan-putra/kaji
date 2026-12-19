@@ -21,12 +21,22 @@ Irvan's ask on 19 Dec 2026, in his words: "typing in something without touching 
 - D. About Rp140,000: eight pads in the ARTSEY layout.
 - E. About Rp150,000: IMU ring (Rp780,000 with a BNO085).
 - F. About Rp2.5M: MyoWare EMG.
+- G. About Rp147,000: IMU glove (glove Rp2,500, ESP32-C3 Rp49,500, MPU-6050 Rp31,208, 500 mAh cell Rp58,000, TP4056 Rp6,000); Rp780,000 with the BNO085.
+- H. About Rp860,000: flex glove, five 2.2 inch flex sensors at Rp149,000 each (Famosastudio; Rp200,000 Khurs Labs, Rp348,000 Digiware), plus board, cell, charger and resistors. About Rp330,000 with the 4.5 inch sensor at Rp43,000 (Khurs Labs, pre-order). Pinch variant with contact pads instead of flex sensors: about Rp67,000 USB-powered, Rp131,000 with a cell.
+
+## Glove section (added 19 Dec 2026, at his "i thought you are going to recommend DIY glove for me")
+
+- **IMU glove, build G.** ESP32-C3 with five ADC1 channels (GPIO0 to GPIO4) plus ADC2 on GPIO5, so five analog sensors fit with nothing spare. Recognition is the hard half: KIT Airwriting (3 gyros and 3 accelerometers on the back of the hand, HMMs) reports 94.8% average character accuracy writer-dependent, 81.9% writer-independent over 10 writers, 97.5% word accuracy on 652 words for one writer ([2010](https://doi.org/10.1145/1785455.1785465), [journal 2014](https://link.springer.com/article/10.1007/s00779-013-0637-3)). DFKI's finger IMU (2020) tested readability, not speed. No published wpm for a glove like this; the closest measured inertial typing is TapType at 19 wpm after 30 minutes, >25 wpm for experts, 0.6% character error ([CHI 2022](https://dl.acm.org/doi/10.1145/3491102.3501878)).
+- **Flex glove, build H.** Rosenberg's chording glove: 8.9 wpm after the tutorial at 27% errors, 16.8 wpm after ten sessions at 17.4% errors, and a subject retained her speed after three and six months ([thesis chapter](https://www.obscure.org/rosenberg/chapter4.pdf), [1999 paper](https://doi.org/10.1109/5326.760563)). H4-TEG pinch glove: 14.0 wpm at under 1% errors, only 0.4 wpm slower with no visual feedback ([ISWC 2012](https://www.yorku.ca/mack/iswc2012.pdf)). Cornell keyboard gloves (8 flex sensors and fingertip buttons, QWERTY layout): 9.5 wpm against 96.2 wpm on a keyboard, 87.4% accuracy, about four hours of practice.
+- **Open-source gloves, licences checked 19 Dec 2026.** michaeltranxd/KeyGlove (MIT, 0 stars; two FireBeetle ESP32, five 2.2 inch flex sensors, MPU-6050, PCB) is the closest start for build H. LucasYanzy/Magic-Glove (MIT, 2 stars; XIAO ESP32-S3, MPU-6050, copper-tape pads, BLE keyboard and mouse, gestures not text) is the closest start for build G. beyarkay/vvim (GPLv3, 10 stars; eight flex sensors, 3D-printed, Arduino Uno, trained classifier; two fingers and seven keys at 0.813 test accuracy) is the model to read for finger-to-key learning. xjjak/LapCal (CC BY-NC-SA 4.0, 3 stars; six IMUs, 34-key layout) documents why one ESP32 could only read six IMUs at about 10 Hz. jrowberg/keyglove (source MIT, hardware CC BY-SA, 92 stars) is the most complete chord glove design, an AT90USB build from 2011.
+- **Glove limits stated on the page.** A glove that taps a capacitive screen is the weak version; a battery on the back of the hand and wires down five fingers come off before live mains; knuckle wires and foam sensors are what fail first; the glove is not washable (buy cotton gloves by the dozen, Rp27,500 a dozen at Safety Warehouse, or Rp2,500 each at Sahara Safety Indonesia).
 
 ## Open
 
 - Morse speed for his own hands is unmeasured, and no DIY gesture build was made.
 - The 14 hours of battery is arithmetic on the Kokok egg's 35 mA measurement, not a test.
-- Gloves break capacitive pads; a mechanical button is the glove answer.
+- Gloves break capacitive pads; a mechanical button or a chord of contact pads is the glove answer.
+- Which glove he wants (air-writing IMU or chorded flex), and whether he would wear it while working; no DIY glove has a measured typing speed anywhere we found.
 - Safety: nothing electronic on a hand working on live mains, and a metal ring is a short circuit waiting for a conductor. Our reading, not a qualified electrical sign-off.
 
 Live page: <https://vanipy.com/kaji/typing-without-touching/>

@@ -181,7 +181,10 @@
         wearable keyboard costs $99 to $199 and takes weeks of practice before
         it beats a thumb. The DIY versions on this page are a weekend of
         soldering plus firmware, and the honest reason to build one is a hand
-        that is dirty, gloved or holding something, not speed.
+        that is dirty, gloved or holding something, not speed. A glove is the
+        shape he asked for, and the two glove builds are further down: an IMU
+        glove that writes letters in the air, and a flex glove that chords,
+        which is the one with measured typing speeds.
       </div>
       <h2 id="already">
         What already works, for free<button
@@ -447,7 +450,254 @@
           the forearm or jaw with an ESP32 reading it. Expect a signal he can
           see on a serial plot, not letters.
         </li>
+        <li>
+          <b>G. About Rp147,000, an IMU glove that writes in the air.</b> The
+          board and an MPU-6050 on a cotton glove, typing over Bluetooth. The
+          recognition is the hard half, and
+          <a href="#glove">the glove section</a> says what the research got and
+          what nobody has measured.
+        </li>
+        <li>
+          <b>H. About Rp860,000, a flex glove that chords.</b> Five flex
+          sensors, one per finger, and one chord per character. The sensors are
+          almost the whole price, and the same section has the measured speeds
+          for the chord version that uses contact pads instead.
+        </li>
       </ol>
+      <h2 id="glove">
+        A glove that types<button
+          class="permalink"
+          type="button"
+          data-section="glove"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A glove is the right shape for this, and the first version of this page
+        only mentioned it as a limit. Nothing touches a screen: the hand stays
+        free to hold a tool, the phone stays in a pocket, and most of the build
+        is the ESP32 and a sensor already on the ladder above. There are two
+        ways a glove can type, and they are different builds with different
+        evidence. One reads the hand's motion and turns letters written in the
+        air into text. The other reads which fingers are bent and turns that
+        into chords, one chord per character.
+      </p>
+      <h3>G. About Rp147,000: an IMU glove that writes in the air</h3>
+      <p>
+        An IMU on the back of the hand, an ESP32-C3 and a cotton glove. The
+        board pairs as a Bluetooth keyboard, so it types into a phone, a laptop
+        or a TV box with nothing installed on the other end. Parts: a cotton
+        work glove at Rp2,500 ([Sahara Safety
+        Indonesia](https://www.tokopedia.com/sahara-safety-indonesia/sarung-tangan-kain-katun-5-benang-murah),
+        Jakarta Barat), ESP32-C3 at Rp49,500, MPU-6050 at Rp31,208, a 500 mAh
+        cell at Rp58,000 and a TP4056 charger at Rp6,000, about Rp147,000 in
+        all. The accurate sensor is the BNO085 at Rp663,000, which makes this a
+        Rp780,000 build, the same arithmetic as the ring in build E.
+      </p>
+      <p>
+        The sensor is the easy half. Turning hand motion into letters is the
+        hard half, and it is where the hobby builds we found stop. KIT's
+        Airwriting put three gyroscopes and three accelerometers on the back of
+        the hand and ran hidden Markov models over the signal: 94.8% average
+        character accuracy with a model trained on the same writer, 81.9% on a
+        writer the model had not seen, across 10 writers, and 97.5% word
+        accuracy on a 652-word vocabulary for a single writer ([Airwriting
+        recognition using wearable motion
+        sensors](https://doi.org/10.1145/1785455.1785465), 2010; [the journal
+        version](https://link.springer.com/article/10.1007/s00779-013-0637-3),
+        2014). A later finger-worn IMU from DFKI rebuilt legible trajectories
+        from one low-cost sensor, but it tested whether people could read them,
+        not how fast anyone could type ([Finger Air
+        Writing](https://dl.acm.org/doi/fullHtml/10.1145/3448891.3448925),
+        2020).
+      </p>
+      <p>
+        In words per minute: nobody has published a rate for a glove like this,
+        so this page will not invent one. The closest measured system is
+        TapType, two wristbands with IMUs and a language model behind the
+        decoder: 19 wpm on average after 30 minutes of training, more than 25
+        wpm for the expert typists, at 0.6% character error ([CHI 2022
+        paper](https://dl.acm.org/doi/10.1145/3491102.3501878), [project
+        page](https://siplab.org/projects/TapType)). That is two sensors, a
+        trained classifier and a language model, and it still lands under the
+        52.8 wpm thumb median. An IMU glove writing one letter at a time will be
+        slower. Our reading: it earns its place as eight or ten gesture
+        shortcuts, and for short notes he reads and fixes on screen, not for a
+        message.
+      </p>
+      <h3>H. About Rp860,000: a flex glove that chords</h3>
+      <p>
+        Five flex sensors, one along each finger, read how bent each finger is.
+        The set of bent fingers is a chord, and one chord is one character, so
+        the hand never travels between keys. Rosenberg's chording glove is the
+        design this copies ([1999 IEEE
+        paper](https://doi.org/10.1109/5326.760563)). The ESP32-C3 has five
+        analog pins on ADC1, GPIO0 to GPIO4, plus one more on ADC2, so five
+        sensors fit the board already on this page with nothing spare
+        ([Espressif's ADC
+        documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/peripherals/adc/index.html)).
+      </p>
+      <p>
+        The price is the sensors, not the glove. The rest of the build is the
+        same board, cell and charger as build G, about Rp115,000 with the five
+        10k resistors for the voltage dividers. The 2.2 inch sensor, the length
+        that fits a finger, is Rp149,000 at
+        [Famosastudio](https://famosastudio.com/flex-sensor-2.2-inch) (SparkFun
+        SEN0089), Rp200,000 at [Khurs Labs,
+        Semarang](https://khurslabs.com/index.php?route=product/search&amp;search=flex%20sensor)
+        and Rp348,000 at [Digiware,
+        Surabaya](https://digiwarestore.com/en/sensor-other/flex-sensor-22-inch-296422.html).
+        Five of them are Rp745,000 at the cheapest of the three, which makes the
+        glove about Rp860,000, and Rp1.9M at the dearest. The Rp43,000 listing
+        at Khurs Labs that looks like the bargain is the 4.5 inch sensor and is
+        on pre-order: long enough to run past the knuckle onto the back of the
+        hand, which some DIY gloves do, but not the part he can build with this
+        week.
+      </p>
+      <p>
+        This is the glove shape with measured speeds, and they are not
+        flattering. Rosenberg's chording glove reached 8.9 wpm after the
+        tutorial with a 27% error rate, and 16.8 wpm at the end of ten sessions,
+        about eleven hours of practice, with the error rate down to 17.4% ([The
+        Chording Glove
+        Experiment](https://www.obscure.org/rosenberg/chapter4.pdf), the thesis
+        behind the paper). One subject came back after three months and again
+        after six, and was back at her old speed within half an hour, so a
+        learned chord set stays learned. The pinch version of the same idea did
+        better: thumb-to-fingertip pinches with a Huffman code reached 14.0 wpm
+        at under 1% errors, and lost only 0.4 wpm with no visual feedback, which
+        is the eyes-free case here ([H4-TEG, ISWC
+        2012](https://www.yorku.ca/mack/iswc2012.pdf), [MacKenzie's
+        page](https://www.yorku.ca/mack/iswc2012.html)). A Cornell student build
+        that mapped the QWERTY layout onto eight flex sensors and fingertip
+        buttons typed at 9.5 wpm against 96.2 wpm on a keyboard, at 87.4%
+        accuracy, after about four hours ([ECE 4760 keyboard
+        gloves](http://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2015/gzm3_vhp22/gzm3_vhp22/gzm3_vhp22/index.html),
+        2015).
+      </p>
+      <p>
+        The cheapest way into this build drops the flex sensors for five contact
+        pads, thumb as the common wire, reading which fingertip is touching it.
+        Wired to a USB power bank that is about Rp67,000, or about Rp131,000
+        with the cell and charger, and it is the version with the 14.0 wpm
+        number above. It costs less than one flex sensor, so it is the one to
+        build first: it answers whether chords suit his hands before Rp745,000
+        of sensors goes onto a glove. A TTP223 pad does not sense through cloth,
+        so either the glove's fingertips come off or the pads are copper tape
+        with a wire sewn down each finger.
+      </p>
+      <h3>What a glove will not do</h3>
+      <ul>
+        <li>
+          <b>The glove that taps a capacitive screen is the weak version.</b>
+          It is a phone keyboard with extra steps: it needs skin, it needs the
+          screen within reach, and it stops working when the glove is dirty.
+          Those are the three things this idea exists to avoid, so do not build
+          that one.
+        </li>
+        <li>
+          <b>It comes off before the hand goes near live mains.</b> A battery on
+          the back of the hand and a wire down each finger is worse than a ring,
+          and no glove we found is rated for it. At a live socket the answer
+          stays voice or a foot switch.
+        </li>
+        <li>
+          <b>Wires at the knuckles are the part that fails.</b> The foam sensors
+          in Rosenberg's study degraded and were replaced with metal plates
+          partway through, and a wire that flexes all day breaks at the same
+          joint. Sew a service loop and expect to repair it.
+        </li>
+        <li>
+          <b>It is not washable.</b> The electronics come off and the cotton
+          glove goes in the bin when it is filthy. Buy them by the dozen at
+          Rp27,500 a dozen ([Safety
+          Warehouse](https://www.tokopedia.com/safetywarehouse/sarung-tangan-kerja-katun-5-benang-abu-safety-glove-proyek-grey-5b-per-lusin-1729894874944605032))
+          instead of treating one glove as a permanent part.
+        </li>
+      </ul>
+      <h3>Open-source gloves, and which one to start from</h3>
+      <p>
+        Five projects are close enough to build from. Each licence below is the
+        one in its repository, checked on 19 Dec 2026, because a glove design is
+        only reusable if its licence says so.
+      </p>
+      <ul>
+        <li>
+          <b
+            >[michaeltranxd/KeyGlove](https://github.com/michaeltranxd/KeyGlove),
+            MIT, 0 stars.</b
+          >
+          A University of Illinois Chicago class project: two FireBeetle ESP32
+          boards, five 2.2 inch flex sensors, an MPU-6050 and a PCB, with the
+          alphabet mapped onto five fingers and hand motion for the pointer.
+          Five commits and no stars, so the code is a sketch, but the parts list
+          is build H exactly and the licence lets him keep it. Beyond the board:
+          the five flex sensors, an MPU-6050, a second board, five 22k resistors
+          and a PCB.
+        </li>
+        <li>
+          <b
+            >[LucasYanzy/Magic-Glove](https://github.com/LucasYanzy/Magic-Glove),
+            MIT, 2 stars.</b
+          >
+          A 2026 hackathon winner: a XIAO ESP32-S3, an MPU-6050, four
+          copper-tape touch pads on the fingers with ground pads on the thumb
+          and palm, a buzzer, a button and a cell in a cotton glove. It is a
+          gesture controller, WASD and rhythm-game keys plus a gyro air mouse,
+          not text entry, but the Bluetooth keyboard half works and the wiring
+          table is there. Beyond the board: an MPU-6050, copper tape, a buzzer,
+          a button and a cell.
+        </li>
+        <li>
+          <b
+            >[beyarkay/vvim](https://github.com/beyarkay/vvim), GPLv3, 10
+            stars.</b
+          >
+          A 3D-printed glove with eight flex sensors, two per finger over the
+          knuckles, an Arduino Uno and a Python script. It learns the finger
+          motion before each key from a log of his own typing, so it imitates a
+          keyboard rather than chording. What works today is two fingers and
+          seven keys (h, u, y, m, b, k, j), with a gradient-boosted tree at
+          0.813 test accuracy; the README calls it a work in progress. Beyond
+          the board: eight flex sensors, an Uno and a 3D printer.
+        </li>
+        <li>
+          <b
+            >[xjjak/LapCal](https://github.com/xjjak/LapCal), CC BY-NC-SA 4.0, 3
+            stars.</b
+          >
+          The closest to build G in ambition: one 6-axis IMU per finger, a
+          34-key layout, a model per finger. Its README is honest about the wall
+          it hit, six IMUs on one ESP32 reading at about 10 Hz at best, which is
+          why the design went modular. Non-commercial licence, unfinished.
+          Beyond the board: six IMU modules and custom PCBs.
+        </li>
+        <li>
+          <b
+            >[jrowberg/keyglove](https://github.com/jrowberg/keyglove), source
+            MIT and hardware CC BY-SA, 92 stars,
+            [keyglove.net](https://keyglove.net/).</b
+          >
+          The most complete open glove: touch combinations on one hand, Arduino
+          firmware, hardware design files, built to be used without looking. It
+          is an AT90USB design from 2011, so read it for the chord map and the
+          no-look design rather than copying the board.
+        </li>
+      </ul>
+      <p>
+        The closest starting point depends on the build. For the chord glove it
+        is michaeltranxd/KeyGlove, because its parts are build H's parts, it is
+        MIT, and the alphabet-on-five-fingers map is the piece that takes the
+        longest to invent. For the air-writing glove it is Magic-Glove, because
+        the Bluetooth keyboard already works there and only the letter
+        recognition is missing, which is the same problem the Airwriting paper
+        above is about. beyarkay/vvim is the one to read for training the
+        finger-to-key model, and xjjak/LapCal for why one board cannot read six
+        IMUs fast enough.
+      </p>
       <h2 id="parts">
         Parts and prices seen 19 Dec 2026<button
           class="permalink"
@@ -625,6 +875,28 @@
             <td data-label="Status">Not shown anywhere we found</td>
             <td data-label="Source">Our reading of the two ring repos</td>
           </tr>
+          <tr>
+            <td data-label="Claim">A chording glove reaches 14 wpm</td>
+            <td data-label="Status">Measured, longitudinal, under 1% errors</td>
+            <td data-label="Source">H4-TEG, ISWC 2012</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">A chording glove works without looking</td>
+            <td data-label="Status">Measured, 0.4 wpm slower eyes-free</td>
+            <td data-label="Source">H4-TEG, ISWC 2012</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">A glove reads letters written in the air</td>
+            <td data-label="Status">
+              Measured, 94.8% per character, same writer
+            </td>
+            <td data-label="Source">Airwriting, KIT, 2010</td>
+          </tr>
+          <tr>
+            <td data-label="Claim">A DIY glove types reliably</td>
+            <td data-label="Status">Not shown anywhere we found</td>
+            <td data-label="Source">Our reading of the glove repos</td>
+          </tr>
         </tbody>
       </table>
       <h2 id="limits">
@@ -652,9 +924,13 @@
           there, not a wearable.
         </li>
         <li>
-          <b>Gloves break the cheap parts.</b> A TTP223 pad and a phone screen
-          both need skin. A mechanical button works through a glove; a
-          capacitive pad does not.
+          <b
+            >Gloves break the cheap parts, and a glove that taps a screen is the
+            weak version.</b
+          >
+          A TTP223 pad and a phone screen both need skin, so a mechanical button
+          or a chord of contact pads is how a glove works. The two glove builds
+          and their own limits are above.
         </li>
         <li>
           <b>BLE HID bypasses the phone keyboard.</b> Once the device pairs as a
@@ -695,6 +971,15 @@
         <li>
           Morse speed for his own hands is unmeasured, and so is every DIY
           gesture build. Nothing on this page was built or timed.
+        </li>
+        <li>
+          Which glove he wants: the IMU one that writes letters in the air, or
+          the chord one that needs a week of practice and has measured speeds.
+          The chord version is the cheaper and the better evidenced.
+        </li>
+        <li>
+          Whether the glove is worn while working or put on to type. A glove
+          that has to come off to pick up a tool stays in the bag.
         </li>
       </ul>
       <footer>
