@@ -524,7 +524,9 @@
         ways a glove can type, and they are different builds with different
         evidence. One reads the hand's motion and turns letters written in the
         air into text. The other reads which fingers are bent and turns that
-        into chords, one chord per character.
+        into chords, one chord per character. A glove also types blind, and
+        <a href="#display">the display section</a> costs the three ways to fix
+        that.
       </p>
       <h3>G. About Rp147,000: an IMU glove that writes in the air</h3>
       <p>
@@ -756,6 +758,139 @@
         above is about. beyarkay/vvim is the one to read for training the
         finger-to-key model, and xjjak/LapCal for why one board cannot read six
         IMUs fast enough.
+      </p>
+      <h2 id="display">
+        A display on the back of the hand<button
+          class="permalink"
+          type="button"
+          data-section="display"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A glove types blind. The board sends characters and nothing comes back,
+        so a wrong chord is invisible until he reads the screen he was trying to
+        avoid. That is the gap a display fills, and it is a real gap:
+        Rosenberg's chording glove was still at a 17.4% error rate at the end of
+        ten sessions, about one character in six, silently.
+      </p>
+      <p>
+        It is also not the whole story, and the evidence cuts both ways. The
+        H4-TEG pinch glove lost only 0.4 wpm when the visual feedback was taken
+        away, so the eyes-free design already works without a screen. A display
+        improves it, mostly by letting him catch and fix errors, rather than
+        repairing something broken. It also puts something on his hand to look
+        at, which is the opposite of the crowd case: this is a workshop part,
+        not a queue part.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Price</th>
+            <th>Weight</th>
+            <th>Draw</th>
+            <th>Good for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Option">0.96 inch OLED, 128x64, I2C (SSD1306)</td>
+            <td data-label="Price">
+              Rp30,830 to Rp68,750; Rp48,000 at
+              <a
+                href="https://www.tokopedia.com/yan-elektro/0-96-inch-oled-iic-serial-white-oled-display-module-128x64-i2c-ssd1306"
+                >Yan Elektro</a
+              >, Rp30,830 at
+              <a
+                href="https://www.tokopedia.com/albakist/0-96-inch-oled-ssd1306-i2c-iic-spi-serial-128x64-lcd-4-pin-font-display-for-arduino-stm32-raspberry-pi-4b-3b-zero-w-1730865427171345679"
+                >Albakist</a
+              >
+            </td>
+            <td data-label="Weight">4.5 g (Adafruit's board)</td>
+            <td data-label="Draw">about 20 mA</td>
+            <td data-label="Good for">
+              a word or a status line, about 21 characters across at the
+              smallest font
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Option">2.4 inch TFT, 240x320, SPI (ILI9341)</td>
+            <td data-label="Price">
+              Rp120,000 to Rp296,000, Rp432,000 with touch (<a
+                href="https://www.tokopedia.com/marnov/lcd-2-4-no-touch-ili9341-tft-2-4-240-x-320-240x320-320x240-spi-normal-52a24"
+                >the Rp120,000 one</a
+              >)
+            </td>
+            <td data-label="Weight">30.5 g (Adafruit's board)</td>
+            <td data-label="Draw">80 mA typical backlight, 100 mA max</td>
+            <td data-label="Good for">
+              a sentence or two in colour, on a desk; the weight and the draw
+              are what it costs on a hand
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Option">1.54 inch e-paper, 200x200, SPI</td>
+            <td data-label="Price">
+              Rp681,100, on pre-order (<a
+                href="https://www.tokopedia.com/ovato/waveshare-200x200-1-54inch-e-ink-display-module-for-raspberry-pi-jetson-nano-stm32-1732799437837731458"
+                >Ovato, Semarang</a
+              >)
+            </td>
+            <td data-label="Weight">24 g (Waveshare's module)</td>
+            <td data-label="Draw">
+              26.4 mW while refreshing, under 0.017 mW idle
+            </td>
+            <td data-label="Good for">
+              one line that stays put; 2 s for a full refresh and 0.3 s for a
+              partial one, so not for typing
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        What each does to the battery, on the 500 mAh cell and the 35 mA
+        advertising figure this page already uses: the OLED takes the build from
+        about 14 hours to about 9, the TFT to about 4, and the e-paper leaves it
+        where it was, because it only draws while it refreshes. Pins are the
+        other constraint. The flex glove already uses the five ADC pins, so an
+        I2C OLED on two more pins is the only one that fits without giving
+        something up; the TFT and the e-paper both want four or five SPI pins,
+        and the e-paper needs a driver board on top.
+      </p>
+      <p>
+        Our reading: the OLED is the one to build, at Rp48,000 and 4.5 g,
+        showing the last word and the battery level. The TFT is a desk build
+        rather than a glove build, because 30.5 g on the back of the hand is
+        felt on every chord. The e-paper is right for a glove that shows one
+        line all day and wrong for typing.
+      </p>
+      <h3>Gloves that already carry a screen, and gloves that chose not to</h3>
+      <p>
+        One open project we found puts a screen on the glove: the ESP32 glove
+        inside
+        <a href="https://github.com/bnzel/nixos_cyberdeck/tree/main/esp32_glove"
+          >BnZel/NixOS_CyberDeck</a
+        >
+        (MIT, 2 stars) mounts a 1.3 inch I2C OLED (SSD1306) beside an MPU9250
+        and five rotary potentiometers on an Adafruit ESP32 Feather, runs
+        MicroPython and streams to a TCP server. It is a sensor glove for a
+        cyberdeck rather than a typing glove, but it is the mounting and the
+        wiring to copy.
+      </p>
+      <p>
+        The two most complete glove projects chose not to use one. The Keyglove
+        has an RGB LED, a buzzer and a vibration motor for feedback (<a
+          href="https://keyglove.net/features/"
+          >its feature list</a
+        >), and Magic-Glove has a buzzer. The newest glove build we looked at,
+        Omni-Gauntlet (MIT, 2 stars), sends haptics back to a vibration motor
+        instead of showing anything. That is the cheaper answer to the same
+        problem and worth trying before a screen: a buzz for every chord that
+        lands is feedback he can feel without looking.
       </p>
       <h2 id="parts">
         Parts and prices seen 19 Dec 2026<button
@@ -1077,6 +1212,11 @@
         <li>
           Whether the glove is worn while working or put on to type. A glove
           that has to come off to pick up a tool stays in the bag.
+        </li>
+        <li>
+          Whether he wants a display at all, given that the measured chord glove
+          lost almost nothing without one. If he does, the OLED at Rp48,000 is
+          the pick and the e-paper is not.
         </li>
       </ul>
       <footer>
