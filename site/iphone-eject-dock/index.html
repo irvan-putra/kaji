@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>An iPhone dock that ejects the phone</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      p {
+        max-width: 950px;
+      }
+
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul {
+        padding-left: 24px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        border-top: 1px solid #bbc8c0;
+        margin-top: 50px;
+        padding-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 18px 70px;
+        }
+        body {
+          font-size: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-top: 48px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        thead {
+          display: none;
+        }
+        table {
+          background: transparent;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td {
+          border: 0;
+          padding: 10px 0;
+          font-size: 15px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+        img {
+          border-radius: 10px;
+        }
+      }
+
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      img {
+        display: block;
+        width: 100%;
+        border-radius: 16px;
+        margin: 30px 0;
+        max-width: 800px;
+      }
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .card {
+        padding: 22px;
+        border: 1px solid #d9dfda;
+        background: #fffdf8;
+        border-radius: 14px;
+        min-width: 0;
+      }
+      .card h3 {
+        font-size: 23px;
+        margin: 0 0 12px;
+      }
+      code {
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      @media (max-width: 700px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #7d877f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 19 Dec 2026</nav>
+      <h1>An iPhone dock that ejects the phone</h1>
+      <p>
+        A 30-second short by future objects, a maker who sells the objects he
+        designs, posted 4 September 2026. The object is Dock 01: a 3D-printed
+        dock that holds an iPhone on its side on a nightstand, so the phone runs
+        its StandBy clock, and lifts it back out when you press a red button on
+        top. The files sell for €4.90 on Ko-fi. This note keeps what the 30
+        seconds actually show, what the object is, what the short leaves out,
+        the numbers behind it, the free version of the same idea that has been
+        on MakerWorld since 2024, and what a copy would cost from Jakarta.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> The dock is real and the mechanism is the
+        interesting part: press, and the phone rises so you can take it with one
+        hand instead of picking at an edge. The short explains none of it. It is
+        an assembly montage with no narration at all, and it is selling two
+        things at once: the €4.90 file pack, 342 sold, and the printer that
+        printed it, through YouTube shopping links that pay commission. The
+        eject button is not new either: a free dock with the same idea has been
+        on MakerWorld since August 2024 with about 28,000 downloads on one print
+        profile. On a Galaxy A24 there is nothing here to print as it stands.
+        What transfers is the mechanism, the heat-set inserts, and the way a
+        small file pack is packaged and sold.
+      </div>
+
+      <h2 id="what-the-short-shows">
+        What the 30 seconds show<button
+          class="permalink"
+          type="button"
+          data-section="what-the-short-shows"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Seven frames were sampled in a browser, at 1, 3, 5, 8, 12, 20 and 28
+        seconds. There is no voice-over to read: the player reports
+        <i>Subtitles/closed captions unavailable</i>, the transcript panel is
+        empty, and the only text the auto-caption track ever produced was a
+        stray <i>Hello</i> at about 18 seconds. So the beats below are what the
+        picture shows, not a script.
+      </p>
+      <ul>
+        <li>
+          <b>1 second.</b> The finished dock on a green cutting mat, phone in it
+          on its side showing a calendar widget, a watch standing beside it.
+        </li>
+        <li>
+          <b>3 seconds.</b> The printed body held up to the camera: four brass
+          threaded inserts already pressed into their holes, a rectangular slot
+          and a round hole cut through the side.
+        </li>
+        <li>
+          <b>5 seconds.</b> A hobby knife trimming a printed part next to a
+          screw hole, which is support material coming off.
+        </li>
+        <li>
+          <b>8 seconds.</b> A soldering iron tip pressed onto the body: a
+          heat-set insert going in, which is what the brass at 3 seconds is.
+        </li>
+        <li>
+          <b>12 seconds.</b> A black cable fed into the slot in the side of the
+          body.
+        </li>
+        <li>
+          <b>20 seconds.</b> A finger pressing the red button on top of the
+          assembled dock.
+        </li>
+        <li>
+          <b>28 seconds.</b> The phone back in, tilted back, showing a large red
+          clock reading 17:06 in StandBy mode.
+        </li>
+      </ul>
+      <p>
+        Between those, the video cuts through the assembly at speed: a small
+        electric screwdriver driving screws, a black part pushed into the body
+        with a blue glow at the joint, the empty dock held up to show the slot
+        lined with a red gasket. It is a product video in the shape of a build
+        video: every shot is the object being handled well, none of it explains
+        how the object works.
+      </p>
+
+      <h2 id="the-object">
+        What the object is<button
+          class="permalink"
+          type="button"
+          data-section="the-object"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Dock 01 is a dock, not a charger: you print it, fit your own charging
+        cable or puck, and it holds the phone at an angle where StandBy mode
+        turns it into a clock. The listing is on Ko-fi and the short links to it
+        from the description and from the shop shelf on the video.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>Detail</th>
+            <th>Where it comes from</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What">Price</td>
+            <td data-label="Detail">
+              €4.90, about Rp96,500 at 19,701 rupiah to the euro
+            </td>
+            <td data-label="Where it comes from">
+              Ko-fi listing, read 19 December 2026; rate from open.er-api.com
+              the same day
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">Sold</td>
+            <td data-label="Detail">342</td>
+            <td data-label="Where it comes from">Ko-fi listing</td>
+          </tr>
+          <tr>
+            <td data-label="What">What you get</td>
+            <td data-label="Detail">
+              STL files and a guide: body, eject mechanism, button, frame and
+              balls. Digital files only, nothing shipped.
+            </td>
+            <td data-label="Where it comes from">Ko-fi listing</td>
+          </tr>
+          <tr>
+            <td data-label="What">Hardware</td>
+            <td data-label="Detail">
+              7 M3 × 6 mm screws. No charger, cable or magnets in the pack.
+            </td>
+            <td data-label="Where it comes from">Ko-fi listing</td>
+          </tr>
+          <tr>
+            <td data-label="What">Fits</td>
+            <td data-label="Detail">
+              iPhone 12 mini to 17 Pro Max, 16e, 18 Pro and Pro Max, and iPhone
+              Air, one dock for every size
+            </td>
+            <td data-label="Where it comes from">Ko-fi listing</td>
+          </tr>
+          <tr>
+            <td data-label="What">Printed on</td>
+            <td data-label="Detail">
+              "All parts are designed to fit on a Bambu Lab A1 Mini and more";
+              the short says the demo body came off a Flashforge Creator 5 Pro
+            </td>
+            <td data-label="Where it comes from">
+              Ko-fi listing and the video description
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">Licence</td>
+            <td data-label="Detail">
+              Personal use only: print for yourself, no selling prints, no
+              redistribution, no derivative works for sale
+            </td>
+            <td data-label="Where it comes from">Ko-fi listing</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The listing's own pitch is "Press. Eject. Done." and it says "nothing to
+        source, nothing to order", which is not quite true of a dock that needs
+        a charging cable and seven screws. The screws are named; the cable is
+        not.
+      </p>
+
+      <h2 id="the-mechanism">
+        The mechanism, and what the video never shows<button
+          class="permalink"
+          type="button"
+          data-section="the-mechanism"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The eject is the whole idea. A phone lying flat in a printed box has no
+        edge to grab, so you either dig at it or lift the box. Dock 01 pushes it
+        back up instead: one press on the red button on top, and the phone rises
+        far enough to take with one hand.
+      </p>
+      <p>
+        How that is built is the part the 30 seconds do not give you. The parts
+        list names body, eject mechanism, button, frame and balls, and "balls"
+        points at a ball detent, the trick a push-to-open cabinet catch uses.
+        The mechanism is never shown open, and one frame at about 10 seconds has
+        a coil on the mat that looks like a spring, which the parts list does
+        not name. Treat the design as unverified until you have the file open in
+        a slicer.
+      </p>
+      <p>
+        Three details in the video are worth copying whatever the mechanism:
+      </p>
+      <ul>
+        <li>
+          <b>Heat-set inserts.</b> Four brass inserts are already in the body at
+          3 seconds, and the soldering iron at 8 seconds is how they go in. The
+          listing does not mention them, so a print needs inserts and an iron as
+          well as the seven screws, or the holes get tapped instead.
+        </li>
+        <li>
+          <b>A cable channel.</b> At 12 seconds a cable disappears into the slot
+          in the side, so the phone charges through the dock rather than sitting
+          on a puck.
+        </li>
+        <li>
+          <b>An accent piece.</b> The red gasket around the slot is a separate
+          print in a second colour, which is the whole reason the short exists:
+          the "new colour" is the red and black body.
+        </li>
+      </ul>
+      <p>
+        The description's "printed it in one piece with red and black" is about
+        the body on a four-toolhead printer, not about the dock: the pack is
+        five part types. Whether the body prints acceptably in a single colour
+        on a one-nozzle machine is not stated anywhere.
+      </p>
+
+      <h2 id="the-numbers">
+        The numbers behind it<button
+          class="permalink"
+          type="button"
+          data-section="the-numbers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The short had 1.7 million views, 14K likes and 98 comments on 19
+        December 2026. The channel, future objects, has 30.1K subscribers and 91
+        videos, and posts a build a week. Against its own Shorts the dock video
+        is an outlier: of the 25 Shorts listed that day, the newest had 478
+        views, and most sat between 1,300 and 23,000. Two others did well, at
+        137,000 and 185,000. So the dock did roughly a hundred times the
+        channel's usual Short.
+      </p>
+      <p>
+        It is also not a new object. The description says the dock "has a new
+        colour", and the creator's Ko-fi page says Dock 01 "has been sitting at
+        4 million views and no release date" and was being rebuilt to fit every
+        iPhone. What this short launches is the all-sizes pack and a red and
+        black version of it.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>What it earns</th>
+            <th>How</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What it earns">The file pack</td>
+            <td data-label="How">
+              342 copies at €4.90, about €1,676 gross before Ko-fi's cut and any
+              tax
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What it earns">The printer</td>
+            <td data-label="How">
+              The video carries YouTube shopping links to the Flashforge Creator
+              5 4-toolhead at $499 on Best Buy and a C5 and C5 Pro listing at
+              $1,374.39 on AliExpress, under "future objects earns commission on
+              tagged products". The Creator 5 Pro itself lists at $649.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What it earns">The rest of the shop</td>
+            <td data-label="How">
+              Slide Dock, free, 86 sold; Pen Lamp, €4.90, 43 sold; Laptop Desk
+              Stand, €2.90, 6 sold
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        A commission on a $499 printer is worth more than a €4.90 file sale,
+        which is the honest way to read the video: the dock is the demonstration
+        and the printer is the product.
+      </p>
+
+      <h2 id="the-free-version">
+        The same idea, free, since 2024<button
+          class="permalink"
+          type="button"
+          data-section="the-free-version"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Scott Yu-Jan's iPhone Standby Mode Dock, designed with the artist
+        OVERWERK, has been free on MakerWorld since 31 August 2024. It holds a
+        MagSafe puck in the body and adds a chunky eject button for exactly the
+        reason Dock 01 has one: with the phone fully inside the body there is no
+        edge to grab. The first print profile has 27.9K downloads and 4.7 stars
+        from 751 ratings, and a case-friendly variant has 10K more. The build
+        video that goes with it is 8 minutes 56 seconds and shows the reasoning,
+        which is more than Dock 01's 30 seconds do.
+      </p>
+      <p>
+        Smaller variants of the pattern exist too: Loftsmith's MagSafe StandBy
+        Dock prints the eject lever in place, two parts and about 102 grams, no
+        supports. And the same maker has since moved on from Dock 01: Dock TV,
+        on Cults3D since 30 October 2026, puts the eject button on the side and
+        gives the dock legs.
+      </p>
+      <p>
+        So the paid file is not buying you the idea. It is buying fit for every
+        iPhone size in one pack, a body designed for a specific multicolour
+        look, and a guide. That is a fair thing to sell; it is not a new
+        mechanism.
+      </p>
+
+      <h2 id="trying-it">
+        What it would take to try it here<button
+          class="permalink"
+          type="button"
+          data-section="trying-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The dock is iPhone-only, and the phone in these notes is a Galaxy A24,
+        so printing Dock 01 as sold would make a stand for somebody else's
+        phone. The parts worth taking are the ones that survive a change of
+        phone: a push-to-eject cradle, heat-set inserts instead of threaded
+        holes, and a cable channel wide enough for a USB-C plug.
+      </p>
+      <p>
+        There is no 3D printer in these notes either, so the route is a print
+        service. Rates read on 19 December 2026, all Jakarta or Depok:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Rate</th>
+            <th>Minimum and notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Service">DJL, Cengkareng, Jakarta Barat</td>
+            <td data-label="Rate">
+              PLA Rp550 a gram black or white, Rp750 coloured; PETG Rp750
+            </td>
+            <td data-label="Minimum and notes">
+              Rp50,000 per order, 35 × 35 × 35 cm build volume
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Service">Layerhaus</td>
+            <td data-label="Rate">PLA+ Rp1,800 a gram, PETG Rp2,000</td>
+            <td data-label="Minimum and notes">
+              Rp100,000 per order, 3 to 7 working days
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Service">FOMU, Duri Kepa, Jakarta Barat</td>
+            <td data-label="Rate">
+              FDM from Rp1,750 a gram, resin from Rp12,000
+            </td>
+            <td data-label="Minimum and notes">
+              No minimum, same-day delivery in Jakarta
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Service">Tokopedia print shops</td>
+            <td data-label="Rate">from about Rp1,200 a gram</td>
+            <td data-label="Minimum and notes">
+              Often a 20-piece minimum on the cheapest listings
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The listing does not give the weight, so the print cost is an estimate:
+        a dock this size is likely 100 to 150 grams of filament, which is
+        Rp55,000 to Rp110,000 at DJL's black PLA rate, plus the file at Rp96,500
+        and a few thousand rupiah for screws and inserts. Call it under
+        Rp250,000 all in, before the time spent assembling it. The printer in
+        the affiliate link is $649, which is not a reason to buy a printer for
+        one dock.
+      </p>
+
+      <h2 id="related">
+        Related<button
+          class="permalink"
+          type="button"
+          data-section="related"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="../talking-tools/">A tool that talks back</a>: today's other
+          printed gadget, read the same way, a short that sells a build rather
+          than showing one.
+        </li>
+        <li>
+          <a href="../dust3d-and-blender/">Dust3D and Blender</a>: the free
+          modelling side, if you want to change a downloaded STL rather than
+          print it as sold.
+        </li>
+        <li>
+          <a href="../novelty-keyboards/">A decade of novelty keyboards</a>:
+          another desk object whose interest is in how it was made, not in what
+          it does.
+        </li>
+      </ul>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          How the eject mechanism works. The parts list names balls and the
+          video never shows the inside; the coil at 10 seconds may or may not be
+          a spring in the design.
+        </li>
+        <li>
+          Whether the dock takes a MagSafe puck or a cable. The video shows a
+          cable going in; the listing says nothing to source and names no
+          charger.
+        </li>
+        <li>
+          Whether the body prints in one colour on a single-nozzle printer, and
+          what it weighs. Both decide what a copy really costs.
+        </li>
+        <li>
+          The soundtrack. With no caption track and an empty transcript panel
+          the audio was not read, and the music is not credited in the
+          description.
+        </li>
+        <li>
+          What the 1.7 million views mean. Shorts views count plays in the feed,
+          so they are not comparable with a long video's views.
+        </li>
+        <li>
+          The creator's "4 million views" figure for Dock 01 is his own claim on
+          his Ko-fi page, not something measured here.
+        </li>
+        <li>
+          Nothing was printed, bought, priced at a counter or timed for this
+          note. The print estimate is arithmetic on published rates.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.youtube.com/shorts/C4Z__HOg6dE"
+            >I made THIS for your nightstand or desk</a
+          >, future objects, 0:30, published 4 September 2026. Read as seven
+          frames sampled in a browser at 1, 3, 5, 8, 12, 20 and 28 seconds on 19
+          December 2026, plus the description, the player metadata and the
+          shopping shelf.
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@Futureobjectsfr/shorts"
+            >@Futureobjectsfr</a
+          >, 30.1K subscribers and 91 videos on 19 December 2026, for the other
+          Shorts and their view counts.
+        </li>
+        <li>
+          <a href="https://ko-fi.com/s/4de18d5023"
+            >DOCK 01, the iPhone charging dock with an eject button (STL
+            files)</a
+          >: price, 342 sold, parts list, screws, compatibility and licence,
+          read 19 December 2026.
+        </li>
+        <li>
+          <a href="https://ko-fi.com/F1F41SKDA2/">future objects on Ko-fi</a>:
+          the creator's own page, the "4 million views" note on Dock 01, and the
+          other shop items and their sales.
+        </li>
+        <li>
+          <a
+            href="https://makerworld.com/en/models/615378-iphone-standby-mode-dock-designed-with-overwerk"
+            >iPhone Standby Mode Dock (designed with OVERWERK)</a
+          >, Scott Yu-Jan on MakerWorld, published 31 August 2024: free, 27.9K
+          downloads on the first profile, 10K on a case-friendly variant.
+        </li>
+        <li>
+          <a href="https://www.youtube.com/watch?v=L3nWw8qSYgk"
+            >Making an iPhone Standby Mode Dock ft. OVERWERK</a
+          >, Scott Yu-Jan, 8:56, 31 August 2024: why a phone inside a body has
+          no edge to grab, and the eject button that fixes it.
+        </li>
+        <li>
+          <a href="https://loftsmith.com/s/_7514RGZnaqw_0yN4zaM"
+            >MagSafe StandBy Dock with print-in-place eject lever</a
+          >, Loftsmith: two parts, about 102 grams, no supports.
+        </li>
+        <li>
+          <a
+            href="https://pixel-models.net/en/model/cmvvg8a4pf92v010nxevskdkz-dock-tv"
+            >Dock TV</a
+          >, future objects, first published on Cults3D on 30 October 2026: the
+          same maker's later dock, with the eject button on the side.
+        </li>
+        <li>
+          <a href="https://www.flashforge.com/products/flashforge-creator-5-pro"
+            >Flashforge Creator 5 Pro</a
+          >, $649, four independent toolheads and a 256 × 256 × 256 mm build
+          volume, for the printer in the affiliate links.
+        </li>
+        <li>
+          <a href="https://bambulab.com/en/a1-mini">Bambu Lab A1 mini</a>, for
+          the printer the files are sized to fit.
+        </li>
+        <li>
+          Jakarta print rates:
+          <a href="https://djl.co.id/pricelist-djl/">DJL</a>,
+          <a href="https://layerhaus.id/id/harga-jasa-3d-printing">Layerhaus</a>
+          and
+          <a href="https://fomu.co.id/harga-jasa-3d-print-jakarta/">FOMU</a>,
+          read 19 December 2026, plus a
+          <a
+            href="https://www.tokopedia.com/stayhomestore/jasa-cetak-3d-print-3-dimensi-custom-print-bambulab-p1p-pla-7f936"
+            >Tokopedia print service</a
+          >.
+        </li>
+        <li>
+          <a href="https://open.er-api.com/v6/latest/EUR">Exchange rates</a>, 19
+          December 2026: 19,701 rupiah to the euro.
+        </li>
+      </ul>
+    </main>
+
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
