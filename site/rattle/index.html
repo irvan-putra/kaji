@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Anthropic Rattle: what it proves and what it trusts | Kaji</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
+      }
+      main {
+        padding-bottom: 24px;
+      }
+      h1 {
+        font:
+          clamp(2rem, 6vw, 3rem)/1.1 Georgia,
+          serif;
+        margin: 0.45em 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 0 0 12px;
+        line-height: 1.35;
+      }
+      h3 {
+        font-size: 1rem;
+        margin: 14px 0 4px;
+      }
+      a {
+        color: #176b60;
+      }
+      p {
+        margin: 0.55em 0 0.9em;
+      }
+      button,
+      textarea,
+      input {
+        font: inherit;
+      }
+      button {
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .permalink {
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
+      }
+      .tag {
+        font-size: 0.85rem;
+        color: #5a5347;
+        margin: 0 0 6px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #d8d4cb;
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 16px 0;
+      }
+      .card.info {
+        background: #fbfaf5;
+      }
+      .options {
+        border: 0;
+        padding: 0;
+        margin: 10px 0 0;
+      }
+      .options legend {
+        font-weight: 650;
+        padding: 0;
+        margin-bottom: 6px;
+      }
+      .choice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 8px 0;
+      }
+      .choice input {
+        margin-top: 5px;
+      }
+      .option-desc {
+        display: block;
+        color: #4a4640;
+        font-size: 0.94rem;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 62px;
+        border: 1px solid #cfcabf;
+        border-radius: 7px;
+        padding: 9px;
+        background: #fbfaf5;
+      }
+      .note-label {
+        display: block;
+        font-size: 0.9rem;
+        color: #5a5347;
+        margin: 10px 0 4px;
+      }
+      .note {
+        background: #f3efe2;
+        border-left: 4px solid #9a541a;
+        padding: 10px 14px;
+        border-radius: 0 7px 7px 0;
+      }
+      .sources {
+        margin-top: 10px;
+        font-size: 0.92rem;
+      }
+      .sources a {
+        margin-right: 12px;
+      }
+      .review-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #review-text {
+        min-height: 120px;
+        margin-top: 8px;
+      }
+      #copy-status {
+        color: #5a5347;
+        font-size: 0.9rem;
+      }
+      summary {
+        cursor: pointer;
+        padding: 8px 0;
+        font-weight: 650;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
+      }
+      @media (max-width: 400px) {
+        body {
+          padding: 14px;
+        }
+        .card {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Breadcrumb"><a href="../">Kaji</a> / Research</nav>
+    <main>
+      <p class="tag">Reading note · Formal verification · 19 Dec 2026</p>
+      <h1>Anthropic Rattle: what it proves and what it trusts</h1>
+      <p>
+        Anthropic published Rattle on 17 December 2026 and it is the first thing
+        I have read that answers the question properly: if models write most of
+        the code, what checks it? Rattle is a Rust-like language with contracts
+        and machine-checked proofs, carried down to the executable. This note is
+        about what a verified build actually guarantees, what you still have to
+        trust, and whether any of that makes it an AI-first language. Everything
+        below is read from the repository at
+        <a href="https://github.com/anthropics/rattle"
+          >github.com/anthropics/rattle</a
+        >
+        on 19 December 2026; nothing was built or run.
+      </p>
+
+      <section class="card">
+        <h2 id="short-version">
+          Short version<button
+            type="button"
+            class="permalink"
+            data-section="short-version"
+            aria-label="Copy link to Short version"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Rattle is not an AI-first programming language, and its own README
+          does not claim it is. It is a verification system: contracts written
+          in a proof assistant called AnTT, proofs about the compiler's
+          intermediate representation, and a verified backend that carries those
+          proofs to the bytes that run. The AI part is one sentence of intent,
+          that the design "is intended to scale ... with increasing model
+          intelligence, where smarter models can assist with mechanizing the
+          proofs". That is a bet about future models, not a feature you can use
+          today.
+        </p>
+        <p>
+          What you get today, if the trusted base is right: no undefined
+          behaviour for any input and any thread schedule, the program meets its
+          <code>main</code> contract, and it terminates if that contract is
+          total. What you still trust is a long list, and the repository lists
+          it itself, which is the most useful thing about it.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="what-it-is">
+          What it is<button
+            type="button"
+            class="permalink"
+            data-section="what-it-is"
+            aria-label="Copy link to What it is"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          A Rust dialect, in the same sense as an edition: ordinary Rust
+          compiles without contracts and gets memory-safety proofs, and
+          contracts are added where the type system cannot show that code is
+          safe. Functions declare <code>requires</code> and
+          <code>ensures</code> in AnTT, a dependently typed proof assistant in
+          the Agda and Lean family. The compiler turns each function into proof
+          obligations, discharges the routine ones from the borrow checker, and
+          leaves the rest to a tactic or a handwritten proof.
+        </p>
+        <p>
+          Two choices shape everything else. Proofs are about MIR, the
+          compiler's intermediate representation, not about source, so a
+          verified backend can carry them to the executable. And
+          <code>unsafe</code> blocks are verified like everything else, so a
+          program with no foreign code has no undefined behaviour rather than
+          "no undefined behaviour in the safe parts".
+        </p>
+        <p>
+          A crate keeps code in <code>src/</code>, specifications in
+          <code>specs/</code> and proofs in <code>proofs/</code>, and building
+          it verifies it: the build fails unless every proof checks, apart from
+          modules the build file lists as unproved.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="what-a-verified-build-proves">
+          What a verified build actually proves<button
+            type="button"
+            class="permalink"
+            data-section="what-a-verified-build-proves"
+            aria-label="Copy link to What a verified build actually proves"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          The threat model states three guarantees, all conditional on the
+          trusted base being correct:
+        </p>
+        <ul>
+          <li>
+            No undefined behaviour, for any input and any thread schedule.
+          </li>
+          <li>
+            The program meets <code>main</code>'s contract, including never
+            panicking if the contract says so.
+          </li>
+          <li>
+            It terminates if <code>main</code> is total, no thread is starved
+            and Linux answers the runtime's calls. A system call may block, so a
+            total program does no IO.
+          </li>
+        </ul>
+        <p>
+          It then says what those guarantees do not cover, in the same document:
+          no claims about time, memory use or side channels, and a contract
+          about IO describes a program's system calls rather than what ends up
+          on disk.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="trusted-base">
+          Where the trusted base is<button
+            type="button"
+            class="permalink"
+            data-section="trusted-base"
+            aria-label="Copy link to Where the trusted base is"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          This is the list the repository publishes, and it is the part to read
+          twice:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Trusted</th>
+              <th scope="col">Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                AnTT's kernel, elaborator and cache, and the interface to them
+              </td>
+              <td>
+                The kernel and elaborator are new, and no person has read the
+                kernel line by line. Every proof passes through this.
+              </td>
+            </tr>
+            <tr>
+              <td>The front end, which lowers source to MIR</td>
+              <td>
+                Proofs are about MIR, so a bug there means the wrong program was
+                verified.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                The definitions: MIR semantics, the program logic, the theorems'
+                statements, the standard library's contracts
+              </td>
+              <td>
+                The standard library's contracts are what rule out heap
+                overflow, use after free and double free.
+              </td>
+            </tr>
+            <tr>
+              <td>The model of x86 and Linux</td>
+              <td>
+                Tested, often on an emulated processor, and not proven to match
+                real systems.
+              </td>
+            </tr>
+            <tr>
+              <td>The driver that invokes AnTT and writes the executable</td>
+              <td>It acts on the answer.</td>
+            </tr>
+            <tr>
+              <td>The <code>rattle</code> executable itself</td>
+              <td>
+                The backend's source is verified; the binary you run is not,
+                because it links AnTT and musl. A separate recheck with AnTT
+                alone exists for programs without async, assembly or foreign
+                code.
+              </td>
+            </tr>
+            <tr>
+              <td>The build: Bazel, its rules, caches and SHA-256</td>
+              <td>
+                If you take prechecked proofs, you trust whatever produced them.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          The borrow checker and the proof generator are deliberately not
+          trusted, because AnTT checks their output. Bootstrapping has the same
+          shape: Cargo builds AnTT, AnTT runs a small compiler written in AnTT,
+          that compiles the real compiler, and the last two O3 builds must match
+          byte for byte.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="holes">
+          The known holes<button
+            type="button"
+            class="permalink"
+            data-section="holes"
+            aria-label="Copy link to The known holes"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <ul>
+          <li>
+            <strong>Resources.</strong> A verified program can abort by running
+            out of stack, heap or threads, and the backend's theorem allows a
+            stack overflow at any call. The consequence is stated plainly: a
+            program that overflows its stack immediately satisfies any contract,
+            so you still have to run it to know it makes progress.
+          </li>
+          <li>
+            <strong>Foreign code.</strong> Each foreign function's contract
+            becomes an axiom, and one false axiom voids every guarantee
+            including memory safety. Verifying prints the axioms and writes them
+            to a <code>.verdict.axioms</code> file, which is where to look.
+          </li>
+          <li>
+            <strong>Unproved builds.</strong> <code>proved = False</code> or
+            <code>rattle build --unproved</code> skips the proofs, and then
+            there are no guarantees at all, even for safe code.
+          </li>
+          <li>
+            <strong>The machine.</strong> An x86-64-v3 processor the model
+            covers, a kernel behaving as Linux 6.18 intends, no debugger
+            attached, no other process touching the memory, no opening of
+            special files such as the program's own memory through
+            <code>/proc</code>, file descriptors 0 to 2 open, no seccomp filter
+            blocking a needed call. None of this is checked at run time, and the
+            model is known to miss some rare executions.
+          </li>
+          <li>
+            <strong>Hostile inputs.</strong> The threat model does not defend
+            against hostile source code, dependencies or build files, or an
+            attacker on the build machine. Contracts and specifications still
+            have to be reviewed by a person.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 id="cost">
+          What it costs to try<button
+            type="button"
+            class="permalink"
+            data-section="cost"
+            aria-label="Copy link to What it costs to try"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Bootstrapping takes four to six hours on 12 cores with 32 GiB of
+          memory, and a rebuild after editing the compiler takes about 45
+          minutes. The tests take about 90 and 45 minutes and want 32 GiB of
+          memory and 100 GB of disk. It is x86-64 Linux only, with AVX2, gcc and
+          Bazelisk. The language and standard library are incomplete, and the
+          repository says so in the same place.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 id="ai-first">
+          So is it an AI-first language?<button
+            type="button"
+            class="permalink"
+            data-section="ai-first"
+            aria-label="Copy link to So is it an AI-first language?"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          No, and the interesting part is that it does not try to be. Nothing in
+          the language exists for a model to write: the contracts are written in
+          a proof assistant that predates the question, and the proofs are meant
+          to be checked by a kernel rather than trusted. The wager is different,
+          and it is stated once: that as models get better they can mechanise
+          the proofs, which is the expensive part. If that holds, verification
+          becomes the cheap way to trust generated code. If it does not, Rattle
+          is a very good verification system with a manual-proof cost that stays
+          where it is.
+        </p>
+        <p>
+          What makes it worth reading now is the shape of the answer, not the
+          label: the trusted base is written down, the holes are named, and the
+          guarantee is stated in terms a person can check against the code.
+        </p>
+      </section>
+
+      <section class="card info">
+        <h2 id="status">
+          Status, as published<button
+            type="button"
+            class="permalink"
+            data-section="status"
+            aria-label="Copy link to Status, as published"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          Research preview, not maintained, not accepting contributions, and not
+          security audited, so the README says it should not be used for
+          deployment or to verify untrusted code. Apache-2.0. The repository was
+          created on 17 December 2026 and had 14,221 stars when it was read on
+          19 December 2026.
+        </p>
+      </section>
+
+      <section class="card info">
+        <h2 id="sources">
+          Sources<button
+            type="button"
+            class="permalink"
+            data-section="sources"
+            aria-label="Copy link to Sources"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p>
+          All read on 19 December 2026 from the repository's <code>main</code>
+          branch. Nothing here was built, run or benchmarked, so every claim is
+          the repository's own statement about itself, not a measurement.
+        </p>
+        <ul>
+          <li>
+            <a href="https://github.com/anthropics/rattle/blob/main/README.md"
+              >Repository README</a
+            >: the research-preview warning, the goals, and the sentence about
+            scaling with model intelligence.
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/blob/main/rattle/README.md"
+              >rattle/README.md</a
+            >: contracts and AnTT, proofs about MIR, the verified backend,
+            bootstrapping, and the four-to-six-hour build.
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md"
+              >docs/THREAT_MODEL.md</a
+            >: the three guarantees, the trusted list, the machine assumptions
+            and the foreign-code axioms.
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+              >docs/GUIDE.md</a
+            >: the crate layout, the Rust dialect, and unproved builds.
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/blob/main/rattle/bootstrap/README.md"
+              >bootstrap/README.md</a
+            >: the six bootstrap stages and what each one trusts.
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      "use strict";
+      for (const card of cards) {
+        const note = card.querySelector("[data-note]");
+        const state = saved[card.dataset.card] || {};
+        for (const input of card.querySelectorAll("input")) {
+          if (input.type === "checkbox")
+            input.checked = !!state[input.value] && state.checked === true;
+          else if (input.value === state.choice) input.checked = true;
+        }
+        if (note && typeof state.note === "string") note.value = state.note;
+      }
+      function refresh() {
+        const data = {};
+        const lines = ["Kaji review: which repos get cetakan's checks"];
+        // Nothing is written into the review until he acts: an empty box says nothing, where a
+        // list of "skip" lines would look like a decision he had already made.
+        const skipped = [];
+        let acted = false;
+        for (const card of cards) {
+          const note = card.querySelector("[data-note]");
+          const box = card.querySelector('input[type="checkbox"]');
+          const radio = card.querySelector('input[type="radio"]:checked');
+          const comment = note ? note.value.trim() : "";
+          if (box) {
+            data[card.dataset.card] = {
+              checked: box.checked,
+              note: note.value,
+            };
+            if (box.checked) {
+              acted = true;
+              lines.push(`${card.dataset.title}: do it`);
+            } else skipped.push(card.dataset.title);
+          } else if (radio) {
+            acted = true;
+            data[card.dataset.card] = { choice: radio.value, note: note.value };
+            lines.push(
+              `${card.dataset.title}: ${radio.value}. ${radio.dataset.label}`,
+            );
+          }
+          if (comment) lines.push(`${card.dataset.title} note: ${comment}`);
+        }
+        if (skipped.length && skipped.length < 8)
+          lines.push(`Not now: ${skipped.join(", ")}`);
+        output.value = acted || lines.length > 1 ? lines.join("\n") : "";
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {}
+      }
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      document.addEventListener("click", async (e) => {
+        const button = e.target.closest(".permalink");
+        if (!button) return;
+        const url = new URL(location.href);
+        url.hash = button.dataset.section;
+        history.replaceState(null, "", url);
+        const copied = await copy(url.href);
+        button.textContent = copied ? "Copied" : "#";
+        if (copied)
+          setTimeout(() => {
+            button.textContent = "#";
+          }, 1400);
+      });
+    </script>
+  </body>
+</html>
