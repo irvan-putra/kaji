@@ -21,7 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BUDGET = ROOT / "tools" / "size_budget.json"
-ASSET = re.compile(r"""<(?:script|link)[^>]*(?:src|href)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+ASSET = re.compile(
+    r"""<(?:script|link)[^>]*(?:src|href)\s*=\s*["']([^"']+)["']""", re.IGNORECASE
+)
 HEADROOM = 15
 WARN = 90
 
@@ -53,7 +55,10 @@ def measure_page(path: Path) -> dict[str, dict[str, int] | dict[str, dict[str, i
 
 def measure(site: Path = SITE) -> dict[str, dict]:
     """Every page under the site, keyed by its path relative to the site."""
-    return {str(path.relative_to(site)): measure_page(path) for path in sorted(site.rglob("*.html"))}
+    return {
+        str(path.relative_to(site)): measure_page(path)
+        for path in sorted(site.rglob("*.html"))
+    }
 
 
 def write(pages: dict[str, dict], headroom: int = HEADROOM, warn: int = WARN) -> dict:
@@ -101,7 +106,9 @@ def main(argv: list[str]) -> int:
         print(f"size: no page to measure under {site}")
         return 1
     if "--write" in argv:
-        BUDGET.write_text(json.dumps(write(pages), indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        BUDGET.write_text(
+            json.dumps(write(pages), indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
         print(f"size budget: wrote {len(pages)} page(s)")
         return 0
     budget = json.loads(BUDGET.read_text(encoding="utf-8"))
@@ -110,7 +117,9 @@ def main(argv: list[str]) -> int:
         print(f"warning: {warning}")
     for problem in problems:
         print(problem)
-    print(f"{len(pages)} page(s) measured, {len(problems)} over budget, {len(warnings)} warning(s)")
+    print(
+        f"{len(pages)} page(s) measured, {len(problems)} over budget, {len(warnings)} warning(s)"
+    )
     return 1 if problems else 0
 
 

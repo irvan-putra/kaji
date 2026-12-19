@@ -100,8 +100,16 @@ def resolve(target: str, source: Path, site: Path) -> tuple[bool, str]:
         anchor = unquote(parts.fragment)
         if not anchor:
             return False, "an empty anchor"
-        anchors = anchors_in_html(source.read_text(encoding="utf-8")) if source.suffix == ".html" else anchors_in_markdown(source.read_text(encoding="utf-8"))
-        return (True, "") if anchor in anchors else (False, "no id or heading with that anchor on this page")
+        anchors = (
+            anchors_in_html(source.read_text(encoding="utf-8"))
+            if source.suffix == ".html"
+            else anchors_in_markdown(source.read_text(encoding="utf-8"))
+        )
+        return (
+            (True, "")
+            if anchor in anchors
+            else (False, "no id or heading with that anchor on this page")
+        )
     if EXTERNAL.match(target):
         return True, "external"
     path = unquote(parts.path)
@@ -115,22 +123,36 @@ def resolve(target: str, source: Path, site: Path) -> tuple[bool, str]:
     if not base.exists():
         return False, f"no such file: {base.relative_to(ROOT)}"
     fragment = unquote(parts.fragment)
-    if fragment and base.suffix == ".html" and fragment not in anchors_in_html(base.read_text(encoding="utf-8")):
+    if (
+        fragment
+        and base.suffix == ".html"
+        and fragment not in anchors_in_html(base.read_text(encoding="utf-8"))
+    ):
         return False, f"no id {fragment!r} on {base.relative_to(ROOT)}"
-    if fragment and base.suffix == ".md" and fragment not in anchors_in_markdown(base.read_text(encoding="utf-8")):
+    if (
+        fragment
+        and base.suffix == ".md"
+        and fragment not in anchors_in_markdown(base.read_text(encoding="utf-8"))
+    ):
         return False, f"no heading {fragment!r} in {base.relative_to(ROOT)}"
     return True, ""
 
 
-def check(site: Path = SITE, markdown: list[Path] | None = None) -> tuple[int, int, list[str]]:
+def check(
+    site: Path = SITE, markdown: list[Path] | None = None
+) -> tuple[int, int, list[str]]:
     """Every link, judged. Returns (checked, external, findings)."""
     findings: list[str] = []
     checked = 0
     external = 0
-    sources = sorted(site.rglob("*.html")) + (markdown_files() if markdown is None else markdown)
+    sources = sorted(site.rglob("*.html")) + (
+        markdown_files() if markdown is None else markdown
+    )
     for source in sources:
         text = source.read_text(encoding="utf-8")
-        targets = links_in_html(text) if source.suffix == ".html" else links_in_markdown(text)
+        targets = (
+            links_in_html(text) if source.suffix == ".html" else links_in_markdown(text)
+        )
         for target in targets:
             ok, why = resolve(target, source, site)
             if why == "external":
@@ -151,9 +173,13 @@ def main(argv: list[str]) -> int:
         print(f"{len(findings)} broken link(s)")
         return 1
     if checked == 0:
-        print(f"links: the check looked at nothing. {external} external link(s), 0 checked")
+        print(
+            f"links: the check looked at nothing. {external} external link(s), 0 checked"
+        )
         return 1
-    print(f"ok   {checked} link(s) checked, {external} external left alone, none broken")
+    print(
+        f"ok   {checked} link(s) checked, {external} external left alone, none broken"
+    )
     return 0
 
 
