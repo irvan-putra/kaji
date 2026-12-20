@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SaturnCube: 144 model entries behind one call</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+        margin: 24px 0;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+        max-width: 950px;
+      }
+      code {
+        background: #eef2ec;
+        padding: 1px 4px;
+        border-radius: 4px;
+        font-size: 0.92em;
+      }
+      .note,
+      .callout {
+        max-width: 950px;
+        background: #fffdf8;
+        border-left: 4px solid #156c60;
+        padding: 18px 22px;
+        margin: 28px 0;
+        font-size: 16px;
+      }
+      .tag {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #597269;
+        margin: 0 0 6px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #55605a;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #55605a;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+        table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 20 Dec 2026</nav>
+    <main>
+      <p class="tag">RESEARCH NOTE</p>
+      <h1>
+        SaturnCube: 144 model entries behind one call, checked by running it
+      </h1>
+      <p>
+        You sent
+        <a href="https://github.com/ChristopherDarien-3/SaturnCube"
+          >ChristopherDarien-3/SaturnCube</a
+        >
+        with "Kaji this" (20 Dec 2026). This page says what it is, how it works,
+        what it costs to run, and which of its claims I could check by running
+        it and which I could not.
+      </p>
+      <div class="note">
+        <b>Proven vs not.</b> The repository was read at commit ecbfbce (20 Dec
+        2026): the README, the docs tree, the changelog, <code>TODO.md</code>,
+        <code>LESSONS.md</code>, the compatibility matrix, the model catalog,
+        the Sentinel document, and the source of several modules. Then
+        <code>saturncube</code> 0.8.8 was installed from PyPI with the CPU build
+        of PyTorch 2.16 on Python 3.12 in a fresh environment, the README quick
+        start was run, two test files were run (127 tests), and Sentinel's
+        static and simulation stages were run on the checkout. Not run: the full
+        test suite, any GPU, Windows or macOS, the notebooks, the docs site
+        build, and the benchmarks, whose numbers below are the project's own.
+      </div>
+
+      <h2 id="what-it-is">
+        1. What it is<button
+          type="button"
+          class="permalink"
+          data-section="what-it-is"
+          aria-label="Copy link to what it is"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        SaturnCube is a Python package on top of PyTorch whose promise is one
+        interface for many neural-network architectures: every model answers to
+        <code>fit</code>, <code>predict</code>, <code>evaluate</code>,
+        <code>save</code> and <code>load</code>, and switching architecture is a
+        string, <code>sc.create("resnet")</code> instead of
+        <code>sc.create("mlp")</code>. The underlying PyTorch module is always
+        reachable through <code>.module</code>. It is MIT licensed, alpha, and
+        the current release is 0.8.8 on
+        <a href="https://pypi.org/project/saturncube/">PyPI</a>.
+      </p>
+      <p>
+        The registry holds 144 entries: 97 models, 4 classical learners, 2
+        wrappers, 21 agents and bandits, and 20 tools. Each entry carries a
+        support tier: 100 are core, 31 are research, 13 are extensions. The
+        families run from ordinary feed-forward and residual networks through
+        sequence models (recurrent, convolutional, state-space, five kinds of
+        attention, Mamba-style selective state space) to spiking networks, graph
+        models, memory networks, deep reinforcement learning, symbolic search
+        and a code-generation family.
+      </p>
+      <p>
+        The README is careful about what it is not: not a replacement for
+        PyTorch, TensorFlow or scikit-learn, and not a claim that shorter code
+        is better code. A second package ships with it,
+        <code>saturncube_sentinel</code>, which is a checker rather than a model
+        library.
+      </p>
+      <p>
+        The repository itself is small in public terms: created 18 October 2026,
+        one public repository on the account, 2 stars, 0 forks, 0 open issues,
+        3.2 MB.
+      </p>
+
+      <h2 id="what-i-ran">
+        2. What I ran<button
+          type="button"
+          class="permalink"
+          data-section="what-i-ran"
+          aria-label="Copy link to what I ran"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>What I did</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Install and quick start</td>
+            <td>
+              <code>pip install saturncube</code> with the CPU PyTorch wheel,
+              then the README example: a small MLP on 500 rows of synthetic
+              data.
+            </td>
+            <td>
+              Loss 0.09338706731796265 and accuracy 0.9800000190734863, the same
+              numbers the README prints. Fitting took 2.8 s here.
+            </td>
+          </tr>
+          <tr>
+            <td>Switching architecture</td>
+            <td>The README's three-model loop on the same data.</td>
+            <td>
+              mlp 0.98, resnet 0.98, kan 0.97, again the README's numbers.
+            </td>
+          </tr>
+          <tr>
+            <td>Registry size</td>
+            <td>
+              <code>sc.available()</code> and <code>sc.available(tier=)</code>.
+            </td>
+            <td>
+              144 entries; 100 core, 31 research, 13 extensions. The catalog's
+              own counts match.
+            </td>
+          </tr>
+          <tr>
+            <td>Tests</td>
+            <td>
+              <code
+                >pytest tests/test_architecture.py tests/test_vector.py -m "not
+                slow"</code
+              >
+              in the checkout.
+            </td>
+            <td>127 passed in 34.7 s, two PyTorch warnings, no failures.</td>
+          </tr>
+          <tr>
+            <td>Sentinel</td>
+            <td>
+              <code>python -m saturncube_sentinel check --tier none</code>, so
+              the static and simulation stages but not the test suite.
+            </td>
+            <td>
+              Verdict PASSED: 120 files compiled, 285 imports checked, 0
+              failures, 0 warnings; 56 models simulated, 89 not, with the reason
+              for each group. About 100 s.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The quick start's numbers are not decoration: they came out identical on
+        a different machine, a different Python and a different PyTorch build,
+        which is the cheapest evidence that the printed outputs really come from
+        a run.
+      </p>
+
+      <h2 id="how-it-works">
+        3. How it works<button
+          type="button"
+          class="permalink"
+          data-section="how-it-works"
+          aria-label="Copy link to how it works"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>One base class, one registry.</b> Each family declares the input it
+          expects: a 2-D array for vector models, <code>(n, T, d)</code> floats
+          or integer tokens for sequence models, <code>(n, C, H, W)</code> for
+          images. The registry is what makes <code>sc.create</code>,
+          <code>sc.benchmark</code> and the generated catalog agree with each
+          other.
+        </li>
+        <li>
+          <b>Compact implementations, not performance ports.</b> The Mamba block
+          is about twenty lines: an in-projection, a depthwise causal
+          convolution, and a selective scan written as a Python loop over the
+          sequence, with a docstring that says it is "simple but not
+          hardware-optimised". The deep-equilibrium model is a thin wrapper over
+          a small implicit layer. Read the code for what it is: a set of
+          recognisable implementations to compare, not reproductions with the
+          papers' training recipes.
+        </li>
+        <li>
+          <b>Composition with checks.</b> <code>sc.Architecture</code> stacks
+          sequence blocks (recurrent, state-space, convolutional, attention)
+          into one model. At construction with validation on, it dry-runs the
+          stack, measures each block's output width and step count, probes
+          causality, inserts a linear adapter where widths differ, and refuses
+          combinations that cannot work, such as next-token training through a
+          non-causal block.
+        </li>
+        <li>
+          <b>Comparison that admits noise.</b> <code>sc.benchmark</code> runs
+          several seeds, adds baselines, reports paired differences, and marks a
+          difference as "~" when its mean is within the standard deviation of
+          the paired difference. The project's own limits page adds that the
+          linear baseline is deliberately simple, so beating it is a low bar.
+        </li>
+        <li>
+          <b>Documentation that is executed.</b> The model catalog is generated
+          from the registry, the API reference from the public docstrings, and
+          the HTML code maps from the abstract syntax tree. Code blocks in the
+          docs run under <code>tests/test_docs_examples.py</code>, and the
+          printed outputs are filled from real runs by
+          <code>scripts/fill_outputs.py</code>.
+        </li>
+        <li>
+          <b>A checker that runs outside the library.</b> Sentinel is a separate
+          package that uses only the standard library and imports nothing from
+          SaturnCube in its own process. It compiles every file, checks imports
+          against what <code>pyproject.toml</code> declares, runs the
+          repository's own pytest in a subprocess, and runs each simulation in a
+          worker process so a hang is recorded rather than fatal. A failing
+          scenario is re-run alone to see whether it reproduces, and the report
+          ends with what was not verified.
+        </li>
+      </ul>
+
+      <h2 id="what-it-costs">
+        4. What it costs to run<button
+          type="button"
+          class="permalink"
+          data-section="what-it-costs"
+          aria-label="Copy link to what it costs to run"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Nothing in money: MIT, no service, no key, no metered API. Sentinel
+        makes no network calls, and the library itself downloads nothing unless
+        you use the optional Hugging Face integration. The cost is disk and
+        time.
+      </p>
+      <ul>
+        <li>
+          <b>Disk.</b> The <code>saturncube</code> wheel is 220 KB. The CPU
+          build of PyTorch 2.16 is a 547 MB download and 827 MB installed; the
+          whole environment, with numpy and pytest, came to 953 MB.
+        </li>
+        <li>
+          <b>Compute.</b> CPU is enough for the examples: the quick start fits
+          in 2.8 s. The project's own benchmark record shows about 776 MB peak
+          memory for one MLP run on the breast-cancer suite. No GPU was tested
+          by them or by me.
+        </li>
+        <li>
+          <b>Time.</b> Sentinel's static and simulation stages took about 100 s
+          here. The changelog reports 883 passed and 6 skipped in 41 minutes for
+          the full suite on the 0.8.5 tree, on Windows, Python 3.14, CPU.
+        </li>
+        <li>
+          <b>CI.</b> The fast tests run on Ubuntu for Python 3.11 to 3.14 with
+          the CPU wheel on every push; the slow tests weekly.
+        </li>
+      </ul>
+
+      <h2 id="real-vs-claim">
+        5. What is real, and what is a claim<button
+          type="button"
+          class="permalink"
+          data-section="real-vs-claim"
+          aria-label="Copy link to what is real and what is a claim"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>The claim</th>
+            <th>What I found</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"97 models"</td>
+            <td>
+              The registry really has 97 model entries, and 144 in total. They
+              are small implementations, most of them tested on small synthetic
+              or bundled datasets, and 31 entries are marked research. The
+              project says this itself in
+              <a
+                href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/guide/limits.md"
+                >its limits page</a
+              >; the number counts entries, not evidence.
+            </td>
+          </tr>
+          <tr>
+            <td>"Verify models"</td>
+            <td>
+              Sentinel shows that a model runs and behaves sensibly: shapes,
+              finite probabilities that sum to one, determinism at a fixed seed,
+              batch invariance, save and load, and clear errors on empty or NaN
+              input. It does not show that a model learns well, and its
+              documentation says so in those words.
+            </td>
+          </tr>
+          <tr>
+            <td>Cross-platform</td>
+            <td>
+              Not as far as claimed anywhere: the
+              <a
+                href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/COMPATIBILITY.md"
+                >compatibility matrix</a
+              >
+              marks Windows, macOS and GPU as not run. The Windows import fix
+              was checked by emulating a platform without the POSIX features on
+              Linux.
+            </td>
+          </tr>
+          <tr>
+            <td>Benchmarks</td>
+            <td>
+              Six bundled scikit-learn datasets, five seeds, CPU, with accuracy,
+              fit time, parameters and memory per model. MNIST, Fashion-MNIST
+              and California housing are defined but were not run because they
+              need a download.
+            </td>
+          </tr>
+          <tr>
+            <td>"Alpha"</td>
+            <td>
+              True in the plain sense: version 0.8.8, five PyPI releases since
+              14 November 2026, and the API may change between 0.x releases.
+            </td>
+          </tr>
+          <tr>
+            <td>The repository as a record</td>
+            <td>
+              The GitHub history is one commit, "Add files via upload" (20 Dec
+              2026), with 102 compiled <code>.pyc</code> files and
+              <code>saturncube.egg-info</code> committed alongside the source.
+              The tree also carries <code>TODO.md</code> and
+              <code>LESSONS.md</code> written as handoff documents for AI
+              assistants, and they are unusually candid; one of the twelve
+              lessons is "Run it before you claim it".
+            </td>
+          </tr>
+          <tr>
+            <td>Adoption</td>
+            <td>
+              2 stars, 0 forks, 0 open issues, one public repository on the
+              account. This is a new, single-maintainer project, not a community
+              one, and nothing here should be read as a recommendation.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="unverified">
+        6. What stays unverified<button
+          type="button"
+          class="permalink"
+          data-section="unverified"
+          aria-label="Copy link to what stays unverified"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The full test suite. I ran two files, not the 883 tests the changelog
+          reports, and the slow tests not at all.
+        </li>
+        <li>
+          89 of the 144 registry entries were not simulated: the graph, memory,
+          metric, unsupervised and bio families have no generic input profile
+          yet, and agents, tools and wrappers are not base models.
+        </li>
+        <li>
+          Whether the named architectures are faithful to their papers. The code
+          for Mamba, the deep-equilibrium model and the Kolmogorov-Arnold
+          network is recognisable and compact, but no result here was compared
+          with a published number.
+        </li>
+        <li>
+          Whether it makes real research work faster or easier. The repository
+          contains no such experiment; its own 0.9.0 proposal says the
+          falsifiable comparison against plain PyTorch has not been done, and
+          that shorter code is not the claim.
+        </li>
+        <li>
+          Anything on a hosted documentation site: the MkDocs build was not run
+          here, and GitHub Pages is not enabled on the repository.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to sources"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/ChristopherDarien-3/SaturnCube"
+            >The repository</a
+          >
+          (commit ecbfbce), and its
+          <a
+            href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/README.md"
+            >README</a
+          >,
+          <a
+            href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/MODEL_CATALOG.md"
+            >model catalog</a
+          >,
+          <a
+            href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/SENTINEL.md"
+            >Sentinel</a
+          >,
+          <a
+            href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/guide/limits.md"
+            >limits</a
+          >,
+          <a
+            href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/COMPATIBILITY.md"
+            >compatibility</a
+          >,
+          <a
+            href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/BENCHMARKS.md"
+            >benchmarks</a
+          >
+          and
+          <a
+            href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/CHANGELOG.md"
+            >changelog</a
+          >.
+        </li>
+        <li>
+          <a href="https://pypi.org/project/saturncube/">PyPI: saturncube</a>,
+          releases and metadata.
+        </li>
+        <li>
+          <a
+            href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/ROADMAP.md"
+            >Roadmap</a
+          >, including the proposed 0.9.0 research questions.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
