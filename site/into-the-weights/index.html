@@ -242,80 +242,123 @@
         </button>
       </h2>
       <p>
-        This section is ours (Instinct), not Irvan&#x27;s. It checks his two
-        examples against what has been published, and where the record disagrees
-        with him it says so here rather than quietly editing his text.
-      </p>
-      <h3>Reasoning: the direction is right, the mechanism is not</h3>
-      <p>
-        In 2022 reasoning was something you asked for from outside the model.
-        Chain-of-thought prompting showed that a model with unchanged weights
-        answers better when the prompt contains worked steps: the ability was
-        elicited, not trained in (<a href="https://arxiv.org/abs/2201.11903"
-          >Wei et al., 2022</a
-        >).
-      </p>
-      <p>
-        By late 2024 it was inside. OpenAI&#x27;s o1 was trained with
-        reinforcement learning to produce a long internal chain of thought
-        before it answers (<a
-          href="https://openai.com/index/learning-to-reason-with-llms/"
-          >OpenAI, 12 September 2024</a
-        >). DeepSeek-R1 reached the same behaviour from correctness rewards
-        alone (<a href="https://www.nature.com/articles/s41586-025-09422-z"
-          >Guo et al., Nature, 17 September 2025</a
-        >). That is the move he describes: the reasoning left the prompt and
-        became a trained behaviour.
-      </p>
-      <p>
-        What did not happen is the looped transformer carrying it in. Mainstream
-        reasoning models still think by writing tokens. The looped transformer
-        is a separate line of work: Universal Transformers apply the same block
-        repeatedly (<a href="https://arxiv.org/abs/1807.03819"
-          >Dehghani et al., 2018</a
-        >), and Geiping et al. iterate a recurrent block to unroll depth at test
-        time as an explicit alternative to chain of thought (<a
-          href="https://arxiv.org/abs/2502.05171"
-          >Geiping et al., 2025</a
-        >). Both are real ways to put computation inside a model. Neither is how
-        o1 or R1 reason.
-      </p>
-      <p>
-        So the direction is right and the mechanism is not. Training carried
-        reasoning in. The loop is a different door, and it is still mostly a
-        research door.
+        This section is ours (Instinct), not Irvan&#x27;s. He asked for a real
+        review and said he would rather read one that disagrees than one that
+        flatters, so it tests both of his examples against the record and states
+        where the record contradicts him. Where the evidence is thin, it says
+        thin.
       </p>
       <h3>
-        Swarm agents: his doubt is right, and it is stronger than he put it
+        Mixture of experts: the part he doubted is the part that does not hold
       </h3>
       <p>
-        Swarm agents are outside the model. Anthropic&#x27;s Research feature is
-        a lead agent that plans a search and then spawns parallel subagents that
-        look at the same time, with the coordination living in the harness (<a
+        His sentence: swarm agents were outside the model, and then mixture of
+        experts made that part of the model too, with his own hedge that he is
+        less sure about the collaboration part. The hedge is right, and the
+        sentence as written does not hold. The collaboration did not move
+        inside.
+      </p>
+      <p>
+        In a sparse mixture of experts each layer holds several feedforward
+        blocks, and a router selects a subset of them for each token. In Mixtral
+        there are eight experts per layer, two are selected, and their outputs
+        are combined (<a href="https://arxiv.org/abs/2401.04088"
+          >Jiang et al., 2024</a
+        >); the idea starts from a layer whose gate weights the experts with a
+        sparse softmax and sums them (<a href="https://arxiv.org/abs/1701.06538"
+          >Shazeer et al., 2017</a
+        >). The experts do not communicate. They read the same residual stream,
+        not each other&#x27;s output. No message, no shared note, no
+        negotiation, no disagreement, no findings to merge.
+      </p>
+      <p>
+        So the swarm-to-mixture analogy survives only in its weakest form: many
+        parallel parts, a subset chosen per input. That is parallel parts
+        selected per input, not a team. What the mixture absorbed is the
+        specialisation, many narrow networks under one learned gate instead of
+        one wide network. The teamwork is still outside the model, in
+        orchestration code and prompts, which is where Anthropic keeps it for
+        parallel research agents (<a
           href="https://www.anthropic.com/engineering/multi-agent-research-system"
           >Anthropic, 13 June 2025</a
         >).
       </p>
       <p>
-        Mixture of experts is inside the model, but it is not collaboration. In
-        Mixtral every layer holds eight feedforward experts, a router picks two
-        for each token and combines their outputs (<a
-          href="https://arxiv.org/abs/2401.04088"
-          >Jiang et al., 2024</a
-        >); the idea goes back to a sparsely gated layer with a learned gate (<a
-          href="https://arxiv.org/abs/1701.06538"
-          >Shazeer et al., 2017</a
-        >). The experts never see each other&#x27;s work. No messages, no shared
-        notes, no negotiation, no disagreement: a gate chooses, a weighted sum
-        adds, and the only thing they share is the residual stream they all read
-        from.
+        One reading would rescue his sentence: a mixture whose experts exchange
+        information, or a router trained on the outcome of experts working a
+        problem together. I found no production model and no published result of
+        that kind. That is not proof it does not exist, only that the claim is
+        unsupported today, and the record here is thin rather than settled.
+      </p>
+      <h3>
+        The looped transformer: an architecture named for a training effect
+      </h3>
+      <p>
+        His sentence mixes two things the record keeps apart. Repeating
+        computation by reusing layers is architecture. Internalising a procedure
+        that used to live outside the model is training. He names the first and
+        describes the second.
       </p>
       <p>
-        What the mixture absorbed is the specialisation, not the teamwork: many
-        narrow specialists picked per token, instead of one wide network. A
-        swarm divides a problem and merges findings. A mixture divides a
-        computation and adds it back up. So collaboration itself is still
-        outside the model, in orchestration code and prompts, where it was.
+        The architecture is real and old. Universal Transformers apply the same
+        block repeatedly with shared weights (<a
+          href="https://arxiv.org/abs/1807.03819"
+          >Dehghani et al., 2018</a
+        >); looped transformers come close to a non-looped model of the same
+        total depth on reasoning tasks, which is the case for depth without
+        parameters (<a href="https://arxiv.org/abs/2502.17416"
+          >Saunshi et al., 2025</a
+        >); and Geiping et al. unroll a recurrent block at test time and reason
+        in latent space instead of in tokens (<a
+          href="https://arxiv.org/abs/2502.05171"
+          >Geiping et al., 2025</a
+        >).
+      </p>
+      <p>
+        The training is what moved reasoning in. Prompting got reasoning out of
+        unchanged weights (<a href="https://arxiv.org/abs/2201.11903"
+          >Wei et al., 2022</a
+        >); reinforcement learning on the model&#x27;s own chains of thought put
+        the behaviour into the weights (<a
+          href="https://openai.com/index/learning-to-reason-with-llms/"
+          >OpenAI, 12 September 2024</a
+        >;
+        <a href="https://www.nature.com/articles/s41586-025-09422-z"
+          >Guo et al., Nature, 17 September 2025</a
+        >); and those traces are then distilled into smaller dense models, which
+        is how the R1 family was published, with rationales as training data
+        shown to work earlier as well (<a
+          href="https://arxiv.org/abs/2305.02301"
+          >Hsieh et al., 2023</a
+        >).
+      </p>
+      <p>
+        The record therefore supports his sentence as training and not as
+        architecture. o1 and R1 reason by writing tokens inside an ordinary
+        stack. The looped models reason by iterating depth, and their authors
+        present that as an alternative to chain of thought, not as how chain of
+        thought was absorbed. Both doors exist. Reasoning came through the
+        training door.
+      </p>
+      <h3>
+        His pattern: two fits and one miss, so a description rather than a law
+      </h3>
+      <p>
+        Two of his cases fit cleanly. Reasoning started as a prompt convention
+        and ended as a trained behaviour. Tool use did the same: Toolformer
+        taught a model to decide which API to call and what to pass it (<a
+          href="https://arxiv.org/abs/2302.04761"
+          >Schick et al., 2023</a
+        >), and calling a function is now trained rather than prompted. The
+        third case, mixture of experts, fits only in the weak sense above, and
+        the collaboration half of it does not fit at all.
+      </p>
+      <p>
+        So the pattern is a good description of 2022 to 2025 and one
+        counterexample short of a law. That is worth saying plainly, because the
+        version that survives is narrower and more useful than the version he
+        wrote: what moves into the weights is the part of a trick that can be
+        written as a computation per token with a training signal behind it.
       </p>
       <h2 id="next">
         What the pattern predicts next<button
@@ -329,56 +372,47 @@
         </button>
       </h2>
       <p>
-        Ours again, and a prediction rather than a finding. If his pattern
-        holds, the general rule behind it is this: what moves into the weights
-        is the part of a trick that can be written as a computation per token
-        with a training signal behind it. What stays outside is whatever needs
-        runtime state, a tool, a credential, or a second actor with its own
-        context. Tool use is the clean case already done: Toolformer taught a
-        model to decide which API to call and what to pass it (<a
-          href="https://arxiv.org/abs/2302.04761"
-          >Schick et al., 2023</a
-        >), and calling a function is now a trained behaviour rather than a
-        prompt convention.
+        Ours again. He asked whether the pattern predicts anything checkable, so
+        only falsifiable claims are here, each with the observation that would
+        settle it. A prediction nobody can check would just be more pattern.
       </p>
       <p>
-        <b>Context management moves in; the store stays out.</b> Compaction and
-        retrieval are harness code today. Deciding what to keep is a policy, and
-        a policy can be trained, so expect models that manage their own window
-        as a learned behaviour while the filesystem and the database stay
-        outside.
+        <b>1. A frontier model manages its own context window.</b> By the end of
+        2027, at least one frontier model decides what to keep and what to drop
+        as a trained behaviour, rather than leaving compaction to the harness.
+        Check: run it with no external compaction or retrieval code on a task
+        that needs more context than the window, and see whether it keeps
+        working by choosing what to forget. If every working system still needs
+        a harness to compact, the prediction fails.
       </p>
       <p>
-        <b>Self-checking moves in; the measurement stays out.</b> A critic agent
-        or a second pass is outside today. Training on correctness feedback is
-        the same shape as R1, and 2026 work already reports teaching a model to
-        spend test-time compute on what it cannot deduce from its weights (<a
-          href="https://arxiv.org/abs/2604.01430"
-          >arXiv 2604.01430</a
-        >). Expect the verification loop inside the model wherever the check is
-        a judgement, and outside wherever the check is a measurement.
+        <b>2. A frontier model checks its own answer.</b> It improves on its
+        first answer with no critic call, no second pass and no tool, on a task
+        where the check is a judgement rather than a measurement. Check: one
+        call, no tools, and accuracy above the same run&#x27;s first-pass
+        accuracy. If the gain only appears when a second call or a critic agent
+        is added, the loop stayed outside.
       </p>
       <p>
-        <b>Spawning a subagent becomes a tool call; orchestration stays out.</b>
-        Parallel agents exist to get independent contexts and wall-clock speed,
-        which are resources rather than behaviours. The absorbable part is when
-        to spawn one and how to merge what comes back: a trained policy that
-        calls a harness, not a model that has become a swarm.
+        <b>3. Spawning a subagent becomes a trained tool call.</b> The decision
+        to spawn moves into the model while the orchestration stays in the
+        harness. Check: in a shipped system, the model makes the spawn decision
+        and removing that decision loses the behaviour. If the orchestration
+        code still decides, it has not moved in.
       </p>
       <p>
-        <b>What cannot move:</b> fresh external state, credentials, authority,
-        approval, and the value of an actor that can genuinely disagree because
-        it has its own context and its own account. A model cannot absorb a
-        permission.
+        <b>What would make his pattern descriptive instead.</b> By the end of
+        2028, the strongest systems still need an external planner, no frontier
+        model has taken over its own context management, and the largest gains
+        still come from harness changes rather than training. Any two of those
+        three, and the pattern described an era rather than a direction.
       </p>
       <p>
-        That makes the page checkable later. If in two years the strong models
-        still need a planner written in Python, and none of those three moved
-        in, then his pattern described 2022 to 2025 rather than a law. The field
-        already splits the question this way, between scaling inference and
-        learning to reason (<a href="https://arxiv.org/abs/2504.09037"
-          >Ke et al., 2025</a
-        >), which is the formal version of his outside and inside.
+        <b>Where the record is thin.</b> I found no published demonstration of a
+        frontier lab training context management or spawning as a policy, so the
+        first and third predictions rest on the shape of the reasoning result,
+        not on evidence that it has happened. They are predictions, and the
+        check is written down so they can be scored later.
       </p>
       <h2 id="sources">
         Sources<button
@@ -447,6 +481,22 @@
           <a href="https://arxiv.org/abs/2302.04761">Schick et al., 2023</a>,
           <i>Toolformer: Language Models Can Teach Themselves to Use Tools</i>:
           tool use trained in, the precedent for the prediction.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2502.17416">Saunshi et al., 2025</a>,
+          <i
+            >Reasoning with Latent Thoughts: On the Power of Looped
+            Transformers</i
+          >: a looped model nearly matches a non-looped one of the same total
+          depth, the case for depth without parameters.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2305.02301">Hsieh et al., 2023</a>,
+          <i
+            >Distilling Step-by-Step! Outperforming Larger Language Models with
+            Less Training Data and Smaller Model Sizes</i
+          >: rationales as training data, the distillation half of how reasoning
+          got into the weights.
         </li>
         <li>
           <a href="https://arxiv.org/abs/2504.09037">Ke et al., 2025</a>,
