@@ -4,100 +4,43 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sudoku uniqueness: the second answer and the unique rectangle</title>
+    <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
-        font-family: system-ui, sans-serif;
-        color: #202c30;
-        background: #f6f5ef;
-        line-height: 1.55;
+        font-family: system-ui, sans-serif; color: #202c30; background: #f6f5ef; line-height: 1.55;
       }
       body {
-        max-width: 900px;
-        margin: auto;
-        padding: 24px;
-      }
-      h1 {
-        font:
-          2.2rem/1.15 Georgia,
-          serif;
-      }
-      h2 {
-        font-size: 1.35rem;
-        margin-top: 2rem;
-      }
-      a {
-        color: #176b60;
-      }
-      .tag {
-        color: #176b60;
-        font-size: 0.85rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-      }
-      .note {
-        border-left: 4px solid #b98642;
-        padding: 12px 18px;
-        background: #fff8e8;
-        margin: 16px 0;
+        max-width: 900px; margin: auto; padding: 24px;
       }
       .tbl {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.9rem;
-        margin: 12px 0;
-        background: white;
+        width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 12px 0; background: white;
       }
-      .tbl th,
-      .tbl td {
-        border: 1px solid #cbd8d1;
-        padding: 8px 10px;
-        text-align: left;
-        vertical-align: top;
+      .tbl th, .tbl td {
+        border: 1px solid #cbd8d1; padding: 8px 10px; text-align: left; vertical-align: top;
       }
       .tbl th {
         background: #eef4f0;
       }
       .muted {
-        font-size: 0.9rem;
-        color: #55605a;
+        font-size: 0.9rem; color: #55605a;
       }
       .scroll {
         overflow-x: auto;
       }
       .row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-        align-items: flex-start;
+        display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;
       }
       .step-inline {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 168px;
-        gap: 16px;
-        align-items: center;
-        margin: 18px 0;
+        display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 16px; align-items: center; margin: 18px 0;
       }
       .step-inline > p {
         margin: 0;
       }
       .position-map {
-        width: 168px;
-        aspect-ratio: 1;
-        display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        grid-template-rows: repeat(6, minmax(0, 1fr));
-        border: 2px solid #202c30;
-        background: white;
+        width: 168px; aspect-ratio: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); border: 2px solid #202c30; background: white;
       }
       .position-map span {
-        display: grid;
-        place-items: center;
-        min-width: 0;
-        border-right: 1px solid #9fb3ab;
-        border-bottom: 1px solid #9fb3ab;
-        font-size: 11px;
-        line-height: 1;
-        color: #202c30;
+        display: grid; place-items: center; min-width: 0; border-right: 1px solid #9fb3ab; border-bottom: 1px solid #9fb3ab; font-size: 11px; line-height: 1; color: #202c30;
       }
       .position-map span:nth-child(3n) {
         border-right: 2px solid #202c30;
@@ -105,92 +48,49 @@
       .position-map span:nth-child(6n) {
         border-right: 0;
       }
-      .position-map span:nth-child(n + 7):nth-child(-n + 12),
-      .position-map span:nth-child(n + 19):nth-child(-n + 24) {
+      .position-map span:nth-child(n + 7):nth-child(-n + 12), .position-map span:nth-child(n + 19):nth-child(-n + 24) {
         border-bottom: 2px solid #202c30;
       }
       .position-map .focus {
-        background: #d3ebe0;
-        outline: 2px solid #176b60;
-        outline-offset: -3px;
-        font-weight: 700;
+        background: #d3ebe0; outline: 2px solid #176b60; outline-offset: -3px; font-weight: 700;
       }
       .position-map .candidate {
-        background: #fbf0d8;
-        color: #202c30;
-        font-size: 8px;
-        font-weight: 700;
-        letter-spacing: -0.04em;
+        background: #fbf0d8; color: #202c30; font-size: 8px; font-weight: 700; letter-spacing: -0.04em;
       }
       .position-map .given {
-        background: #f4e6e3;
-        color: #7b4c40;
-        font-weight: 700;
+        background: #f4e6e3; color: #7b4c40; font-weight: 700;
       }
       .position-map-caption {
-        margin: 5px 0 0;
-        font-size: 0.75rem;
-        line-height: 1.25;
-        color: #55605a;
+        margin: 5px 0 0; font-size: 0.75rem; line-height: 1.25; color: #55605a;
       }
       .gridfig {
         margin: 16px 0;
       }
       .gridfig svg {
-        display: block;
-        height: auto;
-        max-width: 100%;
+        display: block; height: auto; max-width: 100%;
       }
       figcaption {
-        font-size: 0.85rem;
-        color: #55605a;
-        margin-top: 6px;
-        max-width: 360px;
+        font-size: 0.85rem; color: #55605a; margin-top: 6px; max-width: 360px;
       }
       pre {
-        background: #ffffff;
-        border: 1px solid #cbd8d1;
-        padding: 10px 12px;
-        overflow-x: auto;
-        font-size: 0.8rem;
-        line-height: 1.45;
+        background: #ffffff; border: 1px solid #cbd8d1; padding: 10px 12px; overflow-x: auto; font-size: 0.8rem; line-height: 1.45;
       }
       .permalink {
-        margin-left: 8px;
-        padding: 0 7px;
-        font: inherit;
-        border: 1px solid #176b60;
-        border-radius: 8px;
-        background: transparent;
-        color: #176b60;
-        cursor: pointer;
-      }
-      footer {
-        font-size: 0.85rem;
-        margin-top: 32px;
-        color: #55605a;
+        margin-left: 8px; padding: 0 7px; font: inherit; border: 1px solid #176b60; border-radius: 8px; background: transparent; color: #176b60; cursor: pointer;
       }
       @media (max-width: 620px) {
-        body {
-          padding: 16px;
-        }
-        h1 {
-          font-size: 1.8rem;
-        }
-        .step-inline {
-          grid-template-columns: minmax(0, 1fr) 136px;
-          gap: 12px;
-          align-items: start;
-        }
-        .position-map {
-          width: 136px;
-        }
-        .position-map span {
-          font-size: 8px;
-        }
-        .position-map .candidate {
-          font-size: 6px;
-        }
+      .step-inline {
+        grid-template-columns: minmax(0, 1fr) 136px; gap: 12px; align-items: start;
+      }
+      .position-map {
+        width: 136px;
+      }
+      .position-map span {
+        font-size: 8px;
+      }
+      .position-map .candidate {
+        font-size: 6px;
+      }
       }
     </style>
   </head>
@@ -6120,7 +6020,7 @@
         into row 1 column 1 the board has no completion; with the 6 there it has
         one, and that completion is the answer.
       </p>
-      <pre>
+      <pre tabindex="0">
 With a 2 forced into row 1, column 1:  count(grid) = 0
 With a 5 forced into row 1, column 1:  count(grid) = 0
 With a 6 forced into row 1, column 1:  count(grid) = 1
@@ -9404,7 +9304,7 @@ The board as it stands, no forcing:    count(grid) = 1</pre>
         than a sample. Run on every grid on this page it gives:
       </p>
       <div class="scroll">
-        <table class="tbl">
+        <div class="table-scroll" tabindex="0"><table class="tbl">
           <tbody>
             <tr>
               <th>Grid</th>
@@ -9456,7 +9356,7 @@ The board as it stands, no forcing:    count(grid) = 1</pre>
               <td>1</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p>
         The zeros are the mechanism of the technique, not a gap: if a 1 in that
@@ -9467,7 +9367,7 @@ The board as it stands, no forcing:    count(grid) = 1</pre>
         nothing, and the 6 completes the one grid this board has, so the digit
         uniqueness picks is the digit the completion counter finds.
       </p>
-      <pre>
+      <pre tabindex="0">
 def count(grid, limit=3):
     &quot;&quot;&quot;Number of complete grids that fit, stopping at limit.&quot;&quot;&quot;
     g = [row[:] for row in grid]

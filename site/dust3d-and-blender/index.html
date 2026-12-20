@@ -4,207 +4,36 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Dust3D and Blender</title>
+    <link rel="stylesheet" href="../kaji.css" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        overflow-wrap: anywhere;
-        margin: 0;
-        background: #f4f1eb;
-        color: #202b29;
-        font:
-          17px/1.65 system-ui,
-          sans-serif;
-      }
-      main {
-        max-width: 1150px;
-        margin: auto;
-        padding: 44px 32px 100px;
-      }
-      nav {
-        font-size: 14px;
-        margin-bottom: 35px;
-      }
-      a {
-        color: #156c60;
-        overflow-wrap: anywhere;
-      }
-      h1 {
-        font:
-          600 clamp(24px, 3vw, 34px)/1.2 Georgia,
-          serif;
-        max-width: 900px;
-        margin: 0 0 22px;
-      }
-      h2 {
-        font:
-          500 30px/1.25 Georgia,
-          serif;
-        margin: 65px 0 25px;
-      }
-      h3 {
-        font-size: 21px;
-        margin-top: 36px;
-      }
-      p {
-        max-width: 950px;
-      }
-      table {
-        table-layout: fixed;
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 15px;
-        background: #fffdf8;
-      }
-      th,
-      td {
-        overflow-wrap: anywhere;
-        min-width: 0;
-        text-align: left;
-        vertical-align: top;
-        padding: 18px;
-        border-bottom: 1px solid #d9dfda;
-      }
-      th {
-        background: #dfece6;
-        font-size: 13px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
       td.n {
-        font:
-          600 14px/1.5 ui-monospace,
-          SFMono-Regular,
-          Menlo,
-          monospace;
-        color: #55605a;
-        white-space: nowrap;
-      }
-      ul {
-        padding-left: 24px;
-      }
-      li {
-        margin: 8px 0;
-      }
-      code {
-        font-size: 0.9em;
-      }
-      footer {
-        border-top: 1px solid #bbc8c0;
-        margin-top: 50px;
-        padding-top: 20px;
-        font-size: 14px;
-      }
-      .callout {
-        padding: 22px;
-        background: #e1ece6;
-        border-radius: 14px;
-      }
-      h2 .permalink {
-        margin-left: 0.55rem;
-        padding: 0 0.4rem;
-        border: 1px solid transparent;
-        border-radius: 5px;
-        background: none;
-        color: #55605a;
-        font: inherit;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        cursor: pointer;
-        vertical-align: middle;
-      }
-      h2 .permalink:hover,
-      h2 .permalink:focus-visible {
-        border-color: #156c60;
-        color: #156c60;
-      }
-      figure {
-        margin: 28px 0;
+        font: 600 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: #55605a; white-space: nowrap;
       }
       figure svg {
-        max-width: 100%;
-        height: auto;
-        border: 1px solid #d9dfda;
-        border-radius: 10px;
-        background: #fffdf8;
-      }
-      figcaption {
-        font-size: 14px;
-        color: #597269;
-        margin-top: 8px;
+        max-width: 100%; height: auto; border: 1px solid #d9dfda; border-radius: 10px; background: #fffdf8;
       }
       .ts {
-        font:
-          600 13px/1.5 ui-monospace,
-          SFMono-Regular,
-          Menlo,
-          monospace;
-        color: #55605a;
-        margin-right: 0.55rem;
-        text-decoration: none;
-        font-variant-numeric: tabular-nums;
+        font: 600 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: #55605a; margin-right: 0.55rem; text-decoration: none; font-variant-numeric: tabular-nums;
       }
-      .ts:hover,
-      .ts:focus-visible {
-        color: #156c60;
-        text-decoration: underline;
+      .ts:hover, .ts:focus-visible {
+        color: #156c60; text-decoration: underline;
       }
       blockquote {
-        margin: 22px 0;
-        padding: 4px 0 4px 20px;
-        border-left: 3px solid #b9cdc3;
-        color: #33443f;
-        max-width: 900px;
+        margin: 22px 0; padding: 4px 0 4px 20px; border-left: 3px solid #b9cdc3; color: #33443f; max-width: 900px;
       }
       @media (max-width: 650px) {
-        main {
-          padding: 26px 18px 70px;
-        }
-        body {
-          font-size: 16px;
-        }
-        h2 {
-          font-size: 26px;
-          margin-top: 48px;
-        }
-        table,
-        tbody,
-        tr,
-        td {
-          display: block;
-          width: 100% !important;
-        }
-        thead {
-          display: none;
-        }
-        table {
-          background: transparent;
-        }
-        tr {
-          background: #fffdf8;
-          border: 1px solid #d9dfda;
-          border-radius: 12px;
-          margin: 0 0 18px;
-          padding: 8px 16px;
-        }
-        td {
-          border: 0;
-          padding: 10px 0;
-          font-size: 15px;
-        }
-        td:before {
-          content: attr(data-label);
-          display: block;
-          color: #597269;
-          font: 600 11px/1.5 system-ui;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          margin-bottom: 4px;
-        }
-        td:first-child {
-          font-size: 17px;
-        }
+      table, tbody, tr, td {
+        display: block; width: 100% !important;
+      }
+      tr {
+        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; margin: 0 0 18px; padding: 8px 16px;
+      }
+      td:before {
+        content: attr(data-label); display: block; color: #597269; font: 600 11px/1.5 system-ui; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
+      }
+      td:first-child {
+        font-size: 17px;
+      }
       }
     </style>
   </head>
@@ -250,7 +79,7 @@
           #
         </button>
       </h2>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Time</th>
@@ -320,7 +149,7 @@
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2 id="the-blender-thread">
         The Blender thread the video names<button
@@ -383,7 +212,7 @@
         mention: Mark Root, Mark Loose, Branch Smoothing, Equalize Radii and a
         per-axis Symmetry.
       </p>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Element</th>
@@ -450,7 +279,7 @@
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         The Blender column is the manual's, read 13 Dec 2026. The Dust3D column
         comes from the project's own manual, README and changelog plus the
@@ -687,7 +516,7 @@
           #
         </button>
       </h2>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Claim</th>
@@ -829,7 +658,7 @@
             <td data-label="Verdict">Holds</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2 id="left-out">
         What the video leaves out<button

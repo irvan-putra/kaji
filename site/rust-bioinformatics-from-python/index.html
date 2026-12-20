@@ -4,143 +4,39 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Rust bioinformatics from Python: Rust-Bio, SEGUL and BioForge</title>
+    <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
-        font-family: system-ui, sans-serif;
-        color: #202c30;
-        background: #f6f5ef;
-        line-height: 1.55;
+        font-family: system-ui, sans-serif; color: #202c30; background: #f6f5ef; line-height: 1.55;
       }
       body {
-        max-width: 760px;
-        margin: auto;
-        padding: 24px;
-      }
-      h1 {
-        font:
-          2rem/1.15 Georgia,
-          serif;
-      }
-      a {
-        color: #176b60;
-      }
-      .tag {
-        color: #176b60;
-        font-size: 0.85rem;
-        font-weight: 700;
+        max-width: 760px; margin: auto; padding: 24px;
       }
       .card {
-        background: white;
-        border: 1px solid #cbd8d1;
-        border-radius: 14px;
-        padding: 18px;
-        margin: 16px 0;
+        background: white; border: 1px solid #cbd8d1; border-radius: 14px; padding: 18px; margin: 16px 0;
       }
       .card h2 {
-        margin-top: 0;
-        font:
-          1.3rem/1.3 Georgia,
-          serif;
+        margin-top: 0; font: 1.3rem/1.3 Georgia, serif;
       }
       .muted {
-        font-size: 0.9rem;
-        color: #55605a;
-      }
-      table {
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 0.9rem;
-        margin: 8px 0 4px;
-      }
-      th,
-      td {
-        text-align: left;
-        vertical-align: top;
-        padding: 8px 10px 8px 0;
-        border-bottom: 1px solid #d9dfda;
-      }
-      th {
-        font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #3f5a53;
+        font-size: 0.9rem; color: #55605a;
       }
       pre {
-        background: #202c30;
-        color: #f6f5ef;
-        padding: 12px 14px;
-        border-radius: 8px;
-        overflow-x: auto;
-        font-size: 0.84rem;
-        line-height: 1.45;
-      }
-      code {
-        font-size: 0.9em;
-      }
-      footer {
-        font-size: 0.85rem;
-        margin-top: 32px;
-        color: #55605a;
+        background: #202c30; color: #f6f5ef; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; line-height: 1.45;
       }
       @media (max-width: 620px) {
-        body {
-          padding: 14px;
-        }
-        h1 {
-          font-size: 1.6rem;
-        }
-        pre {
-          font-size: 0.72rem;
-        }
-        table,
-        thead,
-        tbody,
-        tr,
-        th,
-        td {
-          display: block;
-          width: 100%;
-        }
-        thead {
-          display: none;
-        }
-        tr {
-          border: 1px solid #d9dfda;
-          border-radius: 10px;
-          padding: 6px 10px;
-          margin-bottom: 10px;
-        }
-        td {
-          border: 0;
-          padding: 6px 0;
-        }
-        td::before {
-          content: attr(data-label);
-          display: block;
-          font-size: 0.72rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-          color: #3f5a53;
-        }
+      pre {
+        font-size: 0.72rem;
       }
-      h2 .permalink {
-        margin-left: 0.55rem;
-        padding: 0 0.4rem;
-        border: 1px solid transparent;
-        border-radius: 5px;
-        background: none;
-        color: #55605a;
-        font: inherit;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        cursor: pointer;
-        vertical-align: middle;
+      table, thead, tbody, tr, th, td {
+        display: block; width: 100%;
       }
-      h2 .permalink:hover,
-      h2 .permalink:focus-visible {
-        border-color: #156c60;
-        color: #156c60;
+      tr {
+        border: 1px solid #d9dfda; border-radius: 10px; padding: 6px 10px; margin-bottom: 10px;
+      }
+      td::before {
+        content: attr(data-label); display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #3f5a53;
+      }
       }
     </style>
   </head>
@@ -230,7 +126,7 @@
             #
           </button>
         </h2>
-        <table>
+        <div class="table-scroll" tabindex="0"><table>
           <thead>
             <tr>
               <th>Tool</th>
@@ -288,7 +184,7 @@
               </td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <p class="muted">
           All three are free and need no account or key. What you pay is install
           size, a build toolchain where there is no wheel, and the cost of
@@ -325,8 +221,8 @@
           of <code>rust-bio</code> and <code>rust-bio-types</code>. Verified on
           12 Dec 2026 with Python 3.10.12:
         </p>
-        <pre><code>pip install bioforma==0.1.0a0</code></pre>
-        <pre><code>from bioforma.seq_analysis.orf import Finder
+        <pre tabindex="0"><code>pip install bioforma==0.1.0a0</code></pre>
+        <pre tabindex="0"><code>from bioforma.seq_analysis.orf import Finder
 
 seq = b"ATGGGGATGGGGGGATGGAAAAATAAGTAG"
 finder = Finder(start=[b"ATG"], stop=[b"TGA", b"TAG", b"TAA"], min_len=5)
@@ -334,14 +230,14 @@ finder = Finder(start=[b"ATG"], stop=[b"TGA", b"TAG", b"TAA"], min_len=5)
 for orf in finder.find_all(seq):
     print(orf)</code></pre>
         <p>Verified output:</p>
-        <pre><code>&lt;Orf: start=14, end=26, offset=2&gt;
+        <pre tabindex="0"><code>&lt;Orf: start=14, end=26, offset=2&gt;
 &lt;Orf: start=0, end=30, offset=0&gt;
 &lt;Orf: start=6, end=30, offset=0&gt;</code></pre>
         <p>
           The realistic error is a type one. Sequences are bytes, not strings,
           and the wrapper says so plainly:
         </p>
-        <pre><code>finder.find_all("ATGGGGATGGGGGGATGGAAAAATAAGTAG")
+        <pre tabindex="0"><code>finder.find_all("ATGGGGATGGGGGGATGGAAAAATAAGTAG")
 TypeError: argument 'sequence': 'str' object cannot be converted to 'PyBytes'</code></pre>
         <p>
           Verified limits of that route: <code>bioforma</code> is an alpha,
@@ -391,8 +287,8 @@ TypeError: argument 'sequence': 'str' object cannot be converted to 'PyBytes'</c
           musl build ran).
         </p>
         <p>Verified on 12 Dec 2026 with pysegul 0.5.0 and Python 3.10.12:</p>
-        <pre><code>pip install pysegul==0.5.0</code></pre>
-        <pre><code>from pathlib import Path
+        <pre tabindex="0"><code>pip install pysegul==0.5.0</code></pre>
+        <pre tabindex="0"><code>from pathlib import Path
 
 import pysegul
 
@@ -410,7 +306,7 @@ convert = pysegul.AlignmentConversion(
 )
 convert.from_files([str(work / "loci.fasta")])  # returns None, writes out/loci.phy</code></pre>
         <p>Verified output, <code>run/out/loci.phy</code>:</p>
-        <pre><code>3 12
+        <pre tabindex="0"><code>3 12
 sampleA ATGCGTACGTAG
 sampleB ATGCGAACGTAA
 sampleC ATGCGTTCGTAG</code></pre>
@@ -418,7 +314,7 @@ sampleC ATGCGTTCGTAG</code></pre>
           Summaries come back as a dictionary of paths, and the report file is
           JSON you can read directly:
         </p>
-        <pre><code>summary = pysegul.AlignmentSummary(
+        <pre tabindex="0"><code>summary = pysegul.AlignmentSummary(
     input_fmt="fasta",
     datatype="dna",
     output_path=str(work / "sum"),
@@ -438,7 +334,7 @@ print(outputs["report"])  # run/sum/tiny_alignment-report.json</code></pre>
           <code>BaseException</code> and not from <code>Exception</code>. A
           plain <code>except Exception</code> misses it. Verified:
         </p>
-        <pre><code>try:
+        <pre tabindex="0"><code>try:
     pysegul.AlignmentConversion(
         input_fmt="nexus", datatype="dna", output_path="bad", output_fmt="fasta"
     ).from_files(["run/loci.fasta"])
@@ -490,7 +386,7 @@ except BaseException as exc:  # PanicException is a BaseException
           <code>subprocess</code>. Verified with bioforge 0.4.1, the
           x86_64-unknown-linux-gnu build from the GitHub releases page:
         </p>
-        <pre><code>import subprocess
+        <pre tabindex="0"><code>import subprocess
 from pathlib import Path
 
 def bioforge(*args, stdin_text=None):
@@ -523,7 +419,7 @@ print(report)</code></pre>
           <code>-i</code> is omitted, which is what the wrapper above uses.
         </p>
         <p>Verified error case, a path that does not exist:</p>
-        <pre><code>bioforge info -i /tmp/nope.pdb
+        <pre tabindex="0"><code>bioforge info -i /tmp/nope.pdb
 # exit code 1, stderr:
 # Error: Failed to open input file /tmp/nope.pdb
 #
