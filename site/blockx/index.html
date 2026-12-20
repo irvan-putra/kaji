@@ -7,98 +7,177 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
-        font-family: system-ui, sans-serif; color: #202c30; background: #f6f5ef; line-height: 1.55;
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
       }
       body {
-        max-width: 760px; margin: auto; padding: 20px;
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
       }
-      button, textarea, input {
+      button,
+      textarea,
+      input {
         font: inherit;
       }
       button {
-        padding: 9px 13px; border: 1px solid #176b60; border-radius: 7px; background: #176b60; color: white; cursor: pointer; min-height: 44px;
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
       }
       .permalink {
-        margin-left: 0.55em; padding: 2px 9px; background: transparent; color: #176b60; min-height: 32px; vertical-align: baseline;
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
       }
       .muted {
-        color: #4d6260; font-size: 0.92rem;
+        color: #4d6260;
+        font-size: 0.92rem;
       }
       .card {
-        border: 1px solid #cbd8d1; background: white; border-radius: 14px; padding: 16px; margin: 16px 0; overflow-wrap: anywhere;
+        border: 1px solid #cbd8d1;
+        background: white;
+        border-radius: 14px;
+        padding: 16px;
+        margin: 16px 0;
+        overflow-wrap: anywhere;
       }
       .pick {
-        border-left: 4px solid #176b60; background: #eef6f1; padding: 12px 15px;
+        border-left: 4px solid #176b60;
+        background: #eef6f1;
+        padding: 12px 15px;
       }
       .options {
-        border: 0; margin: 12px 0; padding: 0; min-inline-size: 0;
+        border: 0;
+        margin: 12px 0;
+        padding: 0;
+        min-inline-size: 0;
       }
       .choice {
-        display: flex; gap: 10px; align-items: flex-start; padding: 10px 5px; cursor: pointer;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 5px;
+        cursor: pointer;
       }
       .choice span {
         min-width: 0;
       }
       .choice input {
-        width: 22px; height: 22px; flex: none; margin: 2px 0; accent-color: #176b60;
+        width: 22px;
+        height: 22px;
+        flex: none;
+        margin: 2px 0;
+        accent-color: #176b60;
       }
       .option-desc {
-        display: block; font-size: 0.93rem; padding-top: 3px;
+        display: block;
+        font-size: 0.93rem;
+        padding-top: 3px;
       }
       .sources {
-        display: flex; gap: 4px 16px; flex-wrap: wrap;
+        display: flex;
+        gap: 4px 16px;
+        flex-wrap: wrap;
       }
       .sources a {
         padding: 7px 0;
       }
       .table-wrap {
-        overflow-x: auto; margin: 12px 0 18px;
+        overflow-x: auto;
+        margin: 12px 0 18px;
       }
       pre {
-        background: #202c30; color: #f6f5ef; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere;
+        background: #202c30;
+        color: #f6f5ef;
+        padding: 12px 14px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 0.84rem;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
       }
       textarea {
-        box-sizing: border-box; width: 100%; min-height: 70px; padding: 9px; border-radius: 6px; border: 1px solid #9daea5; margin-top: 5px;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 70px;
+        padding: 9px;
+        border-radius: 6px;
+        border: 1px solid #9daea5;
+        margin-top: 5px;
       }
       textarea#review-text {
         min-height: 140px;
       }
       label.note-label {
-        display: block; font-weight: 650;
+        display: block;
+        font-weight: 650;
       }
       .review-actions {
-        display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
       }
       .actions-top {
         margin: 14px 0;
       }
-      button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
-        outline: 3px solid #9a541a; outline-offset: 3px;
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
       }
       @media (max-width: 650px) {
-      table, tbody, tr, td {
-        display: block; width: 100%;
-      }
-      tr {
-        background: #fffdf8; border: 1px solid #cbd8d1; border-radius: 12px; margin: 0 0 14px; padding: 8px 14px;
-      }
-      td::before {
-        content: attr(data-label); display: block; color: #597269; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px;
-      }
-      td:first-child {
-        font-size: 1.05rem;
-      }
-      .table-wrap {
-        overflow-x: visible;
-      }
-      pre {
-        font-size: 0.72rem;
-      }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #cbd8d1;
+          border-radius: 12px;
+          margin: 0 0 14px;
+          padding: 8px 14px;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font-size: 0.7rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 3px;
+        }
+        td:first-child {
+          font-size: 1.05rem;
+        }
+        .table-wrap {
+          overflow-x: visible;
+        }
+        pre {
+          font-size: 0.72rem;
+        }
       }
       @media (max-width: 400px) {
-      .card {
-        padding: 13px;
-      }
+        .card {
+          padding: 13px;
+        }
       }
     </style>
   </head>
@@ -204,79 +283,81 @@
           </button>
         </h2>
         <div class="table-wrap">
-          <div class="table-scroll" tabindex="0"><table>
-            <thead>
-              <tr>
-                <th scope="col">Duty</th>
-                <th scope="col">Due</th>
-                <th scope="col">Proof to keep</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Duty">
-                  Three promotional posts, different campaign materials, on
-                  Build Club's channels and community groups
-                </td>
-                <td data-label="Due">18 Dec 2026</td>
-                <td data-label="Proof to keep">
-                  Link and a screenshot of each post, logo visible
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Duty">
-                  Partner announcement post: the official visual carrying Build
-                  Club's logo as an event partner
-                </td>
-                <td data-label="Due">18 Dec 2026</td>
-                <td data-label="Proof to keep">Link and a screenshot</td>
-              </tr>
-              <tr>
-                <td data-label="Duty">
-                  Build Club logo placed in the "Community Partner" box on every
-                  asset used
-                </td>
-                <td data-label="Due">Before each post</td>
-                <td data-label="Proof to keep">
-                  Visible in the same screenshot
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Duty">
-                  Organiser's caption used, with the tags the brief asks for:
-                  @blockxconference and @innofactory.co on Instagram, and the
-                  loket.com/event/blockx link on any Story
-                </td>
-                <td data-label="Due">Each post</td>
-                <td data-label="Proof to keep">
-                  Visible in the same screenshot
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Duty">
-                  Share the event and registration with members, encourage
-                  sign-ups, point relevant traders, investors and developers at
-                  it (Terms of Reference section 4)
-                </td>
-                <td data-label="Due">Through 21 Jan 2027</td>
-                <td data-label="Proof to keep">Not usually asked for</td>
-              </tr>
-              <tr>
-                <td data-label="Duty">
-                  Proof of posting through the organiser's Google Form, titled
-                  "BlockX Conference - Flyer Blast Evidence"
-                </td>
-                <td data-label="Due">
-                  No date given; fill it the same day you post
-                </td>
-                <td data-label="Proof to keep">
-                  One post screenshot up to 100 MB, the post link, the
-                  publication date, the platforms used, and up to five broadcast
-                  files of 10 MB each
-                </td>
-              </tr>
-            </tbody>
-          </table></div>
+          <div class="table-scroll" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Duty</th>
+                  <th scope="col">Due</th>
+                  <th scope="col">Proof to keep</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Duty">
+                    Three promotional posts, different campaign materials, on
+                    Build Club's channels and community groups
+                  </td>
+                  <td data-label="Due">18 Dec 2026</td>
+                  <td data-label="Proof to keep">
+                    Link and a screenshot of each post, logo visible
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Duty">
+                    Partner announcement post: the official visual carrying
+                    Build Club's logo as an event partner
+                  </td>
+                  <td data-label="Due">18 Dec 2026</td>
+                  <td data-label="Proof to keep">Link and a screenshot</td>
+                </tr>
+                <tr>
+                  <td data-label="Duty">
+                    Build Club logo placed in the "Community Partner" box on
+                    every asset used
+                  </td>
+                  <td data-label="Due">Before each post</td>
+                  <td data-label="Proof to keep">
+                    Visible in the same screenshot
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Duty">
+                    Organiser's caption used, with the tags the brief asks for:
+                    @blockxconference and @innofactory.co on Instagram, and the
+                    loket.com/event/blockx link on any Story
+                  </td>
+                  <td data-label="Due">Each post</td>
+                  <td data-label="Proof to keep">
+                    Visible in the same screenshot
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Duty">
+                    Share the event and registration with members, encourage
+                    sign-ups, point relevant traders, investors and developers
+                    at it (Terms of Reference section 4)
+                  </td>
+                  <td data-label="Due">Through 21 Jan 2027</td>
+                  <td data-label="Proof to keep">Not usually asked for</td>
+                </tr>
+                <tr>
+                  <td data-label="Duty">
+                    Proof of posting through the organiser's Google Form, titled
+                    "BlockX Conference - Flyer Blast Evidence"
+                  </td>
+                  <td data-label="Due">
+                    No date given; fill it the same day you post
+                  </td>
+                  <td data-label="Proof to keep">
+                    One post screenshot up to 100 MB, the post link, the
+                    publication date, the platforms used, and up to five
+                    broadcast files of 10 MB each
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
       <p class="note">
@@ -1207,110 +1288,114 @@ If you are building in AI or on-chain finance and want to be in the room, early 
           supply first, and filing the form is his to do.
         </p>
         <div class="table-wrap">
-          <div class="table-scroll" tabindex="0"><table>
-            <thead>
-              <tr>
-                <th scope="col">Field</th>
-                <th scope="col">Draft answer</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Field">1. Email</td>
-                <td data-label="Draft answer">
-                  The Google account he is signed into the form with. Only he
-                  can fill this one.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Field">2. Community Partner or company name</td>
-                <td data-label="Draft answer">
-                  Build Club Indonesia (Build Club AI Indonesia).
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Field">3. Contact person</td>
-                <td data-label="Draft answer">Irvan Putra.</td>
-              </tr>
-              <tr>
-                <td data-label="Field">4. Contact email</td>
-                <td data-label="Draft answer">
-                  irvan.putra@gmail.com, his address on the repo commits. He
-                  should confirm this is the address the organiser may use.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Field">5. Company social media account</td>
-                <td data-label="Draft answer">
-                  @buildclub.indo,
-                  <a href="https://www.instagram.com/buildclub.indo/"
-                    >instagram.com/buildclub.indo</a
-                  >
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Field">6. Deliverables checklist</td>
-                <td data-label="Draft answer">
-                  All agreed deliverables completed. True now: three promotional
-                  posts, the partner announcement and the broadcast all
-                  happened.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Field">7. Platforms</td>
-                <td data-label="Draft answer">
-                  Instagram, plus Other typed as "WhatsApp Groups".
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Field">
-                  8. Screenshot evidence, one image up to 100 MB
-                </td>
-                <td data-label="Draft answer">
-                  The About card screenshot: it is the partner announcement,
-                  shows the lockup, and is the post named in field 9. The main
-                  poster screenshot is the alternative if he would rather show
-                  the flyer with the date, venue and QR. Only one fits, and the
-                  remarks carry the rest.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Field">9. Link to the post</td>
-                <td data-label="Draft answer">
-                  <a
-                    href="https://www.instagram.com/buildclub.indo/p/Dg1UW58B9yy/"
-                    >instagram.com/buildclub.indo/p/Dg1UW58B9yy</a
-                  >
-                  if the About card is used, otherwise the poster link in the
-                  remarks.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Field">10. Publication date</td>
-                <td data-label="Draft answer">12 December 2026.</td>
-              </tr>
-              <tr>
-                <td data-label="Field">11. Groups the flyer went to</td>
-                <td data-label="Draft answer">WhatsApp Groups.</td>
-              </tr>
-              <tr>
-                <td data-label="Field">
-                  12. Broadcast evidence, up to five files of 10 MB each
-                </td>
-                <td data-label="Draft answer">
-                  His WhatsApp screenshot showing the group name and the time,
-                  plus the flyer file he actually sent: wa-square.png, or the A4
-                  if he forwarded a file.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Field">13. Remarks</td>
-                <td data-label="Draft answer">
-                  The block below, ready to paste.
-                </td>
-              </tr>
-            </tbody>
-          </table></div>
+          <div class="table-scroll" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Draft answer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Field">1. Email</td>
+                  <td data-label="Draft answer">
+                    The Google account he is signed into the form with. Only he
+                    can fill this one.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Field">
+                    2. Community Partner or company name
+                  </td>
+                  <td data-label="Draft answer">
+                    Build Club Indonesia (Build Club AI Indonesia).
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Field">3. Contact person</td>
+                  <td data-label="Draft answer">Irvan Putra.</td>
+                </tr>
+                <tr>
+                  <td data-label="Field">4. Contact email</td>
+                  <td data-label="Draft answer">
+                    irvan.putra@gmail.com, his address on the repo commits. He
+                    should confirm this is the address the organiser may use.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Field">5. Company social media account</td>
+                  <td data-label="Draft answer">
+                    @buildclub.indo,
+                    <a href="https://www.instagram.com/buildclub.indo/"
+                      >instagram.com/buildclub.indo</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Field">6. Deliverables checklist</td>
+                  <td data-label="Draft answer">
+                    All agreed deliverables completed. True now: three
+                    promotional posts, the partner announcement and the
+                    broadcast all happened.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Field">7. Platforms</td>
+                  <td data-label="Draft answer">
+                    Instagram, plus Other typed as "WhatsApp Groups".
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Field">
+                    8. Screenshot evidence, one image up to 100 MB
+                  </td>
+                  <td data-label="Draft answer">
+                    The About card screenshot: it is the partner announcement,
+                    shows the lockup, and is the post named in field 9. The main
+                    poster screenshot is the alternative if he would rather show
+                    the flyer with the date, venue and QR. Only one fits, and
+                    the remarks carry the rest.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Field">9. Link to the post</td>
+                  <td data-label="Draft answer">
+                    <a
+                      href="https://www.instagram.com/buildclub.indo/p/Dg1UW58B9yy/"
+                      >instagram.com/buildclub.indo/p/Dg1UW58B9yy</a
+                    >
+                    if the About card is used, otherwise the poster link in the
+                    remarks.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Field">10. Publication date</td>
+                  <td data-label="Draft answer">12 December 2026.</td>
+                </tr>
+                <tr>
+                  <td data-label="Field">11. Groups the flyer went to</td>
+                  <td data-label="Draft answer">WhatsApp Groups.</td>
+                </tr>
+                <tr>
+                  <td data-label="Field">
+                    12. Broadcast evidence, up to five files of 10 MB each
+                  </td>
+                  <td data-label="Draft answer">
+                    His WhatsApp screenshot showing the group name and the time,
+                    plus the flyer file he actually sent: wa-square.png, or the
+                    A4 if he forwarded a file.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Field">13. Remarks</td>
+                  <td data-label="Draft answer">
+                    The block below, ready to paste.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <p><strong>The remarks, ready to paste.</strong></p>
         <pre id="text-remarks">

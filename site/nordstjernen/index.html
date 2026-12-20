@@ -7,21 +7,38 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       .callout {
-        padding: 22px; background: #e1ece6; border-radius: 14px; max-width: 950px;
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
       }
       @media (max-width: 650px) {
-      table, tbody, tr, td {
-        display: block; width: 100% !important;
-      }
-      tr {
-        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; margin: 0 0 18px; padding: 8px 16px;
-      }
-      td:before {
-        content: attr(data-label); display: block; color: #597269; font: 600 11px/1.5 system-ui; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
-      }
-      td:first-child {
-        font-size: 21px;
-      }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
       }
     </style>
   </head>
@@ -70,67 +87,70 @@
         A browser engine is the part that turns a web page into pixels, and
         Nordstjernen has its own. The pieces, as the tree lays them out:
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Piece</th>
-            <th>What it is</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Piece">the engine, <code>src/*.c</code></td>
-            <td data-label="What it is">
-              HTML parsing, the CSS cascade and selectors, layout, paint with
-              Cairo and Pango, the DOM, canvas, media and the web platform
-              bindings. About 300,000 lines of C once the vendored forks are
-              taken out.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Piece"><code>nordstjernen-renderer</code></td>
-            <td data-label="What it is">
-              one process per tab, and a new one when a tab navigates to another
-              site, painting into shared memory that the shell blits and
-              forwarding input over an HTTP and JSON protocol.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Piece">the GTK 4 shell, <code>src/gtk</code></td>
-            <td data-label="What it is">
-              windows, tabs, the address bar, settings, bookmarks, downloads,
-              the developer tools and the task manager. It links the engine only
-              as a fallback for old GTK, so a page cannot take the window down.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Piece">
-              <code>src/html5_rs</code>, <code>src/url_rs</code>
-            </td>
-            <td data-label="What it is">
-              the HTML5 tokeniser and tree builder and the WHATWG URL parser, in
-              safe Rust, in the tree since 1.0.47. About 8,400 hand-written
-              lines once the generated tables are excluded.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Piece"><code>src/quickjs-bellard</code></td>
-            <td data-label="What it is">
-              Fabrice Bellard's interpreter, forked and hardened, with
-              <code>Temporal</code> and <code>Intl</code> and no ICU. No JIT
-              anywhere, in the JavaScript engine or the WebAssembly one.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Piece">Northstar, Southstar, Weststar</td>
-            <td data-label="What it is">
-              three sibling browsers in their own repositories: the GPL-only
-              one-process edition, the same browser rewritten in Rust, and
-              Northstar on SDL.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Piece</th>
+              <th>What it is</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Piece">the engine, <code>src/*.c</code></td>
+              <td data-label="What it is">
+                HTML parsing, the CSS cascade and selectors, layout, paint with
+                Cairo and Pango, the DOM, canvas, media and the web platform
+                bindings. About 300,000 lines of C once the vendored forks are
+                taken out.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Piece"><code>nordstjernen-renderer</code></td>
+              <td data-label="What it is">
+                one process per tab, and a new one when a tab navigates to
+                another site, painting into shared memory that the shell blits
+                and forwarding input over an HTTP and JSON protocol.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Piece">the GTK 4 shell, <code>src/gtk</code></td>
+              <td data-label="What it is">
+                windows, tabs, the address bar, settings, bookmarks, downloads,
+                the developer tools and the task manager. It links the engine
+                only as a fallback for old GTK, so a page cannot take the window
+                down.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Piece">
+                <code>src/html5_rs</code>, <code>src/url_rs</code>
+              </td>
+              <td data-label="What it is">
+                the HTML5 tokeniser and tree builder and the WHATWG URL parser,
+                in safe Rust, in the tree since 1.0.47. About 8,400 hand-written
+                lines once the generated tables are excluded.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Piece"><code>src/quickjs-bellard</code></td>
+              <td data-label="What it is">
+                Fabrice Bellard's interpreter, forked and hardened, with
+                <code>Temporal</code> and <code>Intl</code> and no ICU. No JIT
+                anywhere, in the JavaScript engine or the WebAssembly one.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Piece">Northstar, Southstar, Weststar</td>
+              <td data-label="What it is">
+                three sibling browsers in their own repositories: the GPL-only
+                one-process edition, the same browser rewritten in Rust, and
+                Northstar on SDL.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         Licence: dual, GPL 3 or later or the Nordstjernen Source Licence 1.0,
         which allows use, modification and redistribution for any purpose except
@@ -183,69 +203,71 @@
         The contributor list on the repository page has eight entries, and they
         cover about 4,900 of the 6,045 commits:
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Contributor</th>
-            <th>Commits</th>
-            <th>What they are</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Contributor">andreasrosdal</td>
-            <td data-label="Commits">3,774</td>
-            <td data-label="What they are">the maintainer</td>
-          </tr>
-          <tr>
-            <td data-label="Contributor">claude</td>
-            <td data-label="Commits">394</td>
-            <td data-label="What they are">
-              commits authored as Claude &lt;noreply@anthropic.com&gt;, plus
-              1,146 with a co-author trailer
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Contributor">yagcioglutoprak</td>
-            <td data-label="Commits">358</td>
-            <td data-label="What they are">
-              outside contributor, layout and CSS work
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Contributor">kassvl</td>
-            <td data-label="Commits">316</td>
-            <td data-label="What they are">
-              outside contributor, WebSocket, XML documents, editing commands,
-              flex and fontconfig
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Contributor">Tunaycel</td>
-            <td data-label="Commits">53</td>
-            <td data-label="What they are">
-              outside contributor, a run of security pull requests in December
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Contributor">christoffer-haglund</td>
-            <td data-label="Commits">7</td>
-            <td data-label="What they are">one small patch</td>
-          </tr>
-          <tr>
-            <td data-label="Contributor">two bots</td>
-            <td data-label="Commits">4</td>
-            <td data-label="What they are">dependabot and github-actions</td>
-          </tr>
-          <tr>
-            <td data-label="Contributor">Nordstjernen</td>
-            <td data-label="Commits">1,131</td>
-            <td data-label="What they are">
-              not in the list at all: see below
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Contributor</th>
+              <th>Commits</th>
+              <th>What they are</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Contributor">andreasrosdal</td>
+              <td data-label="Commits">3,774</td>
+              <td data-label="What they are">the maintainer</td>
+            </tr>
+            <tr>
+              <td data-label="Contributor">claude</td>
+              <td data-label="Commits">394</td>
+              <td data-label="What they are">
+                commits authored as Claude &lt;noreply@anthropic.com&gt;, plus
+                1,146 with a co-author trailer
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Contributor">yagcioglutoprak</td>
+              <td data-label="Commits">358</td>
+              <td data-label="What they are">
+                outside contributor, layout and CSS work
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Contributor">kassvl</td>
+              <td data-label="Commits">316</td>
+              <td data-label="What they are">
+                outside contributor, WebSocket, XML documents, editing commands,
+                flex and fontconfig
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Contributor">Tunaycel</td>
+              <td data-label="Commits">53</td>
+              <td data-label="What they are">
+                outside contributor, a run of security pull requests in December
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Contributor">christoffer-haglund</td>
+              <td data-label="Commits">7</td>
+              <td data-label="What they are">one small patch</td>
+            </tr>
+            <tr>
+              <td data-label="Contributor">two bots</td>
+              <td data-label="Commits">4</td>
+              <td data-label="What they are">dependabot and github-actions</td>
+            </tr>
+            <tr>
+              <td data-label="Contributor">Nordstjernen</td>
+              <td data-label="Commits">1,131</td>
+              <td data-label="What they are">
+                not in the list at all: see below
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         The remaining 1,131 commits are authored as "Nordstjernen
         &lt;noreply@nordstjernen.org&gt;", an identity on the project's own
@@ -356,90 +378,94 @@
         The README's claims can be checked from the tree, which is not true of
         most project pages. Here is each one against what is in the repository.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Claim</th>
-            <th>What the tree says</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Claim">
-              about 317,000 lines of project C and headers
-            </td>
-            <td data-label="What the tree says">
-              <code>src/*.c</code> and <code>src/*.h</code> come to 323,011 once
-              the forked QuickJS (199,899) and the forked Pango (52,877) are
-              taken out, which is the exclusion the README states. Holds.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              about 294,000 for the engine without the GTK shell
-            </td>
-            <td data-label="What the tree says">
-              296,191 without <code>src/gtk</code> and the audio helper. Holds.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              about 9,000 lines of Rust for the HTML and URL parsers, generated
-              tables excluded
-            </td>
-            <td data-label="What the tree says">
-              14,387 in the two directories, and 8,371 after the named character
-              references (2,248) and the IDNA and NFC tables (3,768), both
-              generated by scripts that are in <code>scripts/</code>. Holds as
-              written.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              145 spec rows fully implemented, 31 partial, 0 absent, December
-              2026
-            </td>
-            <td data-label="What the tree says">
-              The tables in the same file carry 159 implemented rows, 31 partial
-              and 6 absent by design. The sentence above them says 145, 31, 0
-              and 6. The site says 141, 31, 0. Partial and by-design agree
-              everywhere; the implemented count does not.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              wpt.fyi-style score 36,508 (49.4 %), 1,661,183 of 2,176,288
-              subtests (76.3 %, 55.0 % without <code>encoding/</code>), 14,996
-              of 29,932 reftests, 2,144 of 2,204 crashtests
-            </td>
-            <td data-label="What the tree says">
-              Every figure matches
-              <code>docs/wpt-full-report-2026-12-10.md</code> line for line, and
-              that report names the browser snapshot, the WPT commit, the exact
-              command, the 7 h 29 min wall clock, and says no expectations file
-              was used. Holds, and the evidence is better than the claim.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              test262: 53,003 of 53,021, 18 known failures
-            </td>
-            <td data-label="What the tree says">
-              The arithmetic is consistent and a changelog entry says the row
-              reports Bellard's QuickJS at the revision upstream pins, not the
-              fork's own run. Not run here.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">current release 1.0.57, December 2026</td>
-            <td data-label="What the tree says">
-              <code>meson.build</code> says 1.0.58-dev, the tag 1.0.57 is from
-              13 December, the site says 1.0.56, npm says 1.0.55, PyPI says
-              1.0.57. The repository is current; the channels are not.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Claim</th>
+              <th>What the tree says</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Claim">
+                about 317,000 lines of project C and headers
+              </td>
+              <td data-label="What the tree says">
+                <code>src/*.c</code> and <code>src/*.h</code> come to 323,011
+                once the forked QuickJS (199,899) and the forked Pango (52,877)
+                are taken out, which is the exclusion the README states. Holds.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                about 294,000 for the engine without the GTK shell
+              </td>
+              <td data-label="What the tree says">
+                296,191 without <code>src/gtk</code> and the audio helper.
+                Holds.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                about 9,000 lines of Rust for the HTML and URL parsers,
+                generated tables excluded
+              </td>
+              <td data-label="What the tree says">
+                14,387 in the two directories, and 8,371 after the named
+                character references (2,248) and the IDNA and NFC tables
+                (3,768), both generated by scripts that are in
+                <code>scripts/</code>. Holds as written.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                145 spec rows fully implemented, 31 partial, 0 absent, December
+                2026
+              </td>
+              <td data-label="What the tree says">
+                The tables in the same file carry 159 implemented rows, 31
+                partial and 6 absent by design. The sentence above them says
+                145, 31, 0 and 6. The site says 141, 31, 0. Partial and
+                by-design agree everywhere; the implemented count does not.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                wpt.fyi-style score 36,508 (49.4 %), 1,661,183 of 2,176,288
+                subtests (76.3 %, 55.0 % without <code>encoding/</code>), 14,996
+                of 29,932 reftests, 2,144 of 2,204 crashtests
+              </td>
+              <td data-label="What the tree says">
+                Every figure matches
+                <code>docs/wpt-full-report-2026-12-10.md</code> line for line,
+                and that report names the browser snapshot, the WPT commit, the
+                exact command, the 7 h 29 min wall clock, and says no
+                expectations file was used. Holds, and the evidence is better
+                than the claim.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                test262: 53,003 of 53,021, 18 known failures
+              </td>
+              <td data-label="What the tree says">
+                The arithmetic is consistent and a changelog entry says the row
+                reports Bellard's QuickJS at the revision upstream pins, not the
+                fork's own run. Not run here.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">current release 1.0.57, December 2026</td>
+              <td data-label="What the tree says">
+                <code>meson.build</code> says 1.0.58-dev, the tag 1.0.57 is from
+                13 December, the site says 1.0.56, npm says 1.0.55, PyPI says
+                1.0.57. The repository is current; the channels are not.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         One number the README does not give: the whole suite, 73,879 tests, took
         7 h 29 min on ten browsers on a Windows 11 build, with 3,810 tests rerun

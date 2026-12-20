@@ -7,24 +7,42 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       @media (max-width: 650px) {
-      table, tbody, tr, td {
-        display: block; width: 100% !important;
-      }
-      tr {
-        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; margin: 0 0 18px; padding: 8px 16px;
-      }
-      td:before {
-        content: attr(data-label); display: block; color: #597269; font: 600 11px/1.5 system-ui; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
-      }
-      td:first-child {
-        font-size: 21px;
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+        img {
+          border-radius: 10px;
+        }
       }
       img {
-        border-radius: 10px;
-      }
-      }
-      img {
-        display: block; width: 100%; border-radius: 16px; margin: 30px 0; max-width: 800px;
+        display: block;
+        width: 100%;
+        border-radius: 16px;
+        margin: 30px 0;
+        max-width: 800px;
       }
     </style>
   </head>
@@ -89,101 +107,103 @@
           #
         </button>
       </h2>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Slide claim</th>
-            <th>What the sources say</th>
-            <th>Reading</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Slide claim">
-              php2shell, CVE-2026-109618, severity 9.2
-            </td>
-            <td data-label="What the sources say">
-              Confirmed. The PHP Group CNA scores it CVSS 4.0 9.2 Critical:
-              unauthenticated remote code execution affecting all PHP
-              installations serving web requests, with mod_php at highest risk.
-              CISA added it to the Known Exploited Vulnerabilities catalog on 26
-              Oct after reports of active exploitation. Fixed in 8.2.35, 8.3.36,
-              8.4.27 and 8.5.12.
-            </td>
-            <td data-label="Reading">Confirmed.</td>
-          </tr>
-          <tr>
-            <td data-label="Slide claim">
-              Node2Shell, CVE-2026-111947, severity 9.2
-            </td>
-            <td data-label="What the sources say">
-              The identifier does not match the name. CVE-2026-111947 is a
-              WordPress Pricing Table plugin authorization bypass (contributor
-              role can clone and publish any post), scored CVSS 3.1 5.5 Moderate
-              by its CNA, WPScan. No Node.js remote-code-execution issue under
-              this identifier was found on 21 Nov 2026.
-            </td>
-            <td data-label="Reading">
-              Identifier mismatch. Treat the pairing as unresolved until the
-              speaker's source is known; it is not evidence of a critical
-              Node.js RCE.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Slide claim">
-              Java4Shell, CVE-2026-114938, severity 9.2
-            </td>
-            <td data-label="What the sources say">
-              Real and urgent. CISA's 17 Nov alert names Java4Shell, a
-              memory-corruption flaw in the x86-64 HotSpot JVM Base64 decoder,
-              with unauthenticated remote code execution potential and immediate
-              patching urged. NVD currently lists Oracle's own CVSS 3.1 score as
-              8.1 High, not 9.2.
-            </td>
-            <td data-label="Reading">
-              Real vulnerability; the slide's score does not match the NVD
-              record at check time.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Slide claim">
-              NGINX regex flaw, CVE-2026-42533, severity 9.2
-            </td>
-            <td data-label="What the sources say">
-              Confirmed with a version label. Ubuntu's record shows CVSS 4.0 9.2
-              Critical and CVSS 3.1 8.1 High for the same flaw: a heap buffer
-              overflow when a <code>map</code> directive's regex capture
-              variables are referenced before the map output variable. Code
-              execution additionally needs ASLR disabled or bypassed; otherwise
-              the outcome is denial of service. Data plane only, no
-              control-plane exposure.
-            </td>
-            <td data-label="Reading">
-              Confirmed; the score depends on which CVSS version you quote.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Slide claim">
-              OpenSSL, CVE-2026-121481, severity 9.8
-            </td>
-            <td data-label="What the sources say">
-              The headline and the primary analysis disagree. An Ireland NCSC
-              advisory (20 Nov) prints 9.8, but its own body states no
-              attacker-triggerable path has been identified: reaching the
-              overflow requires the calling application itself to pass an input
-              length near INT_MAX, close to 2 GB, to
-              <code>EVP_EncodeBlock()</code>. NVD is awaiting enrichment with
-              the same caveat, and OpenSSL's fix pull request is labeled
-              severity important, with project discussion calling it Low because
-              no attacker-controlled path is known.
-            </td>
-            <td data-label="Reading">
-              A 9.8 label exists in one advisory; the underlying analysis
-              describes a much narrower defect. Read past the number.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Slide claim</th>
+              <th>What the sources say</th>
+              <th>Reading</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Slide claim">
+                php2shell, CVE-2026-109618, severity 9.2
+              </td>
+              <td data-label="What the sources say">
+                Confirmed. The PHP Group CNA scores it CVSS 4.0 9.2 Critical:
+                unauthenticated remote code execution affecting all PHP
+                installations serving web requests, with mod_php at highest
+                risk. CISA added it to the Known Exploited Vulnerabilities
+                catalog on 26 Oct after reports of active exploitation. Fixed in
+                8.2.35, 8.3.36, 8.4.27 and 8.5.12.
+              </td>
+              <td data-label="Reading">Confirmed.</td>
+            </tr>
+            <tr>
+              <td data-label="Slide claim">
+                Node2Shell, CVE-2026-111947, severity 9.2
+              </td>
+              <td data-label="What the sources say">
+                The identifier does not match the name. CVE-2026-111947 is a
+                WordPress Pricing Table plugin authorization bypass (contributor
+                role can clone and publish any post), scored CVSS 3.1 5.5
+                Moderate by its CNA, WPScan. No Node.js remote-code-execution
+                issue under this identifier was found on 21 Nov 2026.
+              </td>
+              <td data-label="Reading">
+                Identifier mismatch. Treat the pairing as unresolved until the
+                speaker's source is known; it is not evidence of a critical
+                Node.js RCE.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Slide claim">
+                Java4Shell, CVE-2026-114938, severity 9.2
+              </td>
+              <td data-label="What the sources say">
+                Real and urgent. CISA's 17 Nov alert names Java4Shell, a
+                memory-corruption flaw in the x86-64 HotSpot JVM Base64 decoder,
+                with unauthenticated remote code execution potential and
+                immediate patching urged. NVD currently lists Oracle's own CVSS
+                3.1 score as 8.1 High, not 9.2.
+              </td>
+              <td data-label="Reading">
+                Real vulnerability; the slide's score does not match the NVD
+                record at check time.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Slide claim">
+                NGINX regex flaw, CVE-2026-42533, severity 9.2
+              </td>
+              <td data-label="What the sources say">
+                Confirmed with a version label. Ubuntu's record shows CVSS 4.0
+                9.2 Critical and CVSS 3.1 8.1 High for the same flaw: a heap
+                buffer overflow when a <code>map</code> directive's regex
+                capture variables are referenced before the map output variable.
+                Code execution additionally needs ASLR disabled or bypassed;
+                otherwise the outcome is denial of service. Data plane only, no
+                control-plane exposure.
+              </td>
+              <td data-label="Reading">
+                Confirmed; the score depends on which CVSS version you quote.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Slide claim">
+                OpenSSL, CVE-2026-121481, severity 9.8
+              </td>
+              <td data-label="What the sources say">
+                The headline and the primary analysis disagree. An Ireland NCSC
+                advisory (20 Nov) prints 9.8, but its own body states no
+                attacker-triggerable path has been identified: reaching the
+                overflow requires the calling application itself to pass an
+                input length near INT_MAX, close to 2 GB, to
+                <code>EVP_EncodeBlock()</code>. NVD is awaiting enrichment with
+                the same caveat, and OpenSSL's fix pull request is labeled
+                severity important, with project discussion calling it Low
+                because no attacker-controlled path is known.
+              </td>
+              <td data-label="Reading">
+                A 9.8 label exists in one advisory; the underlying analysis
+                describes a much narrower defect. Read past the number.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         Score literacy is the quiet lesson. The same CVE can carry different
         numbers depending on the CVSS version (3.1 versus 4.0) and on who scored
@@ -244,57 +264,59 @@
         sits, and therefore how much of the old attack surface remains
         reachable.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Model</th>
-            <th>Where the check sits</th>
-            <th>Code changes</th>
-            <th>What stays exposed</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Model">Network access</td>
-            <td data-label="Where the check sits">
-              An OpenZiti edge router fronts a trusted network zone; identity
-              and policy are verified before traffic enters the overlay.
-            </td>
-            <td data-label="Code changes">None.</td>
-            <td data-label="What stays exposed">
-              The service still listens on a port inside the zone, so anything
-              already inside can still reach it. Suited to legacy and IoT/OT
-              equipment that cannot run agents.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Model">Host access</td>
-            <td data-label="Where the check sits">
-              A tunneler runs on the same host as the service and holds the
-              identity.
-            </td>
-            <td data-label="Code changes">
-              None; install and enroll the tunneler.
-            </td>
-            <td data-label="What stays exposed">
-              The service listens on localhost only, so it is dark to the LAN;
-              the host operating system is the trust boundary.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Model">Application access</td>
-            <td data-label="Where the check sits">
-              An OpenZiti SDK inside the application itself (and the client)
-              holds the cryptographic identity and encrypts in-process.
-            </td>
-            <td data-label="Code changes">Yes; embed the SDK.</td>
-            <td data-label="What stays exposed">
-              No listening ports anywhere, not even localhost. The strongest
-              posture; the identity lives at the application layer.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Where the check sits</th>
+              <th>Code changes</th>
+              <th>What stays exposed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Model">Network access</td>
+              <td data-label="Where the check sits">
+                An OpenZiti edge router fronts a trusted network zone; identity
+                and policy are verified before traffic enters the overlay.
+              </td>
+              <td data-label="Code changes">None.</td>
+              <td data-label="What stays exposed">
+                The service still listens on a port inside the zone, so anything
+                already inside can still reach it. Suited to legacy and IoT/OT
+                equipment that cannot run agents.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Model">Host access</td>
+              <td data-label="Where the check sits">
+                A tunneler runs on the same host as the service and holds the
+                identity.
+              </td>
+              <td data-label="Code changes">
+                None; install and enroll the tunneler.
+              </td>
+              <td data-label="What stays exposed">
+                The service listens on localhost only, so it is dark to the LAN;
+                the host operating system is the trust boundary.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Model">Application access</td>
+              <td data-label="Where the check sits">
+                An OpenZiti SDK inside the application itself (and the client)
+                holds the cryptographic identity and encrypts in-process.
+              </td>
+              <td data-label="Code changes">Yes; embed the SDK.</td>
+              <td data-label="What stays exposed">
+                No listening ports anywhere, not even localhost. The strongest
+                posture; the identity lives at the application layer.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         The official quickstart suggests most teams begin with host access,
         since it deploys in minutes with no code changes, and reserve SDK
@@ -339,61 +361,64 @@
         He then sorts products calling themselves zero trust into three tiers,
         which map neatly onto the deployment models checked above:
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Tier</th>
-            <th>What it actually does</th>
-            <th>What is still exposed</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Tier">Ordinary (relabeled VPN or firewall)</td>
-            <td data-label="What it actually does">
-              A proxy checks user and device identity before passing traffic,
-              roughly NIST's policy-based access principle. Guards at the gate,
-              in his telling.
-            </td>
-            <td data-label="What is still exposed">
-              The proxy itself: public IPs, inbound ports and listeners that
-              scanners and network-level attacks can reach. Better than a plain
-              VPN, but the door is still on the street.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Tier">
-              Perimeter-hiding (software-defined perimeter)
-            </td>
-            <td data-label="What it actually does">
-              Adds NIST's software-defined-perimeter principle: authenticate and
-              authorize before any connection exists, via techniques like
-              single-packet authorization. Apps stop answering strangers at all.
-            </td>
-            <td data-label="What is still exposed">
-              Far less: scanners find nothing to attack. But the protection
-              still sits in the network around the app, not inside it.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Tier">
-              App-embedded (an SDK inside the application)
-            </td>
-            <td data-label="What it actually does">
-              The identity check moves into the app itself. The app holds no
-              listening port; it makes only outbound connections over ordinary
-              internet and is reachable only through the overlay, by authorized
-              identities.
-            </td>
-            <td data-label="What is still exposed">
-              By construction, nothing on the network: there is no inbound door
-              to find. The article calls network-based side-channel attacks
-              against such an app impossible; that is a vendor's claim, but it
-              follows from there being no listener.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>What it actually does</th>
+              <th>What is still exposed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Tier">Ordinary (relabeled VPN or firewall)</td>
+              <td data-label="What it actually does">
+                A proxy checks user and device identity before passing traffic,
+                roughly NIST's policy-based access principle. Guards at the
+                gate, in his telling.
+              </td>
+              <td data-label="What is still exposed">
+                The proxy itself: public IPs, inbound ports and listeners that
+                scanners and network-level attacks can reach. Better than a
+                plain VPN, but the door is still on the street.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Tier">
+                Perimeter-hiding (software-defined perimeter)
+              </td>
+              <td data-label="What it actually does">
+                Adds NIST's software-defined-perimeter principle: authenticate
+                and authorize before any connection exists, via techniques like
+                single-packet authorization. Apps stop answering strangers at
+                all.
+              </td>
+              <td data-label="What is still exposed">
+                Far less: scanners find nothing to attack. But the protection
+                still sits in the network around the app, not inside it.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Tier">
+                App-embedded (an SDK inside the application)
+              </td>
+              <td data-label="What it actually does">
+                The identity check moves into the app itself. The app holds no
+                listening port; it makes only outbound connections over ordinary
+                internet and is reachable only through the overlay, by
+                authorized identities.
+              </td>
+              <td data-label="What is still exposed">
+                By construction, nothing on the network: there is no inbound
+                door to find. The article calls network-based side-channel
+                attacks against such an app impossible; that is a vendor's
+                claim, but it follows from there being no listener.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         The daughter's verdict in the article is that her dad "does magic with
         technology": an app with the check built in behaves like it has a
@@ -476,57 +501,59 @@
         setup, not lab-grade, but the pattern it shows is consistent with the
         official documentation of these tools:
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Path</th>
-            <th>Average latency</th>
-            <th>TCP throughput</th>
-            <th>What drives the cost</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Path">Direct, no tunnel</td>
-            <td data-label="Average latency">25.4 ms</td>
-            <td data-label="TCP throughput">285 Mbit/s</td>
-            <td data-label="What drives the cost">Baseline.</td>
-          </tr>
-          <tr>
-            <td data-label="Path">OpenVPN (UDP)</td>
-            <td data-label="Average latency">27.8 ms</td>
-            <td data-label="TCP throughput">245 Mbit/s</td>
-            <td data-label="What drives the cost">
-              One encryption layer, no extra hops.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path">Tailscale</td>
-            <td data-label="Average latency">29.1 ms</td>
-            <td data-label="TCP throughput">218 Mbit/s</td>
-            <td data-label="What drives the cost">
-              WireGuard in userspace; occasional DERP relay fallback.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path">Cloudflare Tunnel</td>
-            <td data-label="Average latency">31.2 ms</td>
-            <td data-label="TCP throughput">142 Mbit/s</td>
-            <td data-label="What drives the cost">
-              All traffic hairpins through Cloudflare's edge.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path">Nebula</td>
-            <td data-label="Average latency">33.7 ms</td>
-            <td data-label="TCP throughput">176 Mbit/s</td>
-            <td data-label="What drives the cost">
-              NAT traversal retries and relay fallback; visible 200-300 ms
-              spikes.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Path</th>
+              <th>Average latency</th>
+              <th>TCP throughput</th>
+              <th>What drives the cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Path">Direct, no tunnel</td>
+              <td data-label="Average latency">25.4 ms</td>
+              <td data-label="TCP throughput">285 Mbit/s</td>
+              <td data-label="What drives the cost">Baseline.</td>
+            </tr>
+            <tr>
+              <td data-label="Path">OpenVPN (UDP)</td>
+              <td data-label="Average latency">27.8 ms</td>
+              <td data-label="TCP throughput">245 Mbit/s</td>
+              <td data-label="What drives the cost">
+                One encryption layer, no extra hops.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">Tailscale</td>
+              <td data-label="Average latency">29.1 ms</td>
+              <td data-label="TCP throughput">218 Mbit/s</td>
+              <td data-label="What drives the cost">
+                WireGuard in userspace; occasional DERP relay fallback.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">Cloudflare Tunnel</td>
+              <td data-label="Average latency">31.2 ms</td>
+              <td data-label="TCP throughput">142 Mbit/s</td>
+              <td data-label="What drives the cost">
+                All traffic hairpins through Cloudflare's edge.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">Nebula</td>
+              <td data-label="Average latency">33.7 ms</td>
+              <td data-label="TCP throughput">176 Mbit/s</td>
+              <td data-label="What drives the cost">
+                NAT traversal retries and relay fallback; visible 200-300 ms
+                spikes.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         Tailscale's own performance documentation generalizes the point: a
         direct path is nearly always the fastest, and falling back to a relay is
@@ -536,103 +563,107 @@
         managed global edge can halve throughput.
       </p>
       <h3>Alternatives that reach the same goal</h3>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Option</th>
-            <th>Style</th>
-            <th>Latency profile</th>
-            <th>Fits when</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Option">OpenZiti SDK</td>
-            <td data-label="Style">
-              Identity embedded in the application; nothing listens on a port
-            </td>
-            <td data-label="Latency profile">
-              No tunnel hop; roughly 12-29 ms control-plane session setup, once
-              per session
-            </td>
-            <td data-label="Fits when">
-              New development or high-security workloads; the talk's example
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Option">Tailscale tsnet</td>
-            <td data-label="Style">
-              WireGuard embedded in-process inside the application
-            </td>
-            <td data-label="Latency profile">
-              Same direct-versus-relay behavior as Tailscale, without a separate
-              daemon
-            </td>
-            <td data-label="Fits when">
-              Embedding overlay access into Go services without adopting
-              OpenZiti's identity model
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Option">
-              SPIFFE/SPIRE with mTLS, or a service mesh (Istio, Linkerd)
-            </td>
-            <td data-label="Style">Workload identity inside a cluster</td>
-            <td data-label="Latency profile">
-              One in-cluster proxy hop, or none with ambient mode
-            </td>
-            <td data-label="Fits when">Workloads already on Kubernetes</td>
-          </tr>
-          <tr>
-            <td data-label="Option">Tailscale or NetBird or ZeroTier</td>
-            <td data-label="Style">Host-level WireGuard-style mesh</td>
-            <td data-label="Latency profile">
-              A few ms regionally on direct paths; relay fallback costs more
-            </td>
-            <td data-label="Fits when">
-              Device-to-device and small-team access; the talk's host-access
-              comparison
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Option">Cloudflare Tunnel with Access</td>
-            <td data-label="Style">
-              Managed edge proxy, outbound-only from the server
-            </td>
-            <td data-label="Latency profile">
-              About +6 ms regionally and roughly half direct throughput in the
-              small benchmark
-            </td>
-            <td data-label="Fits when">
-              Web apps, no open ports, already on Cloudflare
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Option">Teleport, Pomerium, HashiCorp Boundary</td>
-            <td data-label="Style">
-              Identity-aware proxy in front of SSH, databases or HTTP
-            </td>
-            <td data-label="Latency profile">
-              One proxy hop, similar to a reverse proxy
-            </td>
-            <td data-label="Fits when">
-              Human access with single sign-on rather than service-to-service
-              identity
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Option">Classic WireGuard or OpenVPN</td>
-            <td data-label="Style">Network VPN, no per-service identity</td>
-            <td data-label="Latency profile">
-              Lowest overhead in the small benchmark
-            </td>
-            <td data-label="Fits when">
-              Simple site access; does not deliver the talk's per-service zero
-              trust on its own
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Style</th>
+              <th>Latency profile</th>
+              <th>Fits when</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Option">OpenZiti SDK</td>
+              <td data-label="Style">
+                Identity embedded in the application; nothing listens on a port
+              </td>
+              <td data-label="Latency profile">
+                No tunnel hop; roughly 12-29 ms control-plane session setup,
+                once per session
+              </td>
+              <td data-label="Fits when">
+                New development or high-security workloads; the talk's example
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Option">Tailscale tsnet</td>
+              <td data-label="Style">
+                WireGuard embedded in-process inside the application
+              </td>
+              <td data-label="Latency profile">
+                Same direct-versus-relay behavior as Tailscale, without a
+                separate daemon
+              </td>
+              <td data-label="Fits when">
+                Embedding overlay access into Go services without adopting
+                OpenZiti's identity model
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Option">
+                SPIFFE/SPIRE with mTLS, or a service mesh (Istio, Linkerd)
+              </td>
+              <td data-label="Style">Workload identity inside a cluster</td>
+              <td data-label="Latency profile">
+                One in-cluster proxy hop, or none with ambient mode
+              </td>
+              <td data-label="Fits when">Workloads already on Kubernetes</td>
+            </tr>
+            <tr>
+              <td data-label="Option">Tailscale or NetBird or ZeroTier</td>
+              <td data-label="Style">Host-level WireGuard-style mesh</td>
+              <td data-label="Latency profile">
+                A few ms regionally on direct paths; relay fallback costs more
+              </td>
+              <td data-label="Fits when">
+                Device-to-device and small-team access; the talk's host-access
+                comparison
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Option">Cloudflare Tunnel with Access</td>
+              <td data-label="Style">
+                Managed edge proxy, outbound-only from the server
+              </td>
+              <td data-label="Latency profile">
+                About +6 ms regionally and roughly half direct throughput in the
+                small benchmark
+              </td>
+              <td data-label="Fits when">
+                Web apps, no open ports, already on Cloudflare
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Option">
+                Teleport, Pomerium, HashiCorp Boundary
+              </td>
+              <td data-label="Style">
+                Identity-aware proxy in front of SSH, databases or HTTP
+              </td>
+              <td data-label="Latency profile">
+                One proxy hop, similar to a reverse proxy
+              </td>
+              <td data-label="Fits when">
+                Human access with single sign-on rather than service-to-service
+                identity
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Option">Classic WireGuard or OpenVPN</td>
+              <td data-label="Style">Network VPN, no per-service identity</td>
+              <td data-label="Latency profile">
+                Lowest overhead in the small benchmark
+              </td>
+              <td data-label="Fits when">
+                Simple site access; does not deliver the talk's per-service zero
+                trust on its own
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         Bottom line: several tools can make a backend unreachable except through
         identity-checked paths. OpenZiti's distinctive claim is pushing the

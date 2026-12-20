@@ -7,120 +7,223 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       .meta {
-        margin: 0 0 14px; font-size: 14px; color: #597269;
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #597269;
       }
       .note {
-        background: #fff7dd; border: 1px solid #e6d28a; border-radius: 10px; padding: 14px 16px; margin: 22px 0; max-width: 950px;
+        background: #fff7dd;
+        border: 1px solid #e6d28a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 22px 0;
+        max-width: 950px;
       }
       .arrangement {
-        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; padding: 20px 22px; margin: 0 0 22px;
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin: 0 0 22px;
       }
       dl {
         margin: 0 0 14px;
       }
       dt {
-        font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #597269; margin-top: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #597269;
+        margin-top: 12px;
       }
       dd {
         margin: 2px 0 0;
       }
       .choices {
-        display: grid; gap: 8px; margin: 16px 0 10px;
+        display: grid;
+        gap: 8px;
+        margin: 16px 0 10px;
       }
       .choice {
-        display: flex; gap: 10px; align-items: flex-start; border: 1px solid #d9dfda; border-radius: 10px; padding: 10px 12px; background: #fff; cursor: pointer;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: #fff;
+        cursor: pointer;
       }
       .choice input {
-        margin-top: 5px; width: 18px; height: 18px; flex: none;
+        margin-top: 5px;
+        width: 18px;
+        height: 18px;
+        flex: none;
       }
       .detail {
-        font-size: 14px; color: #597269;
+        font-size: 14px;
+        color: #597269;
       }
       .notelabel {
-        display: block; font-size: 13px; color: #597269; margin: 12px 0 4px;
+        display: block;
+        font-size: 13px;
+        color: #597269;
+        margin: 12px 0 4px;
       }
       textarea {
-        width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid #bbc8c0; border-radius: 8px; background: #fff; color: inherit;
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        padding: 8px 10px;
+        border: 1px solid #bbc8c0;
+        border-radius: 8px;
+        background: #fff;
+        color: inherit;
       }
       button {
-        font: inherit; padding: 10px 16px; border: 1px solid #156c60; border-radius: 8px; background: #156c60; color: #fffdf8; cursor: pointer;
+        font: inherit;
+        padding: 10px 16px;
+        border: 1px solid #156c60;
+        border-radius: 8px;
+        background: #156c60;
+        color: #fffdf8;
+        cursor: pointer;
       }
       #result {
-        min-height: 12rem; font-size: 14px;
+        min-height: 12rem;
+        font-size: 14px;
       }
       .muted {
-        color: #597269; font-size: 14px;
+        color: #597269;
+        font-size: 14px;
       }
-      h2 .permalink, h3 .permalink {
-        margin-left: 0.5rem; padding: 0 0.4rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #55605a; font: inherit; font-size: 0.9rem; line-height: 1.4; cursor: pointer; vertical-align: middle;
+      h2 .permalink,
+      h3 .permalink {
+        margin-left: 0.5rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #55605a;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
       }
-      h2 .permalink:hover, h2 .permalink:focus-visible, h3 .permalink:hover, h3 .permalink:focus-visible {
-        border-color: #156c60; color: #156c60;
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible,
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
       }
-      .tscroll {
-        overflow-x: auto; margin: 0 0 6px;
-      }
-      .gridvis {
-        table-layout: fixed; min-width: 460px; margin: 6px 0 4px; font-size: 12px;
-      }
-      .gridvis td {
-        text-align: center; padding: 10px 4px; border: 1px solid #d9dfda; background: #fff; line-height: 1.25;
-      }
-      .gridvis td.new {
-        background: #e4f2ec; font-weight: 600;
-      }
-      .gridvis td.gone {
-        background: #f3f0e8; color: #8a9a92; text-decoration: line-through;
-      }
-      .gridvis caption {
-        caption-side: bottom; text-align: left; color: #597269; font-size: 13px; padding-top: 6px;
-      }
-      .counts {
-        table-layout: fixed; min-width: 620px;
-      }
-      .counts th:nth-child(1), .counts td:nth-child(1) {
-        width: 44px; white-space: nowrap;
-      }
-      .counts th:nth-child(2), .counts td:nth-child(2) {
-        width: 96px; white-space: nowrap;
-      }
-      .counts th:nth-child(4), .counts td:nth-child(4), .counts th:nth-child(5), .counts td:nth-child(5) {
-        width: 92px; white-space: nowrap;
-      }
-      @media (max-width: 700px) {
       .tscroll {
         overflow-x: auto;
+        margin: 0 0 6px;
       }
       .gridvis {
-        min-width: 0; font-size: 10px;
+        table-layout: fixed;
+        min-width: 460px;
+        margin: 6px 0 4px;
+        font-size: 12px;
       }
       .gridvis td {
-        padding: 7px 2px;
+        text-align: center;
+        padding: 10px 4px;
+        border: 1px solid #d9dfda;
+        background: #fff;
+        line-height: 1.25;
       }
-      .stack {
-        min-width: 0; table-layout: auto; background: transparent;
+      .gridvis td.new {
+        background: #e4f2ec;
+        font-weight: 600;
       }
-      .stack thead {
-        display: none;
+      .gridvis td.gone {
+        background: #f3f0e8;
+        color: #8a9a92;
+        text-decoration: line-through;
       }
-      .stack tbody, .stack tr {
-        display: block;
-      }
-      .stack tr {
-        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 10px; margin: 0 0 12px; padding: 8px 12px;
-      }
-      .stack td {
-        display: block; width: auto; white-space: normal; border: 0; padding: 5px 0;
+      .gridvis caption {
+        caption-side: bottom;
+        text-align: left;
+        color: #597269;
+        font-size: 13px;
+        padding-top: 6px;
       }
       .counts {
-        min-width: 560px;
+        table-layout: fixed;
+        min-width: 620px;
       }
-      .stack td::before {
-        content: attr(data-label); display: block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #597269;
+      .counts th:nth-child(1),
+      .counts td:nth-child(1) {
+        width: 44px;
+        white-space: nowrap;
       }
-      .arrangement {
-        padding: 16px;
+      .counts th:nth-child(2),
+      .counts td:nth-child(2) {
+        width: 96px;
+        white-space: nowrap;
       }
+      .counts th:nth-child(4),
+      .counts td:nth-child(4),
+      .counts th:nth-child(5),
+      .counts td:nth-child(5) {
+        width: 92px;
+        white-space: nowrap;
+      }
+      @media (max-width: 700px) {
+        .tscroll {
+          overflow-x: auto;
+        }
+        .gridvis {
+          min-width: 0;
+          font-size: 10px;
+        }
+        .gridvis td {
+          padding: 7px 2px;
+        }
+        .stack {
+          min-width: 0;
+          table-layout: auto;
+          background: transparent;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tbody,
+        .stack tr {
+          display: block;
+        }
+        .stack tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 10px;
+          margin: 0 0 12px;
+          padding: 8px 12px;
+        }
+        .stack td {
+          display: block;
+          width: auto;
+          white-space: normal;
+          border: 0;
+          padding: 5px 0;
+        }
+        .counts {
+          min-width: 560px;
+        }
+        .stack td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #597269;
+        }
+        .arrangement {
+          padding: 16px;
+        }
       }
     </style>
   </head>
@@ -233,109 +336,111 @@
         sub-skills would be used in half the app, not patched into one path.
       </p>
       <div class="tscroll">
-        <div class="table-scroll" tabindex="0"><table class="stack">
-          <thead>
-            <tr>
-              <th scope="col">Path</th>
-              <th scope="col">Stage id series</th>
-              <th scope="col">Stages</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Path">Home</td>
-              <td data-label="Stage id series">
-                <code>t</code> 6, <code>hm</code> 3
-              </td>
-              <td data-label="Stages">9</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Decisions and priorities</td>
-              <td data-label="Stage id series">
-                <code>p</code> 4, <code>d</code> 5
-              </td>
-              <td data-label="Stages">9</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Focus and habits</td>
-              <td data-label="Stage id series">
-                <code>f</code> 3, <code>h</code> 12
-              </td>
-              <td data-label="Stages">15</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Projects and business</td>
-              <td data-label="Stage id series">
-                <code>j</code> 5, <code>bu</code> 5, <code>bs</code> 2,
-                <code>pb</code> 1
-              </td>
-              <td data-label="Stages">13</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Safety and emergencies</td>
-              <td data-label="Stage id series">
-                <code>s</code> 14, <code>a</code> 5
-              </td>
-              <td data-label="Stages">19</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Network and community</td>
-              <td data-label="Stage id series">
-                <code>n</code> 5, <code>cb</code> 9, <code>nt</code> 9
-              </td>
-              <td data-label="Stages">23</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Money and FIRE</td>
-              <td data-label="Stage id series">
-                <code>b</code> 8, <code>r</code> 3
-              </td>
-              <td data-label="Stages">11</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Writing and journalism</td>
-              <td data-label="Stage id series">
-                <code>w</code> 9, <code>jr</code> 5
-              </td>
-              <td data-label="Stages">14</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Branding and creator</td>
-              <td data-label="Stage id series">
-                <code>br</code> 4, <code>cr</code> 5, <code>mk</code> 14
-              </td>
-              <td data-label="Stages">23</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Self care and calm</td>
-              <td data-label="Stage id series">
-                <code>sc</code> 4, <code>m</code> 3, <code>ex</code> 3
-              </td>
-              <td data-label="Stages">10</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Public speaking and presentation</td>
-              <td data-label="Stage id series">
-                <code>sp</code> 6, <code>pr</code> 6
-              </td>
-              <td data-label="Stages">12</td>
-            </tr>
-            <tr>
-              <td data-label="Path">Career</td>
-              <td data-label="Stage id series">
-                <code>ca</code> 17, <code>cs</code> 4, <code>fr</code> 11
-              </td>
-              <td data-label="Stages">32</td>
-            </tr>
-            <tr>
-              <td data-label="Path">3D modelling</td>
-              <td data-label="Stage id series">
-                <code>dm</code> 8, <code>j</code> 1
-              </td>
-              <td data-label="Stages">9</td>
-            </tr>
-          </tbody>
-        </table></div>
+        <div class="table-scroll" tabindex="0">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th scope="col">Path</th>
+                <th scope="col">Stage id series</th>
+                <th scope="col">Stages</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Path">Home</td>
+                <td data-label="Stage id series">
+                  <code>t</code> 6, <code>hm</code> 3
+                </td>
+                <td data-label="Stages">9</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Decisions and priorities</td>
+                <td data-label="Stage id series">
+                  <code>p</code> 4, <code>d</code> 5
+                </td>
+                <td data-label="Stages">9</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Focus and habits</td>
+                <td data-label="Stage id series">
+                  <code>f</code> 3, <code>h</code> 12
+                </td>
+                <td data-label="Stages">15</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Projects and business</td>
+                <td data-label="Stage id series">
+                  <code>j</code> 5, <code>bu</code> 5, <code>bs</code> 2,
+                  <code>pb</code> 1
+                </td>
+                <td data-label="Stages">13</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Safety and emergencies</td>
+                <td data-label="Stage id series">
+                  <code>s</code> 14, <code>a</code> 5
+                </td>
+                <td data-label="Stages">19</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Network and community</td>
+                <td data-label="Stage id series">
+                  <code>n</code> 5, <code>cb</code> 9, <code>nt</code> 9
+                </td>
+                <td data-label="Stages">23</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Money and FIRE</td>
+                <td data-label="Stage id series">
+                  <code>b</code> 8, <code>r</code> 3
+                </td>
+                <td data-label="Stages">11</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Writing and journalism</td>
+                <td data-label="Stage id series">
+                  <code>w</code> 9, <code>jr</code> 5
+                </td>
+                <td data-label="Stages">14</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Branding and creator</td>
+                <td data-label="Stage id series">
+                  <code>br</code> 4, <code>cr</code> 5, <code>mk</code> 14
+                </td>
+                <td data-label="Stages">23</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Self care and calm</td>
+                <td data-label="Stage id series">
+                  <code>sc</code> 4, <code>m</code> 3, <code>ex</code> 3
+                </td>
+                <td data-label="Stages">10</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Public speaking and presentation</td>
+                <td data-label="Stage id series">
+                  <code>sp</code> 6, <code>pr</code> 6
+                </td>
+                <td data-label="Stages">12</td>
+              </tr>
+              <tr>
+                <td data-label="Path">Career</td>
+                <td data-label="Stage id series">
+                  <code>ca</code> 17, <code>cs</code> 4, <code>fr</code> 11
+                </td>
+                <td data-label="Stages">32</td>
+              </tr>
+              <tr>
+                <td data-label="Path">3D modelling</td>
+                <td data-label="Stage id series">
+                  <code>dm</code> 8, <code>j</code> 1
+                </td>
+                <td data-label="Stages">9</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <p class="muted">
         The 3D path is on the list for a different reason: its printing stage
@@ -601,75 +706,77 @@
         </button>
       </h2>
       <div class="tscroll">
-        <div class="table-scroll" tabindex="0"><table class="stack">
-          <thead>
-            <tr>
-              <td></td>
-              <th scope="col">A children</th>
-              <th scope="col">B second grid</th>
-              <th scope="col">C tags only</th>
-              <th scope="col">D tags + unlock</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Measure">Top-level tiles</td>
-              <td data-label="A children">25</td>
-              <td data-label="B second grid">25</td>
-              <td data-label="C tags only">25</td>
-              <td data-label="D tags + unlock">25</td>
-            </tr>
-            <tr>
-              <td data-label="Measure">New screens</td>
-              <td data-label="A children">1, a list</td>
-              <td data-label="B second grid">1, a grid</td>
-              <td data-label="C tags only">0</td>
-              <td data-label="D tags + unlock">0</td>
-            </tr>
-            <tr>
-              <td data-label="Measure">data.js change</td>
-              <td data-label="A children">2 tracks and a parent</td>
-              <td data-label="B second grid">same as A</td>
-              <td data-label="C tags only">1 field</td>
-              <td data-label="D tags + unlock">1 field</td>
-            </tr>
-            <tr>
-              <td data-label="Measure">Unlocking change</td>
-              <td data-label="A children">none, one sequence per child</td>
-              <td data-label="B second grid">none, same</td>
-              <td data-label="C tags only">none</td>
-              <td data-label="D tags + unlock">one function</td>
-            </tr>
-            <tr>
-              <td data-label="Measure">Saved progress</td>
-              <td data-label="A children">kept</td>
-              <td data-label="B second grid">kept</td>
-              <td data-label="C tags only">kept</td>
-              <td data-label="D tags + unlock">kept</td>
-            </tr>
-            <tr>
-              <td data-label="Measure">Slides without the talk</td>
-              <td data-label="A children">yes</td>
-              <td data-label="B second grid">yes</td>
-              <td data-label="C tags only">no</td>
-              <td data-label="D tags + unlock">yes</td>
-            </tr>
-            <tr>
-              <td data-label="Measure">Chooser he rejected</td>
-              <td data-label="A children">returns</td>
-              <td data-label="B second grid">returns</td>
-              <td data-label="C tags only">no</td>
-              <td data-label="D tags + unlock">no</td>
-            </tr>
-            <tr>
-              <td data-label="Measure">Cost to build</td>
-              <td data-label="A children">medium</td>
-              <td data-label="B second grid">highest</td>
-              <td data-label="C tags only">lowest</td>
-              <td data-label="D tags + unlock">low</td>
-            </tr>
-          </tbody>
-        </table></div>
+        <div class="table-scroll" tabindex="0">
+          <table class="stack">
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">A children</th>
+                <th scope="col">B second grid</th>
+                <th scope="col">C tags only</th>
+                <th scope="col">D tags + unlock</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Measure">Top-level tiles</td>
+                <td data-label="A children">25</td>
+                <td data-label="B second grid">25</td>
+                <td data-label="C tags only">25</td>
+                <td data-label="D tags + unlock">25</td>
+              </tr>
+              <tr>
+                <td data-label="Measure">New screens</td>
+                <td data-label="A children">1, a list</td>
+                <td data-label="B second grid">1, a grid</td>
+                <td data-label="C tags only">0</td>
+                <td data-label="D tags + unlock">0</td>
+              </tr>
+              <tr>
+                <td data-label="Measure">data.js change</td>
+                <td data-label="A children">2 tracks and a parent</td>
+                <td data-label="B second grid">same as A</td>
+                <td data-label="C tags only">1 field</td>
+                <td data-label="D tags + unlock">1 field</td>
+              </tr>
+              <tr>
+                <td data-label="Measure">Unlocking change</td>
+                <td data-label="A children">none, one sequence per child</td>
+                <td data-label="B second grid">none, same</td>
+                <td data-label="C tags only">none</td>
+                <td data-label="D tags + unlock">one function</td>
+              </tr>
+              <tr>
+                <td data-label="Measure">Saved progress</td>
+                <td data-label="A children">kept</td>
+                <td data-label="B second grid">kept</td>
+                <td data-label="C tags only">kept</td>
+                <td data-label="D tags + unlock">kept</td>
+              </tr>
+              <tr>
+                <td data-label="Measure">Slides without the talk</td>
+                <td data-label="A children">yes</td>
+                <td data-label="B second grid">yes</td>
+                <td data-label="C tags only">no</td>
+                <td data-label="D tags + unlock">yes</td>
+              </tr>
+              <tr>
+                <td data-label="Measure">Chooser he rejected</td>
+                <td data-label="A children">returns</td>
+                <td data-label="B second grid">returns</td>
+                <td data-label="C tags only">no</td>
+                <td data-label="D tags + unlock">no</td>
+              </tr>
+              <tr>
+                <td data-label="Measure">Cost to build</td>
+                <td data-label="A children">medium</td>
+                <td data-label="B second grid">highest</td>
+                <td data-label="C tags only">lowest</td>
+                <td data-label="D tags + unlock">low</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <h2 id="limits">

@@ -7,98 +7,175 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
-        font-family: system-ui, sans-serif; color: #202c30; background: #f6f5ef; line-height: 1.55;
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
       }
       body {
-        max-width: 760px; margin: auto; padding: 20px;
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
       }
-      button, textarea, input {
+      button,
+      textarea,
+      input {
         font: inherit;
       }
       button {
-        padding: 9px 13px; border: 1px solid #176b60; border-radius: 7px; background: #176b60; color: white; cursor: pointer; min-height: 44px;
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
       }
       .permalink {
-        margin-left: 0.55em; padding: 2px 9px; background: transparent; color: #176b60; min-height: 32px; vertical-align: baseline;
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
       }
       .muted {
-        color: #4d6260; font-size: 0.92rem;
+        color: #4d6260;
+        font-size: 0.92rem;
       }
       .card {
-        border: 1px solid #cbd8d1; background: white; border-radius: 14px; padding: 16px; margin: 16px 0; overflow-wrap: anywhere;
+        border: 1px solid #cbd8d1;
+        background: white;
+        border-radius: 14px;
+        padding: 16px;
+        margin: 16px 0;
+        overflow-wrap: anywhere;
       }
       .pick {
-        border-left: 4px solid #176b60; background: #eef6f1; padding: 12px 15px;
+        border-left: 4px solid #176b60;
+        background: #eef6f1;
+        padding: 12px 15px;
       }
       .options {
-        border: 0; margin: 12px 0; padding: 0; min-inline-size: 0;
+        border: 0;
+        margin: 12px 0;
+        padding: 0;
+        min-inline-size: 0;
       }
       .choice {
-        display: flex; gap: 10px; align-items: flex-start; padding: 10px 5px; cursor: pointer;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 5px;
+        cursor: pointer;
       }
       .choice span {
         min-width: 0;
       }
       .choice input {
-        width: 22px; height: 22px; flex: none; margin: 2px 0; accent-color: #176b60;
+        width: 22px;
+        height: 22px;
+        flex: none;
+        margin: 2px 0;
+        accent-color: #176b60;
       }
       .option-desc {
-        display: block; font-size: 0.93rem; padding-top: 3px;
+        display: block;
+        font-size: 0.93rem;
+        padding-top: 3px;
       }
       .sources {
-        display: flex; gap: 4px 16px; flex-wrap: wrap;
+        display: flex;
+        gap: 4px 16px;
+        flex-wrap: wrap;
       }
       .sources a {
         padding: 7px 0;
       }
       .table-wrap {
-        overflow-x: auto; margin: 12px 0 18px;
+        overflow-x: auto;
+        margin: 12px 0 18px;
       }
       pre {
-        background: #202c30; color: #f6f5ef; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; line-height: 1.45;
+        background: #202c30;
+        color: #f6f5ef;
+        padding: 12px 14px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 0.84rem;
+        line-height: 1.45;
       }
       textarea {
-        box-sizing: border-box; width: 100%; min-height: 70px; padding: 9px; border-radius: 6px; border: 1px solid #9daea5; margin-top: 5px;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 70px;
+        padding: 9px;
+        border-radius: 6px;
+        border: 1px solid #9daea5;
+        margin-top: 5px;
       }
       textarea#review-text {
         min-height: 140px;
       }
       label.note-label {
-        display: block; font-weight: 650;
+        display: block;
+        font-weight: 650;
       }
       .review-actions {
-        display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
       }
       .actions-top {
         margin: 14px 0;
       }
-      button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
-        outline: 3px solid #9a541a; outline-offset: 3px;
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
       }
       @media (max-width: 650px) {
-      table, tbody, tr, td {
-        display: block; width: 100%;
-      }
-      tr {
-        background: #fffdf8; border: 1px solid #cbd8d1; border-radius: 12px; margin: 0 0 14px; padding: 8px 14px;
-      }
-      td::before {
-        content: attr(data-label); display: block; color: #597269; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px;
-      }
-      td:first-child {
-        font-size: 1.05rem;
-      }
-      .table-wrap {
-        overflow-x: visible;
-      }
-      pre {
-        font-size: 0.72rem;
-      }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #cbd8d1;
+          border-radius: 12px;
+          margin: 0 0 14px;
+          padding: 8px 14px;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font-size: 0.7rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 3px;
+        }
+        td:first-child {
+          font-size: 1.05rem;
+        }
+        .table-wrap {
+          overflow-x: visible;
+        }
+        pre {
+          font-size: 0.72rem;
+        }
       }
       @media (max-width: 400px) {
-      .card {
-        padding: 13px;
-      }
+        .card {
+          padding: 13px;
+        }
       }
     </style>
   </head>
@@ -188,88 +265,93 @@
           questions marked.
         </p>
         <div class="table-wrap">
-          <div class="table-scroll" tabindex="0"><table>
-            <thead>
-              <tr>
-                <th>Account</th>
-                <th>Platform</th>
-                <th>What posting there means today</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Account"><strong>@buildclub.indo</strong></td>
-                <td data-label="Platform">Instagram</td>
-                <td data-label="What posting means">
-                  Three feed posts and a Story for BlockX, by hand, on 11 Dec.
-                  Build Club's global Instagram and LinkedIn belong to
-                  headquarters, so this is the account that carries the club.
-                </td>
-                <td data-label="Status">
-                  Verified. Whether it is a Business or Creator account, and who
-                  else holds admin, is open.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Account">
-                  <strong>Build Club Indonesia groups</strong>
-                </td>
-                <td data-label="Platform">WhatsApp</td>
-                <td data-label="What posting means">
-                  The broadcast behind s.id/BCINDO. Always by hand, from your
-                  phone.
-                </td>
-                <td data-label="Status">Verified. No API exists, see below.</td>
-              </tr>
-              <tr>
-                <td data-label="Account"><strong>PythonID</strong></td>
-                <td data-label="Platform">Telegram</td>
-                <td data-label="What posting means">
-                  Announcements to the t.me/PythonID group, plus the monthly
-                  meetup page on Luma.
-                </td>
-                <td data-label="Status">
-                  The Telegram group is public. Whether you are an admin, and
-                  whether the group or a separate channel takes announcements,
-                  is open.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Account"><strong>Your own</strong></td>
-                <td data-label="Platform">X</td>
-                <td data-label="What posting means">
-                  Occasional posts. You read it far more than you post.
-                </td>
-                <td data-label="Status">
-                  Verified as an account you use. Handle and posting frequency
-                  not confirmed.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Account"><strong>Your own</strong></td>
-                <td data-label="Platform">LinkedIn</td>
-                <td data-label="What posting means">
-                  Your member profile, where you already comment daily on the
-                  puzzles.
-                </td>
-                <td data-label="Status">Verified.</td>
-              </tr>
-              <tr>
-                <td data-label="Account">
-                  <strong>Python Indonesia</strong>
-                </td>
-                <td data-label="Platform">LinkedIn company page</td>
-                <td data-label="What posting means">
-                  The organisation's page, linkedin.com/company/pythonid.
-                </td>
-                <td data-label="Status">
-                  Not yours alone: a company page needs organisation-level API
-                  access, so leave it out unless you hold the admin role there.
-                </td>
-              </tr>
-            </tbody>
-          </table></div>
+          <div class="table-scroll" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Platform</th>
+                  <th>What posting there means today</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Account"><strong>@buildclub.indo</strong></td>
+                  <td data-label="Platform">Instagram</td>
+                  <td data-label="What posting means">
+                    Three feed posts and a Story for BlockX, by hand, on 11 Dec.
+                    Build Club's global Instagram and LinkedIn belong to
+                    headquarters, so this is the account that carries the club.
+                  </td>
+                  <td data-label="Status">
+                    Verified. Whether it is a Business or Creator account, and
+                    who else holds admin, is open.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Account">
+                    <strong>Build Club Indonesia groups</strong>
+                  </td>
+                  <td data-label="Platform">WhatsApp</td>
+                  <td data-label="What posting means">
+                    The broadcast behind s.id/BCINDO. Always by hand, from your
+                    phone.
+                  </td>
+                  <td data-label="Status">
+                    Verified. No API exists, see below.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Account"><strong>PythonID</strong></td>
+                  <td data-label="Platform">Telegram</td>
+                  <td data-label="What posting means">
+                    Announcements to the t.me/PythonID group, plus the monthly
+                    meetup page on Luma.
+                  </td>
+                  <td data-label="Status">
+                    The Telegram group is public. Whether you are an admin, and
+                    whether the group or a separate channel takes announcements,
+                    is open.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Account"><strong>Your own</strong></td>
+                  <td data-label="Platform">X</td>
+                  <td data-label="What posting means">
+                    Occasional posts. You read it far more than you post.
+                  </td>
+                  <td data-label="Status">
+                    Verified as an account you use. Handle and posting frequency
+                    not confirmed.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Account"><strong>Your own</strong></td>
+                  <td data-label="Platform">LinkedIn</td>
+                  <td data-label="What posting means">
+                    Your member profile, where you already comment daily on the
+                    puzzles.
+                  </td>
+                  <td data-label="Status">Verified.</td>
+                </tr>
+                <tr>
+                  <td data-label="Account">
+                    <strong>Python Indonesia</strong>
+                  </td>
+                  <td data-label="Platform">LinkedIn company page</td>
+                  <td data-label="What posting means">
+                    The organisation's page, linkedin.com/company/pythonid.
+                  </td>
+                  <td data-label="Status">
+                    Not yours alone: a company page needs organisation-level API
+                    access, so leave it out unless you hold the admin role
+                    there.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <p class="muted">
           Not on the list because they are not social feeds: your sites on
@@ -297,162 +379,166 @@
           does.
         </p>
         <div class="table-wrap">
-          <div class="table-scroll" tabindex="0"><table>
-            <thead>
-              <tr>
-                <th>Platform</th>
-                <th>Official posting API</th>
-                <th>What it requires</th>
-                <th>Cost</th>
-                <th>Limits that shape the design</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Platform"><strong>Instagram</strong></td>
-                <td data-label="Official API">
-                  Yes. Content Publishing, two calls per post.
-                </td>
-                <td data-label="Requires">
-                  Professional account (Business or Creator), a Meta app, an
-                  Instagram long-lived token. Standard Access is enough when the
-                  app serves only your account, so no App Review and no Business
-                  Verification.
-                </td>
-                <td data-label="Cost">Free.</td>
-                <td data-label="Limits">
-                  100 API-published posts per rolling 24 hours. Images must be
-                  JPEG on a public URL. No scheduling parameter.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Platform"><strong>Threads</strong></td>
-                <td data-label="Official API">Yes.</td>
-                <td data-label="Requires">
-                  A Threads app with threads_basic and threads_content_publish.
-                  Without advanced access it only posts as a Threads tester on
-                  your own app, which is exactly your case.
-                </td>
-                <td data-label="Cost">Free.</td>
-                <td data-label="Limits">
-                  250 API-published posts per rolling 24 hours. Not on your list
-                  today, listed because it is the cheapest yes on the page.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Platform"><strong>Telegram</strong></td>
-                <td data-label="Official API">Yes, the Bot API.</td>
-                <td data-label="Requires">
-                  A bot from @BotFather, added to the channel or group with
-                  permission to post.
-                </td>
-                <td data-label="Cost">Free.</td>
-                <td data-label="Limits">
-                  None that matter here. Messages are plain text with markdown,
-                  so a caption renders differently from Instagram's.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Platform">
-                  <strong>LinkedIn, your profile</strong>
-                </td>
-                <td data-label="Official API">
-                  Yes. Share on LinkedIn product, w_member_social.
-                </td>
-                <td data-label="Requires">
-                  A LinkedIn app with the Share on LinkedIn product added from
-                  the developer portal, and OAuth for your own member account.
-                </td>
-                <td data-label="Cost">Free.</td>
-                <td data-label="Limits">
-                  Posts as you, the person, never as a company. Text, link and
-                  image shares.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Platform">
-                  <strong>LinkedIn, a company page</strong>
-                </td>
-                <td data-label="Official API">
-                  Only through the Community Management API.
-                </td>
-                <td data-label="Requires">
-                  An approved application for that API, and an admin role on the
-                  page.
-                </td>
-                <td data-label="Cost">Free, if approved.</td>
-                <td data-label="Limits">
-                  Approval is the gate, not the price. Out of scope unless you
-                  admin the Python Indonesia page.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Platform"><strong>X</strong></td>
-                <td data-label="Official API">
-                  Yes, but there is no free tier any more.
-                </td>
-                <td data-label="Requires">
-                  A developer account with a payment card on file, billed
-                  pay-per-use.
-                </td>
-                <td data-label="Cost">
-                  $0.015 per post, $0.20 per post that contains a link, since 20
-                  Apr 2026. Pay-per-use launched 6 Feb 2026.
-                </td>
-                <td data-label="Limits">
-                  This is a per-call charge, which is the thing you said you do
-                  not accept. A post with a link costs more than ten posts
-                  without one.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Platform"><strong>TikTok</strong></td>
-                <td data-label="Official API">
-                  Yes, Content Posting API. Real posting needs an audit.
-                </td>
-                <td data-label="Requires">
-                  A TikTok developer app with the Content Posting API product,
-                  approval for the video.publish scope, and a passed audit.
-                </td>
-                <td data-label="Cost">Free.</td>
-                <td data-label="Limits">
-                  Until the audit passes, every post from your app is restricted
-                  to private viewing. A link-based upload also needs a verified
-                  domain; a file upload does not.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Platform"><strong>YouTube</strong></td>
-                <td data-label="Official API">Yes, videos.insert.</td>
-                <td data-label="Requires">
-                  A Google Cloud project with the YouTube Data API enabled and
-                  OAuth for the channel.
-                </td>
-                <td data-label="Cost">Free.</td>
-                <td data-label="Limits">
-                  Uploads have their own quota bucket: 100 uploads per day by
-                  default, 1 unit each, separate from the 10,000 units a day
-                  everything else shares. Resets at midnight Pacific.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Platform"><strong>WhatsApp</strong></td>
-                <td data-label="Official API">
-                  No. Not for Channels, not for groups.
-                </td>
-                <td data-label="Requires">
-                  Nothing available. The Cloud API sends to individual numbers
-                  with approved templates.
-                </td>
-                <td data-label="Cost">n/a</td>
-                <td data-label="Limits">
-                  Only unofficial providers claim channel posting, by driving
-                  WhatsApp Web. That risks the number, so the broadcast stays
-                  manual.
-                </td>
-              </tr>
-            </tbody>
-          </table></div>
+          <div class="table-scroll" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Official posting API</th>
+                  <th>What it requires</th>
+                  <th>Cost</th>
+                  <th>Limits that shape the design</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Platform"><strong>Instagram</strong></td>
+                  <td data-label="Official API">
+                    Yes. Content Publishing, two calls per post.
+                  </td>
+                  <td data-label="Requires">
+                    Professional account (Business or Creator), a Meta app, an
+                    Instagram long-lived token. Standard Access is enough when
+                    the app serves only your account, so no App Review and no
+                    Business Verification.
+                  </td>
+                  <td data-label="Cost">Free.</td>
+                  <td data-label="Limits">
+                    100 API-published posts per rolling 24 hours. Images must be
+                    JPEG on a public URL. No scheduling parameter.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Platform"><strong>Threads</strong></td>
+                  <td data-label="Official API">Yes.</td>
+                  <td data-label="Requires">
+                    A Threads app with threads_basic and
+                    threads_content_publish. Without advanced access it only
+                    posts as a Threads tester on your own app, which is exactly
+                    your case.
+                  </td>
+                  <td data-label="Cost">Free.</td>
+                  <td data-label="Limits">
+                    250 API-published posts per rolling 24 hours. Not on your
+                    list today, listed because it is the cheapest yes on the
+                    page.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Platform"><strong>Telegram</strong></td>
+                  <td data-label="Official API">Yes, the Bot API.</td>
+                  <td data-label="Requires">
+                    A bot from @BotFather, added to the channel or group with
+                    permission to post.
+                  </td>
+                  <td data-label="Cost">Free.</td>
+                  <td data-label="Limits">
+                    None that matter here. Messages are plain text with
+                    markdown, so a caption renders differently from Instagram's.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Platform">
+                    <strong>LinkedIn, your profile</strong>
+                  </td>
+                  <td data-label="Official API">
+                    Yes. Share on LinkedIn product, w_member_social.
+                  </td>
+                  <td data-label="Requires">
+                    A LinkedIn app with the Share on LinkedIn product added from
+                    the developer portal, and OAuth for your own member account.
+                  </td>
+                  <td data-label="Cost">Free.</td>
+                  <td data-label="Limits">
+                    Posts as you, the person, never as a company. Text, link and
+                    image shares.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Platform">
+                    <strong>LinkedIn, a company page</strong>
+                  </td>
+                  <td data-label="Official API">
+                    Only through the Community Management API.
+                  </td>
+                  <td data-label="Requires">
+                    An approved application for that API, and an admin role on
+                    the page.
+                  </td>
+                  <td data-label="Cost">Free, if approved.</td>
+                  <td data-label="Limits">
+                    Approval is the gate, not the price. Out of scope unless you
+                    admin the Python Indonesia page.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Platform"><strong>X</strong></td>
+                  <td data-label="Official API">
+                    Yes, but there is no free tier any more.
+                  </td>
+                  <td data-label="Requires">
+                    A developer account with a payment card on file, billed
+                    pay-per-use.
+                  </td>
+                  <td data-label="Cost">
+                    $0.015 per post, $0.20 per post that contains a link, since
+                    20 Apr 2026. Pay-per-use launched 6 Feb 2026.
+                  </td>
+                  <td data-label="Limits">
+                    This is a per-call charge, which is the thing you said you
+                    do not accept. A post with a link costs more than ten posts
+                    without one.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Platform"><strong>TikTok</strong></td>
+                  <td data-label="Official API">
+                    Yes, Content Posting API. Real posting needs an audit.
+                  </td>
+                  <td data-label="Requires">
+                    A TikTok developer app with the Content Posting API product,
+                    approval for the video.publish scope, and a passed audit.
+                  </td>
+                  <td data-label="Cost">Free.</td>
+                  <td data-label="Limits">
+                    Until the audit passes, every post from your app is
+                    restricted to private viewing. A link-based upload also
+                    needs a verified domain; a file upload does not.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Platform"><strong>YouTube</strong></td>
+                  <td data-label="Official API">Yes, videos.insert.</td>
+                  <td data-label="Requires">
+                    A Google Cloud project with the YouTube Data API enabled and
+                    OAuth for the channel.
+                  </td>
+                  <td data-label="Cost">Free.</td>
+                  <td data-label="Limits">
+                    Uploads have their own quota bucket: 100 uploads per day by
+                    default, 1 unit each, separate from the 10,000 units a day
+                    everything else shares. Resets at midnight Pacific.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Platform"><strong>WhatsApp</strong></td>
+                  <td data-label="Official API">
+                    No. Not for Channels, not for groups.
+                  </td>
+                  <td data-label="Requires">
+                    Nothing available. The Cloud API sends to individual numbers
+                    with approved templates.
+                  </td>
+                  <td data-label="Cost">n/a</td>
+                  <td data-label="Limits">
+                    Only unofficial providers claim channel posting, by driving
+                    WhatsApp Web. That risks the number, so the broadcast stays
+                    manual.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <h3>Instagram, in detail</h3>
         <p>
@@ -729,54 +815,57 @@
           budget.
         </p>
         <div class="table-wrap">
-          <div class="table-scroll" tabindex="0"><table>
-            <thead>
-              <tr>
-                <th>Where</th>
-                <th>What it costs</th>
-                <th>What you take on</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Where">
-                  <strong>The Biznet NEO server</strong> you already run the
-                  naung backend on
-                </td>
-                <td data-label="Cost">Nothing new.</td>
-                <td data-label="Take on">
-                  A process that must stay up, a restart policy, and logs you
-                  will actually read. If that box already has uptime you trust,
-                  this is the cheapest correct answer.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Where">
-                  <strong>GitHub Actions</strong> on a public repo
-                </td>
-                <td data-label="Cost">
-                  Free: standard runners on public repositories are free.
-                </td>
-                <td data-label="Take on">
-                  Cron is best effort and can start late, so a 19:30 post can go
-                  out at 19:41. Scheduled workflows also get disabled in quiet
-                  repositories. Fine for a reminder, weaker for a deadline.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Where">
-                  <strong>A small free VM</strong> from a cloud free tier
-                </td>
-                <td data-label="Cost">
-                  Free, with a card on file at some hosts.
-                </td>
-                <td data-label="Take on">
-                  Another machine to patch, plus the free tiers that reclaim
-                  idle instances. I would not add a third box for this.
-                </td>
-              </tr>
-            </tbody>
-          </table></div>
+          <div class="table-scroll" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>Where</th>
+                  <th>What it costs</th>
+                  <th>What you take on</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Where">
+                    <strong>The Biznet NEO server</strong> you already run the
+                    naung backend on
+                  </td>
+                  <td data-label="Cost">Nothing new.</td>
+                  <td data-label="Take on">
+                    A process that must stay up, a restart policy, and logs you
+                    will actually read. If that box already has uptime you
+                    trust, this is the cheapest correct answer.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Where">
+                    <strong>GitHub Actions</strong> on a public repo
+                  </td>
+                  <td data-label="Cost">
+                    Free: standard runners on public repositories are free.
+                  </td>
+                  <td data-label="Take on">
+                    Cron is best effort and can start late, so a 19:30 post can
+                    go out at 19:41. Scheduled workflows also get disabled in
+                    quiet repositories. Fine for a reminder, weaker for a
+                    deadline.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Where">
+                    <strong>A small free VM</strong> from a cloud free tier
+                  </td>
+                  <td data-label="Cost">
+                    Free, with a card on file at some hosts.
+                  </td>
+                  <td data-label="Take on">
+                    Another machine to patch, plus the free tiers that reclaim
+                    idle instances. I would not add a third box for this.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <p>
           The other cost is setup time, and it is not shared: each platform

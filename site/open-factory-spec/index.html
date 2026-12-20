@@ -7,39 +7,83 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       td.n {
-        font: 600 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: #55605a; white-space: nowrap;
+        font:
+          600 14px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        color: #55605a;
+        white-space: nowrap;
       }
       pre {
-        overflow-x: auto; background: #fffdf8; border: 1px solid #d9dfda; border-radius: 10px; padding: 16px 18px; font-size: 13px; line-height: 1.5;
+        overflow-x: auto;
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        padding: 16px 18px;
+        font-size: 13px;
+        line-height: 1.5;
       }
       pre code {
         font-size: inherit;
       }
       figure svg {
-        max-width: 100%; height: auto; border: 1px solid #d9dfda; border-radius: 10px; background: #fffdf8;
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
       }
       .ts {
-        font: 600 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: #55605a; margin-right: 0.55rem; text-decoration: none; font-variant-numeric: tabular-nums;
+        font:
+          600 13px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        color: #55605a;
+        margin-right: 0.55rem;
+        text-decoration: none;
+        font-variant-numeric: tabular-nums;
       }
-      .ts:hover, .ts:focus-visible {
-        color: #156c60; text-decoration: underline;
+      .ts:hover,
+      .ts:focus-visible {
+        color: #156c60;
+        text-decoration: underline;
       }
       blockquote {
-        margin: 22px 0; padding: 4px 0 4px 20px; border-left: 3px solid #b9cdc3; color: #33443f; max-width: 900px;
+        margin: 22px 0;
+        padding: 4px 0 4px 20px;
+        border-left: 3px solid #b9cdc3;
+        color: #33443f;
+        max-width: 900px;
       }
       @media (max-width: 650px) {
-      table, tbody, tr, td {
-        display: block; width: 100% !important;
-      }
-      tr {
-        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; margin: 0 0 18px; padding: 8px 16px;
-      }
-      td:before {
-        content: attr(data-label); display: block; color: #597269; font: 600 11px/1.5 system-ui; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
-      }
-      td:first-child {
-        font-size: 17px;
-      }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 17px;
+        }
       }
     </style>
   </head>
@@ -87,87 +131,91 @@
         sandboxes, credentials by name, evaluators and benchmarks, all as YAML
         and Markdown files that live in version control.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Path</th>
-            <th>What it declares</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Path"><code>factory.yaml</code></td>
-            <td data-label="What it declares">
-              Repositories, code forges, default model or harness, secrets by
-              name, MCP servers, network policy, and an optional blueprint
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path">
-              <code>workers/&lt;name&gt;/worker.md</code>
-            </td>
-            <td data-label="What it declares">
-              An agent: frontmatter for model, harness, runner and permissions,
-              Markdown body as its instructions. Exactly one is the foreman
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path"><code>stages/&lt;name&gt;.md</code></td>
-            <td data-label="What it declares">
-              Stage prompts a blueprint can reference instead of inlining
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path">
-              <code>automations/&lt;name&gt;/automation.md</code>
-            </td>
-            <td data-label="What it declares">
-              Triggers (forge events, cron, webhooks) plus the prompt a firing
-              dispatches
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path"><code>runners/&lt;name&gt;.yaml</code></td>
-            <td data-label="What it declares">
-              Sandbox OS, architecture, container image or OS version, compute
-              shape, setup commands
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path"><code>webhooks/&lt;name&gt;.yaml</code></td>
-            <td data-label="What it declares">
-              An inbound source, authenticated by token, URL token or signature
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path">
-              <code>scorers/&lt;slug&gt;/scorer.md</code>
-            </td>
-            <td data-label="What it declares">
-              An LLM-as-a-judge rubric with labels, a passing score and a
-              sampling rate
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path">
-              <code>benchmarks/&lt;suite-slug&gt;/</code>
-            </td>
-            <td data-label="What it declares">
-              A comparison matrix over models or harnesses, with tasks pinned to
-              exact commit SHAs
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Path">
-              <code>skills/</code>, <code>workers/&lt;name&gt;/skills/</code>
-            </td>
-            <td data-label="What it declares">
-              Shared or worker-scoped <code>SKILL.md</code> procedures, using
-              the open Agent Skills format
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Path</th>
+              <th>What it declares</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Path"><code>factory.yaml</code></td>
+              <td data-label="What it declares">
+                Repositories, code forges, default model or harness, secrets by
+                name, MCP servers, network policy, and an optional blueprint
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">
+                <code>workers/&lt;name&gt;/worker.md</code>
+              </td>
+              <td data-label="What it declares">
+                An agent: frontmatter for model, harness, runner and
+                permissions, Markdown body as its instructions. Exactly one is
+                the foreman
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path"><code>stages/&lt;name&gt;.md</code></td>
+              <td data-label="What it declares">
+                Stage prompts a blueprint can reference instead of inlining
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">
+                <code>automations/&lt;name&gt;/automation.md</code>
+              </td>
+              <td data-label="What it declares">
+                Triggers (forge events, cron, webhooks) plus the prompt a firing
+                dispatches
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path"><code>runners/&lt;name&gt;.yaml</code></td>
+              <td data-label="What it declares">
+                Sandbox OS, architecture, container image or OS version, compute
+                shape, setup commands
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path"><code>webhooks/&lt;name&gt;.yaml</code></td>
+              <td data-label="What it declares">
+                An inbound source, authenticated by token, URL token or
+                signature
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">
+                <code>scorers/&lt;slug&gt;/scorer.md</code>
+              </td>
+              <td data-label="What it declares">
+                An LLM-as-a-judge rubric with labels, a passing score and a
+                sampling rate
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">
+                <code>benchmarks/&lt;suite-slug&gt;/</code>
+              </td>
+              <td data-label="What it declares">
+                A comparison matrix over models or harnesses, with tasks pinned
+                to exact commit SHAs
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Path">
+                <code>skills/</code>, <code>workers/&lt;name&gt;/skills/</code>
+              </td>
+              <td data-label="What it declares">
+                Shared or worker-scoped <code>SKILL.md</code> procedures, using
+                the open Agent Skills format
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         The README states three goals: version the factory, reproduce it, and
         improve it by measuring. The second is the load-bearing one. Warp's
@@ -264,43 +312,45 @@
           #
         </button>
       </h2>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Check</th>
-            <th>Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Check">
-              The nine schemas parse and compile as JSON Schema 2020-12
-            </td>
-            <td data-label="Result">9 of 9 pass</td>
-          </tr>
-          <tr>
-            <td data-label="Check">
-              The spec's own examples in <code>docs/</code> validate against the
-              schema they name (factory, worker, runner, webhook, scorer)
-            </td>
-            <td data-label="Result">5 of 5 pass</td>
-          </tr>
-          <tr>
-            <td data-label="Check">
-              The blueprint snippet in the README, placed inside a minimal valid
-              factory
-            </td>
-            <td data-label="Result">pass</td>
-          </tr>
-          <tr>
-            <td data-label="Check">
-              Warp's 22 published examples against
-              <code>factory.schema.json</code>
-            </td>
-            <td data-label="Result">0 of 22 pass</td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Check">
+                The nine schemas parse and compile as JSON Schema 2020-12
+              </td>
+              <td data-label="Result">9 of 9 pass</td>
+            </tr>
+            <tr>
+              <td data-label="Check">
+                The spec's own examples in <code>docs/</code> validate against
+                the schema they name (factory, worker, runner, webhook, scorer)
+              </td>
+              <td data-label="Result">5 of 5 pass</td>
+            </tr>
+            <tr>
+              <td data-label="Check">
+                The blueprint snippet in the README, placed inside a minimal
+                valid factory
+              </td>
+              <td data-label="Result">pass</td>
+            </tr>
+            <tr>
+              <td data-label="Check">
+                Warp's 22 published examples against
+                <code>factory.schema.json</code>
+              </td>
+              <td data-label="Result">0 of 22 pass</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         Method: Python 3 with <code>pyyaml</code> and
         <code>jsonschema</code> 4.26, the nine schemas loaded into a registry
@@ -394,76 +444,78 @@
           #
         </button>
       </h2>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Claim</th>
-            <th>Where it comes from</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Claim">Open, MIT licensed</td>
-            <td data-label="Where it comes from">Repository</td>
-            <td data-label="Status">
-              Demonstrated: licence file, schemas and docs are all public
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              "Independent of the infrastructure that runs it"
-            </td>
-            <td data-label="Where it comes from">README</td>
-            <td data-label="Status">
-              Claimed: the only runtime is Warp's, and it runs a different
-              schema version
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              Others are free to adopt it, extend it and build implementations
-            </td>
-            <td data-label="Where it comes from">Launch post</td>
-            <td data-label="Status">
-              Permitted, not yet done: no third-party implementation found
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">Governance controls</td>
-            <td data-label="Where it comes from">Launch post and README</td>
-            <td data-label="Status">
-              Partial: secrets by name, network policy and human gates are in
-              v0.1; roles, capabilities, credentials and lanes are an open
-              proposal (#3)
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              Developed from factories "merging tens of thousands of PRs"
-            </td>
-            <td data-label="Where it comes from">Launch post</td>
-            <td data-label="Status">
-              Vendor claim, not independently checkable
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">63% lower cost on some task types</td>
-            <td data-label="Where it comes from">Warp's benchmark post</td>
-            <td data-label="Status">
-              Warp's own WarpBench result, published by Warp
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">Scorers and benchmarks measure quality</td>
-            <td data-label="Where it comes from">README</td>
-            <td data-label="Status">
-              Described in schema and docs; no scores, runs or results are
-              published in the spec repository
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Claim</th>
+              <th>Where it comes from</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Claim">Open, MIT licensed</td>
+              <td data-label="Where it comes from">Repository</td>
+              <td data-label="Status">
+                Demonstrated: licence file, schemas and docs are all public
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                "Independent of the infrastructure that runs it"
+              </td>
+              <td data-label="Where it comes from">README</td>
+              <td data-label="Status">
+                Claimed: the only runtime is Warp's, and it runs a different
+                schema version
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                Others are free to adopt it, extend it and build implementations
+              </td>
+              <td data-label="Where it comes from">Launch post</td>
+              <td data-label="Status">
+                Permitted, not yet done: no third-party implementation found
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">Governance controls</td>
+              <td data-label="Where it comes from">Launch post and README</td>
+              <td data-label="Status">
+                Partial: secrets by name, network policy and human gates are in
+                v0.1; roles, capabilities, credentials and lanes are an open
+                proposal (#3)
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                Developed from factories "merging tens of thousands of PRs"
+              </td>
+              <td data-label="Where it comes from">Launch post</td>
+              <td data-label="Status">
+                Vendor claim, not independently checkable
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">63% lower cost on some task types</td>
+              <td data-label="Where it comes from">Warp's benchmark post</td>
+              <td data-label="Status">
+                Warp's own WarpBench result, published by Warp
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">Scorers and benchmarks measure quality</td>
+              <td data-label="Where it comes from">README</td>
+              <td data-label="Status">
+                Described in schema and docs; no scores, runs or results are
+                published in the spec repository
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="what-the-issues-say-is-missing">
         What the open issues say is missing<button
@@ -527,7 +579,9 @@
         No install, no account. Clone the repository, install two Python
         packages, and build the registry the schemas need:
       </p>
-      <pre tabindex="0"><code>git clone https://github.com/warpdotdev/open-factory-spec
+      <pre
+        tabindex="0"
+      ><code>git clone https://github.com/warpdotdev/open-factory-spec
 pip install pyyaml jsonschema</code></pre>
       <pre tabindex="0"><code>import glob, json, os, yaml
 from jsonschema import Draft202012Validator

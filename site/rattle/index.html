@@ -7,72 +7,124 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
-        font-family: system-ui, sans-serif; color: #202c30; background: #f6f5ef; line-height: 1.55;
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
       }
       body {
-        max-width: 760px; margin: auto; padding: 20px;
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
       }
-      button, textarea, input {
+      button,
+      textarea,
+      input {
         font: inherit;
       }
       button {
-        padding: 9px 13px; border: 1px solid #176b60; border-radius: 7px; background: #176b60; color: white; cursor: pointer; min-height: 44px;
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
       }
       .permalink {
-        margin-left: 0.55em; padding: 2px 9px; background: transparent; color: #176b60; min-height: 32px; vertical-align: baseline;
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
       }
       .card {
-        background: white; border: 1px solid #d8d4cb; border-radius: 10px; padding: 16px 18px; margin: 16px 0;
+        background: white;
+        border: 1px solid #d8d4cb;
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 16px 0;
       }
       .card.info {
         background: #fbfaf5;
       }
       .options {
-        border: 0; padding: 0; margin: 10px 0 0;
+        border: 0;
+        padding: 0;
+        margin: 10px 0 0;
       }
       .options legend {
-        font-weight: 650; padding: 0; margin-bottom: 6px;
+        font-weight: 650;
+        padding: 0;
+        margin-bottom: 6px;
       }
       .choice {
-        display: flex; gap: 10px; align-items: flex-start; padding: 8px 0;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 8px 0;
       }
       .choice input {
         margin-top: 5px;
       }
       .option-desc {
-        display: block; color: #4a4640; font-size: 0.94rem;
+        display: block;
+        color: #4a4640;
+        font-size: 0.94rem;
       }
       textarea {
-        width: 100%; box-sizing: border-box; min-height: 62px; border: 1px solid #cfcabf; border-radius: 7px; padding: 9px; background: #fbfaf5;
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 62px;
+        border: 1px solid #cfcabf;
+        border-radius: 7px;
+        padding: 9px;
+        background: #fbfaf5;
       }
       .note-label {
-        display: block; font-size: 0.9rem; color: #5a5347; margin: 10px 0 4px;
+        display: block;
+        font-size: 0.9rem;
+        color: #5a5347;
+        margin: 10px 0 4px;
       }
       .sources {
-        margin-top: 10px; font-size: 0.92rem;
+        margin-top: 10px;
+        font-size: 0.92rem;
       }
       .sources a {
         margin-right: 12px;
       }
       .review-actions {
-        display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
       }
       #review-text {
-        min-height: 120px; margin-top: 8px;
+        min-height: 120px;
+        margin-top: 8px;
       }
       #copy-status {
-        color: #5a5347; font-size: 0.9rem;
+        color: #5a5347;
+        font-size: 0.9rem;
       }
       summary {
-        cursor: pointer; padding: 8px 0; font-weight: 650;
+        cursor: pointer;
+        padding: 8px 0;
+        font-weight: 650;
       }
-      button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
-        outline: 3px solid #9a541a; outline-offset: 3px;
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
       }
       @media (max-width: 400px) {
-      .card {
-        padding: 13px;
-      }
+        .card {
+          padding: 13px;
+        }
       }
     </style>
   </head>
@@ -219,68 +271,71 @@
           This is the list the repository publishes, and it is the part to read
           twice:
         </p>
-        <div class="table-scroll" tabindex="0"><table>
-          <thead>
-            <tr>
-              <th scope="col">Trusted</th>
-              <th scope="col">Why it matters</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                AnTT's kernel, elaborator and cache, and the interface to them
-              </td>
-              <td>
-                The kernel and elaborator are new, and no person has read the
-                kernel line by line. Every proof passes through this.
-              </td>
-            </tr>
-            <tr>
-              <td>The front end, which lowers source to MIR</td>
-              <td>
-                Proofs are about MIR, so a bug there means the wrong program was
-                verified.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                The definitions: MIR semantics, the program logic, the theorems'
-                statements, the standard library's contracts
-              </td>
-              <td>
-                The standard library's contracts are what rule out heap
-                overflow, use after free and double free.
-              </td>
-            </tr>
-            <tr>
-              <td>The model of x86 and Linux</td>
-              <td>
-                Tested, often on an emulated processor, and not proven to match
-                real systems.
-              </td>
-            </tr>
-            <tr>
-              <td>The driver that invokes AnTT and writes the executable</td>
-              <td>It acts on the answer.</td>
-            </tr>
-            <tr>
-              <td>The <code>rattle</code> executable itself</td>
-              <td>
-                The backend's source is verified; the binary you run is not,
-                because it links AnTT and musl. A separate recheck with AnTT
-                alone exists for programs without async, assembly or foreign
-                code.
-              </td>
-            </tr>
-            <tr>
-              <td>The build: Bazel, its rules, caches and SHA-256</td>
-              <td>
-                If you take prechecked proofs, you trust whatever produced them.
-              </td>
-            </tr>
-          </tbody>
-        </table></div>
+        <div class="table-scroll" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Trusted</th>
+                <th scope="col">Why it matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  AnTT's kernel, elaborator and cache, and the interface to them
+                </td>
+                <td>
+                  The kernel and elaborator are new, and no person has read the
+                  kernel line by line. Every proof passes through this.
+                </td>
+              </tr>
+              <tr>
+                <td>The front end, which lowers source to MIR</td>
+                <td>
+                  Proofs are about MIR, so a bug there means the wrong program
+                  was verified.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  The definitions: MIR semantics, the program logic, the
+                  theorems' statements, the standard library's contracts
+                </td>
+                <td>
+                  The standard library's contracts are what rule out heap
+                  overflow, use after free and double free.
+                </td>
+              </tr>
+              <tr>
+                <td>The model of x86 and Linux</td>
+                <td>
+                  Tested, often on an emulated processor, and not proven to
+                  match real systems.
+                </td>
+              </tr>
+              <tr>
+                <td>The driver that invokes AnTT and writes the executable</td>
+                <td>It acts on the answer.</td>
+              </tr>
+              <tr>
+                <td>The <code>rattle</code> executable itself</td>
+                <td>
+                  The backend's source is verified; the binary you run is not,
+                  because it links AnTT and musl. A separate recheck with AnTT
+                  alone exists for programs without async, assembly or foreign
+                  code.
+                </td>
+              </tr>
+              <tr>
+                <td>The build: Bazel, its rules, caches and SHA-256</td>
+                <td>
+                  If you take prechecked proofs, you trust whatever produced
+                  them.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p>
           The borrow checker and the proof generator are deliberately not
           trusted, because AnTT checks their output. Bootstrapping has the same

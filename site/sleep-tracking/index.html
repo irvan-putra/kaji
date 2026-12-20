@@ -7,18 +7,32 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       @media (max-width: 650px) {
-      table, tbody, tr, td {
-        display: block; width: 100% !important;
-      }
-      tr {
-        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; margin: 0 0 18px; padding: 8px 16px;
-      }
-      td:before {
-        content: attr(data-label); display: block; color: #597269; font: 600 11px/1.5 system-ui; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
-      }
-      td:first-child {
-        font-size: 21px;
-      }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
       }
     </style>
   </head>
@@ -205,87 +219,89 @@
           #
         </button>
       </h2>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Route</th>
-            <th>What it gives</th>
-            <th>Cost for Kokok</th>
-            <th>Evidence strength</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Route">Play services Sleep API (Kokok 0.2.0)</td>
-            <td data-label="What it gives">
-              Bedtime and wake estimate, confidence every few minutes
-            </td>
-            <td data-label="Cost for Kokok">
-              Low battery, one permission, depends on Google Play services
-            </td>
-            <td data-label="Evidence strength">
-              Google's documentation only. No independent accuracy study found
-              for it.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Route">Own accelerometer and light logging</td>
-            <td data-label="What it gives">
-              Raw movement, finer than the API, could feed a stage guess
-            </td>
-            <td data-label="Cost for Kokok">
-              A foreground service running all night, battery and Samsung
-              background limits, code to maintain and trust
-            </td>
-            <td data-label="Evidence strength">
-              Movement-to-stage mappings exist in the literature but are noisy
-              (see the vendor study below).
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Route">
-              Microphone or sonar apps (for example Sleep as Android)
-            </td>
-            <td data-label="What it gives">
-              Breathing and snoring style signals, stage guesses
-            </td>
-            <td data-label="Cost for Kokok">
-              Records audio in the bedroom. Kokok's rule is no microphone.
-            </td>
-            <td data-label="Evidence strength">
-              Phone-app polysomnography study: no app scored REM; the one app
-              with epoch-level data did best on total sleep time and light
-              sleep, but underestimated wake and overestimated deep sleep. 21
-              adults, 2 nights, iPhones.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Route">Health Connect sleep sessions</td>
-            <td data-label="What it gives">
-              A shared store of sleep sessions with optional stages
-            </td>
-            <td data-label="Cost for Kokok">
-              Needs another app to write the sessions, then
-              <code>READ_SLEEP</code> permission to read them. Adds an app and a
-              permission, no new sensing.
-            </td>
-            <td data-label="Evidence strength">
-              Only as good as the writing app (<a
-                href="https://developer.android.com/health-and-fitness/health-connect/features/sleep-sessions"
-                >Android docs</a
-              >).
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Route">Typing in a bedtime</td>
-            <td data-label="What it gives">
-              Honest, exact for what he intends
-            </td>
-            <td data-label="Cost for Kokok">A button press</td>
-            <td data-label="Evidence strength">Not a measurement.</td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>What it gives</th>
+              <th>Cost for Kokok</th>
+              <th>Evidence strength</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Route">Play services Sleep API (Kokok 0.2.0)</td>
+              <td data-label="What it gives">
+                Bedtime and wake estimate, confidence every few minutes
+              </td>
+              <td data-label="Cost for Kokok">
+                Low battery, one permission, depends on Google Play services
+              </td>
+              <td data-label="Evidence strength">
+                Google's documentation only. No independent accuracy study found
+                for it.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Route">Own accelerometer and light logging</td>
+              <td data-label="What it gives">
+                Raw movement, finer than the API, could feed a stage guess
+              </td>
+              <td data-label="Cost for Kokok">
+                A foreground service running all night, battery and Samsung
+                background limits, code to maintain and trust
+              </td>
+              <td data-label="Evidence strength">
+                Movement-to-stage mappings exist in the literature but are noisy
+                (see the vendor study below).
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Route">
+                Microphone or sonar apps (for example Sleep as Android)
+              </td>
+              <td data-label="What it gives">
+                Breathing and snoring style signals, stage guesses
+              </td>
+              <td data-label="Cost for Kokok">
+                Records audio in the bedroom. Kokok's rule is no microphone.
+              </td>
+              <td data-label="Evidence strength">
+                Phone-app polysomnography study: no app scored REM; the one app
+                with epoch-level data did best on total sleep time and light
+                sleep, but underestimated wake and overestimated deep sleep. 21
+                adults, 2 nights, iPhones.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Route">Health Connect sleep sessions</td>
+              <td data-label="What it gives">
+                A shared store of sleep sessions with optional stages
+              </td>
+              <td data-label="Cost for Kokok">
+                Needs another app to write the sessions, then
+                <code>READ_SLEEP</code> permission to read them. Adds an app and
+                a permission, no new sensing.
+              </td>
+              <td data-label="Evidence strength">
+                Only as good as the writing app (<a
+                  href="https://developer.android.com/health-and-fitness/health-connect/features/sleep-sessions"
+                  >Android docs</a
+                >).
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Route">Typing in a bedtime</td>
+              <td data-label="What it gives">
+                Honest, exact for what he intends
+              </td>
+              <td data-label="Cost for Kokok">A button press</td>
+              <td data-label="Evidence strength">Not a measurement.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <h2 id="phone-accuracy">
         How accurate are phones at this? (evidence)<button
           class="permalink"
@@ -355,103 +371,111 @@
         a smart alarm is to wake you in lighter sleep so it is milder. The
         claims are split below by how well they hold.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Claim</th>
-            <th>What we found</th>
-            <th>Strength</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Claim">Sleep inertia is real and lasts a while</td>
-            <td data-label="What we found">
-              Impairment is worst right after waking and generally returns to
-              baseline within 15 to 60 minutes (<a
-                href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5136610/"
-                >Hilditch, Dorrian and Banks 2016, review</a
-              >). The 2019 review puts the strongest effects within about 30
-              minutes (<a
-                href="https://www.tandfonline.com/doi/full/10.2147/NSS.S188911"
-                >Hilditch and McHill 2019</a
-              >).
-            </td>
-            <td data-label="Strength">Strong (two reviews)</td>
-          </tr>
-          <tr>
-            <td data-label="Claim">Waking from deep sleep makes it worse</td>
-            <td data-label="What we found">
-              Long-cited evidence says yes (a study of 2-hour naps during 54
-              hours of sleep deprivation, the most cited). The 2019 review says
-              the link "may not be as robust as initially thought" and that many
-              studies found no association between stage at waking and later
-              performance.
-            </td>
-            <td data-label="Strength">Mixed</td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              Sleep loss and waking at the body's night matter
-            </td>
-            <td data-label="What we found">
-              Both worsen sleep inertia (both reviews above). Short naps of 30
-              minutes or less avoid most of it.
-            </td>
-            <td data-label="Strength">Strong</td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              A stage-timed phone alarm reduces grogginess
-            </td>
-            <td data-label="What we found">
-              We found no controlled trial of a phone or wrist alarm that times
-              itself to sleep stages. Two vendor-run blog posts say the same (<a
-                href="https://www.risescience.com/blog/smart-alarm"
-                >RISE</a
-              >,
-              <a href="https://www.cortisolscore.com/blog/do-smart-alarms-work"
-                >Ease</a
-              >); they are secondary and sell related products.
-            </td>
-            <td data-label="Strength">
-              Unproven (absence of a found trial, not proof it fails)
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              A room-based "smart" alarm (light, sound, temperature) helps
-            </td>
-            <td data-label="What we found">
-              Lab study, 2024, four nights: little overall effect on sleep
-              inertia, with differences by chronotype and by how long the light
-              ran. Authors have company affiliations (<a
-                href="https://www.mdpi.com/2624-5175/6/1/13"
-                >Campanella et al. 2024</a
-              >). Not a phone, and no stage detection from a phone.
-            </td>
-            <td data-label="Strength">
-              Weak (small, one study, industry-linked)
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Claim">Light, sound or caffeine after waking</td>
-            <td data-label="What we found">
-              The 2016 review found no convincing evidence base for any reactive
-              countermeasure, with promise for subjective alertness from light
-              and temperature. Caffeine works best taken before sleep.
-            </td>
-            <td data-label="Strength">Weak to mixed</td>
-          </tr>
-          <tr>
-            <td data-label="Claim">
-              Waking up with a window instead of one minute
-            </td>
-            <td data-label="What we found">Rests on the stage claims above.</td>
-            <td data-label="Strength">Unproven</td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Claim</th>
+              <th>What we found</th>
+              <th>Strength</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Claim">
+                Sleep inertia is real and lasts a while
+              </td>
+              <td data-label="What we found">
+                Impairment is worst right after waking and generally returns to
+                baseline within 15 to 60 minutes (<a
+                  href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5136610/"
+                  >Hilditch, Dorrian and Banks 2016, review</a
+                >). The 2019 review puts the strongest effects within about 30
+                minutes (<a
+                  href="https://www.tandfonline.com/doi/full/10.2147/NSS.S188911"
+                  >Hilditch and McHill 2019</a
+                >).
+              </td>
+              <td data-label="Strength">Strong (two reviews)</td>
+            </tr>
+            <tr>
+              <td data-label="Claim">Waking from deep sleep makes it worse</td>
+              <td data-label="What we found">
+                Long-cited evidence says yes (a study of 2-hour naps during 54
+                hours of sleep deprivation, the most cited). The 2019 review
+                says the link "may not be as robust as initially thought" and
+                that many studies found no association between stage at waking
+                and later performance.
+              </td>
+              <td data-label="Strength">Mixed</td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                Sleep loss and waking at the body's night matter
+              </td>
+              <td data-label="What we found">
+                Both worsen sleep inertia (both reviews above). Short naps of 30
+                minutes or less avoid most of it.
+              </td>
+              <td data-label="Strength">Strong</td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                A stage-timed phone alarm reduces grogginess
+              </td>
+              <td data-label="What we found">
+                We found no controlled trial of a phone or wrist alarm that
+                times itself to sleep stages. Two vendor-run blog posts say the
+                same (<a href="https://www.risescience.com/blog/smart-alarm"
+                  >RISE</a
+                >,
+                <a
+                  href="https://www.cortisolscore.com/blog/do-smart-alarms-work"
+                  >Ease</a
+                >); they are secondary and sell related products.
+              </td>
+              <td data-label="Strength">
+                Unproven (absence of a found trial, not proof it fails)
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                A room-based "smart" alarm (light, sound, temperature) helps
+              </td>
+              <td data-label="What we found">
+                Lab study, 2024, four nights: little overall effect on sleep
+                inertia, with differences by chronotype and by how long the
+                light ran. Authors have company affiliations (<a
+                  href="https://www.mdpi.com/2624-5175/6/1/13"
+                  >Campanella et al. 2024</a
+                >). Not a phone, and no stage detection from a phone.
+              </td>
+              <td data-label="Strength">
+                Weak (small, one study, industry-linked)
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Claim">Light, sound or caffeine after waking</td>
+              <td data-label="What we found">
+                The 2016 review found no convincing evidence base for any
+                reactive countermeasure, with promise for subjective alertness
+                from light and temperature. Caffeine works best taken before
+                sleep.
+              </td>
+              <td data-label="Strength">Weak to mixed</td>
+            </tr>
+            <tr>
+              <td data-label="Claim">
+                Waking up with a window instead of one minute
+              </td>
+              <td data-label="What we found">
+                Rests on the stage claims above.
+              </td>
+              <td data-label="Strength">Unproven</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <h2 id="kokok-design">
         What this means for Kokok (our reasoning)<button
           class="permalink"

@@ -7,9 +7,10 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       @media (max-width: 620px) {
-      table {
-        display: block; overflow-x: auto;
-      }
+        table {
+          display: block;
+          overflow-x: auto;
+        }
       }
     </style>
   </head>
@@ -92,69 +93,72 @@
           #
         </button>
       </h2>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Check</th>
-            <th>What I did</th>
-            <th>Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Install and quick start</td>
-            <td>
-              <code>pip install saturncube</code> with the CPU PyTorch wheel,
-              then the README example: a small MLP on 500 rows of synthetic
-              data.
-            </td>
-            <td>
-              Loss 0.09338706731796265 and accuracy 0.9800000190734863, the same
-              numbers the README prints. Fitting took 2.8 s here.
-            </td>
-          </tr>
-          <tr>
-            <td>Switching architecture</td>
-            <td>The README's three-model loop on the same data.</td>
-            <td>
-              mlp 0.98, resnet 0.98, kan 0.97, again the README's numbers.
-            </td>
-          </tr>
-          <tr>
-            <td>Registry size</td>
-            <td>
-              <code>sc.available()</code> and <code>sc.available(tier=)</code>.
-            </td>
-            <td>
-              144 entries; 100 core, 31 research, 13 extensions. The catalog's
-              own counts match.
-            </td>
-          </tr>
-          <tr>
-            <td>Tests</td>
-            <td>
-              <code
-                >pytest tests/test_architecture.py tests/test_vector.py -m "not
-                slow"</code
-              >
-              in the checkout.
-            </td>
-            <td>127 passed in 34.7 s, two PyTorch warnings, no failures.</td>
-          </tr>
-          <tr>
-            <td>Sentinel</td>
-            <td>
-              <code>python -m saturncube_sentinel check --tier none</code>, so
-              the static and simulation stages but not the test suite.
-            </td>
-            <td>
-              Verdict PASSED: 120 files compiled, 285 imports checked, 0
-              failures, 0 warnings; 56 models simulated, 89 not, with the reason
-              for each group. About 100 s.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>What I did</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Install and quick start</td>
+              <td>
+                <code>pip install saturncube</code> with the CPU PyTorch wheel,
+                then the README example: a small MLP on 500 rows of synthetic
+                data.
+              </td>
+              <td>
+                Loss 0.09338706731796265 and accuracy 0.9800000190734863, the
+                same numbers the README prints. Fitting took 2.8 s here.
+              </td>
+            </tr>
+            <tr>
+              <td>Switching architecture</td>
+              <td>The README's three-model loop on the same data.</td>
+              <td>
+                mlp 0.98, resnet 0.98, kan 0.97, again the README's numbers.
+              </td>
+            </tr>
+            <tr>
+              <td>Registry size</td>
+              <td>
+                <code>sc.available()</code> and
+                <code>sc.available(tier=)</code>.
+              </td>
+              <td>
+                144 entries; 100 core, 31 research, 13 extensions. The catalog's
+                own counts match.
+              </td>
+            </tr>
+            <tr>
+              <td>Tests</td>
+              <td>
+                <code
+                  >pytest tests/test_architecture.py tests/test_vector.py -m
+                  "not slow"</code
+                >
+                in the checkout.
+              </td>
+              <td>127 passed in 34.7 s, two PyTorch warnings, no failures.</td>
+            </tr>
+            <tr>
+              <td>Sentinel</td>
+              <td>
+                <code>python -m saturncube_sentinel check --tier none</code>, so
+                the static and simulation stages but not the test suite.
+              </td>
+              <td>
+                Verdict PASSED: 120 files compiled, 285 imports checked, 0
+                failures, 0 warnings; 56 models simulated, 89 not, with the
+                reason for each group. About 100 s.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         The quick start's numbers are not decoration: they came out identical on
         a different machine, a different Python and a different PyTorch build,
@@ -276,84 +280,86 @@
           #
         </button>
       </h2>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>The claim</th>
-            <th>What I found</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>"97 models"</td>
-            <td>
-              The registry really has 97 model entries, and 144 in total. They
-              are small implementations, most of them tested on small synthetic
-              or bundled datasets, and 31 entries are marked research. The
-              project says this itself in
-              <a
-                href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/guide/limits.md"
-                >its limits page</a
-              >; the number counts entries, not evidence.
-            </td>
-          </tr>
-          <tr>
-            <td>"Verify models"</td>
-            <td>
-              Sentinel shows that a model runs and behaves sensibly: shapes,
-              finite probabilities that sum to one, determinism at a fixed seed,
-              batch invariance, save and load, and clear errors on empty or NaN
-              input. It does not show that a model learns well, and its
-              documentation says so in those words.
-            </td>
-          </tr>
-          <tr>
-            <td>Cross-platform</td>
-            <td>
-              Not as far as claimed anywhere: the
-              <a
-                href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/COMPATIBILITY.md"
-                >compatibility matrix</a
-              >
-              marks Windows, macOS and GPU as not run. The Windows import fix
-              was checked by emulating a platform without the POSIX features on
-              Linux.
-            </td>
-          </tr>
-          <tr>
-            <td>Benchmarks</td>
-            <td>
-              Six bundled scikit-learn datasets, five seeds, CPU, with accuracy,
-              fit time, parameters and memory per model. MNIST, Fashion-MNIST
-              and California housing are defined but were not run because they
-              need a download.
-            </td>
-          </tr>
-          <tr>
-            <td>"Alpha"</td>
-            <td>
-              True in the plain sense: version 0.8.8, five PyPI releases since
-              14 November 2026, and the API may change between 0.x releases.
-            </td>
-          </tr>
-          <tr>
-            <td>The project's own notes</td>
-            <td>
-              The tree carries <code>TODO.md</code> and
-              <code>LESSONS.md</code> written as handoff documents for AI
-              assistants, and they are unusually candid; one of the twelve
-              lessons is "Run it before you claim it".
-            </td>
-          </tr>
-          <tr>
-            <td>Not a recommendation</td>
-            <td>
-              This is a new project with one maintainer, and nothing here should
-              be read as a recommendation to use it.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>The claim</th>
+              <th>What I found</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"97 models"</td>
+              <td>
+                The registry really has 97 model entries, and 144 in total. They
+                are small implementations, most of them tested on small
+                synthetic or bundled datasets, and 31 entries are marked
+                research. The project says this itself in
+                <a
+                  href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/guide/limits.md"
+                  >its limits page</a
+                >; the number counts entries, not evidence.
+              </td>
+            </tr>
+            <tr>
+              <td>"Verify models"</td>
+              <td>
+                Sentinel shows that a model runs and behaves sensibly: shapes,
+                finite probabilities that sum to one, determinism at a fixed
+                seed, batch invariance, save and load, and clear errors on empty
+                or NaN input. It does not show that a model learns well, and its
+                documentation says so in those words.
+              </td>
+            </tr>
+            <tr>
+              <td>Cross-platform</td>
+              <td>
+                Not as far as claimed anywhere: the
+                <a
+                  href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/COMPATIBILITY.md"
+                  >compatibility matrix</a
+                >
+                marks Windows, macOS and GPU as not run. The Windows import fix
+                was checked by emulating a platform without the POSIX features
+                on Linux.
+              </td>
+            </tr>
+            <tr>
+              <td>Benchmarks</td>
+              <td>
+                Six bundled scikit-learn datasets, five seeds, CPU, with
+                accuracy, fit time, parameters and memory per model. MNIST,
+                Fashion-MNIST and California housing are defined but were not
+                run because they need a download.
+              </td>
+            </tr>
+            <tr>
+              <td>"Alpha"</td>
+              <td>
+                True in the plain sense: version 0.8.8, five PyPI releases since
+                14 November 2026, and the API may change between 0.x releases.
+              </td>
+            </tr>
+            <tr>
+              <td>The project's own notes</td>
+              <td>
+                The tree carries <code>TODO.md</code> and
+                <code>LESSONS.md</code> written as handoff documents for AI
+                assistants, and they are unusually candid; one of the twelve
+                lessons is "Run it before you claim it".
+              </td>
+            </tr>
+            <tr>
+              <td>Not a recommendation</td>
+              <td>
+                This is a new project with one maintainer, and nothing here
+                should be read as a recommendation to use it.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="unverified">
         6. What stays unverified<button

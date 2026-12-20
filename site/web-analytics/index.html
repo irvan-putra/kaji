@@ -7,98 +7,175 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
-        font-family: system-ui, sans-serif; color: #202c30; background: #f6f5ef; line-height: 1.55;
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
       }
       body {
-        max-width: 760px; margin: auto; padding: 20px;
+        max-width: 760px;
+        margin: auto;
+        padding: 20px;
       }
-      button, textarea, input {
+      button,
+      textarea,
+      input {
         font: inherit;
       }
       button {
-        padding: 9px 13px; border: 1px solid #176b60; border-radius: 7px; background: #176b60; color: white; cursor: pointer; min-height: 44px;
+        padding: 9px 13px;
+        border: 1px solid #176b60;
+        border-radius: 7px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
       }
       .permalink {
-        margin-left: 0.55em; padding: 2px 9px; background: transparent; color: #176b60; min-height: 32px; vertical-align: baseline;
+        margin-left: 0.55em;
+        padding: 2px 9px;
+        background: transparent;
+        color: #176b60;
+        min-height: 32px;
+        vertical-align: baseline;
       }
       .muted {
-        color: #4d6260; font-size: 0.92rem;
+        color: #4d6260;
+        font-size: 0.92rem;
       }
       .card {
-        border: 1px solid #cbd8d1; background: white; border-radius: 14px; padding: 16px; margin: 16px 0; overflow-wrap: anywhere;
+        border: 1px solid #cbd8d1;
+        background: white;
+        border-radius: 14px;
+        padding: 16px;
+        margin: 16px 0;
+        overflow-wrap: anywhere;
       }
       .pick {
-        border-left: 4px solid #176b60; background: #eef6f1; padding: 12px 15px;
+        border-left: 4px solid #176b60;
+        background: #eef6f1;
+        padding: 12px 15px;
       }
       .options {
-        border: 0; margin: 12px 0; padding: 0; min-inline-size: 0;
+        border: 0;
+        margin: 12px 0;
+        padding: 0;
+        min-inline-size: 0;
       }
       .choice {
-        display: flex; gap: 10px; align-items: flex-start; padding: 10px 5px; cursor: pointer;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 5px;
+        cursor: pointer;
       }
       .choice span {
         min-width: 0;
       }
       .choice input {
-        width: 22px; height: 22px; flex: none; margin: 2px 0; accent-color: #176b60;
+        width: 22px;
+        height: 22px;
+        flex: none;
+        margin: 2px 0;
+        accent-color: #176b60;
       }
       .option-desc {
-        display: block; font-size: 0.93rem; padding-top: 3px;
+        display: block;
+        font-size: 0.93rem;
+        padding-top: 3px;
       }
       .sources {
-        display: flex; gap: 4px 16px; flex-wrap: wrap;
+        display: flex;
+        gap: 4px 16px;
+        flex-wrap: wrap;
       }
       .sources a {
         padding: 7px 0;
       }
       .table-wrap {
-        overflow-x: auto; margin: 12px 0 18px;
+        overflow-x: auto;
+        margin: 12px 0 18px;
       }
       pre {
-        background: #202c30; color: #f6f5ef; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; line-height: 1.45;
+        background: #202c30;
+        color: #f6f5ef;
+        padding: 12px 14px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 0.84rem;
+        line-height: 1.45;
       }
       textarea {
-        box-sizing: border-box; width: 100%; min-height: 70px; padding: 9px; border-radius: 6px; border: 1px solid #9daea5; margin-top: 5px;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 70px;
+        padding: 9px;
+        border-radius: 6px;
+        border: 1px solid #9daea5;
+        margin-top: 5px;
       }
       textarea#review-text {
         min-height: 140px;
       }
       label.note-label {
-        display: block; font-weight: 650;
+        display: block;
+        font-weight: 650;
       }
       .review-actions {
-        display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
       }
       .actions-top {
         margin: 14px 0;
       }
-      button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
-        outline: 3px solid #9a541a; outline-offset: 3px;
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9a541a;
+        outline-offset: 3px;
       }
       @media (max-width: 650px) {
-      table, tbody, tr, td {
-        display: block; width: 100%;
-      }
-      tr {
-        background: #fffdf8; border: 1px solid #cbd8d1; border-radius: 12px; margin: 0 0 14px; padding: 8px 14px;
-      }
-      td::before {
-        content: attr(data-label); display: block; color: #597269; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px;
-      }
-      td:first-child {
-        font-size: 1.05rem;
-      }
-      .table-wrap {
-        overflow-x: visible;
-      }
-      pre {
-        font-size: 0.72rem;
-      }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #cbd8d1;
+          border-radius: 12px;
+          margin: 0 0 14px;
+          padding: 8px 14px;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font-size: 0.7rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 3px;
+        }
+        td:first-child {
+          font-size: 1.05rem;
+        }
+        .table-wrap {
+          overflow-x: visible;
+        }
+        pre {
+          font-size: 0.72rem;
+        }
       }
       @media (max-width: 400px) {
-      .card {
-        padding: 13px;
-      }
+        .card {
+          padding: 13px;
+        }
       }
     </style>
   </head>
@@ -285,70 +362,74 @@
           </button>
         </h2>
         <div class="table-wrap">
-          <div class="table-scroll" tabindex="0"><table>
-            <thead>
-              <tr>
-                <th scope="col">Option</th>
-                <th scope="col">Where it runs</th>
-                <th scope="col">Cost</th>
-                <th scope="col">Public dashboard</th>
-                <th scope="col">What it stores</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Option">GoatCounter</td>
-                <td data-label="Where it runs">Their servers, EU</td>
-                <td data-label="Cost">Free, donation-funded</td>
-                <td data-label="Public dashboard">Yes, a setting per site</td>
-                <td data-label="What it stores">
-                  Aggregate counts only, no IP, no cookie
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Option">Umami Cloud, Hobby</td>
-                <td data-label="Where it runs">
-                  Their servers, US or EU region
-                </td>
-                <td data-label="Cost">
-                  Free up to 100k events a month, one website
-                </td>
-                <td data-label="Public dashboard">Yes, share link or board</td>
-                <td data-label="What it stores">
-                  Pageviews, plus per-session records, no cookies
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Option">Umami, self-hosted</td>
-                <td data-label="Where it runs">A server you run</td>
-                <td data-label="Cost">Free licence, you pay the server</td>
-                <td data-label="Public dashboard">Yes, share link</td>
-                <td data-label="What it stores">
-                  Same as above, in your database
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Option">Plausible, Community Edition</td>
-                <td data-label="Where it runs">A server you run</td>
-                <td data-label="Cost">Free licence, you pay the server</td>
-                <td data-label="Public dashboard">
-                  Yes, in the visibility settings
-                </td>
-                <td data-label="What it stores">
-                  No cookies, vendor says no personal data
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Option">Cloudflare Web Analytics</td>
-                <td data-label="Where it runs">Cloudflare</td>
-                <td data-label="Cost">Free, no tiers</td>
-                <td data-label="Public dashboard">No</td>
-                <td data-label="What it stores">
-                  No cookies, no browser storage
-                </td>
-              </tr>
-            </tbody>
-          </table></div>
+          <div class="table-scroll" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Option</th>
+                  <th scope="col">Where it runs</th>
+                  <th scope="col">Cost</th>
+                  <th scope="col">Public dashboard</th>
+                  <th scope="col">What it stores</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Option">GoatCounter</td>
+                  <td data-label="Where it runs">Their servers, EU</td>
+                  <td data-label="Cost">Free, donation-funded</td>
+                  <td data-label="Public dashboard">Yes, a setting per site</td>
+                  <td data-label="What it stores">
+                    Aggregate counts only, no IP, no cookie
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Option">Umami Cloud, Hobby</td>
+                  <td data-label="Where it runs">
+                    Their servers, US or EU region
+                  </td>
+                  <td data-label="Cost">
+                    Free up to 100k events a month, one website
+                  </td>
+                  <td data-label="Public dashboard">
+                    Yes, share link or board
+                  </td>
+                  <td data-label="What it stores">
+                    Pageviews, plus per-session records, no cookies
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Option">Umami, self-hosted</td>
+                  <td data-label="Where it runs">A server you run</td>
+                  <td data-label="Cost">Free licence, you pay the server</td>
+                  <td data-label="Public dashboard">Yes, share link</td>
+                  <td data-label="What it stores">
+                    Same as above, in your database
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Option">Plausible, Community Edition</td>
+                  <td data-label="Where it runs">A server you run</td>
+                  <td data-label="Cost">Free licence, you pay the server</td>
+                  <td data-label="Public dashboard">
+                    Yes, in the visibility settings
+                  </td>
+                  <td data-label="What it stores">
+                    No cookies, vendor says no personal data
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Option">Cloudflare Web Analytics</td>
+                  <td data-label="Where it runs">Cloudflare</td>
+                  <td data-label="Cost">Free, no tiers</td>
+                  <td data-label="Public dashboard">No</td>
+                  <td data-label="What it stores">
+                    No cookies, no browser storage
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
       <section aria-labelledby="details">
@@ -525,63 +606,65 @@
           </button>
         </h2>
         <div class="table-wrap">
-          <div class="table-scroll" tabindex="0"><table>
-            <thead>
-              <tr>
-                <th scope="col">Tool</th>
-                <th scope="col">Why it is not on the list</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Tool">Matomo</td>
-                <td data-label="Why it is not on the list">
-                  Free to self-host but a PHP and MySQL application, the
-                  heaviest of these. Its cookieless mode makes unique visitors
-                  and new-versus-returning inaccurate, by its own FAQ. Public
-                  view exists through the anonymous user. Overkill for counting
-                  visits on static pages.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Tool">Fathom</td>
-                <td data-label="Why it is not on the list">
-                  No free plan. From $15 a month after a 7-day trial, card
-                  required.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Tool">Simple Analytics</td>
-                <td data-label="Why it is not on the list">
-                  A free plan exists but keeps one month of history and requires
-                  their badge on your site. $20 a month otherwise.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Tool">Swetrix</td>
-                <td data-label="Why it is not on the list">
-                  No free cloud plan, from $19 a month; the community edition is
-                  free to self-host.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Tool">Rybbit</td>
-                <td data-label="Why it is not on the list">
-                  Cloud from $13 a month after a trial; the community edition is
-                  free to self-host and does have public dashboards, so it is a
-                  second self-hosted candidate beside Umami.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Tool">Google Analytics 4</td>
-                <td data-label="Why it is not on the list">
-                  Free, but it sets identifiers, needs consent in the EU, and
-                  has no public dashboard of its own. It is the thing you are
-                  avoiding.
-                </td>
-              </tr>
-            </tbody>
-          </table></div>
+          <div class="table-scroll" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Tool</th>
+                  <th scope="col">Why it is not on the list</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Tool">Matomo</td>
+                  <td data-label="Why it is not on the list">
+                    Free to self-host but a PHP and MySQL application, the
+                    heaviest of these. Its cookieless mode makes unique visitors
+                    and new-versus-returning inaccurate, by its own FAQ. Public
+                    view exists through the anonymous user. Overkill for
+                    counting visits on static pages.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Tool">Fathom</td>
+                  <td data-label="Why it is not on the list">
+                    No free plan. From $15 a month after a 7-day trial, card
+                    required.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Tool">Simple Analytics</td>
+                  <td data-label="Why it is not on the list">
+                    A free plan exists but keeps one month of history and
+                    requires their badge on your site. $20 a month otherwise.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Tool">Swetrix</td>
+                  <td data-label="Why it is not on the list">
+                    No free cloud plan, from $19 a month; the community edition
+                    is free to self-host.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Tool">Rybbit</td>
+                  <td data-label="Why it is not on the list">
+                    Cloud from $13 a month after a trial; the community edition
+                    is free to self-host and does have public dashboards, so it
+                    is a second self-hosted candidate beside Umami.
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Tool">Google Analytics 4</td>
+                  <td data-label="Why it is not on the list">
+                    Free, but it sets identifiers, needs consent in the EU, and
+                    has no public dashboard of its own. It is the thing you are
+                    avoiding.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <div class="sources">
           <a href="https://matomo.org/requirements/">Matomo requirements</a>

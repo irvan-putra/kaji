@@ -7,18 +7,32 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       @media (max-width: 650px) {
-      table, tbody, tr, td {
-        display: block; width: 100% !important;
-      }
-      tr {
-        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; margin: 0 0 18px; padding: 8px 16px;
-      }
-      td:before {
-        content: attr(data-label); display: block; color: #597269; font: 600 11px/1.5 system-ui; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
-      }
-      td:first-child {
-        font-size: 21px;
-      }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
       }
     </style>
   </head>
@@ -212,172 +226,177 @@
         Frontier-Eng). Each run is 10 rounds, 5 candidate edits proposed per
         round.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Experiment</th>
-            <th>Setup</th>
-            <th>Result, per the paper</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Experiment">Cross-dataset continuation</td>
-            <td data-label="Setup">
-              Same model (Gemini 3.8 Flash), benchmark changes; six settings
-              across the four domains
-            </td>
-            <td data-label="Result, per the paper">
-              Full SIM finishes highest in all six, 2.43 to 4.35 points above
-              harness-only continuation, 0.20 to 6.06 above problem-only memory
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Experiment">Cross-model continuation</td>
-            <td data-label="Setup">
-              Harness evolved with Claude Opus 5.5, then optimization continues
-              with Gemini 3.8 Flash on the same benchmark
-            </td>
-            <td data-label="Result, per the paper">
-              The Opus harness starts below Gemini's seed in every domain. Full
-              SIM finishes highest in all four, 3.60 to 11.33 points above
-              harness-only. Biggest case: workspace tasks, 68.41 start, 84.75
-              with SIM versus 73.42 without
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Experiment">Ten paired coding runs</td>
-            <td data-label="Setup">
-              Ten independently evolved coding harnesses, each continued twice
-              with matched budgets, once with SIM and once without
-            </td>
-            <td data-label="Result, per the paper">
-              SIM wins 9 of 10 pairs. Mean final score 21.70 with SIM versus
-              19.33 without, from a shared 18.36 start. Mean advantage 2.36
-              points, p=0.003
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Experiment">Across Gemini generations</td>
-            <td data-label="Setup">
-              Carry harness plus SIM from Gemini 2.5 Flash through 3.5 Flash,
-              3.8 Flash and 4 Argon on Terminal-Bench 2.1, versus re-optimizing
-              from scratch each time
-            </td>
-            <td data-label="Result, per the paper">
-              Continuation wins on 3.5 Flash (76.8 vs 73.3) and 3.8 Flash (90.5
-              vs 88.9), but loses on the newest, 4 Argon (94.8 vs 95.6)
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Experiment">One harness, three models</td>
-            <td data-label="Setup">
-              Build a single classification harness to serve Grok 4.20, Claude
-              Opus 5.5 and Gemini 3.8 Flash at once
-            </td>
-            <td data-label="Result, per the paper">
-              A "unified synthesis" using feedback from all three models matches
-              separately evolved per-model harnesses (75.24 vs 75.20 held-out)
-              and beats the shared seed (73.28)
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Experiment</th>
+              <th>Setup</th>
+              <th>Result, per the paper</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Experiment">Cross-dataset continuation</td>
+              <td data-label="Setup">
+                Same model (Gemini 3.8 Flash), benchmark changes; six settings
+                across the four domains
+              </td>
+              <td data-label="Result, per the paper">
+                Full SIM finishes highest in all six, 2.43 to 4.35 points above
+                harness-only continuation, 0.20 to 6.06 above problem-only
+                memory
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Experiment">Cross-model continuation</td>
+              <td data-label="Setup">
+                Harness evolved with Claude Opus 5.5, then optimization
+                continues with Gemini 3.8 Flash on the same benchmark
+              </td>
+              <td data-label="Result, per the paper">
+                The Opus harness starts below Gemini's seed in every domain.
+                Full SIM finishes highest in all four, 3.60 to 11.33 points
+                above harness-only. Biggest case: workspace tasks, 68.41 start,
+                84.75 with SIM versus 73.42 without
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Experiment">Ten paired coding runs</td>
+              <td data-label="Setup">
+                Ten independently evolved coding harnesses, each continued twice
+                with matched budgets, once with SIM and once without
+              </td>
+              <td data-label="Result, per the paper">
+                SIM wins 9 of 10 pairs. Mean final score 21.70 with SIM versus
+                19.33 without, from a shared 18.36 start. Mean advantage 2.36
+                points, p=0.003
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Experiment">Across Gemini generations</td>
+              <td data-label="Setup">
+                Carry harness plus SIM from Gemini 2.5 Flash through 3.5 Flash,
+                3.8 Flash and 4 Argon on Terminal-Bench 2.1, versus
+                re-optimizing from scratch each time
+              </td>
+              <td data-label="Result, per the paper">
+                Continuation wins on 3.5 Flash (76.8 vs 73.3) and 3.8 Flash
+                (90.5 vs 88.9), but loses on the newest, 4 Argon (94.8 vs 95.6)
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Experiment">One harness, three models</td>
+              <td data-label="Setup">
+                Build a single classification harness to serve Grok 4.20, Claude
+                Opus 5.5 and Gemini 3.8 Flash at once
+              </td>
+              <td data-label="Result, per the paper">
+                A "unified synthesis" using feedback from all three models
+                matches separately evolved per-model harnesses (75.24 vs 75.20
+                held-out) and beats the shared seed (73.28)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         The ten paired coding runs, Table 3 of the paper (held-out
         Terminal-Bench 4 score after 10 target rounds; delta is SIM minus no
         SIM):
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Run</th>
-            <th>Start</th>
-            <th>No SIM</th>
-            <th>SIM</th>
-            <th>Delta</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Run">1</td>
-            <td data-label="Start">18.18</td>
-            <td data-label="No SIM">20.61</td>
-            <td data-label="SIM">22.42</td>
-            <td data-label="Delta">+1.81</td>
-          </tr>
-          <tr>
-            <td data-label="Run">2</td>
-            <td data-label="Start">16.97</td>
-            <td data-label="No SIM">17.58</td>
-            <td data-label="SIM">19.39</td>
-            <td data-label="Delta">+1.81</td>
-          </tr>
-          <tr>
-            <td data-label="Run">3</td>
-            <td data-label="Start">17.58</td>
-            <td data-label="No SIM">20.00</td>
-            <td data-label="SIM">20.61</td>
-            <td data-label="Delta">+0.61</td>
-          </tr>
-          <tr>
-            <td data-label="Run">4</td>
-            <td data-label="Start">18.18</td>
-            <td data-label="No SIM">18.18</td>
-            <td data-label="SIM">23.64</td>
-            <td data-label="Delta">+5.46</td>
-          </tr>
-          <tr>
-            <td data-label="Run">5</td>
-            <td data-label="Start">17.58</td>
-            <td data-label="No SIM">18.79</td>
-            <td data-label="SIM">20.61</td>
-            <td data-label="Delta">+1.82</td>
-          </tr>
-          <tr>
-            <td data-label="Run">6</td>
-            <td data-label="Start">19.39</td>
-            <td data-label="No SIM">20.00</td>
-            <td data-label="SIM">23.64</td>
-            <td data-label="Delta">+3.64</td>
-          </tr>
-          <tr>
-            <td data-label="Run">7</td>
-            <td data-label="Start">18.79</td>
-            <td data-label="No SIM">20.00</td>
-            <td data-label="SIM">21.82</td>
-            <td data-label="Delta">+1.82</td>
-          </tr>
-          <tr>
-            <td data-label="Run">8</td>
-            <td data-label="Start">18.18</td>
-            <td data-label="No SIM">20.00</td>
-            <td data-label="SIM">19.39</td>
-            <td data-label="Delta">-0.61</td>
-          </tr>
-          <tr>
-            <td data-label="Run">9</td>
-            <td data-label="Start">19.39</td>
-            <td data-label="No SIM">18.18</td>
-            <td data-label="SIM">23.03</td>
-            <td data-label="Delta">+4.85</td>
-          </tr>
-          <tr>
-            <td data-label="Run">10</td>
-            <td data-label="Start">19.39</td>
-            <td data-label="No SIM">20.00</td>
-            <td data-label="SIM">22.42</td>
-            <td data-label="Delta">+2.42</td>
-          </tr>
-          <tr>
-            <td data-label="Run">Mean</td>
-            <td data-label="Start">18.36</td>
-            <td data-label="No SIM">19.33</td>
-            <td data-label="SIM">21.70</td>
-            <td data-label="Delta">+2.36</td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Run</th>
+              <th>Start</th>
+              <th>No SIM</th>
+              <th>SIM</th>
+              <th>Delta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Run">1</td>
+              <td data-label="Start">18.18</td>
+              <td data-label="No SIM">20.61</td>
+              <td data-label="SIM">22.42</td>
+              <td data-label="Delta">+1.81</td>
+            </tr>
+            <tr>
+              <td data-label="Run">2</td>
+              <td data-label="Start">16.97</td>
+              <td data-label="No SIM">17.58</td>
+              <td data-label="SIM">19.39</td>
+              <td data-label="Delta">+1.81</td>
+            </tr>
+            <tr>
+              <td data-label="Run">3</td>
+              <td data-label="Start">17.58</td>
+              <td data-label="No SIM">20.00</td>
+              <td data-label="SIM">20.61</td>
+              <td data-label="Delta">+0.61</td>
+            </tr>
+            <tr>
+              <td data-label="Run">4</td>
+              <td data-label="Start">18.18</td>
+              <td data-label="No SIM">18.18</td>
+              <td data-label="SIM">23.64</td>
+              <td data-label="Delta">+5.46</td>
+            </tr>
+            <tr>
+              <td data-label="Run">5</td>
+              <td data-label="Start">17.58</td>
+              <td data-label="No SIM">18.79</td>
+              <td data-label="SIM">20.61</td>
+              <td data-label="Delta">+1.82</td>
+            </tr>
+            <tr>
+              <td data-label="Run">6</td>
+              <td data-label="Start">19.39</td>
+              <td data-label="No SIM">20.00</td>
+              <td data-label="SIM">23.64</td>
+              <td data-label="Delta">+3.64</td>
+            </tr>
+            <tr>
+              <td data-label="Run">7</td>
+              <td data-label="Start">18.79</td>
+              <td data-label="No SIM">20.00</td>
+              <td data-label="SIM">21.82</td>
+              <td data-label="Delta">+1.82</td>
+            </tr>
+            <tr>
+              <td data-label="Run">8</td>
+              <td data-label="Start">18.18</td>
+              <td data-label="No SIM">20.00</td>
+              <td data-label="SIM">19.39</td>
+              <td data-label="Delta">-0.61</td>
+            </tr>
+            <tr>
+              <td data-label="Run">9</td>
+              <td data-label="Start">19.39</td>
+              <td data-label="No SIM">18.18</td>
+              <td data-label="SIM">23.03</td>
+              <td data-label="Delta">+4.85</td>
+            </tr>
+            <tr>
+              <td data-label="Run">10</td>
+              <td data-label="Start">19.39</td>
+              <td data-label="No SIM">20.00</td>
+              <td data-label="SIM">22.42</td>
+              <td data-label="Delta">+2.42</td>
+            </tr>
+            <tr>
+              <td data-label="Run">Mean</td>
+              <td data-label="Start">18.36</td>
+              <td data-label="No SIM">19.33</td>
+              <td data-label="SIM">21.70</td>
+              <td data-label="Delta">+2.36</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <h2 id="claim-checked">
         "They already know how to do recursive learning", checked against the
         paper<button
@@ -395,74 +414,77 @@
         know how to do recursive learning / self-improvement memory. Broken into
         the claims someone might take away from the title:
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>What someone might take away</th>
-            <th>What the paper actually says</th>
-            <th>Verdict</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="What someone might take away">
-              Google has a paper on recursive self-improvement and
-              self-improvement memory
-            </td>
-            <td data-label="What the paper actually says">
-              Yes. Those are the title's own words, from Google Cloud AI and
-              Google DeepMind authors (with Penn State)
-            </td>
-            <td data-label="Verdict">True</td>
-          </tr>
-          <tr>
-            <td data-label="What someone might take away">
-              The model improves itself
-            </td>
-            <td data-label="What the paper actually says">
-              The loop improves the harness around the model. Policy weights are
-              frozen in every experiment
-            </td>
-            <td data-label="Verdict">Not what the paper says</td>
-          </tr>
-          <tr>
-            <td data-label="What someone might take away">
-              They know how to keep an improvement loop going
-            </td>
-            <td data-label="What the paper actually says">
-              With SIM, continued optimization after a benchmark or model change
-              beats continuing from the harness alone, in all six cross-dataset
-              and all four cross-model settings tested, and in 9 of 10 paired
-              coding runs
-            </td>
-            <td data-label="Verdict">
-              Fair, for this loop and these benchmarks
-            </td>
-          </tr>
-          <tr>
-            <td data-label="What someone might take away">
-              So recursive learning is solved
-            </td>
-            <td data-label="What the paper actually says">
-              Gains are a few points, not runaway growth. One of four
-              generation-to-generation continuations got worse. Outside coding,
-              each condition was run once. The paper's own limitations section
-              says more repeated runs and longer chains are future work
-            </td>
-            <td data-label="Verdict">Not claimed by the paper</td>
-          </tr>
-          <tr>
-            <td data-label="What someone might take away">
-              Gemini now has self-improvement memory
-            </td>
-            <td data-label="What the paper actually says">
-              Nothing in the paper describes a shipped feature. Gemini models
-              appear as experiment subjects
-            </td>
-            <td data-label="Verdict">Not in the paper</td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>What someone might take away</th>
+              <th>What the paper actually says</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="What someone might take away">
+                Google has a paper on recursive self-improvement and
+                self-improvement memory
+              </td>
+              <td data-label="What the paper actually says">
+                Yes. Those are the title's own words, from Google Cloud AI and
+                Google DeepMind authors (with Penn State)
+              </td>
+              <td data-label="Verdict">True</td>
+            </tr>
+            <tr>
+              <td data-label="What someone might take away">
+                The model improves itself
+              </td>
+              <td data-label="What the paper actually says">
+                The loop improves the harness around the model. Policy weights
+                are frozen in every experiment
+              </td>
+              <td data-label="Verdict">Not what the paper says</td>
+            </tr>
+            <tr>
+              <td data-label="What someone might take away">
+                They know how to keep an improvement loop going
+              </td>
+              <td data-label="What the paper actually says">
+                With SIM, continued optimization after a benchmark or model
+                change beats continuing from the harness alone, in all six
+                cross-dataset and all four cross-model settings tested, and in 9
+                of 10 paired coding runs
+              </td>
+              <td data-label="Verdict">
+                Fair, for this loop and these benchmarks
+              </td>
+            </tr>
+            <tr>
+              <td data-label="What someone might take away">
+                So recursive learning is solved
+              </td>
+              <td data-label="What the paper actually says">
+                Gains are a few points, not runaway growth. One of four
+                generation-to-generation continuations got worse. Outside
+                coding, each condition was run once. The paper's own limitations
+                section says more repeated runs and longer chains are future
+                work
+              </td>
+              <td data-label="Verdict">Not claimed by the paper</td>
+            </tr>
+            <tr>
+              <td data-label="What someone might take away">
+                Gemini now has self-improvement memory
+              </td>
+              <td data-label="What the paper actually says">
+                Nothing in the paper describes a shipped feature. Gemini models
+                appear as experiment subjects
+              </td>
+              <td data-label="Verdict">Not in the paper</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <h2 id="our-reasoning">
         Our reasoning (not from the paper)<button
           class="permalink"
