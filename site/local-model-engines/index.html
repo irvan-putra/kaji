@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Three ways to run a model bigger than your memory</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font:
+          600 18px/1.3 system-ui,
+          sans-serif;
+        margin: 0 0 8px;
+      }
+      p {
+        max-width: 950px;
+      }
+      li {
+        max-width: 950px;
+        margin: 10px 0;
+      }
+      code {
+        font-size: 0.9em;
+        background: #ece9e1;
+        padding: 0.1em 0.3em;
+        border-radius: 4px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #5d675f;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      .callout {
+        max-width: 950px;
+        margin: 26px 0;
+        padding: 20px 24px;
+        background: #dfece6;
+        border-radius: 14px;
+      }
+      .callout p {
+        margin: 0;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        overflow-wrap: anywhere;
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 14px 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      figure {
+        margin: 34px 0 0;
+      }
+      figcaption {
+        max-width: 950px;
+        margin-top: 14px;
+        font-size: 14px;
+        color: #5d675f;
+      }
+      .tiers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        max-width: 950px;
+      }
+      .tier {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+      .tier h3 {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: #4a554d;
+      }
+      .tier p {
+        margin: 0;
+        font-size: 14px;
+      }
+      .tier .fast {
+        display: block;
+        margin-top: 8px;
+        font-size: 12px;
+        color: #5d675f;
+      }
+      @media (max-width: 700px) {
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          display: none;
+        }
+        td {
+          border: 0;
+          padding: 4px 14px;
+        }
+        td::before {
+          content: attr(data-label) ": ";
+          font-weight: 600;
+          color: #55605a;
+        }
+        tr {
+          border-bottom: 1px solid #d9dfda;
+          padding: 10px 0;
+        }
+        .tiers {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 20 Dec 2026</nav>
+      <h1>Three ways to run a model bigger than your memory</h1>
+      <p>
+        Irvan sent three repositories on 20 December 2026 and asked for one
+        page: magnitudedev/magnitude, JustVugg/colibri and niko1221/strata. They
+        share one page because they are one bet, made three times. Each runs a
+        mixture-of-experts model far larger than the machine's memory by keeping
+        the few experts a token needs close and streaming the rest from disk,
+        each is open source, each shipped its first version in the second half
+        of 2026, and each exposes an OpenAI-compatible server so a coding agent
+        can use it. What differs is the language the engine is written in, the
+        hardware backends it supports, how it is installed, and how honest it is
+        about what has been measured.
+      </p>
+      <div class="callout">
+        <p>
+          <b
+            >The same trick three ways: hot experts in VRAM, every expert in
+            RAM, the cold ones on the SSD.</b
+          >
+          Magnitude is the productised one, with installers for macOS, Windows
+          and Linux, one-click connections to eight coding agents, and kernels
+          it tunes on your own chip; Apache 2.0, Rust engine, 22,940 stars.
+          Colibri is the research engine in plain C, thirteen engines for
+          thirteen model families, a browser chat and a terminal UI, and the
+          most honest per-machine speed tables of the three; Apache 2.0, 57,222
+          stars. Strata is the Windows-first desktop with tuned model packs and
+          a capability table that says "untested" where it is untested; MIT,
+          66,383 stars and 3,051 open issues. None of them is a server for other
+          people, and all three are slow on the largest models: colibri's own
+          table has DeepSeek V4 Flash at about one token a second on a
+          thirty-two gigabyte desktop.
+        </p>
+      </div>
+
+      <h2 id="the-bet">
+        The bet they share<button
+          class="permalink"
+          type="button"
+          data-section="the-bet"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A dense model of a hundred billion parameters has to be in fast memory
+        to run. A sparse mixture-of-experts model does not: it is a large set of
+        small expert networks behind a router, and each token uses only a few of
+        them. Colibri's README puts the numbers on the model it was built
+        around: GLM-5.2 is 744B parameters, uses about 40B for each token, and
+        only about 11 GB of those change from one token to the next. Strata's
+        explanation of the same idea counts 24,576 experts in its main model,
+        ten of them used per word, plus a 28.8 GB n-gram table on the SSD.
+        Magnitude says the active share is about 5%.
+      </p>
+      <p>
+        If only a sliver is needed at a time, the model does not have to fit in
+        memory. It has to be placed, and all three place it the same way, with a
+        cache that learns which experts your work keeps asking for.
+      </p>
+      <figure>
+        <div class="tiers">
+          <div class="tier">
+            <h3>VRAM</h3>
+            <p>
+              The layers every token touches, the router, the KV cache, and the
+              hottest experts, learned while you chat.
+            </p>
+            <span class="fast">Fastest, and the smallest tier</span>
+          </div>
+          <div class="tier">
+            <h3>System RAM</h3>
+            <p>
+              The dense part, the shared experts, and in Strata every expert in
+              the model, computed by the CPU while the GPU works.
+            </p>
+            <span class="fast">Middle speed, the largest pool</span>
+          </div>
+          <div class="tier">
+            <h3>NVMe SSD</h3>
+            <p>
+              The experts that are not resident, read directly, plus a lookup
+              table in Strata's design. Read-only, so no flash wear.
+            </p>
+            <span class="fast">Slowest, and what sets the pace</span>
+          </div>
+        </div>
+        <figcaption>
+          The three-tier placement all three engines implement. Colibri's rule
+          is that placement only ever decides speed: the router's decisions and
+          the weights' precision are the same whether an expert answered from
+          VRAM, RAM or disk.
+        </figcaption>
+      </figure>
+
+      <h2 id="side-by-side">
+        The three, side by side<button
+          class="permalink"
+          type="button"
+          data-section="side-by-side"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>Magnitude</th>
+            <th>Colibri</th>
+            <th>Strata</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What">Engine written in</td>
+            <td data-label="Magnitude">Rust, inside a TypeScript monorepo</td>
+            <td data-label="Colibri">
+              C, one file per model family, with CUDA and Metal backends
+            </td>
+            <td data-label="Strata">
+              C++ with CMake, plus CUDA, HIP, SYCL and Metal
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">How you install it</td>
+            <td data-label="Magnitude">
+              Installers for macOS, Windows and Linux, a CLI, or Docker
+            </td>
+            <td data-label="Colibri">
+              Build from source: <code>START-HERE.bat</code> on Windows,
+              <code>./start-here.sh</code> on Linux and macOS
+            </td>
+            <td data-label="Strata">
+              Release packages per platform, <code>START-HERE.bat</code> on
+              Windows, <code>setup.sh</code> elsewhere, or Docker
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">GPUs it uses</td>
+            <td data-label="Magnitude">
+              Apple Metal, NVIDIA CUDA from Ampere, anything Vulkan 1.3, or the
+              CPU; it says it does not use ROCm
+            </td>
+            <td data-label="Colibri">
+              CPU, Vulkan on any GPU, NVIDIA CUDA, AMD through the same file
+              rebuilt with ROCm, Apple Metal
+            </td>
+            <td data-label="Strata">
+              NVIDIA CUDA 12 and 13, AMD HIP from RDNA2, Intel Arc through SYCL
+              on Linux, Apple Metal
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">Model breadth</td>
+            <td data-label="Magnitude">
+              Ten families and eighteen models in its catalog, plus any quant or
+              fine-tune of them, plus GGUF files other apps downloaded
+            </td>
+            <td data-label="Colibri">
+              Thirteen engines: ten for language, one for images, two for
+              decisions, and GGUF read as it is
+            </td>
+            <td data-label="Strata">
+              A short list with tuned packs on Hugging Face, from Qwen4-35B-A3B
+              and Qwen3.8-Flash-Next to Hy4-Flash and Inkling 2 Mini
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">What a client sees</td>
+            <td data-label="Magnitude">
+              An OpenAI-compatible API, and one-click setup for eight agents
+            </td>
+            <td data-label="Colibri">
+              OpenAI and Anthropic compatible endpoints, tool calling, images, a
+              decision endpoint, up to sixteen conversations at once
+            </td>
+            <td data-label="Strata">
+              A desktop app, a terminal, and <code>strata serve</code> profiles
+              for other tools
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">Licence</td>
+            <td data-label="Magnitude">Apache 2.0</td>
+            <td data-label="Colibri">Apache 2.0</td>
+            <td data-label="Strata">MIT</td>
+          </tr>
+          <tr>
+            <td data-label="What">First release to today</td>
+            <td data-label="Magnitude">
+              Created 12 June 2026; 136 tags; 22,940 stars, 1,906 forks, 128
+              open issues
+            </td>
+            <td data-label="Colibri">
+              Created 1 July 2026; 42 tags; 57,222 stars, 6,910 forks, 321 open
+              issues
+            </td>
+            <td data-label="Strata">
+              Created 24 September 2026; 151 tags; 66,383 stars, 7,398 forks,
+              3,051 open issues
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">
+        Star, fork and issue counts are the GitHub API on 20 December 2026, and
+        the tag counts are what the repositories list. Versions move daily:
+        Strata's app was at 0.2.35 with engines at 0.1.85 when this was written.
+      </p>
+
+      <h2 id="magnitude">
+        Magnitude: the one built as a product<button
+          class="permalink"
+          type="button"
+          data-section="magnitude"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>What it is.</b> A desktop app, a CLI and a Docker image around a Rust
+        inference engine, sold as "run powerful open models on the hardware you
+        already own". The engine spreads a model across VRAM, RAM and SSD, tunes
+        kernels for the chip it finds when you download a model, and pairs each
+        model with a small drafter for speculative decoding. The app measures
+        the machine, recommends models that fit, and unloads a model after an
+        hour without requests or when memory runs short.
+      </p>
+      <p>
+        <b>What it is built on.</b> A monorepo with <code>inference/</code> in
+        Rust, and <code>cli/</code>, <code>desktop/</code>, <code>web/</code>,
+        <code>packages/</code> and <code>integrations/</code> in TypeScript on
+        bun. The catalog is a JSON file with ten supported families and eighteen
+        models, from Qwen 3.5 to 4 and Gemma 4 to DeepSeek V4.1, GLM-5.3 Flash,
+        Inkling 2, Mistral 5, Nemotron and Amazon Ergo, with an intelligence
+        frontier pinned from Epoch AI's benchmarks as a reference point.
+      </p>
+      <p>
+        <b>Maturity.</b> The oldest of the three, created in June 2026, with 136
+        tags, a docs site, a vitest workspace and a long list of CI workflows
+        for desktop builds, Docker images, integrations and model-store volumes.
+        It is the only one of the three that ships a signed installer for every
+        desktop platform.
+      </p>
+      <p>
+        <b>Usable today, and what is not.</b> Usable: install, let it profile
+        the machine, download a recommended model, and point Claude Code or
+        Codex at it with one click; the Docker image runs headless. Not yet:
+        model support is family-limited, and the app itself lists files it
+        cannot run under "Doesn't run in Magnitude yet". Its speed claims live
+        on its own benchmarks page rather than in per-machine tables, and its
+        docs say the speeds shown for a quant are "estimates for a long agent
+        conversation, not a benchmark of your task".
+      </p>
+
+      <h2 id="colibri">
+        Colibri: the engine you can read<button
+          class="permalink"
+          type="button"
+          data-section="colibri"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>What it is.</b> "Tiny engine, immense model." A pure C engine, one
+        file per model family, that keeps the dense part in RAM, the routed
+        experts on disk behind a cache that learns your work, and the hottest
+        experts on the GPU if there is one. It ships thirteen engines: ten for
+        language models, one for images (Qwen-Image-2.1) and two for decisions,
+        with a third decision model on the Qwen3.6 engine. The interface is a
+        browser chat that draws every expert as it fires, a terminal UI, and a
+        server.
+      </p>
+      <p>
+        <b>What it is built on.</b> C, with CUDA, Metal and Vulkan backends, an
+        AMD path that is the CUDA file rebuilt with ROCm's compiler, and a
+        Makefile per engine family. GGUF files are read as published, so the
+        quants other tools produce work without conversion.
+        <code>coli serve</code> speaks OpenAI and Anthropic shapes, does tool
+        calling on every chat engine except two, takes images on several,
+        generates images with Qwen-Image-2.1, answers decisions on
+        <code>/v1/systemone</code>, and keeps up to sixteen conversations with
+        their own caches.
+      </p>
+      <p>
+        <b>Maturity.</b> Created in July 2026, 42 tags, 57,222 stars, CI for
+        checks, releases and its site, tests under <code>c/tests</code>, and a
+        docs folder with per-machine performance reports. The setup script
+        measures RAM bandwidth, card memory and disk kind in about two seconds
+        and estimates decode speed for every model before recommending one.
+      </p>
+      <p>
+        <b>Usable today, and what is not.</b> Usable: build it with one script,
+        run <code>coli chat</code> on a machine with 8 GB of RAM and 22 GB of
+        disk for the smallest model, and connect a coding CLI to port 8000. Its
+        measured tables are the most complete of the three, and they are also
+        the most sobering: DeepSeek V4 Flash, 284B, runs at 0.93 tokens a second
+        on a Ryzen 7 with 32 GB, and the 150B REAP cut of it has no measurement
+        at all. Not finished: the project calls itself an open research
+        platform, and lists grammar-forced drafts and the embedding ABIs as
+        experimental; the image model's licence is non-commercial.
+      </p>
+
+      <h2 id="strata">
+        Strata: the one for a Windows PC with a graphics card<button
+          class="permalink"
+          type="button"
+          data-section="strata"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>What it is.</b> A desktop app for chatting, coding and working with
+        images locally, with a terminal beside it and a control process that
+        starts and stops engines. Its engine keeps attention, the routers and
+        the KV cache on the GPU, every expert in RAM computed in place by the
+        CPU at the same time as the GPU works, and a 28.8 GB n-gram table on the
+        SSD. The model's own draft layer guesses up to three tokens and one pass
+        checks them, which the docs put at 1.6 to 1.8 times faster.
+      </p>
+      <p>
+        <b>What it is built on.</b> A C++ engine built with CMake, packages for
+        NVIDIA CUDA 12 and 13, AMD HIP across RDNA2, RDNA3, RX 6000, 7000 and
+        9000, Strix Halo and Ryzen AI Max, Intel Arc through SYCL on Linux, and
+        Apple Metal on M1 and later. Strata publishes its own model packs on
+        Hugging Face, sized by the memory they are made for, and recommends
+        ISTA-DASLab's quants first.
+      </p>
+      <p>
+        <b>Maturity.</b> The newest, created in September 2026, and already the
+        most-starred of the three at 66,383, with 151 tags and CI that builds
+        backends, Metal and Intel packages. It also carries the most support
+        load: 3,051 open issues, which is what a desktop app with this many
+        hardware combinations looks like from the inside.
+      </p>
+      <p>
+        <b>Usable today, and what is not.</b> Usable: on Windows, download a
+        release, run <code>START-HERE.bat</code>, pick a model pack for your
+        card and RAM. Its capability table is the clearest statement of limits
+        of the three: per model and per hardware it says supported, untested, or
+        does not run, and it names the ones that do not, such as Qwen3.6 on
+        Intel Arc and on Apple silicon, and the Intel Arc package on Windows
+        that ships but has no documented run. The macOS page also records a real
+        regression: on macOS 15 the Qwen engine reads prompts about ten times
+        more slowly because a macOS 26 feature is off.
+      </p>
+
+      <h2 id="compared">
+        What is the same, and what decides it<button
+          class="permalink"
+          type="button"
+          data-section="compared"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        All three are single-machine tools for one person. None is a server for
+        a team, none does multi-user auth, and none of them removes the disk
+        from the loop: the largest models decode at a few tokens a second
+        because the SSD sets the pace, and every project says so somewhere in
+        its own numbers. All three also assume you will bring a model from
+        Hugging Face or their own packs, and all three now speak enough of the
+        OpenAI API that the coding agents of 2026 can use them.
+      </p>
+      <p>
+        What decides it for a given machine is narrower. If you want an
+        installer and an agent connected in five minutes, Magnitude is the only
+        one of the three that offers that on every desktop platform. If your
+        card is AMD or Intel, Strata has the deepest backend work, with HIP and
+        SYCL packages per card family; Magnitude reaches AMD and Intel through
+        Vulkan and says it does not use ROCm; Colibri reaches AMD through that
+        ROCm rebuild of its CUDA file and Intel through Vulkan. If you want to
+        read the engine and change it, Colibri is one file per family in C with
+        a Makefile each, and the others are Rust and C++ trees with their own
+        build systems. If you want a terminal-only headless box, Colibri's
+        <code>coli serve</code> and Magnitude's Docker image both fit, and
+        Strata's <code>strata serve</code> profiles are the newest of the three.
+      </p>
+      <p>
+        None of them is funded by selling inference. Magnitude is the
+        productised one, with a download page and its own installers; Colibri
+        and Strata take donations, through Buy Me a Coffee and GitHub Sponsors
+        respectively, and say so on their own pages. That is worth knowing for
+        the same reason it is worth knowing anywhere: the engine is free, and
+        the thing that keeps it moving is the maintainers' time.
+      </p>
+
+      <h2 id="limits">
+        What this leaves out<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Nothing was installed or run.</b> No model was downloaded, no
+          benchmark was reproduced, and no token was generated. Everything here
+          is read from the three repositories, their docs and their own pages.
+        </li>
+        <li>
+          <b>Speed numbers are the projects' own,</b> measured on machines they
+          name. Colibri and Strata publish per-machine tables and leave blanks
+          where nothing was measured; Magnitude publishes benchmarks on its
+          site. They are not comparable with each other without the same model
+          and the same machine.
+        </li>
+        <li>
+          <b>Stars are not usage.</b> All three are popular repositories in a
+          category that got very popular in 2026, and Strata's 3,051 open issues
+          is a warning about support load rather than a measure of quality.
+        </li>
+        <li>
+          <b>Hardware support is per package, not per promise.</b> The tables
+          above come from each project's own documentation; a package existing
+          is not the same as a documented run, and Strata's own docs draw that
+          distinction.
+        </li>
+        <li>
+          <b>No judgement on answer quality.</b> Whether the model behind any of
+          these is good enough for a task is the model's question, not the
+          engine's.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/magnitudedev/magnitude"
+            >magnitudedev/magnitude</a
+          >, read at commit f951716 on 20 December 2026:
+          <code>README.md</code> for the engine and the agents;
+          <code>docs/faq.mdx</code> and <code>docs/hardware.mdx</code> for the
+          tiering, the backends and the GPU limits;
+          <code>docs/models.mdx</code> for how models are chosen;
+          <code>inference/catalog/models.json</code> for the ten families and
+          eighteen models; <code>LICENSE</code> for Apache 2.0.
+        </li>
+        <li>
+          <a href="https://github.com/JustVugg/colibri">JustVugg/colibri</a>,
+          read at commit 3f367b9 on 20 December 2026: <code>README.md</code> for
+          the thirteen engines, the model-fit estimator and the measured tables;
+          the section "Use it from other apps" for the server surface;
+          <code>docs/api.md</code> for tool calling per engine;
+          <code>GPU_BACKENDS.md</code> and <code>docs/metal.md</code> for the
+          CUDA, ROCm and Metal builds; <code>LICENSE</code> for Apache 2.0.
+        </li>
+        <li>
+          <a href="https://github.com/Niko1221/Strata">Niko1221/Strata</a>, read
+          at commit 1503ce9 on 20 December 2026: <code>README.md</code> for the
+          model packs; <code>docs/HOW_IT_WORKS.md</code> for the placement and
+          the draft-and-check; <code>docs/CAPABILITIES.md</code> for the
+          per-hardware table; <code>LICENSE</code> for MIT.
+        </li>
+        <li>
+          <a href="https://api.github.com/repos/magnitudedev/magnitude"
+            >The GitHub API</a
+          >
+          for stars, forks, open issues and creation dates, read 20 December
+          2026, and <code>git ls-remote --tags</code> for the tag counts.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
