@@ -7,50 +7,88 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       @media (max-width: 650px) {
-      table, tbody, tr, td {
-        display: block; width: 100% !important;
-      }
-      tr {
-        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; margin: 0 0 18px; padding: 8px 16px;
-      }
-      td:before {
-        content: attr(data-label); display: block; color: #597269; font: 600 11px/1.5 system-ui; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
-      }
-      td:first-child {
-        font-size: 21px;
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+        img {
+          border-radius: 10px;
+        }
       }
       img {
-        border-radius: 10px;
-      }
-      }
-      img {
-        display: block; width: 100%; border-radius: 16px; margin: 30px 0; max-width: 800px;
+        display: block;
+        width: 100%;
+        border-radius: 16px;
+        margin: 30px 0;
+        max-width: 800px;
       }
       .cards {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
       }
       .card {
-        padding: 22px; border: 1px solid #d9dfda; background: #fffdf8; border-radius: 14px; min-width: 0;
+        padding: 22px;
+        border: 1px solid #d9dfda;
+        background: #fffdf8;
+        border-radius: 14px;
+        min-width: 0;
       }
       .card h3 {
-        font-size: 23px; margin: 0 0 12px;
+        font-size: 23px;
+        margin: 0 0 12px;
       }
       code {
-        font-size: 0.9em; overflow-wrap: anywhere; white-space: normal;
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+        white-space: normal;
       }
       @media (max-width: 700px) {
-      .cards {
-        grid-template-columns: 1fr;
-      }
+        .cards {
+          grid-template-columns: 1fr;
+        }
       }
       .mapfig {
         margin: 34px 0 0;
       }
       .mapbox {
-        position: relative; max-width: 460px; height: 470px; border: 1px solid #d9dfda; border-radius: 14px; overflow: hidden; background: #f4f1eb;
+        position: relative;
+        max-width: 460px;
+        height: 470px;
+        border: 1px solid #d9dfda;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #f4f1eb;
       }
       #map-svg {
-        display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px;
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+        outline-offset: -3px;
       }
       #map-svg:active {
         cursor: grabbing;
@@ -64,29 +102,52 @@
       .island {
         fill: #f4f1eb;
       }
-      .river, .trunk, .motorway {
-        fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round;
+      .river,
+      .trunk,
+      .motorway {
+        fill: none;
+        vector-effect: non-scaling-stroke;
+        stroke-linecap: round;
       }
       .river {
-        stroke: #a9c7d8; stroke-width: 1.2;
+        stroke: #a9c7d8;
+        stroke-width: 1.2;
       }
       .trunk {
-        stroke: #d8d4c7; stroke-width: 2.4;
+        stroke: #d8d4c7;
+        stroke-width: 2.4;
       }
       .motorway {
-        stroke: #e6c5a8; stroke-width: 3.4;
+        stroke: #e6c5a8;
+        stroke-width: 3.4;
       }
       .busway {
-        fill: none; vector-effect: non-scaling-stroke; stroke: #b4482f; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+        fill: none;
+        vector-effect: non-scaling-stroke;
+        stroke: #b4482f;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
       .busbadge {
-        fill: #b4482f; pointer-events: none;
+        fill: #b4482f;
+        pointer-events: none;
       }
       .buslabel {
-        fill: #fff; font: 700 10px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none;
+        fill: #fff;
+        font:
+          700 10px/1 system-ui,
+          sans-serif;
+        text-anchor: middle;
+        dominant-baseline: central;
+        pointer-events: none;
       }
       .ring {
-        fill: none; stroke: #55605a; stroke-width: 1.4; stroke-dasharray: 3 2.6; pointer-events: none;
+        fill: none;
+        stroke: #55605a;
+        stroke-width: 1.4;
+        stroke-dasharray: 3 2.6;
+        pointer-events: none;
       }
       .mapinfo-bus {
         margin-top: 6px;
@@ -95,7 +156,8 @@
         cursor: pointer;
       }
       .dot {
-        stroke: #fffdf8; stroke-width: 2;
+        stroke: #fffdf8;
+        stroke-width: 2;
       }
       .pin.service .dot {
         fill: #156c60;
@@ -109,94 +171,183 @@
       .pin:focus {
         outline: none;
       }
-      .pin:focus-visible .dot, .pin.on .dot {
-        stroke: #101010; stroke-width: 3;
+      .pin:focus-visible .dot,
+      .pin.on .dot {
+        stroke: #101010;
+        stroke-width: 3;
       }
       .num {
-        fill: #fff; font: 700 11px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none;
+        fill: #fff;
+        font:
+          700 11px/1 system-ui,
+          sans-serif;
+        text-anchor: middle;
+        dominant-baseline: central;
+        pointer-events: none;
       }
-      .pinlabel, .arealabel {
-        pointer-events: none; paint-order: stroke; stroke: #f4f1eb; stroke-width: 3px; stroke-linejoin: round;
+      .pinlabel,
+      .arealabel {
+        pointer-events: none;
+        paint-order: stroke;
+        stroke: #f4f1eb;
+        stroke-width: 3px;
+        stroke-linejoin: round;
       }
       .pinlabel {
-        fill: #202b29; font: 11px/1.2 system-ui, sans-serif;
+        fill: #202b29;
+        font:
+          11px/1.2 system-ui,
+          sans-serif;
       }
       .arealabel {
-        fill: #55605a; font: 600 10px/1 system-ui, sans-serif; letter-spacing: 0.08em;
+        fill: #55605a;
+        font:
+          600 10px/1 system-ui,
+          sans-serif;
+        letter-spacing: 0.08em;
       }
       .leader {
-        stroke: #55605a; stroke-width: 1; opacity: 0.7;
+        stroke: #55605a;
+        stroke-width: 1;
+        opacity: 0.7;
       }
       .credit {
-        fill: #3f4a43; font: 10px/1 system-ui, sans-serif; text-anchor: end; paint-order: stroke; stroke: #f4f1eb; stroke-width: 3px;
+        fill: #3f4a43;
+        font:
+          10px/1 system-ui,
+          sans-serif;
+        text-anchor: end;
+        paint-order: stroke;
+        stroke: #f4f1eb;
+        stroke-width: 3px;
       }
       .scalebar {
-        stroke: #3f4a43; stroke-width: 2; stroke-linecap: round;
+        stroke: #3f4a43;
+        stroke-width: 2;
+        stroke-linecap: round;
       }
       .scaletext {
-        fill: #3f4a43; font: 600 10px/1 system-ui, sans-serif; letter-spacing: 0.04em; paint-order: stroke; stroke: #f4f1eb; stroke-width: 3px;
+        fill: #3f4a43;
+        font:
+          600 10px/1 system-ui,
+          sans-serif;
+        letter-spacing: 0.04em;
+        paint-order: stroke;
+        stroke: #f4f1eb;
+        stroke-width: 3px;
       }
       #map-svg.street .pinlabel {
         stroke: #fff;
       }
       .mapctl {
-        position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
       }
       .mapctl button {
-        min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid #bbc8c0; border-radius: 8px; background: #fffdf8; color: #202b29; font: 600 16px/1 system-ui, sans-serif; cursor: pointer;
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
+        border: 1px solid #bbc8c0;
+        border-radius: 8px;
+        background: #fffdf8;
+        color: #202b29;
+        font:
+          600 16px/1 system-ui,
+          sans-serif;
+        cursor: pointer;
       }
       .mapctl button:hover {
         border-color: #156c60;
       }
       .mapctl button:focus-visible {
-        outline: 3px solid #156c60; outline-offset: 1px;
+        outline: 3px solid #156c60;
+        outline-offset: 1px;
       }
       .mapinfo {
-        max-width: 560px; margin-top: 14px; padding: 14px 16px; background: #e1ece6; border-radius: 12px; font-size: 15px;
+        max-width: 560px;
+        margin-top: 14px;
+        padding: 14px 16px;
+        background: #e1ece6;
+        border-radius: 12px;
+        font-size: 15px;
       }
       .mapinfo p {
-        margin: 0 0 6px; max-width: none;
+        margin: 0 0 6px;
+        max-width: none;
       }
       .mapinfo-name {
         font-weight: 600;
       }
       .mapinfo-how {
-        color: #4a544d; font-size: 14px;
+        color: #4a544d;
+        font-size: 14px;
       }
       .mapinfo-links a {
         margin-right: 14px;
       }
       .maphelp {
-        max-width: 560px; font-size: 13px; color: #55605a; margin: 10px 0 0;
+        max-width: 560px;
+        font-size: 13px;
+        color: #55605a;
+        margin: 10px 0 0;
       }
       .mapfig figcaption {
-        max-width: 560px; font-size: 13px; color: #55605a; margin-top: 10px;
+        max-width: 560px;
+        font-size: 13px;
+        color: #55605a;
+        margin-top: 10px;
       }
       .places {
-        list-style: none; max-width: 560px; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; font-size: 14px;
+        list-style: none;
+        max-width: 560px;
+        padding: 0;
+        margin: 18px 0 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 18px;
+        font-size: 14px;
       }
       .places li {
-        margin: 0; display: flex; gap: 8px; align-items: baseline;
+        margin: 0;
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
       }
       .places .jump {
-        border: 0; background: none; padding: 0; color: #156c60; font: inherit; text-align: left; cursor: pointer; text-decoration: underline;
+        border: 0;
+        background: none;
+        padding: 0;
+        color: #156c60;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        text-decoration: underline;
       }
-      .places .jump:hover, .places .jump:focus-visible {
+      .places .jump:hover,
+      .places .jump:focus-visible {
         color: #0d4a41;
       }
       .places .n {
-        font-variant-numeric: tabular-nums; color: #55605a; font-size: 12px; min-width: 1.4em;
+        font-variant-numeric: tabular-nums;
+        color: #55605a;
+        font-size: 12px;
+        min-width: 1.4em;
       }
       .places .what {
         color: #55605a;
       }
       @media (max-width: 650px) {
-      .mapbox {
-        height: 380px;
-      }
-      .places {
-        grid-template-columns: 1fr;
-      }
+        .mapbox {
+          height: 380px;
+        }
+        .places {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
@@ -342,124 +493,128 @@
         near Filamen, 1.1 km away in a straight line with no footpath that
         OpenStreetMap can find, which is why that one is a Gojek ride.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Place</th>
-            <th>Nearest busway stop</th>
-            <th>Walk</th>
-            <th>Busway routes</th>
-            <th>What else reaches it</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Place">DJL Print</td>
-            <td data-label="Nearest busway stop">Sumur Bor</td>
-            <td data-label="Walk">1.9 km</td>
-            <td data-label="Busway routes">3, 3F</td>
-            <td data-label="What else reaches it">
-              3E and JAK.52 stop on Jl. Rawa Bengkel, 840 m from the door;
-              JAK.80, 640 m
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Place">Filamen</td>
-            <td data-label="Nearest busway stop">Flyover Raya Bogor</td>
-            <td data-label="Walk">7.3 km</td>
-            <td data-label="Busway routes">7, 7F</td>
-            <td data-label="What else reaches it">
-              D11, 1.1 km away in a straight line, but no footpath reaches it
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Place">Kreatif 3D</td>
-            <td data-label="Nearest busway stop">Museum Sejarah Jakarta</td>
-            <td data-label="Walk">150 m</td>
-            <td data-label="Busway routes">1, 12, 3H</td>
-            <td data-label="What else reaches it">—</td>
-          </tr>
-          <tr>
-            <td data-label="Place">Kreatif 3D, second address</td>
-            <td data-label="Nearest busway stop">Bandengan</td>
-            <td data-label="Walk">400 m</td>
-            <td data-label="Busway routes">12</td>
-            <td data-label="What else reaches it">—</td>
-          </tr>
-          <tr>
-            <td data-label="Place">FOMU</td>
-            <td data-label="Nearest busway stop">Damai</td>
-            <td data-label="Walk">820 m</td>
-            <td data-label="Busway routes">2A, 3, 3F, 3H, 8</td>
-            <td data-label="What else reaches it">—</td>
-          </tr>
-          <tr>
-            <td data-label="Place">Layerhaus</td>
-            <td data-label="Nearest busway stop">Harmoni Arah Utara</td>
-            <td data-label="Walk">640 m</td>
-            <td data-label="Busway routes">1, 3H</td>
-            <td data-label="What else reaches it">—</td>
-          </tr>
-          <tr>
-            <td data-label="Place">Evolusi 3D</td>
-            <td data-label="Nearest busway stop">CBD Ciledug</td>
-            <td data-label="Walk">4.9 km</td>
-            <td data-label="Busway routes">13</td>
-            <td data-label="What else reaches it">JAK.51, 1.2 km</td>
-          </tr>
-          <tr>
-            <td data-label="Place">3D Zaiku Indonesia</td>
-            <td data-label="Nearest busway stop">Pos Pengumben</td>
-            <td data-label="Walk">1.7 km</td>
-            <td data-label="Busway routes">8</td>
-            <td data-label="What else reaches it">
-              8D and JAK.53 at the door, 15 m
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Place">IndoCart, Harco Mangga Dua</td>
-            <td data-label="Nearest busway stop">Gunung Sahari</td>
-            <td data-label="Walk">830 m</td>
-            <td data-label="Busway routes">5, 12, 10H</td>
-            <td data-label="What else reaches it">—</td>
-          </tr>
-          <tr>
-            <td data-label="Place">IndoCart, BSD</td>
-            <td data-label="Nearest busway stop">CBD Ciledug</td>
-            <td data-label="Walk">11 km</td>
-            <td data-label="Busway routes">13</td>
-            <td data-label="What else reaches it">S11, 1.1 km</td>
-          </tr>
-          <tr>
-            <td data-label="Place">Raja3D</td>
-            <td data-label="Nearest busway stop">Kampung Melayu</td>
-            <td data-label="Walk">1.6 km</td>
-            <td data-label="Busway routes">5, 5C, 7, 11</td>
-            <td data-label="What else reaches it">JAK.43B, 230 m; 5N, 250 m</td>
-          </tr>
-          <tr>
-            <td data-label="Place">Klix3d</td>
-            <td data-label="Nearest busway stop">Pasar Baru Timur</td>
-            <td data-label="Walk">520 m</td>
-            <td data-label="Busway routes">5, 10H</td>
-            <td data-label="What else reaches it">—</td>
-          </tr>
-          <tr>
-            <td data-label="Place">Indoestri Makerspace</td>
-            <td data-label="Nearest busway stop">Jembatan Baru</td>
-            <td data-label="Walk">2.5 km</td>
-            <td data-label="Busway routes">2A, 3, 3F</td>
-            <td data-label="What else reaches it">3E, 85 m</td>
-          </tr>
-          <tr>
-            <td data-label="Place">Jakarta Creative Hub</td>
-            <td data-label="Nearest busway stop">Tosari</td>
-            <td data-label="Walk">1.2 km</td>
-            <td data-label="Busway routes">1, 6A, 6B</td>
-            <td data-label="What else reaches it">5F and 8C, 350 m</td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Place</th>
+              <th>Nearest busway stop</th>
+              <th>Walk</th>
+              <th>Busway routes</th>
+              <th>What else reaches it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Place">DJL Print</td>
+              <td data-label="Nearest busway stop">Sumur Bor</td>
+              <td data-label="Walk">1.9 km</td>
+              <td data-label="Busway routes">3, 3F</td>
+              <td data-label="What else reaches it">
+                3E and JAK.52 stop on Jl. Rawa Bengkel, 840 m from the door;
+                JAK.80, 640 m
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Place">Filamen</td>
+              <td data-label="Nearest busway stop">Flyover Raya Bogor</td>
+              <td data-label="Walk">7.3 km</td>
+              <td data-label="Busway routes">7, 7F</td>
+              <td data-label="What else reaches it">
+                D11, 1.1 km away in a straight line, but no footpath reaches it
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Place">Kreatif 3D</td>
+              <td data-label="Nearest busway stop">Museum Sejarah Jakarta</td>
+              <td data-label="Walk">150 m</td>
+              <td data-label="Busway routes">1, 12, 3H</td>
+              <td data-label="What else reaches it">—</td>
+            </tr>
+            <tr>
+              <td data-label="Place">Kreatif 3D, second address</td>
+              <td data-label="Nearest busway stop">Bandengan</td>
+              <td data-label="Walk">400 m</td>
+              <td data-label="Busway routes">12</td>
+              <td data-label="What else reaches it">—</td>
+            </tr>
+            <tr>
+              <td data-label="Place">FOMU</td>
+              <td data-label="Nearest busway stop">Damai</td>
+              <td data-label="Walk">820 m</td>
+              <td data-label="Busway routes">2A, 3, 3F, 3H, 8</td>
+              <td data-label="What else reaches it">—</td>
+            </tr>
+            <tr>
+              <td data-label="Place">Layerhaus</td>
+              <td data-label="Nearest busway stop">Harmoni Arah Utara</td>
+              <td data-label="Walk">640 m</td>
+              <td data-label="Busway routes">1, 3H</td>
+              <td data-label="What else reaches it">—</td>
+            </tr>
+            <tr>
+              <td data-label="Place">Evolusi 3D</td>
+              <td data-label="Nearest busway stop">CBD Ciledug</td>
+              <td data-label="Walk">4.9 km</td>
+              <td data-label="Busway routes">13</td>
+              <td data-label="What else reaches it">JAK.51, 1.2 km</td>
+            </tr>
+            <tr>
+              <td data-label="Place">3D Zaiku Indonesia</td>
+              <td data-label="Nearest busway stop">Pos Pengumben</td>
+              <td data-label="Walk">1.7 km</td>
+              <td data-label="Busway routes">8</td>
+              <td data-label="What else reaches it">
+                8D and JAK.53 at the door, 15 m
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Place">IndoCart, Harco Mangga Dua</td>
+              <td data-label="Nearest busway stop">Gunung Sahari</td>
+              <td data-label="Walk">830 m</td>
+              <td data-label="Busway routes">5, 12, 10H</td>
+              <td data-label="What else reaches it">—</td>
+            </tr>
+            <tr>
+              <td data-label="Place">IndoCart, BSD</td>
+              <td data-label="Nearest busway stop">CBD Ciledug</td>
+              <td data-label="Walk">11 km</td>
+              <td data-label="Busway routes">13</td>
+              <td data-label="What else reaches it">S11, 1.1 km</td>
+            </tr>
+            <tr>
+              <td data-label="Place">Raja3D</td>
+              <td data-label="Nearest busway stop">Kampung Melayu</td>
+              <td data-label="Walk">1.6 km</td>
+              <td data-label="Busway routes">5, 5C, 7, 11</td>
+              <td data-label="What else reaches it">
+                JAK.43B, 230 m; 5N, 250 m
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Place">Klix3d</td>
+              <td data-label="Nearest busway stop">Pasar Baru Timur</td>
+              <td data-label="Walk">520 m</td>
+              <td data-label="Busway routes">5, 10H</td>
+              <td data-label="What else reaches it">—</td>
+            </tr>
+            <tr>
+              <td data-label="Place">Indoestri Makerspace</td>
+              <td data-label="Nearest busway stop">Jembatan Baru</td>
+              <td data-label="Walk">2.5 km</td>
+              <td data-label="Busway routes">2A, 3, 3F</td>
+              <td data-label="What else reaches it">3E, 85 m</td>
+            </tr>
+            <tr>
+              <td data-label="Place">Jakarta Creative Hub</td>
+              <td data-label="Nearest busway stop">Tosari</td>
+              <td data-label="Walk">1.2 km</td>
+              <td data-label="Busway routes">1, 6A, 6B</td>
+              <td data-label="What else reaches it">5F and 8C, 350 m</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         The stops and corridors come from TransJakarta's own GTFS feed,
         downloaded on 19 December 2026, and each walk is OpenStreetMap's foot
@@ -496,135 +651,146 @@
         less. Five of the seven are in Jakarta; two are in the metro area and
         deliver.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Service</th>
-            <th>Where</th>
-            <th>Rate</th>
-            <th>Minimum</th>
-            <th>What to know</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Service">
-              <a href="https://djl.co.id/pricelist-djl/">DJL Print</a>
-            </td>
-            <td data-label="Where">
-              Jl. Rawa Bengkel No. 29, Pegadungan, Cengkareng, Jakarta Barat;
-              Mon–Sat 08.00–17.00
-            </td>
-            <td data-label="Rate">
-              PLA Rp550/g black or white, Rp750/g colour; PETG Rp750/g
-            </td>
-            <td data-label="Minimum">Rp50,000 per order</td>
-            <td data-label="What to know">
-              A laser and CNC shop that also prints. Build volume 35 × 35 × 35
-              cm, and the weight counted includes support material.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Service">
-              <a href="https://filamen.com/id/harga">Filamen</a>
-            </td>
-            <td data-label="Where">
-              Online, instant quote; workshop in Tugu, Cimanggis, Depok
-            </td>
-            <td data-label="Rate">
-              PLA Rp800/g, PETG Rp1,000/g, ABS Rp1,200/g, TPU Rp1,800/g
-            </td>
-            <td data-label="Minimum">Not published</td>
-            <td data-label="What to know">
-              Upload the file and the quote comes back on the page. Also prints
-              resin, from Rp2,500/g.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Service">
-              <a href="https://kreatif3d.id/">Kreatif 3D</a>
-            </td>
-            <td data-label="Where">
-              Jl. Cengkeh No. 22J, Pinangsia, Taman Sari, Jakarta Barat; a
-              second address on Jl. Bandengan Selatan, Penjaringan, Jakarta
-              Utara
-            </td>
-            <td data-label="Rate">From Rp900/g</td>
-            <td data-label="Minimum">Not published</td>
-            <td data-label="What to know">
-              Also does 3D modelling and scanning, so it can start from a photo
-              or a broken part rather than a file.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Service">
-              <a
-                href="https://www.tokopedia.com/stayhomestore/jasa-cetak-3d-print-3-dimensi-custom-print-bambulab-p1p-pla-7f936"
-                >Stayhomestore (Tokopedia)</a
-              >
-            </td>
-            <td data-label="Where">Ships from Jakarta Utara</td>
-            <td data-label="Rate">Rp1,200/g PLA, printed on a Bambu Lab P1P</td>
-            <td data-label="Minimum">20 pieces</td>
-            <td data-label="What to know">
-              The cheapest per-gram listing found on the marketplace, but the
-              20-piece minimum rules it out for one part. Shipping from Rp8,000.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Service">
-              <a href="https://fomu.co.id/harga-jasa-3d-print-jakarta/">FOMU</a>
-            </td>
-            <td data-label="Where">
-              Workshop at Jl. Daan Mogot II No. 100, Duri Kepa, Jakarta Barat
-            </td>
-            <td data-label="Rate">FDM from Rp1,750/g, resin from Rp12,000/g</td>
-            <td data-label="Minimum">None</td>
-            <td data-label="What to know">
-              Seventy-plus machines, printing in Jakarta since 2015, same-day
-              delivery inside Jakarta, small parts usually 1–2 days. Finishing
-              is quoted separately.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Service">
-              <a href="https://layerhaus.id/id/harga-jasa-3d-printing"
-                >Layerhaus</a
-              >
-            </td>
-            <td data-label="Where">
-              Studio at Jl. Pembangunan II No. 9A, Petojo Utara, Gambir, Jakarta
-              Pusat; visits by appointment, Mon–Sat 09.00–17.00
-            </td>
-            <td data-label="Rate">
-              PLA+ Rp1,800/g, PETG Rp2,000/g, ABS Rp2,500/g, PLA-CF Rp2,000/g;
-              resin from Rp5,000/g
-            </td>
-            <td data-label="Minimum">Rp100,000 per order</td>
-            <td data-label="What to know">
-              Fourteen filaments and three resins on the list, which is the
-              widest range found here. 3–10 working days, faster on request at
-              extra cost.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Service">
-              <a href="https://evolusi3d.com/jasa-3d-print-jakarta/"
-                >Evolusi 3D</a
-              >
-            </td>
-            <td data-label="Where">
-              Taman Villa Meruya H3 No. 26, Tangerang; delivers across Jakarta
-            </td>
-            <td data-label="Rate">Quoted after the file, no rate published</td>
-            <td data-label="Minimum">Not published</td>
-            <td data-label="What to know">
-              Industrial machines and a scan service; same-day delivery inside
-              Jakarta on request.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Where</th>
+              <th>Rate</th>
+              <th>Minimum</th>
+              <th>What to know</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Service">
+                <a href="https://djl.co.id/pricelist-djl/">DJL Print</a>
+              </td>
+              <td data-label="Where">
+                Jl. Rawa Bengkel No. 29, Pegadungan, Cengkareng, Jakarta Barat;
+                Mon–Sat 08.00–17.00
+              </td>
+              <td data-label="Rate">
+                PLA Rp550/g black or white, Rp750/g colour; PETG Rp750/g
+              </td>
+              <td data-label="Minimum">Rp50,000 per order</td>
+              <td data-label="What to know">
+                A laser and CNC shop that also prints. Build volume 35 × 35 × 35
+                cm, and the weight counted includes support material.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Service">
+                <a href="https://filamen.com/id/harga">Filamen</a>
+              </td>
+              <td data-label="Where">
+                Online, instant quote; workshop in Tugu, Cimanggis, Depok
+              </td>
+              <td data-label="Rate">
+                PLA Rp800/g, PETG Rp1,000/g, ABS Rp1,200/g, TPU Rp1,800/g
+              </td>
+              <td data-label="Minimum">Not published</td>
+              <td data-label="What to know">
+                Upload the file and the quote comes back on the page. Also
+                prints resin, from Rp2,500/g.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Service">
+                <a href="https://kreatif3d.id/">Kreatif 3D</a>
+              </td>
+              <td data-label="Where">
+                Jl. Cengkeh No. 22J, Pinangsia, Taman Sari, Jakarta Barat; a
+                second address on Jl. Bandengan Selatan, Penjaringan, Jakarta
+                Utara
+              </td>
+              <td data-label="Rate">From Rp900/g</td>
+              <td data-label="Minimum">Not published</td>
+              <td data-label="What to know">
+                Also does 3D modelling and scanning, so it can start from a
+                photo or a broken part rather than a file.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Service">
+                <a
+                  href="https://www.tokopedia.com/stayhomestore/jasa-cetak-3d-print-3-dimensi-custom-print-bambulab-p1p-pla-7f936"
+                  >Stayhomestore (Tokopedia)</a
+                >
+              </td>
+              <td data-label="Where">Ships from Jakarta Utara</td>
+              <td data-label="Rate">
+                Rp1,200/g PLA, printed on a Bambu Lab P1P
+              </td>
+              <td data-label="Minimum">20 pieces</td>
+              <td data-label="What to know">
+                The cheapest per-gram listing found on the marketplace, but the
+                20-piece minimum rules it out for one part. Shipping from
+                Rp8,000.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Service">
+                <a href="https://fomu.co.id/harga-jasa-3d-print-jakarta/"
+                  >FOMU</a
+                >
+              </td>
+              <td data-label="Where">
+                Workshop at Jl. Daan Mogot II No. 100, Duri Kepa, Jakarta Barat
+              </td>
+              <td data-label="Rate">
+                FDM from Rp1,750/g, resin from Rp12,000/g
+              </td>
+              <td data-label="Minimum">None</td>
+              <td data-label="What to know">
+                Seventy-plus machines, printing in Jakarta since 2015, same-day
+                delivery inside Jakarta, small parts usually 1–2 days. Finishing
+                is quoted separately.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Service">
+                <a href="https://layerhaus.id/id/harga-jasa-3d-printing"
+                  >Layerhaus</a
+                >
+              </td>
+              <td data-label="Where">
+                Studio at Jl. Pembangunan II No. 9A, Petojo Utara, Gambir,
+                Jakarta Pusat; visits by appointment, Mon–Sat 09.00–17.00
+              </td>
+              <td data-label="Rate">
+                PLA+ Rp1,800/g, PETG Rp2,000/g, ABS Rp2,500/g, PLA-CF Rp2,000/g;
+                resin from Rp5,000/g
+              </td>
+              <td data-label="Minimum">Rp100,000 per order</td>
+              <td data-label="What to know">
+                Fourteen filaments and three resins on the list, which is the
+                widest range found here. 3–10 working days, faster on request at
+                extra cost.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Service">
+                <a href="https://evolusi3d.com/jasa-3d-print-jakarta/"
+                  >Evolusi 3D</a
+                >
+              </td>
+              <td data-label="Where">
+                Taman Villa Meruya H3 No. 26, Tangerang; delivers across Jakarta
+              </td>
+              <td data-label="Rate">
+                Quoted after the file, no rate published
+              </td>
+              <td data-label="Minimum">Not published</td>
+              <td data-label="What to know">
+                Industrial machines and a scan service; same-day delivery inside
+                Jakarta on request.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="one-small-part">
         What one small part actually costs<button
@@ -645,44 +811,46 @@
         and delivery are extra, and DJL counts support in the weight it charges
         for.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Part weight</th>
-            <th>DJL</th>
-            <th>Filamen</th>
-            <th>Kreatif 3D</th>
-            <th>FOMU</th>
-            <th>Layerhaus</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Part weight">20 g</td>
-            <td data-label="DJL">Rp50,000 (minimum)</td>
-            <td data-label="Filamen">Rp16,000</td>
-            <td data-label="Kreatif 3D">Rp18,000</td>
-            <td data-label="FOMU">Rp35,000</td>
-            <td data-label="Layerhaus">Rp100,000 (minimum)</td>
-          </tr>
-          <tr>
-            <td data-label="Part weight">100 g</td>
-            <td data-label="DJL">Rp55,000</td>
-            <td data-label="Filamen">Rp80,000</td>
-            <td data-label="Kreatif 3D">Rp90,000</td>
-            <td data-label="FOMU">Rp175,000</td>
-            <td data-label="Layerhaus">Rp180,000</td>
-          </tr>
-          <tr>
-            <td data-label="Part weight">500 g</td>
-            <td data-label="DJL">Rp275,000</td>
-            <td data-label="Filamen">Rp400,000</td>
-            <td data-label="Kreatif 3D">Rp450,000</td>
-            <td data-label="FOMU">Rp875,000</td>
-            <td data-label="Layerhaus">Rp900,000</td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Part weight</th>
+              <th>DJL</th>
+              <th>Filamen</th>
+              <th>Kreatif 3D</th>
+              <th>FOMU</th>
+              <th>Layerhaus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Part weight">20 g</td>
+              <td data-label="DJL">Rp50,000 (minimum)</td>
+              <td data-label="Filamen">Rp16,000</td>
+              <td data-label="Kreatif 3D">Rp18,000</td>
+              <td data-label="FOMU">Rp35,000</td>
+              <td data-label="Layerhaus">Rp100,000 (minimum)</td>
+            </tr>
+            <tr>
+              <td data-label="Part weight">100 g</td>
+              <td data-label="DJL">Rp55,000</td>
+              <td data-label="Filamen">Rp80,000</td>
+              <td data-label="Kreatif 3D">Rp90,000</td>
+              <td data-label="FOMU">Rp175,000</td>
+              <td data-label="Layerhaus">Rp180,000</td>
+            </tr>
+            <tr>
+              <td data-label="Part weight">500 g</td>
+              <td data-label="DJL">Rp275,000</td>
+              <td data-label="Filamen">Rp400,000</td>
+              <td data-label="Kreatif 3D">Rp450,000</td>
+              <td data-label="FOMU">Rp875,000</td>
+              <td data-label="Layerhaus">Rp900,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         So a small bracket or a dock part lands between about Rp16,000 and
         Rp50,000 if you pick the service by its minimum, and the cheapest rate
@@ -707,129 +875,132 @@
         through its official marketplace store and Urban Republic shops. Evolusi
         3D is the other side of the toll road in Meruya, Tangerang.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Shop</th>
-            <th>Address</th>
-            <th>Brands</th>
-            <th>Service</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Shop">
-              <a href="https://www.3dfilament.co.id/contact"
-                >3D Zaiku Indonesia (PT Tridi Zaiku Indonesia)</a
-              >
-            </td>
-            <td data-label="Address">
-              Jl. Raya Pos Pengumben No. 20D, Srengseng, Kembangan, Jakarta
-              Barat 11610; Mon–Sat 09.00–17.00
-            </td>
-            <td data-label="Brands">
-              Anycubic, Creality, Anet, Sovol, Flashforge, Creatbot, Bambu Lab;
-              filament from eSUN, SUNLU, Elegoo and Bambu Lab
-            </td>
-            <td data-label="Service">
-              Warranty on the printers it sells. Its own pitch is that it is
-              Bambu Lab's only official distributor and that units from
-              resellers arrive region-locked, which is a sales claim, not
-              something checked here.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Shop">
-              <a href="https://indocart.com/pages/faq"
-                >IndoCart (PT Warna Warni Kreasi)</a
-              >
-            </td>
-            <td data-label="Address">
-              Ruko Harco Mangga Dua Blok M No. 2, Jakarta Pusat, Mon–Fri
-              09.00–18.00 and Sat 09.00–17.00; second store at Ruko Golden
-              Boulevard Blok I/9-11, BSD, Tangerang Selatan
-            </td>
-            <td data-label="Brands">
-              Bambu Lab (authorised distributor), Creality, Elegoo, Flashforge,
-              HeyGears, Phrozen, Snapmaker
-            </td>
-            <td data-label="Service">
-              12-month warranty on printers and scanners, repairs for units
-              bought there, and out-of-town units can be sent to the BSD store.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Shop">
-              <a href="https://printer3d.co.id/kontak/"
-                >Raja3D (PT Kirana Sakti Komputindo)</a
-              >
-            </td>
-            <td data-label="Address">
-              Jl. Tebet Raya No. 94, Tebet Timur, Jakarta Selatan 12820; visits
-              by appointment
-            </td>
-            <td data-label="Brands">Bambu Lab and Tiertime, 11 models</td>
-            <td data-label="Service">
-              Warranty and a technician service in Jakarta, plus training for a
-              team. Also runs a print service on the same premises.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Shop">
-              <a
-                href="https://www.engineering10.com/ID/Jakarta/447067102129674/Klix3d"
-                >Klix3d</a
-              >
-            </td>
-            <td data-label="Address">
-              Annex Lt. 3, Jl. Gunung Sahari Raya No. 78, Jakarta Pusat 10610;
-              Mon–Fri 09.00–17.00, (021) 4287-9860
-            </td>
-            <td data-label="Brands">
-              MakerBot, Flashforge, EnvisionTEC, Shining3D and Fuel3D
-            </td>
-            <td data-label="Service">
-              The oldest of these, and the only one whose site names a service
-              centre for the machines it sells. Also prints for customers.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Shop">
-              <a
-                href="https://inet.detik.com/consumer/d-8389005/teklab-jadi-distributor-printer-3d-bambu-lab-di-indonesia"
-                >TekLab (PT Tek Lab Indonesia)</a
-              >
-            </td>
-            <td data-label="Address">
-              Official store on Tokopedia and in Urban Republic shops; no
-              walk-in workshop address published
-            </td>
-            <td data-label="Brands">Bambu Lab A1 series and P1S</td>
-            <td data-label="Service">
-              Became Bambu Lab's distributor in Indonesia in March 2026 and
-              sells official units with after-sales support.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Shop">
-              <a href="https://evolusi3d.com/jasa-3d-print-jakarta/"
-                >Evolusi 3D</a
-              >
-            </td>
-            <td data-label="Address">
-              Taman Villa Meruya H3 No. 26, Tangerang
-            </td>
-            <td data-label="Brands">
-              Sells printers and runs a print and scan bureau; brand list not
-              published as a catalogue
-            </td>
-            <td data-label="Service">
-              Service bureau first: it will print, scan, repair a mesh or build
-              the CAD, and sells the machine if you get that far.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Shop</th>
+              <th>Address</th>
+              <th>Brands</th>
+              <th>Service</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Shop">
+                <a href="https://www.3dfilament.co.id/contact"
+                  >3D Zaiku Indonesia (PT Tridi Zaiku Indonesia)</a
+                >
+              </td>
+              <td data-label="Address">
+                Jl. Raya Pos Pengumben No. 20D, Srengseng, Kembangan, Jakarta
+                Barat 11610; Mon–Sat 09.00–17.00
+              </td>
+              <td data-label="Brands">
+                Anycubic, Creality, Anet, Sovol, Flashforge, Creatbot, Bambu
+                Lab; filament from eSUN, SUNLU, Elegoo and Bambu Lab
+              </td>
+              <td data-label="Service">
+                Warranty on the printers it sells. Its own pitch is that it is
+                Bambu Lab's only official distributor and that units from
+                resellers arrive region-locked, which is a sales claim, not
+                something checked here.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Shop">
+                <a href="https://indocart.com/pages/faq"
+                  >IndoCart (PT Warna Warni Kreasi)</a
+                >
+              </td>
+              <td data-label="Address">
+                Ruko Harco Mangga Dua Blok M No. 2, Jakarta Pusat, Mon–Fri
+                09.00–18.00 and Sat 09.00–17.00; second store at Ruko Golden
+                Boulevard Blok I/9-11, BSD, Tangerang Selatan
+              </td>
+              <td data-label="Brands">
+                Bambu Lab (authorised distributor), Creality, Elegoo,
+                Flashforge, HeyGears, Phrozen, Snapmaker
+              </td>
+              <td data-label="Service">
+                12-month warranty on printers and scanners, repairs for units
+                bought there, and out-of-town units can be sent to the BSD
+                store.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Shop">
+                <a href="https://printer3d.co.id/kontak/"
+                  >Raja3D (PT Kirana Sakti Komputindo)</a
+                >
+              </td>
+              <td data-label="Address">
+                Jl. Tebet Raya No. 94, Tebet Timur, Jakarta Selatan 12820;
+                visits by appointment
+              </td>
+              <td data-label="Brands">Bambu Lab and Tiertime, 11 models</td>
+              <td data-label="Service">
+                Warranty and a technician service in Jakarta, plus training for
+                a team. Also runs a print service on the same premises.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Shop">
+                <a
+                  href="https://www.engineering10.com/ID/Jakarta/447067102129674/Klix3d"
+                  >Klix3d</a
+                >
+              </td>
+              <td data-label="Address">
+                Annex Lt. 3, Jl. Gunung Sahari Raya No. 78, Jakarta Pusat 10610;
+                Mon–Fri 09.00–17.00, (021) 4287-9860
+              </td>
+              <td data-label="Brands">
+                MakerBot, Flashforge, EnvisionTEC, Shining3D and Fuel3D
+              </td>
+              <td data-label="Service">
+                The oldest of these, and the only one whose site names a service
+                centre for the machines it sells. Also prints for customers.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Shop">
+                <a
+                  href="https://inet.detik.com/consumer/d-8389005/teklab-jadi-distributor-printer-3d-bambu-lab-di-indonesia"
+                  >TekLab (PT Tek Lab Indonesia)</a
+                >
+              </td>
+              <td data-label="Address">
+                Official store on Tokopedia and in Urban Republic shops; no
+                walk-in workshop address published
+              </td>
+              <td data-label="Brands">Bambu Lab A1 series and P1S</td>
+              <td data-label="Service">
+                Became Bambu Lab's distributor in Indonesia in March 2026 and
+                sells official units with after-sales support.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Shop">
+                <a href="https://evolusi3d.com/jasa-3d-print-jakarta/"
+                  >Evolusi 3D</a
+                >
+              </td>
+              <td data-label="Address">
+                Taman Villa Meruya H3 No. 26, Tangerang
+              </td>
+              <td data-label="Brands">
+                Sells printers and runs a print and scan bureau; brand list not
+                published as a catalogue
+              </td>
+              <td data-label="Service">
+                Service bureau first: it will print, scan, repair a mesh or
+                build the CAD, and sells the machine if you get that far.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="machine-and-spool">
         What a machine and a spool cost<button
@@ -847,57 +1018,59 @@
         19 December 2026. They are list prices, not the cheapest listing on a
         marketplace, and none of them includes filament.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Machine</th>
-            <th>Type</th>
-            <th>Price</th>
-            <th>Shop</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Machine">Creality Ender-3 V3 SE</td>
-            <td data-label="Type">FDM, bedslinger, 220 mm cube</td>
-            <td data-label="Price">Rp2,880,000</td>
-            <td data-label="Shop">IndoCart</td>
-          </tr>
-          <tr>
-            <td data-label="Machine">Bambu Lab A1 mini</td>
-            <td data-label="Type">FDM, 180 mm cube, 500 mm/s</td>
-            <td data-label="Price">
-              Rp4,199,000 unit only; Rp4,619,000 at 3D Zaiku; Rp6,899,000 at
-              IndoCart
-            </td>
-            <td data-label="Shop">Evolusi 3D, 3D Zaiku, IndoCart</td>
-          </tr>
-          <tr>
-            <td data-label="Machine">Bambu Lab A1</td>
-            <td data-label="Type">FDM, 256 mm cube</td>
-            <td data-label="Price">Rp5,699,000</td>
-            <td data-label="Shop">IndoCart</td>
-          </tr>
-          <tr>
-            <td data-label="Machine">Elegoo Centauri Carbon</td>
-            <td data-label="Type">FDM, enclosed CoreXY</td>
-            <td data-label="Price">Rp6,867,000</td>
-            <td data-label="Shop">IndoCart</td>
-          </tr>
-          <tr>
-            <td data-label="Machine">Creality Halot X1 Neo</td>
-            <td data-label="Type">Resin, 9K LCD</td>
-            <td data-label="Price">Rp3,913,000</td>
-            <td data-label="Shop">IndoCart</td>
-          </tr>
-          <tr>
-            <td data-label="Machine">Flashforge Adventurer AD5X</td>
-            <td data-label="Type">FDM, multicolour, enclosed</td>
-            <td data-label="Price">Rp9,520,000</td>
-            <td data-label="Shop">3D Zaiku</td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Machine</th>
+              <th>Type</th>
+              <th>Price</th>
+              <th>Shop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Machine">Creality Ender-3 V3 SE</td>
+              <td data-label="Type">FDM, bedslinger, 220 mm cube</td>
+              <td data-label="Price">Rp2,880,000</td>
+              <td data-label="Shop">IndoCart</td>
+            </tr>
+            <tr>
+              <td data-label="Machine">Bambu Lab A1 mini</td>
+              <td data-label="Type">FDM, 180 mm cube, 500 mm/s</td>
+              <td data-label="Price">
+                Rp4,199,000 unit only; Rp4,619,000 at 3D Zaiku; Rp6,899,000 at
+                IndoCart
+              </td>
+              <td data-label="Shop">Evolusi 3D, 3D Zaiku, IndoCart</td>
+            </tr>
+            <tr>
+              <td data-label="Machine">Bambu Lab A1</td>
+              <td data-label="Type">FDM, 256 mm cube</td>
+              <td data-label="Price">Rp5,699,000</td>
+              <td data-label="Shop">IndoCart</td>
+            </tr>
+            <tr>
+              <td data-label="Machine">Elegoo Centauri Carbon</td>
+              <td data-label="Type">FDM, enclosed CoreXY</td>
+              <td data-label="Price">Rp6,867,000</td>
+              <td data-label="Shop">IndoCart</td>
+            </tr>
+            <tr>
+              <td data-label="Machine">Creality Halot X1 Neo</td>
+              <td data-label="Type">Resin, 9K LCD</td>
+              <td data-label="Price">Rp3,913,000</td>
+              <td data-label="Shop">IndoCart</td>
+            </tr>
+            <tr>
+              <td data-label="Machine">Flashforge Adventurer AD5X</td>
+              <td data-label="Type">FDM, multicolour, enclosed</td>
+              <td data-label="Price">Rp9,520,000</td>
+              <td data-label="Shop">3D Zaiku</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         The same three shops' filament prices, per 1 kg spool: Elegoo PLA
         Rp150,000, eSUN PLA Basic Rp154,560, SUNLU PLA+ Rp170,000, Bambu Lab PLA

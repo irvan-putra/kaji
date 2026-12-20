@@ -7,50 +7,86 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       @media (max-width: 650px) {
-      table, tbody, tr, td {
-        display: block; width: 100% !important;
-      }
-      tr {
-        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; margin: 0 0 18px; padding: 8px 16px;
-      }
-      td:before {
-        content: attr(data-label); display: block; color: #597269; font: 600 11px/1.5 system-ui; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
-      }
-      td:first-child {
-        font-size: 21px;
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100% !important;
+        }
+        tr {
+          background: #fffdf8;
+          border: 1px solid #d9dfda;
+          border-radius: 12px;
+          margin: 0 0 18px;
+          padding: 8px 16px;
+        }
+        td:before {
+          content: attr(data-label);
+          display: block;
+          color: #597269;
+          font: 600 11px/1.5 system-ui;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 4px;
+        }
+        td:first-child {
+          font-size: 21px;
+        }
+        img {
+          border-radius: 10px;
+        }
       }
       img {
-        border-radius: 10px;
-      }
-      }
-      img {
-        display: block; width: 100%; border-radius: 16px; margin: 30px 0; max-width: 800px;
+        display: block;
+        width: 100%;
+        border-radius: 16px;
+        margin: 30px 0;
+        max-width: 800px;
       }
       .cards {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
       }
       .card {
-        padding: 22px; border: 1px solid #d9dfda; background: #fffdf8; border-radius: 14px; min-width: 0;
+        padding: 22px;
+        border: 1px solid #d9dfda;
+        background: #fffdf8;
+        border-radius: 14px;
+        min-width: 0;
       }
       .card h3 {
-        font-size: 23px; margin: 0 0 12px;
+        font-size: 23px;
+        margin: 0 0 12px;
       }
       code {
-        font-size: 0.9em; overflow-wrap: anywhere; white-space: normal;
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+        white-space: normal;
       }
       @media (max-width: 700px) {
-      .cards {
-        grid-template-columns: 1fr;
-      }
+        .cards {
+          grid-template-columns: 1fr;
+        }
       }
       .fig {
-        display: block; max-width: 800px; background: #fffdf8; border: 1px solid #d9dfda; border-radius: 16px; margin: 30px 0; padding: 18px;
+        display: block;
+        max-width: 800px;
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 16px;
+        margin: 30px 0;
+        padding: 18px;
       }
       .fig svg {
-        width: 100%; height: auto;
+        width: 100%;
+        height: auto;
       }
       .figcap {
-        font-size: 14px; color: #597269; margin-top: 10px;
+        font-size: 14px;
+        color: #597269;
+        margin-top: 10px;
       }
     </style>
   </head>
@@ -87,47 +123,50 @@
           #
         </button>
       </h2>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Piece</th>
-            <th>What it is</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Piece">Pen strokes as symbols</td>
-            <td data-label="What it is">
-              Pen points snap to a grid, so a word becomes a walk in eight
-              directions plus pen-down and pen-up: ten symbols in total. The
-              same tokenizer handles handwriting and drawings.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Piece">Tokens</td>
-            <td data-label="What it is">
-              Byte-pair encoding merges common runs of moves into tokens. The
-              post's example word goes from 156 moves to 47 tokens, and
-              sequences end up 3.2&times; shorter.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Piece">Model</td>
-            <td data-label="What it is">
-              A plain decoder-only transformer that cross-attends to what it is
-              told: the text to write, for handwriting, or a SigLIP 2 vector, so
-              a typed phrase can stand in for a picture, for drawings.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Piece">Sizes</td>
-            <td data-label="What it is">
-              6M parameters for handwriting, 54M for drawing. Training took
-              about 8 minutes and about 35 minutes on an 8&times;A100 node.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Piece</th>
+              <th>What it is</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Piece">Pen strokes as symbols</td>
+              <td data-label="What it is">
+                Pen points snap to a grid, so a word becomes a walk in eight
+                directions plus pen-down and pen-up: ten symbols in total. The
+                same tokenizer handles handwriting and drawings.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Piece">Tokens</td>
+              <td data-label="What it is">
+                Byte-pair encoding merges common runs of moves into tokens. The
+                post's example word goes from 156 moves to 47 tokens, and
+                sequences end up 3.2&times; shorter.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Piece">Model</td>
+              <td data-label="What it is">
+                A plain decoder-only transformer that cross-attends to what it
+                is told: the text to write, for handwriting, or a SigLIP 2
+                vector, so a typed phrase can stand in for a picture, for
+                drawings.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Piece">Sizes</td>
+              <td data-label="What it is">
+                6M parameters for handwriting, 54M for drawing. Training took
+                about 8 minutes and about 35 minutes on an 8&times;A100 node.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <figure class="fig">
         <svg
           viewBox="0 0 720 260"
@@ -279,72 +318,74 @@
         hand it is continuing (1 is perfect, 8.5 is chance); legible is how
         often an OCR model reads a sampled word exactly.
       </p>
-      <div class="table-scroll" tabindex="0"><table>
-        <thead>
-          <tr>
-            <th>Change one thing</th>
-            <th>Effect the post reports</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Change one thing">
-              A tenth of the handwriting data
-            </td>
-            <td data-label="Effect the post reports">
-              Score worsens from 0.716 by +0.050 and style rank slips from 1.9
-              to 3.0. Data is the big row.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Change one thing">No augmentation (drawings)</td>
-            <td data-label="Effect the post reports">
-              The drawing model stops following its prompts: matches-caption
-              falls from 43% to 6%.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Change one thing">
-              One word per sequence (handwriting)
-            </td>
-            <td data-label="Effect the post reports">
-              Style rank collapses from 1.9 to 6.0: the model can no longer pick
-              up a hand.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Change one thing">No pen position</td>
-            <td data-label="Effect the post reports">
-              Nothing for handwriting (+0.001); a small cost on drawings.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Change one thing">No BPE merges</td>
-            <td data-label="Effect the post reports">
-              Score slightly better (&minus;0.010): the merges buy speed
-              (3.2&times; shorter sequences), not quality.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Change one thing">
-              60&times; the vocabulary, or twice the parameters
-            </td>
-            <td data-label="Effect the post reports">
-              No meaningful change either way.
-            </td>
-          </tr>
-          <tr>
-            <td data-label="Change one thing">
-              A Graves-style LSTM on the same tokens
-            </td>
-            <td data-label="Effect the post reports">
-              Only a bit behind on handwriting and still picks up new hands; on
-              drawings, where sequences are several times longer, it falls well
-              behind.
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Change one thing</th>
+              <th>Effect the post reports</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Change one thing">
+                A tenth of the handwriting data
+              </td>
+              <td data-label="Effect the post reports">
+                Score worsens from 0.716 by +0.050 and style rank slips from 1.9
+                to 3.0. Data is the big row.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Change one thing">No augmentation (drawings)</td>
+              <td data-label="Effect the post reports">
+                The drawing model stops following its prompts: matches-caption
+                falls from 43% to 6%.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Change one thing">
+                One word per sequence (handwriting)
+              </td>
+              <td data-label="Effect the post reports">
+                Style rank collapses from 1.9 to 6.0: the model can no longer
+                pick up a hand.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Change one thing">No pen position</td>
+              <td data-label="Effect the post reports">
+                Nothing for handwriting (+0.001); a small cost on drawings.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Change one thing">No BPE merges</td>
+              <td data-label="Effect the post reports">
+                Score slightly better (&minus;0.010): the merges buy speed
+                (3.2&times; shorter sequences), not quality.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Change one thing">
+                60&times; the vocabulary, or twice the parameters
+              </td>
+              <td data-label="Effect the post reports">
+                No meaningful change either way.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Change one thing">
+                A Graves-style LSTM on the same tokens
+              </td>
+              <td data-label="Effect the post reports">
+                Only a bit behind on handwriting and still picks up new hands;
+                on drawings, where sequences are several times longer, it falls
+                well behind.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <h2 id="picking-up-a-new-hand">
         Picking up a new hand<button
           class="permalink"

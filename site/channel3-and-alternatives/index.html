@@ -7,73 +7,154 @@
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
-        font-family: system-ui, sans-serif; color: #202c30; background: #f6f5ef; line-height: 1.55;
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
       }
       .choice {
-        display: flex; gap: 8px; font-weight: 600; align-items: start; margin: 6px 0; font-size: 0.85rem;
+        display: flex;
+        gap: 8px;
+        font-weight: 600;
+        align-items: start;
+        margin: 6px 0;
+        font-size: 0.85rem;
       }
       .choice input {
-        width: 20px; height: 20px; flex: none; margin-top: 2px;
+        width: 20px;
+        height: 20px;
+        flex: none;
+        margin-top: 2px;
       }
       button {
-        font: inherit; padding: 10px 14px; border: 1px solid #176b60; border-radius: 8px; background: #176b60; color: white; cursor: pointer;
+        font: inherit;
+        padding: 10px 14px;
+        border: 1px solid #176b60;
+        border-radius: 8px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
       }
       textarea {
-        font: inherit; width: 100%; box-sizing: border-box; padding: 10px; min-height: 110px;
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        min-height: 110px;
       }
       .muted {
-        font-size: 0.9rem; color: #55605a;
+        font-size: 0.9rem;
+        color: #55605a;
       }
       .scroll {
         overflow-x: auto;
       }
       .permalink {
-        margin-left: 8px; padding: 0 7px; background: transparent; color: #176b60; border: 1px solid transparent; border-radius: 5px; cursor: pointer; font: inherit;
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        cursor: pointer;
+        font: inherit;
       }
       h3 .permalink {
-        margin-left: 0.55rem; padding: 0 0.4rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #55605a; font: inherit; font-size: 0.9rem; line-height: 1.4; cursor: pointer; vertical-align: middle;
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #55605a;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
       }
       .opt {
-        display: flex; gap: 10px; align-items: flex-start; border: 1px solid #cbd8d1; border-radius: 10px; padding: 10px; margin: 8px 0; cursor: pointer;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        border: 1px solid #cbd8d1;
+        border-radius: 10px;
+        padding: 10px;
+        margin: 8px 0;
+        cursor: pointer;
       }
       .opt input {
-        width: 22px; height: 22px; flex: none; margin-top: 2px;
+        width: 22px;
+        height: 22px;
+        flex: none;
+        margin-top: 2px;
       }
       .opt:has(input:checked) {
-        border-color: #176b60; background: #eaf4f0;
+        border-color: #176b60;
+        background: #eaf4f0;
       }
       .rec {
-        color: #176b60; font-size: 0.85rem; font-style: normal; font-weight: 700;
+        color: #176b60;
+        font-size: 0.85rem;
+        font-style: normal;
+        font-weight: 700;
       }
-      h3 .permalink:hover, h3 .permalink:focus-visible {
-        border-color: #156c60; color: #156c60;
+      h3 .permalink:hover,
+      h3 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
       }
       body {
-        max-width: 900px; margin: auto; padding: 24px;
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
       }
       .dead {
-        background: #fbf1ec; border-left: 4px solid #b8501c; padding: 4px 14px; margin: 14px 0;
+        background: #fbf1ec;
+        border-left: 4px solid #b8501c;
+        padding: 4px 14px;
+        margin: 14px 0;
       }
       blockquote {
-        margin: 10px 0; padding-left: 14px; border-left: 3px solid #c9c6b9; color: #33433f;
+        margin: 10px 0;
+        padding-left: 14px;
+        border-left: 3px solid #c9c6b9;
+        color: #33433f;
       }
       img {
-        max-width: 100%; height: auto; border-radius: 8px;
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
       }
       table {
-        border-collapse: collapse; width: 100%; font-size: 0.84rem; margin: 10px 0; min-width: 0; display: block; overflow-x: auto; max-width: 100%;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.84rem;
+        margin: 10px 0;
+        min-width: 0;
+        display: block;
+        overflow-x: auto;
+        max-width: 100%;
       }
-      main table, body > table {
-        display: block; overflow-x: auto; max-width: 100%;
+      main table,
+      body > table {
+        display: block;
+        overflow-x: auto;
+        max-width: 100%;
       }
-      pre, img {
+      pre,
+      img {
         max-width: 100%;
       }
       pre {
         overflow-x: auto;
       }
       .card {
-        background: #fff; border: 1px solid #d9d6cb; border-radius: 12px; padding: 6px 16px; margin: 12px 0; overflow-x: auto;
+        background: #fff;
+        border: 1px solid #d9d6cb;
+        border-radius: 12px;
+        padding: 6px 16px;
+        margin: 12px 0;
+        overflow-x: auto;
       }
     </style>
   </head>
@@ -187,106 +268,112 @@
       </h2>
       <div class="card">
         <p>Free to join first. Cost is noted where a vendor states one.</p>
-        <div class="table-scroll" tabindex="0"><table>
-          <thead>
-            <tr>
-              <th>Option</th>
-              <th>What it is</th>
-              <th>Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <a href="https://open-api.affiliate.shopee.co.id/explorer/v2"
-                  >Shopee Affiliate Open API (Indonesia)</a
-                >
-              </td>
-              <td>
-                GraphQL API: shop offers, product offers, bulk short links.
-              </td>
-              <td>
-                Most relevant for Indonesian users. Needs a Shopee affiliate
-                account.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <a href="https://involve.asia/partners/api-overview/"
-                  >Involve Asia</a
-                >
-              </td>
-              <td>Southeast Asia affiliate network with an API.</td>
-              <td>
-                Offers, link generation, reports. API key by request, reviewed
-                in about 48 working hours.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <a href="https://support.accesstrade.global">AccessTrade</a>
-              </td>
-              <td>Affiliate network with a product feed API.</td>
-              <td>Regional network. Only lightly read.</td>
-            </tr>
-            <tr>
-              <td><a href="https://developers.skimlinks.com/">Skimlinks</a></td>
-              <td>
-                Affiliate link network with Merchant and Product Key APIs.
-              </td>
-              <td>
-                Converts ordinary merchant links. Publisher Hub login needed.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <a href="https://help.awin.com/apis/apidocs/introduction-1"
-                  >Awin</a
-                >
-              </td>
-              <td>Large affiliate network.</td>
-              <td>Publisher APIs for deep links, offers and reports.</td>
-            </tr>
-            <tr>
-              <td>
-                <a
-                  href="https://integrations.impact.com/partner-api-reference/reference/marketplace/marketplace"
-                  >Impact</a
-                >
-              </td>
-              <td>Affiliate network with a Marketplace partner API.</td>
-              <td>Not read in detail.</td>
-            </tr>
-            <tr>
-              <td>
-                <a
-                  href="https://pubhelp.rakutenadvertising.com/hc/en-us/sections/5812249437709-Developer-Portal-APIs"
-                  >Rakuten Advertising</a
-                >
-              </td>
-              <td>Affiliate network with developer portal APIs.</td>
-              <td>Not read in detail.</td>
-            </tr>
-            <tr>
-              <td><a href="https://labs.reversible.com/">Reversible</a></td>
-              <td>
-                Product search API for fashion and beauty, with commission.
-              </td>
-              <td>
-                700+ retailers, 1M+ products, "up to 12%" commission. Narrow
-                categories.
-              </td>
-            </tr>
-            <tr>
-              <td><a href="https://shopapi.co/">ShopAPI</a></td>
-              <td>Search, cart and checkout API with built-in monetization.</td>
-              <td>
-                Claims 620M+ products. Waitlist, "$0 to get started". New and
-                unproven.
-              </td>
-            </tr>
-          </tbody>
-        </table></div>
+        <div class="table-scroll" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>What it is</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a href="https://open-api.affiliate.shopee.co.id/explorer/v2"
+                    >Shopee Affiliate Open API (Indonesia)</a
+                  >
+                </td>
+                <td>
+                  GraphQL API: shop offers, product offers, bulk short links.
+                </td>
+                <td>
+                  Most relevant for Indonesian users. Needs a Shopee affiliate
+                  account.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://involve.asia/partners/api-overview/"
+                    >Involve Asia</a
+                  >
+                </td>
+                <td>Southeast Asia affiliate network with an API.</td>
+                <td>
+                  Offers, link generation, reports. API key by request, reviewed
+                  in about 48 working hours.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://support.accesstrade.global">AccessTrade</a>
+                </td>
+                <td>Affiliate network with a product feed API.</td>
+                <td>Regional network. Only lightly read.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://developers.skimlinks.com/">Skimlinks</a>
+                </td>
+                <td>
+                  Affiliate link network with Merchant and Product Key APIs.
+                </td>
+                <td>
+                  Converts ordinary merchant links. Publisher Hub login needed.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://help.awin.com/apis/apidocs/introduction-1"
+                    >Awin</a
+                  >
+                </td>
+                <td>Large affiliate network.</td>
+                <td>Publisher APIs for deep links, offers and reports.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a
+                    href="https://integrations.impact.com/partner-api-reference/reference/marketplace/marketplace"
+                    >Impact</a
+                  >
+                </td>
+                <td>Affiliate network with a Marketplace partner API.</td>
+                <td>Not read in detail.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a
+                    href="https://pubhelp.rakutenadvertising.com/hc/en-us/sections/5812249437709-Developer-Portal-APIs"
+                    >Rakuten Advertising</a
+                  >
+                </td>
+                <td>Affiliate network with developer portal APIs.</td>
+                <td>Not read in detail.</td>
+              </tr>
+              <tr>
+                <td><a href="https://labs.reversible.com/">Reversible</a></td>
+                <td>
+                  Product search API for fashion and beauty, with commission.
+                </td>
+                <td>
+                  700+ retailers, 1M+ products, "up to 12%" commission. Narrow
+                  categories.
+                </td>
+              </tr>
+              <tr>
+                <td><a href="https://shopapi.co/">ShopAPI</a></td>
+                <td>
+                  Search, cart and checkout API with built-in monetization.
+                </td>
+                <td>
+                  Claims 620M+ products. Waitlist, "$0 to get started". New and
+                  unproven.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <h3 id="paid-scrapers">
           Paid: product-data scrapers<button
             class="permalink"
