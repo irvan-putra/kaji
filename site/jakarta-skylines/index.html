@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jakarta Skylines: the open-top bus tour from Ratu Plaza</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+        margin: 24px 0;
+        overflow-wrap: normal;
+      }
+      th,
+      td {
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      td.num,
+      th.num {
+        padding-left: 10px;
+        padding-right: 4px;
+        text-align: right;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        box-shadow: inset 0 -1px 0 #c3d2ca;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+        max-width: 950px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      code {
+        background: #eef2ec;
+        padding: 1px 4px;
+        border-radius: 4px;
+        font-size: 0.92em;
+      }
+      .note,
+      .callout {
+        max-width: 950px;
+        background: #fffdf8;
+        border-left: 4px solid #156c60;
+        padding: 18px 22px;
+        margin: 28px 0;
+        font-size: 16px;
+      }
+      .tag {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #597269;
+        margin: 0 0 6px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #55605a;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      figure {
+        margin: 26px 0;
+        max-width: 950px;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 6px;
+      }
+      figcaption {
+        font-size: 14px;
+        color: #55605a;
+        margin-top: 8px;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #55605a;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        main {
+          padding: 26px 0 80px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+        h2 {
+          font-size: 24px;
+          margin: 44px 0 16px;
+        }
+        table {
+          table-layout: auto;
+          font-size: 13px;
+        }
+        th {
+          font-size: 11px;
+          letter-spacing: 0.02em;
+        }
+        th,
+        td {
+          padding: 8px 8px;
+        }
+        th.num,
+        td.num {
+          padding-left: 2px;
+        }
+        /* Three of the tables carry four columns and cells of a sentence or
+           more, which a 328px-wide table cannot hold: with fixed column widths
+           the team names were squeezed to two characters a line. Below the
+           breakpoint each row becomes a block of its own, the cell that names
+           it on the first line and the cells that describe it underneath, so no
+           word has to break and nothing scrolls sideways. */
+        table.finalists,
+        table.finalists tbody,
+        table.stack,
+        table.stack tbody,
+        table.pair,
+        table.pair tbody {
+          display: block;
+        }
+        table.finalists colgroup,
+        table.finalists thead,
+        table.stack thead,
+        table.pair thead {
+          display: none;
+        }
+        table.finalists,
+        table.stack,
+        table.pair {
+          border-top: 1px solid #c3d2ca;
+        }
+        table.finalists tr,
+        table.stack tr,
+        table.pair tr {
+          display: block;
+          padding: 9px 2px;
+          border-bottom: 1px solid #d9dfda;
+        }
+        table.finalists td,
+        table.stack td,
+        table.pair td {
+          display: block;
+          padding: 0;
+          border: 0;
+        }
+        table.finalists tr {
+          display: grid;
+          grid-template-columns: 1.9em minmax(0, 1fr);
+          column-gap: 8px;
+          align-items: baseline;
+        }
+        table.finalists td.num {
+          grid-area: 1 / 1;
+          color: #597269;
+        }
+        table.finalists td:nth-child(2) {
+          grid-area: 1 / 2;
+          font-weight: 600;
+        }
+        table.finalists td:nth-child(3) {
+          grid-area: 2 / 2;
+        }
+        table.finalists td:nth-child(4) {
+          grid-area: 3 / 2;
+          font-size: 11.5px;
+          line-height: 1.45;
+          color: #597269;
+        }
+        table.pair tr {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) max-content;
+          column-gap: 10px;
+        }
+        table.pair td:nth-child(1) {
+          font-weight: 600;
+        }
+        table.pair td:nth-child(2) {
+          text-align: right;
+          color: #597269;
+        }
+        table.pair td:nth-child(3) {
+          grid-column: 1 / -1;
+        }
+        table.stack td:nth-child(1) {
+          font-weight: 600;
+        }
+        table.stack td:nth-child(2) {
+          margin-top: 2px;
+        }
+        table.stack td:nth-child(3) {
+          margin-top: 3px;
+          font-size: 12px;
+          line-height: 1.5;
+          color: #597269;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Reference &middot; 20 Dec 2026</nav>
+    <main>
+      <p class="tag">REFERENCE NOTE</p>
+      <h1>
+        Jakarta Skylines: the open-top bus tour that leaves from Ratu Plaza
+      </h1>
+      <p>
+        Two photographs of a TransJakarta screen, taken at 19:11 and 19:16 on 20
+        December 2026, show a route that is not part of the ordinary network:
+        <b>Ratu Plaza &ndash; Bundaran HI &ndash; Ratu Plaza</b>, labelled
+        <b>Jakarta Skylines Route</b>, and an advertisement for
+        <b>OpenTop Tour of Jakarta</b> with the line "Experience Jakarta Like
+        Never Before" and a QR code that does not resolve. It is the one
+        TransJakarta route where the bus has no roof over its top deck, and the
+        only one you cannot use to get anywhere: it is a sightseeing loop that
+        starts and ends at the same shopping centre on Jl. Jenderal Sudirman.
+      </p>
+      <p>
+        Jakarta Skylines is the first route of Open Top Tour of Jakarta, the
+        paid tour service TransJakarta launched on 20 December 2024. This note
+        is what a passenger needs before paying for a seat: who runs it, the
+        loop and what it stops for, how long it takes, when it leaves, what it
+        costs and how you pay, how to reach the bus from the busway, what you
+        actually see from the top, and what the operator leaves unpublished.
+      </p>
+      <div class="note">
+        <b>Proven vs not.</b> Read for this note on 20 December 2026:
+        TransJakarta's own releases for the launch (20 December 2024) and for
+        the Jakarta Batavia route (23 July 2026); Kompas on the Lebaran-week
+        sessions (March 2026), on the fare and the booking steps (November
+        2026), and on the four routes (March and May 2026); CNA Indonesia's
+        guide (May 2026); a Japanese-language ride report on the Skyline route
+        (April 2026); Hypeabis's night ride (July 2025); Tempo's ride (December
+        2025); NOW Jakarta (May 2025); RRI (December 2026); a passenger write-up
+        (November 2025); Bank Mega's guide (November 2026); and the Wikipedia
+        list of corridor 1 stops for the busway approach. Not done: I have not
+        ridden it, I did not read the app's live session list for the coming
+        days, and nobody at TransJakarta was asked anything. Where the sources
+        disagree the disagreement is printed, not averaged.
+      </div>
+
+      <h2 id="what-it-is">
+        1. What it is, and who runs it<button
+          type="button"
+          class="permalink"
+          data-section="what-it-is"
+          aria-label="Copy link to what it is and who runs it"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        TransJakarta runs it: PT Transportasi Jakarta, the city-owned operator
+        behind the busway, not a private tour company. Open Top Tour of Jakarta
+        is a product line inside that company, and its tickets are sold in the
+        same app as busway fares. The launch on 20 December 2024 was a
+        collaboration with Brightspot, which curated the food in the waiting
+        lounge and the merchandise, and with Ratu Plaza, which hosts the lounge.
+      </p>
+      <p>
+        The screen in the photographs is TransJakarta advertising its own
+        product, not a separate operator selling a ride. The brand on it,
+        OpenTop Tour of Jakarta, is the one in TransJakarta's launch release,
+        and that release names <code>@opentoptour</code> as the official account
+        for the service. The tour is nonetheless a separate purchase: it has its
+        own fare, its own ticket in the TJ app and its own timetable, and a
+        busway fare or a KMT tap does not buy a seat on it.
+      </p>
+      <p>
+        The QR code on the advertisement does not work. Scanning it on 20
+        December 2026 returned nothing, and the code itself decodes to a QR.io
+        short link, <code>qr.link/gi0zGA</code>, which that day served a page
+        reading "Deactivated QR Code: the QR code owner needs to choose a plan
+        to reactivate this QR code". So the one thing the advertisement invites
+        you to do leads nowhere, and the app is the way in.
+      </p>
+      <h3>What the operator publishes about it</h3>
+      <p>
+        TransJakarta's site carries news releases about the tour rather than a
+        page for it: the launch in December 2024, the Heritage route with
+        Sarinah in March 2025, and the Batavia route in July 2026. Those give
+        the shape of the product, an open upper deck, headphones, a guide, a
+        lounge and a fare, and point to one official account,
+        <code>@opentoptour</code> on Instagram. There is no route page, no
+        published timetable and no fare page on transjakarta.co.id, and no way
+        to book outside the app.
+      </p>
+      <p>
+        That is why every schedule and every price below is dated to the source
+        that carried it. The app is the only place where a session, a seat count
+        and a price exist together; the rest, this page included, is a reading
+        of what has been published and what passengers have ridden, and where
+        the operator says nothing the gap is left open rather than filled.
+      </p>
+      <p>
+        The fleet is double-decker. Passengers get silent headphones, a guide
+        talks through them for the whole ride, and the top deck is open to the
+        sky. Since 23 July 2026 there are four routes, each leaving from a
+        different place in the city:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Leaves from</th>
+            <th>What it covers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jakarta Skyline</td>
+            <td>Ratu Plaza, Jl. Jend. Sudirman</td>
+            <td>Sudirman from Senayan to Bundaran HI, and back</td>
+          </tr>
+          <tr>
+            <td>Jakarta Heritage</td>
+            <td>Pos Bloc, Pasar Baru</td>
+            <td>
+              Gedung Filateli, Pasar Baru, Gedung Kesenian, Lapangan Banteng,
+              Istiqlal, the Cathedral, Istana Negara
+            </td>
+          </tr>
+          <tr>
+            <td>Jakarta Seaside</td>
+            <td>Marketing Gallery PIK Icon</td>
+            <td>The Pantai Indah Kapuk waterfront</td>
+          </tr>
+          <tr>
+            <td>Jakarta Batavia</td>
+            <td>Sarinah, Jl. M.H. Thamrin</td>
+            <td>Sarinah to Kota Tua</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Two details worth knowing before you book the Skyline. First, the name
+        has drifted: the launch and the stop screen call it
+        <b>Jakarta Skylines</b>, and TransJakarta's 2026 material calls it
+        <b>Jakarta Skyline</b>. It is the same route. Second, the fleet has both
+        a partly-roofed top deck and a fully open one, and Kompas reported in
+        March 2026 that the fully open buses run the PIK and Sarinah routes.
+        Accounts of the Skyline ride describe passengers standing at the open
+        front of the top deck with covered seats behind, so the roof covers part
+        of the deck rather than all of it.
+      </p>
+
+      <h2 id="the-loop">
+        2. The loop, and every place it stops<button
+          type="button"
+          class="permalink"
+          data-section="the-loop"
+          aria-label="Copy link to the loop and every place it stops"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The route is a there-and-back along one road, and it is short to
+        describe. From Ratu Plaza the bus heads north up Jl. Jend. Sudirman,
+        turns around Bundaran HI, and comes back down the same road to Ratu
+        Plaza.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Where</th>
+            <th>What happens there</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ratu Plaza, level 1 lounge</td>
+            <td>
+              The only place you board. Ticket checked, wristband on, headphones
+              handed out, bus leaves at the session time.
+            </td>
+          </tr>
+          <tr>
+            <td>Sudirman, Senayan to Dukuh Atas</td>
+            <td>
+              No stop. Passes Gelora Bung Karno, the SCBD towers, the Semanggi
+              interchange, the Phinisi footbridge, the Sudirman statue, and the
+              Tosari and Bundaran HI busway stops.
+            </td>
+          </tr>
+          <tr>
+            <td>Bundaran HI</td>
+            <td>
+              Photo stop of about five minutes at the Selamat Datang fountain.
+              Passengers stay on the bus; nobody gets off.
+            </td>
+          </tr>
+          <tr>
+            <td>Back down Sudirman</td>
+            <td>The same landmarks in reverse, still without stopping.</td>
+          </tr>
+          <tr>
+            <td>Ratu Plaza</td>
+            <td>Ends where it started.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        That is the whole of it: two places where the bus stops, and only one of
+        them lets you on or off. You cannot join the tour at a busway stop along
+        the way, and you cannot leave at Bundaran HI and make your own way back
+        from there. Kompas and Bank Mega both say the same thing from the
+        operator's side: boarding happens only at the departure point for the
+        route, and a ticket for a session is a seat on that bus, not a pass.
+      </p>
+      <p>
+        One loose end in the operator's own description: it says the Skyline
+        covers "Sudirman and MH Thamrin". Every account of the ride I read turns
+        at Bundaran HI and comes back down Sudirman, and none continues up
+        Thamrin towards Sarinah. The bus runs in the TransJakarta lane for most
+        of the way, which is why the traffic on Sudirman is less of a problem
+        than it looks from the pavement.
+      </p>
+
+      <h2 id="how-long">
+        3. How long one circuit takes<button
+          type="button"
+          class="permalink"
+          data-section="how-long"
+          aria-label="Copy link to how long one circuit takes"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        About an hour, photo stop included. That is not an operator figure: a
+        passenger who rode in November 2025 timed it at "almost 60 minutes" from
+        boarding to getting off, and it fits a five-minute stop at Bundaran HI
+        plus a there-and-back on one road. TransJakarta does not publish a
+        duration for the route, and the app shows a departure time rather than a
+        return time. For comparison, one guide puts the Batavia route at about
+        90 minutes, so the routes are not all the same length.
+      </p>
+      <p>
+        Practically: do not book something straight after a session. Leave an
+        hour and a half between the departure time and whatever comes next,
+        especially on a night session when the road is busy.
+      </p>
+
+      <h2 id="when">
+        4. When it runs<button
+          type="button"
+          class="permalink"
+          data-section="when"
+          aria-label="Copy link to when it runs"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every day, in the late afternoon and at night, split into sunset
+        sessions and night sessions. The exact departure times are where the
+        published sources stop agreeing, and the reason is that the timetable is
+        set per date: an ordinary day runs a few sessions, and holiday weeks add
+        more. Here is what each source quoted, with its date:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Source, date</th>
+            <th>Departures quoted for Jakarta Skyline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>NOW Jakarta, May 2025</td>
+            <td>
+              Weekdays 16:00, 17:30, 19:00, 20:30. Weekends 16:00, 17:00, 19:00,
+              20:00, 21:00.
+            </td>
+          </tr>
+          <tr>
+            <td>Kompas, March 2026 (Lebaran week)</td>
+            <td>
+              Sunset 15:00, 16:00, 16:15, 17:00, 17:15. Night 19:00, 19:10,
+              20:00, 20:15, 21:00, 21:15.
+            </td>
+          </tr>
+          <tr>
+            <td>CNA Indonesia, May 2026</td>
+            <td>
+              Sunset 16:00, 16:15, 17:15. Night 19:00, 19:15, 20:30, 20:45.
+            </td>
+          </tr>
+          <tr>
+            <td>Bank Mega, November 2026</td>
+            <td>Sunset 16:00, 17:15. Night 19:00, 20:30.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Read together, an ordinary day looks like two sunset departures around
+        16:00 and 17:15 and two night departures around 19:00 and 20:30, with
+        extra sessions in holiday weeks. The app is the only list that is
+        current, and it is also the only place a session can be booked, so treat
+        any published timetable, this one included, as a shape rather than a
+        promise.
+      </p>
+      <p>
+        Booking opens at most seven days before departure, according to Kompas's
+        November 2026 guide, and the guides who talk to Kompas advise buying one
+        to two weeks ahead. Each session has 50 seats, the route runs one bus,
+        and the weekend night sessions are the ones that sell out.
+      </p>
+
+      <h2 id="fare">
+        5. What it costs and how you pay<button
+          type="button"
+          class="permalink"
+          data-section="fare"
+          aria-label="Copy link to what it costs and how you pay"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Rp75,000 per person. That is the figure in every 2026 source I read:
+        TransJakarta's own July 2026 release for the Batavia route, Kompas in
+        March and November 2026, CNA in May 2026, and a Japanese ride report
+        from April 2026. Two things complicate it, and both are worth knowing at
+        the checkout. Kompas's May 2026 guide says tickets "start at Rp100,000",
+        and the December 2024 launch listed a normal fare of Rp100,000 against a
+        promotional Rp50,000. And the newer Batavia and Seaside routes are
+        quoted at a normal Rp125,000 with a promotional Rp75,000. So Rp75,000 is
+        what the operator has been charging for a Skyline seat; whether a given
+        date is promotional or full price is visible only in the app.
+      </p>
+      <p>The purchase is entirely in the TJ: Transjakarta app:</p>
+      <ol>
+        <li>Open the app, choose the Ticket menu.</li>
+        <li>Pick Open Top Tour of Jakarta, then the Jakarta Skyline route.</li>
+        <li>
+          Pick a date and a session; sold-out sessions cannot be selected.
+        </li>
+        <li>
+          Enter the number of tickets and the passenger details (name, email,
+          WhatsApp number).
+        </li>
+        <li>
+          Pay with one of the methods the app offers. GoPay is the one the
+          guides name.
+        </li>
+        <li>
+          The ticket lands under MyTicket. Show it at the lounge; it is swapped
+          for a wristband.
+        </li>
+      </ol>
+      <p>
+        There is no ticket window at Ratu Plaza to fall back on, so a session
+        that is sold out in the app is sold out. Two more money facts: a regular
+        TransJakarta fare does not cover this. Tapping in with a KMT or a bank
+        card gets you onto a busway bus, not onto the tour, and the tour ticket
+        does not include the busway trip to Ratu Plaza. What the ticket does
+        include is the seat, the headphones, the guide's narration and the
+        lounge. The sticker pack and guidebook have been described as part of
+        the ticket, while photographs taken on board and the merchandise are
+        sold separately.
+      </p>
+
+      <h2 id="getting-there">
+        6. Getting to Ratu Plaza on the busway<button
+          type="button"
+          class="permalink"
+          data-section="getting-there"
+          aria-label="Copy link to getting to Ratu Plaza on the busway"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Ratu Plaza is at Jl. Jenderal Sudirman Blok Kav 9, at the Senayan end of
+        the road, beside the Senayan roundabout. The meeting point is the lounge
+        on level 1; check-in happens there and the bus loads from the mall.
+      </p>
+      <p>
+        On the busway it is a last-few-minutes problem rather than a journey.
+        <b>Halte Bundaran Senayan</b>, on corridor 1 (Blok M to Kota), is about
+        400 m away, five minutes on foot. The MRT Senayan Mastercard station
+        entrance is next door to Ratu Plaza, which makes the MRT just as plain
+        an option from the Thamrin end. Either way you arrive without needing to
+        change at a big interchange, and without a car.
+      </p>
+      <p>
+        Arrive about 30 minutes before the departure time. Check-in is at the
+        lounge, boarding starts roughly five minutes before the bus leaves, and
+        seats are not reserved, so the front of the top deck goes to whoever is
+        up the stairs first.
+      </p>
+      <p>
+        <a
+          href="https://www.google.com/maps/search/?api=1&amp;query=Ratu+Plaza&amp;query_place_id=ChIJDf5pPE_xaS4Ri2fGdc2K-gE"
+          >Ratu Plaza on Google Maps</a
+        >.
+      </p>
+
+      <h2 id="what-you-see">
+        7. What you actually see from the top<button
+          type="button"
+          class="permalink"
+          data-section="what-you-see"
+          aria-label="Copy link to what you actually see from the top"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Sudirman is the right street for this, because the towers are on both
+        sides of a road the bus has largely to itself. Going north you get
+        Gelora Bung Karno's roof on the right, the SCBD glass on the left, then
+        the Semanggi interchange, where the guide tells everyone to duck: the
+        open deck passes under the flyover with very little room above the heads
+        of anyone standing. That moment is the one every account mentions, and
+        it is part of the ride rather than an accident.
+      </p>
+      <p>
+        After Semanggi come Wisma 46, the Sudirman statue, the Tosari busway
+        stop, and then Bundaran HI, where the bus pulls up for the photo stop:
+        the Selamat Datang fountain, Hotel Indonesia across the roundabout, and
+        the MRT entrance underneath. At night the same stretch is lit towers and
+        traffic, and the fountain is the brightest thing in the frame.
+      </p>
+      <p>
+        The practical side of an open deck: it is windy, there is no roof when
+        it rains, and a layer helps even on a warm evening. Bank Mega's guide
+        notes that operations can be adjusted in heavy rain, and the app is
+        where that would be announced. A photographer rides along and sells
+        prints after the bus returns to the lounge, which is worth knowing if
+        you want a picture of yourself rather than of the city.
+      </p>
+
+      <h2 id="what-it-is-not">
+        8. What it is not<button
+          type="button"
+          class="permalink"
+          data-section="what-it-is-not"
+          aria-label="Copy link to what it is not"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Not hop-on hop-off.</b> One loop, one boarding point, one
+          five-minute photo stop, and you stay on the bus. There is no second
+          chance to get off somewhere and rejoin a later bus.
+        </li>
+        <li>
+          <b>Not the free city tour.</b> TransJakarta also runs a free
+          double-decker city tour with its own routes, no booking and no fare.
+          This is a different product: paid, timed, seated, booked in advance.
+        </li>
+        <li>
+          <b>Not a bus you can use to travel.</b> It goes from Ratu Plaza back
+          to Ratu Plaza; the fare buys an hour of looking, not a trip.
+        </li>
+        <li>
+          <b>Not silent, and not in English.</b> There is a live guide talking
+          through the headphones, in Indonesian, with music between the
+          commentary. Nothing I read says an English version exists.
+        </li>
+        <li>
+          <b>Not a guaranteed view.</b> Rain, a partly roofed bus, or a full
+          front row all change what you get for the same Rp75,000.
+        </li>
+      </ul>
+
+      <h2 id="accessibility">
+        9. Wheelchair access<button
+          type="button"
+          class="permalink"
+          data-section="accessibility"
+          aria-label="Copy link to wheelchair access"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        TransJakarta publishes nothing about wheelchair access on the tour, and
+        I could not find a statement anywhere else. What the accounts show: the
+        open deck is upstairs, reached by stairs, and the ride is built around
+        standing at the open front of that deck, with seats behind for people
+        who cannot stand for an hour. The lower deck has indoor seating.
+      </p>
+      <p>
+        The operator does use the tour for disabled passengers: on 3 December
+        2026, International Day of Persons with Disabilities, TransJakarta took
+        students from special schools around the Skyline route as part of an
+        event at Halte CSW. That shows the route is used that way; it does not
+        establish that a wheelchair user can reach the open deck, or how
+        boarding at Ratu Plaza works for one.
+      </p>
+      <p>
+        So ask before paying, and ask specifically: can a wheelchair board at
+        Ratu Plaza, and is the open deck reachable, or only the lower deck?
+        TransJakarta's service contact is 1500102, WhatsApp 081804500102, or
+        naektije@transjakarta.co.id; the tour's own account is
+        <a href="https://www.instagram.com/opentoptour/">@opentoptour</a> on
+        Instagram.
+      </p>
+
+      <h2 id="not-verified">
+        10. What was not verified<button
+          type="button"
+          class="permalink"
+          data-section="not-verified"
+          aria-label="Copy link to what was not verified"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The session times on any particular date. The four sources above
+          disagree, and I did not read the app's live list, which is the only
+          one that settles it.
+        </li>
+        <li>
+          Whether Rp75,000 is a standing fare or a promotion. The app's checkout
+          is the price; the sources are a year apart and one of them says from
+          Rp100,000.
+        </li>
+        <li>
+          The duration of a Skyline circuit. About an hour comes from one
+          passenger's account; the operator publishes no figure.
+        </li>
+        <li>
+          Wheelchair access at Ratu Plaza and on the bus. Nothing is published,
+          and I did not ask.
+        </li>
+        <li>
+          Which bus type runs the Skyline on a given day: the fleet has partly
+          roofed and fully open top decks, and the operator does not say which
+          goes where.
+        </li>
+        <li>
+          Whether commentary is available in any language other than Indonesian.
+        </li>
+        <li>
+          The refund and rescheduling rules for rain or a cancelled session. The
+          app's terms apply and I did not read them.
+        </li>
+        <li>
+          Whether the route ever continues up MH Thamrin. The operator's route
+          description says Sudirman and MH Thamrin; every ride account turns at
+          Bundaran HI.
+        </li>
+        <li>
+          Where the advertisement's QR code pointed before it stopped working.
+          It is a dynamic QR.io code, so its owner can point it anywhere or
+          restore it; all that can be said is what it did on 20 December 2026,
+          which was nothing.
+        </li>
+        <li>
+          Whether children need their own ticket, and whether there is a
+          concession. Not stated in anything I read.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to sources"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          TransJakarta,
+          <a
+            href="https://transjakarta.co.id/berita/transjakarta-luncurkan-open-top-tour-of-jakarta-wujudkan-jakarta-sebagai-kota-global"
+            >Transjakarta Luncurkan Open Top Tour of Jakarta</a
+          >, 20 December 2024.
+        </li>
+        <li>
+          TransJakarta,
+          <a
+            href="https://transjakarta.co.id/news/transjakarta-luncurkan-rute-baru-open-top-tour-jakarta-batavia-hadirkan-pengalaman-menyusuri-jejak-sejarah-ibu-kota"
+            >Transjakarta Luncurkan Rute Baru Open Top Tour Jakarta Batavia</a
+          >, 23 July 2026.
+        </li>
+        <li>
+          Kompas,
+          <a
+            href="https://travel.kompas.com/read/2026/03/24/144016327/4-rute-bus-tingkat-atap-terbuka-di-jakarta-lengkap-dengan-tarifnya"
+            >4 Rute Bus Tingkat Atap Terbuka di Jakarta</a
+          >, 24 March 2026, and
+          <a
+            href="https://travel.kompas.com/read/2026/03/27/050500327/mau-naik-bus-wisata-atap-terbuka-di-jakarta-simak-dulu-4-tips-ini"
+            >4 tips before riding</a
+          >, 27 March 2026.
+        </li>
+        <li>
+          Kompas,
+          <a
+            href="https://travel.kompas.com/read/2026/11/28/150000427/cara-naik-bus-open-top-tour-jakarta-dari-sarinah-tiket-rp-75.000"
+            >Cara naik bus Open Top Tour Jakarta, tiket Rp75.000</a
+          >, 28 November 2026.
+        </li>
+        <li>
+          Kompas,
+          <a
+            href="https://travel.kompas.com/read/2026/05/15/101500127/panduan-keliling-jakarta-dengan-bus-atap-terbuka-lengkap-dengan-harga"
+            >Panduan keliling Jakarta dengan bus atap terbuka</a
+          >, 15 May 2026.
+        </li>
+        <li>
+          CNA Indonesia,
+          <a
+            href="https://www.cna.id/indonesia/jakarta-wisata-bus-transjakarta-tiket-47201"
+            >Open Top Tour Jakarta: rute, jadwal dan harga tiket</a
+          >, 14 May 2026.
+        </li>
+        <li>
+          Arukikata,
+          <a href="https://www.arukikata.co.jp/tokuhain/373288/"
+            >An open-top bus tour around central Jakarta</a
+          >, 13 April 2026, a ride report on the Skyline route.
+        </li>
+        <li>
+          Hypeabis,
+          <a
+            href="https://hypeabis.id/read/50723/menikmati-jakarta-malam-hari-dari-open-top-tour-bus"
+            >Menikmati Jakarta malam hari dari Open Top Tour bus</a
+          >, 26 July 2025; Tempo,
+          <a
+            href="https://www.tempo.co/hiburan/wisata-jakarta-bus-tingkat-atap-terbuka-2098825"
+            >Cara menikmati Jakarta dengan bus tingkat atap terbuka</a
+          >, 14 December 2025.
+        </li>
+        <li>
+          NOW Jakarta,
+          <a
+            href="https://www.nowjakarta.co.id/jakarta-skylines-an-open-top-tour-of-jakarta/"
+            >Jakarta Skylines: an open-top tour of Jakarta</a
+          >, 5 May 2025.
+        </li>
+        <li>
+          RRI,
+          <a
+            href="https://rri.co.id/en/tourism/2966589/jakarta-open-top-tour-offers-unique-city-sightseeing-experience"
+            >Jakarta Open Top Tour offers unique city sightseeing experience</a
+          >, 10 December 2026.
+        </li>
+        <li>
+          Bank Mega,
+          <a href="https://blog.bankmega.com/open-top-tour-jakarta/"
+            >Open Top Tour Jakarta: jadwal, harga tiket, rute, dan cara
+            naiknya</a
+          >, 30 November 2026.
+        </li>
+        <li>
+          A passenger's ride write-up,
+          <a
+            href="https://www.muhammad-sabran.com/2025/11/opentoptour-of-jakarta.html"
+            >OpenTopTour of Jakarta</a
+          >, 10 November 2025.
+        </li>
+        <li>
+          Detik,
+          <a
+            href="https://news.detik.com/berita/d-8782075/hari-disabilitas-internasional-transj-gelar-teman-setara-di-halte-csw-jaksel"
+            >TransJ gelar "Teman Setara" di Halte CSW</a
+          >, 3 December 2026.
+        </li>
+        <li>
+          Wikipedia,
+          <a href="https://id.wikipedia.org/wiki/Koridor_1_Transjakarta"
+            >Koridor 1 Transjakarta</a
+          >, for the corridor 1 stop list and the MRT connection at Bundaran
+          Senayan.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
