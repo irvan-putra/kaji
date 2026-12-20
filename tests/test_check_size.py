@@ -124,3 +124,30 @@ def test_main_fails_when_there_is_no_page(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(check_size, "SITE", tmp_path / "missing")
     assert check_size.main([]) == 1
     assert "no page to measure" in capsys.readouterr().out
+
+
+def test_main_prints_a_warning_for_a_page_in_the_warn_band(
+    tmp_path, monkeypatch, capsys
+):
+    root = site(tmp_path, {"index.html": "x" * 95})
+    budget = tmp_path / "budget.json"
+    budget.write_text(
+        json.dumps(
+            {
+                "headroom_pct": 15,
+                "pages": {
+                    "index.html": {
+                        "files": {},
+                        "total": {"gzip": 100, "raw": 100},
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(check_size, "SITE", root)
+    monkeypatch.setattr(check_size, "BUDGET", budget)
+    assert check_size.main([]) == 0
+    out = capsys.readouterr().out
+    assert "warning" in out
+    assert "0 over budget, 1 warning(s)" in out
