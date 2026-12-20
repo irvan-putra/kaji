@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>An invitation that is really an APK: where a report goes</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        background: #f4f1eb;
+        color: #202b29;
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 44px 32px 100px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+      a {
+        color: #156c60;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+          serif;
+        max-width: 900px;
+        margin: 0 0 30px;
+      }
+      h2 {
+        font:
+          500 30px/1.25 Georgia,
+          serif;
+        margin: 65px 0 25px;
+      }
+      h3 {
+        font-size: 21px;
+        margin-top: 36px;
+      }
+      p {
+        max-width: 950px;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        background: #fffdf8;
+        margin: 24px 0;
+        overflow-wrap: normal;
+      }
+      th,
+      td {
+        min-width: 0;
+        text-align: left;
+        vertical-align: top;
+        padding: 18px;
+        border-bottom: 1px solid #d9dfda;
+      }
+      td.num,
+      th.num {
+        padding-left: 10px;
+        padding-right: 4px;
+        text-align: right;
+      }
+      th {
+        background: #dfece6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        box-shadow: inset 0 -1px 0 #c3d2ca;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+        max-width: 950px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      code {
+        background: #eef2ec;
+        padding: 1px 4px;
+        border-radius: 4px;
+        font-size: 0.92em;
+      }
+      .note,
+      .callout {
+        max-width: 950px;
+        background: #fffdf8;
+        border-left: 4px solid #156c60;
+        padding: 18px 22px;
+        margin: 28px 0;
+        font-size: 16px;
+      }
+      .tag {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #597269;
+        margin: 0 0 6px;
+      }
+      h2 .permalink {
+        margin-left: 0.55rem;
+        padding: 0 0.4rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: none;
+        color: #55605a;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      h2 .permalink:hover,
+      h2 .permalink:focus-visible {
+        border-color: #156c60;
+        color: #156c60;
+      }
+      figure {
+        margin: 26px 0;
+        max-width: 950px;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 6px;
+      }
+      figcaption {
+        font-size: 14px;
+        color: #55605a;
+        margin-top: 8px;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin-top: 32px;
+        color: #55605a;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 16px;
+        }
+        main {
+          padding: 26px 0 80px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+        h2 {
+          font-size: 24px;
+          margin: 44px 0 16px;
+        }
+        table {
+          table-layout: auto;
+          font-size: 13px;
+        }
+        th {
+          font-size: 11px;
+          letter-spacing: 0.02em;
+        }
+        th,
+        td {
+          padding: 8px 8px;
+        }
+        th.num,
+        td.num {
+          padding-left: 2px;
+        }
+        /* Three of the tables carry four columns and cells of a sentence or
+           more, which a 328px-wide table cannot hold: with fixed column widths
+           the team names were squeezed to two characters a line. Below the
+           breakpoint each row becomes a block of its own, the cell that names
+           it on the first line and the cells that describe it underneath, so no
+           word has to break and nothing scrolls sideways. */
+        table.finalists,
+        table.finalists tbody,
+        table.stack,
+        table.stack tbody,
+        table.pair,
+        table.pair tbody {
+          display: block;
+        }
+        table.finalists colgroup,
+        table.finalists thead,
+        table.stack thead,
+        table.pair thead {
+          display: none;
+        }
+        table.finalists,
+        table.stack,
+        table.pair {
+          border-top: 1px solid #c3d2ca;
+        }
+        table.finalists tr,
+        table.stack tr,
+        table.pair tr {
+          display: block;
+          padding: 9px 2px;
+          border-bottom: 1px solid #d9dfda;
+        }
+        table.finalists td,
+        table.stack td,
+        table.pair td {
+          display: block;
+          padding: 0;
+          border: 0;
+        }
+        table.finalists tr {
+          display: grid;
+          grid-template-columns: 1.9em minmax(0, 1fr);
+          column-gap: 8px;
+          align-items: baseline;
+        }
+        table.finalists td.num {
+          grid-area: 1 / 1;
+          color: #597269;
+        }
+        table.finalists td:nth-child(2) {
+          grid-area: 1 / 2;
+          font-weight: 600;
+        }
+        table.finalists td:nth-child(3) {
+          grid-area: 2 / 2;
+        }
+        table.finalists td:nth-child(4) {
+          grid-area: 3 / 2;
+          font-size: 11.5px;
+          line-height: 1.45;
+          color: #597269;
+        }
+        table.pair tr {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) max-content;
+          column-gap: 10px;
+        }
+        table.pair td:nth-child(1) {
+          font-weight: 600;
+        }
+        table.pair td:nth-child(2) {
+          text-align: right;
+          color: #597269;
+        }
+        table.pair td:nth-child(3) {
+          grid-column: 1 / -1;
+        }
+        table.stack td:nth-child(1) {
+          font-weight: 600;
+        }
+        table.stack td:nth-child(2) {
+          margin-top: 2px;
+        }
+        table.stack td:nth-child(3) {
+          margin-top: 3px;
+          font-size: 12px;
+          line-height: 1.5;
+          color: #597269;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 20 Dec 2026</nav>
+    <main>
+      <p class="tag">RESEARCH NOTE</p>
+      <h1>
+        An invitation that is really an APK: what it does, and where a report
+        goes
+      </h1>
+      <p>
+        A group thread from 18 to 20 December 2026 started with a file that
+        arrived looking like an invitation and turned out to be an Android app.
+        The questions in it were the ordinary ones: is this a scam, is deleting
+        it enough, and if it is a scam, where does a report actually go. The
+        thread ran from "delete it" through "send it to the antivirus databases"
+        to "the bank wanted a police letter first, so I left it", and ended with
+        one person proposing that what is missing is an organisation rather than
+        a tool.
+      </p>
+      <p>
+        This note keeps the concrete parts and generalises the rest. No names,
+        handles, group or employer appear, and the individual cases are written
+        as the general case. The technical claims were checked against public
+        advisories, and the reporting channels against the institutions' own
+        pages on 20 December 2026, because a note about where to report is worth
+        nothing if the addresses have moved.
+      </p>
+      <div class="note">
+        <b>Proven vs not.</b> Read for this note on 20 December 2026: BSSN's
+        security advisory on APK wedding invitations, Kaspersky's write-up of
+        the Tria stealer, Komdigi's <code>aduankonten.id</code> and
+        <code>cekrekening.id</code>, OJK's IASC portal and OJK's October 2026
+        figures as Antara reported them, <code>patrolisiber.id</code>, BSSN's
+        Pusat Kontak Siber, VirusTotal's own description of what happens to a
+        submission, Android's help page on restricted settings, and the bank
+        secrecy provisions of UU 7/1992 as amended, Pasal 40 and Pasal 42, with
+        POJK 44/2024. Not done: no sample was obtained or analysed, no report
+        was filed to any channel (each wants an identity card and a real case),
+        the Japan comparison in the thread is unchecked, and two of the
+        communities the thread named could not be found at all.
+      </div>
+
+      <h2 id="the-file">
+        1. The file that arrives as an invitation<button
+          type="button"
+          class="permalink"
+          data-section="the-file"
+          aria-label="Copy link to the file that arrives as an invitation"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        What arrives is a chat message that apologises for inviting you through
+        WhatsApp rather than in person, and a document. The name on the document
+        says invitation, or photo, or a courier receipt. The extension on the
+        document is <code>.apk</code>. On Android the extension decides what
+        happens next: a PDF opens in a viewer, and an <code>.apk</code> opens
+        the package installer, which asks whether to allow installing from this
+        source and then asks for permissions. There is nothing to look at. The
+        only thing the file can do is run.
+      </p>
+      <p>
+        That mismatch is the whole tell, and it is documented rather than
+        folklore. BSSN's advisory describes this exact shape: an
+        <code>.apk</code> sent through WhatsApp as a wedding invitation, with
+        the permissions that follow. Kaspersky's GReAT team found
+        Indonesian-language wedding-invitation APKs circulating in Malaysia and
+        Brunei during 2024, two versions of the same stealer, and named the
+        family Tria. A real invitation is a document you read. If the file is an
+        app, the invitation is the wrapper and the app is the point.
+      </p>
+      <p>
+        Depending on the phone, the file may be shown without its extension in
+        the chat. The file details show the full name, and that is where to
+        look. PDFs can carry exploits of their own, but that is a different
+        problem with a different defence; the one in this thread is simpler, and
+        the tell is the extension.
+      </p>
+
+      <h2 id="what-it-takes">
+        2. What it takes once it is installed<button
+          type="button"
+          class="permalink"
+          data-section="what-it-takes"
+          aria-label="Copy link to what it takes once it is installed"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        BSSN's advisory sets out the permission sequence in the order the app
+        asks for it. First, read SMS and MMS. Then, receive SMS, which lets it
+        watch and delete a message before the owner sees it. Then, send SMS. The
+        advisory adds the detail that matters most: the inbox history is still
+        there, so the codes from before the install are readable too, and people
+        do not usually delete banking notifications.
+      </p>
+      <p>
+        Kaspersky's description of Tria goes wider than the bank. It harvests
+        text messages, email and call logs, sends them to a command server
+        through Telegram bots, and the stolen material is used to take over the
+        victim's WhatsApp and Telegram accounts and then ask their contacts for
+        money. A stealer is not only a banking problem, and the account takeover
+        is what turns one victim into a source of new ones.
+      </p>
+      <p>
+        Some families also ask for the accessibility service, which reads the
+        screen and can press buttons on the user's behalf. Android 13 and later
+        put sideloaded apps under restricted settings, so that permission cannot
+        be switched on from Settings until the user has allowed restricted
+        settings for that app. That is a real obstacle, and it is why the SMS
+        permissions are the ones these samples ask for first: they are still
+        granted with a plain dialog.
+      </p>
+      <p>
+        What it is not: a worm. It does not spread by itself. It is a remote
+        reader installed by the person holding the phone, which is why every
+        defence in section 3 is about the installation step and the messages
+        that follow it, and none of them is "trust the antivirus". With the
+        banking codes and the account number, a transfer needs no app on the
+        phone at all.
+      </p>
+
+      <h2 id="first-hour">
+        3. The first hour<button
+          type="button"
+          class="permalink"
+          data-section="first-hour"
+          aria-label="Copy link to the first hour"
+        >
+          #
+        </button>
+      </h2>
+      <ol>
+        <li>
+          <b>Do not install it.</b> If the installer is already open, back out.
+          Nothing else on this list is as cheap as this step.
+        </li>
+        <li>
+          <b>If it was installed, cut its connection.</b> Airplane mode, or data
+          and Wi-Fi off, so it cannot send what it has collected. Use another
+          phone for the rest of this list.
+        </li>
+        <li>
+          <b>Remove it.</b> Settings, Apps, the app, uninstall. If the uninstall
+          is refused, it was given device administrator rights; remove that
+          first, under Settings, Security, Device admin apps.
+        </li>
+        <li>
+          <b>Look at what it was given.</b> Settings, Apps, Special access, then
+          SMS and Accessibility. Anything unfamiliar there is its footprint, and
+          the access should go even if the app is gone.
+        </li>
+        <li>
+          <b>Change the passwords from another device:</b> the bank app, the
+          email that recovers it, and Telegram. For WhatsApp, check the linked
+          devices and log out anything unfamiliar; if the account was taken
+          over, re-register the number.
+        </li>
+        <li>
+          <b>Call the bank's own fraud line</b>, the number from the card or the
+          app, not the one in the message. Ask for the account to be blocked and
+          the transactions disputed.
+        </li>
+        <li>
+          <b>Keep the evidence.</b> The file, the sender's number, the exact
+          message, the time, and the file's hash. That package is what every
+          channel in section 4 asks for.
+        </li>
+        <li>
+          <b>Do not forward the file</b> to friends or to a group "so they can
+          check". Send it only to a channel built to receive samples, which is
+          section 6.
+        </li>
+      </ol>
+
+      <h2 id="where-a-report-goes">
+        4. Where a report goes in Indonesia<button
+          type="button"
+          class="permalink"
+          data-section="where-a-report-goes"
+          aria-label="Copy link to where a report goes in Indonesia"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        There are four different jobs here, and they are not four doors to the
+        same room. Stopping money is one job, taking down a URL is another,
+        getting a detection into other people's phones is a third, and turning
+        an incident into an investigation is a fourth. Each has its own
+        institution, and the thread's frustration came partly from walking to
+        the wrong one.
+      </p>
+      <table class="stack">
+        <colgroup>
+          <col style="width: 20%" />
+          <col style="width: 50%" />
+          <col style="width: 30%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>What it does</th>
+            <th>What it asks for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              Komdigi,
+              <a href="https://www.aduankonten.id/">aduankonten.id</a>
+            </td>
+            <td>
+              Reports of illegal or harmful online content: a site, a URL, a
+              social account, a mobile app. Its own front page sends a financial
+              fraud with a material loss to IASC and illegal lending or
+              investment to SIPASTI, so this is the content door, not the money
+              door.
+            </td>
+            <td>
+              The URL or account, a description, an account on the portal.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Komdigi, <a href="https://cekrekening.id/">cekrekening.id</a>
+            </td>
+            <td>
+              A database of bank accounts and e-wallets reported as linked to
+              crime. Check a number before transferring, register your own, or
+              report one. It records the report and shows the list; it does not
+              freeze anything.
+            </td>
+            <td>
+              The account number, the chronology, the reporter's identity.
+            </td>
+          </tr>
+          <tr>
+            <td>OJK, <a href="https://iasc.ojk.go.id/">IASC</a></td>
+            <td>
+              The money door. A coordination forum led by OJK inside Satgas
+              PASTI, which passes a report to the bank or e-wallet and asks it
+              to block the account and hold the funds. It is the only channel
+              here built to stop money moving.
+            </td>
+            <td>
+              A scan of KTP, KITAS, passport or NPWP, an address, an active
+              phone and email, the chronology, transfer proof and the
+              destination account. One form per destination account, and a power
+              of attorney if you report for someone else.
+            </td>
+          </tr>
+          <tr>
+            <td>The bank's fraud line</td>
+            <td>
+              Blocks your own account or card and starts the dispute, and can
+              reach the receiving bank through the interbank channel.
+            </td>
+            <td>Your account, the transaction, a call.</td>
+          </tr>
+          <tr>
+            <td>
+              Police: a report at the nearest station,
+              <a href="https://www.patrolisiber.id/">patrolisiber.id</a>, or 110
+            </td>
+            <td>
+              The legal track, and the key the bank needs (section 5).
+              patrolisiber.id is Dittipidsiber Bareskrim's intake: it secures
+              the digital evidence, analyses it, and where the perpetrator
+              cannot be identified it coordinates with Komdigi to cut access,
+              while an identified one goes to the directorate or to a regional
+              police unit.
+            </td>
+            <td>Chronology, details of the perpetrator, digital evidence.</td>
+          </tr>
+          <tr>
+            <td>
+              BSSN,
+              <a href="https://www.bssn.go.id/pusat-kontak-siber/"
+                >Pusat Kontak Siber</a
+              >
+            </td>
+            <td>
+              The national incident reporting desk. It takes malware reports
+              from the public, not only from government, and opens a ticket.
+            </td>
+            <td>
+              An identity document, the affected device or system, technical
+              detail.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Antivirus vendors, through
+              <a href="https://www.virustotal.com/">VirusTotal</a>
+            </td>
+            <td>
+              A submission is inspected by more than 70 scanners and blocklist
+              services, and the results are shared with the examining partners,
+              who use them to improve their own products. This is the "send it
+              to the antivirus databases" step, and it is one upload rather than
+              a letter.
+            </td>
+            <td>The file.</td>
+          </tr>
+          <tr>
+            <td>Google, through Play Protect</td>
+            <td>
+              Android's built-in scanner checks apps from outside the Play Store
+              as well, warns about them, and can deactivate or remove them. From
+              Android 13 it can also refuse an unverified app that asks for the
+              permissions used in financial fraud.
+            </td>
+            <td>Nothing from you. It is a setting to keep on.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The two tracks that matter are parallel, not alternatives. IASC's own
+        guidance tells a victim to do both: report to IASC for the financial
+        route, and make a police report for the legal one. A note that sends
+        someone to only one of them leaves half the case on the table.
+      </p>
+
+      <h2 id="where-it-stalls">
+        5. Where it stalls<button
+          type="button"
+          class="permalink"
+          data-section="where-it-stalls"
+          aria-label="Copy link to where it stalls"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The person at the bank counter is not being difficult. Pasal 40 of UU
+        7/1992, as amended, forbids a bank from giving out what it records about
+        a customer's finances. Pasal 42 opens that for a criminal case at the
+        request of the police in the investigation stage, the prosecutor at the
+        prosecution stage, or the judge at trial, and POJK 44/2024 sets out the
+        exceptions and which of them need OJK's permission. The name and address
+        behind an account is exactly the information the law forbids handing to
+        a member of the public, so the request for a police letter is the law
+        working as written, not an obstacle invented at the counter.
+      </p>
+      <p>
+        That is the friction the thread described. To learn who is behind the
+        account you need a police report; to make a police report worth pursuing
+        you need a loss big enough or a case clear enough to be investigated. A
+        mule account rented for the day and an anonymous APK often give neither,
+        which is why the thread's own case ended at "I left it, I get nothing
+        out of chasing it".
+      </p>
+      <p>
+        What the thread did not know is that the money can be asked for without
+        the name. IASC does not need to know who owns an account to ask the bank
+        to block it. Its figures as of 28 October 2026: operating since 22
+        November 2024, it has received 737,686 reports, verified 1,471,112
+        reported accounts, blocked 743,589 of them, blocked Rp967.5 billion and
+        returned Rp208.9 billion to victims. A channel that has held almost a
+        trillion rupiah is not the same thing as "reporting does nothing". The
+        real limit is that it can only hold money that is still in the account.
+      </p>
+      <p>
+        The thread's other observation, that local reporting is slow, is a
+        perception I cannot measure. What is measurable is the shape: the legal
+        track moves at the speed of an investigation, and the financial track
+        moves at the speed of the banks in the forum. And the content door
+        cannot return money at all. A takedown protects the next person, not
+        this one.
+      </p>
+
+      <h2 id="the-sample">
+        6. Why the file is worth more than the deletion<button
+          type="button"
+          class="permalink"
+          data-section="the-sample"
+          aria-label="Copy link to why the file is worth more than the deletion"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Deleting it protects the phone it was sent to. Keeping it and passing it
+        on protects everyone else's, and it is the one thing in this story that
+        gets better the more people do it.
+      </p>
+      <p>
+        Hash it first, so that it can be referred to by something other than its
+        name: a file manager that shows a SHA-256 value, or any tool that does.
+        That string is what lets a vendor, a CERT or another victim say "same
+        file" without passing the file around.
+      </p>
+      <p>
+        Then submit it to VirusTotal. Its own description of the process: over
+        70 antivirus scanners and blocklist services inspect the submission, and
+        the results are shared with the examining partners, who use them to
+        improve their own systems. That is the mechanism behind "report it to
+        the antivirus databases", and it is why the thread was right that this
+        route is quicker than a letter: a detection appears on other people's
+        phones the next time they are scanned.
+      </p>
+      <p>
+        An analyst reading the sample recovers what it was built to talk to: the
+        addresses it reports to and the accounts it asks to be paid into. The
+        thread's instinct to open the code and look for the account number is
+        correct for this class of file, and it is also the reason to hand the
+        file to people who do that for a living rather than open it on the phone
+        that received it. This note does not describe how that is done. The same
+        knowledge is what the builder of the next sample needs, and nothing here
+        is worth handing them.
+      </p>
+      <p>
+        Keep the message as well: the sender's number, the exact text, the time,
+        the file name and the hash. A report with those is a report. A report
+        that says someone sent me a virus is a phone call.
+      </p>
+
+      <h2 id="the-communities">
+        7. The local antivirus communities the thread remembered<button
+          type="button"
+          class="permalink"
+          data-section="the-communities"
+          aria-label="Copy link to the local antivirus communities the thread remembered"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The thread recalled early-2000s local antimalware communities, a
+        spyrozone or spyrokit era, SMADAV at its peak, a maker in Surabaya, and
+        a reading of why the scene went quiet: Windows ships Defender now, and
+        there was no money and no motivation in it.
+      </p>
+      <p>
+        What is documented is that Indonesian local antivirus was real, and
+        mostly individual. PCMAV shipped on the cover of a computer magazine
+        from March 2006, and the magazine that carried it, PC Media, ran from
+        2000 to 2017. SMADAV was founded in 2006 by Zainuddin Nafarin, then a
+        student, and was still releasing versions in 2026. JasaAV came out of
+        the Jasakom forum, Artav from two schoolboys in Bojongsoang in 2011.
+        Each of those was a small group or one person answering local malware,
+        which is the part of the thread's memory that holds.
+      </p>
+      <p>
+        What could not be found is a community called SpyroZone or a product
+        called SpyroKit. The nearest thing is a 2010 security seminar at a
+        polytechnic in Surabaya given by someone using the handle "Spyro KiD",
+        and a small forum called Spyruz_Zone. That is probably where the
+        Surabaya detail came from, and it is not the same thing. SMADAV's maker
+        is from Kalimantan; reports differ between Palangka Raya and South
+        Kalimantan, and neither is Surabaya.
+      </p>
+      <p>
+        On why the scene went quiet, one cause is documented: the magazine
+        closed in 2017, which ended PCMAV's distribution with it. SMADAV is the
+        counter-example, still shipping, so "they all died" is wrong. The fairer
+        statement is that the local scene stopped being the place where new
+        Indonesian malware got answered first, and the thread's guesses about
+        money and motivation are guesses.
+      </p>
+
+      <h2 id="what-would-have-to-exist">
+        8. What the thread proposed<button
+          type="button"
+          class="permalink"
+          data-section="what-would-have-to-exist"
+          aria-label="Copy link to what the thread proposed"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The proposal, in the shape it was made: the missing piece is
+        organisation, not a tool. Four things would have to exist.
+      </p>
+      <ul>
+        <li>
+          <b>A place where people with the same complaint find each other.</b>
+          Not a forum for enthusiasts: a register of incidents, so that ten
+          people holding the same fake invitation and the same destination
+          account are visible as one case instead of ten.
+        </li>
+        <li>
+          <b>A way to organise them.</b> Someone whose job is to collect the
+          reports, keep the evidence in one format, and file them together.
+        </li>
+        <li>
+          <b>Accompaniment and advocacy for a single report.</b> Which door,
+          what to bring, how to get the police letter, what to do when the bank
+          says no. The thread's own case died at exactly this step, and it is
+          the step no portal performs.
+        </li>
+        <li>
+          <b>A campaign that reaches regional legislatures</b>, so that local
+          police and prosecutors have a reason to act on reports that arrive in
+          volume. The thread compared it with places where a minor neighbourhood
+          complaint gets a police visit; I did not check that comparison, but
+          the mechanism it points at, visible public pressure on a local
+          institution, is the one a campaign would use.
+        </li>
+      </ul>
+      <p>
+        Plainly: this is a proposal someone made in a thread. It is not a plan,
+        not a project, and not a roadmap, and nothing here is being built.
+      </p>
+      <p>
+        One thing the friction above adds to it: the cheapest piece is the
+        register. The evidence package in section 3 is the same for every
+        channel in section 4, and a shared template for it would cost nothing
+        and make every report filed with it stronger.
+      </p>
+
+      <h2 id="not-verified">
+        9. What was not verified<button
+          type="button"
+          class="permalink"
+          data-section="not-verified"
+          aria-label="Copy link to what was not verified"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          No sample was obtained, opened or analysed. Everything about behaviour
+          comes from BSSN's advisory and Kaspersky's write-up, not from a file
+          in hand.
+        </li>
+        <li>
+          No report was filed to any channel in section 4. Each one wants an
+          identity card and a real case, and inventing either would put a false
+          report into a system that acts on reports.
+        </li>
+        <li>
+          The thread's report that patrolisiber.id had pages broken by missing
+          web assets could not be reproduced: the pages read normally on 20
+          December 2026, and a scripted request got a 403 from its bot
+          protection, which is not the same thing.
+        </li>
+        <li>
+          "The police will not process a small case" is the thread's experience,
+          not a rule I could find written anywhere.
+        </li>
+        <li>
+          The Japan comparison, a noise complaint answered by a police visit the
+          next day with a letter and no fine and no room to bribe, is
+          recollection from the thread. I did not check it.
+        </li>
+        <li>
+          The two communities the thread named could not be found; section 7 has
+          what turned up instead. The claim that SMADAV's maker is from Surabaya
+          is contradicted by the sources I read.
+        </li>
+        <li>
+          Whether IASC's figures include APK cases specifically is not stated in
+          what OJK published. They cover scam reports of all kinds.
+        </li>
+        <li>
+          Whether aduankonten.id requires an identity card is not stated on the
+          pages I read. The portal does require an account.
+        </li>
+        <li>
+          The thread's claim that a sample can be unpacked to find the maker's
+          bank account is plausible and consistent with how these samples are
+          built, but I did not do it and cannot show it.
+        </li>
+        <li>
+          Android's screens vary by version and by vendor. The permission labels
+          in section 3 are from stock Android 13 and later, and may sit under
+          different words on another phone.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to sources"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          BSSN,
+          <a
+            href="https://www.bssn.go.id/imbauan-keamanan-modus-penipuan-menggunakan-undangan-pernikahan-elektronik-apk/"
+            >Imbauan Keamanan Modus Penipuan Menggunakan Undangan Pernikahan
+            Elektronik .APK</a
+          >.
+        </li>
+        <li>
+          Kaspersky GReAT,
+          <a
+            href="https://www.kaspersky.com/blog/tria-stealer-wedding-scam/52958/"
+            >Tria stealer intercepts text messages on Android</a
+          >, February 2025.
+        </li>
+        <li>
+          <a href="https://www.aduankonten.id/">aduankonten.id</a> and its
+          <a href="https://aduankonten.id/faq">FAQ</a>;
+          <a href="https://cekrekening.id/">cekrekening.id</a>.
+        </li>
+        <li>
+          OJK,
+          <a href="https://iasc.ojk.go.id/">Indonesia Anti-Scam Centre</a>,
+          including its reporting steps and the requirement list on the same
+          page; the October 2026 figures as reported by
+          <a
+            href="https://www.antaranews.com/berita/5834751/ojk-iasc-blokir-rp9675-miliar-dana-terkait-penipuan"
+            >Antara on 5 November 2026</a
+          >.
+        </li>
+        <li>
+          Polri,
+          <a href="https://www.patrolisiber.id/">patrolisiber.id</a> and its
+          <a href="https://www.patrolisiber.id/submit-report/">complaint page</a
+          >.
+        </li>
+        <li>
+          BSSN,
+          <a href="https://www.bssn.go.id/pusat-kontak-siber/"
+            >Pusat Kontak Siber</a
+          >.
+        </li>
+        <li>
+          <a href="https://docs.virustotal.com/docs/how-it-works"
+            >VirusTotal, How it works</a
+          >.
+        </li>
+        <li>
+          Android Help,
+          <a href="https://support.google.com/android/answer/12623953"
+            >Learn about restricted settings</a
+          >, and Google Play Help,
+          <a href="https://support.google.com/googleplay/answer/2812853"
+            >Use Google Play Protect</a
+          >.
+        </li>
+        <li>
+          UU 7/1992 on banking as amended, Pasal 40 and Pasal 42, on
+          <a
+            href="https://jdih.kemenkeu.go.id/api/download/FullText/1992/7TAHUN~1992UU.htm"
+            >JDIH Kemenkeu</a
+          >; OJK,
+          <a
+            href="https://www.ojk.go.id/id/regulasi/Documents/Pages/POJK-44-Tahun-2024-Rahasia-Bank-/FAQ%20POJK%2044%20Tahun%202024%20Rahasia%20Bank.pdf"
+            >FAQ POJK 44/2024 on bank secrecy</a
+          >.
+        </li>
+        <li>
+          Local antivirus history:
+          <a href="https://www.smadav.net/?lang=en&amp;page=about"
+            >SMADAV's about page</a
+          >,
+          <a href="https://id.wikipedia.org/wiki/PCMedia_AntiVirus"
+            >PCMedia AntiVirus</a
+          >, <a href="https://rip.so/pcmedia.html">PC Media, 2000 to 2017</a>,
+          and
+          <a
+            href="https://www.pens.ac.id/2010/12/17/seminar-hacking-and-security-the-simple-way-to-get-in-and-kick-the-hackers-out-by-spyro-kid/"
+            >the 2010 PENS seminar notice</a
+          >.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
