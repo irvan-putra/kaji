@@ -57,10 +57,10 @@
         font-size: 15px;
         background: #fffdf8;
         margin: 24px 0;
+        overflow-wrap: normal;
       }
       th,
       td {
-        overflow-wrap: anywhere;
         min-width: 0;
         text-align: left;
         vertical-align: top;
@@ -78,6 +78,12 @@
         font-size: 13px;
         text-transform: uppercase;
         letter-spacing: 0.04em;
+      }
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        box-shadow: inset 0 -1px 0 #c3d2ca;
       }
       ul,
       ol {
@@ -152,12 +158,120 @@
         body {
           padding: 16px;
         }
+        main {
+          padding: 26px 0 80px;
+        }
         h1 {
           font-size: 1.9rem;
         }
+        h2 {
+          font-size: 24px;
+          margin: 44px 0 16px;
+        }
         table {
+          table-layout: auto;
+          font-size: 13px;
+        }
+        th {
+          font-size: 11px;
+          letter-spacing: 0.02em;
+        }
+        th,
+        td {
+          padding: 8px 8px;
+        }
+        th.num,
+        td.num {
+          padding-left: 2px;
+        }
+        /* Three of the tables carry four columns and cells of a sentence or
+           more, which a 328px-wide table cannot hold: with fixed column widths
+           the team names were squeezed to two characters a line. Below the
+           breakpoint each row becomes a block of its own, the cell that names
+           it on the first line and the cells that describe it underneath, so no
+           word has to break and nothing scrolls sideways. */
+        table.finalists,
+        table.finalists tbody,
+        table.stack,
+        table.stack tbody,
+        table.pair,
+        table.pair tbody {
           display: block;
-          overflow-x: auto;
+        }
+        table.finalists colgroup,
+        table.finalists thead,
+        table.stack thead,
+        table.pair thead {
+          display: none;
+        }
+        table.finalists,
+        table.stack,
+        table.pair {
+          border-top: 1px solid #c3d2ca;
+        }
+        table.finalists tr,
+        table.stack tr,
+        table.pair tr {
+          display: block;
+          padding: 9px 2px;
+          border-bottom: 1px solid #d9dfda;
+        }
+        table.finalists td,
+        table.stack td,
+        table.pair td {
+          display: block;
+          padding: 0;
+          border: 0;
+        }
+        table.finalists tr {
+          display: grid;
+          grid-template-columns: 1.9em minmax(0, 1fr);
+          column-gap: 8px;
+          align-items: baseline;
+        }
+        table.finalists td.num {
+          grid-area: 1 / 1;
+          color: #597269;
+        }
+        table.finalists td:nth-child(2) {
+          grid-area: 1 / 2;
+          font-weight: 600;
+        }
+        table.finalists td:nth-child(3) {
+          grid-area: 2 / 2;
+        }
+        table.finalists td:nth-child(4) {
+          grid-area: 3 / 2;
+          font-size: 11.5px;
+          line-height: 1.45;
+          color: #597269;
+        }
+        table.pair tr {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) max-content;
+          column-gap: 10px;
+        }
+        table.pair td:nth-child(1) {
+          font-weight: 600;
+        }
+        table.pair td:nth-child(2) {
+          text-align: right;
+          color: #597269;
+        }
+        table.pair td:nth-child(3) {
+          grid-column: 1 / -1;
+        }
+        table.stack td:nth-child(1) {
+          font-weight: 600;
+        }
+        table.stack td:nth-child(2) {
+          margin-top: 2px;
+        }
+        table.stack td:nth-child(3) {
+          margin-top: 3px;
+          font-size: 12px;
+          line-height: 1.5;
+          color: #597269;
         }
       }
     </style>
@@ -421,7 +535,7 @@
         names are left out; the decree has them.
       </p>
       <h3>Inovasi Digital</h3>
-      <table>
+      <table class="finalists">
         <colgroup>
           <col style="width: 8%" />
           <col style="width: 22%" />
@@ -512,7 +626,7 @@
         </tbody>
       </table>
       <h3>Inovasi Purwarupa</h3>
-      <table>
+      <table class="finalists">
         <colgroup>
           <col style="width: 8%" />
           <col style="width: 22%" />
@@ -628,7 +742,7 @@
         The Juknis is where the competition actually lives, and it is more
         careful than the site. Judging, both categories:
       </p>
-      <table>
+      <table class="pair">
         <thead>
           <tr>
             <th>Indicator</th>
@@ -743,7 +857,7 @@
         and they are in very different states. All seven were checked on 20
         December 2026.
       </p>
-      <table>
+      <table class="stack">
         <thead>
           <tr>
             <th>Host</th>
