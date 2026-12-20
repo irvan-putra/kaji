@@ -79,10 +79,10 @@ def main():
     out = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Honest wording: every change</title><link rel="stylesheet" href="../kaji.css" /><style>{CSS}</style></head><body><main><nav><a href="../">Kaji</a> / Wording changes · updated {e(d["updated"])}</nav><h1>Honest wording: every change so far</h1>
     <p><em>Irvan asked on 24 Nov 2026 that nothing in his repos, pages or apps imply a person did, wrote or checked work that Instinct (an AI assistant) or automation did. This page lists each wording change, with commit and live links. Edits were made by Instinct under his GitHub identity.</em></p>
     {h2p("Wording changes", "wording-changes")}
-    <div class="table-scroll" tabindex="0"><table><thead><tr><th>Repo</th><th>Where</th><th>Before</th><th>After</th><th>Commits</th><th>Live</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table></div>
+    <div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Repo</th><th scope="col">Where</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Commits</th><th scope="col">Live</th><th scope="col">Status</th></tr></thead><tbody>{rows}</tbody></table></div>
     {h2p("AI-assistance line (option b)", "ai-assistance-line-option-b")}
     <p>Added to the README of each repo and to the main page footer where a page exists. The subpage pass below extends that disclosure across the published site. English: <strong>{e(d["disclosure_line"])}</strong> Indonesian pages (jasa): <strong>{e(d["disclosure_line_id"])}</strong></p>
-    <div class="table-scroll" tabindex="0"><table><thead><tr><th>Repo</th><th>Commit</th><th>Live</th></tr></thead><tbody>{disc}</tbody></table></div>
+    <div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Repo</th><th scope="col">Commit</th><th scope="col">Live</th></tr></thead><tbody>{disc}</tbody></table></div>
     {h2p("Still planned or open", "still-planned-or-open")}<ul>{plan}</ul>
     {h2p("Subpage disclosure pass", "subpage-disclosure-pass")}<p>{e(sub.get("status", ""))}</p><p>{e(sub.get("note", ""))}</p><ul>{subrows}</ul>
     {h2p("Wording left as is on purpose, and one correction", "wording-left-as-is-on-purpose")}{left}
