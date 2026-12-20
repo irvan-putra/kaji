@@ -54,6 +54,12 @@ Our answer, which goes against him. A weight you can run is a weight you can edi
 
 The page's conclusion: moving the limit inside changes who can break it, not whether, from everyone who can write a prompt to anyone holding the files or able to run a fine-tune. A smaller set, possibly what a government wants, and not a vault. It closes the loop with the hardware finding: the only way to keep a runnable weight out of reach is to control the machine. Where the record is thin: the bit-flip result needs memory corruption (a shared GPU or fault injection), the editing result is white-box on open models, the fine-tuning result measures behaviour rather than a deployed guardrail, and none of the three shows that an inside-the-weights safeguard cannot be made harder to break than a harness.
 
+## His crypto analogy
+
+His words, quoted on the page: rolling your own cryptography, everyone can do it but they will not at society scale, and even software engineers are discouraged from it.
+
+Our answer beside it: the analogy holds for the median person and breaks for the distributor. Rolling your own crypto fails because the result is quietly wrong and the lesson is to use the vetted one; breaking weights is not building something worse but one attack producing a working uncensored model, and the artefact copies, so a broken cipher is useless to its maker while a broken model is useful to everyone it is handed to. The shared conclusion is the one that matters: the problem was never the median user, it was the small number who do it once and distribute, which is a distribution problem and not a model problem, and it is why enforcement lands on compute and hosting rather than on the file.
+
 ## Shape
 
 Essay page, in the same shell as `site/ads-and-chatbots/index.html`: his note in English, his Indonesian original under it, then the checking and prediction sections marked as ours, then sources. The AI footer stays on the page and names the translation specifically. No table, no figures.
