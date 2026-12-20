@@ -4,127 +4,34 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Jakarta by short walk: what the busway, MRT and LRT reach</title>
+    <link rel="stylesheet" href="../kaji.css" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        overflow-wrap: anywhere;
-        margin: 0;
-        background: #f4f1eb;
-        color: #202b29;
-        font:
-          17px/1.65 system-ui,
-          sans-serif;
-      }
-      main {
-        max-width: 1150px;
-        margin: auto;
-        padding: 44px 32px 100px;
-      }
-      nav {
-        font-size: 14px;
-        margin-bottom: 35px;
-      }
-      a {
-        color: #156c60;
-        overflow-wrap: anywhere;
-      }
-      h1 {
-        font:
-          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
-          serif;
-        max-width: 900px;
-        margin: 0 0 30px;
-      }
-      h2 {
-        font:
-          500 30px/1.25 Georgia,
-          serif;
-        margin: 65px 0 25px;
-      }
-      p {
-        max-width: 950px;
-      }
-      h2 .permalink {
-        margin-left: 0.55rem;
-        padding: 0 0.4rem;
-        border: 1px solid transparent;
-        border-radius: 5px;
-        background: none;
-        color: #7d877f;
-        font: inherit;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        cursor: pointer;
-        vertical-align: middle;
-      }
-      h2 .permalink:hover,
-      h2 .permalink:focus-visible {
-        border-color: #156c60;
-        color: #156c60;
-      }
       .callout {
-        max-width: 950px;
-        margin: 26px 0;
-        padding: 20px 24px;
-        background: #dfece6;
-        border-radius: 14px;
+        max-width: 950px; margin: 26px 0; padding: 20px 24px; background: #dfece6; border-radius: 14px;
       }
       .callout p {
         margin: 0;
-      }
-      table {
-        table-layout: fixed;
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 15px;
-        background: #fffdf8;
-      }
-      th,
-      td {
-        overflow-wrap: anywhere;
-        min-width: 0;
-        text-align: left;
-        vertical-align: top;
-        padding: 14px 18px;
-        border-bottom: 1px solid #d9dfda;
-      }
-      th {
-        background: #dfece6;
-        font-size: 13px;
-        text-transform: uppercase;
       }
       .mapfig {
         margin: 30px 0 0;
       }
       .mapbox {
-        max-width: 780px;
-        border: 1px solid #d9dfda;
-        border-radius: 14px;
-        overflow: hidden;
-        background: #f4f1eb;
+        max-width: 780px; border: 1px solid #d9dfda; border-radius: 14px; overflow: hidden; background: #f4f1eb;
       }
       #coverage {
-        display: block;
-        width: 100%;
-        height: auto;
+        display: block; width: 100%; height: auto;
       }
       .sea {
         fill: #dbe7ee;
       }
       .buswayfill {
-        fill: #b4482f;
-        fill-opacity: 0.14;
-        stroke: none;
+        fill: #b4482f; fill-opacity: 0.14; stroke: none;
       }
       .mrtfill {
-        fill: #1f6f8b;
-        fill-opacity: 0.3;
+        fill: #1f6f8b; fill-opacity: 0.3;
       }
       .lrtfill {
-        fill: #6b4fa0;
-        fill-opacity: 0.3;
+        fill: #6b4fa0; fill-opacity: 0.3;
       }
       .buswaydot {
         fill: #b4482f;
@@ -136,48 +43,22 @@
         fill: #6b4fa0;
       }
       .area {
-        fill: #55605a;
-        font:
-          600 11px/1 system-ui,
-          sans-serif;
-        letter-spacing: 0.08em;
-        paint-order: stroke;
-        stroke: #f4f1eb;
-        stroke-width: 3px;
+        fill: #55605a; font: 600 11px/1 system-ui, sans-serif; letter-spacing: 0.08em; paint-order: stroke; stroke: #f4f1eb; stroke-width: 3px;
       }
       .scaletext {
-        fill: #3f4a43;
-        font:
-          600 11px/1 system-ui,
-          sans-serif;
-        paint-order: stroke;
-        stroke: #f4f1eb;
-        stroke-width: 3px;
+        fill: #3f4a43; font: 600 11px/1 system-ui, sans-serif; paint-order: stroke; stroke: #f4f1eb; stroke-width: 3px;
       }
       .scalebar {
-        stroke: #3f4a43;
-        stroke-width: 2;
-        stroke-linecap: round;
+        stroke: #3f4a43; stroke-width: 2; stroke-linecap: round;
       }
       .legend {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 22px;
-        margin: 14px 0 0;
-        padding: 0;
-        list-style: none;
-        font-size: 14px;
+        display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px;
       }
       .legend li {
-        display: flex;
-        align-items: center;
-        gap: 8px;
+        display: flex; align-items: center; gap: 8px;
       }
       .swatch {
-        width: 16px;
-        height: 16px;
-        border-radius: 50%;
-        flex: none;
+        width: 16px; height: 16px; border-radius: 50%; flex: none;
       }
       .swatch.busway {
         background: rgb(180 72 47 / 30%);
@@ -189,35 +70,18 @@
         background: rgb(107 79 160 / 45%);
       }
       figcaption {
-        max-width: 780px;
-        font-size: 14px;
-        color: #55605a;
-        margin-top: 12px;
+        max-width: 780px; font-size: 14px; color: #55605a; margin-top: 12px;
       }
       @media (max-width: 700px) {
-        table,
-        tbody,
-        tr,
-        td {
-          display: block;
-          width: 100%;
-        }
-        thead {
-          display: none;
-        }
-        td {
-          border: 0;
-          padding: 4px 14px;
-        }
-        td::before {
-          content: attr(data-label) ": ";
-          font-weight: 600;
-          color: #55605a;
-        }
-        tr {
-          border-bottom: 1px solid #d9dfda;
-          padding: 10px 0;
-        }
+      table, tbody, tr, td {
+        display: block; width: 100%;
+      }
+      td::before {
+        content: attr(data-label) ": "; font-weight: 600; color: #55605a;
+      }
+      tr {
+        border-bottom: 1px solid #d9dfda; padding: 10px 0;
+      }
       }
     </style>
   </head>
@@ -919,7 +783,7 @@
         short walk to the same station. The circles are a summary of the city,
         not a route from your door.
       </p>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Walk</th>
@@ -960,7 +824,7 @@
             <td data-label="Any of the three">38%</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         Those shares are of 2,604 cells of about 500 m across whose centre falls
         inside Jakarta's boundary and on land, about 651 km². The cell counts as
@@ -1008,7 +872,7 @@
         2,424 m in a straight line from the station, and the coverage below is
         the walk plus that ride.
       </p>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Reach from the station</th>
@@ -1047,7 +911,7 @@
             <td data-label="Any">83%</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         The ride changes which mode is worth reaching. On foot the busway is
         almost the whole story and the MRT is a line you happen to live near.
@@ -1081,7 +945,7 @@
         and the names below are what a reverse lookup of each area's centre
         returns, not a district boundary.
       </p>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Area</th>
@@ -1123,7 +987,7 @@
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         The rest of the uncovered city is small pockets: Tebet and the blocks
         between corridors 5, 6 and 7 (about 8 km²), the stretch between Kalibata

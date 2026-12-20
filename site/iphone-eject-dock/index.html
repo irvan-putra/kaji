@@ -4,195 +4,44 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>An iPhone dock that ejects the phone</title>
+    <link rel="stylesheet" href="../kaji.css" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        overflow-wrap: anywhere;
-        margin: 0;
-        background: #f4f1eb;
-        color: #202b29;
-        font:
-          17px/1.65 system-ui,
-          sans-serif;
-      }
-      main {
-        max-width: 1150px;
-        margin: auto;
-        padding: 44px 32px 100px;
-      }
-      nav {
-        font-size: 14px;
-        margin-bottom: 35px;
-      }
-      a {
-        color: #156c60;
-        overflow-wrap: anywhere;
-      }
-      h1 {
-        font:
-          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
-          serif;
-        max-width: 900px;
-        margin: 0 0 30px;
-      }
-      h2 {
-        font:
-          500 30px/1.25 Georgia,
-          serif;
-        margin: 65px 0 25px;
-      }
-      p {
-        max-width: 950px;
-      }
-
-      table {
-        table-layout: fixed;
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 15px;
-        background: #fffdf8;
-      }
-      th,
-      td {
-        overflow-wrap: anywhere;
-        min-width: 0;
-        text-align: left;
-        vertical-align: top;
-        padding: 18px;
-        border-bottom: 1px solid #d9dfda;
-      }
-      th {
-        background: #dfece6;
-        font-size: 13px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-      ul {
-        padding-left: 24px;
-      }
-      li {
-        margin: 8px 0;
-      }
-      footer {
-        border-top: 1px solid #bbc8c0;
-        margin-top: 50px;
-        padding-top: 20px;
-        font-size: 14px;
-      }
       @media (max-width: 650px) {
-        main {
-          padding: 26px 18px 70px;
-        }
-        body {
-          font-size: 16px;
-        }
-        h2 {
-          font-size: 28px;
-          margin-top: 48px;
-        }
-        table,
-        tbody,
-        tr,
-        td {
-          display: block;
-          width: 100% !important;
-        }
-        thead {
-          display: none;
-        }
-        table {
-          background: transparent;
-        }
-        tr {
-          background: #fffdf8;
-          border: 1px solid #d9dfda;
-          border-radius: 12px;
-          margin: 0 0 18px;
-          padding: 8px 16px;
-        }
-        td {
-          border: 0;
-          padding: 10px 0;
-          font-size: 15px;
-        }
-        td:before {
-          content: attr(data-label);
-          display: block;
-          color: #597269;
-          font: 600 11px/1.5 system-ui;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          margin-bottom: 4px;
-        }
-        td:first-child {
-          font-size: 21px;
-        }
-        img {
-          border-radius: 10px;
-        }
+      table, tbody, tr, td {
+        display: block; width: 100% !important;
       }
-
-      h3 {
+      tr {
+        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; margin: 0 0 18px; padding: 8px 16px;
+      }
+      td:before {
+        content: attr(data-label); display: block; color: #597269; font: 600 11px/1.5 system-ui; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
+      }
+      td:first-child {
         font-size: 21px;
-        margin-top: 36px;
       }
       img {
-        display: block;
-        width: 100%;
-        border-radius: 16px;
-        margin: 30px 0;
-        max-width: 800px;
+        border-radius: 10px;
       }
-      .callout {
-        padding: 22px;
-        background: #e1ece6;
-        border-radius: 14px;
+      }
+      img {
+        display: block; width: 100%; border-radius: 16px; margin: 30px 0; max-width: 800px;
       }
       .cards {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
       }
       .card {
-        padding: 22px;
-        border: 1px solid #d9dfda;
-        background: #fffdf8;
-        border-radius: 14px;
-        min-width: 0;
+        padding: 22px; border: 1px solid #d9dfda; background: #fffdf8; border-radius: 14px; min-width: 0;
       }
       .card h3 {
-        font-size: 23px;
-        margin: 0 0 12px;
+        font-size: 23px; margin: 0 0 12px;
       }
       code {
-        font-size: 0.9em;
-        overflow-wrap: anywhere;
-        white-space: normal;
+        font-size: 0.9em; overflow-wrap: anywhere; white-space: normal;
       }
       @media (max-width: 700px) {
-        .cards {
-          grid-template-columns: 1fr;
-        }
+      .cards {
+        grid-template-columns: 1fr;
       }
-      h2 .permalink {
-        margin-left: 0.55rem;
-        padding: 0 0.4rem;
-        border: 1px solid transparent;
-        border-radius: 5px;
-        background: none;
-        color: #7d877f;
-        font: inherit;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        cursor: pointer;
-        vertical-align: middle;
-      }
-      h2 .permalink:hover,
-      h2 .permalink:focus-visible {
-        border-color: #156c60;
-        color: #156c60;
       }
     </style>
   </head>
@@ -300,7 +149,7 @@
         turns it into a clock. The listing is on Ko-fi and the short links to it
         from the description and from the shop shelf on the video.
       </p>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>What</th>
@@ -366,7 +215,7 @@
             <td data-label="Where it comes from">Ko-fi listing</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         The listing's own pitch is "Press. Eject. Done." and it says "nothing to
         source, nothing to order", which is not quite true of a dock that needs
@@ -455,7 +304,7 @@
         iPhone. What this short launches is the all-sizes pack and a red and
         black version of it.
       </p>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>What it earns</th>
@@ -487,7 +336,7 @@
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         A commission on a $499 printer is worth more than a €4.90 file sale,
         which is the honest way to read the video: the dock is the demonstration
@@ -551,7 +400,7 @@
         There is no 3D printer in these notes either, so the route is a print
         service. Rates read on 19 December 2026, all Jakarta or Depok:
       </p>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Service</th>
@@ -593,7 +442,7 @@
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         The listing does not give the weight, so the print cost is an estimate:
         a dock this size is likely 100 to 150 grams of filament, which is

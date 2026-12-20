@@ -1,0 +1,329 @@
+/* Kaji, one stylesheet for every page.
+
+   The pages used to carry a copy of this in a <style> block, which drifted into 90
+   variants. The rules here are the design most pages already had; a page keeps a
+   <style> block only for the components that are its own.
+
+   A table column may not squeeze a word into pieces: cells never break inside a
+   word, and below 620px the tables that cannot fit the screen become one block per
+   row instead. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-wrap: break-word;
+  margin: 0;
+  background: #f4f1eb;
+  color: #202b29;
+  font:
+    17px/1.65 system-ui,
+    sans-serif;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 44px 32px 100px;
+}
+
+nav {
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+a {
+  color: #156c60;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font:
+    600 clamp(32px, 5vw, 56px)/1.12 Georgia,
+    serif;
+  max-width: 900px;
+  margin: 0 0 30px;
+}
+
+h2 {
+  font:
+    500 30px/1.25 Georgia,
+    serif;
+  margin: 65px 0 25px;
+}
+
+h3 {
+  font-size: 21px;
+  margin-top: 36px;
+}
+
+p {
+  max-width: 950px;
+}
+
+ul,
+ol {
+  padding-left: 24px;
+  max-width: 950px;
+}
+
+li {
+  margin: 8px 0;
+}
+
+code {
+  background: #eef2ec;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+
+/* Inside a code block the block already sets the background and the colour; a
+   second light background here would leave the text unreadable. */
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+  background: #fffdf8;
+  margin: 24px 0;
+  overflow-wrap: normal;
+}
+
+th,
+td {
+  min-width: 0;
+  text-align: left;
+  vertical-align: top;
+  padding: 18px;
+  border-bottom: 1px solid #d9dfda;
+}
+
+th {
+  background: #dfece6;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: inset 0 -1px 0 #c3d2ca;
+}
+
+td.num,
+th.num {
+  padding-left: 10px;
+  padding-right: 4px;
+  text-align: right;
+}
+
+.note,
+.callout {
+  max-width: 950px;
+  background: #fffdf8;
+  border-left: 4px solid #156c60;
+  padding: 18px 22px;
+  margin: 28px 0;
+  font-size: 16px;
+}
+
+.tag {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #47605a;
+  margin: 0 0 6px;
+}
+
+h2 .permalink {
+  margin-left: 0.55rem;
+  padding: 0 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: none;
+  color: #45544e;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+h2 .permalink:hover,
+h2 .permalink:focus-visible {
+  border-color: #156c60;
+  color: #156c60;
+}
+
+figure {
+  margin: 26px 0;
+  max-width: 950px;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d9dfda;
+  border-radius: 6px;
+}
+
+figcaption {
+  font-size: 14px;
+  color: #45544e;
+  margin-top: 8px;
+}
+
+footer {
+  font-size: 0.85rem;
+  margin-top: 32px;
+  color: #45544e;
+}
+
+@media (max-width: 620px) {
+  body {
+    padding: 16px;
+  }
+  main {
+    padding: 26px 0 80px;
+  }
+  h1 {
+    font-size: 1.9rem;
+  }
+  h2 {
+    font-size: 24px;
+    margin: 44px 0 16px;
+  }
+  table {
+    table-layout: auto;
+    font-size: 13px;
+  }
+  /* A figure and what it holds never reach past the screen, whatever width the
+     page gave them. */
+  figure,
+  figure > * {
+    max-width: 100%;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Inside that box the table takes the width its words need and the box
+     scrolls, so no column is narrower than the longest word in it. */
+  .table-scroll table {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+  }
+  th {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  th,
+  td {
+    padding: 8px 8px;
+    overflow-wrap: normal;
+  }
+  th.num,
+  td.num {
+    padding-left: 2px;
+  }
+  /* A table that cannot fit the screen becomes one block per row: the cell that
+     names the row first, the cells that describe it underneath. Mark the table
+     .finalists (a numbered list), .pair (a name and its value) or .stack (a name
+     and the paragraphs about it). */
+  table.finalists,
+  table.finalists tbody,
+  table.stack,
+  table.stack tbody,
+  table.pair,
+  table.pair tbody {
+    display: block;
+  }
+  table.finalists colgroup,
+  table.finalists thead,
+  table.stack thead,
+  table.pair thead {
+    display: none;
+  }
+  table.finalists,
+  table.stack,
+  table.pair {
+    border-top: 1px solid #c3d2ca;
+  }
+  table.finalists tr,
+  table.stack tr,
+  table.pair tr {
+    display: block;
+    padding: 9px 2px;
+    border-bottom: 1px solid #d9dfda;
+  }
+  table.finalists td,
+  table.stack td,
+  table.pair td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  table.finalists tr {
+    display: grid;
+    grid-template-columns: 1.9em minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: baseline;
+  }
+  table.finalists td.num {
+    grid-area: 1 / 1;
+    color: #47605a;
+  }
+  table.finalists td:nth-child(2) {
+    grid-area: 1 / 2;
+    font-weight: 600;
+  }
+  table.finalists td:nth-child(3) {
+    grid-area: 2 / 2;
+  }
+  table.finalists td:nth-child(4) {
+    grid-area: 3 / 2;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #47605a;
+  }
+  table.pair tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: 10px;
+  }
+  table.pair td:nth-child(1) {
+    font-weight: 600;
+  }
+  table.pair td:nth-child(2) {
+    text-align: right;
+    color: #47605a;
+  }
+  table.pair td:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  table.stack td:nth-child(1) {
+    font-weight: 600;
+  }
+  table.stack td:nth-child(2) {
+    margin-top: 2px;
+  }
+  table.stack td:nth-child(3) {
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #47605a;
+  }
+}

@@ -4,197 +4,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Why Yii3 stays in PHP, and what that argument leaves out</title>
+    <link rel="stylesheet" href="../kaji.css" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        overflow-wrap: anywhere;
-        margin: 0;
-        background: #f4f1eb;
-        color: #202b29;
-        font:
-          17px/1.65 system-ui,
-          sans-serif;
-      }
-      main {
-        max-width: 1150px;
-        margin: auto;
-        padding: 44px 32px 100px;
-      }
-      nav {
-        font-size: 14px;
-        margin-bottom: 35px;
-      }
-      a {
-        color: #156c60;
-        overflow-wrap: anywhere;
-      }
-      h1 {
-        font:
-          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
-          serif;
-        max-width: 900px;
-        margin: 0 0 30px;
-      }
-      h2 {
-        font:
-          500 30px/1.25 Georgia,
-          serif;
-        margin: 65px 0 25px;
-      }
-      p {
-        max-width: 950px;
-      }
-      table {
-        table-layout: fixed;
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 15px;
-        background: #fffdf8;
-      }
-      th,
-      td {
-        overflow-wrap: anywhere;
-        min-width: 0;
-        text-align: left;
-        vertical-align: top;
-        padding: 18px;
-        border-bottom: 1px solid #d9dfda;
-      }
-      th {
-        background: #dfece6;
-        font-size: 13px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-      ul {
-        padding-left: 24px;
-      }
-      li {
-        margin: 8px 0;
-      }
-      footer {
-        border-top: 1px solid #bbc8c0;
-        margin-top: 50px;
-        padding-top: 20px;
-        font-size: 14px;
-      }
       @media (max-width: 650px) {
-        main {
-          padding: 26px 18px 70px;
-        }
-        body {
-          font-size: 16px;
-        }
-        h2 {
-          font-size: 28px;
-          margin-top: 48px;
-        }
-        table,
-        tbody,
-        tr,
-        td {
-          display: block;
-          width: 100% !important;
-        }
-        thead {
-          display: none;
-        }
-        table {
-          background: transparent;
-        }
-        tr {
-          background: #fffdf8;
-          border: 1px solid #d9dfda;
-          border-radius: 12px;
-          margin: 0 0 18px;
-          padding: 8px 16px;
-        }
-        td {
-          border: 0;
-          padding: 10px 0;
-          font-size: 15px;
-        }
-        td:before {
-          content: attr(data-label);
-          display: block;
-          color: #597269;
-          font: 600 11px/1.5 system-ui;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          margin-bottom: 4px;
-        }
-        td:first-child {
-          font-size: 21px;
-        }
+      table, tbody, tr, td {
+        display: block; width: 100% !important;
       }
-      code {
-        font-size: 0.9em;
+      tr {
+        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; margin: 0 0 18px; padding: 8px 16px;
+      }
+      td:before {
+        content: attr(data-label); display: block; color: #597269; font: 600 11px/1.5 system-ui; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
+      }
+      td:first-child {
+        font-size: 21px;
+      }
       }
       pre {
-        overflow-x: auto;
-        padding: 18px;
-        border-radius: 12px;
-        background: #fffdf8;
-        border: 1px solid #d9dfda;
-        font-size: 14px;
-        line-height: 1.5;
-      }
-      h3 {
-        font-size: 21px;
-        margin-top: 36px;
-      }
-      .callout {
-        padding: 22px;
-        background: #e1ece6;
-        border-radius: 14px;
+        overflow-x: auto; padding: 18px; border-radius: 12px; background: #fffdf8; border: 1px solid #d9dfda; font-size: 14px; line-height: 1.5;
       }
       .card {
-        background: #fffdf8;
-        border: 1px solid #d9dfda;
-        border-radius: 14px;
-        padding: 20px 24px;
-        margin: 18px 0;
-      }
-      h2 .permalink {
-        margin-left: 0.55rem;
-        padding: 0 0.4rem;
-        border: 1px solid transparent;
-        border-radius: 5px;
-        background: none;
-        color: #55605a;
-        font: inherit;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        cursor: pointer;
-        vertical-align: middle;
-      }
-      h2 .permalink:hover,
-      h2 .permalink:focus-visible {
-        border-color: #156c60;
-        color: #156c60;
-      }
-      figure {
-        margin: 24px 0;
+        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 14px; padding: 20px 24px; margin: 18px 0;
       }
       figure svg {
-        max-width: 100%;
-        height: auto;
-        border: 1px solid #d9dfda;
-        border-radius: 10px;
-        background: #fffdf8;
-      }
-      figcaption {
-        font-size: 14px;
-        color: #597269;
-        margin-top: 8px;
-      }
-      .tag {
-        color: #156c60;
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
+        max-width: 100%; height: auto; border: 1px solid #d9dfda; border-radius: 10px; background: #fffdf8;
       }
       .figure-scroll {
         overflow-x: auto;
@@ -296,7 +129,7 @@
         also how fast it can change a shipping rule without breaking the loyalty
         program. Yii3 stays in PHP. Rust already helps run it.
       </p>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Where the 200 ms goes</th>
@@ -321,7 +154,7 @@
             <td data-label="After a 10× faster code layer">182 ms</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         The arithmetic checks out, and the shape of it is the most useful thing
         on the page: the language only matters in proportion to the share of
@@ -967,7 +800,7 @@
           by value.
         </figcaption>
       </figure>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Run</th>
@@ -1007,7 +840,7 @@
             <td data-label="Against Rapira classic">1×</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         Two PHP-only runtimes beat the Rust server on the route where the post
         found its headline number. Workerman is plain PHP with an event loop;
@@ -1641,12 +1474,12 @@
         Written by someone trying to make the call site readable, the same rule
         looks like this:
       </p>
-      <pre><code>// Rust: two Options, collapsed at the call site
+      <pre tabindex="0"><code>// Rust: two Options, collapsed at the call site
 let minimum = customer
     .and_then(|c| c.contract)
     .and_then(|c| c.shipping_minimum)
     .unwrap_or(5000);</code></pre>
-      <pre><code>// Go: the nil handling moves into a method, written once
+      <pre tabindex="0"><code>// Go: the nil handling moves into a method, written once
 minimum := customer.ShippingMinimumOr(5000)</code></pre>
       <p>
         The gap that remains is ceremony, not comprehension: the Rust version
@@ -1764,7 +1597,7 @@ minimum := customer.ShippingMinimumOr(5000)</code></pre>
           yet. Until it does, "agents do better in PHP" is a hypothesis.
         </li>
       </ol>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>What you observe</th>
@@ -1813,7 +1646,7 @@ minimum := customer.ShippingMinimumOr(5000)</code></pre>
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         One pattern is worth naming because it is where this argument actually
         landed in the industry: keep the language, invest in the runtime. PHP
@@ -1858,7 +1691,7 @@ minimum := customer.ShippingMinimumOr(5000)</code></pre>
           #
         </button>
       </h2>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Claim</th>
@@ -1969,7 +1802,7 @@ minimum := customer.ShippingMinimumOr(5000)</code></pre>
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>
         Limits of this note: no benchmark was run here. Every number above is
         read from the published report and its raw result files, with the

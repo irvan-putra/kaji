@@ -4,142 +4,64 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Repeat requests from GitHub repos | Kaji</title>
+    <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
-        font-family: system-ui, sans-serif;
-        color: #202c30;
-        background: #f6f5ef;
-        line-height: 1.55;
+        font-family: system-ui, sans-serif; color: #202c30; background: #f6f5ef; line-height: 1.55;
       }
       body {
-        max-width: 760px;
-        margin: auto;
-        padding: 20px;
+        max-width: 760px; margin: auto; padding: 20px;
       }
-      main {
-        padding-bottom: 24px;
-      }
-      h1 {
-        font:
-          clamp(2rem, 6vw, 3rem)/1.1 Georgia,
-          serif;
-        margin: 0.45em 0;
-      }
-      h2 {
-        font-size: 1.25rem;
-        margin: 0 0 12px;
-        line-height: 1.35;
-      }
-      a {
-        color: #176b60;
-      }
-      p {
-        margin: 0.55em 0 0.9em;
-      }
-      button,
-      textarea,
-      input {
+      button, textarea, input {
         font: inherit;
       }
       button {
-        padding: 9px 13px;
-        border: 1px solid #176b60;
-        border-radius: 7px;
-        background: #176b60;
-        color: white;
-        cursor: pointer;
-        min-height: 44px;
+        padding: 9px 13px; border: 1px solid #176b60; border-radius: 7px; background: #176b60; color: white; cursor: pointer; min-height: 44px;
       }
       .permalink {
-        margin-left: 0.55em;
-        padding: 2px 9px;
-        background: transparent;
-        color: #176b60;
-        min-height: 32px;
-        vertical-align: baseline;
-      }
-      .tag {
-        font-weight: 700;
-        font-size: 0.82rem;
-        color: #176b60;
+        margin-left: 0.55em; padding: 2px 9px; background: transparent; color: #176b60; min-height: 32px; vertical-align: baseline;
       }
       .muted {
-        color: #4d6260;
-        font-size: 0.92rem;
+        color: #4d6260; font-size: 0.92rem;
       }
       .card {
-        border: 1px solid #cbd8d1;
-        background: white;
-        border-radius: 14px;
-        padding: 16px;
-        margin: 16px 0;
-        overflow-wrap: anywhere;
+        border: 1px solid #cbd8d1; background: white; border-radius: 14px; padding: 16px; margin: 16px 0; overflow-wrap: anywhere;
       }
       .done {
         background: #eef6f1;
       }
-      .note {
-        border-left: 4px solid #b98642;
-        background: #fff8e8;
-        padding: 12px 15px;
-      }
       .options {
-        border: 0;
-        margin: 12px 0;
-        padding: 0;
-        min-inline-size: 0;
+        border: 0; margin: 12px 0; padding: 0; min-inline-size: 0;
       }
       .choice {
-        display: flex;
-        gap: 10px;
-        align-items: flex-start;
-        padding: 10px 5px;
-        cursor: pointer;
+        display: flex; gap: 10px; align-items: flex-start; padding: 10px 5px; cursor: pointer;
       }
       .choice span {
         min-width: 0;
       }
       .choice input {
-        width: 22px;
-        height: 22px;
-        flex: none;
-        margin: 2px 0;
-        accent-color: #176b60;
+        width: 22px; height: 22px; flex: none; margin: 2px 0; accent-color: #176b60;
       }
       .option-desc {
-        display: block;
-        font-size: 0.93rem;
-        padding-top: 3px;
+        display: block; font-size: 0.93rem; padding-top: 3px;
       }
       .sources {
-        display: flex;
-        gap: 4px 16px;
-        flex-wrap: wrap;
+        display: flex; gap: 4px 16px; flex-wrap: wrap;
       }
       .sources a {
         padding: 7px 0;
       }
       textarea {
-        box-sizing: border-box;
-        width: 100%;
-        min-height: 70px;
-        padding: 9px;
-        border-radius: 6px;
-        border: 1px solid #9daea5;
-        margin-top: 5px;
+        box-sizing: border-box; width: 100%; min-height: 70px; padding: 9px; border-radius: 6px; border: 1px solid #9daea5; margin-top: 5px;
       }
       textarea#review-text {
         min-height: 120px;
       }
       label.note-label {
-        display: block;
-        font-weight: 650;
+        display: block; font-weight: 650;
       }
       .review-actions {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        flex-wrap: wrap;
+        display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
       }
       .actions-top {
         margin: 14px 0;
@@ -148,24 +70,15 @@
         margin: 14px 0;
       }
       summary {
-        cursor: pointer;
-        padding: 8px 0;
-        font-weight: 650;
+        cursor: pointer; padding: 8px 0; font-weight: 650;
       }
-      button:focus-visible,
-      input:focus-visible,
-      textarea:focus-visible,
-      a:focus-visible {
-        outline: 3px solid #9a541a;
-        outline-offset: 3px;
+      button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+        outline: 3px solid #9a541a; outline-offset: 3px;
       }
       @media (max-width: 400px) {
-        body {
-          padding: 14px;
-        }
-        .card {
-          padding: 13px;
-        }
+      .card {
+        padding: 13px;
+      }
       }
     </style>
   </head>

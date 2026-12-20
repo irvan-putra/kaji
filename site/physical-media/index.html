@@ -4,158 +4,40 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Books, records, film, cartridges: making and playing them</title>
+    <link rel="stylesheet" href="../kaji.css" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        overflow-wrap: anywhere;
-        margin: 0;
-        background: #f4f1eb;
-        color: #202b29;
-        font:
-          17px/1.65 system-ui,
-          sans-serif;
-      }
-      main {
-        max-width: 1150px;
-        margin: auto;
-        padding: 44px 32px 100px;
-      }
-      nav {
-        font-size: 14px;
-        margin-bottom: 35px;
-      }
-      a {
-        color: #156c60;
-        overflow-wrap: anywhere;
-      }
-      h1 {
-        font:
-          600 clamp(32px, 5vw, 56px)/1.12 Georgia,
-          serif;
-        max-width: 900px;
-        margin: 0 0 30px;
-      }
-      h2 {
-        font:
-          500 30px/1.25 Georgia,
-          serif;
-        margin: 65px 0 25px;
-      }
-      p {
-        max-width: 950px;
-      }
       li {
-        max-width: 950px;
-        margin: 10px 0;
-      }
-      h2 .permalink {
-        margin-left: 0.55rem;
-        padding: 0 0.4rem;
-        border: 1px solid transparent;
-        border-radius: 5px;
-        background: none;
-        color: #7d877f;
-        font: inherit;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        cursor: pointer;
-        vertical-align: middle;
-      }
-      h2 .permalink:hover,
-      h2 .permalink:focus-visible {
-        border-color: #156c60;
-        color: #156c60;
+        max-width: 950px; margin: 10px 0;
       }
       .callout {
-        max-width: 950px;
-        margin: 26px 0;
-        padding: 20px 24px;
-        background: #dfece6;
-        border-radius: 14px;
+        max-width: 950px; margin: 26px 0; padding: 20px 24px; background: #dfece6; border-radius: 14px;
       }
       .callout p {
         margin: 0;
       }
-      table {
-        table-layout: fixed;
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 15px;
-        background: #fffdf8;
-      }
-      th,
-      td {
-        overflow-wrap: anywhere;
-        min-width: 0;
-        text-align: left;
-        vertical-align: top;
-        padding: 14px 18px;
-        border-bottom: 1px solid #d9dfda;
-      }
-      th {
-        background: #dfece6;
-        font-size: 13px;
-        text-transform: uppercase;
-      }
-      figure {
-        margin: 34px 0 0;
-      }
       figcaption {
-        max-width: 950px;
-        margin-top: 14px;
-        font-size: 14px;
-        color: #5d675f;
+        max-width: 950px; margin-top: 14px; font-size: 14px; color: #5d675f;
       }
       .ladder {
-        max-width: 950px;
-        padding: 24px 26px;
-        background: #fffdf8;
-        border: 1px solid #d9dfda;
-        border-radius: 14px;
+        max-width: 950px; padding: 24px 26px; background: #fffdf8; border: 1px solid #d9dfda; border-radius: 14px;
       }
       .ladder .row {
-        display: grid;
-        grid-template-columns: 240px 1fr 110px;
-        gap: 12px;
-        align-items: center;
-        margin: 9px 0;
-        font-size: 14px;
+        display: grid; grid-template-columns: 240px 1fr 110px; gap: 12px; align-items: center; margin: 9px 0; font-size: 14px;
       }
       .ladder .track {
-        position: relative;
-        height: 18px;
-        border-left: 1px solid #d9dfda;
+        position: relative; height: 18px; border-left: 1px solid #d9dfda;
       }
       .ladder .bar {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 18px;
-        border-radius: 4px;
+        position: absolute; top: 0; left: 0; height: 18px; border-radius: 4px;
       }
       .ladder .dot {
-        position: absolute;
-        top: 5px;
-        left: 0;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
+        position: absolute; top: 5px; left: 0; width: 8px; height: 8px; border-radius: 50%;
       }
       .ladder .val {
-        text-align: right;
-        color: #4a554d;
-        white-space: nowrap;
+        text-align: right; color: #4a554d; white-space: nowrap;
       }
       .ladder .scale {
-        grid-column: 2 / 3;
-        display: flex;
-        justify-content: space-between;
-        font-size: 11px;
-        color: #5d675f;
-        border-top: 1px solid #d9dfda;
-        padding-top: 4px;
+        grid-column: 2 / 3; display: flex; justify-content: space-between; font-size: 11px; color: #5d675f; border-top: 1px solid #d9dfda; padding-top: 4px;
       }
       .b-book {
         background: #156c60;
@@ -170,26 +52,16 @@
         background: #6b4c8a;
       }
       .viewers {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 14px;
-        max-width: 950px;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; max-width: 950px;
       }
       .vcard {
-        background: #fffdf8;
-        border: 1px solid #d9dfda;
-        border-radius: 14px;
-        padding: 16px 18px;
+        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 14px; padding: 16px 18px;
       }
       .vcard h3 {
-        margin: 0 0 8px;
-        font-size: 15px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
+        margin: 0 0 8px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em;
       }
       .vcard p {
-        margin: 0 0 8px;
-        font-size: 14px;
+        margin: 0 0 8px; font-size: 14px;
       }
       .vcard .need {
         font-weight: 600;
@@ -198,36 +70,21 @@
         color: #4a554d;
       }
       @media (max-width: 700px) {
-        table,
-        tbody,
-        tr,
-        td {
-          display: block;
-          width: 100%;
-        }
-        thead {
-          display: none;
-        }
-        td {
-          border: 0;
-          padding: 4px 14px;
-        }
-        td::before {
-          content: attr(data-label) ": ";
-          font-weight: 600;
-          color: #55605a;
-        }
-        tr {
-          border-bottom: 1px solid #d9dfda;
-          padding: 10px 0;
-        }
-        .ladder .row {
-          grid-template-columns: 1fr;
-          gap: 4px;
-        }
-        .ladder .val {
-          text-align: left;
-        }
+      table, tbody, tr, td {
+        display: block; width: 100%;
+      }
+      td::before {
+        content: attr(data-label) ": "; font-weight: 600; color: #55605a;
+      }
+      tr {
+        border-bottom: 1px solid #d9dfda; padding: 10px 0;
+      }
+      .ladder .row {
+        grid-template-columns: 1fr; gap: 4px;
+      }
+      .ladder .val {
+        text-align: left;
+      }
       }
     </style>
   </head>
@@ -273,7 +130,7 @@
           #
         </button>
       </h2>
-      <table>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Medium</th>
@@ -349,7 +206,7 @@
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2 id="smallest-order">
         The smallest order each one will sell you<button

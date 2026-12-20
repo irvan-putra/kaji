@@ -4,313 +4,93 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Sanggup's map: three ways to draw a skill tree</title>
+    <link rel="stylesheet" href="../kaji.css" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        overflow-wrap: anywhere;
-        margin: 0;
-        background: #f4f1eb;
-        color: #202b29;
-        font:
-          17px/1.65 system-ui,
-          sans-serif;
-      }
-
-      main {
-        max-width: 1000px;
-        margin: auto;
-        padding: 44px 32px 100px;
-      }
-
-      nav {
-        font-size: 14px;
-        margin-bottom: 35px;
-      }
-
-      a {
-        color: #156c60;
-        overflow-wrap: anywhere;
-      }
-
-      h1 {
-        font:
-          600 clamp(28px, 4.5vw, 46px)/1.15 Georgia,
-          serif;
-        max-width: 900px;
-        margin: 0 0 30px;
-      }
-
-      h2 {
-        font:
-          500 30px/1.25 Georgia,
-          serif;
-        margin: 65px 0 25px;
-      }
-
-      h3 {
-        font:
-          500 21px/1.3 Georgia,
-          serif;
-        margin: 0 0 6px;
-      }
-
-      p {
-        max-width: 950px;
-      }
-
       .meta {
-        margin: 0 0 14px;
-        font-size: 14px;
-        color: #597269;
+        margin: 0 0 14px; font-size: 14px; color: #597269;
       }
-
-      code {
-        font-size: 0.9em;
-      }
-
       .note {
-        background: #fff7dd;
-        border: 1px solid #e6d28a;
-        border-radius: 10px;
-        padding: 14px 16px;
-        margin: 22px 0;
-        max-width: 950px;
+        background: #fff7dd; border: 1px solid #e6d28a; border-radius: 10px; padding: 14px 16px; margin: 22px 0; max-width: 950px;
       }
-
       .arrangement {
-        background: #fffdf8;
-        border: 1px solid #d9dfda;
-        border-radius: 12px;
-        padding: 20px 22px;
-        margin: 0 0 22px;
+        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 12px; padding: 20px 22px; margin: 0 0 22px;
       }
-
       dl {
         margin: 0 0 14px;
       }
-
       dt {
-        font-size: 12px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #597269;
-        margin-top: 12px;
+        font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #597269; margin-top: 12px;
       }
-
       dd {
         margin: 2px 0 0;
       }
-
-      figure {
-        margin: 0 0 18px;
-      }
-
       figure img {
-        display: block;
-        width: 100%;
-        max-width: 326px;
-        border: 1px solid #d9dfda;
-        border-radius: 8px;
+        display: block; width: 100%; max-width: 326px; border: 1px solid #d9dfda; border-radius: 8px;
       }
-
       figcaption {
-        max-width: 326px;
-        margin-top: 6px;
-        font-size: 13px;
-        color: #597269;
+        max-width: 326px; margin-top: 6px; font-size: 13px; color: #597269;
       }
-
-      table {
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 14px;
-        background: #fffdf8;
-      }
-
-      th,
-      td {
-        text-align: left;
-        vertical-align: top;
-        padding: 10px 12px;
-        border-bottom: 1px solid #d9dfda;
-      }
-
-      th {
-        background: #dfece6;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-
       .tscroll {
-        overflow-x: auto;
-        margin: 0 0 6px;
+        overflow-x: auto; margin: 0 0 6px;
       }
-
       .compare {
         min-width: 640px;
       }
-
       .choices {
-        display: grid;
-        gap: 8px;
-        margin: 16px 0 10px;
+        display: grid; gap: 8px; margin: 16px 0 10px;
       }
-
       .choice {
-        display: flex;
-        gap: 10px;
-        align-items: flex-start;
-        border: 1px solid #d9dfda;
-        border-radius: 10px;
-        padding: 10px 12px;
-        background: #fff;
-        cursor: pointer;
+        display: flex; gap: 10px; align-items: flex-start; border: 1px solid #d9dfda; border-radius: 10px; padding: 10px 12px; background: #fff; cursor: pointer;
       }
-
       .choice input {
-        margin-top: 5px;
-        width: 18px;
-        height: 18px;
-        flex: none;
+        margin-top: 5px; width: 18px; height: 18px; flex: none;
       }
-
       .detail {
-        font-size: 14px;
-        color: #597269;
+        font-size: 14px; color: #597269;
       }
-
-      .tag {
-        display: inline-block;
-        margin-left: 8px;
-        padding: 1px 7px;
-        border-radius: 999px;
-        background: #156c60;
-        color: #fffdf8;
-        font-size: 11px;
-        letter-spacing: 0.05em;
-      }
-
       .notelabel {
-        display: block;
-        font-size: 13px;
-        color: #597269;
-        margin: 12px 0 4px;
+        display: block; font-size: 13px; color: #597269; margin: 12px 0 4px;
       }
-
       textarea {
-        width: 100%;
-        font: inherit;
-        font-size: 15px;
-        padding: 8px 10px;
-        border: 1px solid #bbc8c0;
-        border-radius: 8px;
-        background: #fff;
-        color: inherit;
+        width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid #bbc8c0; border-radius: 8px; background: #fff; color: inherit;
       }
-
       button {
-        font: inherit;
-        padding: 10px 16px;
-        border: 1px solid #156c60;
-        border-radius: 8px;
-        background: #156c60;
-        color: #fffdf8;
-        cursor: pointer;
+        font: inherit; padding: 10px 16px; border: 1px solid #156c60; border-radius: 8px; background: #156c60; color: #fffdf8; cursor: pointer;
       }
-
       #result {
-        min-height: 12rem;
-        font-size: 14px;
+        min-height: 12rem; font-size: 14px;
       }
-
       .muted {
-        color: #597269;
-        font-size: 14px;
+        color: #597269; font-size: 14px;
       }
-
-      footer {
-        border-top: 1px solid #bbc8c0;
-        margin-top: 50px;
-        padding-top: 20px;
-        font-size: 14px;
+      h2 .permalink, h3 .permalink {
+        margin-left: 0.5rem; padding: 0 0.4rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #55605a; font: inherit; font-size: 0.9rem; line-height: 1.4; cursor: pointer; vertical-align: middle;
       }
-
-      h2 .permalink,
-      h3 .permalink {
-        margin-left: 0.5rem;
-        padding: 0 0.4rem;
-        border: 1px solid transparent;
-        border-radius: 5px;
-        background: none;
-        color: #55605a;
-        font: inherit;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        cursor: pointer;
-        vertical-align: middle;
+      h2 .permalink:hover, h2 .permalink:focus-visible, h3 .permalink:hover, h3 .permalink:focus-visible {
+        border-color: #156c60; color: #156c60;
       }
-
-      h2 .permalink:hover,
-      h2 .permalink:focus-visible,
-      h3 .permalink:hover,
-      h3 .permalink:focus-visible {
-        border-color: #156c60;
-        color: #156c60;
-      }
-
       @media (max-width: 700px) {
-        main {
-          padding: 30px 16px 80px;
-        }
-
-        .arrangement {
-          padding: 16px;
-        }
-
-        .compare {
-          min-width: 0;
-          table-layout: auto;
-          background: transparent;
-        }
-
-        .compare thead {
-          display: none;
-        }
-
-        .compare tbody,
-        .compare tr {
-          display: block;
-        }
-
-        .compare tr {
-          background: #fffdf8;
-          border: 1px solid #d9dfda;
-          border-radius: 10px;
-          margin: 0 0 12px;
-          padding: 8px 12px;
-        }
-
-        .compare td {
-          display: block;
-          width: auto;
-          white-space: normal;
-          border: 0;
-          padding: 5px 0;
-        }
-
-        .compare td::before {
-          content: attr(data-label);
-          display: block;
-          font-size: 11px;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          color: #597269;
-        }
+      .arrangement {
+        padding: 16px;
+      }
+      .compare {
+        min-width: 0; table-layout: auto; background: transparent;
+      }
+      .compare thead {
+        display: none;
+      }
+      .compare tbody, .compare tr {
+        display: block;
+      }
+      .compare tr {
+        background: #fffdf8; border: 1px solid #d9dfda; border-radius: 10px; margin: 0 0 12px; padding: 8px 12px;
+      }
+      .compare td {
+        display: block; width: auto; white-space: normal; border: 0; padding: 5px 0;
+      }
+      .compare td::before {
+        content: attr(data-label); display: block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #597269;
+      }
       }
     </style>
   </head>
@@ -581,7 +361,7 @@
         </button>
       </h2>
       <div class="tscroll">
-        <table class="compare">
+        <div class="table-scroll" tabindex="0"><table class="compare">
           <thead>
             <tr>
               <th>Layout</th>
@@ -626,7 +406,7 @@
               </td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       <h2 id="recommend">
