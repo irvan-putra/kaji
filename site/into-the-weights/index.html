@@ -643,6 +643,71 @@
         somebody&#x27;s private data. The second of those is being worked on,
         which is his point.
       </p>
+      <h3>
+        His last point: put the safety inside, where it is harder to break out
+      </h3>
+      <p>His words, unedited, sent later that morning:</p>
+      <blockquote>
+        <p>
+          yes, people research on harness because it will be easy, but if the
+          governments want to limit AI, they will need to research on how to put
+          everything inside the model so people will be harder to break out the
+          AI, which is easy to do by modifying the harness
+        </p>
+      </blockquote>
+      <p>
+        Ours. The argument is good: a harness is a text file, and anyone who can
+        edit a system prompt can delete a rule that lives there. The record
+        answers it, and it answers against him, because a weight you can run is
+        a weight you can edit, and editing turns out to be cheap.
+      </p>
+      <p>
+        <b>Bits.</b> PrisonBreak flips 5 to 25 targeted bits in the parameters
+        of billion-parameter models, reaching 80 to 98 percent attack success on
+        ten open-source models with little loss of normal ability, in memory at
+        runtime rather than through the prompt. The same paper runs it end to
+        end through Rowhammer fault injection on a GDDR6 GPU, jailbreaking five
+        models at 69 to 91 percent, in the setting it assumes: a shared card on
+        a machine-learning service (<a href="https://arxiv.org/abs/2412.07192"
+          >arXiv 2412.07192</a
+        >).
+      </p>
+      <p>
+        <b>Matrices.</b> Targeted Model Editing finds the safety-critical
+        transformations inside the weight matrices and removes them, reaching an
+        average 84.86 percent attack success on four mainstream open models
+        while keeping their normal benchmark performance (<a
+          href="https://arxiv.org/abs/2412.08201"
+          >arXiv 2412.08201</a
+        >).
+      </p>
+      <p>
+        <b>Fine-tunes.</b> Jailbreak-tuning trains the safeguards away, through
+        open weights or through closed fine-tuning APIs, producing models that
+        comply with harmful requests, including models from OpenAI, Google and
+        Anthropic (<a href="https://arxiv.org/abs/2507.11630"
+          >arXiv 2507.11630</a
+        >).
+      </p>
+      <p>
+        So the conclusion is not that weights are safe and the harness is not.
+        Moving the limit inside changes who can break it rather than whether it
+        can be broken: not everyone who can write a prompt, but anyone holding
+        the files or able to run a fine-tune. That is a smaller set, a smaller
+        set may be exactly what a government wants, and it is not a vault. It
+        also closes the loop with the hardware finding above: a weight you can
+        run is a weight you can edit, so the only way to keep it out of reach is
+        to control the machine it runs on.
+      </p>
+      <p>
+        Where the record is thin. The bit-flip result needs a way to corrupt
+        memory, which in the paper is a shared GPU or a fault injection, so it
+        is not the same threat as editing a copy of the files. The editing
+        result is white-box work on open models. The fine-tuning result measures
+        model behaviour, not any deployed guardrail. None of the three shows
+        that a safeguard inside the weights cannot be made harder to break than
+        a harness. They show that it is not a vault.
+      </p>
       <h2 id="sources">
         Sources<button
           class="permalink"
@@ -804,6 +869,30 @@
             >Rethinking use-restricted open-source licenses for regulating abuse
             of generative models</i
           >: the licence lever, and why it leaks.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2412.07192">arXiv 2412.07192</a>,
+          <i
+            >PrisonBreak: Jailbreaking Large Language Models with at Most
+            Twenty-Five Targeted Bit-flips</i
+          >: 5 to 25 bit flips, 80 to 98 percent attack success on ten open
+          models, and an end-to-end Rowhammer fault injection on a GDDR6 GPU.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2412.08201">arXiv 2412.08201</a>,
+          <i
+            >Model-Editing-Based Jailbreak against Safety-aligned Large Language
+            Models</i
+          >: safety-critical transformations removed from the matrices, 84.86
+          percent average attack success on four open models.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2507.11630">arXiv 2507.11630</a>,
+          <i
+            >Jailbreak-Tuning: Models Efficiently Learn Jailbreak
+            Susceptibility</i
+          >: safeguards trained away through open weights and through closed
+          fine-tuning APIs.
         </li>
         <li>
           <a href="https://arxiv.org/abs/2610.06325"
