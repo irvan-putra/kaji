@@ -12,34 +12,6 @@
         border-radius: 14px;
         max-width: 950px;
       }
-      @media (max-width: 650px) {
-        table,
-        tbody,
-        tr,
-        td {
-          display: block;
-          width: 100% !important;
-        }
-        tr {
-          background: #fffdf8;
-          border: 1px solid #d9dfda;
-          border-radius: 12px;
-          margin: 0 0 18px;
-          padding: 8px 16px;
-        }
-        td:before {
-          content: attr(data-label);
-          display: block;
-          color: #597269;
-          font: 600 11px/1.5 system-ui;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          margin-bottom: 4px;
-        }
-        td:first-child {
-          font-size: 21px;
-        }
-      }
     </style>
   </head>
   <body>
@@ -132,37 +104,51 @@
         <table>
           <thead>
             <tr>
-              <th>Constraint</th>
-              <th>What it governs</th>
+              <th scope="col">Constraint</th>
+              <th scope="col">What it governs</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>
+              <td data-label="Constraint">
                 <code>iam.managed.disableServiceAccountApiKeyCreation</code>
               </td>
-              <td>
+              <td data-label="What it governs">
                 API keys bound to a service account, the subject of this note
               </td>
             </tr>
             <tr>
-              <td><code>iam.managed.disableServiceAccountKeyCreation</code></td>
-              <td>
+              <td data-label="Constraint">
+                <code>iam.managed.disableServiceAccountKeyCreation</code>
+              </td>
+              <td data-label="What it governs">
                 Downloadable JSON keys for a service account, and Cloud Storage
                 HMAC keys
               </td>
             </tr>
             <tr>
-              <td><code>iam.managed.disableServiceAccountKeyUpload</code></td>
-              <td>Uploading an external public key to a service account</td>
+              <td data-label="Constraint">
+                <code>iam.managed.disableServiceAccountKeyUpload</code>
+              </td>
+              <td data-label="What it governs">
+                Uploading an external public key to a service account
+              </td>
             </tr>
             <tr>
-              <td><code>iam.managed.disableServiceAccountCreation</code></td>
-              <td>Creating service accounts at all</td>
+              <td data-label="Constraint">
+                <code>iam.managed.disableServiceAccountCreation</code>
+              </td>
+              <td data-label="What it governs">
+                Creating service accounts at all
+              </td>
             </tr>
             <tr>
-              <td><code>iam.managed.disableAccessPolicyBinding</code></td>
-              <td>Binding a V3 access policy to a resource</td>
+              <td data-label="Constraint">
+                <code>iam.managed.disableAccessPolicyBinding</code>
+              </td>
+              <td data-label="What it governs">
+                Binding a V3 access policy to a resource
+              </td>
             </tr>
           </tbody>
         </table>
@@ -568,40 +554,42 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
         <table>
           <thead>
             <tr>
-              <th>Step</th>
-              <th>What the guide says</th>
-              <th>Checked against Google</th>
+              <th scope="col">Step</th>
+              <th scope="col">What the guide says</th>
+              <th scope="col">Checked against Google</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Enable the API</td>
-              <td>
+              <td data-label="Step">Enable the API</td>
+              <td data-label="What the guide says">
                 APIs and Services, search for Vertex AI, click Enable. The step
                 heading says Cloud Storage, which reads like a copy-paste slip,
                 because the action it describes is Vertex AI.
               </td>
-              <td>
+              <td data-label="Checked against Google">
                 Holds. The API has to be enabled on the project before a call
                 will work.
               </td>
             </tr>
             <tr>
-              <td>Create the service account</td>
-              <td>
+              <td data-label="Step">Create the service account</td>
+              <td data-label="What the guide says">
                 APIs and Services, Credentials, Create credentials, Service
                 account.
               </td>
-              <td>
+              <td data-label="Checked against Google">
                 Holds. It is one of the documented ways to do it;
                 <code>gcloud iam service-accounts create</code> is the same
                 thing from a terminal.
               </td>
             </tr>
             <tr>
-              <td>Grant a role</td>
-              <td>Grant the service account the Viewer role.</td>
-              <td>
+              <td data-label="Step">Grant a role</td>
+              <td data-label="What the guide says">
+                Grant the service account the Viewer role.
+              </td>
+              <td data-label="Checked against Google">
                 Does not hold for this job. Google documents Vertex AI User
                 (<code>roles/aiplatform.user</code>, now displayed as Agent
                 Platform User) for using Vertex AI, and a custom role carrying
@@ -612,12 +600,12 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
               </td>
             </tr>
             <tr>
-              <td>Create a JSON key</td>
-              <td>
+              <td data-label="Step">Create a JSON key</td>
+              <td data-label="What the guide says">
                 Open the Keys tab, Add key, Create new key, JSON, then save the
                 downloaded file.
               </td>
-              <td>
+              <td data-label="Checked against Google">
                 Holds as a mechanism, and is the step most likely to fail on an
                 individual account: creating a JSON key is what
                 <code>iam.managed.disableServiceAccountKeyCreation</code>
@@ -661,38 +649,40 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
         <table>
           <thead>
             <tr>
-              <th>The message</th>
-              <th>The constraint</th>
-              <th>What it means</th>
+              <th scope="col">The message</th>
+              <th scope="col">The constraint</th>
+              <th scope="col">What it means</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>
+              <td data-label="The message">
                 <code
                   >FAILED_PRECONDITION: Key creation is not allowed on this
                   service account.</code
                 >
               </td>
-              <td><code>iam.managed.disableServiceAccountKeyCreation</code></td>
-              <td>
+              <td data-label="The constraint">
+                <code>iam.managed.disableServiceAccountKeyCreation</code>
+              </td>
+              <td data-label="What it means">
                 The JSON key download. Nothing to do with the constraint this
                 note is about.
               </td>
             </tr>
             <tr>
-              <td>
+              <td data-label="The message">
                 <code
                   >FAILED_PRECONDITION: Operation denied by org policy:
                   ["constraints/iam.managed.disableServiceAccountApiKeyCreation":
                   ...]</code
                 >
               </td>
-              <td>
+              <td data-label="The constraint">
                 <code>iam.managed.disableServiceAccountApiKeyCreation</code>,
                 the one this note is about
               </td>
-              <td>
+              <td data-label="What it means">
                 An API key being bound to a service account. Switch the app to
                 ADC rather than opening the policy.
               </td>
@@ -716,68 +706,74 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
         <table>
           <thead>
             <tr>
-              <th>What you need</th>
-              <th>What to do</th>
-              <th>Why</th>
+              <th scope="col">What you need</th>
+              <th scope="col">What to do</th>
+              <th scope="col">Why</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>To call Vertex AI from an app outside Google Cloud</td>
-              <td>
+              <td data-label="What you need">
+                To call Vertex AI from an app outside Google Cloud
+              </td>
+              <td data-label="What to do">
                 Service account plus Workload Identity Federation,
                 impersonation, or a key file as the last resort.
               </td>
-              <td>
+              <td data-label="Why">
                 None of the three is an API key, so this constraint never enters
                 the picture.
               </td>
             </tr>
             <tr>
-              <td>A Gemini API key</td>
-              <td>
+              <td data-label="What you need">A Gemini API key</td>
+              <td data-label="What to do">
                 Create it in Google AI Studio. New keys there are authorization
                 keys, already restricted to the Gemini API.
               </td>
-              <td>
+              <td data-label="Why">
                 The Gemini API is the default allowlist entry, so nothing has to
                 change. Keep the key restricted and out of client code.
               </td>
             </tr>
             <tr>
-              <td>
+              <td data-label="What you need">
                 A bound API key for another API, and you control the
                 organization
               </td>
-              <td>
+              <td data-label="What to do">
                 Set a project-level policy with that service in
                 <code>allowedServices</code>, then put an IP restriction on the
                 key.
               </td>
-              <td>
+              <td data-label="Why">
                 The narrowest form that works, and the only restriction an
                 authorization key accepts is IP.
               </td>
             </tr>
             <tr>
-              <td>A JSON service account key instead</td>
-              <td>
+              <td data-label="What you need">
+                A JSON service account key instead
+              </td>
+              <td data-label="What to do">
                 Check <code>iam.managed.disableServiceAccountKeyCreation</code>
                 first.
               </td>
-              <td>
+              <td data-label="Why">
                 It is a different constraint, enforced by default for
                 organizations created on or after 3 May 2024, and it is a
                 persistent credential either way.
               </td>
             </tr>
             <tr>
-              <td>A tutorial that says to switch the constraint off</td>
-              <td>
+              <td data-label="What you need">
+                A tutorial that says to switch the constraint off
+              </td>
+              <td data-label="What to do">
                 Run it in a throwaway project, or find the step that needs the
                 key and replace that step.
               </td>
-              <td>
+              <td data-label="Why">
                 Google's own framing for these keys is first exploration, not
                 production.
               </td>

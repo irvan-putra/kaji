@@ -12,34 +12,6 @@
         border-radius: 14px;
         max-width: 950px;
       }
-      @media (max-width: 650px) {
-        table,
-        tbody,
-        tr,
-        td {
-          display: block;
-          width: 100% !important;
-        }
-        tr {
-          background: #fffdf8;
-          border: 1px solid #d9dfda;
-          border-radius: 12px;
-          margin: 0 0 18px;
-          padding: 8px 16px;
-        }
-        td:before {
-          content: attr(data-label);
-          display: block;
-          color: #597269;
-          font: 600 11px/1.5 system-ui;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          margin-bottom: 4px;
-        }
-        td:first-child {
-          font-size: 21px;
-        }
-      }
     </style>
   </head>
   <body>
@@ -96,32 +68,34 @@
         <table>
           <thead>
             <tr>
-              <th>Job</th>
-              <th>What comes out</th>
-              <th>Where it usually runs</th>
+              <th scope="col">Job</th>
+              <th scope="col">What comes out</th>
+              <th scope="col">Where it usually runs</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Capture</td>
-              <td>
+              <td data-label="Job">Capture</td>
+              <td data-label="What comes out">
                 a screenshot, a short audio clip, or the accessibility tree of
                 the current screen
               </td>
-              <td>the app, on the phone</td>
+              <td data-label="Where it usually runs">the app, on the phone</td>
             </tr>
             <tr>
-              <td>Convert</td>
-              <td>
+              <td data-label="Job">Convert</td>
+              <td data-label="What comes out">
                 a description, a transcript, or a list of labelled elements with
                 positions
               </td>
-              <td>the phone, or a server</td>
+              <td data-label="Where it usually runs">the phone, or a server</td>
             </tr>
             <tr>
-              <td>Act</td>
-              <td>a tap on an element, a tap at a point, a spoken sentence</td>
-              <td>the app, on the phone</td>
+              <td data-label="Job">Act</td>
+              <td data-label="What comes out">
+                a tap on an element, a tap at a point, a spoken sentence
+              </td>
+              <td data-label="Where it usually runs">the app, on the phone</td>
             </tr>
           </tbody>
         </table>
@@ -154,44 +128,44 @@
         <table>
           <thead>
             <tr>
-              <th>Vendor</th>
-              <th>What you add to the request</th>
-              <th>What comes back</th>
+              <th scope="col">Vendor</th>
+              <th scope="col">What you add to the request</th>
+              <th scope="col">What comes back</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Claude</td>
-              <td>
+              <td data-label="Vendor">Claude</td>
+              <td data-label="What you add to the request">
                 one <code>computer_toolset_20260801</code> entry in
                 <code>tools</code>, which gives the model 17 member tools such
                 as <code>screenshot</code>, <code>left_click</code>,
                 <code>type</code> and <code>zoom</code>
               </td>
-              <td>
+              <td data-label="What comes back">
                 <code>tool_use</code> blocks naming the member, sometimes
                 several in one turn as a batch action
               </td>
             </tr>
             <tr>
-              <td>OpenAI</td>
-              <td>
+              <td data-label="Vendor">OpenAI</td>
+              <td data-label="What you add to the request">
                 the computer tool on the Responses API; the documentation's own
                 examples run a page at 1024x768 or a desktop at 1440x900
               </td>
-              <td>
+              <td data-label="What comes back">
                 screenshot and action items, with the screenshot returned as a
                 <code>computer_screenshot</code> image
               </td>
             </tr>
             <tr>
-              <td>Gemini</td>
-              <td>
+              <td data-label="Vendor">Gemini</td>
+              <td data-label="What you add to the request">
                 <code>{"type": "computer_use", "environment": ...}</code> with
                 browser, mobile or desktop; the mobile environment adds
                 <code>long_press</code> and Android-shaped actions
               </td>
-              <td>
+              <td data-label="What comes back">
                 a function call with coordinates on a 0 to 999 scale, plus an
                 <code>intent</code> field saying why, and a
                 <code>safety_decision</code> that can demand confirmation
@@ -253,34 +227,48 @@
         <table>
           <thead>
             <tr>
-              <th>Model</th>
-              <th>Weights on disk</th>
-              <th>What it is for</th>
+              <th scope="col">Model</th>
+              <th scope="col">Weights on disk</th>
+              <th scope="col">What it is for</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>SmolVLM-256M, Q8_0</td>
-              <td>167 MiB plus a 99 MiB projector</td>
-              <td>
+              <td data-label="Model">SmolVLM-256M, Q8_0</td>
+              <td data-label="Weights on disk">
+                167 MiB plus a 99 MiB projector
+              </td>
+              <td data-label="What it is for">
                 the smallest thing that answers questions about an image; Apache
                 2.0
               </td>
             </tr>
             <tr>
-              <td>SmolVLM-500M, Q8_0</td>
-              <td>417 MiB plus a 104 MiB projector</td>
-              <td>the same, with the accuracy the extra parameters buy</td>
+              <td data-label="Model">SmolVLM-500M, Q8_0</td>
+              <td data-label="Weights on disk">
+                417 MiB plus a 104 MiB projector
+              </td>
+              <td data-label="What it is for">
+                the same, with the accuracy the extra parameters buy
+              </td>
             </tr>
             <tr>
-              <td>Qwen2.5-VL-3B, Q4_K_M</td>
-              <td>1.8 GiB plus an 806 MiB projector</td>
-              <td>dense screens, charts and small text</td>
+              <td data-label="Model">Qwen2.5-VL-3B, Q4_K_M</td>
+              <td data-label="Weights on disk">
+                1.8 GiB plus an 806 MiB projector
+              </td>
+              <td data-label="What it is for">
+                dense screens, charts and small text
+              </td>
             </tr>
             <tr>
-              <td>Moondream2, f16 in its GGUF repo</td>
-              <td>2.6 GiB plus an 868 MiB projector</td>
-              <td>general image understanding, with a much bigger footprint</td>
+              <td data-label="Model">Moondream2, f16 in its GGUF repo</td>
+              <td data-label="Weights on disk">
+                2.6 GiB plus an 868 MiB projector
+              </td>
+              <td data-label="What it is for">
+                general image understanding, with a much bigger footprint
+              </td>
             </tr>
           </tbody>
         </table>
@@ -492,26 +480,26 @@
         <table>
           <thead>
             <tr>
-              <th>Model</th>
-              <th>File</th>
-              <th>Runtime memory</th>
+              <th scope="col">Model</th>
+              <th scope="col">File</th>
+              <th scope="col">Runtime memory</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>tiny</td>
-              <td>75 MiB</td>
-              <td>about 273 MB</td>
+              <td data-label="Model">tiny</td>
+              <td data-label="File">75 MiB</td>
+              <td data-label="Runtime memory">about 273 MB</td>
             </tr>
             <tr>
-              <td>base</td>
-              <td>142 MiB</td>
-              <td>about 388 MB</td>
+              <td data-label="Model">base</td>
+              <td data-label="File">142 MiB</td>
+              <td data-label="Runtime memory">about 388 MB</td>
             </tr>
             <tr>
-              <td>small</td>
-              <td>466 MiB</td>
-              <td>about 852 MB</td>
+              <td data-label="Model">small</td>
+              <td data-label="File">466 MiB</td>
+              <td data-label="Runtime memory">about 852 MB</td>
             </tr>
           </tbody>
         </table>
@@ -610,78 +598,96 @@
         <table>
           <thead>
             <tr>
-              <th>Route</th>
-              <th>Network</th>
-              <th>Footprint on the phone</th>
-              <th>How it was checked</th>
+              <th scope="col">Route</th>
+              <th scope="col">Network</th>
+              <th scope="col">Footprint on the phone</th>
+              <th scope="col">How it was checked</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>UI tree</td>
-              <td>none</td>
-              <td>nothing beyond the app</td>
-              <td>Android reference</td>
+              <td data-label="Route">UI tree</td>
+              <td data-label="Network">none</td>
+              <td data-label="Footprint on the phone">
+                nothing beyond the app
+              </td>
+              <td data-label="How it was checked">Android reference</td>
             </tr>
             <tr>
-              <td>OCR, ML Kit bundled</td>
-              <td>none after install</td>
-              <td>about 4 MB per script per architecture</td>
-              <td>ML Kit page</td>
+              <td data-label="Route">OCR, ML Kit bundled</td>
+              <td data-label="Network">none after install</td>
+              <td data-label="Footprint on the phone">
+                about 4 MB per script per architecture
+              </td>
+              <td data-label="How it was checked">ML Kit page</td>
             </tr>
             <tr>
-              <td>OCR, Tesseract</td>
-              <td>none</td>
-              <td>library plus language files</td>
-              <td>repository</td>
+              <td data-label="Route">OCR, Tesseract</td>
+              <td data-label="Network">none</td>
+              <td data-label="Footprint on the phone">
+                library plus language files
+              </td>
+              <td data-label="How it was checked">repository</td>
             </tr>
             <tr>
-              <td>Speech, whisper.cpp tiny or base</td>
-              <td>none</td>
-              <td>about 273 MB or 388 MB at runtime</td>
-              <td>whisper.cpp README</td>
+              <td data-label="Route">Speech, whisper.cpp tiny or base</td>
+              <td data-label="Network">none</td>
+              <td data-label="Footprint on the phone">
+                about 273 MB or 388 MB at runtime
+              </td>
+              <td data-label="How it was checked">whisper.cpp README</td>
             </tr>
             <tr>
-              <td>Sound events, YAMNet</td>
-              <td>none</td>
-              <td>a small tflite model</td>
-              <td>MediaPipe page</td>
+              <td data-label="Route">Sound events, YAMNet</td>
+              <td data-label="Network">none</td>
+              <td data-label="Footprint on the phone">a small tflite model</td>
+              <td data-label="How it was checked">MediaPipe page</td>
             </tr>
             <tr>
-              <td>Vision, SmolVLM-256M</td>
-              <td>none</td>
-              <td>266 MiB of weights</td>
-              <td>GGUF file sizes</td>
+              <td data-label="Route">Vision, SmolVLM-256M</td>
+              <td data-label="Network">none</td>
+              <td data-label="Footprint on the phone">266 MiB of weights</td>
+              <td data-label="How it was checked">GGUF file sizes</td>
             </tr>
             <tr>
-              <td>Vision, Qwen2.5-VL-3B</td>
-              <td>none</td>
-              <td>about 2.6 GiB of weights</td>
-              <td>GGUF file sizes</td>
+              <td data-label="Route">Vision, Qwen2.5-VL-3B</td>
+              <td data-label="Network">none</td>
+              <td data-label="Footprint on the phone">
+                about 2.6 GiB of weights
+              </td>
+              <td data-label="How it was checked">GGUF file sizes</td>
             </tr>
             <tr>
-              <td>Vision, Gemma-4-E2B on LiteRT-LM</td>
-              <td>none</td>
-              <td>2.58 GB, 1,733 MB peak on an S26 Ultra</td>
-              <td>LiteRT-LM overview</td>
+              <td data-label="Route">Vision, Gemma-4-E2B on LiteRT-LM</td>
+              <td data-label="Network">none</td>
+              <td data-label="Footprint on the phone">
+                2.58 GB, 1,733 MB peak on an S26 Ultra
+              </td>
+              <td data-label="How it was checked">LiteRT-LM overview</td>
             </tr>
             <tr>
-              <td>Image description, ML Kit</td>
-              <td>none, but Gemini Nano only</td>
-              <td>the system model</td>
-              <td>ML Kit page and device list</td>
+              <td data-label="Route">Image description, ML Kit</td>
+              <td data-label="Network">none, but Gemini Nano only</td>
+              <td data-label="Footprint on the phone">the system model</td>
+              <td data-label="How it was checked">
+                ML Kit page and device list
+              </td>
             </tr>
             <tr>
-              <td>Speech recognition, ML Kit</td>
-              <td>none, but Gemini Nano only in Advanced</td>
-              <td>the system model</td>
-              <td>ML Kit page and device list</td>
+              <td data-label="Route">Speech recognition, ML Kit</td>
+              <td data-label="Network">
+                none, but Gemini Nano only in Advanced
+              </td>
+              <td data-label="Footprint on the phone">the system model</td>
+              <td data-label="How it was checked">
+                ML Kit page and device list
+              </td>
             </tr>
             <tr>
-              <td>Cloud computer use</td>
-              <td>required</td>
-              <td>nothing</td>
-              <td>vendor documentation</td>
+              <td data-label="Route">Cloud computer use</td>
+              <td data-label="Network">required</td>
+              <td data-label="Footprint on the phone">nothing</td>
+              <td data-label="How it was checked">vendor documentation</td>
             </tr>
           </tbody>
         </table>

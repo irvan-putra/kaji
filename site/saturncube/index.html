@@ -5,14 +5,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>SaturnCube: 144 model entries behind one call</title>
     <link rel="stylesheet" href="../kaji.css" />
-    <style>
-      @media (max-width: 620px) {
-        table {
-          display: block;
-          overflow-x: auto;
-        }
-      }
-    </style>
   </head>
   <body>
     <nav><a href="../">Kaji</a> / Research &middot; 20 Dec 2026</nav>
@@ -97,60 +89,64 @@
         <table>
           <thead>
             <tr>
-              <th>Check</th>
-              <th>What I did</th>
-              <th>Result</th>
+              <th scope="col">Check</th>
+              <th scope="col">What I did</th>
+              <th scope="col">Result</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Install and quick start</td>
-              <td>
+              <td data-label="Check">Install and quick start</td>
+              <td data-label="What I did">
                 <code>pip install saturncube</code> with the CPU PyTorch wheel,
                 then the README example: a small MLP on 500 rows of synthetic
                 data.
               </td>
-              <td>
+              <td data-label="Result">
                 Loss 0.09338706731796265 and accuracy 0.9800000190734863, the
                 same numbers the README prints. Fitting took 2.8 s here.
               </td>
             </tr>
             <tr>
-              <td>Switching architecture</td>
-              <td>The README's three-model loop on the same data.</td>
-              <td>
+              <td data-label="Check">Switching architecture</td>
+              <td data-label="What I did">
+                The README's three-model loop on the same data.
+              </td>
+              <td data-label="Result">
                 mlp 0.98, resnet 0.98, kan 0.97, again the README's numbers.
               </td>
             </tr>
             <tr>
-              <td>Registry size</td>
-              <td>
+              <td data-label="Check">Registry size</td>
+              <td data-label="What I did">
                 <code>sc.available()</code> and
                 <code>sc.available(tier=)</code>.
               </td>
-              <td>
+              <td data-label="Result">
                 144 entries; 100 core, 31 research, 13 extensions. The catalog's
                 own counts match.
               </td>
             </tr>
             <tr>
-              <td>Tests</td>
-              <td>
+              <td data-label="Check">Tests</td>
+              <td data-label="What I did">
                 <code
                   >pytest tests/test_architecture.py tests/test_vector.py -m
                   "not slow"</code
                 >
                 in the checkout.
               </td>
-              <td>127 passed in 34.7 s, two PyTorch warnings, no failures.</td>
+              <td data-label="Result">
+                127 passed in 34.7 s, two PyTorch warnings, no failures.
+              </td>
             </tr>
             <tr>
-              <td>Sentinel</td>
-              <td>
+              <td data-label="Check">Sentinel</td>
+              <td data-label="What I did">
                 <code>python -m saturncube_sentinel check --tier none</code>, so
                 the static and simulation stages but not the test suite.
               </td>
-              <td>
+              <td data-label="Result">
                 Verdict PASSED: 120 files compiled, 285 imports checked, 0
                 failures, 0 warnings; 56 models simulated, 89 not, with the
                 reason for each group. About 100 s.
@@ -284,14 +280,14 @@
         <table>
           <thead>
             <tr>
-              <th>The claim</th>
-              <th>What I found</th>
+              <th scope="col">The claim</th>
+              <th scope="col">What I found</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>"97 models"</td>
-              <td>
+              <td data-label="The claim">"97 models"</td>
+              <td data-label="What I found">
                 The registry really has 97 model entries, and 144 in total. They
                 are small implementations, most of them tested on small
                 synthetic or bundled datasets, and 31 entries are marked
@@ -303,8 +299,8 @@
               </td>
             </tr>
             <tr>
-              <td>"Verify models"</td>
-              <td>
+              <td data-label="The claim">"Verify models"</td>
+              <td data-label="What I found">
                 Sentinel shows that a model runs and behaves sensibly: shapes,
                 finite probabilities that sum to one, determinism at a fixed
                 seed, batch invariance, save and load, and clear errors on empty
@@ -313,8 +309,8 @@
               </td>
             </tr>
             <tr>
-              <td>Cross-platform</td>
-              <td>
+              <td data-label="The claim">Cross-platform</td>
+              <td data-label="What I found">
                 Not as far as claimed anywhere: the
                 <a
                   href="https://github.com/ChristopherDarien-3/SaturnCube/blob/main/docs/COMPATIBILITY.md"
@@ -326,8 +322,8 @@
               </td>
             </tr>
             <tr>
-              <td>Benchmarks</td>
-              <td>
+              <td data-label="The claim">Benchmarks</td>
+              <td data-label="What I found">
                 Six bundled scikit-learn datasets, five seeds, CPU, with
                 accuracy, fit time, parameters and memory per model. MNIST,
                 Fashion-MNIST and California housing are defined but were not
@@ -335,15 +331,15 @@
               </td>
             </tr>
             <tr>
-              <td>"Alpha"</td>
-              <td>
+              <td data-label="The claim">"Alpha"</td>
+              <td data-label="What I found">
                 True in the plain sense: version 0.8.8, five PyPI releases since
                 14 November 2026, and the API may change between 0.x releases.
               </td>
             </tr>
             <tr>
-              <td>The project's own notes</td>
-              <td>
+              <td data-label="The claim">The project's own notes</td>
+              <td data-label="What I found">
                 The tree carries <code>TODO.md</code> and
                 <code>LESSONS.md</code> written as handoff documents for AI
                 assistants, and they are unusually candid; one of the twelve
@@ -351,8 +347,8 @@
               </td>
             </tr>
             <tr>
-              <td>Not a recommendation</td>
-              <td>
+              <td data-label="The claim">Not a recommendation</td>
+              <td data-label="What I found">
                 This is a new project with one maintainer, and nothing here
                 should be read as a recommendation to use it.
               </td>
