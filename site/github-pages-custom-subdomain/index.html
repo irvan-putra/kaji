@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Putting a GitHub Pages project site on a custom subdomain</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / How-to &middot; 21 Dec 2026</nav>
+      <p class="tag">
+        HOW-TO &middot; GITHUB DOCS READ 21 DEC 2026 &middot; DNS CHECKED 21 DEC
+        2026 &middot; NO ACCOUNT CHANGED
+      </p>
+      <h1>Putting a GitHub Pages project site on a custom subdomain</h1>
+      <p>
+        The site is a project site at
+        <code>https://pyconid.github.io/mini-pycon-jkt/</code> and it should
+        answer at <code>http://jakarta-2027.mini.pycon.id</code>. The steps
+        below are in the order that works, with this case's own values in them;
+        for another site, change the domain, the repository and the organisation
+        name.
+      </p>
+      <div class="callout">
+        <b>What you need.</b> Admin permission on the repository, and access to
+        the DNS for the domain: <code>pycon.id</code> is on Cloudflare
+        (nameservers <code>keyla.ns.cloudflare.com</code> and
+        <code>david.ns.cloudflare.com</code>, checked 21 Dec 2026). The domain
+        itself does not have to be hosted on GitHub. Nothing about the
+        repository name changes.
+      </div>
+
+      <h2 id="claim-the-domain-in-the-repository">
+        Step 1: claim the domain in the repository<button
+          class="permalink"
+          type="button"
+          data-section="claim-the-domain-in-the-repository"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This comes before DNS on purpose. GitHub's documentation asks for the
+        domain to be claimed at GitHub first, because a DNS record pointing at
+        GitHub for a domain nobody has claimed is how subdomains get taken over
+        by someone else's repository.
+      </p>
+      <ol>
+        <li>Open the repository, then <b>Settings</b>.</li>
+        <li>
+          In the sidebar, under "Code, planning, and automation", click
+          <b>Pages</b>.
+        </li>
+        <li>
+          Under "Custom domain", type
+          <code>jakarta-2027.mini.pycon.id</code> and click <b>Save</b>. No
+          <code>https://</code>, no trailing slash, no path.
+        </li>
+      </ol>
+      <p>
+        Saving creates a file called <code>CNAME</code> at the root of the
+        branch Pages publishes from, containing one line: the domain. That file
+        is the claim. It must keep the uppercase name, it can hold only one
+        domain, and the same domain cannot appear in another repository's CNAME
+        file. If your site is generated locally and pushed, pull that commit
+        before your next push or the file will be overwritten; if Pages builds
+        from a GitHub Actions workflow instead of a branch, no CNAME file is
+        created and any existing one is ignored.
+      </p>
+      <p>
+        If GitHub answers that the domain is already taken, another repository
+        has it in its CNAME file. Find that repository, or verify the domain
+        (step 2) to have GitHub release it from the other account. Until the DNS
+        record from step 3 exists, the new address does not resolve yet, so do
+        steps 1 and 3 in the same sitting.
+      </p>
+
+      <h2 id="verify-the-domain-optional-once">
+        Step 2: verify the domain (optional, once per organisation)<button
+          class="permalink"
+          type="button"
+          data-section="verify-the-domain-optional-once"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Verification stops anyone else from publishing to this name even if the
+        repository is deleted or Pages is turned off later. For a site under an
+        organisation account it lives in the organisation's settings, not the
+        repository's (on a personal account, your profile settings, then Pages):
+        organisation <b>Settings</b>, then <b>Pages</b>, then
+        <b>Add a domain</b>. Enter <code>mini.pycon.id</code>, not
+        <code>pycon.id</code>: verifying a domain covers its immediate
+        subdomains, and the name you are about to use sits one level below
+        <code>mini.pycon.id</code>. GitHub then shows a TXT record to create:
+      </p>
+      <p>
+        The record name is
+        <code>_github-pages-challenge-pyconid.mini.pycon.id</code>, its type is
+        <code>TXT</code>, and its value is the string GitHub displays.
+      </p>
+      <p>
+        Add it at Cloudflare, confirm it resolves, click <b>Verify</b>, and keep
+        the record. Deleting it later drops the verification.
+      </p>
+
+      <h2 id="create-the-dns-record">
+        Step 3: create the DNS record<button
+          class="permalink"
+          type="button"
+          data-section="create-the-dns-record"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One record, at whoever runs the domain's DNS. In Cloudflare: <b>DNS</b>,
+        then <b>Records</b>, then <b>Add record</b>.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Type</td>
+            <td><code>CNAME</code></td>
+          </tr>
+          <tr>
+            <td>Name</td>
+            <td>
+              <code>jakarta-2027.mini</code> (Cloudflare adds
+              <code>.pycon.id</code>)
+            </td>
+          </tr>
+          <tr>
+            <td>Target</td>
+            <td><code>pyconid.github.io</code></td>
+          </tr>
+          <tr>
+            <td>Proxy status</td>
+            <td>DNS only, the grey cloud, not the orange one</td>
+          </tr>
+          <tr>
+            <td>TTL</td>
+            <td>Auto</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The target is the organisation's Pages address, with no repository name
+        in it and no <code>https://</code>; on a personal account it is
+        <code>&lt;username&gt;.github.io</code>. Do not use the
+        <code>*.pages.github.io</code> name that the Pages settings page shows.
+        Apex and <code>www</code> records are not involved here: this is a
+        subdomain, and it gets a CNAME.
+      </p>
+      <p>
+        <b>If something is already at that name,</b> delete it. A name cannot
+        hold a CNAME and other records at once, so an old A or TXT record at
+        <code>jakarta-2027.mini</code> has to go, not sit next to it.
+      </p>
+      <p>
+        <b>If a wildcard covers it,</b> such as <code>*.mini</code> or
+        <code>*.pycon.id</code>, an explicit record for
+        <code>jakarta-2027.mini</code> wins over the wildcard, so the record
+        above still works. GitHub recommends against wildcards anyway: a
+        wildcard that points at GitHub Pages lets anyone publish a repository to
+        any name under it, verification or not. Today nothing covers this name,
+        so a record has to be created from scratch (a made-up name under
+        <code>pycon.id</code> returns NXDOMAIN, checked 21 Dec 2026).
+      </p>
+      <p>Check it resolves:</p>
+      <pre
+        tabindex="0"
+      ><code>dig jakarta-2027.mini.pycon.id +nostats +nocomments +nocmd</code></pre>
+      <p>
+        You want <code>CNAME pyconid.github.io</code> in the answer. DNS changes
+        can take up to 24 hours to propagate; on Cloudflare it is usually a
+        minute.
+      </p>
+
+      <h2 id="what-happens-to-the-old-paths">
+        Step 4: what happens to the old
+        <code>/mini-pycon-jkt/</code> paths<button
+          class="permalink"
+          type="button"
+          data-section="what-happens-to-the-old-paths"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The custom domain becomes the root of the site. What was
+        <code>https://pyconid.github.io/mini-pycon-jkt/</code> is now
+        <code>https://jakarta-2027.mini.pycon.id/</code>, and the repository
+        name disappears from the address. The old address keeps working by
+        redirecting: <code>https://pyconid.github.io/mini-pycon-jkt/docs/</code>
+        answers with a 301 to
+        <code>https://jakarta-2027.mini.pycon.id/docs/</code>, the repository
+        segment dropped and the rest of the path kept. That is how GitHub Pages
+        behaves for a project site with a custom domain; it was checked on
+        another project site on 21 Dec 2026, not on this one, which does not
+        have a custom domain yet.
+      </p>
+      <p>
+        So the paths inside the site have to stop carrying the repository name.
+        A link written as <code>/mini-pycon-jkt/theme/site.css</code> now points
+        at
+        <code>jakarta-2027.mini.pycon.id/mini-pycon-jkt/theme/site.css</code>,
+        which does not exist. Relative links (<code>theme/site.css</code>,
+        <code>code-of-conduct.html</code>) and root-relative links without the
+        repository name (<code>/theme/site.css</code>) both survive the move.
+        The homepage of this site already uses relative links throughout, so
+        nothing in it needs changing; check the other pages and any generated
+        templates for absolute ones.
+      </p>
+      <p>
+        Links from elsewhere that point at the
+        <code>pyconid.github.io/mini-pycon-jkt/</code> address still arrive,
+        through the redirect, but they should be updated to the new address so
+        they do not depend on it.
+      </p>
+
+      <h2 id="https">
+        Step 5: HTTPS<button
+          class="permalink"
+          type="button"
+          data-section="https"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        You will end up on <code>https://</code>, not <code>http://</code>. When
+        the DNS check in the Pages settings passes, GitHub asks Let's Encrypt
+        for a certificate for the domain and installs it itself; there is no
+        certificate to upload and nothing to renew by hand. Then, in the same
+        Pages settings, tick <b>Enforce HTTPS</b> so requests to
+        <code>http://jakarta-2027.mini.pycon.id</code> redirect to
+        <code>https://</code>.
+      </p>
+      <ul>
+        <li>
+          DNS: up to 24 hours to propagate. HTTPS: available within an hour of
+          the custom domain being configured. The <b>Enforce HTTPS</b> checkbox
+          can take up to 24 hours to appear.
+        </li>
+        <li>
+          A green check beside the custom domain in the settings means the
+          certificate is in place.
+        </li>
+        <li>
+          <b>CAA records can block it.</b> If the domain has CAA records, at
+          least one must allow <code>letsencrypt.org</code>. The CA reads the
+          closest CAA record it finds, walking up from the name
+          (<code>jakarta-2027.mini.pycon.id</code>, then
+          <code>mini.pycon.id</code>, then <code>pycon.id</code>) and following
+          the CNAME. There are no CAA records on <code>pycon.id</code> today
+          (checked 21 Dec 2026), so nothing blocks issuance now. If someone adds
+          CAA records later, they need
+          <code>CAA 0 issue "letsencrypt.org"</code> among them.
+        </li>
+        <li>
+          If the site loads anything over <code>http://</code> (images, fonts,
+          scripts), those break once the page is served over HTTPS. Change them
+          to <code>https://</code> or to relative paths. This site loads no
+          <code>http://</code> assets today.
+        </li>
+      </ul>
+      <p>
+        <b>If the certificate never issues</b> ("Certificate not yet created"
+        beside the domain), in this order:
+      </p>
+      <ol>
+        <li>
+          Click <b>Remove</b> next to the custom domain, type it again, click
+          <b>Save</b>. That cancels and restarts provisioning.
+        </li>
+        <li>
+          Run the <code>dig</code> from step 3 again. The name must answer with
+          the CNAME to <code>pyconid.github.io</code>, with no extra A, AAAA or
+          CNAME records on it.
+        </li>
+        <li>
+          Turn off the Cloudflare proxy if it is on. With the orange cloud,
+          Cloudflare answers for the name and GitHub cannot see the record it
+          needs to validate.
+        </li>
+        <li>Check for CAA records, as above.</li>
+        <li>
+          Check the length: the whole domain name has to be under 64 characters
+          for a certificate to be created. This one is 26.
+        </li>
+      </ol>
+
+      <h2 id="undo">
+        Undo<button
+          class="permalink"
+          type="button"
+          data-section="undo"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ol>
+        <li>
+          Repository <b>Settings</b>, <b>Pages</b>, <b>Remove</b> next to the
+          custom domain. The site goes back to
+          <code>https://pyconid.github.io/mini-pycon-jkt/</code>.
+        </li>
+        <li>
+          Delete the <code>CNAME</code> file if it is still in the publishing
+          branch, so the claim does not come back on the next deploy.
+        </li>
+        <li>
+          Delete the DNS record at Cloudflare. Leaving a CNAME pointed at GitHub
+          Pages with no site claiming it is the takeover case verification
+          exists to prevent.
+        </li>
+        <li>
+          Keep the verification TXT record if the domain might be used on GitHub
+          again; delete it only if you want the name released.
+        </li>
+      </ol>
+      <p>
+        Removing the custom domain does not touch the site's files or its
+        deployment. Clear the browser cache if the old address keeps redirecting
+        after the removal.
+      </p>
+
+      <h2 id="what-i-checked">
+        What I checked, and when<button
+          class="permalink"
+          type="button"
+          data-section="what-i-checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          GitHub's
+          <a
+            href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site"
+            >Managing a custom domain for your GitHub Pages site</a
+          >
+          (subdomain steps, CNAME target, DNS table, DNS propagation, removing a
+          custom domain) and
+          <a
+            href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages"
+            >About custom domains</a
+          >
+          (supported domain types, project sites inheriting an organisation's
+          domain), read 21 Dec 2026.
+        </li>
+        <li>
+          <a
+            href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages"
+            >Verifying your custom domain</a
+          >
+          (organisation settings, TXT record, immediate subdomains),
+          <a
+            href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https"
+            >Securing your site with HTTPS</a
+          >
+          (automatic certificate, restarting provisioning, the 64-character
+          limit) and
+          <a
+            href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages"
+            >Troubleshooting custom domains</a
+          >
+          (CNAME file rules, CAA, the one-hour HTTPS window), read 21 Dec 2026.
+        </li>
+        <li>
+          <a href="https://letsencrypt.org/docs/caa/">Let's Encrypt on CAA</a>,
+          read 21 Dec 2026: the <code>letsencrypt.org</code> identifier, the
+          walk up from the name, and that CAA checking follows CNAMEs.
+        </li>
+        <li>
+          Live DNS on 21 Dec 2026: <code>pycon.id</code> is served by Cloudflare
+          nameservers; <code>mini.pycon.id</code> and
+          <code>jakarta-2027.mini.pycon.id</code> have no records yet; a made-up
+          name under <code>pycon.id</code> returns NXDOMAIN, so no wildcard
+          covers them; <code>pycon.id</code> has no CAA records.
+        </li>
+        <li>
+          <code>https://pyconid.github.io/mini-pycon-jkt/</code> is live (200),
+          its homepage links are all relative, and it loads no
+          <code>http://</code> assets, checked 21 Dec 2026. The organisation's
+          Pages root returns 404, so there is no organisation site whose custom
+          domain would be inherited here.
+        </li>
+        <li>
+          The redirect behaviour in step 4 was checked, not assumed:
+          <code>https://jekyll.github.io/jekyll/docs/</code> answers 301 to
+          <code>http://jekyllrb.com/docs/</code> (21 Dec 2026). This site was
+          not moved, so its own redirect is not yet observed.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
