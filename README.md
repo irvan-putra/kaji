@@ -11,7 +11,7 @@ Each note states when its facts were checked, links the official pages it relied
 - `gallery/` and `tools/`: the JSON behind those generated pages, and the scripts that build them, check section permalinks and sync app cards from releases.
 - `examples/`: standalone source examples that belong to no project. One conflict-resolution concept today; its screens are invented, not built UI.
 
-Pages that belong to a project live in that project's own repo: the recipe boxes and the Indomie card are in [masak](https://vanipy.com/masak/), and the Tumbuh workshop landing-page copy, illustration included, is in [tumbuh](https://vanipy.com/tumbuh/workshop-proposal/), where its controls stay disabled.
+Pages that belong to a project live in that project's own repo, and a kaji page carries no material about another project, not even a section on what that project could take from it: the recipe boxes and the Indomie card are in [masak](https://vanipy.com/masak/), and the Tumbuh workshop landing-page copy, illustration included, is in [tumbuh](https://vanipy.com/tumbuh/workshop-proposal/), where its controls stay disabled. The game's notes are in [bendang](https://vanipy.com/bendang/notes/): the historitory page moved there on 21 Dec 2026, address and all, because its last section was about what bendang could take from it.
 
 ## Checks
 
