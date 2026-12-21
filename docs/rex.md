@@ -32,5 +32,5 @@ already be in a Kaji page and to create one if it was not.
 
 ## State
 
-Published 21 Dec 2026 as `site/rex/`. The Denyut, Daya and Jin roadmaps link
-here; their own roadmap lines are tracked as issues in each repository.
+Published 21 Dec 2026 as `site/rex/`. Denyut, Daya and Jin are the three projects it
+was flagged for; each carries its own roadmap line and issue.
