@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>YuE2: lyrics in, a finished song out</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 21 Dec 2026</nav>
+      <h1>YuE2: lyrics in, a finished song out</h1>
+      <p>
+        YuE2 is an open music model: you give it lyrics and a style, and it
+        writes a melody-and-chord plan, then renders that plan as a complete
+        song with a lead vocal over accompaniment, at 48 kHz stereo. It is a
+        third kind of tool next to the two music projects in these notes. nada
+        turns a precise recipe into a MIDI file. denting works on music you
+        already have. YuE2 makes the finished recording.
+        <b>Checked 21 Dec 2026.</b>
+      </p>
+      <p>
+        The reason to read it here is the boundary rather than the model. What
+        YuE2 hands back is audio and a score it wrote, not notation you
+        compiled, and its weights are free for a person and licensed per company
+        for anyone else. Both matter if this is ever wired into nada or denting.
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Read on 21 December 2026: the
+        <a href="https://github.com/multimodal-art-projection/YuE"
+          >repository's</a
+        >
+        README, licence table, quick start and benchmark table, the
+        <a href="https://map-yue2.github.io/">project site</a>, and the demo at
+        <a href="https://yue.noizai.net/">yue.noizai.net</a> opened signed out
+        in a browser. Nothing was installed or run: this machine has no GPU, so
+        the 24 GB figure below is the project's requirement rather than a
+        measurement, and no song was generated locally. The benchmark numbers
+        are the project's own, and its page prints the caveats that go with
+        them. The Hugging Face model page answered 401 to a plain fetch, so the
+        model size and the licence terms here come from the repository and the
+        project site, not the model card.
+      </div>
+
+      <h2 id="what-it-makes">
+        What it makes<button
+          class="permalink"
+          type="button"
+          data-section="what-it-makes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One model does three jobs, and the difference between them is only where
+        the score comes from:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>What goes in</th>
+            <th>What comes out</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Create</td>
+            <td>
+              lyrics and a style prompt; the demo also takes a short description
+              of the song
+            </td>
+            <td>
+              a new song, with the melody and chords planned before anything is
+              sung
+            </td>
+          </tr>
+          <tr>
+            <td>Cover</td>
+            <td>
+              a recording, which SheetSage2 transcribes to a lead sheet, plus
+              new lyrics or a new style
+            </td>
+            <td>the same melody sung a different way</td>
+          </tr>
+          <tr>
+            <td>Edit</td>
+            <td>the plan itself, changed by hand or by an agent</td>
+            <td>a new rendering of the edited composition</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The plan is an ABC score, a plain-text notation format that a person and
+        a program can both read. The repository's own example exports the plan,
+        has you change the harmony, melody, tempo or form in that file, and
+        renders again. Their note on what editing is not: it generates a new
+        complete recording, and does not preserve the original waveform outside
+        an edit.
+      </p>
+      <figure>
+        <svg
+          viewBox="0 0 900 300"
+          role="img"
+          aria-label="Diagram: lyrics and a style prompt become a melody-and-chord plan written as an ABC score, and that plan becomes a song with vocals and accompaniment at 48 kHz stereo. A recording transcribed by SheetSage2, or your own edits to the score, can supply the plan instead of the model."
+        >
+          <rect
+            x="10"
+            y="40"
+            width="180"
+            height="90"
+            rx="10"
+            fill="#fffdf8"
+            stroke="#b9c4bc"
+          />
+          <text
+            x="24"
+            y="70"
+            font-family="system-ui, sans-serif"
+            font-size="14"
+            fill="#202b29"
+          >
+            lyrics and style
+          </text>
+          <text
+            x="24"
+            y="94"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            what the song says
+          </text>
+          <text
+            x="24"
+            y="112"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            and how it should sound
+          </text>
+
+          <line x1="190" y1="85" x2="232" y2="85" stroke="#9aa8a1" />
+          <polygon points="232,80 242,85 232,90" fill="#9aa8a1" />
+
+          <rect
+            x="242"
+            y="40"
+            width="218"
+            height="90"
+            rx="10"
+            fill="#fffdf8"
+            stroke="#b9c4bc"
+          />
+          <text
+            x="256"
+            y="70"
+            font-family="system-ui, sans-serif"
+            font-size="14"
+            fill="#202b29"
+          >
+            the plan
+          </text>
+          <text
+            x="256"
+            y="94"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            melody and chords,
+          </text>
+          <text
+            x="256"
+            y="112"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            written as an ABC score
+          </text>
+
+          <line x1="460" y1="85" x2="502" y2="85" stroke="#9aa8a1" />
+          <polygon points="502,80 512,85 502,90" fill="#9aa8a1" />
+
+          <rect
+            x="512"
+            y="40"
+            width="360"
+            height="90"
+            rx="10"
+            fill="#fffdf8"
+            stroke="#b9c4bc"
+          />
+          <text
+            x="526"
+            y="70"
+            font-family="system-ui, sans-serif"
+            font-size="14"
+            fill="#202b29"
+          >
+            the song
+          </text>
+          <text
+            x="526"
+            y="94"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            a lead vocal over accompaniment,
+          </text>
+          <text
+            x="526"
+            y="112"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            48 kHz stereo
+          </text>
+
+          <rect
+            x="150"
+            y="200"
+            width="220"
+            height="70"
+            rx="10"
+            fill="none"
+            stroke="#9aa8a1"
+            stroke-dasharray="5 4"
+          />
+          <text
+            x="164"
+            y="228"
+            font-family="system-ui, sans-serif"
+            font-size="13"
+            fill="#202b29"
+          >
+            a recording
+          </text>
+          <text
+            x="164"
+            y="250"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            SheetSage2 transcribes it
+          </text>
+
+          <rect
+            x="390"
+            y="200"
+            width="220"
+            height="70"
+            rx="10"
+            fill="none"
+            stroke="#9aa8a1"
+            stroke-dasharray="5 4"
+          />
+          <text
+            x="404"
+            y="228"
+            font-family="system-ui, sans-serif"
+            font-size="13"
+            fill="#202b29"
+          >
+            your edits
+          </text>
+          <text
+            x="404"
+            y="250"
+            font-family="system-ui, sans-serif"
+            font-size="12"
+            fill="#597269"
+          >
+            harmony, melody, tempo, form
+          </text>
+
+          <line
+            x1="260"
+            y1="200"
+            x2="260"
+            y2="138"
+            stroke="#9aa8a1"
+            stroke-dasharray="5 4"
+          />
+          <polygon points="255,138 260,128 265,138" fill="#9aa8a1" />
+          <line
+            x1="430"
+            y1="200"
+            x2="430"
+            y2="138"
+            stroke="#9aa8a1"
+            stroke-dasharray="5 4"
+          />
+          <polygon points="425,138 430,128 435,138" fill="#9aa8a1" />
+        </svg>
+        <figcaption>
+          How a song is made: lyrics and a style become an editable plan, and
+          the plan becomes audio. Covers and edits change only where the plan
+          comes from.
+        </figcaption>
+      </figure>
+
+      <h2 id="nada-denting-and-yue2">
+        nada, denting and YuE2<button
+          class="permalink"
+          type="button"
+          data-section="nada-denting-and-yue2"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>nada</th>
+            <th>denting</th>
+            <th>YuE2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>What goes in</td>
+            <td>a JSON recipe</td>
+            <td>words about music you already have</td>
+            <td>lyrics and a style</td>
+          </tr>
+          <tr>
+            <td>What comes out</td>
+            <td>
+              a <code>.mid</code> file, byte-identical for the same recipe
+            </td>
+            <td>the edited <code>.mid</code> plus handover notes</td>
+            <td>a finished stereo song with vocals</td>
+          </tr>
+          <tr>
+            <td>What you can edit</td>
+            <td>the recipe, and the notes it produces</td>
+            <td>the notes, inside the stretch you aimed at</td>
+            <td>the plan, before it is rendered</td>
+          </tr>
+          <tr>
+            <td>Needs a model</td>
+            <td>no</td>
+            <td>no, today</td>
+            <td>yes: a 24 GB GPU, or the hosted demo</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The difference that matters is what the file is. nada compiles: the same
+        recipe gives the same bytes, and what you get is notation you can open
+        in any editor. YuE2 composes: the plan is the model's, and what you get
+        is a recording, with the score kept beside it as the part you can
+        inspect and change. denting stays on the notation side and works on
+        music that already exists.
+      </p>
+      <p>
+        There is no MIDI in or out of YuE2. Its plan is ABC notation rather than
+        a <code>.mid</code> file, so using a YuE2 song inside nada or denting
+        would need an ABC-to-MIDI step, and that was not tested here. That is
+        the whole of the comparison; the three are not trying to do the same
+        job.
+      </p>
+
+      <h2 id="the-demo">
+        The demo<button
+          class="permalink"
+          type="button"
+          data-section="the-demo"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <a href="https://yue.noizai.net/">yue.noizai.net</a> is still up, and it
+        is now NOIZ's: the header reads NOIZ × YuE2. It has two tabs. Text to
+        Song takes a song description (up to 3,000 characters), lyrics (up to
+        5,000), a voice or instrumental choice, and a style. Cover takes an
+        upload of MP3, WAV, FLAC, M4A, AAC or OGG up to 100 MB, with a lyrics
+        recognition step beside it.
+      </p>
+      <p>
+        Generating needs an account now. The button reads "Sign up to generate",
+        and the free allowance shown beside it is "Create 1 free · Cover 1
+        free". On 19 November a short clip was generated on this demo without an
+        account, so that is a change since the first check. Read signed out on
+        21 Dec 2026.
+      </p>
+
+      <h2 id="running-it-yourself">
+        Running it yourself<button
+          class="permalink"
+          type="button"
+          data-section="running-it-yourself"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The quick start asks for Linux, Python 3.12, and an NVIDIA GPU with BF16
+        support and 24 GB of VRAM, the same figure the November check found. The
+        model files download from Hugging Face on first use. The default model
+        is YuE2-3B, about 3.6 billion parameters.
+      </p>
+      <pre><code>git clone https://github.com/multimodal-art-projection/YuE.git
+cd YuE
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install .
+python examples/generate.py --output outputs/first-song</code></pre>
+      <p>
+        The output folder keeps <code>audio.flac</code> and, beside it, the
+        score, the generation settings and the model identities, which is what
+        makes a result inspectable after the fact. Windows, AMD, Apple Silicon,
+        Intel and low-memory paths exist and the project labels them
+        experimental; none was tested here.
+      </p>
+
+      <h2 id="licence">
+        Licence<button
+          class="permalink"
+          type="button"
+          data-section="licence"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Who</th>
+            <th>Terms</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A person, a content creator or a musician</td>
+            <td>
+              free to use YuE2 and to sell what it makes, with no fee or royalty
+              to the authors
+            </td>
+          </tr>
+          <tr>
+            <td>Academic research and teaching</td>
+            <td>free, non-commercial</td>
+          </tr>
+          <tr>
+            <td>A company</td>
+            <td>
+              a commercial licence for the model weights, by arrangement with
+              the authors
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The split is between code and weights: the code, the agent skill and the
+        documentation are Apache 2.0, and the weights are CC BY-NC 4.0 with an
+        added permission from the creators. Attribution is asked for and
+        optional: credit YuE2, or use #YuE2.
+      </p>
+
+      <h2 id="the-numbers">
+        The numbers, and what they do not say<button
+          class="permalink"
+          type="button"
+          data-section="the-numbers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The project's own benchmark is WildSongBench: 192 prompts, 17 systems,
+        automatic scoring. These are the rows that matter for the comparison:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>System</th>
+            <th class="num">SongBench average</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>YuE2, best of eight</td>
+            <td class="num">6.9632</td>
+          </tr>
+          <tr>
+            <td>Mureka 9</td>
+            <td class="num">6.9377</td>
+          </tr>
+          <tr>
+            <td>Suno v5</td>
+            <td class="num">6.8721</td>
+          </tr>
+          <tr>
+            <td>YuE2, two candidates</td>
+            <td class="num">6.7316</td>
+          </tr>
+          <tr>
+            <td>Suno v6</td>
+            <td class="num">6.5562</td>
+          </tr>
+          <tr>
+            <td>YuE 1</td>
+            <td class="num">4.9165</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Their page prints the caveats with the table, and they matter: the small
+        gap between the highest averages does not establish statistical
+        significance, the selection budgets differ (YuE2 best-of-eight chooses
+        from eight generations, the commercial settings from two), and the
+        rankings change by metric. Suno v5 is ahead on two of the other columns,
+        text alignment and pronunciation error. The honest reading is
+        competitive on the authors' own benchmark, not ahead of it.
+      </p>
+
+      <h2 id="unverified">
+        Unverified, and open<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Nothing was installed or run. The 24 GB requirement, the 48 kHz output
+          and the time a song takes are the project's statements, not
+          measurements made here.
+        </li>
+        <li>
+          No listening test. The quality claim is the authors' benchmark, not a
+          judgment of the audio.
+        </li>
+        <li>
+          ABC to MIDI: no converter was tried, so using a YuE2 score in nada or
+          denting remains an open step.
+        </li>
+        <li>
+          How a cover behaves on a real recording, and whether transcribe then
+          re-render keeps a song recognisable.
+        </li>
+        <li>
+          The agent skill shipped in the repository, which the project calls
+          yue2-music, was not run.
+        </li>
+        <li>
+          The demo's account terms were read off the page, not from a terms
+          document.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Repository:
+          <a href="https://github.com/multimodal-art-projection/YuE"
+            >multimodal-art-projection/YuE</a
+          >, read on 21 December 2026: README, licence table, quick start and
+          benchmark table. The original YuE is kept on the YuE-v1 branch.
+        </li>
+        <li>
+          Project site:
+          <a href="https://map-yue2.github.io/">map-yue2.github.io</a>, for the
+          architecture, the parameter count and the benchmark caveats.
+        </li>
+        <li>
+          Demo: <a href="https://yue.noizai.net/">yue.noizai.net</a>, opened
+          signed out on 21 December 2026.
+        </li>
+        <li>
+          Papers, as cited in the repository: arXiv:2609.33757 (YuE2) and
+          arXiv:2610.05336 (SheetSage2).
+        </li>
+        <li>
+          Model page: <a href="https://huggingface.co/m-a-p/YuE2">m-a-p/YuE2</a>
+          on Hugging Face; it did not open to a plain fetch on 21 December.
+        </li>
+        <li>
+          Our own record of the November check:
+          <a
+            href="https://github.com/irvan-putra/denting/blob/main/docs/decisions.md#yue-assessed-for-this-project-2026-11-19"
+            >denting's decisions file</a
+          >.
+        </li>
+      </ul>
+      <footer>
+        <p
+          style="
+            font-size: 0.85rem;
+            color: #55605a;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
