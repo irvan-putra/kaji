@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      How far Lean has not got: what is formalised in 2026, and what is not
+    </title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .status {
+        max-width: 950px;
+        background: #eef2ec;
+        border-left: 4px solid #597269;
+        padding: 18px 22px;
+        margin: 28px 0;
+        font-size: 16px;
+      }
+      td.num,
+      th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 21 Dec 2026</nav>
+      <h1>How far Lean has not got</h1>
+      <p class="status">
+        <strong>Status:</strong> read from public sources on 21 Dec 2026, mostly
+        primary: the mathlib statistics page, Wiedijk's lists, the Lean
+        community and Lean FRO statements, the Anthropic, Axiom and Tau Ceti
+        pages, AbsInt's release notes, seL4's deployment list, and the papers
+        named in the sources. Nothing was compiled or run here. Every figure
+        carries the date it was read, and the three items I could not verify are
+        labelled in the text rather than smoothed over.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> The headline changed in 2026 and it is worth
+        stating plainly: the three proofs people used to name as out of reach
+        went in. Fermat's Last Theorem was formalised in Lean in September (11
+        days, 13.5 million lines, independently re-checked), the classification
+        of finite simple groups in October (43.1 million lines, not
+        independently re-built as far as I can find), and the Riemann hypothesis
+        in November (17 million lines, then a 300,000-line version that the Lean
+        community adopted). At the same time the coverage numbers did not move
+        much: mathlib has 293,386 theorems, Wiedijk's longer list of 1,000
+        theorems still has 955 of them missing from Lean, and a hand-written
+        dataset of 50 recent <i>Annals</i> papers found that roughly three
+        quarters of recent top-journal papers cannot even be <i>stated</i> in
+        Lean without new definitions. What is left is not a shortage of famous
+        theorems. It is definitions, statements and understanding.
+        <b>Checked 21 Dec 2026.</b>
+      </div>
+
+      <h2 id="what-the-numbers-count">
+        What the numbers count, and how<button
+          class="permalink"
+          type="button"
+          data-section="what-the-numbers-count"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        "How much of mathematics is formalised" has no single answer, because
+        every number counts a different thing. Here are the four that are
+        actually measured, with the denominator each one uses.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col" class="num">Value</th>
+              <th scope="col">What it counts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Measure">
+                mathlib, the Lean mathematics library
+              </td>
+              <td data-label="Value" class="num">
+                140,149 definitions<br />293,386 theorems<br />772 contributors
+              </td>
+              <td data-label="What it counts">
+                Declarations in the library on 21 Dec 2026, counted by mathlib's
+                own statistics page. This is a count of what exists, with no
+                denominator: it says nothing about what fraction of mathematics
+                it is.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Measure">Wiedijk's list of 100 theorems</td>
+              <td data-label="Value" class="num">100 of 100 in Lean</td>
+              <td data-label="What it counts">
+                A curated list of 100 named results, tracked per proof assistant
+                since the 1990s. Wiedijk's own page calls it "a rather arbitrary
+                list" where "most of the theorems seem rather elementary". Lean
+                became the first single system with all 100 in October 2026; HOL
+                Light also has 100, Isabelle 95, Rocq 80, Metamath 75, Mizar 71.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Measure">
+                Wiedijk's longer list, 1,000 theorems
+              </td>
+              <td data-label="Value" class="num">955 missing</td>
+              <td data-label="What it counts">
+                The bigger list, drawn from Wikipedia's articles on theorems,
+                with each entry tagged to a Lean declaration. The Lean community
+                page reports 955 of them not yet formalised, 1 with only its
+                statement. The page lags: it still lists Fermat's Last Theorem
+                and Green's theorem as missing although both went in during
+                2026, so 955 is a stale upper bound, not a current count.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Measure">MAP's Wikipedia estimate</td>
+              <td data-label="Value" class="num">
+                28% formalised<br />14% partial<br />58% not yet
+              </td>
+              <td data-label="What it counts">
+                Of 38,259 definitions, theorems and proofs tagged across 778
+                Wikipedia mathematics articles, 10,729 have a formalisation in
+                mathlib according to the Mathematics Autoformalization Project.
+                The denominator is Wikipedia's mathematics, which is a small and
+                uneven sample of the field, and the matching is MAP's own. It is
+                the only published percentage I found, and it should be read as
+                an order of magnitude, not a measurement to a point.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Two more numbers set the scale on the other side. A paper of 2020 had to
+        be 129 pages to hold Wiles's proof of Fermat's Last Theorem. The
+        classification of finite simple groups, in its first-generation form,
+        runs to roughly 15,000 pages across more than 500 articles by about 100
+        mathematicians. Any honest coverage figure is a ratio against numbers
+        like those, and none of the four above is.
+      </p>
+      <p>
+        The sharpest measurement I found is not a percentage at all. In 2026
+        Kevin Buzzard's team took 50 papers published in the
+        <i>Annals of Mathematics</i> between 2020 and mid-2026 and wrote each
+        main theorem as a Lean statement by hand, reviewed by a person and
+        audited by AI. That is 50 of the 207 papers in that window, a quarter.
+        Of the rest, Buzzard's separate list of missing definitions says about
+        100 definitions are needed before another 50 or so could be stated at
+        all. The bottleneck at the research frontier is not proving theorems. It
+        is having the words.
+      </p>
+
+      <h2 id="what-went-in-this-year">
+        What went in, and who checked it<button
+          class="permalink"
+          type="button"
+          data-section="what-went-in-this-year"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Three results that people used to cite as the reason formalisation was
+        hopeless were formalised in Lean within three months of each other, all
+        three by AI systems rather than by the decade-long human projects aimed
+        at them. The dates, sizes and checks matter more than the headlines,
+        because they are not all in the same state.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Result</th>
+              <th scope="col">When</th>
+              <th scope="col" class="num">Size</th>
+              <th scope="col">Verification state</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Result">Fermat's Last Theorem</td>
+              <td data-label="When">
+                announced 4 Sep 2026 (Anthropic); repository commit 24 Sep
+              </td>
+              <td data-label="Size" class="num">
+                60,475 modules<br />13,499,329 lines<br />29,500 theorems used
+              </td>
+              <td data-label="Verification state">
+                Checked independently. Buzzard compiled it and ran Lean's
+                comparator; Andrew Sutherland (MIT) then ran the full battery —
+                sandboxed build on two machines, axiom check (only
+                <code>propext</code>, <code>Classical.choice</code>,
+                <code>Quot.sound</code>), kernel replay of every module,
+                <code>lean4lean</code>, byte-identical exports, and statement
+                comparison against a challenge file importing only mathlib. All
+                checks passed; his page was last updated 14 Dec 2026.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Result">
+                Classification of finite simple groups
+              </td>
+              <td data-label="When">released 26 Oct 2026 (Axiom)</td>
+              <td data-label="Size" class="num">
+                43.1 million lines<br />2.08M declarations<br />715 papers and
+                books
+              </td>
+              <td data-label="Verification state">
+                <b>Not independently re-built, as far as I can find.</b> Axiom
+                says it is sorry-free, uses only the three standard axioms, and
+                was built over 24 days by "swarms of dozens of AI agents"; it
+                asks group theorists and the Lean community to rerun the check
+                and confirm the statement says what CFSG says. Reporting up to 5
+                Dec 2026 found no outside clean build and no group-theorist
+                audit published. Treat "computer-verified" as "checkable by
+                anyone", not "checked by someone else".
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Result">
+                Riemann hypothesis (and GRH for Dirichlet L-functions)
+              </td>
+              <td data-label="When">
+                20 Nov 2026 (Alpöge, with Claude); shorter proof 25 Nov
+              </td>
+              <td data-label="Size" class="num">
+                175,187 files<br />about 17M lines<br />then 300,000 lines
+              </td>
+              <td data-label="Verification state">
+                Certified by the Lean FRO and the Mathlib Initiative on 21 Nov
+                2026 against four stated criteria: the statement in mathlib is
+                right, the library compiles, two independent tools confirm the
+                theorem proved is mathlib's statement, and the exported proof is
+                accepted by several independent kernels including two with their
+                own soundness proofs. Luke Sernau's 300,000-line version cut the
+                original by more than 98%; the community verified and adopted
+                it.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Older landmarks, for the record, were formalised by people over years:
+        the Liquid Tensor Experiment, posed by Scholze on 5 Dec 2020 and
+        completed on 14 Jul 2022 by a team of 18 named contributors; sphere
+        eversion, completed 12 Nov 2022; the polynomial Freiman-Ruzsa
+        conjecture, whose paper appeared on 9 Nov 2023 and whose Lean proof
+        closed on 5 Dec 2023, about four weeks. The Kepler conjecture went into
+        HOL Light and Isabelle, not Lean, completed in August 2014 after a
+        decade and about 20,000 lemmas. The four colour theorem (Rocq, 2005) and
+        the odd order theorem (Rocq, 2012) are also not Lean work, which is
+        worth remembering when a "Lean has everything" claim is made: some of
+        the canon lives in other systems, and porting between systems is its own
+        project.
+      </p>
+
+      <h2 id="what-is-still-out">
+        What is still out<button
+          class="permalink"
+          type="button"
+          data-section="what-is-still-out"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>Named absences, at three different depths.</p>
+      <p>
+        <b>Famous results with no formal proof.</b> The 955 entries on Wiedijk's
+        longer list are the concrete version of this, and they are not obscure:
+        Faltings's theorem, the Mordell-Weil theorem, the Freyd adjoint functor
+        theorem, the Seifert-van Kampen theorem, the Jordan curve theorem,
+        Stokes's theorem, the Riemann-Roch theorem, Noether's theorem, the
+        cut-elimination theorem, Cook's theorem, Bell's theorem, the
+        Kochen-Specker theorem. Several of these are stated in mathlib and
+        unproved; the list marks the difference between a statement and a proof.
+      </p>
+      <p>
+        <b>Recent research papers.</b> Of 207 <i>Annals</i> papers from 2020 to
+        mid-2026, 50 main theorems now have hand-written Lean statements. The
+        other 157 mostly cannot be stated, because the definitions they use do
+        not exist in mathlib. That is the honest shape of the frontier: not
+        "nobody has proved it in Lean", but "Lean has no word for it yet".
+      </p>
+      <p>
+        <b>Open problems.</b> Google DeepMind's Formal Conjectures collects Lean
+        statements of open conjectures: 11,358 statements indexed on 21 Dec
+        2026, of which 2,359 are open, 3,842 solved and 2,277 formally proved.
+        Some of the most famous open statements are there and unproved — P
+        versus NP, the Birch and Swinnerton-Dyer conjecture, the Hodge
+        conjecture, Yang-Mills. The abc conjecture is a special case: it is
+        stated, and the dispute over Mochizuki's proof is not something a kernel
+        settles, because the argument has never been accepted widely enough to
+        be a target.
+      </p>
+      <p>
+        One caution about "still out" as a category. In 2026 the direction of
+        travel inverted: the hard part stopped being the famous theorem and
+        became the ordinary paper. A research group can now hand a 129-page
+        argument to a swarm and get a checked proof back in days, while a
+        routine paper in a field where nobody has built the definitions still
+        cannot be written down at all.
+      </p>
+
+      <h2 id="the-gap-between-a-paper-and-a-kernel-check">
+        The gap between a paper and a kernel-checked proof<button
+          class="permalink"
+          type="button"
+          data-section="the-gap-between-a-paper-and-a-kernel-check"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        De Bruijn noticed the ratio in the 1960s: translating "very meticulous
+        ordinary mathematics" into Automath lost "something like 10 or 20" in
+        length, and the loss was constant as you went further into a book.
+        Wiedijk turned that into a measure — the size of the formal text divided
+        by the size of the informal one, both gzipped, so identifier length and
+        whitespace do not distort it — and measured real cases. His numbers run
+        from 0.44 (a page of Nathanson on covering systems, where the formal
+        text was shorter than the prose) to 8.8 (a page of Whyburn on
+        monotoneity), with most cases near 4. His rule of thumb, stated in a
+        2007 talk: "de Bruijn factor in space: about 4 times; in time: about 10
+        times; that is about 1 week per page; all of undergraduate mathematics:
+        about 140 man-years."
+      </p>
+      <p>
+        That was a measurement of human formalisation, and it held for twenty
+        years. It no longer describes 2026. Fermat's Last Theorem is 129 pages
+        of paper and 13.5 million lines of Lean: roughly 100,000 lines per page,
+        a factor four orders of magnitude above de Bruijn's. The Riemann proof
+        was 17 million lines for a result whose informal proof, when it is
+        written up, will be a paper. Nothing about the difficulty went up; what
+        changed is that the formal text is now generated by agents that write
+        far more code than a person would, and a 98% cut (Sernau's rewrite of
+        the same proof to 300,000 lines) is possible without changing the
+        theorem. The de Bruijn factor now measures how a proof was produced, not
+        how hard it was.
+      </p>
+      <p>
+        Where the effort actually goes, as project reports describe it, is not
+        the middle of the proof:
+      </p>
+      <ul>
+        <li>
+          <b>Definitions.</b> Thomas Hales reported that one mathlib entry for
+          Kepler took nearly 40 revisions. Buzzard's list of 100 definitions is
+          the same finding at the level of a journal: the missing pieces are
+          vocabulary, not lemmas.
+        </li>
+        <li>
+          <b>Statements.</b> The next section is about this, because it is where
+          the errors are.
+        </li>
+        <li>
+          <b>Maintenance.</b> Lean and mathlib "make no promises of backwards
+          compatibility", in Buzzard's 2026 phrasing. A formalisation is code
+          that must keep compiling against a library that changes. Anthropic's
+          FLT proof is pinned to Lean 4.33.1 and mathlib 4.33.0; Sutherland had
+          to work around the fact that the current comparator ships with a newer
+          Lean, and <code>lean4lean</code> could not read exports from 4.33 at
+          all.
+        </li>
+        <li>
+          <b>Machine time.</b> Buzzard reports the FLT code base takes nearly 20
+          times as long to compile as mathlib, on 96 cores. A proof nobody can
+          compile is a proof nobody can build on.
+        </li>
+      </ul>
+      <p>
+        The effort totals are worth putting side by side, because the comparison
+        is the whole story of the year. The Liquid Tensor Experiment took about
+        19 months from challenge to completion. Flyspeck took a decade.
+        Buzzard's FLT project was given £1 million over five years and promised
+        the EPSRC only that it would reduce FLT to the 1980s — not a complete
+        proof — and its blueprint, the plan for the first phase, runs to 86
+        pages. Anthropic's run took 11 days and reported 30,300 theorems proved,
+        29,500 used. Axiom's CFSG run took 24 days over a proof that is 15,000
+        pages long in print. Whatever the caveats about verification, the shape
+        of the cost curve changed.
+      </p>
+
+      <h2 id="the-statement-is-the-work">
+        The statement is the work<button
+          class="permalink"
+          type="button"
+          data-section="the-statement-is-the-work"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A kernel answers one question exactly: is this term a proof of this
+        type. It cannot answer the question that matters, which is whether the
+        type says what the mathematician meant. Every failure mode of
+        formalisation in 2026 sits in that gap, and there is now enough evidence
+        to see the failure rate.
+      </p>
+      <ul>
+        <li>
+          About a third of the Lean 4 port of ProofNet, an undergraduate
+          benchmark, was found misformalised in a 2025 audit.
+        </li>
+        <li>
+          An ICML 2026 audit of five formal benchmarks reported 4,833 issues, of
+          which 398 were mechanically certified: counterexamples to the stated
+          theorem, vacuous statements, unsound axioms.
+        </li>
+        <li>
+          PutnamBench's statements needed 27 fixes from one prover team and 2
+          more from another before the benchmark could be called saturated.
+        </li>
+        <li>
+          A much-publicised 2025 AI "solution" to an Erdős problem proved a
+          weaker variant, because the problem as written was missing a
+          hypothesis.
+        </li>
+        <li>
+          The 2026 Navier-Stokes claim came with a Lean proof, and the dispute
+          was not about the proof. It was about the distance between the formal
+          statement and the physical problem.
+        </li>
+      </ul>
+      <p>
+        The first four of those come from a 2026 survey of autoformalisation
+        practice (the Math 2.0 spec, document 10), which cites its own sources;
+        I read the survey, not all of its underlying audits. The PutnamBench one
+        I could see from the benchmark's own side: its leaderboard distinguishes
+        runs with answer placeholders pre-filled from runs without, and 346 of
+        the 672 problems carry a placeholder the prover has to infer.
+      </p>
+      <p>
+        The practical answer that has emerged is procedural, not clever. Write
+        the statement first, in a file that imports only the library, with the
+        proof left as <code>sorry</code>. Let the solver prove that exact
+        statement. Then check mechanically that the thing proved and the thing
+        asked for are the same proposition — Lean's <code>comparator</code>, and
+        independently <code>con-leche --compare</code>, both do this, and both
+        were run on FLT and on RH. The Riemann certification states the four
+        criteria explicitly, and the first one is not about proof at all: "the
+        statement of the Riemann Hypothesis is correct".
+      </p>
+      <p>
+        This is the part that does not automate away, and it is the part a
+        mathematician would recognise from ordinary practice. A paper is an
+        argument addressed to a reader. It leaves out what the reader can fill
+        in, it uses words that carry a field's conventions, and its main theorem
+        is often not the thing you would write down if you had to be precise.
+        Choosing the statement is a mathematical act. In 2026 the cost of that
+        act is the reason a 13-million-line proof can be produced in 11 days
+        while 157 recent <i>Annals</i> papers still cannot be written as
+        statements at all.
+      </p>
+
+      <h2 id="what-the-provers-have-managed">
+        What the automated provers have managed<button
+          class="permalink"
+          type="button"
+          data-section="what-the-provers-have-managed"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Competition mathematics is close to solved, with one instructive
+        exception. At IMO 2024, AlphaProof with AlphaGeometry 2 solved four of
+        six problems for silver-medal level. At IMO 2025, Harmonic's Aristotle
+        produced Lean-verified proofs of problems 1 to 5 for 35 of 42 points,
+        gold-equivalent, and Gemini Deep Think reached the same score
+        informally. Problem 6 was solved by no AI system. On PutnamBench, 672
+        problems, Logical Intelligence's Aleph reports 672 of 672 at a $1,400
+        cap, an average of about $68 per problem, and other entries sit in the
+        high 80s. On miniF2F the proving benchmarks are saturated at 99% and
+        above, and autoformalisation pass@8 reaches 100.
+      </p>
+      <p>
+        That saturation is the trap. These benchmarks are Olympiad and
+        undergraduate problems, and they were built when the frontier was
+        Olympiad problems. AnnalsChallenge was built in 2026 precisely because a
+        saturated miniF2F says nothing about research mathematics, and its
+        contribution is 50 statements without proofs, hand-written and reviewed,
+        as the new hard target. Formal Conjectures plays the same role for open
+        problems: 2,359 open statements is a measure of ambition, and the count
+        of formally proved ones is a measure of achievement.
+      </p>
+      <p>
+        Two things the provers still do not do, and no benchmark hides: choose
+        the statement, and understand the proof. Both are visible in the same
+        year's biggest results, where the statement was curated by people
+        (mathlib's own <code>RiemannHypothesis</code>, Tau Ceti's CFSG
+        statement, a hand-written challenge file for FLT) and the proof came
+        from a machine.
+      </p>
+
+      <h2 id="where-it-carries-load">
+        Where formal methods carry load, and where the word is marketing<button
+          class="permalink"
+          type="button"
+          data-section="where-it-carries-load"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Industry adoption is real but narrow, and the pattern is consistent:
+        formal methods win where a specification already exists, the artifact is
+        small and stable, and a regulator or an attacker makes the residual risk
+        expensive.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Case</th>
+              <th scope="col">What is proved</th>
+              <th scope="col">Why it counts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Case">CompCert, the verified C compiler</td>
+              <td data-label="What is proved">
+                That generated machine code conforms to the formal semantics of
+                the source C program, with optimisations on
+              </td>
+              <td data-label="Why it counts">
+                Deployed at Airbus Toulouse for over a decade, and in March 2026
+                qualified for the ATR 42/72 MFC_NG computer, the first time
+                certification credit under DO-178C, DO-333 and DO-330 has been
+                claimed from compiler usage. A regulator accepted the proof in
+                place of object-code testing.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Case">seL4, the verified microkernel</td>
+              <td data-label="What is proved">
+                Functional correctness of the C implementation against its
+                specification, plus integrity and confidentiality enforcement
+              </td>
+              <td data-label="Why it counts">
+                In mass production: NIO's ONVO L60 ships SkyOS-M on seL4. Also
+                in Kry10's KOS, DornerWorks' VM Composer, Neutrality's Atoll,
+                and DARPA's HACMS helicopter, which survived DEF CON. Isolation
+                is the property, and isolation is what the proof covers.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Case">AWS: Cedar and LNSym</td>
+              <td data-label="What is proved">
+                Cedar's authorization logic is modelled and proved in Lean, with
+                differential randomised testing between the model and the Rust
+                implementation
+              </td>
+              <td data-label="Why it counts">
+                The proofs cover the policy language's semantics, not the
+                service around it. That is the honest shape of most cloud
+                "verified" claims: a small core with a proof, a large system
+                with testing, and an explicit seam between them.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Case">Intel, floating point</td>
+              <td data-label="What is proved">
+                Correctness of floating-point algorithms and operations against
+                a formal real-number model, in HOL Light
+              </td>
+              <td data-label="Why it counts">
+                The oldest industrial case, and the one that explains the
+                pattern: hardware is modular and its specification is written
+                down, so formal verification became standard practice there
+                while remaining rare in software outside safety-critical niches.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The marketing boundary is not hard to draw once you ask four questions.
+        Which properties, exactly? Over which artifact — a model of the code,
+        the code, or the binary? Against which assumptions about the
+        environment? And who other than the author checked the statement? A
+        proof of a model that the deployed system does not instantiate is a
+        proof of something else; a proof whose statement was never audited is a
+        proof of an unexamined claim. The CFSG case above is the clean 2026
+        example in mathematics: the kernel check is genuine and the statement
+        audit is outstanding, and the two are different claims that the phrase
+        "computer-verified" runs together.
+      </p>
+
+      <h2 id="what-resists">
+        What resists for structural reasons<button
+          class="permalink"
+          type="button"
+          data-section="what-resists"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Not everything left is waiting for compute. Six things resist for
+        reasons that are about mathematics and its literature, not about effort.
+      </p>
+      <ul>
+        <li>
+          <b>Definitions come first, and they are not in the papers.</b> A paper
+          uses "regular", "admissible", "the standard construction" and expects
+          the reader to know which one. AnnalsChallenge found missing
+          definitions to be the main blocker for stating recent research, and
+          the definitions do not repeat: Buzzard hoped a small set would cover
+          many papers and found the opposite.
+        </li>
+        <li>
+          <b>The literature is the specification, and it has holes.</b> Axiom's
+          CFSG formalisation reports 34 deviations from the published record
+          that needed resolving, including a counterexample to a closure
+          assertion used in a published route to the Unbalanced Group Theorem,
+          and a new theorem written to repair it. Formalising 15,000 pages
+          across 500 articles is an audit of the literature, and audits find
+          things.
+        </li>
+        <li>
+          <b>Statements can be true and wrong.</b> The fidelity numbers above
+          are the structural version of this: a formal statement is a different
+          object from the sentence it replaces, and the gap is invisible to the
+          kernel.
+        </li>
+        <li>
+          <b>Foundations and portability.</b> mathlib is one library in one type
+          theory with no compatibility promise. Wiedijk's 2007 judgement — "none
+          of the existing systems is portable to the future, so any library of
+          formal mathematics will have to be redone later" — has not been
+          refuted, only made cheaper to act on. The four colour theorem and the
+          odd order theorem sit in Rocq; Kepler sits in HOL Light and Isabelle;
+          none of that is Lean, and none of it moves by itself.
+        </li>
+        <li>
+          <b>Understanding.</b> The Riemann proof is certified and 17 million
+          lines long, and the argument since November has been about whether a
+          proof nobody can read is a proof. The Lean FRO's certification is
+          about correctness and says so; mathematicians have been explicit that
+          explanation is a separate thing. Whether that is a limit of Lean or a
+          limit of this particular proof is genuinely open, and it is the most
+          interesting open question on this page.
+        </li>
+        <li>
+          <b>Scale and cost.</b> A 43-million-line corpus and a 13-million-line
+          proof are new kinds of object. They need to compile, be reviewed, and
+          be maintained against a moving library. That is engineering work that
+          grows with the success of the thing.
+        </li>
+      </ul>
+
+      <h2 id="what-this-does-not-say">
+        What this page does not claim<button
+          class="permalink"
+          type="button"
+          data-section="what-this-does-not-say"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          It does not claim the 2026 results are wrong. FLT and RH were checked
+          by people other than their authors, with published procedures. CFSG
+          has not been, and the page says so where it matters.
+        </li>
+        <li>
+          It does not claim the coverage percentages are comparable. They count
+          different denominators, and only MAP's is a percentage of anything
+          like "mathematics".
+        </li>
+        <li>
+          It does not claim the benchmarks measure research ability. miniF2F and
+          PutnamBench are saturated; that is evidence about olympiad problems.
+        </li>
+        <li>
+          It does not claim formalisation is pointless because proofs get long.
+          The long proofs are the price of the check, and the 98% cut on the
+          Riemann proof suggests the price is not fixed.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://leanprover-community.github.io/mathlib_stats.html"
+            >mathlib statistics</a
+          >
+          — 140,149 definitions, 293,386 theorems, 772 contributors, read 21 Dec
+          2026.
+        </li>
+        <li>
+          <a href="https://cs.ru.nl/~freek/100/"
+            >Wiedijk, Formalizing 100 Theorems</a
+          >
+          — the per-system table and the "rather arbitrary list" caveat, read 21
+          Dec 2026; and the Lean community's
+          <a href="https://leanprover-community.github.io/100.html"
+            >100 theorems in Lean</a
+          >.
+        </li>
+        <li>
+          <a href="https://leanprover-community.github.io/1000-missing.html"
+            >Missing theorems from Wiedijk's 1000+ theorems project</a
+          >
+          — 955 missing, 1 statement-only, read 21 Dec 2026 (the page lags
+          2026's results).
+        </li>
+        <li>
+          <a
+            href="https://kim-em.github.io/blog/2026-10-30-all-100-theorems-in-lean/"
+            >Kim Morrison, "All 100 theorems in Lean", 30 Oct 2026</a
+          >
+          — the 100th theorem, Green's theorem, landed in Tau Ceti.
+        </li>
+        <li>
+          <a href="https://www.mapmath.org/"
+            >MAP, Mathematics Autoformalization Project</a
+          >
+          — the 28% / 14% / 58% Wikipedia estimate over 38,259 statements in 778
+          articles, and the 30,000 books and 4 million papers it proposes to
+          cover, read 21 Dec 2026. MAP's own framing is a multi-year campaign,
+          not a result.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2610.18301"
+            >Browning et al., AnnalsChallenge, arXiv:2610.18301, 13 Oct 2026</a
+          >
+          — 50 hand-written statements from 207 <i>Annals</i> papers, 2020 to
+          mid-2026; and
+          <a href="https://github.com/TauCetiProject/AnnalsDefinitions"
+            >Annals definitions</a
+          >, Buzzard's list of 100 definitions mathlib lacks.
+        </li>
+        <li>
+          <a href="https://google-deepmind.github.io/formal-conjectures/stats/"
+            >Formal Conjectures statistics</a
+          >
+          — 11,358 indexed statements, 2,359 open, 2,277 formally proved, read
+          21 Dec 2026.
+        </li>
+        <li>
+          <a
+            href="https://www.anthropic.com/research/formalizing-fermats-last-theorem"
+            >Anthropic, "Formalizing Fermat's Last Theorem", 4 Sep 2026</a
+          >
+          — 11 days, 13 million lines, 30,300 theorems proved, 29,500 used, the
+          129-page comparison, and Buzzard's statement.
+        </li>
+        <li>
+          <a href="https://math.mit.edu/~drew/flt/"
+            >Andrew Sutherland's verification files</a
+          >
+          — the full check list and results, page updated 14 Dec 2026; and
+          <a
+            href="https://xenaproject.wordpress.com/2026/09/04/flt-anthropic-has-beaten-me-to-it/"
+            >Buzzard's "FLT: Anthropic has beaten me to it", 4 Sep 2026</a
+          >, including the compile time on 96 cores and the £1M / five-year
+          comparison.
+        </li>
+        <li>
+          <a
+            href="https://axiommath.ai/research/the-enormous-theorem-formalized/"
+            >Axiom, "Formalizing the Enormous Theorem", 26 Oct 2026</a
+          >
+          — 24 days, 43.1 million lines, 15,000 pages across 500 articles, the
+          34 deviations; and
+          <a href="https://cfsg.axiommath.ai/">the CFSG site</a>
+          for 43.4M lines, 2.08M declarations, 715 papers and books.
+          <a
+            href="https://vibemathlab.com/news/axiom-lean-proof-classification-finite-simple-groups-cfsg-2026-10"
+            >VibeMathLab's 5 Dec 2026 update</a
+          >
+          for the absence of an independent rebuild and audit.
+        </li>
+        <li>
+          <a
+            href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+            >Lean FRO and Mathlib Initiative, "Lean verification of the Riemann
+            Hypothesis", 21 Nov 2026</a
+          >
+          — the four criteria; and
+          <a
+            href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/index.html"
+            >Michael Rubinstein's page</a
+          >
+          for 175,187 files, about 17 million lines, and Sernau's 300,000-line
+          version.
+        </li>
+        <li>
+          <a href="https://spectrum.ieee.org/riemann-ai-proof"
+            >IEEE Spectrum, 2 Dec 2026</a
+          >, and
+          <a
+            href="https://theconversation.com/the-sacred-object-in-mathematics-the-riemann-hypothesis-ai-and-a-proof-no-human-can-read-297276"
+            >The Conversation, 23 Nov 2026</a
+          >
+          — the dispute about understanding as opposed to correctness.
+        </li>
+        <li>
+          <a href="https://www.cs.ru.nl/F.Wiedijk/factor/"
+            >Wiedijk, the de Bruijn factor</a
+          >
+          — the measurements from 0.44 to 8.8 and the ~4 rule; and
+          <a href="https://www.cs.ru.nl/F.Wiedijk/talks/obstacles.pdf"
+            >"how to build a library of formalized mathematics", 2007</a
+          >
+          — the 4x / 10x / one week per page / 140 man-years figures and the
+          portability judgement.
+        </li>
+        <li>
+          <a href="https://leanprover-community.github.io/blog/posts/lte-final/"
+            >Completion of the Liquid Tensor Experiment, 15 Jul 2022</a
+          >
+          — the 14 Jul 2022 completion and the 18 named contributors; and
+          <a href="https://github.com/leanprover-community/sphere-eversion"
+            >sphere eversion</a
+          >, main theorem 12 Nov 2022.
+        </li>
+        <li>
+          <a
+            href="https://terrytao.wordpress.com/2023/11/18/formalizing-the-proof-of-pfr-in-lean4-using-blueprint-a-short-tour/"
+            >Tao on formalising PFR, 18 Nov 2023</a
+          >, and the PFR project's completion on 5 Dec 2023.
+        </li>
+        <li>
+          <a href="https://arxiv.org/html/2402.08032"
+            >Thomas Hales, "The Formal Proof of the Kepler Conjecture: a
+            critical retrospective"</a
+          >
+          and the 2014 completion announcement; the four colour theorem (Rocq,
+          2005) and odd order theorem (Rocq, 2012) as named in Wiedijk's table.
+        </li>
+        <li>
+          <a
+            href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/"
+            >AlphaProof and AlphaGeometry 2, IMO 2024</a
+          >; <a href="https://arxiv.org/pdf/2510.01346">Aristotle, IMO 2025</a>
+          — gold-equivalent, P1–P5 Lean-verified, 35/42, P6 unsolved by any AI;
+          <a href="https://trishullab.github.io/PutnamBench/leaderboard"
+            >PutnamBench leaderboard</a
+          >
+          — 672 problems, 346 with answer placeholders.
+        </li>
+        <li>
+          <a href="https://www.absint.com/releases/260320.htm"
+            >AbsInt, CompCert qualified for ATR 42/72 MFC_NG, 20 Mar 2026</a
+          >, and
+          <a href="https://www.absint.com/compcert/index.htm"
+            >CompCert's Airbus deployment</a
+          >.
+        </li>
+        <li>
+          <a href="https://sel4.systems/use.html">seL4 in use</a> — NIO's ONVO
+          L60 and SkyOS-M, Kry10, DornerWorks, Neutrality, the DARPA HACMS
+          helicopter.
+        </li>
+        <li>
+          <a
+            href="https://www.amazon.science/blog/how-the-lean-language-brings-math-to-coding-and-coding-to-math"
+            >de Moura on Lean at AWS, 16 Aug 2024</a
+          >, and
+          <a href="https://github.com/cedar-policy/cedar-spec">cedar-spec</a>
+          for the Lean model and differential testing.
+        </li>
+        <li>
+          <a href="https://www.cl.cam.ac.uk/~jrh13/papers/iday.pdf"
+            >John Harrison, "Floating-point verification"</a
+          >
+          — the hardware/software split and Intel's use of HOL Light.
+        </li>
+        <li>
+          <a
+            href="https://tamnd.github.io/math2/spec/10-autoformalization-and-fidelity/"
+            >Math 2.0, "Autoformalization and statement fidelity"</a
+          >
+          — the ProofNet, ICML 2026, PutnamBench, Erdős and Navier-Stokes items,
+          as that survey reports them.
+        </li>
+        <li>
+          <a
+            href="https://www.quantamagazine.org/in-math-rigor-is-vital-but-are-digitized-proofs-taking-it-too-far-20260325/"
+            >Quanta, "In Math, Rigor Is Vital. But Are Digitized Proofs Taking
+            It Too Far?", 25 Mar 2026</a
+          >
+          — the framing of the dispute, and "more than 260,000 theorems" as of
+          March.
+        </li>
+      </ul>
+      <footer>
+        Research note, 21 Dec 2026. Read from the pages above on that date;
+        nothing was compiled, run or installed, and no account was used. Numbers
+        are as published by their sources, with the sources' own measurement
+        basis named where I could find it. The CFSG formalisation is the one
+        headline result here without an independent check, and is marked as
+        such. Not sponsored; no affiliate links.
+      </footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
