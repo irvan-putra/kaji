@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stylometry and PAN: a lesson's method against the benchmark</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 21 Dec 2026</nav>
+      <h1>Stylometry and PAN: a lesson's method against the benchmark</h1>
+      <p>
+        The Programming Historian's
+        <a
+          href="https://programminghistorian.org/en/lessons/introduction-to-stylometry-with-python"
+          >introduction to stylometry with Python</a
+        >
+        is the usual way into authorship attribution: three methods, 85
+        Federalist Papers, and a script that ends by naming an author. PAN is
+        where the field measures claims like that one: shared tasks since 2009,
+        datasets of thousands of texts, and leaderboards that other people can
+        re-run. This note reads the lesson first, on its own terms, then PAN's
+        tasks, data and winners, and ends on the question the two raise
+        together: does the lesson's method hold up when it meets PAN's
+        benchmarks, and what does a reader who follows the lesson not know?
+        <b>Checked 21 Dec 2026.</b>
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Read for this note: the lesson's full text and its
+        code, from the Programming Historian repository; PAN's site, including
+        the task pages from 2011 to 2027 and the data page; and the PAN overview
+        papers for 2018, 2019, 2020, 2021, 2023, 2024 and 2025, plus two papers
+        on evaluation. Every number below is the source's own. Nothing was run:
+        no stylometric test was reproduced, no PAN system was trained, and no
+        dataset was downloaded. The lesson's code was read, not executed. Where
+        a statement is my reading rather than a source's, it says so.
+      </div>
+
+      <h2 id="the-lesson">
+        The lesson, in three tests<button
+          class="permalink"
+          type="button"
+          data-section="the-lesson"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        François Dominic Laramée's lesson was published on 21 April 2018, is
+        rated medium difficulty, and carries a CC-BY 4.0 licence. It uses the
+        Federalist Papers, the 85 articles published under the shared pseudonym
+        "Publius" between October 1787 and May 1788. Three men wrote them,
+        Alexander Hamilton, James Madison and John Jay, and who wrote which was
+        argued over for 150 years. The lesson's case is a good one for teaching:
+        the authors wrote about the same topics at the same time, in the same
+        genre, and Hamilton and Madison had unusually similar styles. Mosteller
+        and Wallace had already concluded in 1964 that all 12 disputed papers
+        were Madison's, with odds of 100 to 1 even for the weakest case.
+      </p>
+      <p>
+        The lesson's argument for why style survives all that is the one the
+        field still uses: function words. It quotes Efstathios Stamatatos saying
+        that articles, prepositions and conjunctions are "used in a largely
+        unconscious manner by the authors, and they are topic-independent". The
+        lesson splits the 85 papers into Hamilton's 51, Madison's 14, Jay's 4,
+        three co-written papers, the 12 disputed papers, and Federalist 64 as a
+        test case of its own.
+      </p>
+      <p>
+        Three tests follow. They differ in what they count and how they turn
+        counts into a distance, and the lesson runs them in order of increasing
+        sophistication.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <colgroup>
+            <col style="width: 20%" />
+            <col style="width: 26%" />
+            <col style="width: 26%" />
+            <col style="width: 28%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col">What it counts</th>
+              <th scope="col">Distance</th>
+              <th scope="col">What the lesson gets</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Test">Mendenhall's characteristic curves</td>
+              <td data-label="What it counts">
+                The length of every word, as a distribution
+              </td>
+              <td data-label="Distance">
+                Visual comparison of the curves, not a number
+              </td>
+              <td data-label="What the lesson gets">
+                The disputed papers sit between Madison and Hamilton. Probably
+                Madison, "without much confidence".
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Test">Kilgarriff's chi-squared</td>
+              <td data-label="What it counts">
+                The 500 most common words in the joint corpus of the candidate
+                and the disputed papers
+              </td>
+              <td data-label="Distance">
+                Chi-squared between observed and expected counts
+              </td>
+              <td data-label="What the lesson gets">
+                Madison 1907.60 against Hamilton 3434.69. Madison is the closer
+                vocabulary.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Test">Burrows' Delta</td>
+              <td data-label="What it counts">
+                The 30 most frequent words, mostly function words and common
+                verbs
+              </td>
+              <td data-label="Distance">
+                Average absolute difference between z-scores
+              </td>
+              <td data-label="What the lesson gets">
+                Jay 1.5346, Disputed 1.5372, Madison 1.6090, Hamilton 1.7685,
+                Shared 1.8461. Jay wrote Federalist 64.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Word lengths, and why the lesson trusts them least</h3>
+      <p>
+        T. C. Mendenhall's idea, published over 130 years before the lesson, was
+        that an author's signature is the distribution of word lengths. Count
+        enough words, in segments of 1,000 or 5,000, and the curve becomes
+        stable. The lesson is blunt about it: by today's standards this is "a
+        very blunt way of measuring literary style", it ignores the actual words
+        in an author's vocabulary, and "we should not treat the characteristic
+        curves as a particularly trustworthy source of stylometric evidence".
+        The code tokenizes each author's whole corpus, keeps tokens with a
+        letter in them, counts token lengths, and plots the distribution up to
+        length 15. It is included for its history and because it is quick, not
+        because it settles anything.
+      </p>
+
+      <h3>Chi-squared, and the size of the vocabulary</h3>
+      <p>
+        Adam Kilgarriff's method, from 2001, treats vocabulary as a distribution
+        and asks how far one corpus is from another. The lesson merges the
+        candidate's papers with the disputed papers, takes the 500 most common
+        words in that joint corpus, works out how many tokens of each word each
+        side would have if both came from the same author, and sums the squared
+        differences divided by the expected counts. The smaller number wins. It
+        is a coarse test, the lesson says, because very frequent words carry
+        disproportionate weight, so differences in the use of rarer words can go
+        unnoticed.
+      </p>
+
+      <h3>Delta, and equal weight for every feature</h3>
+      <p>
+        John Burrows' Delta is the method the lesson treats as the serious one.
+        It compares a text with any number of candidate corpora at once, and it
+        gives every feature the same weight, which answers the chi-squared
+        complaint. The steps are: take the n most frequent words in the combined
+        corpus; for each author's subcorpus, record each word's share of all
+        tokens; compute the mean of those shares across authors and their
+        standard deviation; turn every share into a z-score against that mean
+        and deviation; do the same for the test text; then average the absolute
+        differences between the test text's z-scores and each candidate's
+        z-scores. The lowest average is the answer. The lesson uses 30 words for
+        Delta against 500 for chi-squared, and it uses a mean of means rather
+        than one pooled mean so that Hamilton's larger corpus cannot define the
+        norm for everyone.
+      </p>
+
+      <h2 id="judgement-calls">
+        The judgement calls, and one warning<button
+          class="permalink"
+          type="button"
+          data-section="judgement-calls"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The lesson is more careful than its short length suggests. It names
+        several choices as choices, and one of them is a test a reader can run
+        on the method itself.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <colgroup>
+            <col style="width: 30%" />
+            <col style="width: 34%" />
+            <col style="width: 36%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Choice</th>
+              <th scope="col">What it buys</th>
+              <th scope="col">What it leaves open</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Choice">
+                How many words count as features, called n
+              </td>
+              <td data-label="What it buys">
+                A workable number for a corpus of this size: 500 for
+                chi-squared, 30 for Delta
+              </td>
+              <td data-label="What it leaves open">
+                The lesson calls n "something of a dark art" and reports that
+                the literature suggests 100 to 1,000. It does not test a range.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Choice">Lowercasing, and dropping punctuation</td>
+              <td data-label="What it buys">
+                "The" and "the" count as one word; punctuation does not become a
+                feature by accident
+              </td>
+              <td data-label="What it leaves open">
+                Case can itself be stylistic. The lesson notes the trade-off and
+                moves on.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Choice">A mean of means in Delta</td>
+              <td data-label="What it buys">
+                A large subcorpus cannot drag the corpus norm toward itself
+              </td>
+              <td data-label="What it leaves open">
+                The norm now depends on how many authors are in the comparison,
+                not only on the texts.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Choice">Equal weight per feature</td>
+              <td data-label="What it buys">
+                The top few words cannot overwhelm the rest
+              </td>
+              <td data-label="What it leaves open">
+                A word that appears twice carries as much weight as "the", if it
+                made the top n.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Choice">No part-of-speech tagging</td>
+              <td data-label="What it buys">
+                Simpler code, and no dependence on a tagger that is weak outside
+                English
+              </td>
+              <td data-label="What it leaves open">
+                In languages where a word form serves two roles, the same string
+                counts as one feature. The lesson says so for French.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Choice">One test case, five candidate corpora</td>
+              <td data-label="What it buys">
+                A short, readable demonstration with a known answer
+              </td>
+              <td data-label="What it leaves open">
+                No accuracy over many cases, no held-out evaluation, and no
+                option to answer "none of these".
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The warning worth carrying out of the lesson is this: "if a small
+        modification of n causes a change in authorship attribution, this is a
+        sign that the test you are performing is unable to provide meaningful
+        evidence regarding your test case." That is a falsification test, and it
+        is the most useful sentence in the lesson. The lesson does not run it.
+        It reports one setting per method, and the Delta result is closer than
+        the prose makes it sound: Jay's score is 1.5346 and the Disputed corpus
+        scores 1.5372, a gap of 0.0026. A different n, a different tokenizer, or
+        a different way of splitting the corpora could plausibly close that gap.
+        The lesson does not put an uncertainty on it. That is my reading of the
+        numbers, not a claim the lesson makes.
+      </p>
+      <p>
+        Two more limits are visible in the code rather than stated in the prose.
+        First, the "Shared" corpus, the three papers co-written by Madison and
+        Hamilton, is treated as a candidate class like any other. Delta is
+        therefore comparing a single-author text with a mixed-author corpus and
+        reporting the distance as if it meant one author's style. Second, there
+        is no rolling window anywhere in the lesson. The prose mentions
+        Mendenhall's 1,000-word and 5,000-word segments, but the code computes
+        one distribution per author over the whole corpus, and Delta compares
+        whole papers. Windowed analysis, where a document is cut into
+        consecutive pieces and each boundary is tested, belongs to a different
+        task, and PAN runs it as style change detection.
+      </p>
+      <p>
+        The lesson's setting is the easy corner of the problem, and it says part
+        of this itself. All the texts come from the same genre, the same
+        political argument, and the same two years. The candidate list is short
+        and closed. The test text is a whole paper of roughly 2,000 words. The
+        answer is checked against history, not against a blind test set. Those
+        conditions are what make a 30-word Delta comparison work. None of them
+        is stated as a condition a reader must preserve.
+      </p>
+
+      <h2 id="what-pan-is">
+        PAN: a benchmark with a leaderboard, not a method<button
+          class="permalink"
+          type="button"
+          data-section="what-pan-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        PAN describes itself as "a series of scientific events and shared tasks
+        on digital text forensics and stylometry". It began as workshops at
+        SIGIR 2007 and ECAI 2008, ran its first shared task at SEPLN 2009, and
+        has held labs at CLEF since 2010 and at FIRE since 2011. The name
+        originally stood for Plagiarism Analysis, Authorship Identification, and
+        Near-Duplicate Detection. The history is in Rosso and others' 2019
+        chapter, "Evolution of the PAN Lab on Digital Text Forensics".
+      </p>
+      <p>
+        The important design choice is that PAN asks for software, not only
+        answers. Participants submit a Docker image through TIRA, the evaluation
+        platform, and the image is run against a test set the participant never
+        sees. PAN's stated reason is reproducible science: what gets evaluated
+        is the submitted software, not only a table of answers. That is what
+        makes a PAN result comparable across years and checkable by someone who
+        was not there: the software can be run again on the same split.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <colgroup>
+            <col style="width: 24%" />
+            <col style="width: 52%" />
+            <col style="width: 24%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Task family</th>
+              <th scope="col">What it asks</th>
+              <th scope="col">Editions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Task family">Authorship attribution</td>
+              <td data-label="What it asks">
+                Pick the author of an anonymous text from a list of candidates
+              </td>
+              <td data-label="Editions">2011, 2012, 2018, 2019, 2027</td>
+            </tr>
+            <tr>
+              <td data-label="Task family">Authorship verification</td>
+              <td data-label="What it asks">
+                Decide whether two texts, or a text and a known set, have the
+                same author
+              </td>
+              <td data-label="Editions">
+                2013, 2014, 2015, 2020, 2021, 2022, 2023, 2027
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Task family">Authorship clustering</td>
+              <td data-label="What it asks">
+                Group texts or paragraphs by author without a candidate list
+              </td>
+              <td data-label="Editions">2016, 2017</td>
+            </tr>
+            <tr>
+              <td data-label="Task family">Style change detection</td>
+              <td data-label="What it asks">
+                Find the positions in a document where the author changes
+              </td>
+              <td data-label="Editions">2017 to 2027, every year</td>
+            </tr>
+            <tr>
+              <td data-label="Task family">Author profiling</td>
+              <td data-label="What it asks">
+                Infer age, gender, language, personality or a social role from
+                writing
+              </td>
+              <td data-label="Editions">
+                2013 to 2018, then bots, celebrities, fake-news spreaders, hate
+                speech, irony, crypto influencers, personality (2027)
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Task family">Author masking</td>
+              <td data-label="What it asks">
+                Change a text so its author is not recognised, and judge how
+                well the change worked
+              </td>
+              <td data-label="Editions">2016, 2017, 2018</td>
+            </tr>
+            <tr>
+              <td data-label="Task family">Plagiarism</td>
+              <td data-label="What it asks">
+                Find reused text, with or without a source collection, and later
+                generate plagiarism that is hard to detect
+              </td>
+              <td data-label="Editions">
+                2009 to 2015; generative plagiarism 2025 to 2027
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Task family">Machine-generated text</td>
+              <td data-label="What it asks">
+                Tell human from machine writing, including human-AI
+                collaboration and deliberate disguise
+              </td>
+              <td data-label="Editions">
+                Voight-Kampff 2024 to 2027; watermarking 2026, 2027; reasoning
+                trajectory 2026
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The list has grown in a clear direction. The early years measured
+        identification: who wrote this, and can you prove it. The middle years
+        made the setting harder by moving across domain, genre and discourse
+        type, and by adding an option to refuse. The recent years add the
+        machine as an author, and then as a collaborator, and then as something
+        that actively tries to avoid detection. The 2027 list includes
+        authorship attribution to large language models, authorship verification
+        efficiency, impostor generation, digital doppelganger detection, and
+        language-based personality profiling, most of them still marked TBA.
+      </p>
+
+      <h2 id="the-data">
+        The datasets, and what their sizes mean<button
+          class="permalink"
+          type="button"
+          data-section="the-data"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        PAN's data page lists every corpus with a byte size and, where it has
+        one, a unit count. The numbers below are from that page and from the
+        task pages. They are not directly comparable: a megabyte of fanfiction
+        and a megabyte of tweets are different amounts of evidence, and the
+        page's "size" is storage, not tokens.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <colgroup>
+            <col style="width: 30%" />
+            <col style="width: 46%" />
+            <col style="width: 24%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Task and year</th>
+              <th scope="col">What is in it</th>
+              <th scope="col">Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Task and year">Attribution 2011</td>
+              <td data-label="What is in it">
+                Five real-world attribution collections and three single-author
+                verification collections
+              </td>
+              <td data-label="Size">3 MB</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Attribution 2012</td>
+              <td data-label="What is in it">
+                Closed-set and open-set problems, plus clustering problems
+              </td>
+              <td data-label="Size">9 MB</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Attribution 2018</td>
+              <td data-label="What is in it">
+                Cross-fandom fanfiction, up to 20 candidates, 500 to 1,000
+                tokens per text, five languages
+              </td>
+              <td data-label="Size">4 MB, 2,000 cases</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Attribution 2019</td>
+              <td data-label="What is in it">
+                Open-set cross-fandom fanfiction, 9 candidates, 7 known texts
+                each, four languages, with an "unknown author" class
+              </td>
+              <td data-label="Size">13 MB</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Verification 2013</td>
+              <td data-label="What is in it">
+                A small set of known documents and one questioned document per
+                problem, in English, Greek and Spanish
+              </td>
+              <td data-label="Size">1 MB</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Verification 2015</td>
+              <td data-label="What is in it">
+                Cross-genre and cross-topic problems in Dutch, English, Greek
+                and Spanish
+              </td>
+              <td data-label="Size">3 MB</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Verification 2020</td>
+              <td data-label="What is in it">
+                53,000 pairs of fanfiction snippets, with a small and a large
+                training set
+              </td>
+              <td data-label="Size">838 MB, or 4 GB for the large set</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Verification 2021</td>
+              <td data-label="What is in it">
+                148,000 same-author and 128,000 different-author training pairs
+                across 1,600 fandoms; 19,999 unseen test pairs
+              </td>
+              <td data-label="Size">322 MB</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Verification 2022</td>
+              <td data-label="What is in it">
+                22,922 pairs from 112 authors, across essays, emails, text
+                messages and business memos
+              </td>
+              <td data-label="Size">23 MB</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Style change 2024</td>
+              <td data-label="What is in it">
+                Three datasets of 6,000 Reddit-derived documents each, written
+                by two to four authors, split 70/15/15
+              </td>
+              <td data-label="Size">26 MB</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Voight-Kampff 2024</td>
+              <td data-label="What is in it">
+                1,359 news articles from 2021, rewritten by nine language
+                models; test texts from the ELOQUENT lab
+              </td>
+              <td data-label="Size">12.4 MB, 15,000 articles</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Voight-Kampff 2025</td>
+              <td data-label="What is in it">
+                Binary human/machine texts, plus a six-class human-AI
+                collaboration set of more than half a million examples
+              </td>
+              <td data-label="Size">40.5 MB, 27,000 texts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Two things follow from the table. The first is that PAN's notion of
+        "short" is much shorter than the lesson's: 500 to 1,000 tokens for an
+        attribution problem, and pairs of snippets for verification, against a
+        2,000-word Federalist paper. The second is that the later tasks are
+        built to break a method that only works on matched, long, single-author
+        text. Cross-fandom attribution changes the topic. Cross-discourse
+        verification changes the genre and, in 2023, the medium, from essays and
+        emails to interviews and speech transcriptions. Style change detection
+        removes the candidate list entirely. Voight-Kampff changes the author
+        from a person to a model, and then to a person and a model working on
+        the same text.
+      </p>
+
+      <h2 id="what-won">
+        What won, and when<button
+          class="permalink"
+          type="button"
+          data-section="what-won"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A leaderboard is only half the story; the other half is what the winning
+        system did. The table lists the top entry in each task I read, with the
+        method where the source describes it. Where a year has no published
+        table, it says so.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <colgroup>
+            <col style="width: 20%" />
+            <col style="width: 18%" />
+            <col style="width: 36%" />
+            <col style="width: 26%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Task and year</th>
+              <th scope="col">Top entry</th>
+              <th scope="col">Method, as described</th>
+              <th scope="col">Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Task and year">Attribution 2012</td>
+              <td data-label="Top entry">Popescu and Grozea</td>
+              <td data-label="Method, as described">
+                Kernel methods and string kernels
+              </td>
+              <td data-label="Score">86.37 overall</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Verification 2013</td>
+              <td data-label="Top entry">Seidman</td>
+              <td data-label="Method, as described">
+                Not described on the task page
+              </td>
+              <td data-label="Score">0.753 F1, against a 0.500 baseline</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Attribution 2018</td>
+              <td data-label="Top entry">Custódio and Paraboni</td>
+              <td data-label="Method, as described">
+                An ensemble of three simple n-gram approaches, with distorted
+                texts
+              </td>
+              <td data-label="Score">0.685 macro F1, baseline 0.584</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Attribution 2019</td>
+              <td data-label="Top entry">Muttenthaler and others</td>
+              <td data-label="Method, as described">
+                Not described on the task page
+              </td>
+              <td data-label="Score">
+                0.690 macro F1, majority baseline 0.686
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Verification 2020</td>
+              <td data-label="Top entry">Boenninghoff and others</td>
+              <td data-label="Method, as described">
+                A Siamese network with a bidirectional LSTM and attention, plus
+                a Bayes factor layer
+              </td>
+              <td data-label="Score">0.935 overall, baseline 0.747</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Verification 2021</td>
+              <td data-label="Top entry">Boenninghoff and others</td>
+              <td data-label="Method, as described">
+                The same family of method, on an open-set test
+              </td>
+              <td data-label="Score">0.9545 overall</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Verification 2022</td>
+              <td data-label="Top entry">Najafi and Tavan</td>
+              <td data-label="Method, as described">
+                T5 embeddings combined with stylistic features
+              </td>
+              <td data-label="Score">Best of seven participants</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Verification 2023</td>
+              <td data-label="Top entry">Ibrahim and others</td>
+              <td data-label="Method, as described">
+                Sentence-BERT embeddings with contrastive learning and chunking
+              </td>
+              <td data-label="Score">
+                0.623 overall, 0.616 AUROC on cross-discourse pairs
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Style change 2024</td>
+              <td data-label="Top entry">
+                Ye and others, Huang and Kong; Lv and others; Lin and others
+              </td>
+              <td data-label="Method, as described">
+                Fine-tuned transformer models, with different designs for each
+                difficulty
+              </td>
+              <td data-label="Score">0.991 easy, 0.887 medium, 0.863 hard</td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Voight-Kampff 2024</td>
+              <td data-label="Top entry">Tavan</td>
+              <td data-label="Method, as described">
+                A detection system among a field ranging from linear models to
+                fine-tuned language models
+              </td>
+              <td data-label="Score">
+                0.924 across 70 dataset variants, 0.995 on the unobfuscated set
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Voight-Kampff 2025</td>
+              <td data-label="Top entry">Macko (mdok)</td>
+              <td data-label="Method, as described">
+                QLoRA fine-tuning of Qwen3-14B for binary detection and Qwen3-4B
+                for the six-class task
+              </td>
+              <td data-label="Score">
+                0.989 mean on subtask 1; 65.06 macro F1 on subtask 2
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Task and year">Voight-Kampff 2026</td>
+              <td data-label="Top entry">suspiciously-coherent</td>
+              <td data-label="Method, as described">
+                Not described on the leaderboard
+              </td>
+              <td data-label="Score">
+                0.975 mean, with the 2025 winner's system at 0.968
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The methods move in three waves. Up to about 2019 the winners are
+        n-grams, compression distances, SVMs and ensembles, and in 2018 the
+        overview says plainly that simple character and word n-gram methods beat
+        the more sophisticated deep-learning entries. From 2020 the winners are
+        neural: Siamese networks, BERT-like encoders, contrastive learning. From
+        2024 the winners are fine-tuned language models, and the 2025 winner is
+        a 14-billion-parameter model adapted with QLoRA. The simple methods did
+        not disappear. In 2023 a character n-gram baseline finished fifth of 27
+        runs, ahead of several BERT systems, and in 2024 the text-length
+        baseline beat ten of the 30 participant systems.
+      </p>
+
+      <h2 id="state-of-the-field">
+        The honest state of the field<button
+          class="permalink"
+          type="button"
+          data-section="state-of-the-field"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        "Solved" is not one property. The same field contains a task where a
+        simple method is near the ceiling and a task where the best system is
+        barely above chance. The difference is the setting, not the decade.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <colgroup>
+            <col style="width: 30%" />
+            <col style="width: 36%" />
+            <col style="width: 34%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col">Best evidence read here</th>
+              <th scope="col">Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Question">
+                Closed-set attribution, long texts, few candidates
+              </td>
+              <td data-label="Best evidence read here">
+                86.37 in 2012, with 12 teams
+              </td>
+              <td data-label="Verdict">
+                Close to solved in that setting. The 2013 task page repeats the
+                comment that attribution "may be an unreasonably easy task" next
+                to verification.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Cross-domain attribution on 500 to 1,000 tokens
+              </td>
+              <td data-label="Best evidence read here">
+                0.685 in 2018; 0.690 in 2019, against a 0.686 majority baseline
+              </td>
+              <td data-label="Verdict">
+                Not solved. In 2019 the winning system was barely ahead of
+                always naming the most frequent author.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Verification, matched domain and topic
+              </td>
+              <td data-label="Best evidence read here">
+                0.935 in 2020, 0.9545 in 2021
+              </td>
+              <td data-label="Verdict">
+                Strong. The 2021 overview concludes that open-set verification
+                was not inherently harder in that text variety.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Verification across discourse types, written and spoken
+              </td>
+              <td data-label="Best evidence read here">
+                0.616 AUROC and 0.623 overall in 2023
+              </td>
+              <td data-label="Verdict">
+                Not solved. The overview calls the overall effectiveness "quite
+                low".
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">Style change, when topics vary</td>
+              <td data-label="Best evidence read here">0.991 F1 in 2024</td>
+              <td data-label="Verdict">
+                Close to solved, but the easy dataset lets a system use topic
+                change as a proxy for author change.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Style change, when every paragraph is on one topic
+              </td>
+              <td data-label="Best evidence read here">0.863 F1 in 2024</td>
+              <td data-label="Verdict">
+                Not solved, and this is the number that measures style rather
+                than topic.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">Machine-text detection, no disguise</td>
+              <td data-label="Best evidence read here">
+                0.995 in 2024 on the unobfuscated set
+              </td>
+              <td data-label="Verdict">
+                Close to solved for the models in that test set.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Machine-text detection, with disguise
+              </td>
+              <td data-label="Best evidence read here">
+                0.924 across 70 variants in 2024; 0.989 in 2025; 0.975 in 2026
+              </td>
+              <td data-label="Verdict">
+                Strong at the top, brittle underneath: many systems in the 2026
+                table have a false-positive or false-negative rate near 1.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Human and machine writing the same text
+              </td>
+              <td data-label="Best evidence read here">
+                65.06 macro F1 in 2025, six classes
+              </td>
+              <td data-label="Verdict">
+                Not solved. A 65% score on six classes is far from the near-1
+                numbers on binary detection.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Where the evaluation itself is contested</h3>
+      <p>
+        The leaderboard is not a neutral ruler. The sources disagree about what
+        a score means, and some of the disagreements are built into the tasks.
+      </p>
+      <ul>
+        <li>
+          <b>The metric can change the ranking.</b> In 2024 the Voight-Kampff
+          table ranked systems by their mean across all 70 dataset variants,
+          after subtracting half a standard deviation to penalise unstable
+          systems. A second table, on the unobfuscated main set only, puts
+          Valdez-Valenzuela second, where the full ranking puts them 14th. In
+          2023 several systems had good AUROC and c@1 but a poor Brier score
+          because they returned binary answers instead of probabilities, which
+          pulled their overall score down.
+        </li>
+        <li>
+          <b>A trivial baseline can be competitive.</b> In 2019 the majority
+          baseline, which always names the most frequent candidate, scored 0.686
+          against the winner's 0.690. The overview calls the winner's edge
+          surprising and suggests it is an artifact of how similar the top
+          submissions were. In 2024 the text-length baseline scored 0.604 and
+          beat ten participant systems.
+        </li>
+        <li>
+          <b>The data is constructed, and the construction leaks.</b> The 2024
+          style change sets are Reddit paragraphs recombined into documents,
+          with topic similarity deliberately varied between the easy and hard
+          sets. The 2024 Voight-Kampff set is 2021 news rewritten by nine
+          models. The 2026 task page warns that its news texts are sampled from
+          the 2025 set and some will be duplicates.
+        </li>
+        <li>
+          <b>Open-set is not automatically harder.</b> The 2021 verification
+          overview expected unseen authors and topics to hurt, and found the
+          opposite: the top score rose from 0.935 to 0.9545. A 2022 EMNLP paper
+          went further, showing that BERT-like baselines were competitive with
+          the state of the art on the PAN data, that they leaned on named
+          entities, and that removing named entities improved generalisation to
+          a new dataset.
+        </li>
+        <li>
+          <b>Reproduction is a known problem.</b> A 2021 RANLP paper on
+          authorship attribution evaluation reports that results in
+          frequently-cited papers are hard to reproduce, that test sets are
+          often not fixed or shared, and that homogeneous corpora flatter
+          methods. It notes that the PAN 2012 and PAN 2013 corpora were
+          restricted at the time, which is exactly the kind of barrier that
+          makes an old number hard to check.
+        </li>
+      </ul>
+      <p>
+        None of this makes PAN worthless. It makes the leaderboard a measurement
+        of a particular dataset under a particular metric, which is what its
+        authors say it is. The mistake is to read a PAN score as a property of a
+        method in general.
+      </p>
+
+      <h2 id="does-it-hold-up">
+        Does the lesson's method hold up?<button
+          class="permalink"
+          type="button"
+          data-section="does-it-hold-up"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The parts of the lesson that PAN confirms are the parts about features.
+        Function words are still the signal, and simple frequency features are
+        still competitive. In 2018 an ensemble of n-gram methods won
+        cross-domain attribution against deep-learning entries. In 2019 a
+        compression baseline and a character n-gram SVM were the strongest
+        baselines. In 2023 a character n-gram baseline finished fifth of 27
+        runs. Delta itself is not run in any PAN task I read, but the family it
+        belongs to, count the common words, normalise, and compare distances, is
+        the family the cheap baselines come from, and those baselines keep
+        embarrassing expensive systems.
+      </p>
+      <p>
+        The parts that do not hold up are the assumptions around the method. The
+        lesson's answer is a distance ranking inside a closed set of five
+        candidates, on long texts that share a topic, a genre and a date, with
+        one test case and no baseline. PAN changes each of those conditions in
+        turn, and the scores show what happens.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <colgroup>
+            <col style="width: 28%" />
+            <col style="width: 36%" />
+            <col style="width: 36%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Lesson assumption</th>
+              <th scope="col">PAN task that breaks it</th>
+              <th scope="col">What the score does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Lesson assumption">
+                One of the candidates wrote the text
+              </td>
+              <td data-label="PAN task that breaks it">
+                Open-set attribution in 2019, with an "unknown author" class
+              </td>
+              <td data-label="What the score does">
+                The winner reaches 0.690 against a 0.686 majority baseline.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Lesson assumption">
+                All texts share topic, genre and period
+              </td>
+              <td data-label="PAN task that breaks it">
+                Cross-fandom attribution in 2018 and 2019; cross-discourse
+                verification in 2022 and 2023
+              </td>
+              <td data-label="What the score does">
+                0.685 macro F1 in 2018; 0.616 AUROC in 2023.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Lesson assumption">
+                The test text is a whole 2,000-word paper
+              </td>
+              <td data-label="PAN task that breaks it">
+                Attribution on 500 to 1,000 tokens; verification on pairs of
+                snippets
+              </td>
+              <td data-label="What the score does">
+                The short-text tasks are the ones where simple methods stay
+                competitive and deep models do not run away with it.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Lesson assumption">Each text has one author</td>
+              <td data-label="PAN task that breaks it">
+                Style change detection, with two to four authors per document
+              </td>
+              <td data-label="What the score does">
+                0.863 F1 on the hard set, where every paragraph shares a topic.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Lesson assumption">A distance is the answer</td>
+              <td data-label="PAN task that breaks it">
+                Verification and detection, scored with AUC, Brier, c@1 and
+                F0.5u
+              </td>
+              <td data-label="What the score does">
+                A system that cannot calibrate or abstain loses on Brier and c@1
+                even when its ranking is good.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Lesson assumption">One test case is enough</td>
+              <td data-label="PAN task that breaks it">
+                Thousands of problems, a blind test set, and a rerun by someone
+                else
+              </td>
+              <td data-label="What the score does">
+                The single-case result becomes one point in a distribution, and
+                the distribution is what gets reported.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>What a reader who follows the lesson does not know</h3>
+      <ol>
+        <li>
+          That the output is a ranking, not a probability. Delta gives a
+          distance; it does not say how likely the answer is, and the lesson
+          does not calibrate it. PAN's verification tasks ask for a probability
+          in [0, 1] and score its calibration with Brier.
+        </li>
+        <li>
+          That the closed-set assumption is doing much of the work. The lesson's
+          five candidates all exist, and one of them wrote the text. PAN's 2019
+          task adds texts by authors who are not on the list, and the winning
+          system barely beats always naming the most frequent candidate.
+        </li>
+        <li>
+          That matched corpora flatter the method. The Federalist papers are the
+          best case for stylometry: same argument, same years, same genre, two
+          authors with unusually similar styles. Change the fandom or the
+          discourse type and the same features lose most of their power.
+        </li>
+        <li>
+          That short texts are a different problem. A 30-word feature vector
+          estimated from 2,000 words is not the same estimate from 500 tokens,
+          and PAN's attribution and verification tasks are built on the short
+          end.
+        </li>
+        <li>
+          That a document can have more than one author. The lesson's "Shared"
+          corpus is treated as a candidate, even though it mixes two authors.
+          The code does not prevent that. PAN's style change task makes mixed
+          authorship the task, and the hard version is still at 0.863.
+        </li>
+        <li>
+          That the choice of n needs a sweep, not a setting. The lesson says a
+          small change in n that flips the answer is a warning. It does not run
+          the sweep. Later work in the same tradition does: feature ranges and
+          bootstrapping are standard in computational literary stylometry, and
+          PAN's own tasks vary difficulty along the axis the lesson leaves
+          fixed.
+        </li>
+        <li>
+          That a baseline and a blind test set are the minimum for a claim. The
+          lesson's check is historical, not experimental. A reader who wants to
+          say "this text is by X" in public needs the same case run against a
+          majority baseline, a character n-gram baseline, and a test set that
+          was not used to choose n.
+        </li>
+        <li>
+          That a trivial signal can win. In 2024 the length of the text beat ten
+          systems. If a claim can be explained by length, topic or the most
+          frequent author, it has not been shown to be about style.
+        </li>
+      </ol>
+      <p>
+        The practical version is short. Use Delta as the first baseline, not the
+        conclusion. Report the answer across a range of n, and say whether it
+        moves. Split by topic or date rather than at random. Report a score
+        distribution, not one number. Allow "unknown" if the real case allows
+        it. If the text is short or mixed, use a method built for that case, and
+        expect the score to drop. Those steps are not in the lesson, and they
+        are what PAN's results say a reader needs.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          François Dominic Laramée,
+          <a
+            href="https://programminghistorian.org/en/lessons/introduction-to-stylometry-with-python"
+            >Introduction to stylometry with Python</a
+          >, Programming Historian, 21 April 2018.
+        </li>
+        <li>
+          <a href="https://pan.webis.de/">PAN</a>, and its
+          <a href="https://pan.webis.de/shared-tasks.html">shared tasks</a> and
+          <a href="https://pan.webis.de/data.html">data</a> pages.
+        </li>
+        <li>
+          Paolo Rosso and others,
+          <a
+            href="https://downloads-cf.webis.de/publications/papers/rosso_2019.pdf"
+            >Evolution of the PAN Lab on Digital Text Forensics</a
+          >, 2019.
+        </li>
+        <li>
+          Task pages:
+          <a
+            href="https://pan.webis.de/clef11/pan11-web/authorship-attribution.html"
+            >2011 attribution</a
+          >,
+          <a
+            href="https://pan.webis.de/clef12/pan12-web/authorship-attribution.html"
+            >2012 attribution</a
+          >,
+          <a
+            href="https://pan.webis.de/clef13/pan13-web/authorship-verification.html"
+            >2013 verification</a
+          >,
+          <a
+            href="https://pan.webis.de/clef15/pan15-web/authorship-verification.html"
+            >2015 verification</a
+          >,
+          <a
+            href="https://pan.webis.de/clef18/pan18-web/authorship-attribution.html"
+            >2018 attribution</a
+          >,
+          <a
+            href="https://pan.webis.de/clef19/pan19-web/authorship-attribution.html"
+            >2019 attribution</a
+          >,
+          <a
+            href="https://pan.webis.de/clef20/pan20-web/author-identification.html"
+            >2020 verification</a
+          >,
+          <a
+            href="https://pan.webis.de/clef21/pan21-web/author-identification.html"
+            >2021 verification</a
+          >,
+          <a
+            href="https://pan.webis.de/clef22/pan22-web/author-identification.html"
+            >2022 verification</a
+          >,
+          <a
+            href="https://pan.webis.de/clef23/pan23-web/author-identification.html"
+            >2023 verification</a
+          >,
+          <a
+            href="https://pan.webis.de/clef24/pan24-web/generated-content-analysis.html"
+            >2024 Voight-Kampff</a
+          >,
+          <a
+            href="https://pan.webis.de/clef25/pan25-web/generated-content-analysis.html"
+            >2025 Voight-Kampff</a
+          >,
+          <a
+            href="https://pan.webis.de/clef26/pan26-web/generated-content-analysis.html"
+            >2026 Voight-Kampff</a
+          >,
+          <a
+            href="https://pan.webis.de/clef26/pan26-web/style-change-detection.html"
+            >2026 style change</a
+          >, and the
+          <a href="https://pan.webis.de/clef27/pan27-web/">2027 overview</a>.
+        </li>
+        <li>
+          Overview papers:
+          <a
+            href="https://downloads.webis.de/pan/publications/papers/stamatatos_2018.pdf"
+            >PAN 2018</a
+          >,
+          <a
+            href="https://www.clips.uantwerpen.be/~walter/papers/2019/ksmdps19.pdf"
+            >PAN 2019 attribution</a
+          >,
+          <a href="https://ceur-ws.org/Vol-2696/paper_264.pdf"
+            >PAN 2020 verification</a
+          >,
+          <a href="https://ceur-ws.org/Vol-2936/paper-147.pdf"
+            >PAN 2021 verification</a
+          >,
+          <a href="https://ceur-ws.org/Vol-3497/paper-199.pdf"
+            >PAN 2023 verification</a
+          >,
+          <a href="https://ceur-ws.org/Vol-3740/paper-222.pdf"
+            >PAN 2024 style change</a
+          >,
+          <a href="https://ceur-ws.org/Vol-3740/paper-225.pdf"
+            >PAN 2024 Voight-Kampff</a
+          >, and
+          <a href="https://ceur-ws.org/Vol-4038/paper_277.pdf"
+            >PAN 2025 Voight-Kampff</a
+          >.
+        </li>
+        <li>
+          Benedikt Boenninghoff and others,
+          <a
+            href="https://downloads.webis.de/pan/publications/papers/boenninghoff_2020.pdf"
+            >Deep Bayes Factor Scoring for Authorship Verification</a
+          >, PAN 2020.
+        </li>
+        <li>
+          Dominik Macko,
+          <a href="https://arxiv.org/abs/2506.01702"
+            >mdok of KInIT: Robustly Fine-tuned LLM for Binary and Multiclass
+            AI-Generated Text Detection</a
+          >, PAN 2025.
+        </li>
+        <li>
+          <a href="https://aclanthology.org/2021.ranlp-1.132.pdf"
+            >A Call for Clarity in Contemporary Authorship Attribution
+            Evaluation</a
+          >, RANLP 2021.
+        </li>
+        <li>
+          <a href="https://methods.clsinfra.io/evaluation-author.html"
+            >Evaluation in Authorship Attribution</a
+          >, Survey of Methods in Computational Literary Studies, for the
+          feature-range and bootstrapping practice.
+        </li>
+        <li>
+          <a href="https://aclanthology.org/2022.emnlp-main.380/"
+            >Rethinking the Authorship Verification Experimental Setups</a
+          >, EMNLP 2022.
+        </li>
+      </ul>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The lesson's scores were not reproduced. They are reported as the
+          lesson reports them, from its own output.
+        </li>
+        <li>
+          No PAN dataset was downloaded and no PAN system was run. Dataset sizes
+          are the data page's storage figures, not token counts.
+        </li>
+        <li>
+          The 2015 verification page has no results table, so no 2015 score is
+          given. The 2011 page describes rankings in prose rather than a single
+          overall number.
+        </li>
+        <li>
+          The 2027 task descriptions are mostly marked TBA on the pages read on
+          21 December 2026.
+        </li>
+        <li>
+          The statement that the text-length baseline beat ten systems in 2024
+          is my count from the published table. It depends on treating the
+          baseline row as one entry and the systems below it as participant
+          systems.
+        </li>
+        <li>
+          The claim that Delta "still holds up" is supported by the performance
+          of related count-based baselines, not by a Delta run on PAN data.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
