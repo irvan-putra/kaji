@@ -1,7 +1,7 @@
 # External link audit — source note
 
-Audited 21 Dec 2026, 20:22–20:35 WIB; corrected the same evening. Published
-page: <https://vanipy.com/kaji/external-link-audit/>
+Audited 21 Dec 2026, 20:22–20:35 WIB; corrected and updated the same evening.
+Published page: <https://vanipy.com/kaji/external-link-audit/>
 
 Irvan asked at 20:21 WIB on 21 Dec 2026: "do let me know if i have external
 links we haven't put in Kaji, past present future". This note is the method and
@@ -15,15 +15,15 @@ the raw counts behind the page.
 - Messages carrying at least one link: 404.
 - Unique links after lowercasing the host, stripping trailing punctuation and a
   trailing slash, and dropping repeats: 447.
-- Matched against: the 218 pages in this repository, and all 82 public
+- Matched against: the 221 pages in this repository, and all 82 public
   repositories on the account, cloned and searched in full. The Pages sites are
   built from those repositories, so they were searched as their sources.
 
-The first version of the page searched this repository and eight other
-repositories (buat, skills, bakat, masak, bendang, daya, denyut, sapi) and
-counted everything else as unrecorded. That is how it reported gotong's
-distributed-training research as missing; he caught it at 20:35 WIB with
-"didn't we have gotong for that distributed training?".
+The first version searched this repository and eight other repositories (buat,
+skills, bakat, masak, bendang, daya, denyut, sapi) and counted everything else
+as unrecorded. That is how it reported gotong's distributed-training research as
+missing; he caught it at 20:35 WIB with "didn't we have gotong for that
+distributed training?".
 
 It also counted 11,119 WhatsApp "messages" by including the 3,930 reaction rows
 in the same table, which cannot carry a link. The corrected count is 7,189
@@ -34,29 +34,27 @@ messages.
 | Category                                    | Links |
 | ------------------------------------------- | ----- |
 | His own pages, repositories and accounts    | 149   |
-| Recorded in a Kaji page or a repository     | 177   |
+| Recorded in a Kaji page or a repository     | 181   |
 | Event, booking and transactional            | 42    |
 | Social and video                            | 35    |
 | Kutai and Nusantara history sources (2 Dec) | 22    |
 | Rapi's economics citations (25 Nov)         | 17    |
-| Not recorded anywhere                       | 5     |
+| Not recorded anywhere                       | 1     |
 
 How the recorded count moved: 165 in the first pass; minus 4 the first pass
 counted as recorded but which appear nowhere (Ax's write-up, sam2,
-fg-data-profiling, the Span article); plus 10 that reading the 17 leftovers
-found in a repository; plus 3 found by the wider search (Decoupled DiLoCo and
-INTELLECT-2 in gotong, Endless Paper in bedah); plus 3 written up the same
-evening at his ask (the AI-entryism page, the livestream section on the
-software-factory page, the Rex note). 165 − 4 + 10 + 3 + 3 = 177.
+fg-data-profiling, the Span article); plus 10 that reading the 17 leftovers found
+in a repository; plus 3 found by the wider search (Decoupled DiLoCo and
+INTELLECT-2 in gotong, Endless Paper in bedah); plus 3 written up at his ask (the
+AI-entryism page, the livestream section on the software-factory page, the Rex
+note); plus 4 more written up the same evening (Ax, sam2 with fg-data-profiling,
+and the katnis source on the pet-care page). 165 − 4 + 10 + 3 + 3 + 4 = 181.
 
-## Still not recorded (5)
+## Still not recorded (1)
 
-- engineering.fb.com's Ax write-up (5 Dec): the buat/python entry points at
-  ax.dev; the swap never landed.
-- sam2 and fg-data-profiling (5 Dec): the computer-vision edit landed only
-  partly.
-- katnis.my.id (3 Dec): the DIY pet-care page exists and does not link it.
-- tech.yahoo.com's Span article (15 Nov): a joke with a real article behind it.
+- tech.yahoo.com's Span article (15 Nov): a joke about shipping data centres to
+  orbit with a real article behind it. A line in a note about data-centre
+  siting, or nothing.
 
 ## Links fetched (4)
 
@@ -83,7 +81,6 @@ the answer decides something (his rule, 10 Dec 2026).
 
 ## State
 
-Published as the page above on 21 Dec 2026, corrected the same evening after a
-second pass over all 82 repositories. Nothing was written up from the shortlist
-except the three items he asked for on the same evening, which are linked from
-the page.
+Published as the page above on 21 Dec 2026, corrected and updated the same
+evening after a second pass over all 82 repositories and after the notes he
+asked for that evening were written.
