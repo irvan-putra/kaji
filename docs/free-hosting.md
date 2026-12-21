@@ -52,6 +52,21 @@ Cards: Turso's pricing page says "no credit card required" for the free plan; Fi
 
 Qdrant explicitly states no credit card is needed for a free cluster.
 
+### Which one fits an app like this
+
+Judged 12 Nov 2026 for a local-first Android app whose mini-app cannot reach the network itself:
+
+- **Turso** is the strongest fit. SQLite everywhere matches the local-first core, and embedded replicas sync devices against the same database.
+- **Cloudflare D1** works as a small relay, paired with Workers for a sync API, but that API is vendor-specific.
+- **Neon** wakes fast enough for occasional widget sync.
+- **Firebase Firestore** is the Android-native pick: an offline cache and free FCM push, though server functions need the paid plan.
+- **Supabase** is rich but pauses after a week without activity, so an always-on relay cannot sit on it.
+- **MongoDB Atlas M0** is durable but tiny; 512 MB suits a small encrypted ops log.
+- **Upstash Redis** is a sidecar for rate limiting or queues, never the primary store.
+- **Qdrant Cloud** only if semantic search over items is wanted, not a general store.
+
+None of these can be called from inside a mini-app. The [webxdc spec](https://webxdc.org/docs/spec/messenger.html) requires messengers to deny mini-apps all internet access, so every option here is for the native app or a separate relay process, never for code inside the `.xdc`.
+
 ## GitHub as storage
 
 Read 16 Nov 2026 from GitHub's own pages.
