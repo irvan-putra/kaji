@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A language for the AI era: what should be easy to write</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research note &middot; 21 Dec 2026</nav>
+      <p class="tag">
+        RESEARCH NOTE &middot; SEVEN SOURCES READ 21 DEC 2026 &middot; NO
+        BENCHMARK RUN &middot; AI-WRITTEN
+      </p>
+      <h1>A language for the AI era: what should be easy to write</h1>
+      <p>
+        Irvan sent
+        <a
+          href="https://stackoverflow.com/questions/2392766/are-multi-line-strings-allowed-in-json"
+          >a Stack Overflow question</a
+        >
+        on 8 Dec 2026. On 21 Dec 2026 he asked for a page on what he was
+        actually after, in his words: his research on what kind of programming
+        language should be natural in the AI era, including one that should be
+        easy to multi-line. So this is not a page about that question. The
+        question settles one small point and appears once, as evidence. The rest
+        is reasoning, marked as reasoning, about which properties a language
+        should have when most of the code written in it is written by a model
+        and read by a person who has to answer for it.
+      </p>
+
+      <h2 id="the-evidence">
+        The one piece of evidence: JSON cannot hold a paragraph<button
+          class="permalink"
+          type="button"
+          data-section="the-evidence"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The question is
+        <a
+          href="https://stackoverflow.com/questions/2392766/are-multi-line-strings-allowed-in-json"
+          >"Are multi-line strings allowed in JSON?"</a
+        >, asked 6 Mar 2010, and by the page's own counters it has been read
+        1.58 million times with a score of 1,299. The answer is no, and the top
+        answers are unusually clear about why the question keeps being asked.
+        The highest-voted one (829) says the small grammar has no facility for
+        representing a string on several lines, that JSON is a data
+        representation rather than a programming language and so cannot be told
+        to concatenate, and that the workarounds all assume you are free to
+        change the data format. It ends by calling this one of the numerous ways
+        that JSON is not designed for human readability. The next answer down
+        (664) gives the practical version: replace the line breaks with
+        <code>\n</code>.
+      </p>
+      <p>
+        That is the whole evidentiary content, and it is worth exactly one
+        claim: the most widely used data format of the AI era cannot carry a
+        paragraph of text as text. Everything a person would want to read in it,
+        a prompt, a page of HTML, a message, a paragraph of documentation,
+        arrives as one long line with escape sequences in it, or as an array of
+        fragments that something else has to join. A model writing JSON does
+        this without complaint. A person reviewing the result reads it worse
+        than the model wrote it.
+      </p>
+
+      <h2 id="what-is-solved">
+        Six literals that each solved a piece of it<button
+          class="permalink"
+          type="button"
+          data-section="what-is-solved"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This part is not speculation. Multi-line text as a first-class literal
+        has been solved repeatedly, and the solutions differ in two decisions:
+        how the literal ends, and what indentation means. Read from the language
+        documentation on 21 Dec 2026.
+      </p>
+      <ul>
+        <li>
+          <b>Python: three quotes, and indentation is content.</b> Strings may
+          be enclosed in matching groups of three quotes, and unescaped quotes
+          are allowed inside them except three in a row of the same kind, which
+          end the literal. Nothing is stripped: the spaces you typed are the
+          spaces you get, which is why every Python project with a SQL query or
+          an HTML fragment in it also has a helper that dedents it.
+        </li>
+        <li>
+          <b>Go: backquotes, no escapes at all.</b> A raw string literal is
+          everything between back quotes, and any character may appear except a
+          back quote. Simple, and the cost is that a document containing a back
+          quote cannot be written in it.
+        </li>
+        <li>
+          <b>Rust: hashes on the delimiter.</b> <code>r#"..."#</code> lets the
+          content contain quotes, because the terminator is a quote followed by
+          the same number of hashes. The delimiter grows to fit the content
+          instead of the content being escaped to fit the delimiter.
+        </li>
+        <li>
+          <b>C#: the closing delimiter decides the margin.</b> A raw string
+          literal starts and ends with at least three quotes, and the rules for
+          a multiline one are explicit: the opening quotes must be the last
+          non-whitespace characters on their line, the closing quotes the first
+          on theirs, and any whitespace to the left of the closing quotes is
+          removed from every line. Indentation is decided once, in the place a
+          reader can see, instead of being guessed.
+        </li>
+        <li>
+          <b>Java: the compiler strips the incidental whitespace.</b> Text
+          blocks were proposed by JEP 355, previewed twice, and finalised by
+          <a href="https://openjdk.org/jeps/378">JEP 378</a>, which describes
+          them as multi-line string literals that avoid most escape sequences
+          and format predictably. The compiler removes incidental white space at
+          the start and end of each line, keeping the essential part, and
+          <code>String::indent</code> re-indents afterwards.
+        </li>
+        <li>
+          <b>YAML: two styles, both indentation-aware.</b> A block scalar can be
+          literal (<code>|</code>), where all line breaks are significant, or
+          folded (<code>&gt;</code>), where a line break becomes a space unless
+          it ends an empty or more-indented line. The same idea as the others
+          and the opposite of JSON: the format where text is most often written
+          by a person is the one that lets a paragraph look like a paragraph.
+        </li>
+      </ul>
+      <p>
+        None of these is an AI feature. They are old answers to a plain problem,
+        and the useful thing about them is that the hard part was never the
+        quoting. It is the indentation, and every one of the six either strips
+        it by an explicit rule or accepts that it is content and lives with the
+        consequences.
+      </p>
+
+      <h2 id="reasoning">
+        Reasoning: what an AI era should ask of a language<button
+          class="permalink"
+          type="button"
+          data-section="reasoning"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p class="note">
+        From here on this is reasoning, not findings. No model was run for this
+        page, no language was benchmarked, and none of the claims below is
+        measured. They are the properties Irvan's question points at, each with
+        the existing language that shows it can be had.
+      </p>
+      <ul>
+        <li>
+          <b>Text with line breaks should be a literal, not an escape.</b> Most
+          of what a model writes is text: prompts, pages, messages, documents,
+          code held inside strings. A language that forces that text through
+          <code>\n</code> makes the common case the unreadable one, and makes
+          every review a decoding exercise. JSON is the proof by counterexample,
+          and every language in the list above already does better.
+        </li>
+        <li>
+          <b>Whitespace that matters should be decided once, visibly.</b>
+          Python's triple quotes keep indentation as content and push the
+          problem into helper functions; C# and Java take the margin from the
+          delimiter. When the rule lives in the delimiter, a diff shows the rule
+          changing. When it lives in a helper call somewhere else, the diff
+          shows only that the text moved.
+        </li>
+        <li>
+          <b>Nothing invisible should change meaning.</b> Significant trailing
+          whitespace, tabs that are not spaces, indentation as the only
+          indication of scope: each of these is a way for a change that looks
+          like nothing to be a change of behaviour. That matters more when the
+          author is a model, because the reviewer's only view of the work is the
+          diff, and the model's own edits are usually exact-string replacements
+          where a single wrong space fails the edit silently. A language built
+          for this era should make the invisible visible, with named ends of
+          blocks or braces, and should have as few significant invisible
+          characters as it can manage.
+        </li>
+        <li>
+          <b>Redundancy should be spent where a mistake is silent.</b> Adjacent
+          string literals that concatenate implicitly, or a comma that a line
+          break may or may not supply, save a few characters and cost a review
+          the certainty that the code says what it appears to say. The budget is
+          better spent on a terminator that cannot be confused with content, the
+          way Rust's hashes and C#'s triple quotes do it.
+        </li>
+        <li>
+          <b>The language should be readable by the person who signs off.</b> A
+          model can hold a grammar no person would want to read. That is not a
+          reason to build one. The person still answers for what ships, so the
+          language should be reviewable at the speed of reading, which is the
+          property the six literals above share and the one JSON gives up on
+          purpose.
+        </li>
+      </ul>
+
+      <h2 id="the-test">
+        What would settle it<button
+          class="permalink"
+          type="button"
+          data-section="the-test"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The honest state of this note is that it is a list of properties and a
+        reading of six specifications. The measurement that would turn it into
+        findings is small and nobody has run it here: take three jobs a person
+        actually asks for, a page of HTML, a paragraph of prose with quotes in
+        it, and a configuration file with a long value in it, write each one in
+        two or three candidate syntaxes with a model, then edit each one twice
+        and count three things. Tokens spent, edits that failed because
+        whitespace did not match, and corrections a person had to make when
+        reviewing. The third is the one that matters, and it is also the hardest
+        to score without fooling yourself.
+      </p>
+
+      <h2 id="what-this-is-not">
+        What this note is not<button
+          class="permalink"
+          type="button"
+          data-section="what-this-is-not"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>Not a proposal for a new language, and not a prototype.</li>
+        <li>
+          Not a ranking of existing languages for AI use. No model was run, and
+          the six literals were read, not compared under load.
+        </li>
+        <li>
+          Not a claim that JSON should change. JSON's lack of a multi-line
+          string is a decision that made it easy to parse everywhere, and the
+          cost is paid by the people who read it.
+        </li>
+        <li>
+          Not his words beyond the one line quoted in the introduction. The
+          reasoning is written from his question, not dictated by him.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Stack Overflow,
+          <a
+            href="https://stackoverflow.com/questions/2392766/are-multi-line-strings-allowed-in-json"
+            >"Are multi-line strings allowed in JSON?"</a
+          >, asked 6 Mar 2010, with the two top answers quoted above; read 21
+          Dec 2026.
+        </li>
+        <li>
+          Python,
+          <a href="https://docs.python.org/3/reference/lexical_analysis.html"
+            >lexical analysis</a
+          >, section 2.5.1 on triple-quoted strings.
+        </li>
+        <li>
+          Go,
+          <a href="https://go.dev/ref/spec">the language specification</a>,
+          string literals: raw string literals between back quotes.
+        </li>
+        <li>
+          Rust,
+          <a href="https://doc.rust-lang.org/reference/tokens.html">tokens</a>,
+          raw string literals and the hash-delimited form.
+        </li>
+        <li>
+          C#,
+          <a
+            href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/raw-string"
+            >raw string literals</a
+          >, including the five rules for a multiline literal.
+        </li>
+        <li>
+          Java,
+          <a href="https://openjdk.org/jeps/378">JEP 378: Text Blocks</a>,
+          including its history through JEP 355 and JEP 368.
+        </li>
+        <li>
+          YAML,
+          <a href="https://yaml.org/spec/1.2.2/">the 1.2.2 specification</a>,
+          block scalars: literal and folded styles.
+        </li>
+      </ul>
+      <p class="note">
+        The specifications above were read on 21 Dec 2026. No compiler, runtime
+        or model was run for this note, so nothing here is a measurement of how
+        any language behaves in practice.
+      </p>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
