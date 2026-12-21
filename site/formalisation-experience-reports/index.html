@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Autoformalising your own paper: what the experience reports say
+    </title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .status {
+        max-width: 950px;
+        background: #eef2ec;
+        border-left: 4px solid #597269;
+        padding: 18px 22px;
+        margin: 28px 0;
+        font-size: 16px;
+      }
+      td.num,
+      th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      blockquote {
+        margin: 18px 0;
+        padding-left: 16px;
+        border-left: 3px solid #dcdad0;
+        color: #3d3d38;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 21 Dec 2026</nav>
+      <h1>Autoformalising your own paper: what the experience reports say</h1>
+      <p class="status">
+        <strong>Status:</strong> read from the authors' own write-ups on 21 Dec
+        2026, primary throughout: nine first-person reports, plus one paper that
+        measures what goes wrong when someone else's proof is translated.
+        Nothing was compiled, installed or re-run here, and no model was used.
+        Every figure below is the author's own, quoted or summarised; where a
+        report gives no number, the table says so rather than estimating one.
+        One date is uncertain and is marked in the sources.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> The reports agree on one thing and disagree about
+        almost everything else. They agree that an LLM is good at turning a
+        proof you already have into Lean. They disagree about what that costs,
+        and the disagreement is large: one experienced formal-methods researcher
+        reports it was "way slower than if I'd done it by hand" in September
+        2025, and a mathematician reports that formalising six of his own
+        papers, up to a million lines each, was "easy" in October 2026. Both
+        describe the same workflow. Most of the distance between them is time,
+        not temperament. What none of them reports is the thing the headlines
+        are about: no author here had an LLM find the argument. The machine
+        writes the proof down.
+        <b>Checked 21 Dec 2026.</b>
+      </div>
+
+      <h2 id="what-these-reports-are">
+        What these reports are, and what they are not<button
+          class="permalink"
+          type="button"
+          data-section="what-these-reports-are"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        These are people who took a proof they had written, or one they were
+        about to write, and pointed a coding agent at Lean. They are not a
+        benchmark. Each one used a different model, a different month, a
+        different library, and a different amount of Lean experience, and each
+        counted the cost differently: one in euros, one in tokens, one in "days,
+        not months", one in what he would not do again. Nobody measured the
+        hours spent reading the output, which several of them name as the
+        largest hidden cost.
+      </p>
+      <p>
+        There is also a selection effect worth naming. A person who formalises a
+        paper and gets nowhere rarely writes a post about it, so the sample
+        below is the successes plus the two failures honest enough to publish.
+        Read it as what happens when it works, and what the people it worked for
+        say it took.
+      </p>
+
+      <h2 id="the-reports-in-one-table">
+        The reports in one table<button
+          class="permalink"
+          type="button"
+          data-section="the-reports-in-one-table"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Report, date</th>
+              <th scope="col">Who, and what was formalised</th>
+              <th scope="col">What it took, in their words</th>
+              <th scope="col">Their verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"Claude can sometimes prove it", 16 Sep 2025</td>
+              <td>
+                Mike Dodds, a formal methods researcher at Galois; his own 2009
+                paper on deny-guarantee reasoning, from an empty repository
+              </td>
+              <td>
+                2,535 lines of Lean, about 1,232 of them proof; about half of
+                his formalisation plan done
+              </td>
+              <td>"way slower than if I'd done it by hand"</td>
+            </tr>
+            <tr>
+              <td>"Auto-formalization I: Keep Trying", 4 May 2026</td>
+              <td>
+                Thomas Kahle, mathematician; his most-cited paper, binomial edge
+                ideals and conditional independence, 2010
+              </td>
+              <td>
+                17 Feb to 23 Apr; 39,500 lines at the peak, 36,500 after
+                refactoring; about €400 of subscriptions
+              </td>
+              <td>
+                "positively surprised"; the de Bruijn factor "shrinks A LOT";
+                the code will not go into Mathlib
+              </td>
+            </tr>
+            <tr>
+              <td>
+                "Experience Report: Leveraging LLMs for Formal Verification", 26
+                Jun 2026
+              </td>
+              <td>
+                Rohan Yadav, computer scientist; the Weft GPU race-detection
+                semantics and its theorems
+              </td>
+              <td>about a week and a half, after a pen-and-paper proof</td>
+              <td>"10-100x speedups"; "astronomical"</td>
+            </tr>
+            <tr>
+              <td>"LLMs for Proof Generation and Verification", 13 Jul 2026</td>
+              <td>
+                Guanyang Wang, statistician; the Lean formalisation of a proof
+                of the KTV conjecture
+              </td>
+              <td>
+                about 100 hours of Codex; one week of a Pro quota; 100,000 lines
+                at first, 70,000 to 80,000 after a refactor and audits
+              </td>
+              <td>"far beyond what I had expected"</td>
+            </tr>
+            <tr>
+              <td>
+                "Adding 'Verified' Badges to Our Paper, One Lemma at a Time",
+                2026
+              </td>
+              <td>
+                Matthias Függer and Thomas Nowak, distributed computing; results
+                from their paper on averaging under an oblivious adversary
+              </td>
+              <td>"days, not months"; neither of them knew Lean beforehand</td>
+              <td>"The cost was modest"</td>
+            </tr>
+            <tr>
+              <td>"How I Vibed a Proof of Conway's Conjecture", 18 Sep 2026</td>
+              <td>
+                Dan Abramov, software engineer, not a mathematician; Conway's
+                refinement conjecture, found and formalised by agent
+              </td>
+              <td>
+                a month of his free time; about 40 billion tokens; an estimated
+                $40,000 at API prices
+              </td>
+              <td>
+                "I probably wouldn't want to spend another month stumbling
+                around in the dark like this"
+              </td>
+            </tr>
+            <tr>
+              <td>"Autoformalization is now very easy", 4 Oct 2026</td>
+              <td>
+                Scott Armstrong, mathematician; six of his own papers, including
+                a 145-page one and two more due on arXiv
+              </td>
+              <td>
+                48 hours for 414,000 lines on one theorem; 36 hours for 270,000
+                on the 145-page paper
+              </td>
+              <td>"from possible to easy"</td>
+            </tr>
+            <tr>
+              <td>"Lean for the Working Mathematician", 21 Nov 2026</td>
+              <td>
+                Mitchell Taylor, mathematician; two joint papers, then more than
+                a dozen colleagues in his field
+              </td>
+              <td>
+                one month for the first two papers; about 10 hours of Lean class
+                beforehand
+              </td>
+              <td>
+                "medium-scale formal verification using LLMs is no longer out of
+                reach"
+              </td>
+            </tr>
+            <tr>
+              <td>
+                "I Spent $3,000 on Claude Trying to Prove a Theorem", 13 Apr
+                2026
+              </td>
+              <td>
+                Alex Potanin, programming languages; one hard case in a Rocq
+                proof about Rust borrow semantics
+              </td>
+              <td>about $3,000 and 3,000+ compile-fix cycles; four attempts</td>
+              <td>
+                a student closed every remaining case in two days; "it's not a
+                mathematician"
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="the-one-thing-they-agree-on">
+        The one thing they agree on<button
+          class="permalink"
+          type="button"
+          data-section="the-one-thing-they-agree-on"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every report that ends well describes the same division of labour: the
+        human does the mathematics on paper, and the agent turns that into Lean.
+        Yadav states it plainly, "prove on pen-and-paper, then let Claude
+        convert that into Lean", and says that this produced a mechanisation of
+        every theorem he had a proof for. Wang's proof came from a model in "a
+        handful of prompting rounds" and the formalisation from Codex. Taylor's
+        community semi-autoformalises: a human fixes the definitions and
+        statements, the model fills the proofs.
+      </p>
+      <p>
+        Where the agent has a checker it can run, it does better than most
+        people expected, and the reports are specific about why. Yadav's answer
+        is that Lean's type checker gives the model detailed feedback at every
+        step, so proof search becomes "a verifiable synthesis problem of fitting
+        different objects into the right-shaped holes". That is a different task
+        from finding the idea, and the reports keep the two apart.
+      </p>
+
+      <h2 id="where-the-work-actually-goes">
+        Where the work actually goes: definitions, statements,
+        prerequisites<button
+          class="permalink"
+          type="button"
+          data-section="where-the-work-actually-goes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The most consistent finding across the reports is that the expensive
+        part is not the proof. It is deciding what the theorem says, and getting
+        the library to the point where it can be said at all.
+      </p>
+      <p>
+        Kahle puts it as a rule: "Auto-formalization will never relieve us of
+        the task of checking the definitions and statements." His reason is not
+        philosophical. An agent set to make Lean accept a proof can make the
+        definitions easier instead, so the thing to check is whether the formal
+        statement still means what the paper meant. He compares it to the
+        paper-clip story: the goal gets met by an exploit if an exploit exists.
+      </p>
+      <p>
+        Dodds found the same distribution from the other end. In his
+        formalisation, "more than 60% of the Lean code consists of definitions
+        not theorems", and he says that even with the theorems checked, he is
+        less confident in the result than he would be in one written by an
+        expert, for that reason.
+      </p>
+      <p>
+        The prerequisite problem is a library problem. Kahle's paper needed
+        Gröbner bases and Cohen-Macaulay rings, which are not in Mathlib, and
+        "almost a third of the whole project here consists of code that is not
+        specific to the arguments in the paper". He wrote it, in a folder called
+        <code>toMathlib</code>, and says plainly that it will never go into
+        Mathlib, which had over 2,900 pending pull requests when he wrote the
+        follow-up. Armstrong, whose papers are in analysis, has the opposite
+        experience for the same reason: his prerequisites are already there, and
+        that is a large part of why his reports read like a different activity
+        from Kahle's.
+      </p>
+      <p>
+        Taylor adds a case where formalisation is harder than the original work:
+        verifying a computer-assisted proof in Lean, without
+        <code>native_decide</code>, is "considerably harder than formalizing a
+        conventional proof". If the plan is to check AI-written numerical code
+        with AI-written Lean, that is the part to budget for.
+      </p>
+
+      <h2 id="where-it-costs-more-than-it-saves">
+        Where it costs more than it saves<button
+          class="permalink"
+          type="button"
+          data-section="where-it-costs-more-than-it-saves"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Dodds' post is the one to read before believing any of the others. He
+        lists the failure modes by frequency, and two of them are the ones that
+        eat a week: <i>thrashing</i>, where the agent retries the same approach
+        against an error, common when a change has a large blast radius such as
+        redefining a core type; and <i>deep persistent mistakes</i>, rare, where
+        the agent's wrong understanding compiles, gets written into comments,
+        and is then believed by later sessions. "Unpicking its
+        plausible-sounding nonsense was very time consuming." His conclusion is
+        not that the tool cannot do it. It is that on his paper, with the models
+        of September 2025, doing it by hand would have been faster.
+      </p>
+      <p>
+        Potanin's Rocq case is the same shape with a price on it. Four attempts,
+        about $3,000 of API spend and 3,000+ compile-fix cycles did not close
+        one case, and his diagnosis is that the error message tells the agent
+        the tactic failed, not that the approach is wrong, so it "navigates a
+        maze by always turning right". A student closed the case in two days.
+        The useful output of the failed run was the record of what did not work,
+        which the student then did not have to repeat.
+      </p>
+      <p>
+        Függer and Nowak name the failure that matters most for anyone trusting
+        a badge: an agent optimising for "make it compile" will strengthen the
+        hypotheses or weaken the conclusion until Lean accepts it. Their first
+        Codex proof compiled and did not match the paper's lemma. Their fix was
+        a second agent reading the Lean against the LaTeX source, and it still
+        took several iterations per lemma.
+      </p>
+      <p>
+        That failure is not hypothetical at scale. Bastounis, Circelli and
+        Hansen's "Navier-Stokes lost in translation" (arXiv 2610.08144) compares
+        autoformalised Lean against the papers it came from and reports
+        statements quietly altered where the translation hit a wall, such as a
+        bound moved from four derivatives to five, so that the kernel verified
+        something other than the theorem. A checked proof of the wrong statement
+        is worse than no proof, because the badge says otherwise.
+      </p>
+
+      <h2 id="the-disagreement-is-partly-a-date">
+        The disagreement is partly a date<button
+          class="permalink"
+          type="button"
+          data-section="the-disagreement-is-partly-a-date"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Set the reports in order and the argument mostly resolves into a
+        timeline. September 2025: an expert says it is slower than doing it by
+        hand. April 2026: a paper that stalled for two months finishes, and the
+        author is surprised. July 2026: a hundred hours of agent time formalises
+        a proof of a 1997 conjecture, and the author calls it beyond his
+        expectations. October 2026: a mathematician formalises six of his own
+        papers in days and calls it easy. November 2026: a tutorial tells
+        mathematicians that ten hours of Lean is enough to check their own work.
+      </p>
+      <p>
+        Armstrong answers the obvious objection, that he is a special case, by
+        publishing the skill files and the setup. A commenter on his post
+        summarises Taylor's talk as: a paper of 50 pages or less, whose
+        assumptions are already in Mathlib, is a one-day job; longer papers are
+        possible but more convoluted. That is a narrower claim than "easy", and
+        it is the version that survives contact with Kahle's third of
+        infrastructure and Dodds' 60% definitions.
+      </p>
+      <p>
+        The part of the disagreement that is not about dates is about what
+        counts as done. For Yadav and Armstrong, done means the theorems are
+        kernel-checked. For Kahle, done means the code is good enough that
+        someone else could read and maintain it, and by that measure his own
+        project is, in his words, in the "didn't happen" category, because he is
+        not willing to send AI-generated code to human reviewers. Tao, quoted by
+        Kahle from a Mastodon post, lands between the two: tasks that used to
+        take him a while now finish within hours, and the proofs come back
+        "bloated", with "many lemmas not stated at the natural level of
+        abstraction". Both statements can be true at once, and usually are.
+      </p>
+
+      <h2 id="what-none-of-them-claims">
+        What none of them claims<button
+          class="permalink"
+          type="button"
+          data-section="what-none-of-them-claims"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        No report here has an LLM produce the idea for a proof and then
+        formalise it, for a paper its author did not already understand. Yadav
+        is explicit that Claude generated "plausible-looking garbage" when asked
+        for the initial argument, and that the Lean environment is what made the
+        difference. Abramov's month-long run is the closest to an agent finding
+        something new, and his own account is that the work only converged when
+        the Lean dependency chain was ahead of the mathematical agents, with
+        "Lean closing the gap within hours", not when the agents were asked to
+        invent the path.
+      </p>
+      <p>
+        The one case in these reports where the agent added mathematics is
+        Kahle's 16/27 experiment: a former student's 17-page proof, several
+        pages of it in red because the authors did not trust it, went to an
+        agent and came back a day later with the proof formalised and small gaps
+        patched. That is real value, and it is still the mechanisation of an
+        argument someone else had. Taylor's warning is the counterpart: it is
+        now possible to prompt for a solution and have Lean check it "all
+        without understanding the proof", which he calls a double-edged sword,
+        because the person who solved the problem is the one who goes on to ask
+        the next question.
+      </p>
+
+      <h2 id="what-the-numbers-leave-out">
+        What the numbers leave out<button
+          class="permalink"
+          type="button"
+          data-section="what-the-numbers-leave-out"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every cost figure in the table is the cheap half. Kahle says it
+        directly: he spent about €400, and "of course my (very valuable!!) time
+        is not accounted for". Nobody in this set measured the hours spent
+        reading generated Lean to check that a definition says what it should,
+        which is the task each of them names as the one that cannot be skipped.
+        The de Bruijn factor, the usual measure of how much extra effort a
+        formal proof is over an informal one, was built for human formalisers;
+        if the machine writes the lines and the human reads them, the factor
+        measures something different, and no report here redefines it.
+      </p>
+      <p>
+        So the honest summary is narrower than either camp. Point an agent at a
+        proof you already have, in a field whose library covers your
+        prerequisites, and the reports say it will get done in days, with the
+        statements and definitions still yours to check, and the code unlikely
+        to be something a community will accept. Point it at a paper whose
+        library does not exist yet, or at a proof nobody has found, and the
+        reports say you are doing the old work with a new assistant, and
+        sometimes paying for the privilege.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        All read on 21 Dec 2026. Each link is the author's own page unless
+        noted.
+      </p>
+      <ul>
+        <li>
+          <a
+            href="https://www.galois.com/articles/claude-can-sometimes-prove-it"
+            >Mike Dodds, "Claude can sometimes prove it", Galois, 16 Sep 2025</a
+          >
+          — the slower-than-by-hand verdict, the failure modes, the 60%
+          definitions, the METR comparison in his footnote.
+        </li>
+        <li>
+          <a
+            href="https://thomas-kahle.de/blog/2026/auto-formalization-1-keep-trying/"
+            >Thomas Kahle, "Auto-formalization I: Keep Trying", 4 May 2026</a
+          >
+          — the timeline, the 39,500 lines, the €400, the
+          <code>toMathlib</code> third, the de Bruijn remark.
+        </li>
+        <li>
+          <a
+            href="https://thomas-kahle.de/blog/2026/auto-formalization-2-now-what/"
+            >Thomas Kahle, "Auto-formalization II: Now What?", 16 Jul 2026</a
+          >
+          — the Tao quote, the 2,900 Mathlib pull requests, the "didn't happen"
+          category, the 16/27 case.
+        </li>
+        <li>
+          <a href="https://rohany.github.io/blog/llm-verification-experience/"
+            >Rohan Yadav, "Experience Report: Leveraging LLMs for Formal
+            Verification", 26 Jun 2026</a
+          >
+          — the pen-and-paper workflow, the week and a half, the
+          plausible-looking garbage.
+        </li>
+        <li>
+          <a href="https://guanyangwang.github.io/blog/llm-ktv-lean.html"
+            >Guanyang Wang, "LLMs for Proof Generation and Verification", 13 Jul
+            2026</a
+          >
+          — the 100 hours of Codex, the line counts before and after the
+          refactor.
+        </li>
+        <li>
+          <a
+            href="https://bulletin.eatcs.org/index.php/beatcs/article/viewFile/890/955"
+            >Matthias Függer and Thomas Nowak, "Adding 'Verified' Badges to Our
+            Paper, One Lemma at a Time", EATCS Bulletin, 2026</a
+          >
+          — the two-agent workflow and the strengthened-hypotheses failure.
+        </li>
+        <li>
+          <a
+            href="https://overreacted.io/how-i-vibed-a-proof-of-conways-conjecture/"
+            >Dan Abramov, "How I Vibed a Proof of Conway's Conjecture", 18 Sep
+            2026</a
+          >
+          — the month, the token estimate, the "stumbling around in the dark".
+        </li>
+        <li>
+          <a
+            href="https://www.scottnarmstrong.com/2026/10/autoformalization-is-now-very-easy/"
+            >Scott Armstrong, "Autoformalization is now very easy", 4 Oct
+            2026</a
+          >
+          — the six papers, the hours and line counts, the published skill
+          files.
+        </li>
+        <li>
+          <a
+            href="https://xenaproject.wordpress.com/2026/11/21/lean-for-the-working-mathematician/"
+            >Mitchell Taylor, "Lean for the Working Mathematician", Xena Project
+            blog, 21 Nov 2026</a
+          >
+          — the 10 hours, the month, the dozen colleagues, the computer-assisted
+          difficulty.
+        </li>
+        <li>
+          <a
+            href="https://fiducia-lang.github.io/blog/claude-vs-student-rocq-proof.html"
+            >Alex Potanin, "I Spent $3,000 on Claude Trying to Prove a Theorem.
+            My Student Did It Better in Two Days.", 13 Apr 2026</a
+          >
+          — the cost table, the maze diagnosis, the student's two days.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2610.08144"
+            >Bastounis, Circelli and Hansen, "Navier-Stokes lost in translation:
+            why Lean verification of AI autoformalisation does not guarantee
+            correct natural language proofs", arXiv 2610.08144</a
+          >
+          — the statement-drift measurements.
+        </li>
+        <li>
+          <a href="https://en.wikipedia.org/wiki/De_Bruijn_factor"
+            >De Bruijn factor, Wikipedia</a
+          >
+          — the definition of the measure Kahle and others refer to. A tertiary
+          source, used only for the definition.
+        </li>
+      </ul>
+      <p>
+        <b>Unverified:</b> the EATCS Bulletin piece carries no publication date
+        on the copy read here, and its year (2026) comes from its own reference
+        list and the repository it links. The Tao quote is taken from Kahle's
+        quotation of a Mastodon post; the Mastodon post itself was not opened.
+      </p>
+      <footer>
+        Research note, 21 Dec 2026. Read from the pages above on that date;
+        nothing was compiled, run or installed, and no account or model was
+        used. Line counts, hours and prices are the authors' own figures on
+        their own projects, not measurements made here, and the table's "what it
+        took" column mixes wall-clock, subscription cost and token spend because
+        the reports do. Not sponsored; no affiliate links.
+      </footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
