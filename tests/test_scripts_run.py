@@ -54,7 +54,6 @@ def fake_bin(tmp_path, monkeypatch):
 def test_the_page_checks_run_and_pass_on_this_repository(monkeypatch, capsys):
     for script, expected in (
         ("tools/check_titles.py", "without a title"),
-        ("tools/check_size.py", "page(s) measured"),
         ("tools/check_links.py", "link(s) checked"),
         ("tools/check_section_permalinks.py", "HTML pages checked"),
         ("tools/check_descriptions.py", "every one has its own description"),

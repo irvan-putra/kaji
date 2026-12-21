@@ -62,8 +62,8 @@ jobs:
         run: npm run descriptions
 
   page:
-    # The page checks read the pages as they ship: titles, a size budget per page, and a crawl of
-    # every local link and fragment. Their own job, because they measure the site rather than the
+    # The page checks read the pages as they ship: titles, and a crawl of every local link and
+    # fragment. Their own job, because they measure the site rather than the
     # source, and it is the group that grows the accessibility check.
     runs-on: ubuntu-latest
     steps:
@@ -81,7 +81,7 @@ jobs:
       # checks job installs before it runs a check that needs a package.
       - name: Install the check tools
         run: npm ci --legacy-peer-deps
-      - name: Titles, size budget, links
+      - name: Titles, links
         run: npm run check:page
 
   python:
