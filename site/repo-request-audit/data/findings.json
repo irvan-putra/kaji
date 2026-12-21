@@ -1,0 +1,223 @@
+{
+  "website": [
+    {
+      "name": "kapan · event listings",
+      "trigger": "First of each month at 07:23 WIB, manual, and main pushes that change sources, scripts or workflow",
+      "host": "lu.ma, api.lu.ma, www.meetup.com, gdg.community.dev, and variable organizer or film pages for poster lookups. Up to 40 top-level fetch calls per run, excluding redirects. The checked-in output had 21 configured or discovered feeds in its latest refresh.",
+      "fix": "Separate the offline build from fetching. No outbound fetch on push. Keep the monthly refresh only if useful; prefer published feeds, save validators and results, and cache or remove poster lookups.",
+      "url": "https://github.com/irvan-putra/kapan/blob/main/.github/workflows/update.yml",
+      "run": "https://github.com/irvan-putra/kapan/actions/runs/46689286909"
+    },
+    {
+      "name": "kapan · Luma profile",
+      "trigger": "Daily at 10:00 WIB, or manual",
+      "host": "One GET to luma.com per run, before redirects; it downloads and hashes the public profile even when nothing changed.",
+      "fix": "Make manual-only unless there is a live reason to watch. Use a feed or event notification rather than polling if one is available.",
+      "url": "https://github.com/irvan-putra/kapan/blob/main/.github/workflows/luma-profile.yml",
+      "run": "https://github.com/irvan-putra/kapan/actions/runs/48347430510"
+    },
+    {
+      "name": "bendang · external link check",
+      "trigger": "Qualifying main pushes or manual. No cron. Full sweep is a manual option.",
+      "host": "Many source hosts, including web.archive.org, Wikipedia, UNESCO and DOI destinations. Cache logic on main checks local links offline and sends only changed or unrecorded files to the network on ordinary runs.",
+      "fix": "Already assigned separately. Verify the first saved record and a subsequent unchanged run before calling the cache effective. Count unique URLs separately from URL/file pairs and actual request attempts.",
+      "url": "https://github.com/irvan-putra/bendang/blob/main/.github/workflows/code-checks.yml",
+      "run": "https://github.com/irvan-putra/bendang/actions/runs/48595767807"
+    },
+    {
+      "name": "cetakan · template link check",
+      "trigger": "Every main push and pull request, or manual",
+      "host": "Tracked pages and Markdown currently link to this owner’s GitHub and vanipy.com; loopback examples are excluded. The check would also fetch third-party URLs once added.",
+      "fix": "Make the default check offline. Keep remote checks manual or changed-link-only so template users inherit the safer default.",
+      "url": "https://github.com/irvan-putra/cetakan/blob/main/.github/workflows/code-checks.yml",
+      "run": "https://github.com/irvan-putra/cetakan/actions/runs/48494465973"
+    }
+  ],
+  "other": [
+    {
+      "name": "naung · payment status",
+      "trigger": "While the server is running: reconciliation wakes every 15 s; per pending order the background path waits at least 30 s, up to 10 eligible orders per tick. The 5-second checkout UI poll can separately call the provider.",
+      "host": "api.sandbox.midtrans.com or api.midtrans.com, depending on configuration. Requires payment configuration and nonfinal orders for the background loop; live traffic volume was not measured.",
+      "fix": "Prefer provider notifications; share one in-flight/status cache between both paths, back off with jitter and cap order age, while keeping a recovery check for missed notifications.",
+      "url": "https://github.com/irvan-putra/naung/blob/main/pay.js"
+    },
+    {
+      "name": "jin · demo bot",
+      "trigger": "Daily at 10:17 WIB or manual; requires restored demo state for scheduled replies. Default I/O window is 45 to 150 seconds, plus delivery wait.",
+      "host": "Stored Chatmail relay; provisioning defaults to nine.testrun.org. This is a mail service, not a website crawl. The live saved relay is not verified.",
+      "fix": "Keep daily if the public demo is useful. Otherwise make it on-demand and update or remove the invite so people do not wait for a reply.",
+      "url": "https://github.com/irvan-putra/jin/blob/main/.github/workflows/demo-bot.yml",
+      "run": "https://github.com/irvan-putra/jin/actions/runs/48355750482"
+    },
+    {
+      "name": "naung · self-uptime",
+      "trigger": "Every 6 hours at minute 15 UTC (same minute in WIB), or manual",
+      "host": "vanipy.com plus two probes of irvan.app.neoapp.id. These are the project’s own endpoints.",
+      "fix": "Keep the uptime check if useful; drop the redundant backend redirect probe or use a longer interval if uptime is not time-sensitive.",
+      "url": "https://github.com/irvan-putra/naung/blob/main/.github/workflows/uptime.yml",
+      "run": "https://github.com/irvan-putra/naung/actions/runs/48462577792"
+    },
+    {
+      "name": "patuh · commit-day",
+      "trigger": "Daily at 23:30 WIB, or manual",
+      "host": "api.github.com, one GraphQL contributions query, plus normal CI dependency setup.",
+      "fix": "Keep if the daily check still matters. No general-web polling.",
+      "url": "https://github.com/irvan-putra/patuh/blob/main/.github/workflows/commit-day.yml",
+      "run": "https://github.com/irvan-putra/patuh/actions/runs/48486752041"
+    },
+    {
+      "name": "patuh · discovery and idle checks",
+      "trigger": "Daily at 09:30 WIB, or manual",
+      "host": "api.github.com for owner inventory, new repo trees, weekly-run history, backup coverage and issue updates.",
+      "fix": "Keep daily if new-repo coverage is time-sensitive; otherwise weekly or event-led. Fetch tree data only on changed or new refs.",
+      "url": "https://github.com/irvan-putra/patuh/blob/main/.github/workflows/discover.yml",
+      "run": "https://github.com/irvan-putra/patuh/actions/runs/48334238055"
+    },
+    {
+      "name": "patuh · consistency audit",
+      "trigger": "Mondays 09:00 WIB, or manual. Scheduled runs also check APK bytes.",
+      "host": "GitHub API, repository clones, raw gallery metadata and GitHub release downloads/CDN.",
+      "fix": "Skip unchanged commit and release digests; reuse source clones across the two checks. Keep source and release safeguards.",
+      "url": "https://github.com/irvan-putra/patuh/blob/main/.github/workflows/patuh.yml",
+      "run": "https://github.com/irvan-putra/patuh/actions/runs/47806363366"
+    },
+    {
+      "name": "App repos · reusable Patuh gate",
+      "trigger": "On qualifying app pushes, or on explicit release jobs, depending on repo",
+      "host": "GitHub API, raw.githubusercontent.com and repo/release downloads. These are repository and artifact checks.",
+      "fix": "Do not disable. Cache registry and immutable release data, or skip the optional post-release check when that release did not change.",
+      "url": "https://github.com/irvan-putra/patuh/blob/main/.github/workflows/release-gate.yml"
+    },
+    {
+      "name": "senyap · Dependabot",
+      "trigger": "Monthly for Cargo and GitHub Actions, if enabled for the fork",
+      "host": "Cargo registry and GitHub Actions metadata. Private settings were not checked.",
+      "fix": "Keep monthly security/dependency maintenance. Do not shorten it; this is not a website crawler.",
+      "url": "https://github.com/irvan-putra/senyap/blob/main/.github/dependabot.yml"
+    },
+    {
+      "name": "cetakan · scheduled example",
+      "trigger": "Daily at 10:17 WIB or manual on paper; public history returned zero scheduled runs",
+      "host": "None in the job itself: it counts local site files. Normal GitHub checkout and Node setup still apply.",
+      "fix": "Manual-only in the template unless a real timed job replaces it.",
+      "url": "https://github.com/irvan-putra/cetakan/blob/main/.github/workflows/scheduled.yml"
+    },
+    {
+      "name": "pantau · nested upstream CodeQL",
+      "trigger": "Weekly on Wednesday at 23:31 WIB in a nested workflow file",
+      "host": "None from this nested file as an Actions workflow in Pantau: not under the root .github/workflows.",
+      "fix": "Leave it alone unless the nested project becomes its own repository.",
+      "url": "https://github.com/irvan-putra/pantau/blob/main/pantau-server/pantau-webui/.github/workflows/codeql.yml"
+    },
+    {
+      "name": "kaidah · expiry sweep template",
+      "trigger": "Daily at 04:17 WIB the following day if installed in a data repo; not an active workflow in kaidah",
+      "host": "GitHub for pinned code and repository sync only.",
+      "fix": "No change to the template for website traffic. Verify installations separately when private repositories are available.",
+      "url": "https://github.com/irvan-putra/kaidah/blob/main/templates/data-repo/sweep.yml"
+    }
+  ],
+  "domains": [
+    {
+      "name": "code4nation.id",
+      "trigger": "Mondays 09:00 WIB, or manual",
+      "host": "A TLS probe to code4nation.id and RDAP via rdap.org and its redirects. Parked; HTTPS failure is already expected.",
+      "fix": "Use registrar expiry alerts or monthly RDAP; drop the parked domain TLS check.",
+      "url": "https://github.com/irvan-putra/code4nation.id/blob/main/.github/workflows/domain.yml",
+      "run": "https://github.com/irvan-putra/code4nation.id/actions/runs/47801884437"
+    },
+    {
+      "name": "hackathonmerdeka.id",
+      "trigger": "Mondays 09:00 WIB, or manual",
+      "host": "A TLS probe to hackathonmerdeka.id and RDAP via rdap.org and its redirects. Parked; certificate mismatch is already expected.",
+      "fix": "Use registrar expiry alerts or monthly RDAP; drop the parked domain TLS check.",
+      "url": "https://github.com/irvan-putra/hackathonmerdeka.id/blob/main/.github/workflows/domain.yml",
+      "run": "https://github.com/irvan-putra/hackathonmerdeka.id/actions/runs/47802162139"
+    },
+    {
+      "name": "irvan-putra.github.io",
+      "trigger": "Mondays 09:00 WIB, or manual",
+      "host": "TLS to vanipy.com and RDAP via rdap.org and its redirects.",
+      "fix": "Keep site TLS monitoring if needed; do RDAP monthly or use registrar expiry alerts.",
+      "url": "https://github.com/irvan-putra/irvan-putra.github.io/blob/main/.github/workflows/domain.yml",
+      "run": "https://github.com/irvan-putra/irvan-putra.github.io/actions/runs/47805399852"
+    },
+    {
+      "name": "vnproject.id",
+      "trigger": "Mondays 09:00 WIB, or manual",
+      "host": "TLS to vnproject.id and RDAP via rdap.org and its redirects.",
+      "fix": "Keep site TLS monitoring if needed; do RDAP monthly or use registrar expiry alerts.",
+      "url": "https://github.com/irvan-putra/vnproject.id/blob/main/.github/workflows/domain.yml",
+      "run": "https://github.com/irvan-putra/vnproject.id/actions/runs/47804465719"
+    }
+  ],
+  "device": [
+    {
+      "name": "kapan · Android widget",
+      "trigger": "30-minute Android widget tick; fetches only when cache older than 3 hours",
+      "host": "Three data files on the project’s own vanipy.com endpoint.",
+      "fix": "Keep the freshness guard; conditional GET and short failure backoff would avoid repeat downloads.",
+      "url": "https://github.com/irvan-putra/kapan/blob/main/app/src/main/java/com/vanipy/kapan/KapanWidget.java"
+    },
+    {
+      "name": "kokok · alarm feed",
+      "trigger": "Nominal 30-minute Android job on connected, unlocked devices; configured feed only",
+      "host": "User-configured HTTPS feed host.",
+      "fix": "Use conditional requests and jitter; keep alarm freshness and offline safety.",
+      "url": "https://github.com/irvan-putra/kokok/blob/main/app/src/main/java/com/vanipy/kokok/Sync.kt"
+    },
+    {
+      "name": "tindak · feed sync",
+      "trigger": "Nominal 30-minute Android job when paired and a feed is configured",
+      "host": "Configured Instinct Files feed, not an unsolicited web crawl.",
+      "fix": "Keep if freshness matters; consider revision checks and conditional fetches.",
+      "url": "https://github.com/irvan-putra/tindak/blob/main/app/src/main/java/com/vanipy/tindak/FeedSyncScheduler.java"
+    }
+  ],
+  "releaseFindings": [
+    {
+      "name": "tengok",
+      "path": ".github/workflows/release.yml",
+      "url": "https://github.com/irvan-putra/tengok/blob/main/.github/workflows/release.yml",
+      "notes": "The workflow writes older version blocks directly into notes.md. Both released bodies include standalone sections for 0.7.1 and earlier; 0.8.1 also carries the 0.8.0 change list.",
+      "releases": [
+        {
+          "tag": "v0.8.0",
+          "url": "https://github.com/irvan-putra/tengok/releases/tag/v0.8.0"
+        },
+        {
+          "tag": "v0.8.1",
+          "url": "https://github.com/irvan-putra/tengok/releases/tag/v0.8.1"
+        }
+      ]
+    },
+    {
+      "name": "sanggup",
+      "path": ".github/workflows/android-release.yml",
+      "url": "https://github.com/irvan-putra/sanggup/blob/main/.github/workflows/android-release.yml",
+      "notes": "The workflow publishes all of android/TEST-RELEASE.md, including the standalone 0.2.1 changes and upgrade text for older releases.",
+      "releases": [
+        {
+          "tag": "v0.2.4",
+          "url": "https://github.com/irvan-putra/sanggup/releases/tag/v0.2.4"
+        }
+      ]
+    },
+    {
+      "name": "tuju · tracked separately",
+      "path": ".github/workflows/release.yml",
+      "url": "https://github.com/irvan-putra/tuju/blob/main/.github/workflows/release.yml",
+      "notes": "v0.2.41 was corrected while the audit ran. v0.2.40 still contains older entries. No change made in this audit.",
+      "releases": [
+        {
+          "tag": "v0.2.40",
+          "url": "https://github.com/irvan-putra/tuju/releases/tag/v0.2.40"
+        },
+        {
+          "tag": "v0.2.41 (corrected)",
+          "url": "https://github.com/irvan-putra/tuju/releases/tag/v0.2.41"
+        }
+      ]
+    }
+  ]
+}
