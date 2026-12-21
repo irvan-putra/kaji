@@ -1,45 +1,89 @@
 # External link audit — source note
 
-Audited 21 Dec 2026, 20:22–20:35 WIB. Published page: <https://vanipy.com/kaji/external-link-audit/>
+Audited 21 Dec 2026, 20:22–20:35 WIB; corrected the same evening. Published
+page: <https://vanipy.com/kaji/external-link-audit/>
 
-Irvan asked at 20:21 WIB on 21 Dec 2026: "do let me know if i have external links we haven't put in Kaji, past present future". This note is the method and the raw counts behind the page.
+Irvan asked at 20:21 WIB on 21 Dec 2026: "do let me know if i have external
+links we haven't put in Kaji, past present future". This note is the method and
+the raw counts behind the page.
 
 ## What was counted
 
-- Messages searched: every message he sent, both channels, from the conversation record. 11,119 WhatsApp (24 Oct 09:16 – 11 Dec 20:18 WIB) and 1,493 app chat (11 Dec 20:11 – 21 Dec 20:21 WIB), 12,612 in all.
+- Messages: every message he sent, both channels, from the conversation record.
+  7,189 WhatsApp messages (24 Oct 09:16 – 11 Dec 20:18 WIB) and 1,493 app-chat
+  messages (11 Dec 20:11 – 21 Dec 20:21 WIB), 8,682 in all.
 - Messages carrying at least one link: 404.
-- Unique links after lowercasing the host, stripping trailing punctuation and a trailing slash, and dropping repeats: 447.
-- Matched against: the Kaji repository (217 published pages, searched as full text) and eight other repositories cloned and searched the same way: buat, skills, bakat, masak, bendang, daya, denyut, sapi.
+- Unique links after lowercasing the host, stripping trailing punctuation and a
+  trailing slash, and dropping repeats: 447.
+- Matched against: the 218 pages in this repository, and all 82 public
+  repositories on the account, cloned and searched in full. The Pages sites are
+  built from those repositories, so they were searched as their sources.
+
+The first version of the page searched this repository and eight other
+repositories (buat, skills, bakat, masak, bendang, daya, denyut, sapi) and
+counted everything else as unrecorded. That is how it reported gotong's
+distributed-training research as missing; he caught it at 20:35 WIB with
+"didn't we have gotong for that distributed training?".
+
+It also counted 11,119 WhatsApp "messages" by including the 3,930 reaction rows
+in the same table, which cannot carry a link. The corrected count is 7,189
+messages.
 
 ## Counts by category
 
 | Category                                    | Links |
 | ------------------------------------------- | ----- |
 | His own pages, repositories and accounts    | 149   |
-| Covered by a Kaji page or a repository      | 165   |
+| Recorded in a Kaji page or a repository     | 177   |
 | Event, booking and transactional            | 42    |
 | Social and video                            | 35    |
 | Kutai and Nusantara history sources (2 Dec) | 22    |
 | Rapi's economics citations (25 Nov)         | 17    |
-| Left after the obvious categories           | 17    |
+| Not recorded anywhere                       | 5     |
 
-Of the last 17, ten were in a repository after all (careers.scopely, samwilson chocolate chart, mcpmarket, cherrypy, manim-slides, scientific-python, docs.ros rclpy, pyexcel, redblobgames hexagons, hft.md). Seven were not, and they are the shortlist plus INTELLECT-2.
+How the recorded count moved: 165 in the first pass; minus 4 the first pass
+counted as recorded but which appear nowhere (Ax's write-up, sam2,
+fg-data-profiling, the Span article); plus 10 that reading the 17 leftovers
+found in a repository; plus 3 found by the wider search (Decoupled DiLoCo and
+INTELLECT-2 in gotong, Endless Paper in bedah); plus 3 written up the same
+evening at his ask (the AI-entryism page, the livestream section on the
+software-factory page, the Rex note). 165 − 4 + 10 + 3 + 3 = 177.
+
+## Still not recorded (5)
+
+- engineering.fb.com's Ax write-up (5 Dec): the buat/python entry points at
+  ax.dev; the swap never landed.
+- sam2 and fg-data-profiling (5 Dec): the computer-vision edit landed only
+  partly.
+- katnis.my.id (3 Dec): the DIY pet-care page exists and does not link it.
+- tech.yahoo.com's Span article (15 Nov): a joke with a real article behind it.
 
 ## Links fetched (4)
 
-- <https://www.superlogical.com/rex> — Rex, a free terminal app for macOS, iOS, Windows and Linux.
-- <https://www.endlesspaper.app> — Endless Paper, an infinite-canvas handwriting app.
-- <https://www.primeintellect.ai/blog/intellect-2> — INTELLECT-2, 32B distributed RL training, April 2025.
-- <https://doi.org/10.1145/3701716.3717810> and <https://doi.org/10.1109/SSE72781.2026.00022> — both refused automated fetching, so neither could be identified.
+- <https://www.superlogical.com/rex> — Rex, a terminal for macOS, iOS, Windows,
+  Linux and FreeBSD.
+- <https://www.endlesspaper.app> — Endless Paper, an infinite-canvas handwriting
+  app.
+- <https://www.primeintellect.ai/blog/intellect-2> — INTELLECT-2, 32B
+  distributed RL training, April 2025.
+- <https://doi.org/10.1145/3701716.3717810> and
+  <https://doi.org/10.1109/SSE72781.2026.00022> — both refused automated
+  fetching. They are his own papers, EdgePrompt and FitRAG, and are recorded in
+  tapak and semestanya; they did not need fetching.
 
-No other site was contacted. Re-reading other people's pages is only done when the answer decides something (his rule, 10 Dec 2026).
+No other site was contacted. Re-reading other people's pages is only done when
+the answer decides something (his rule, 10 Dec 2026).
 
 ## Limits stated on the page
 
 - The record starts 24 Oct 2026; earlier links are outside it.
-- Matching by URL or distinctive name can count a page that discusses a link without citing it, and can miss a link cited only in a footnote.
+- Matching by URL or distinctive name can count a page that discusses a link
+  without citing it, and can miss a link cited only in a footnote.
 - The counts are links, not ideas.
 
 ## State
 
-Published as the page above on 21 Dec 2026. Nothing was written up from the shortlist; the page is the shortlist.
+Published as the page above on 21 Dec 2026, corrected the same evening after a
+second pass over all 82 repositories. Nothing was written up from the shortlist
+except the three items he asked for on the same evening, which are linked from
+the page.
