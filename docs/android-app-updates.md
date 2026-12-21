@@ -50,6 +50,34 @@ The durable takeaways are boring: keep one signing key per app, keep it backed u
 
 For a personal app with public source builds, a small self-updater inside the app plus one durably stored signing key is a strong fit: no new accounts, no stores, updates that arrive by themselves when the eligibility conditions hold. Obtainium is a solid no-code fallback for public builds. Google Play removes the manual work too, but not the overhead: a $25 fee, identity verification, the closed-test gate before production access for new personal accounts, and ongoing policy obligations. Whichever route wins, the signing key's safety is the part that cannot be rebuilt later.
 
+## What happened next
+
+Checked 21 Dec 2026. The route this note leans towards is not the one that shipped.
+
+- **The signing keys stopped being the standing risk.** Every app moved to a permanent
+  key of its own, with the recovery passwords kept in the vault rather than on the build
+  machine, so the lost-key failure this note opens with is covered in practice.
+- **The in-app updater was cancelled on 29 Nov 2026, for a cost this comparison did not
+  weigh.** The offline apps - tuju, tengok, sanggup and jumpa - hold no network
+  permission. An updater inside them would have had to add internet and the
+  install-packages permission to work. That is the trade route 1 above leaves out: an
+  update feature against keeping those apps offline. Keeping them offline won, and the
+  updater was removed from every app, Tindak's included. The review that proposed it is
+  [Let each app update itself, the way Tindak does](https://vanipy.com/kaji/tindak/self-update-review/).
+- **The separate-updater route is the one in use.**
+  [unggun](https://github.com/irvan-putra/unggun) is that app: Obtainium's model, watch
+  a public release page and hand the APK to the stock installer, rewritten natively in
+  Kotlin and tracking the GitHub repos installed on the phone. It costs one prompted
+  update per app the first time and skips the prompt after that, which is the
+  installer-of-record rule in rule 2.
+- **Releases are the update channel.** Each app's update arrives as a direct APK link
+  from its GitHub releases or the [APK gallery](https://vanipy.com/kaji/apk/), with old
+  releases pruned and the previous one kept only until the next passes its
+  upgrade-survival proof.
+
+What still holds from the comparison: the signing-key rules, the prompt rules, and why
+"zero taps" is the normal case rather than a promise.
+
 ## Sources
 
 - [Android Developers: PackageInstaller user-action conditions](<https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setRequireUserAction(int)>)
@@ -67,3 +95,22 @@ For a personal app with public source builds, a small self-updater inside the ap
 ![Illustration of a phone with an app-update symbol, made for this comparison. It is not an installed-build screenshot.](assets/illustrations/android-updates.png)
 
 _Illustration created for this app-update comparison; it is not an installed-build screenshot or evidence that an update route was tested on a device._
+
+## Shizuku as an option
+
+Read from the project's README on 2026-11-16:
+[github.com/RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku), developer docs at
+[Shizuku-API](https://github.com/RikkaApps/Shizuku-API).
+
+- Shizuku has the user start a server once, through root or ADB, and then lets other apps
+  call Android system APIs with that higher permission through it, instead of running
+  slow shell commands.
+- For an app that wants smoother self-updates outside a store, Shizuku can be started
+  with root or with ADB, so a phone without root can use it only if the user can set up a
+  supported ADB start. That setup is extra work for the user and its steps were not
+  checked here. Whether it fits a given update flow was not tested; compare it with the
+  plain installer prompt, F-Droid and Obtainium notes above.
+- Paired with an updater such as Obtainium, Shizuku is one way to skip the install
+  prompt: the
+  [Android Police walkthrough](https://www.androidpolice.com/shizuku-obtainium-app-updates/)
+  covers that pairing, and it rests on the same one-time ADB start.

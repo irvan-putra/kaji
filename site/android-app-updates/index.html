@@ -263,6 +263,65 @@
         obligations. Whichever route wins, the signing key's safety is the part
         that cannot be rebuilt later.
       </p>
+      <h2 id="what-happened-next">
+        What happened next<button
+          type="button"
+          class="permalink"
+          data-section="what-happened-next"
+          aria-label="Copy link to what-happened-next"
+          title="Copy link to what-happened-next"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Checked 21 Dec 2026. The route this note leans towards is not the one
+        that shipped.
+      </p>
+      <ul>
+        <li>
+          <strong>The signing keys stopped being the standing risk.</strong>
+          Every app moved to a permanent key of its own, with the recovery
+          passwords kept in the vault rather than on the build machine, so the
+          lost-key failure this note opens with is covered in practice.
+        </li>
+        <li>
+          <strong
+            >The in-app updater was cancelled on 29 Nov 2026, for a cost this
+            comparison did not weigh.</strong
+          >
+          The offline apps - tuju, tengok, sanggup and jumpa - hold no network
+          permission. An updater inside them would have had to add internet and
+          the install-packages permission to work. That is the trade route 1
+          above leaves out: an update feature against keeping those apps
+          offline. Keeping them offline won, and the updater was removed from
+          every app, Tindak's included. The review that proposed it is
+          <a href="../tindak/self-update-review/"
+            >Let each app update itself, the way Tindak does</a
+          >.
+        </li>
+        <li>
+          <strong>The separate-updater route is the one in use.</strong>
+          <a href="https://github.com/irvan-putra/unggun">unggun</a> is that
+          app: Obtainium's model, watch a public release page and hand the APK
+          to the stock installer, rewritten natively in Kotlin and tracking the
+          GitHub repos installed on the phone. It costs one prompted update per
+          app the first time and skips the prompt after that, which is the
+          installer-of-record rule in rule 2.
+        </li>
+        <li>
+          <strong>Releases are the update channel.</strong> Each app's update
+          arrives as a direct APK link from its GitHub releases or the
+          <a href="../apk/">APK gallery</a>, with old releases pruned and the
+          previous one kept only until the next passes its upgrade-survival
+          proof.
+        </li>
+      </ul>
+      <p>
+        What still holds from the comparison: the signing-key rules, the prompt
+        rules, and why &quot;zero taps&quot; is the normal case rather than a
+        promise.
+      </p>
       <h2 id="sources">
         Sources<button
           class="permalink"
@@ -381,6 +440,14 @@
           extra work for the user and its steps were not checked here. Whether
           it fits a given update flow was not tested; compare it with the plain
           installer prompt, F-Droid and Obtainium notes above.
+        </li>
+        <li>
+          Paired with an updater such as Obtainium, Shizuku is one way to skip
+          the install prompt: the
+          <a href="https://www.androidpolice.com/shizuku-obtainium-app-updates/"
+            >Android Police walkthrough</a
+          >
+          covers that pairing, and it rests on the same one-time ADB start.
         </li>
       </ul>
       <footer>
