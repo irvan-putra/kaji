@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Troupe: every coding agent in one window</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Link note &middot; 21 Dec 2026</nav>
+      <p class="tag">
+        LINK NOTE &middot; REPOSITORY READ 21 DEC 2026 &middot; NOTHING
+        INSTALLED &middot; AI-WRITTEN
+      </p>
+      <h1>
+        Troupe: every coding agent in one window, and a consent model worth
+        copying
+      </h1>
+      <p>
+        Irvan sent
+        <a href="https://github.com/gnoviawan/troupe">gnoviawan/troupe</a>
+        on 2 Dec 2026 in a chat about IDEs, and the external-link audit later
+        listed it as one of the links he sent that never became a note. On 21
+        Dec 2026 he asked for the page. This is what it is, what state it is in,
+        and the one part of it that a project of his would actually take.
+      </p>
+
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A free, MIT-licensed desktop app, Tauri 2 and React, that runs AI coding
+        agents - Claude Code, Codex, Gemini CLI, Cursor, OpenCode, Hermes, or a
+        custom ACP agent - from one window. Each project gets its own workspace:
+        split panes, a tabbed terminal that finds PowerShell, Git Bash and WSL
+        on Windows and bash, zsh, fish and sh elsewhere, agent chats with
+        permission prompts, slash commands and a plan view, Git staging with
+        partial hunks, diffs, commits, branches and worktrees, SSH and SFTP, and
+        a built-in browser.
+      </p>
+      <p>
+        State: v0.7.0 was released on 7 Dec 2026, with nightly builds since
+        August 2026 and an Android nightly. The 0.7.0 notes add paired remote
+        access - one-time code, a signed session per device, approve, list and
+        revoke one at a time, named tunnels that survive restarts, and an admin
+        switch to turn remote access off or make it view-only - along with
+        sub-agents that report back to an orchestrator and a notes panel per
+        thread.
+      </p>
+
+      <h2 id="the-part-worth-taking">
+        The part worth taking: how it lets an agent touch a machine<button
+          class="permalink"
+          type="button"
+          data-section="the-part-worth-taking"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Troupe Comu lets an agent inspect accessibility trees, take window
+        screenshots and operate native apps, and its policy layer is the most
+        worked-out example this project has found of the question a personal
+        assistant has to answer: what may the agent touch, and who said so.
+      </p>
+      <ul>
+        <li>
+          <b>A hard self-target guard.</b> Troupe refuses any Computer Use call
+          aimed at its own process, window or screen area, and cannot be added
+          to its own allow-list. The app the agent runs in is off-limits by
+          construction, not by prompt.
+        </li>
+        <li>
+          <b>Consent scoped to a chat or a project.</b> Driving a new app asks
+          first, with three answers: allow for this chat, always allow in this
+          project, or deny. Foreground and full-desktop actions ask separately,
+          and reading the clipboard asks every time.
+        </li>
+        <li>
+          <b>A floor under the answer.</b> Consent cards cannot be answered for
+          750 ms after they appear, so an unattended run fails fast instead of
+          clicking through its own permission.
+        </li>
+        <li>
+          <b>A stop that latches.</b> Stop cancels pending consents and refuses
+          every further call until the person sends the next prompt.
+        </li>
+      </ul>
+      <p>
+        It states its own hole rather than hiding it: a single native input step
+        running on a blocking thread finishes after Stop returns, and closing
+        that needs a cancellation check inside the engine.
+      </p>
+
+      <h2 id="what-denyut-takes">
+        What Denyut would take, and what it would leave<button
+          class="permalink"
+          type="button"
+          data-section="what-denyut-takes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Take the policy shape.</b> Denyut's assistant already asks before
+        consequential actions; this is that instinct written down as rules -
+        per-app, scoped to a conversation or a project, with the host app
+        excluded by construction and a stop that refuses rather than pausing.
+        The three-answer consent card and the answer floor are cheap to copy and
+        hard to get right from scratch.
+      </p>
+      <p>
+        <b>Take the pairing model for the second-device question.</b> The
+        one-time code, one signed session per device, revocable individually, is
+        what the Rex line on Denyut's roadmap (issue #31) needs if a
+        conversation is ever to continue on another device.
+      </p>
+      <p>
+        <b>Leave the shell.</b> Troupe is a desktop workbench for coding agents;
+        Denyut is chat-first on a phone. What transfers is the policy layer and
+        the pairing, not the panes, the worktrees or the agent roster.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/gnoviawan/troupe">gnoviawan/troupe</a>,
+          read at commit <code>e6d2134</code> on 21 Dec 2026: README, CHANGELOG,
+          <code>docs/comu.md</code> and LICENSE.
+        </li>
+        <li>
+          The release list: v0.7.0 on 7 Dec 2026, plus nightly and Android
+          nightly builds.
+        </li>
+      </ul>
+      <p class="note">
+        Nothing was installed or run. What the app does is what its README and
+        changelog say, and what Computer Use does is what its own documentation
+        says; none of it was observed here. The state described is the
+        repository at that commit, not a promise about later versions.
+      </p>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
