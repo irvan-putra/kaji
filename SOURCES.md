@@ -1,0 +1,238 @@
+# Links Irvan sent
+
+External links Irvan sent in chat that belong to this repo's subject, filed on
+21 December 2026 from a sweep of 438 links he sent between 24 October and
+21 December 2026. Links are kept whether or not a page here uses them: nothing is
+dropped for being unused, and no use is claimed for a link that has none.
+
+Each line gives the date he sent it, the link, what it is, and where this repo
+uses it. A link that no longer opens is written as code with what happened to it,
+so the repo's link check does not chase a dead page. Compiled with AI; every link
+was fetched once on 21 December 2026.
+
+## Sources
+
+- 21 December 2026: <https://yue.noizai.net> - Yue2, the music model site. Used in `site/yue/index.html`.
+- 21 December 2026: <https://worrydream.com/DrawingDynamicVisualizationsTalkAddendum> - Additional Notes on "Drawing Dynamic Visualizations". Used in `site/drawing-dynamic-visualizations/index.html`.
+- 21 December 2026: <https://programminghistorian.org/en/lessons/introduction-to-stylometry-with-python> - Introduction to stylometry with Python | Programming Historian. Used in `site/stylometry-and-pan/index.html`.
+- 21 December 2026: <https://olivia.science/entryism> - Entryism — Olivia Guest. Used in `site/ai-entryism/index.html`.
+- 21 December 2026: <https://ieeexplore.ieee.org/document/11664928> - IEEE paper: FitRAG, self-improving LLM services through feedback-driven adapter lifecycle management (his own paper). Used in `site/external-link-audit/index.html`.
+- 21 December 2026: <https://github.com/Codrihub/memora> - Codrihub/memora on GitHub. Used in `docs/memora.md`, `site/memora/index.html`.
+- 20 December 2026: <https://www.tomshardware.com/pc-components/pc-cases/gaming-pc-stuffed-inside-an-outdoor-air-conditioning-unit-runs-30c-cooler-on-the-rtx-3080-gpu-intel-core-i9-14900k-cpu-temps-drop-to-20c> - Gaming PC stuffed inside an outdoor air conditioning unit runs 30C cooler on the RTX 3080 GPU — Intel Core i9-14900K CPU temps drop to 20C | Tom's Hardware. Used in `site/air-conditioner-pc/index.html`.
+- 20 December 2026: <https://github.com/niko1221/strata> - Niko1221/strata on GitHub. Used in `site/local-model-engines/index.html`.
+- 20 December 2026: <https://github.com/magnitudedev/magnitude> - Magnitudedev/magnitude on GitHub. Used in `site/local-model-engines/index.html`.
+- 20 December 2026: <https://github.com/JustVugg/colibri> - JustVugg/colibri on GitHub. Used in `site/local-model-engines/index.html`.
+- 20 December 2026: <https://github.com/ChristopherDarien-3/SaturnCube> - ChristopherDarien-3/SaturnCube on GitHub. Used in `site/saturncube/index.html`.
+- 19 December 2026: `lowendtalk.com` - LowEndTalk forum. Could not be checked on 21 Dec 2026. Not used in this repo.
+- 19 December 2026: <https://lowendbox.com> - LowEndBox VPS deals. Not used in this repo.
+- 19 December 2026: <https://github.com/tashfeenahmed/freellmapi> - Tashfeenahmed/freellmapi on GitHub. Used in `site/freellmapi/index.html`.
+- 19 December 2026: <https://freellmapi.co/faq> - FreeLLMAPI FAQ. Not used in this repo.
+- 18 December 2026: <https://www.yiiframework.com/news/864/we-are-not-rewriting-yii3-in-rust> - We are not rewriting Yii3 in Rust | News | Yii PHP Framework. Used in `docs/yii3-rust-rewrite.md`, `site/yii3-rust-rewrite/index.html`.
+- 18 December 2026: `medium.com/scopedev/introduction-to-profiling-and-optimizing-sql-queries-for-software-engineers-3cf376ecc712` - Introduction to profiling and optimizing sql queries for software engineers 3cf376ecc712. Could not be checked on 21 Dec 2026. Used in `docs/sql-query-profiling.md`, `site/sql-query-profiling/index.html`.
+- 18 December 2026: <https://docs.vectorize.io/build-deploy/external-service-setup/how-to/google-vertex-ai/create-a-gcp-service-account-for-google-vertex-ai/?hl=en-US> - How to Create a GCP Service Account for use with Google Vertex AI | Vectorize Docs. Used in `docs/service-account-api-keys.md`, `site/service-account-api-keys/index.html`.
+- 18 December 2026: <https://danielmangum.com/posts/mcu-emudhra-intermediate-ca-compromise> - Your MCU Likely Escaped the eMudhra Intermediate CA Compromise · Daniel Mangum. Used in `docs/emudhra-trust-stores.md`, `site/emudhra-trust-stores/index.html`.
+- 17 December 2026: <https://soie.slitaz.org> - Soie - a light web engine, written to last. Used in `docs/soie.md`, `site/soie/index.html`.
+- 17 December 2026: <https://sceneai.art> - SceneAI: The Best UI Prompt Library on the Internet. Used in `docs/design-resource-list.md`, `site/design-resource-list/index.html`.
+- 17 December 2026: <https://github.com/nordstjernen-web/nordstjernen-sol-browser> - Nordstjernen-web/nordstjernen-sol-browser on GitHub. Used in `docs/nordstjernen.md`, `site/nordstjernen/index.html`.
+- 17 December 2026: <https://en.wikipedia.org/wiki/GNU_Taler> - GNU Taler, Wikipedia. Used in `site/external-link-audit/index.html`.
+- 17 December 2026: <http://recent.design> - Recent — Design Inspiration. Used in `docs/design-resource-list.md`, `site/design-resource-list/index.html`.
+- 17 December 2026: <http://landdding.com> - Inspirational new website designs - Landdding. Used in `docs/design-resource-list.md`, `site/design-resource-list/index.html`.
+- 17 December 2026: `land-book.com` - Land-book, landing-page inspiration. Could not be checked on 21 Dec 2026. Used in `docs/design-resource-list.md`, `site/design-resource-list/index.html`.
+- 17 December 2026: <http://60fps.design> - 60fps: UI animations from the best iOS apps. Used in `docs/design-resource-list.md`, `site/design-resource-list/index.html`.
+- 15 December 2026: `www.kingston.com/id/blog/data-security/321-data-backup-method` - Data backup method. Could not be checked on 21 Dec 2026. Used in `docs/backup-3-2-1.md`, `site/backup-3-2-1/index.html`.
+- 15 December 2026: <https://status.tencentcloud.com> - Tencent Cloud status page. Not used in this repo.
+- 15 December 2026: <https://microsoft.github.io/FreeHand> - Freehand: The Bitter Lesson Comes to Agent Harnesses. Used in `docs/freehand.md`, `site/freehand/index.html`.
+- 15 December 2026: <https://kind.sigs.k8s.io> - Kind, Kubernetes in Docker. Not used in this repo.
+- 14 December 2026: <https://github.com/warpdotdev/open-factory-spec> - Warpdotdev/open-factory-spec on GitHub. Used in `docs/open-factory-spec.md`, `site/open-factory-spec/index.html`.
+- 12 December 2026: <https://github.com/ideogram-oss/ideogram4.6> - Ideogram-oss/ideogram4.6 on GitHub. Used in `docs/ideogram-4-6.md`, `site/ideogram-4-6/index.html`.
+- 11 December 2026: <https://startupindonesia.id/about> - Integrated Indonesian startup & investor data. Used in `docs/startup-indonesia.md`, `site/startup-indonesia/index.html`.
+- 10 December 2026: <https://piti.id> - Piti - Infrastruktur pembayaran agentic untuk bisnis Indonesia. Used in `docs/piti.md`, `site/piti/index.html`.
+- 9 December 2026: `steve-yegge.medium.com/the-flat-curve-society-36c8b01eb33b` - The flat curve society 36c8b01eb33b. Could not be checked on 21 Dec 2026. Used in `site/flat-curve-society/index.html`.
+- 9 December 2026: <https://lwn.net/Articles/953797> - A schism in the OpenPGP world [LWN.net]. Used in `site/gpg-librepgp-split/index.html`.
+- 9 December 2026: <https://lwn.net/Articles/1055053> - Fedora and GPG 2.5 [LWN.net]. Used in `site/gpg-librepgp-split/index.html`.
+- 9 December 2026: <https://github.com/withabdul/eling> - Withabdul/eling on GitHub. Used in `docs/eling.md`, `site/eling/index.html`.
+- 9 December 2026: <https://github.com/relativty/relativty> - Relativty/relativty on GitHub. Used in `site/relativty-vr/index.html`.
+- 9 December 2026: <https://github.com/muhammaddadu/ffmpeg-skill> - Muhammaddadu/ffmpeg-skill on GitHub. Used in `site/skills/ffmpeg-skill-review/index.html`.
+- 9 December 2026: <https://github.com/kajisho5/ffmpeg-skill> - Kajisho5/ffmpeg-skill on GitHub. Used in `site/skills/ffmpeg-skill-review/index.html`.
+- 9 December 2026: <https://github.com/bespokelabsai/nimble> - Bespokelabsai/nimble on GitHub. Used in `site/jev-alternatives/index.html`.
+- 9 December 2026: <https://github.com/acmangpt/image-redactor> - Acmangpt/image-redactor on GitHub. Used in `site/image-redactor/index.html`.
+- 9 December 2026: <https://github.com/GenAI-Security-Project/agent-control-standard> - GenAI-Security-Project/agent-control-standard on GitHub. Used in `site/agent-control-standard/index.html`.
+- 8 December 2026: `stackoverflow.com/questions/2392766/are-multi-line-strings-allowed-in-json` - Are multi line strings allowed in json. Could not be checked on 21 Dec 2026. Used in `site/external-link-audit/index.html`.
+- 8 December 2026: <https://github.com/baidu/Unlimited-SVG> - Baidu/Unlimited-SVG on GitHub. Used in `site/unlimited-svg/index.html`.
+- 8 December 2026: <https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine> - All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI | AI Engineer. Not used in this repo.
+- 7 December 2026: <https://channel3.ai/developers> - Channel3 for Developers | Build Any Shopping Experience. Used in `site/channel3-and-alternatives/index.html`.
+- 6 December 2026: <https://www.zipthought.com.au/essays/vision-toward-companion-1.0.pdf> - Vision toward companion 1.0. Used in `docs/companion-vision.md`, `site/companion-vision/index.html`.
+- 6 December 2026: <https://www.decathlon.co.id/en-ID/p/xl-waterproof-pocket-black-orange-itiwit-8972066.html> - XL waterproof pocket, black orange. Used in `docs/leather-lanyard.md`, `site/leather-lanyard/index.html`.
+- 6 December 2026: `www.blibli.com/p/samsung-a24-4g-flip-wallet-leather-case-cover-sarung-dompet-caseme/ps--SES-70755-00435` - Yeah something like this:. Could not be checked on 21 Dec 2026. Used in `docs/leather-lanyard.md`, `site/leather-lanyard/index.html`.
+- 6 December 2026: <https://worrydream.com/ABriefRantOnTheFutureOfInteractionDesign> - A Brief Rant on the Future of Interaction Design. Used in `docs/grip-companions.md`, `docs/hardware-ideas.md`, `site/grip-companions/index.html`.
+- 6 December 2026: `medium.com/@cyharyanto/the-containment-was-a-prompt-30b8c735d798` - The containment was a prompt 30b8c735d798. Could not be checked on 21 Dec 2026. Used in `docs/companion-vision.md`, `site/companion-vision/index.html`.
+- 6 December 2026: <https://developer.nvidia.com/isaac/sim> - Isaac Sim - Robotics Simulation and Synthetic Data Generation | NVIDIA Developer. Used in `docs/companion-vision.md`, `site/companion-vision/index.html`.
+- 6 December 2026: <http://qibzz.github.io/crochetfieldlab/workshop.html> - Crochet.py — Workshop Mode. Used in `docs/crochet.md`, `site/crochet/index.html`.
+- 5 December 2026: <https://github.com/orgs/introspection-recipes/repositories> - Introspection-recipes repositories. Used in `site/loop-is-the-product/index.html`.
+- 5 December 2026: <https://github.com/introspection-recipes/template-multi-agent-research> - Introspection-recipes/template-multi-agent-research on GitHub. Used in `site/loop-is-the-product/index.html`.
+- 5 December 2026: <https://github.com/facebookresearch/sam2> - Facebookresearch/sam2 on GitHub. Used in `site/external-link-audit/index.html`, `site/sam2-and-fg-data-profiling/index.html`.
+- 5 December 2026: <https://github.com/Data-Centric-AI-Community/fg-data-profiling> - Data-Centric-AI-Community/fg-data-profiling on GitHub. Used in `site/external-link-audit/index.html`, `site/sam2-and-fg-data-profiling/index.html`.
+- 5 December 2026: <https://engineering.fb.com/2025/11/18/open-source/efficient-optimization-ax-open-platform-adaptive-experimentation> - Efficient Optimization With Ax, an Open Platform for Adaptive Experimentation - Engineering at Meta. Used in `site/ax/index.html`, `site/external-link-audit/index.html`.
+- 5 December 2026: <https://docs.introspection.dev/improve> - Improve an agent – Introspection. Used in `site/loop-is-the-product/index.html`.
+- 5 December 2026: <https://docs.introspection.dev/build> - Build an agent – Introspection. Used in `site/loop-is-the-product/index.html`.
+- 4 December 2026: <https://www.superlogical.com/rex> - Rex. The magical, modern terminal.. Used in `docs/rex.md`, `site/external-link-audit/index.html`, `site/rex/index.html`.
+- 4 December 2026: <https://boxlite.ai> - Managed Cloud for AI Agents | BoxLite Cloud. Used in `docs/boxlite-vs-vercel.md`, `site/boxlite/index.html`.
+- 3 December 2026: <https://katnis.my.id/survei> - KATNIS — Riset, Analitik & Solusi Bisnis Digital. Used in `site/diy-ai-pet-care/index.html`.
+- 3 December 2026: <https://katnis.my.id> - KATNIS — Riset, Analitik & Solusi Bisnis Digital. Used in `site/diy-ai-pet-care/index.html`, `site/external-link-audit/index.html`.
+- 2 December 2026: <https://prtg.cmedia.net.id/help/introduction_monitoring_with_prtg.htm> - User Manual | PRTG Network Monitor (CMedia ISP). Used in `docs/mikrotik-topology.md`, `site/mikrotik-topology/index.html`.
+- 2 December 2026: <https://mitop.nwl.my.id> - MiTop: monitoring MikroTik realtime dan topologi otomatis | team nwl.id. Used in `docs/mikrotik-topology.md`, `site/mikrotik-topology/index.html`.
+- 2 December 2026: <https://huggingface.co/papers/2611.18856> - Paper page - Self-Improvement Memory Enables Continual Recursive Self-Improvement. Used in `docs/self-improvement-memory.md`, `site/self-improvement-memory/index.html`.
+- 2 December 2026: <https://github.com/Aaryan-Kapoor/it> - Aaryan-Kapoor/it on GitHub. Used in `site/it/index.html`.
+- 2 December 2026: <https://community.spiceworks.com/t/network-monitor-end-of-life-connectivity-dashboard-suggested-replacement/970797> - Network Monitor End-of-Life, Connectivity Dashboard suggested replacement - Other Spiceworks Tools and Services - Spiceworks Community. Used in `docs/mikrotik-topology.md`, `site/mikrotik-topology/index.html`.
+- 2 December 2026: <https://citraweb.com/artikel_lihat.php?id=172> - Citraweb.com : Monitoring dengan aplikasi The Dude. Used in `docs/mikrotik-topology.md`, `site/mikrotik-topology/index.html`.
+- 1 December 2026: <https://stripe.com/newsroom/news/stripe-helps-meta-muse-shop-with-link> - Stripe helps Muse, Meta’s new personal AI agent, shop across the internet with Link. Used in `docs/ads-and-chatbots.md`, `site/ads-and-chatbots/index.html`.
+- 1 December 2026: <https://stratechery.com/2026/agentic-commerce-and-cart-construction> - Agentic Commerce and Cart Construction - Stratechery by Ben Thompson. Used in `docs/ads-and-chatbots.md`, `site/ads-and-chatbots/index.html`.
+- 1 December 2026: <https://stratechery.com/2018/data-factories> - Data Factories - Stratechery by Ben Thompson. Used in `docs/ads-and-chatbots.md`, `site/ads-and-chatbots/index.html`.
+- 1 December 2026: <https://spritely.institute/goblins> - Goblins: Distributed Programming — Spritely Institute. Used in `docs/ads-and-chatbots.md`, `site/ads-and-chatbots/index.html`.
+- 1 December 2026: <https://solidproject.org> - Solid: Your data, your choice - Solid Project. Used in `docs/ads-and-chatbots.md`, `site/ads-and-chatbots/index.html`.
+- 1 December 2026: <https://github.com/gnoviawan/troupe> - Gnoviawan/troupe on GitHub. Used in `site/external-link-audit/index.html`.
+- 1 December 2026: <https://fortune.com/2026/10/22/mark-zuckerberg-meta-muse-stripe-credit-limit-shopping> - Mark Zuckerberg said demand for Meta’s Muse was so high, he had to get Stripe to raise credit limits | Fortune. Used in `docs/ads-and-chatbots.md`, `site/ads-and-chatbots/index.html`.
+- 1 December 2026: <https://customercommons.org/2025/04/18/my-terms-overview-from-iiw-40> - My Terms Overview from IIW 40 - Customer Commons. Used in `docs/ads-and-chatbots.md`, `site/ads-and-chatbots/index.html`.
+- 1 December 2026: <https://atproto.com/specs/account> - Accounts - AT Protocol. Used in `docs/ads-and-chatbots.md`, `site/ads-and-chatbots/index.html`.
+- 29 November 2026: <https://lefttosolve.com> - Left to Solve: 25,980 open math problems, attacked by AI agents. Used in `docs/left-to-solve.md`, `site/left-to-solve/index.html`.
+- 27 November 2026: <https://github.com/python/python-docs-id/commit/6f8f0b57b2319ef751cdd5d021a3bc441c46eb55> - His translation commit in python-docs-id. Not used in this repo.
+- 25 November 2026: <https://github.com/vastsa/pi-desktop> - Vastsa/pi-desktop on GitHub. Used in `site/pi-desktop/index.html`.
+- 25 November 2026: <https://github.com/pierridotite/mobile-agent-testers> - Pierridotite/mobile-agent-testers on GitHub. Used in `site/mobile-agent-testers/index.html`.
+- 25 November 2026: <https://github.com/e2e-inc/e2e> - E2e-inc/e2e on GitHub. Used in `site/e2e/index.html`.
+- 24 November 2026: <https://github.com/blankon/pelokalan> - Blankon/pelokalan on GitHub. Used in `docs/tembung-contribution-ideas.md`, `site/tembung/review/index.html`.
+- 23 November 2026: <https://en.wikipedia.org/wiki/Uncanny_valley> - Uncanny valley, Wikipedia. Not used in this repo.
+- 22 November 2026: `oni.lio.id/v1/chat/completions` - Fenrir chat completions endpoint, with his curl example. Could not be checked on 21 Dec 2026. Not used in this repo.
+- 22 November 2026: `oni.lio.id/v1` - Fenrir API base URL. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 22 November 2026: <https://github.com/veritrans/midtrans-agent-skills> - Veritrans/midtrans-agent-skills on GitHub. Used in `docs/midtrans.md`, `site/midtrans/index.html`.
+- 21 November 2026: <https://yukyuk.id> - YukYuk: AI Image, Video & Music Generator Made in Indonesia. Used in `docs/idsw-noticeboard.md`, `docs/yukyuk.md`, `site/noticeboard/index.html`.
+- 21 November 2026: <https://www.excellent.co.id> - PT Excellent Infotama Kreasindo. Not used in this repo.
+- 21 November 2026: `repoexchange.web.id` - RepoExchange. Page no longer opens (404 on 21 Dec 2026). Used in `docs/repoexchange.md`, `site/repoexchange/index.html`.
+- 21 November 2026: <https://larasrouter.com> - Laras Router — DeepSeek Models for Indonesian Developers. Used in `docs/idsw-noticeboard.md`, `docs/larasrouter.md`, `site/larasrouter/index.html`.
+- 21 November 2026: <https://kubeletto.com> - Kubeletto — Serverless Container Platform. Used in `docs/idsw-noticeboard.md`, `docs/kubeletto.md`, `site/kubeletto/index.html`.
+- 21 November 2026: <https://intelecto.erlangga.co.id> - Buku Pelajaran Digital & LMS Sekolah | Intelecto Erlangga. Used in `docs/idsw-noticeboard.md`, `docs/intelecto.md`, `site/intelecto/index.html`.
+- 21 November 2026: <https://github.com/remotebrowser/remotebrowser> - Remotebrowser/remotebrowser on GitHub. Used in `gallery/web.json`, `site/remotebrowser/index.html`, `site/web/index.html`.
+- 21 November 2026: <https://get-genesis.com> - Genesis by Softion+ — Schema to Cloud. Used in `docs/genesis.md`, `docs/idsw-noticeboard.md`, `site/genesis/index.html`.
+- 21 November 2026: <https://dukkung.com> - Dukkung — Dapatkan bayaran dari karya yang kamu buat. Used in `docs/dukkung.md`, `docs/idsw-noticeboard.md`, `site/dukkung/index.html`.
+- 21 November 2026: <https://codingtool.dev> - CodingTool.dev. Used in `docs/codingtool.md`, `docs/idsw-noticeboard.md`, `site/codingtool/index.html`.
+- 19 November 2026: <https://synthesiagame.com/download> - Synthesia piano game, download page. Not used in this repo.
+- 19 November 2026: <https://synthesiagame.com/About> - Synthesia piano game, about page. Used in `docs/synthesia-piano-practice-tool.md`, `site/synthesia-piano-practice-tool/index.html`.
+- 17 November 2026: <https://dynamicland.org> - Dynamicland. Not used in this repo.
+- 16 November 2026: <https://pub.cba.mit.edu/863.26/site> - HTMAA 2026. Used in `docs/htmaa-2026.md`, `site/htmaa-2026/index.html`.
+- 16 November 2026: `papers.ssrn.com/sol3/papers.cfm?abstract_id=7682724` - SSRN paper 7682724. Could not be checked on 21 Dec 2026. Used in `docs/lemley-software-copyright.md`, `site/lemley-software-copyright/index.html`.
+- 16 November 2026: <https://pan.webis.de> - PAN, a shared platform for research tasks. Used in `site/stylometry-and-pan/index.html`.
+- 16 November 2026: <https://openbsd.amsterdam> - OpenBSD VPS Hosting in Amsterdam: openbsd.amsterdam. Used in `docs/jakarta-tld.md`, `site/jakarta-tld/index.html`.
+- 14 November 2026: <https://c4model.com/images/c4-static.png> - C4 model static diagram image. Not used in this repo.
+- 27 October 2026: <https://typesafe.ai/blog/jev-1-14> - Jev: For the builders AND dreamers - TypeSafe AI Blog. Not used in this repo.
+
+## Own pages and artifacts
+
+- 21 December 2026: <https://vanipy.com/kaji/historitory> - His historitory page (moved to bendang notes). Page moved to <https://vanipy.com/bendang/notes/historitory/>. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/yryvf1aw0077-conversation-with-rosyids-instinct> - Conversation with rosyids instinct. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/xppedrfzhppx-where-your-repos-make-repeat-requests> - Where your repos make repeat requests. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/wfoiv9v4bu5u-instinct-widget-test-app-download> - Instinct widget test app download. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/vno6qhbqvfcg-itdapk-demo-feed> - Itdapk demo feed. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/sjj8ganz7hyf-your-collaboration-conversations> - Your collaboration conversations. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/o8t4dxycrkis-dynamicland-org-digested> - Dynamicland org digested. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/ntkc1rdqt4ci-your-three-feedback-submissions> - Your three feedback submissions. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/ngbdl9ybkgon-your-research-and-where-it-is> - Your research and where it is. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/m61nn7azbeoo-review-each-change-from-your-phone> - Review each change from your phone. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/jrkzrjjfdm8z-irvan-map-wording-for-your-review> - Irvan map wording for your review. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/jiwrhdotpsl7-moving-the-apps-to-com-vanipy> - Moving the apps to com vanipy. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/hgxj93kulbgi-widget-feed-data-backup> - Widget feed data backup. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/h3849epl1kde-edge-ai-demo-lab> - Edge ai demo lab. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/fx6wl7o4pucj-fork-or-keep-our-repos-vs> - Fork or keep our repos vs. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/8hqkm0cnkj2j-twin-account-backup> - Twin account backup. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/7tmv6pnoqith-public-safe-pages-for-review> - Public safe pages for review. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/6we7sxvphgn5-pandu-private-record> - Pandu private record (the pandu repo it belonged to no longer exists). Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/33gn2zhlv9va-your-conversation-with-budis-instinct> - Your conversation with budis instinct. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/2amdyoarxjx5-demo-widgets-for-your-other-apps> - Demo widgets for your other apps. Not used in this repo.
+- 21 December 2026: <https://files.instinct.com/03j503om7zd3-instinct-widget-sync> - Instinct widget sync. Not used in this repo.
+- 19 December 2026: <https://github.com/irvan-putra/bendang/issues/2> - Code checks · Issue #2 · irvan-putra/bendang. Used in `docs/coverage-and-deploy.md`, `site/coverage-and-deploy/index.html`.
+- 18 December 2026: <https://vanipy.com/tumbuh> - Tumbuh - proposals, not a launch. Used in `gallery/honesty.json`, `gallery/web.json`, `site/honesty/index.html`.
+- 18 December 2026: `vanipy.com/kaji/tumbuh` - His kaji tumbuh page (now 404). Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 18 December 2026: <https://vanipy.com/kaji/economics-synthetic> - Cash and time: two break-evens, one hypothetical download. Used in `old-details.md`, `docs/economics-synthetic.md`.
+- 18 December 2026: <https://github.com/irvan-putra/kaji/blob/main/docs/lottie-rive-android-animation.md> - Kaji/docs/lottie-rive-android-animation.md at main · irvan-putra/kaji. Used in `site/lottie-rive-android-animation/index.html`.
+- 18 December 2026: `github.com/irvan-putra/kaji/blob/main/docs/idsw-2026.md` - Kaji docs page idsw-2026.md, which he asked to merge into simak. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 18 December 2026: `github.com/irvan-putra/kaji/blob/main/docs/designing-an-ai-chat-composer.md` - Designing an ai chat composer. Could not be checked on 21 Dec 2026. Used in `site/designing-an-ai-chat-composer/index.html`.
+- 18 December 2026: <https://github.com/irvan-putra/bendang/issues/34> - 3D view, early morph: is the disc meant to be 14 px while the polygons draw at map scale? · Issue #34 · irvan-putra/bendang. Used in `docs/coverage-and-deploy.md`, `site/coverage-and-deploy/index.html`.
+- 15 December 2026: `vanipy.com/kaji/cook` - His cook page (now 404). Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 14 December 2026: `www.canva.com/design/DAHVkYuJ-qQ/9EPL7ZwAT-w1Xc9N0F1XgQ/edit?utm_content=DAHVkYuJ-qQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton` - Canva design. Could not be checked on 21 Dec 2026. Not used in this repo.
+- 14 December 2026: <https://buildclub-brand-kit.vercel.app/build-club/community> - Build Club Community — Build Club Brand Kit. Not used in this repo.
+- 13 December 2026: <https://city-lead-hub.manus.space> - Build Club City Lead Hub. Not used in this repo.
+- 13 December 2026: <https://chatgpt.com/plugins/plugins_6ab57a4dcf6c8191a8bcf70680981eea> - ChatGPT plugin link, which he reported as broken. Not used in this repo.
+- 8 December 2026: `vanipy.com/kaji/bendang/test-pages` - Test pages. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: <https://vanipy.com/kaji/usaciv> - Seems redundant because we have find similar redudant pages. Page moved to <https://vanipy.com/bendang/notes/usaciv/>. Not used in this repo.
+- 7 December 2026: <https://vanipy.com/kaji/game-design> - Move this into bedang subfolder. Page moved to <https://vanipy.com/bendang/notes/game-design/>. Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/yields-data` - Yields data. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: <https://vanipy.com/kaji/bendang/world-map-plan> - Merge into retitle page and headers properly. Page moved to <https://vanipy.com/bendang/notes/world-map-plan/>. Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/world-hex-proposal` - Need shorter title for. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/stage-c-decisions` - Need better title for the one without stage C in title and url. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/map-views-and-interface/#m-view-parity` - Don't forget to update the correction at. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/irvan-picks-record` - Move everything at inside the relevant Kaji page and remove the page, remove the links into this page. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/full-game-layer` - Rewrite it doesn't make sense anymore, consider move out some page content, remove the page, and remove links to the page. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/from-usaciv-to-bendang` - From usaciv to bendang. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: <https://vanipy.com/kaji/bendang/fate-time-and-eras> - Check Reference pages margin, i see for example has too thick one. Page moved to <https://vanipy.com/bendang/notes/fate-time-and-eras/>. Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/endings-review` - Merge and similar other pages. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/economy-and-resources` - Economy and resources. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/details-archive` - Move content of this page into relevant pages, remove the page, and remove the links to the page. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/data-sources` - Move content out, remove the page, remove links to the page. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/conquest-gating` - Merge and similar other pages. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/colonial-framing` - Merge and similar other pages. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/colonial-conquest-endings` - Colonial conquest endings. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: <https://vanipy.com/kaji/bendang/balance-review> - Need shorter title for. Page moved to <https://vanipy.com/bendang/notes/balance-review/>. Not used in this repo.
+- 7 December 2026: `vanipy.com/kaji/bendang/audit-dec-1-6` - Move out, remove the page, remove links to the page. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 7 December 2026: <https://github.com/irvan-putra/skills> - Irvan-putra/skills on GitHub. Used in `gallery/honesty.json`, `site/honesty/index.html`, `site/repo-request-audit/index.html`.
+- 6 December 2026: `vanipy.com/kaji/bendang/world-game-gates` - When did you give me ?. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 4 December 2026: `vanipy.com/pyjogja-talk` - His PyJogja talk page (now 404). Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
+- 4 December 2026: <https://vanipy.com/kaji/indonesian-writing-variety> - Plenty of books, short on variety? Indonesian writing. Used in `docs/indonesian-writing-variety.md`.
+- 4 December 2026: <https://claude.ai/artifact/X3wUYY6wsdK2Z7Cf4Ft3Pg#tulisan> - Claude artifact. Used in `docs/indonesian-writing-variety.md`, `site/indonesian-writing-variety/index.html`.
+- 4 December 2026: <https://chatgpt.com/s/t_6b12becc6684819190d099ddf492b5ee> - Check out this chat. Used in `docs/indonesian-writing-variety.md`, `site/indonesian-writing-variety/index.html`.
+- 24 November 2026: <https://github.com/irvan-putra/irvan-putra.github.io> - Irvan-putra/irvan-putra.github.io on GitHub. Used in `gallery/honesty.json`, `site/honesty/index.html`, `site/repo-request-audit/index.html`.
+- 19 November 2026: <https://claude.ai/artifact/S2xSpXAnGxhMR1AQVBbe9K> - Claude artifact. Not used in this repo.
+- 19 November 2026: <https://claude.ai/artifact/Cp9BuzUKan1wVYM7zwzaHN> - Claude artifact. Not used in this repo.
+- 14 November 2026: <https://github.com/irvan-putra/irvan-putra> - Irvan-putra/irvan-putra on GitHub. Used in `site/repo-request-audit/index.html`, `site/repo-request-audit/data/inventory.json`.
+- 12 November 2026: <https://files.instinct.com/5sht1mbzuaw5-your-links-pages-and-files> - Your links pages and files. Not used in this repo.
+- 31 October 2026: <https://github.com/irvan-putra/pythonid-10-2026> - Irvan-putra/pythonid-10-2026 on GitHub. Used in `gallery/honesty.json`, `site/honesty/index.html`, `site/repo-request-audit/index.html`.
+
+## Events and community
+
+- 11 December 2026: <https://payment.flywire.com/payments> - Flywire - Delivering the most important & complex payments. Not used in this repo.
+- 11 December 2026: <https://docs.google.com/forms/d/e/1FAIpQLSeFb6zY1eso-HbuVlplrGsFKReUIuKjQtloROt5rf5X-8bjCg/viewform> - Google Form for the community-partner report. Used in `site/blockx/index.html`.
+- 11 December 2026: <https://docs.google.com/document/d/1btqR47unCZjmJ_DGfiOTHO4qaFmTTZDb53Np1pfNhnM/edit?usp=sharing> - Captions - Google Docs. Not used in this repo.
+- 11 December 2026: <https://docs.google.com/document/d/1-_k0d_QS9wAMXybwE9ALyekFM2ZqDYNvgBOPcKmgMyw/edit> - Community Partner Brief - Google Docs. Not used in this repo.
+- 11 December 2026: <https://aiupgrade.live/city-leads> - The AI Upgrade city-lead signup. Not used in this repo.
+- 4 December 2026: <https://www.recharge.id/faq> - ReCharge FAQ. Not used in this repo.
+- 3 December 2026: <https://chat.whatsapp.com/BEQxcFzjn7G5Sna24fgiMQ?s=cl&p=i&iam=2> - Build Club Jakarta public group chat, source for the DIY AI pet care page. Not used in this repo.
+- 24 November 2026: `www.payoneer.com` - Payoneer. Could not be checked on 21 Dec 2026. Not used in this repo.
+
+## Social and video
+
+- 19 December 2026: <https://youtube.com/shorts/egW00hiaZ0I?is=JX896VOfgfb7YYQA> - Ragebaiting All My Tools... (Hammer And A Dream ™). Used in `docs/talking-tools.md`, `site/talking-tools/index.html`.
+- 19 December 2026: <https://youtube.com/shorts/c6YTnxaa47I?is=FLVy24JUg9ImJgQi> - Free Wispr Flow Alternative: Google Eloquent Works Offline (The Diff). Used in `docs/on-device-dictation.md`, `site/on-device-dictation/index.html`.
+- 19 December 2026: <https://youtube.com/shorts/VbUa9PmmHMQ?is=fuZGnDV5qKlY1gWh> - Christmas decor idea! #outdoordecor #projector #christmasdecorations (Flipdaddie). Used in `docs/window-projection.md`, `site/window-projection/index.html`.
+- 19 December 2026: <https://youtube.com/shorts/MV42J60LNh4?is=X9rgmh-Ejr5tt0px> - The Retro Hat! #knittingmachine #hat #knitting #diy #hoopandhome (Hoop and Home). Used in `docs/circular-knitting-machine.md`, `site/circular-knitting-machine/index.html`.
+- 19 December 2026: <https://youtube.com/shorts/JlNQRkyd-j0?is=vXVv2BdzecIzNEeQ> - I raided @Glarses's storage unit (tamago2474). Used in `docs/novelty-keyboards.md`, `site/novelty-keyboards/index.html`.
+- 19 December 2026: <https://youtube.com/shorts/C4Z__HOg6dE?is=0ifxmC3q8LebFTaI> - I made THIS for your nightstand or desk (future objects). Used in `docs/iphone-eject-dock.md`, `site/iphone-eject-dock/index.html`.
+- 19 December 2026: <https://youtube.com/@mofon_fe> - The correct channel is. Used in `site/codex-vibe-engineering-meetup/index.html`.
+- 19 December 2026: <https://www.youtube.com/live/-JtyPowKVcI?is=8KM4QYEnYyv487Iv> - Codex Community Meetup Online Jakarta (MOFON). Used in `site/external-link-audit/index.html`, `site/software-factory/index.html`.
+- 18 December 2026: <https://youtube.com/shorts/oEr1cGjMojM?is=mJ3ZdRr-W4bdNF0D> - The mind-blowing animations of Mark Ferrari (dreamwieber). Used in `site/mark-ferrari-color-cycling/index.html`.
+- 18 December 2026: <https://x.com/calebfahlgren/status/2133614002139988278?a=p-9L2tadpBw90pMlkHk&s=19> - X post by @calebfahlgren. Used in `site/flito/index.html`.
+- 13 December 2026: <https://youtu.be/JwrtpiaRfdY> - Free 3D Software For Lazy 3D Artists (InspirationTuts). Used in `docs/dust3d-and-blender.md`, `site/dust3d-and-blender/index.html`.
+- 12 December 2026: <https://youtube.com/shorts/W7NyMqfPQ1g> - AI can be a great study tool if you know the right way to leverage it… (Aaron Dinin). Used in `docs/teach-back.md`, `site/teach-back/index.html`.
+- 12 December 2026: <https://x.com/bot/status/2131436802481467495?a=f3JcGCNIHCjYsWgNxsE&s=19> - X post by @bot. Used in `docs/pointing-at-things.md`, `site/pointing-at-things/index.html`.
+- 12 December 2026: <https://www.instagram.com/stories/buildclub.indo/4050230294332818803> - Instagram story from @buildclub.indo. Used in `site/blockx/index.html`.
+- 12 December 2026: <https://www.instagram.com/share/BAWe8ZCf3l> - Instagram share link (BAWe8ZCf3l). Used in `docs/rust-bioinformatics-from-python.md`, `site/rust-bioinformatics-from-python/index.html`.
+- 11 December 2026: <https://youtu.be/96of8BOgL-w?si=S9gaEY7pM3o2Ep8p> - How AI Is Transforming Java Developers in 2026 (Spring AI, LangChain4j, Copilot) #SpringAI#LangChain (AI FastTrack: Speed-Run Your AI Career). Used in `docs/ai-java-2026.md`, `site/ai-java-2026/index.html`.
+- 11 December 2026: <https://youtu.be/96of8BOgL-w> - How AI Is Transforming Java Developers in 2026 (Spring AI, LangChain4j, Copilot) #SpringAI#LangChain (AI FastTrack: Speed-Run Your AI Career). Used in `docs/ai-java-2026.md`, `site/ai-java-2026/index.html`.
+- 11 December 2026: <https://www.instagram.com/p/Dgyy-pUhsIB> - Instagram post (Dgyy-pUhsIB). Not used in this repo.
+- 11 December 2026: <https://lnkd.in/p/g3NXRWfd> - Upgrade with AI in 3 weeks, no coding required | Annie Liao 🇦🇺 posted on the topic. Not used in this repo.
+- 8 December 2026: <https://www.threads.com/share/BBNYWzD-tu> - Threads post. Used in `docs/arzipku.md`, `site/arzipku/index.html`.
+- 6 December 2026: <http://instagram.com/vianeratmojo> - Instagram profile @vianeratmojo. Used in `docs/crochet.md`, `site/crochet/index.html`.
+- 6 December 2026: <http://instagram.com/knitandcro.id> - Instagram profile @knitandcro.id. Used in `docs/crochet.md`, `site/crochet/index.html`.
+- 5 December 2026: <https://youtu.be/7taOQBfjDyE?si=DelfhvASESOiQThu> - The Loop Is the Product — Roland Gavrilescu, Introspection (AI Engineer). Not used in this repo.
+- 3 December 2026: <https://youtu.be/UF1XhAtoAMI> - Dreamport | Official Trailer | Somnium Space (Somnium Space VR). Used in `site/dreamport/index.html`.
+- 27 November 2026: <https://www.threads.com/@gabriel.chua_/post/DfZKIpzjFdz?xmt=AQG0cjFmoeCdzHeF1Rx8wAmpBTWA_cgac4Tx1CiCwdnqS-GKh3qxVge0wE0wzt3GrXwkYcU> - Video] pakai contoh ini : kenapa hasilnya kaya gini yak 🤣 adakah yang pengalaman bikin konten serupa. mungkin bisa kasih insight workflownya.. Not used in this repo.
+- 24 November 2026: <https://x.com/sarahfim/status/2124910095133745643?a=QEtwSIs_3T3cOIlLSHY&s=19> - X post by @sarahfim. Used in `docs/always-on-bot-patterns.md`, `docs/always-on-bot-transcript.md`, `site/always-on-bot-patterns/index.html`.
+- 21 November 2026: <https://www.instagram.com/infotech_jakarta> - Instagram profile @infotech_jakarta. Used in `docs/infotech-jakarta.md`, `site/infotech-jakarta/index.html`.
+- 20 November 2026: <https://youtu.be/8q0pwh98qmU> - Designing a composer (Sketch Together). Used in `docs/designing-an-ai-chat-composer.md`, `site/designing-an-ai-chat-composer/index.html`.
+- 13 November 2026: <https://youtu.be/y85nqc2zm7M?si=9yrtcSIHooT9tYgB> - How to (Anti) AI Better (Dr. Fatima). Used in `docs/ai-entryism.md`, `site/ai-entryism/index.html`, `site/external-link-audit/index.html`.
