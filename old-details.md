@@ -198,10 +198,6 @@ _Generated illustration for the public research index, not a research record._
   Lemley's U.S.-focused argument about AI-generated software, authorship, licensing and the limits
   of its empirical claims.
 
-- [PAN as a model for sharing research tasks](docs/pan-shared-tasks.md) - what Webis's PAN
-  shared-task series and TIRA do (defined tasks, submitted software that can be re-run), and what a
-  small project could borrow.
-
 - [Android home-screen widgets: which views are allowed, and how taps work in lists](docs/android-home-screen-widget-view-and-tap-constraints.md) -
   Android documentation summary; runtime behavior was not tested.
 - [Android app updates without the APK hunt](docs/android-app-updates.md) - the signing-key and
