@@ -277,8 +277,8 @@ def home():
         + btn("Open", "web/", True)
         + "</div></div><div class='card'>"
         + h2p("Research notes", "research-notes-card")
-        + "<p>Cross-project notes in the repository.</p><div>"
-        + btn("Read", "https://github.com/irvan-putra/kaji#notes")
+        + "<p>Where the research notes live, grouped by subject.</p><div>"
+        + btn("Open", "research-map/", True)
         + "</div></div></div>"
     )
     body += (
