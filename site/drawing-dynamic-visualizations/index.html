@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Drawing dynamic visualizations: the notes and four gaps</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      figure svg {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      figure svg text {
+        font:
+          13px/1 system-ui,
+          sans-serif;
+        fill: #202b29;
+      }
+      figure svg text.small {
+        font-size: 11px;
+        fill: #5c6b66;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Bret Victor&#x27;s addendum</nav>
+      <p class="tag">SOURCE CHECKED · 21 DEC 2026 · AI-WRITTEN</p>
+      <h1>Drawing dynamic visualizations: the notes and four gaps</h1>
+      <p>
+        Irvan&#x27;s ask, 21 Dec 2026: &quot;Kaji this
+        <a
+          href="https://worrydream.com/DrawingDynamicVisualizationsTalkAddendum/"
+          >https://worrydream.com/DrawingDynamicVisualizationsTalkAddendum/</a
+        >
+        and see how we can improve Masak and other projects&quot;. This page
+        covers the addendum. It is Bret Victor&#x27;s follow-up note to his 2013
+        talk
+        <i>Drawing Dynamic Visualizations</i>, posted on 21 May 2013, about a
+        week after the talk went online. It assumes the reader has watched the
+        talk and does not restate it: what it does is explain the design
+        decisions behind the tool in the demo, and then list what the tool could
+        not do.
+      </p>
+      <p>
+        The talk is a video and this note does not transcribe it. Everything
+        below comes from the addendum&#x27;s text, the pages it links, and two
+        published responses to it. <b>Checked 21 Dec 2026.</b>
+      </p>
+      <div class="callout">
+        <b>Short version.</b> Three ideas carry past the tool. A drawing action
+        is the program, so every action has to say exactly what it means, and
+        the tool never guesses an alignment. A sub-picture is a subroutine with
+        algebraic data going in and algebraic measurements plus geometric
+        magnets coming out, and no way to pass geometry in. Program structure
+        stays a plain list of steps while the program data, the picture, is what
+        you manipulate directly, which is how the author argues it is
+        programming but not &quot;coding&quot;, and not visual programming.
+        <br /><br />
+        Four things it cannot do, in the author&#x27;s own list: export a
+        picture, import geometry into a sub-picture, iterate over geometric
+        objects, and abstract over a transformation. Scoping is a fifth, which
+        he calls subtle and challenging. And nothing from the prototype was ever
+        published: as of 21 Dec 2026 the page still says a full research report
+        and the prototype are expected &quot;at some point&quot;, and the
+        discussion of these notes in 2016 already said the tool was never
+        released.
+      </div>
+
+      <h2 id="what-the-notes-add">
+        What the talk showed, and what the notes add<button
+          class="permalink"
+          type="button"
+          data-section="what-the-notes-add"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The addendum&#x27;s first sentence states the talk&#x27;s subject: a
+        tool for creating data-driven graphics through direct-manipulation
+        drawing. You draw one picture, and the tool records what you did as a
+        procedure you can then parameterize, so the same picture redraws itself
+        for other data. The notes exist because a demo can show that working
+        without explaining why the tool behaves the way it does, and because a
+        tool like this makes choices a drawing program never has to make.
+      </p>
+      <p>
+        The sharpest of those choices is stated at the top of the snapping
+        section. A drawing program can be forgiving, because it makes one
+        picture: guessing that the artist wanted two things aligned costs
+        nothing if the guess is wrong, since the picture is the end of the work.
+        Here the drawing becomes a procedure that must run correctly on the next
+        dataset, so a guess that happens to look right on the example becomes a
+        bug on data nobody has seen yet. That single sentence is the reason for
+        most of what follows.
+      </p>
+
+      <h2 id="snapping">
+        Snapping: the drawing action is the procedure<button
+          class="permalink"
+          type="button"
+          data-section="snapping"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The addendum contrasts the tool with OmniGraffle, which snaps an object
+        to whatever alignment looks likely. That magic is helpful when drawing a
+        static picture and would be a hazard here, so the tool removes it: you
+        cannot simply drag an object. You start dragging from a specific point
+        on it, shown as a small blue dot, and the object snaps that point to the
+        target. Dragging from the top-right corner of a rectangle means the
+        rectangle&#x27;s top-right corner goes where you dropped it, and nothing
+        else.
+      </p>
+      <p>
+        One ambiguity could not be designed away. Snap points overlap: the end
+        of a line, the centre of a circle and the centre of the canvas can sit
+        on the same spot while you draw, and may separate under other data. The
+        tool picks one heuristically and lets you press Tab to cycle through the
+        candidates, highlighting the chosen object in yellow and naming the
+        choice in a caption above the canvas. The same applies to the point you
+        start from.
+      </p>
+      <p>
+        Two smaller actions complete the set. Every object offers snap points,
+        and you can also snap to the intersection of any two objects, which the
+        addendum calls essential to classical geometric constructions and offers
+        as a way to express computation through geometry instead of algebra. The
+        example is a Fourier series construction from a 1929 book, with the
+        admission that he has not made much use of intersections and is probably
+        not yet &quot;thinking geometrically&quot; enough. The second is the
+        glomp modifier, held down to snap to an arbitrary position along an
+        object; that position can then be parameterized, which is how the
+        procedure walks along a path, as in a dotted border.
+      </p>
+
+      <h2 id="sub-pictures">
+        Sub-pictures: a subroutine with two doors out and none in<button
+          class="permalink"
+          type="button"
+          data-section="sub-pictures"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A picture can be placed inside another picture, and the addendum is
+        explicit that this is what it is for: a sub-picture is a subroutine,
+        because it encapsulates and abstracts a piece of computation. Once there
+        is encapsulation, the question is how information gets in and out, which
+        is where the design gets interesting.
+      </p>
+      <p>
+        The tool carries two kinds of information, and they use different doors.
+        Algebraic information travels through variables. Geometric information
+        travels through positions and objects. A sub-picture imports algebraic
+        information through data variables, whose definitions the outer picture
+        can override with expressions evaluated when the sub-picture is created,
+        including expressions over the canvas at that moment. It exports
+        algebraic information through measurement variables, defined like data
+        variables but evaluated after the procedure has finished, so they can
+        use anything computed inside. It exports geometric information through
+        magnets: a magnet is drawn like any other object, does not appear in the
+        final picture, and gives the outer picture one point to snap to. From
+        outside, everything else inside is inaccessible, and without a magnet
+        the outer picture can only snap to the bounding box.
+      </p>
+      <figure>
+        <svg
+          viewBox="0 0 640 300"
+          role="img"
+          aria-label="Diagram of a sub-picture's information channels: algebraic data goes in, algebraic measurements and geometric magnets come out, and there is no channel for geometric information going in."
+        >
+          <defs>
+            <marker
+              id="sp-arrow"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="5"
+              markerHeight="5"
+              orient="auto-start-reverse"
+            >
+              <path d="M0,0 L10,5 L0,10 z" fill="#156c60" />
+            </marker>
+          </defs>
+          <rect
+            x="8"
+            y="8"
+            width="624"
+            height="284"
+            rx="10"
+            fill="none"
+            stroke="#c9d3cd"
+          />
+          <text x="22" y="30" class="small">outer picture</text>
+          <rect
+            x="300"
+            y="70"
+            width="170"
+            height="160"
+            rx="10"
+            fill="#e8efe9"
+            stroke="#156c60"
+          />
+          <text x="316" y="94">sub-picture</text>
+          <text x="316" y="114" class="small">the drawing steps</text>
+          <text x="316" y="132" class="small">(a subroutine)</text>
+
+          <path
+            d="M120,95 L292,95"
+            stroke="#156c60"
+            stroke-width="2"
+            marker-end="url(#sp-arrow)"
+          />
+          <text x="120" y="86">data variables</text>
+
+          <path
+            d="M292,160 L120,160"
+            stroke="#156c60"
+            stroke-width="2"
+            marker-end="url(#sp-arrow)"
+          />
+          <text x="120" y="151">measurements</text>
+          <text x="120" y="176" class="small">computed after the steps</text>
+
+          <path
+            d="M292,220 L120,220"
+            stroke="#156c60"
+            stroke-width="2"
+            marker-end="url(#sp-arrow)"
+          />
+          <text x="120" y="211">magnets</text>
+          <text x="120" y="236" class="small">points to snap to</text>
+
+          <path
+            d="M120,268 L292,268"
+            stroke="#a2534b"
+            stroke-width="2"
+            stroke-dasharray="6 5"
+          />
+          <path
+            d="M198,258 L214,278 M214,258 L198,278"
+            stroke="#a2534b"
+            stroke-width="3"
+          />
+          <text x="120" y="290" class="small">
+            geometric information in: no way to do it
+          </text>
+        </svg>
+        <figcaption>
+          The addendum&#x27;s own accounting of what a sub-picture can pass:
+          variables and measurements are algebraic, magnets are geometric, and
+          the missing arrow is the author&#x27;s list of future work. Drawn for
+          this page; the source has screenshots instead.
+        </figcaption>
+      </figure>
+      <p>
+        The missing door is the one the addendum keeps coming back to: there is
+        no way for a sub-picture to import geometric information, so a
+        sub-picture always starts from an empty canvas and cannot be handed an
+        object to modify. Recursion does work, with an arbitrary depth limit,
+        and the author credits Toby Schachman&#x27;s Recursive Drawing for the
+        idea while saying he has not found recursion very useful.
+      </p>
+
+      <h2 id="control-flow">
+        Control flow: loops over columns, conditionals over steps<button
+          class="permalink"
+          type="button"
+          data-section="control-flow"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        There are two control-flow mechanisms, and both are made by selecting a
+        range of steps and pressing a key. A loop&#x27;s bounds are expressions.
+        What is unusual, and in the addendum&#x27;s own word questionable, is
+        what a loop iterates over: columns of data. On each pass one column is
+        selected, and an array variable&#x27;s token refers to that
+        column&#x27;s value, so arrays dereference implicitly and the loop index
+        is usually unnecessary. The author chose this because it was the
+        simplest thing that worked, and names the costs himself: it only fits
+        flat, spreadsheet-like data with no trees, and it limits nested loops,
+        because an inner loop cannot reach the data selected by the outer one.
+        An &quot;all items&quot; token exists as an escape hatch, which he calls
+        probably too much of a back door to the implementation.
+      </p>
+      <p>
+        A conditional is a selected range of steps plus an expression. The
+        example is a bar chart with the number written inside each bar, and the
+        problem that the text falls out of the bottom when a bar is short. The
+        fix is drawn rather than coded: draw a guide from the text to the bottom
+        of the canvas, measure it, and if the line goes up instead of down the
+        text is below the canvas, so move the text above the bar. That is the
+        conditional, expressed as a measurement of the picture rather than as a
+        comparison of numbers.
+      </p>
+      <p>
+        Scope is conventional and lexical, and it is the part the addendum is
+        least happy with. Objects created inside a loop or a conditional belong
+        to it: they are rendered, but a step outside cannot reference or snap to
+        them. So two dots drawn on different iterations cannot be joined by a
+        line, and the workarounds are the ones a programmer would recognize, an
+        object outside the loop to remember the previous position, or a path
+        object that accumulates points. The frustration is specific to a drawing
+        tool: the objects are visible on the canvas, so the artist is tempted to
+        use them and cannot. Allowing it would open ambiguity the author does
+        not want to resolve, and he leaves the area as future work.
+      </p>
+
+      <h2 id="export">
+        Export, and the four things it could not do<button
+          class="permalink"
+          type="button"
+          data-section="export"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The editor is separate from the runtime that interprets and draws the
+        picture, and the intent was that a picture could be exported as a
+        standalone JavaScript file, dropped into a webpage, given data through
+        its own API, rendered into a canvas and queried for its measurements.
+        That was not implemented. The stated reasons are library conflicts and
+        &quot;other JavaScript nonsense&quot;, which is an honest reason and
+        also the point where the tool stops being a tool.
+      </p>
+      <p>
+        The challenges section lists what the author knew was missing: scoping,
+        with paths called particularly hairy because a path&#x27;s points can be
+        created in different scopes from each other and from the path itself;
+        iteration over geometric objects, since you cannot ask to rotate every
+        rectangle on the canvas; and abstraction over geometric transformations,
+        since sub-pictures are the only abstraction there is and they start from
+        an empty canvas. A procedure that takes an object and turns it upside
+        down, or strokes it with a dotted border, is the thing he wants and does
+        not have, and it is the same hole as the missing geometry import.
+      </p>
+      <p>
+        The export gap matters more than it looks, because it is the same
+        argument the FAQ uses against inference. A component has to ship and
+        work deterministically somewhere unknown. Without export, nothing drawn
+        in this tool ships anywhere: the picture lives in the editor that made
+        it.
+      </p>
+
+      <h2 id="faq">
+        The FAQ: programming, not coding, and not visual programming<button
+          class="permalink"
+          type="button"
+          data-section="faq"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The first question is whether this is programming, and the answer is
+        yes: the artist is creating a computer program, and is required to think
+        procedurally and abstractly. What he denies is that it is
+        &quot;coding&quot;, on the grounds that the artist never directly
+        manipulates a symbolic representation, with the comparison that drawing
+        in Illustrator is not coding in PostScript. The rest of the answer is a
+        cultural argument rather than a technical one. We have people trained to
+        think in procedural abstractions and people trained to think in
+        pictures, and nobody who does both, because the medium for doing both
+        did not exist. He compares it to 3D modelling, which became an art
+        discipline only once Maya and its peers existed, and says the
+        interesting question is not whether today&#x27;s programmers will learn
+        direct manipulation or today&#x27;s artists will learn abstraction, but
+        whether new people grow up free of both habits.
+      </p>
+      <p>
+        The second question is whether this is visual programming, and the
+        answer is no, with a definition worth keeping. A visual programming
+        language represents and lets you manipulate the program&#x27;s
+        <i>structure</i> graphically, the way a circuit diagram shows
+        components. This tool&#x27;s structure is a conventional list of textual
+        instructions, and the only direct manipulation of it is selecting
+        instructions to loop or delete. What is manipulated graphically is the
+        program&#x27;s <i>data</i>, the runtime picture, and the structure is
+        built up implicitly by drawing.
+      </p>
+      <p>
+        He then places the tool among its relatives, and the placement is more
+        useful than the label. It is close to programming by example, since both
+        start from a concrete instance of the wanted output, but a
+        programming-by-example system generalizes by inference, which is fine
+        when the person is there to check the generalization and wrong for a
+        component that must ship and behave deterministically. This tool
+        generalizes by explicit parameterization instead: do a scale by 50%,
+        then replace the 50% with an expression. It is close to constraint-based
+        drawing, Sketchpad and Chimera and Briar, except those produce static
+        pictures that take no input data. The nearest everyday relative is the
+        macro recorder: your actions become a procedure you can edit, and the
+        useful actions are the semantically rich ones. The addendum also says
+        this is his third attempt at the problem, after the inference-from-
+        snapshots idea in Magic Ink&#x27;s Designing a Design Tool and
+        Substroke, which parameterized the drawing history, and that it grew out
+        of the animation tool in Stop Drawing Dead Fish.
+      </p>
+
+      <h2 id="claims">
+        What is claimed and what is demonstrated<button
+          class="permalink"
+          type="button"
+          data-section="claims"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Claim</th>
+            <th>Where it stands</th>
+            <th>What supports it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A drawing action can express intent unambiguously.</td>
+            <td>Demonstrated for the actions shown.</td>
+            <td>
+              The corner drag and the snap-point cycle; the addendum concedes
+              that overlapping points still need the Tab key.
+            </td>
+          </tr>
+          <tr>
+            <td>A sub-picture is a subroutine.</td>
+            <td>Half of one.</td>
+            <td>
+              Data goes in; measurements and magnets come out; geometry cannot
+              go in, so a sub-picture cannot modify an object handed to it.
+            </td>
+          </tr>
+          <tr>
+            <td>The picture is a program.</td>
+            <td>Demonstrated.</td>
+            <td>
+              The steps are a list you can select, loop and make conditional,
+              and the examples in the notes are built that way.
+            </td>
+          </tr>
+          <tr>
+            <td>This is programming, not coding.</td>
+            <td>Argued.</td>
+            <td>
+              Rests on what counts as a symbolic representation; the instruction
+              list is visible on screen while you draw.
+            </td>
+          </tr>
+          <tr>
+            <td>Computation can run through geometric construction.</td>
+            <td>Asserted, barely used.</td>
+            <td>
+              The Fourier construction from the 1929 book, plus the
+              author&#x27;s note that he has not used intersections much.
+            </td>
+          </tr>
+          <tr>
+            <td>New kinds of people will grow around the medium.</td>
+            <td>Prediction.</td>
+            <td>
+              The 3D-modelling analogy. No evidence is offered, and none could
+              be, since the tool was never released.
+            </td>
+          </tr>
+          <tr>
+            <td>A drawn picture can be exported and shipped.</td>
+            <td>Not built.</td>
+            <td>
+              Export is unimplemented, and no report or prototype has been
+              published as of 21 Dec 2026.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="arguing">
+        Worth arguing with<button
+          class="permalink"
+          type="button"
+          data-section="arguing"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The best published pushback is Brent Yorgey&#x27;s
+        <a
+          href="https://byorgey.wordpress.com/2013/10/18/in-defense-of-drawing-by-coding/"
+          >In defense of drawing by coding</a
+        >, written in October 2013. His point is that using the tool is still
+        programming, with a graphical interface over a structured imperative
+        program, and that you can see the program on the left of the screen. A
+        graphical interface cannot cover every case: data in another format,
+        preprocessing that is not trivial, shapes the interface does not offer.
+        What he wants is a continuum between manipulating the picture and
+        manipulating symbols, with a way to move between them, and he names the
+        hard question that follows: if an edit in the picture has to become an
+        edit in the code, how is that done consistently?
+      </p>
+      <p>
+        A commenter on that post, Derek Elkins, replied that the two of them
+        mostly agree, because the target of the argument is &quot;coding&quot;,
+        not programming, and the FAQ says as much. That settles the word and not
+        the substance. The addendum never describes editing the instruction list
+        directly, beyond selecting steps for a loop or a conditional, so the
+        picture is the only surface, and Yorgey&#x27;s bidirectional question is
+        left open.
+      </p>
+      <p>
+        The strongest criticism is empirical. The tool was never released. The
+        addendum promises a full research report and the prototype with it, and
+        as of this check the page still carries that promise and links neither.
+        A
+        <a href="https://news.ycombinator.com/item?id=12469941"
+          >2016 discussion of these notes</a
+        >
+        opens with a reader saying it is too bad the tool was never actually
+        released, and the replies point at what came instead:
+        <a href="https://aprt.us/">Apparatus</a>, Toby Schachman&#x27;s hybrid
+        graphics editor and programming environment for interactive diagrams;
+        <a href="http://tonysherbondy.github.io/datadrawer/">DataDrawer</a>,
+        whose own page says its authors waited for a tool that implemented the
+        ideas and built one when nothing surfaced; and PaintCode&#x27;s
+        <a href="https://www.paintcodeapp.com/documentation/using-variables"
+          >variables and expressions</a
+        >
+        in a commercial drawing app. So the ideas did land, in other
+        people&#x27;s tools. What this page can support is that the design was
+        possible in 2013, not that it is a tool anyone can use.
+      </p>
+      <p>
+        Two smaller arguments are worth having. The &quot;not coding&quot; line
+        is definitional: the difference it names is which representation you
+        touch, not whether symbols are involved, and the instruction list is
+        right there on screen. And the geometric-construction claim is older
+        than the tool: constraint-based geometry, the family Sketchpad started,
+        has done intersections and constructed points for decades, which the
+        addendum credits. What is new here is using a construction as the
+        computation, and by the author&#x27;s own account he had barely tested
+        that when he wrote the note.
+      </p>
+      <p>
+        The cultural prediction is the part with no evidence either way. The 3D
+        analogy can be read backwards: Maya spread because studios needed it and
+        paid for it, not because a generation was grown for it first. A tool
+        with no export and no release has no path to that kind of adoption, so
+        the prediction is untested rather than wrong.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The addendum:
+          <a
+            href="https://worrydream.com/DrawingDynamicVisualizationsTalkAddendum/"
+            >Additional Notes on &quot;Drawing Dynamic Visualizations&quot;</a
+          >, Bret Victor, 21 May 2013. Read in full on 21 Dec 2026.
+        </li>
+        <li>
+          The talk:
+          <a href="https://vimeo.com/66085662">Drawing Dynamic Visualizations</a
+          >, Vimeo. Not transcribed here; the addendum&#x27;s own summary of it
+          is what this page relies on.
+        </li>
+        <li>
+          Earlier work the addendum cites:
+          <a href="https://worrydream.com/DynamicPicturesMotivation/"
+            >Dynamic Pictures</a
+          >,
+          <a href="https://worrydream.com/MagicInk/#designing_a_design_tool"
+            >Designing a Design Tool</a
+          >
+          in Magic Ink,
+          <a href="https://worrydream.com/substroke/">Substroke</a>,
+          <a href="https://worrydream.com/LearnableProgramming/"
+            >Learnable Programming</a
+          >, <a href="https://vimeo.com/64895205">Stop Drawing Dead Fish</a>,
+          <a href="http://recursivedrawing.com">Recursive Drawing</a>.
+        </li>
+        <li>
+          Prior art the addendum names:
+          <a href="http://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-574.pdf"
+            >Sketchpad</a
+          >,
+          <a href="http://acypher.com/wwid/Chapters/12Chimera.html">Chimera</a>,
+          <a
+            href="http://research.cs.wisc.edu/graphics/Papers/Gleicher/CMU/briar.pdf"
+            >Briar</a
+          >, and the
+          <a href="http://en.wikipedia.org/wiki/Macro_recorder"
+            >macro recorder</a
+          >.
+        </li>
+        <li>
+          Responses:
+          <a
+            href="https://byorgey.wordpress.com/2013/10/18/in-defense-of-drawing-by-coding/"
+            >In defense of drawing by coding</a
+          >, Brent Yorgey, 18 Oct 2013, with its comment thread;
+          <a href="https://news.ycombinator.com/item?id=12469941"
+            >the 2016 discussion</a
+          >
+          of these notes.
+        </li>
+        <li>
+          Tools the 2016 discussion points at:
+          <a href="https://aprt.us/">Apparatus</a>,
+          <a href="http://tonysherbondy.github.io/datadrawer/">DataDrawer</a>,
+          <a href="https://www.paintcodeapp.com/documentation/using-variables"
+            >PaintCode variables</a
+          >.
+        </li>
+      </ul>
+      <p>
+        The images on the source page are the author&#x27;s screenshots and
+        videos, and none is copied here. The one diagram on this page is drawn
+        for it, from the addendum&#x27;s description of a sub-picture&#x27;s
+        channels.
+      </p>
+      <p>
+        For the site as a whole rather than this talk, the worrydream.com digest
+        in utak reads all 62 of its pages and gives this talk a single line; it
+        is the place to start if the rest of Victor&#x27;s work is the subject.
+      </p>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
