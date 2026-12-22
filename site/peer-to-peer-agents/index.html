@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Peer-to-peer agents: what a design with no server can carry</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 22 Dec 2026</nav>
+      <h1>Peer-to-peer agents: what a design with no server can carry</h1>
+      <p>
+        Three agent workspaces read on this site in one day all put a single
+        privileged component in the middle. NOCA has a task runtime that decides
+        which of the model's proposals take effect. Monid has a hosted gateway
+        that holds the balance, the catalog and the settlement. Pi Roam has a
+        server that holds the places, the roles and the sessions. None of them
+        is peer-to-peer, and the remark that started this note was that they are
+        all client and server. The interesting question is not why they chose
+        that, because the answer is short and mostly about money. It is which of
+        the things the middle does actually need one. Each part gets one of
+        three answers: a design with no server carries it, carries it badly and
+        why, or cannot carry it at all. The last section is the one that decides
+        a phone. <b>Checked 22 Dec 2026.</b>
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Read for this note: the three projects' own
+        repositories and documentation, as set out in the
+        <a href="../noca/">NOCA</a>, <a href="../monid/">Monid</a> and
+        <a href="../roam/">Pi Roam</a> notes on this site, and the primary
+        documents for the mechanisms a serverless design would use: the chatmail
+        relay documentation and Delta Chat's help, the AT Protocol's identity,
+        DID and self-hosting guides with the PLC directory, Automerge's conflict
+        semantics, Android's application-sandbox documentation, GNU Taler's
+        documentation, and Certificate Transparency. Nothing was installed or
+        run: no relay was deployed, no personal data server was started, no
+        wallet was funded and no CRDT was synchronised. Every statement about
+        how one of the three behaves is read from its code and documentation,
+        not observed.
+      </div>
+
+      <h2 id="three-jobs">
+        What the middle is doing, in three parts<button
+          class="permalink"
+          type="button"
+          data-section="three-jobs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        A server in these designs is not one job. It is at least three, and they
+        fail separately.
+      </p>
+      <ul>
+        <li>
+          <b>A single writer.</b> One place where a decision is made once and
+          the order of events is kept. NOCA's runtime, Monid's settlement, Pi
+          Roam's role table.
+        </li>
+        <li>
+          <b>A rendezvous.</b> Somewhere both sides can reach when they are not
+          online at the same moment. A phone is asleep most of the day and
+          changes address.
+        </li>
+        <li>
+          <b>A meter.</b> Someone who can quote a price, refuse service and
+          settle a debt.
+        </li>
+      </ul>
+      <p>
+        Once the middle is split this way, the observation gets more interesting
+        rather than less. Two of the three keep the single writer on the
+        person's own machine: NOCA's runtime is a process you run, and Pi Roam
+        is a server on your hardware. Monid is the only one whose middle belongs
+        to somebody else, and it is the only one selling access to other
+        people's APIs. So "client and server" is really two questions, whose
+        machine and can it be swapped, and a peer-to-peer design only answers
+        the first. What it deletes is the second.
+      </p>
+
+      <h2 id="worked-examples">
+        What each of the three keeps in the middle<button
+          class="permalink"
+          type="button"
+          data-section="worked-examples"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <b>NOCA.</b> The middle is a task runtime, and it exists because a
+        completion claim is not completion. The model proposes plans, actions
+        and completion assessments; the runtime outside it decides which take
+        effect, owns the task state, and decides when the task is done. Around
+        that: a SQLite database and an artifacts directory that hold everything
+        a task needs, so it can be paused, resumed and replanned; approvals
+        bound to the exact action, its arguments and the observation it was
+        chosen from, refused when that observation has gone stale; in-flight
+        actions written down before dispatch and reconciled after a crash; a
+        completion gate that will not accept "done" without a citation to an
+        observation recorded during the run; provider keys kept in a router on
+        the host and added on the way out, with the sandbox holding one
+        credential for its own target; and three authenticated services on the
+        target machine, screen, browser and terminal, that are the only way in.
+      </p>
+      <p>
+        <b>Monid.</b> The middle is money and the catalog behind it. The open
+        repository is the connector standard and the engine: 812 endpoint
+        definitions from 40 providers, a compiler that turns a declarative
+        endpoint into an inert document with hash-pinned functions, and an
+        execution pipeline that validates, builds the request without the
+        credential, injects the credential at egress, settles usage on the
+        vendor's raw response and only then maps the output. What the hosted
+        service holds is everything that needs a party: the balance, the live
+        health and latency of every endpoint, the billing relationships with the
+        providers, and the catalogue as it is actually served.
+      </p>
+      <p>
+        <b>Pi Roam.</b> The middle is a server you run, and it holds places,
+        roles and sessions. A person, a group or a session's agent holds a role
+        at a place or on a thing, Viewer, Participant, Editor or Admin; a role
+        holds below it unless the place is private; what a role may do with a
+        kind of thing is that kind's own ticks, Read, Write and Use; and an
+        agent is Editor of its own session and at most Participant on what comes
+        from above. Everything beyond a small base is a plugin, including the
+        coding app. There is no HTTP API: the command talks to the server over a
+        socket in the private data directory and sends no token, so the
+        operating system user is the whole trust boundary. There is also no
+        sandbox, and the documentation says so: agents run with full access to
+        the machines they work on, and the roles govern things inside Roam, not
+        what an agent may do in a shell.
+      </p>
+      <p>
+        The common shape is not "a server". It is a single writer: one process
+        that decides once and keeps one order of events. None of the three is a
+        consensus system, and none of them has two nodes that have to agree.
+        That is the finding worth carrying forward, because a design with no
+        server has to either keep that order somewhere or do without it, and
+        those are different problems per part.
+      </p>
+
+      <h2 id="approvals">
+        Approvals, and the record of what was done<button
+          class="permalink"
+          type="button"
+          data-section="approvals"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <b>Carries</b>, for one person's work. <b>Carries badly</b> when a
+        second party has to rely on the record. <b>Cannot</b> carry a decision
+        that several people hold.
+      </p>
+      <p>
+        NOCA's approvals are the most careful part of it and the least dependent
+        on being remote. An approval there is a tuple: the exact action, its
+        arguments, and the observation it was chosen from, by identity and
+        generation, refused if the screen has moved on. A pre-approval is
+        dropped after a crash, and an action whose outcome is uncertain is
+        reconciled with the person instead of replayed. All of that is logic in
+        one process, and it can run in a phone's app process. The record is the
+        same: an append-only log on the device, each entry signed by a key on
+        the device, holding the action, the hash of what the model was looking
+        at, the yes, and what happened.
+      </p>
+      <p>
+        <b>What replaces the server:</b> the device's key and its own log, with
+        a second copy on a second device synchronised as a CRDT. Automerge
+        merges concurrent edits with no coordinator, chooses one winner
+        deterministically when two writers touch the same field, and keeps the
+        loser in a conflicts object so a person can see it rather than lose it.
+        A hash chain makes an edit visible; it does not make it impossible, and
+        the difference is the whole of the next paragraph.
+      </p>
+      <p>
+        <b>What breaks:</b> a log on one phone is lost with the phone, so the
+        backup is your own encrypted copy somewhere; and the chain proves
+        consistency to whoever holds a copy, not to a stranger. The moment
+        somebody else has to rely on the record, the middle comes back in a
+        smaller form. Co-signed receipts cover the two-party case: the other
+        side's agent signs "received this, did that", and each side holds a
+        proof of the exchange without either holding the other's log. Beyond
+        that you need a witness, which is the pattern Certificate Transparency
+        uses for certificates: an append-only log that is published, so that two
+        different stories about the same moment can be caught. A transparency
+        log is a service even when it is public and replicated, and there is no
+        way around that one, because proving to a third party that you did not
+        equivocate requires somebody else to have seen the entry.
+      </p>
+      <p>
+        A shared decision is the other failure. If several people hold one
+        approval that may be spent once, that is a small consensus problem, and
+        the honest workaround is to nominate one device as the decider, which is
+        a single writer again, now on a phone that might be asleep.
+      </p>
+
+      <h2 id="metering">
+        Metering and payment<button
+          class="permalink"
+          type="button"
+          data-section="metering"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p><b>Carries</b> as a budget. <b>Cannot</b> carry a bill.</p>
+      <p>
+        Monid is the clearest case in the three. It holds the balance, prices
+        the call before it runs, settles from the vendor's raw response before
+        anything is mapped, and settles at zero when the call fails. None of
+        that is a protocol problem. It is the arithmetic of an open-source app:
+        every install would need its own account, its own key and its own funded
+        balance, so the app would ask its user to set up billing with a third
+        party before the first useful answer. A prepaid balance is a shared
+        liability, and a shared liability needs a holder.
+      </p>
+      <p>
+        <b>What replaces the server, for a budget:</b> nothing needs to. A
+        budget is a number the person sets, and the device can hold it and
+        enforce it. The design worth copying is Monid's and it is four lines:
+        the price is declared before the call, shown before the call, settled
+        from what came back, and zero when the call failed. A phone assistant
+        can do that locally with a counter and a signed price list, and it needs
+        no meter, because nobody is charging the owner.
+      </p>
+      <p>
+        <b>What replaces the server, for a payment:</b> a counterparty, which is
+        not the same thing as a server but is not nothing either. GNU Taler is
+        the strongest version of the argument that paying needs no account: the
+        payer sends money to an exchange and receives blinded digital cash, pays
+        a merchant without the merchant learning who paid, and registers
+        nowhere. It still has an exchange holding the money, a merchant
+        redeeming it, and an auditor, because the exchange has to be supervised
+        like a bank. Crypto rails make the same substitution with a network
+        instead of an exchange, which is why Monid offers x402 as a second way
+        to pay per run, and they trade a balance-holder for a key to guard, a
+        volatile unit and a fee floor. No rail removes the counterparty. It
+        changes who it is.
+      </p>
+      <p>
+        <b>What breaks:</b> refunds and disputes, which need somebody with the
+        authority to reverse a charge, and the shared balance above. Nothing
+        breaks until money moves, and then everything does, because "the call
+        failed and I was charged" has nobody to appeal to.
+      </p>
+
+      <h2 id="catalog">
+        The catalog of what is available<button
+          class="permalink"
+          type="button"
+          data-section="catalog"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <b>Carries</b> as a file. <b>Carries badly</b> when it has to be live.
+        <b>Cannot</b> carry a commercial catalogue.
+      </p>
+      <p>
+        A catalogue of what an agent can do is data, and data travels without a
+        server: a signed file, shipped with the app or fetched from a static
+        host, carrying each entry's description, its price, and when it was last
+        checked. The description matters more than the plumbing. Monid's own
+        documentation makes the entry's text the product, because the text is
+        what a chooser ranks and reads, and the same is true when the chooser is
+        a person reading a settings screen.
+      </p>
+      <p>
+        <b>Carries badly:</b> the live half. Monid ranks by observed p50 and p95
+        latency and current health across every caller, and that is aggregate
+        observation. With no middle, each device measures for itself, which is
+        fine for a dozen entries and useless for eight hundred, or devices
+        gossip their observations to each other, which is gameable by whoever is
+        reporting.
+      </p>
+      <p>
+        <b>Cannot:</b> the commercial catalogue, which is 112 providers, their
+        terms, a billing relationship with each, and somebody accountable when
+        an entry says something it does not do. That is an organization, not a
+        protocol, and it is the part of Monid that no amount of open source
+        replaces: the repository is the standard and the engine, and the
+        marketplace is the service.
+      </p>
+      <p>
+        <b>What breaks:</b> freshness and blame. A signed snapshot tells you
+        when it was signed, not whether it is still true, and nobody is
+        answerable for an entry that went wrong.
+      </p>
+
+      <h2 id="discovery">
+        Discovery and identity<button
+          class="permalink"
+          type="button"
+          data-section="discovery"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <b>Carries</b> for a key and an invite. <b>Carries badly</b> for a name.
+        <b>Cannot</b> carry reputation.
+      </p>
+      <p>
+        Delta Chat is the working proof that an identity needs no account. Two
+        people meet by scanning a QR code or sending an invite link, the code
+        carries a public key, and from then on every message and every
+        attachment is end-to-end encrypted. The relay sees two randomly
+        generated addresses and a message size, because there is no registration
+        behind either address for it to read. Delta Chat's help is explicit that
+        there is no public discovery, on purpose: you decide your contacts. That
+        is the shape a phone assistant wants, an identity that is a key handed
+        over once, in person or in a private message.
+      </p>
+      <p>
+        <b>Carries badly:</b> names. A name a stranger can type resolves through
+        something. In the AT Protocol's case a handle is a DNS name, resolved to
+        a DID, resolved to a DID document that lists the keys and the server
+        holding the data. atproto gets the important half right: the identity is
+        yours, the keys can rotate, and the repository can move to another host.
+        The resolution is still a service. The PLC directory is a strongly
+        consistent global registry of over 40 million identifiers, run by a
+        steward, with no blockchain under it. That is the right trade, and it is
+        still a middle.
+      </p>
+      <p>
+        <b>Cannot:</b> revocation a stranger will honour, and reputation at
+        scale. With no shared view, a blocked key returns as a new key, and a
+        new identity costs nothing. That is exactly why chatmail relays rely on
+        invites and strict crypto and run no spam or IP-reputation checks at
+        all. Sybil resistance is the part peer-to-peer has never solved cheaply,
+        and every design that has solved it has done so with a cost: a phone
+        number, a proof of work, a vouch from somebody trusted, or an account.
+      </p>
+      <p>
+        <b>What breaks:</b> names, blocking, and the ability to prove to a
+        stranger that this key is the same person as before.
+      </p>
+
+      <h2 id="sandbox">
+        The sandbox that contains the agent<button
+          class="permalink"
+          type="button"
+          data-section="sandbox"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <b>Carries</b>, and it is the part a phone does better than a server.
+      </p>
+      <p>
+        Containment is not a network service. On a phone it is the kernel: each
+        app gets its own user ID, its own SELinux domain since Android 9, a
+        seccomp filter since Android 8 and a scoped view of storage since
+        Android 10, so an agent inside an app reaches what the app was granted
+        and nothing else. The boundary is below the app, and the app cannot
+        negotiate with it. No server is involved, and adding one would make the
+        boundary weaker, because it would move the agent's work somewhere the
+        operating system does not isolate.
+      </p>
+      <p>
+        <b>Carries badly:</b> as soon as the agent has to act somewhere else.
+        NOCA is the honest version of that. Three authenticated services on the
+        target, screen, browser and terminal; a network policy that admits those
+        ports and nothing else; one credential inside the sandbox for its own
+        target, with provider keys kept on the host and added to the request on
+        the way out. That is a host, and the containment cannot be had without
+        it: whoever runs the machine the agent is touching is the one who
+        enforces.
+      </p>
+      <p>
+        <b>Cannot:</b> contain an agent that has been given a shell on a machine
+        other people use. Pi Roam says so itself, and it is the sharpest thing
+        in its documentation: agents run with full access to the machines they
+        work on, the same mode as its command-line agent, and the roles govern
+        what an agent may do with things in Roam, not what it may do in a shell.
+        A permission model without a sandbox is a permission model with a hole
+        in it, and the hole is where the interesting accidents happen.
+      </p>
+      <p>
+        <b>What breaks:</b> nothing on the phone, which is the point. Off it,
+        everything: the credential split, the network policy and the recording
+        are all properties of the far side.
+      </p>
+
+      <h2 id="reach">
+        Reach, which the parts above do not cover<button
+          class="permalink"
+          type="button"
+          data-section="reach"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <b>Carries badly, and never for free.</b>
+      </p>
+      <p>
+        A phone is asleep, behind a translating router, and changes address.
+        None of the parts above decides whether a message sent at three in the
+        morning arrives, and that is the one thing a phone genuinely cannot do
+        alone: somebody has to hold the ciphertext until the device wakes. This
+        is not one of the five parts the question named, and it is the one that
+        decides the phone, which is why it has its own section.
+      </p>
+      <p>
+        <b>What replaces the server:</b> a relay that is deliberately dumb.
+        chatmail is the best available example: a minimal mail server that keeps
+        zero state, deletes messages automatically, accepts only strict TLS,
+        DKIM and OpenPGP with minimised metadata, runs no spam or reputation
+        checks, and is cheap enough for a Raspberry Pi, with many independent
+        operators that interoperate. Delta Chat's own help describes relays as
+        cheap and dumb, holding messages only while a device is offline, with no
+        group state, no name and no avatar, because all of those live on the
+        device. That is the property to design for, and it is the answer to the
+        whole question. The relay is somebody's server, but losing it or
+        swapping it costs reach, not trust. It sees the envelope, sender,
+        receiver and size, and needs your address to deliver; it does not see
+        the content, and with no account behind the address there is little to
+        link it to.
+      </p>
+      <p>
+        <b>Cannot:</b> be reachable while off, keep a durable archive, because
+        chatmail deletes by design and the record is on the device with the
+        backup as your job, or hold an address without somebody owning a domain.
+        Push notifications are the other borrowed part: instant delivery on a
+        sleeping phone goes through Apple's or Google's service, which is a
+        middle with a different owner.
+      </p>
+      <p>
+        <b>What breaks:</b> timeliness, and the illusion that "online" means
+        anything more than a relay holding mail.
+      </p>
+
+      <h2 id="the-table">
+        The six parts, side by side<button
+          class="permalink"
+          type="button"
+          data-section="the-table"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Part</th>
+            <th scope="col">Verdict</th>
+            <th scope="col">What replaces the middle</th>
+            <th scope="col">What breaks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Part">Approvals and the record</td>
+            <td data-label="Verdict">
+              Carries for one person, badly across two, not at all for a shared
+              decision
+            </td>
+            <td data-label="What replaces the middle">
+              A device key, a signed append-only log, a CRDT to a second device,
+              co-signed receipts between two parties
+            </td>
+            <td data-label="What breaks">
+              Ordering across people; proof to a third party without a witness
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">Metering and payment</td>
+            <td data-label="Verdict">
+              Carries as a budget, cannot carry a bill
+            </td>
+            <td data-label="What replaces the middle">
+              A local counter, a signed price list, a rail such as Taler or x402
+              that moves the counterparty rather than removing it
+            </td>
+            <td data-label="What breaks">
+              Refunds, disputes, and a balance shared by every install
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">The catalog</td>
+            <td data-label="Verdict">
+              Carries as a file, badly when live, cannot as a business
+            </td>
+            <td data-label="What replaces the middle">
+              A signed snapshot, a static host, curation by a person or a
+              project
+            </td>
+            <td data-label="What breaks">
+              Freshness, health data, and anyone accountable for an entry
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">Discovery and identity</td>
+            <td data-label="Verdict">
+              Carries for a key and an invite, badly for a name, cannot for
+              reputation
+            </td>
+            <td data-label="What replaces the middle">
+              A QR code carrying a public key; DID documents where a name is
+              needed
+            </td>
+            <td data-label="What breaks">
+              Names, blocking, and proving continuity to a stranger
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">The sandbox</td>
+            <td data-label="Verdict">
+              Carries, best on the phone; badly off it; cannot on a shared
+              machine
+            </td>
+            <td data-label="What replaces the middle">
+              The phone's own kernel sandbox; a host with authenticated services
+              when the agent works elsewhere
+            </td>
+            <td data-label="What breaks">
+              Nothing on the phone; on the far side, the credential split and
+              the network policy
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Part">Reach</td>
+            <td data-label="Verdict">Carries badly, never for free</td>
+            <td data-label="What replaces the middle">
+              A dumb, stateless, swappable relay such as a chatmail relay
+            </td>
+            <td data-label="What breaks">
+              Being reachable while off; a durable archive; a stable address
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="phone">
+        What a phone with no account and no meter can be<button
+          class="permalink"
+          type="button"
+          data-section="phone"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Put the six parts together and the answer is sharper than either side of
+        the argument usually admits.
+      </p>
+      <p>
+        <b>It can be the sole authority over its own work.</b> The keys are on
+        the device, so the approvals are its own. The record is a signed log on
+        the device, synced to the person's other devices and backed up by them.
+        An approval expires with the state it was given against, and "done"
+        needs evidence rather than a sentence, because both are local logic and
+        cost nothing. The containment is the operating system. The budget is a
+        number the person sets and the device enforces. The identity is a key
+        handed over in person. The reach is a relay that cannot read, cannot act
+        and can be replaced tomorrow.
+      </p>
+      <p>
+        <b>It cannot be a party to anything.</b> It cannot hold another person's
+        money or settle a debt, because settlement needs a counterparty and a
+        counterparty is somebody who can refuse and reverse. It cannot be a
+        witness, because an audit by a third party needs a log somebody else
+        saw. It cannot be a marketplace, because a catalogue with prices and
+        terms is an organization. It cannot be a name a stranger can find,
+        because names resolve through somebody. It cannot answer while it is
+        off. And it cannot contain an agent that works on a shared machine,
+        because containment has to be enforced where the work happens.
+      </p>
+      <p>
+        That is the ceiling, and it is not a limitation to apologise for. It is
+        the shape of a personal tool, and it is a good shape. The sentence to
+        keep:
+        <b
+          >a phone with no account and no meter can be the sole authority over
+          its own work; it cannot be the authority over anybody else's, and it
+          will always borrow reach and money from somebody, so the design goal
+          is to make the borrowed parts dumb enough that losing one costs reach,
+          not trust.</b
+        >
+      </p>
+      <p>
+        Two smaller things worth saying. The model is the least of these
+        projects' problems: none of the three fails on inference, and two of the
+        three run on a model you bring. And "no server" is not a goal in itself.
+        The goal is that the parts you do not control cannot lie to you, which
+        is a property of how the borrowed parts are designed, not of how many
+        processes there are.
+      </p>
+
+      <h2 id="changes">
+        Where the answer changes<button
+          class="permalink"
+          type="button"
+          data-section="changes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>An always-on machine at home.</b> The same authority model, plus
+          reach that does not depend on somebody else's relay, plus a place to
+          keep the record. The honest name for it is a personal server, not a
+          peer: it is yours, it is not shared, and it is still one writer. Pi
+          Roam is that shape with multiplayer added, and it chose the operating
+          system user as the boundary rather than a token, which is stronger
+          against the network and weaker against anything already running as
+          you.
+        </li>
+        <li>
+          <b>A second person in the same workspace.</b> Then roles, invitations
+          and shared decisions arrive, and with them the first part that
+          genuinely needs a middle: one order of events. Pi Roam's model, a role
+          at a place with a table of ticks per kind, and an agent capped at
+          Participant on what comes from above, is the best-written version of
+          that read this week, and it is still enforced by one process.
+        </li>
+        <li>
+          <b>Money moving.</b> The moment a call costs something and somebody
+          else is being paid, the middle comes back as an exchange, a rail or an
+          account, and the question becomes who is allowed to reverse it.
+        </li>
+        <li>
+          <b>A third party who has to believe the record.</b> Then a witness,
+          and a witness is a service.
+        </li>
+      </ul>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>How the three behave at run time.</b> None was installed. NOCA and
+          Monid were read at their repositories and Pi Roam at its documentation
+          and repository; the notes on this site record what was read.
+        </li>
+        <li>
+          <b>chatmail, at the level of a measurement.</b> No relay was deployed
+          and none was used, so zero state, automatic deletion and what an
+          operator can see are the documentation's claims, not observations.
+        </li>
+        <li>
+          <b>The AT Protocol side.</b> No personal data server was started, no
+          DID was resolved by hand and no account was migrated.
+        </li>
+        <li>
+          <b>CRDT behaviour.</b> No document was synchronised and no conflict
+          was produced; Automerge's semantics are read from its documentation.
+        </li>
+        <li>
+          <b>Payment.</b> No Taler exchange, no merchant, no x402 call and no
+          wallet. The claims about unlinkability are the project's.
+        </li>
+        <li>
+          <b>The Android sandbox.</b> Read from the platform's documentation,
+          not tested on a device, and it is the layer most likely to differ
+          between vendors and versions.
+        </li>
+        <li>
+          <b>Whether any of this is pleasant.</b> A design that is honest and
+          awkward is still awkward, and nothing here measures the awkwardness of
+          a log the person has to back up or a relay they have to pick.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>All read on 22 December 2026.</p>
+      <ul>
+        <li>
+          The three worked examples, from this site's own reading of their code
+          and documentation: <a href="../noca/">NOCA</a>,
+          <a href="../monid/">Monid</a>, <a href="../roam/">Pi Roam</a>.
+        </li>
+        <li>
+          <a href="https://chatmail.at/doc/relay/faq.html">chatmail relay FAQ</a
+          >, for zero state, automatic deletion, strict TLS, DKIM and OpenPGP,
+          the absence of spam and IP-reputation checks, and running on a
+          Raspberry Pi.
+        </li>
+        <li>
+          <a href="https://chatmail.at/relays">chatmail relays</a> and the
+          <a href="https://chatmail.at/doc/relay">relay documentation</a>, for
+          the list of independent operators and what running one takes.
+        </li>
+        <li>
+          <a href="https://delta.chat/en/help">Delta Chat help</a>, for what a
+          relay holds and what stays on the device, end-to-end encryption of
+          messages and attachments, the QR and invite handshake, multi-device
+          setup, the metadata a server can see, the missing forward secrecy, and
+          the absence of public discovery.
+        </li>
+        <li>
+          <a href="https://atproto.com/guides/identity">AT Protocol identity</a
+          >, <a href="https://atproto.com/specs/did">DID</a> and
+          <a href="https://atproto.com/guides/self-hosting">self-hosting</a>,
+          for handles, DIDs, DID documents, the PDS and migration between hosts.
+        </li>
+        <li>
+          <a href="https://web.plc.directory/">the DID PLC directory</a>, for a
+          strongly consistent global registry with over 40 million identifiers
+          and its steward.
+        </li>
+        <li>
+          <a href="https://automerge.org/docs/reference/documents/conflicts/"
+            >Automerge: conflicts</a
+          >, for deterministic winners and the conflicts object.
+        </li>
+        <li>
+          <a href="https://source.android.com/docs/security/app-sandbox"
+            >Android application sandbox</a
+          >, for the per-app user ID, SELinux domains, the seccomp filter and
+          scoped storage.
+        </li>
+        <li>
+          <a href="https://docs.taler.net/">GNU Taler documentation</a> and
+          <a href="https://taler.net/en/">taler.net</a>, for payments without
+          registration, blinded digital cash, and the exchange that has to be
+          audited like a bank.
+        </li>
+        <li>
+          <a href="https://certificate.transparency.dev/"
+            >Certificate Transparency</a
+          >, for the published append-only log used as the pattern for a
+          witness.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
