@@ -8,9 +8,9 @@
   </head>
   <body>
     <main>
-      <nav><a href="../">Kaji</a> / How-to &middot; 21 Dec 2026</nav>
+      <nav><a href="../">Kaji</a> / How-to &middot; 22 Dec 2026</nav>
       <p class="tag">
-        HOW-TO &middot; GITHUB DOCS READ 21 DEC 2026 &middot; DNS CHECKED 21 DEC
+        HOW-TO &middot; GITHUB DOCS READ 22 DEC 2026 &middot; DNS CHECKED 22 DEC
         2026 &middot; NO ACCOUNT CHANGED
       </p>
       <h1>Putting a GitHub Pages project site on a custom subdomain</h1>
@@ -21,6 +21,13 @@
         below are in the order that works, with this case's own values in them;
         for another site, change the domain, the repository and the organisation
         name.
+      </p>
+      <p>
+        A second candidate address for the same site,
+        <code>http://jakarta.pycon.id/mini-2027</code>, carries a path instead
+        of answering at a root. Steps 1 to 5 do not produce it: the section
+        before Undo is the part that changes, and it decides which host owns the
+        record.
       </p>
       <div class="callout">
         <b>What you need.</b> Admin permission on the repository, and access to
@@ -309,6 +316,129 @@
         </li>
       </ol>
 
+      <h2 id="if-the-address-has-a-path-in-it">
+        If the address has a path in it<button
+          class="permalink"
+          type="button"
+          data-section="if-the-address-has-a-path-in-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <code>http://jakarta.pycon.id/mini-2027</code> is a different shape from
+        the address above. The host is a subdomain, which is the part Pages
+        handles, and <code>/mini-2027</code> is a path, which it does not. The
+        custom domain field in step 1 takes a domain: no scheme, no trailing
+        slash, no path. A path cannot be added to it.
+      </p>
+      <p>
+        <b>Where a Pages path comes from.</b> A custom domain on the repository
+        makes the site the root of that domain, which is what step 4 describes.
+        The one path Pages produces is the repository name, and only when a
+        project site inherits its account's custom domain: this site is the
+        example, at <code>vanipy.com/kaji/</code>, where
+        <code>vanipy.com</code> is the account's custom domain and
+        <code>kaji</code> is the repository name. GitHub documents the same
+        behaviour: if the custom domain for your user site is
+        <code>www.octocat.com</code> and a project site has no custom domain of
+        its own, that site answers at <code>www.octocat.com/octo-project</code>.
+        So <code>/mini-2027</code>
+        could only come from Pages if the repository were named
+        <code>mini-2027</code> and the account's own site carried
+        <code>jakarta.pycon.id</code> as its custom domain, which would also put
+        that account site at the root of the same name. The repository is
+        <code>mini-pycon-jkt</code>, and <code>pyconid.github.io</code> returns
+        404, so there is no account site whose custom domain could be inherited
+        either.
+      </p>
+      <p>
+        <b>The path has to come from a host that serves the files under it.</b>
+        In this case the domain already has one: <code>pycon.id</code> answers
+        from Vercel, a 308 to <code>https://2026.pycon.id/</code>, and that
+        address is a Vercel project too (checked 22 Dec 2026). So the record
+        belongs in that project, not at <code>pyconid.github.io</code>. Two
+        things follow:
+      </p>
+      <ol>
+        <li>
+          Put the built output in a <code>mini-2027/</code> directory in what
+          that host serves, so the files sit at
+          <code>/mini-2027/index.html</code> and the site's relative links
+          resolve inside the prefix. Nothing in the site's templates changes:
+          the prefix comes from where the files are put, not from a setting.
+        </li>
+        <li>
+          Add <code>jakarta.pycon.id</code> in that project's domain settings,
+          which shows the record to create. For this zone that is a per-project
+          CNAME under <code>vercel-dns-017.com</code> today:
+          <code>2026.pycon.id</code> resolves to
+          <code>73063af45ec39786.vercel-dns-017.com</code>. A CNAME to
+          <code>pyconid.github.io</code> would not do, because it puts the site
+          at the root of the name instead of under the path.
+        </li>
+      </ol>
+      <p>
+        <b>The record does not exist yet.</b>
+        <code>jakarta.pycon.id</code> returns NXDOMAIN for A, AAAA and CNAME
+        from two public resolvers, and a made-up name under
+        <code>pycon.id</code> returns NXDOMAIN too, so no wildcard covers it
+        (checked 22 Dec 2026). Nothing at that address answers over http or
+        https until the record is created.
+      </p>
+      <p>
+        <b>The trailing slash is load-bearing.</b> The site's links are all
+        relative and none of them starts with a slash: the home page carries
+        fifteen <code>href</code> and <code>src</code> attributes and every one
+        of them is a relative path, the stylesheet, the script, the font
+        preload, the mark used three times, the mascot, and the eight links
+        between the pages with the language switch and the
+        <code>hreflang</code> alternates among them. Served at
+        <code>/mini-2027/</code> they resolve inside the prefix. Served at
+        <code>/mini-2027</code> with no slash and no redirect, the browser
+        resolves them against <code>/</code> and all fifteen point one level too
+        high: the page arrives with no stylesheet, no script, no font, no
+        images, and every link dead. Pages already does the redirect for its own
+        paths: <code>vanipy.com/kaji</code> answers 301 to
+        <code>vanipy.com/kaji/</code> (checked 22 Dec 2026). A host that strips
+        the trailing slash instead of adding it breaks this shape, so set the
+        redirect, then open the address exactly as it will be shared, with no
+        slash, before telling anyone it is live.
+      </p>
+      <p>
+        <b>Nothing in the site names its address.</b> No page carries a
+        <code>rel=canonical</code> or any <code>og:</code> tag, so once the same
+        files answer at <code>pyconid.github.io/mini-pycon-jkt/</code> and at
+        <code>jakarta.pycon.id/mini-2027/</code> there are two addresses and
+        nothing says which one is the real one. The canonical has to name the
+        <code>https</code> form with the path and the trailing slash, with
+        <code>og:url</code> beside it; a preview image has to be an absolute
+        <code>https</code> URL, because a relative one is ignored.
+      </p>
+      <p><b>A reader with a path target does four things differently:</b></p>
+      <ol>
+        <li>
+          Take the host from the parent domain's DNS rather than from Pages. The
+          path has to be served by whoever already answers for the domain, or by
+          a host you point the name at.
+        </li>
+        <li>
+          Serve the built files under a directory named for the path segment,
+          rather than at the host's root.
+        </li>
+        <li>
+          Create the record the host shows for the subdomain, and wait for it to
+          resolve before checking anything else. Until then the address is
+          NXDOMAIN, which looks like a broken site and is not one yet.
+        </li>
+        <li>
+          Make <code>/mini-2027</code> redirect to <code>/mini-2027/</code>, and
+          put the canonical, with the path in it, on every page.
+        </li>
+      </ol>
+
       <h2 id="undo">
         Undo<button
           class="permalink"
@@ -415,6 +545,42 @@
           <code>https://jekyll.github.io/jekyll/docs/</code> answers 301 to
           <code>http://jekyllrb.com/docs/</code> (21 Dec 2026). This site was
           not moved, so its own redirect is not yet observed.
+        </li>
+        <li>
+          <a
+            href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages"
+            >About custom domains</a
+          >
+          again on 22 Dec 2026, for the path case: the supported custom domains
+          are a <code>www</code> subdomain, a custom subdomain and an apex
+          domain, and a project site with no custom domain of its own answers at
+          the account's custom domain plus the repository name
+          (<code>www.octocat.com/octo-project</code>).
+        </li>
+        <li>
+          <a
+            href="https://vercel.com/docs/domains/working-with-domains/add-a-domain"
+            >Vercel's add a custom domain</a
+          >, read 22 Dec 2026: the record to create is the one the project's
+          Domains settings show, for an apex domain or a subdomain.
+        </li>
+        <li>
+          Live DNS on 22 Dec 2026: <code>jakarta.pycon.id</code> returns
+          NXDOMAIN for A, AAAA and CNAME from both Google and Cloudflare
+          resolvers, and a made-up name under <code>pycon.id</code> returns
+          NXDOMAIN, so no wildcard covers it. <code>pycon.id</code> answers 308
+          to <code>https://2026.pycon.id/</code>, both are served by Vercel, and
+          <code>2026.pycon.id</code> resolves to
+          <code>73063af45ec39786.vercel-dns-017.com</code>.
+        </li>
+        <li>
+          Live checks on 22 Dec 2026: <code>vanipy.com/kaji</code> answers 301
+          to <code>vanipy.com/kaji/</code>, a project site served at a path
+          under the account's custom domain; <code>pyconid.github.io</code>
+          returns 404; the Mini PyCon site's home page carries twenty-one
+          <code>href</code> and <code>src</code> attributes, fifteen of them
+          relative paths and none root-relative; and no page carries a canonical
+          or an <code>og:</code> tag.
         </li>
       </ul>
     </main>
