@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NOCA: the runtime, not the model, holds the authority</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 22 Dec 2026</nav>
+      <h1>NOCA: the runtime, not the model, holds the authority</h1>
+      <p>
+        NVIDIA published NOCA, the NVIDIA-Labs Open Computer Agent, as an
+        Apache-2.0 repository in July 2026 and with a paper in December: a
+        toolkit for running an agent that drives a real desktop, browser and
+        shell, and for studying how to keep such an agent inside the task it was
+        given. The design decision is one sentence long. The model proposes; a
+        runtime outside the model decides which proposals take effect, holds the
+        task state, and decides when the task is done. Around that sit a sandbox
+        for the agent, a host that keeps the credentials, and controllers on the
+        target machine that are the only way in. This note sets out what it is,
+        how it is built, what it needs, what the authors' numbers say, who it
+        suits, where it is weak, and what travels without installing it.
+        <b>Checked 22 Dec 2026.</b>
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Read for this note: the whole repository at the
+        commit of 22 December 2026 (README, <code>docs/</code>,
+        <code>hosted_docs/</code>, the agent's own documentation and source
+        layout, the controllers' docs, the security and vulnerability files),
+        the platform-requirements, inference, credential and architecture pages,
+        and the paper's abstract and body through its arXiv HTML page. Nothing
+        was installed, no task was run, and no benchmark number was reproduced:
+        every result below is the authors' own. The repository counts are a
+        snapshot of 22 December 2026. Everything I could not check is under
+        Unverified.
+      </div>
+
+      <h2 id="what-it-is">
+        What it is, in plain words<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        A <b>computer-use agent</b> works a machine the way a person does: it
+        looks at the screen, moves the mouse, types, opens a browser, runs a
+        command. That is the appeal, because most of the work that has no API is
+        still reachable through a window. It is also the problem, because an
+        agent that can click anything can click the wrong thing, and it reads
+        pages, emails and documents that somebody else wrote.
+      </p>
+      <p>NOCA is three pieces and a boundary between them:</p>
+      <ul>
+        <li>
+          <b>A command-line tool</b>, written in Go, that you run on your own
+          machine. It creates the sandbox, registers the machine to be
+          controlled, routes model requests, starts and inspects tasks, and
+          keeps the credentials.
+        </li>
+        <li>
+          <b>An agent</b>, a Python package built on Pydantic AI, that runs
+          inside a container in that sandbox. It plans, acts and checks its own
+          work, and it can only reach the target through the next item.
+        </li>
+        <li>
+          <b>Controllers</b> on the target machine: three authenticated HTTPS
+          services for the computer (screen, mouse, keyboard), the browser and
+          the terminal. They are the target's only door, and they can run
+          without the agent at all.
+        </li>
+      </ul>
+      <p>
+        The boundary is the idea. Models propose plans, actions and completion
+        assessments; the task runtime outside the model decides which of those
+        take effect, owns the task state, and decides when the task is complete.
+        A model that says the work is done is making a claim, not ending the
+        task.
+      </p>
+      <p>There are three ways to drive it:</p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Mode</th>
+              <th scope="col">Who chooses the actions</th>
+              <th scope="col">What it needs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Mode">Native</td>
+              <td data-label="Who chooses the actions">
+                the NOCA agent, planning and executing on its own
+              </td>
+              <td data-label="What it needs">
+                a model route that can read screenshots and call tools
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Mode">Codex</td>
+              <td data-label="Who chooses the actions">
+                an outside coding harness running inside the sandbox
+              </td>
+              <td data-label="What it needs">
+                a Responses-API route and a locally built image
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Mode">Lite</td>
+              <td data-label="Who chooses the actions">
+                you, or a script, or another agent, one request at a time
+              </td>
+              <td data-label="What it needs">no model, no key, no planning</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Lite is the part worth noticing. The same controllers, the same
+        recording, the same approvals, with the reasoning removed: a program
+        sends "click at 412, 220" and NOCA validates it, sends it, and writes
+        down what happened. Deterministic control of a real desktop is possible,
+        and it does not need a model at all.
+      </p>
+
+      <h2 id="the-problem">
+        The problem it takes on<button
+          class="permalink"
+          type="button"
+          data-section="the-problem"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The paper's framing is narrow and honest: a computer-use agent acts with
+        a person's authority while it reads content anyone may have written, so
+        the question is not whether the model can be made to behave but whether
+        controls outside the model can keep its effects inside the task. It
+        names four failures that happen on a persistent machine rather than in a
+        benchmark that resets between episodes:
+      </p>
+      <ul>
+        <li>
+          <b>Credentials in the same place as the reading.</b> An agent that
+          reads a hostile page while holding a token has handed the page the
+          token's authority.
+        </li>
+        <li>
+          <b>Effects before evidence.</b> An action can land before anyone,
+          including the agent, has observed what it did.
+        </li>
+        <li>
+          <b>A moving interface.</b> The screen the model reasoned about is not
+          necessarily the screen its click arrives at.
+        </li>
+        <li>
+          <b>A completion claim is not completion.</b> "Done" is a sentence the
+          model can write whether or not it is true.
+        </li>
+      </ul>
+      <p>
+        Each of those has a matching mechanism in NOCA: credentials on the host
+        and out of the sandbox, actions recorded before dispatch, actions bound
+        to the observation they were chosen from, and completion gated on cited
+        evidence. That one-to-one shape is the most useful thing in the project,
+        because it is an argument you can reuse even if you never run the code.
+      </p>
+
+      <h2 id="how-it-is-built">
+        How it is built<button
+          class="permalink"
+          type="button"
+          data-section="how-it-is-built"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>The sandbox, and what it cannot reach.</b> The agent runs in a
+          container created by OpenShell, NVIDIA's sandbox runtime, pinned to
+          version 0.1.4 and managed by the CLI. The image comes from a registry
+          and its digest is checked against an embedded signing key before the
+          sandbox is created, so a cached image is checked too. Inside the
+          sandbox the agent holds one credential, the controller token for its
+          own linked target. Model-provider keys stay in a router on the host,
+          which adds them to the request on the way out. The network policy
+          admits the controller ports of the linked target and nothing else,
+          plus an allowlist of endpoint and executable pairs.
+        </li>
+        <li>
+          <b>The target, and its three services.</b> A computer service on port
+          8000 that captures the screen, reads accessible controls and sends
+          input; a browser service on 8001 built on browser-use and the Chrome
+          DevTools Protocol; a terminal service on 8002 with one persistent
+          shell plus file operations. Each is an HTTPS API with its own
+          authenticated credential, and each is usable without the agent.
+        </li>
+        <li>
+          <b>The loop.</b> A planner turns the request into a typed plan of
+          steps, each with a toolset and its dependencies; the orchestrator
+          rejects unknown references and cycles before anything runs. Executors
+          run one step each under one of three profiles, computer, browser or
+          terminal. An assessor judges the result. Only the orchestrator decides
+          what state the task is in; models never mark a task complete on their
+          own.
+        </li>
+        <li>
+          <b>Approvals that name the action.</b> Anything that could change the
+          target waits for a yes: every computer action that is not a read,
+          every command not known to be read-only, every MCP tool call, the
+          first browser call. Read-only calls run without asking. An approval
+          covers only the exact action and arguments proposed, a denied or
+          out-of-date approval authorises nothing else, and a file transfer that
+          overwrites always asks even when the whole task was pre-approved.
+        </li>
+        <li>
+          <b>Completion with citations.</b> A task is marked succeeded only when
+          every step in the active plan succeeded, nothing has an unresolved
+          outcome, and every requirement cites an observation recorded during
+          the run. The orchestrator checks that each citation exists and is
+          eligible, and asks the assessor to fix citations that do not, twice,
+          before the task pauses instead of finishing.
+        </li>
+        <li>
+          <b>Effects and recovery.</b> A graphical action is bound to the
+          observation it was chosen from, by identity, generation and epoch, and
+          is refused if that observation has gone stale. In-flight actions are
+          written down before they are dispatched. After a crash or a target
+          change, an action whose outcome is uncertain is reconciled, with the
+          person asked what took effect, and fresh approval is required before
+          anything is repeated.
+        </li>
+        <li>
+          <b>State.</b> Everything a task needs lives in a SQLite database and a
+          directory of artifacts, so it can be paused, stopped, resumed and
+          replanned, and a crashed runner leaves the task interrupted rather
+          than lost. The configuration is part of the task: resuming with
+          different models or services is refused, so a continuation cannot
+          silently run under a different setup.
+        </li>
+        <li>
+          <b>Credentials.</b> On Linux they go to the desktop keyring or to
+          <code>systemd-creds</code>, and everything else holds a reference that
+          contains no secret. A locked or unavailable backend fails instead of
+          falling back to plaintext. Revealing a value is an explicit command.
+        </li>
+        <li>
+          <b>Models.</b> Roles are separate, so planning, each toolset and
+          vision can each have their own model, through any OpenAI-compatible
+          endpoint or a local server such as Ollama or vLLM. No weights are
+          bundled. The general route has to accept screenshots and tool calls,
+          and the docs say so plainly.
+        </li>
+        <li>
+          <b>Supply chain.</b> Controller archives arrive as releases with
+          Ed25519-signed manifests, checked for signature, size and digest
+          before deployment and again at the deployment boundary. The repository
+          also keeps a vulnerability-exceptions file: one accepted finding is
+          left open because the published "patched" module still generates
+          masking keys with a weak random source, and the note says so instead
+          of citing the advisory's all-clear.
+        </li>
+      </ul>
+
+      <h2 id="what-it-needs">
+        What it takes to run<button
+          class="permalink"
+          type="button"
+          data-section="what-it-needs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The requirements page is unusually specific, and it is the part that
+        decides whether this is for you.
+      </p>
+      <ul>
+        <li>
+          <b>Your machine</b> runs the CLI, the sandbox gateway and the model
+          router. Linux amd64 or arm64 with a working systemd user session,
+          macOS on Apple silicon with a logged-in launchd session, or Windows
+          through WSL2 with the same Linux requirements. There is no native
+          Windows operator.
+        </li>
+        <li>
+          <b>Docker</b> with Linux containers, reachable over an absolute Unix
+          socket; <b>Cosign</b> for image verification; <b>Multipass</b> if you
+          want it to build you a target VM, which is Ubuntu 24.04 with Xfce; and
+          <b>lsof</b> for listener checks.
+        </li>
+        <li>
+          <b>The target</b> is a logged-in, unlocked desktop session: Linux with
+          X11 (a Wayland-only session cannot supply capture and input), Windows
+          amd64, or macOS arm64 with Screen Recording and Accessibility granted
+          to the controller executable. A Multipass VM or an existing machine
+          reached over SSH both work.
+        </li>
+        <li>
+          <b>A model route.</b> Either a hosted frontier model or open weights
+          large enough to plan, call tools and read screenshots. The tested
+          open-weight configurations, on a branch rather than on main as of 22
+          December 2026, name Gemma 4 31B IT, Qwen3.6 27B and 35B, Nemotron 3.5
+          Super VL, Inkling 2 Mini, DeepSeek V4.1 Flash, GLM 5.3 Flash and Kimi
+          K3.1 Pro. The paper's own results use Claude Opus 5.5, Opus 4.8, Opus
+          4.7 and GPT-5.6-sol.
+        </li>
+        <li>
+          <b>Scale.</b> One sandbox and one target per task; the README's
+          example runs eight virtual machines, eight sandboxes and eight tasks
+          in parallel from one terminal. The software is free under Apache-2.0.
+          What costs money is the machine that runs containers and VMs, and the
+          model calls, which are billed per token and run for tens of minutes
+          per task on the benchmarks.
+        </li>
+      </ul>
+
+      <h2 id="the-numbers">
+        What the authors' numbers say<button
+          class="permalink"
+          type="button"
+          data-section="the-numbers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Six settings across five benchmarks. "Full success" means the task was
+        completed; the figure in brackets includes partial credit.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Benchmark</th>
+              <th scope="col">Model</th>
+              <th scope="col">Tasks</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Benchmark">OSWorld 1.0</td>
+              <td data-label="Model">Claude Opus 5.5</td>
+              <td data-label="Tasks">360</td>
+              <td data-label="Result">88.1% full (90.8%)</td>
+            </tr>
+            <tr>
+              <td data-label="Benchmark">OSWorld 2.1</td>
+              <td data-label="Model">Claude Opus 5.5</td>
+              <td data-label="Tasks">108</td>
+              <td data-label="Result">44.4% full (83.0%)</td>
+            </tr>
+            <tr>
+              <td data-label="Benchmark">WebArena-Verified</td>
+              <td data-label="Model">Claude Opus 5.5</td>
+              <td data-label="Tasks">678 of 812</td>
+              <td data-label="Result">76.4% pass</td>
+            </tr>
+            <tr>
+              <td data-label="Benchmark">MyPCBench</td>
+              <td data-label="Model">Claude Opus 4.8</td>
+              <td data-label="Tasks">184</td>
+              <td data-label="Result">63.6% perfect</td>
+            </tr>
+            <tr>
+              <td data-label="Benchmark">MyPCBench</td>
+              <td data-label="Model">GPT-5.6-sol</td>
+              <td data-label="Tasks">184</td>
+              <td data-label="Result">60.3% perfect</td>
+            </tr>
+            <tr>
+              <td data-label="Benchmark">WeaveBench</td>
+              <td data-label="Model">Claude Opus 4.7</td>
+              <td data-label="Tasks">114</td>
+              <td data-label="Result">42.1% pass</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Two readings. The first is the claim the paper makes: on OSWorld 2.1
+        NOCA ranks first by mean partial score among the leaderboard entries the
+        authors reviewed, and on MyPCBench and WeaveBench it beats every entry
+        that uses the same model behind a different harness. Those comparisons
+        are about the harness, not the model, which is the point of building
+        one.
+      </p>
+      <p>
+        The second reading is the one that matters if you are deciding whether
+        this kind of software is ready for your work. With one of the strongest
+        models available, 44.4 percent of OSWorld 2.1's tasks were completed
+        outright. The honest way to read that number is not "the harness is
+        bad"; it is that computer use is a hard task and a person still has to
+        check the result. The rest of the design, approvals and citations and
+        reconciliation, exists because of that gap.
+      </p>
+
+      <h2 id="who-it-suits">
+        Who it suits<button
+          class="permalink"
+          type="button"
+          data-section="who-it-suits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>Researchers.</b> That is the project's own description of itself,
+          and the repository is arranged for it: swap models per role, keep the
+          event log, compare harnesses on the same tasks, read what the agent
+          saw.
+        </li>
+        <li>
+          <b
+            >Someone with a Linux or Apple silicon machine, Docker, and a spare
+            VM</b
+          >
+          who wants an agent on a desktop that is not their own, and is willing
+          to read a log when it goes wrong.
+        </li>
+        <li>
+          <b>Anyone who needs the record more than the speed.</b> The approval
+          trail, the citation check and the reconciliation after a crash are for
+          the case where being wrong is expensive.
+        </li>
+        <li>
+          <b>Someone building on the controllers without the agent.</b> Lite
+          mode and the three services stand on their own, and are the most
+          reusable thing in the repository.
+        </li>
+      </ul>
+
+      <h2 id="who-it-does-not">
+        Who it does not suit<button
+          class="permalink"
+          type="button"
+          data-section="who-it-does-not"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>A phone, or anything that is not a desktop operating system.</b>
+          Every part of the operator side assumes one: systemd or launchd user
+          services, a Docker socket, Multipass, Cosign. There is no Android or
+          iOS path, and the target side wants an X11, Windows or macOS desktop
+          session. This is not a phone-shaped tool, and the requirements page
+          says so without hedging.
+        </li>
+        <li>
+          <b>A small on-device model.</b> The tested open-weight configurations
+          start around 27 to 31 billion parameters, and the model has to plan,
+          emit tool calls and read screenshots. Nothing here is tuned for a
+          model of a few billion parameters, and the paper's results come from
+          frontier models. If your reason for reading this is a local model on
+          modest hardware, this is the wrong project and the gap is not a
+          configuration detail.
+        </li>
+        <li>
+          <b>Anyone who wants a product.</b> It is version 0.0.1, described as
+          experimental, with a support file that says what the maintainers will
+          and will not help with. The changelog already carries a breaking
+          change that does not import existing settings.
+        </li>
+        <li><b>A Windows operator.</b> WSL2 works; native Windows does not.</li>
+        <li>
+          <b>Anyone who wants the agent to run without a person nearby.</b> The
+          default is that anything which changes the target waits for a yes, and
+          the shortcut, pre-approving the whole task, is exactly the brake
+          removed.
+        </li>
+      </ul>
+
+      <h2 id="weaker">
+        Where it is weaker<button
+          class="permalink"
+          type="button"
+          data-section="weaker"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>The evidence gate checks the citation, not the claim.</b> The paper
+          says it itself: the orchestrator verifies that each citation points at
+          a real, settled observation, but not that the observation supports
+          what the model says it does. An assessor could cite an eligible
+          observation that has nothing to do with the requirement and pass. What
+          the gate buys is traceability, not correctness, and it is worth
+          reading that sentence twice before treating "succeeded" as "worked".
+        </li>
+        <li>
+          <b>Maturity.</b> Six contributors, version 0.0.1, a paper published
+          five months after the repository appeared, and a large share of the
+          operator surface still documented as evolving. The open-weight model
+          support that would make this usable without a hosted API is on a
+          branch, not on main.
+        </li>
+        <li>
+          <b
+            >The optional safety check is narrow and its failure mode is
+            sharp.</b
+          >
+          NeMo Guardrails input checks are opt-in, cover text input only (not
+          output, tool arguments, tool results, images or files), and fail
+          closed: a check that cannot run returns 503 rather than letting the
+          request through. Stopping the guardrail container deliberately leaves
+          the router refusing requests until someone disables it. That is the
+          right default for safety and a trap for an operator at 2am.
+        </li>
+        <li>
+          <b>One task at a time per sandbox.</b> Parallel work means more
+          sandboxes and more targets, which is a cost and an operational job,
+          not a setting.
+        </li>
+        <li>
+          <b>Platform edges.</b> Linux visual control needs X11 and an AT-SPI
+          registry for the accessibility path; a Wayland-only desktop cannot do
+          it. Windows needs a logged-in interactive session, so a service in
+          Session 0 cannot supply the desktop. macOS needs two privacy grants
+          given to the installed controller, not to a Python process.
+        </li>
+        <li>
+          <b
+            >The approvals are the only brake, and they can be pre-approved
+            away.</b
+          >
+          Once a task is approved wholesale, the agent can do anything the
+          target's user can. The sandbox limits what a compromised agent can
+          reach; it does not limit what the target's own session can be made to
+          do.
+        </li>
+        <li>
+          <b>Licensing is a review, not a copy.</b> NVIDIA's own code is
+          Apache-2.0, but the repository carries third-party components under
+          their own terms, including MPL and GPL/LGPL packages in the controller
+          images and the Codex harness. Redistributing an image is a licence
+          job; using the repository for research is not.
+        </li>
+      </ul>
+
+      <h2 id="what-to-take">
+        What to take from it without installing it<button
+          class="permalink"
+          type="button"
+          data-section="what-to-take"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Five ideas travel further than the tool, and all five are about the
+        boundary rather than the model.
+      </p>
+      <p>
+        <b>An approval is a tuple, not a mood.</b> NOCA binds a yes to the exact
+        action, its arguments, and the observation it was chosen from. If the
+        screen has changed, the approval is void; if the process died, the
+        pre-approval is dropped and the uncertain action is reconciled with the
+        person instead of replayed. Most agents treat approval as a permission
+        level that stays on. Making it expire with the state it was granted
+        against is a small change with a large effect on what can go wrong
+        twice.
+      </p>
+      <p>
+        <b>Completion needs evidence, not a sentence.</b> Refusing "done" until
+        every requirement cites an observation recorded during the run turns a
+        claim into a list somebody can audit. It does not prove the claim, which
+        the paper admits, but it removes the case where a confident model ends
+        the task and nobody can see what it was looking at.
+      </p>
+      <p>
+        <b>Keep the keys outside the thing the model writes into.</b> Provider
+        credentials live in a router on the host and are added to the request on
+        the way out; the sandbox holds one credential for one target. Stated
+        generally: the component a model can influence should not also hold the
+        keys to everything else, and the fix is architectural, not a filter.
+      </p>
+      <p>
+        <b>Record the action before you take it.</b> Writing the in-flight
+        action down before dispatch, and reconciling it afterwards, is the only
+        honest way to handle the click that was half-sent when the process died.
+        An agent that replays it is guessing, and the guess has a cost.
+      </p>
+      <p>
+        <b>A model-free mode is worth having on purpose.</b> Lite exists because
+        a person or a program sometimes knows exactly which request to send, and
+        a recorded, validated, deterministic path to a real desktop is a
+        different product from an autonomous agent. Building the deterministic
+        path first, and the model on top, is the order that leaves you something
+        when the model disappoints.
+      </p>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>Any of the results, independently.</b> No benchmark was run and no
+          rival harness was installed. Every figure in the results section is
+          the authors' report, read on 22 December 2026.
+        </li>
+        <li>
+          <b>Whether it installs cleanly today.</b> The installation page says a
+          release carrying the CLI archives is required, and the repository's
+          tags at the time of reading were 0.0.1 and development tags. Nothing
+          was downloaded or executed, so I cannot say how far a fresh install
+          gets.
+        </li>
+        <li>
+          <b>The open-weight model support.</b> The tested configurations for
+          Gemma 4 31B, Qwen3.6 and the rest were read from a branch's commit
+          history and example files, not from main, and the branch may change or
+          never merge. Whether those models complete tasks at a useful rate was
+          not measured here, and the paper's numbers do not cover them.
+        </li>
+        <li>
+          <b>The code's quality.</b> The repository was read, not run: no tests
+          were executed, no sandbox was created, and no controller was started.
+          Line counts, file layouts and the presence of tests are facts about
+          the tree, not evidence that it works.
+        </li>
+        <li>
+          <b>How the approval loop feels in practice.</b> The documentation
+          describes it well and the cost of approving every action on a long
+          task is obvious from the design; whether it is tolerable, and how
+          often people reach for the pre-approval flag, is not something a read
+          can answer.
+        </li>
+        <li>
+          <b>The counts.</b> 6,752 stars, 658 forks and 42 open issues on
+          GitHub, six listed contributors, all read on 22 December 2026. They
+          move.
+        </li>
+        <li>
+          <b>The licence inventory.</b> The repository's own tables were read;
+          no dependency was audited, and the GPL/LGPL components in the
+          controller images were not traced to their obligations.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>All read on 22 December 2026.</p>
+      <ul>
+        <li>
+          <a href="https://github.com/NVIDIA/NOCA">NVIDIA/NOCA</a>, Apache-2.0,
+          at the commit of 22 December 2026: the README, the changelog, the
+          vulnerability-exceptions file, <code>docs/architecture.md</code>,
+          <code>docs/credential-storage.md</code>,
+          <code>docs/router-guardrails.md</code>,
+          <code>docs/cli/README.md</code>, the agent's
+          <code>docs/architecture.md</code>,
+          <code>docs/guides/budgets-and-audit.md</code>,
+          <code>docs/guides/lite.md</code> and
+          <code>docs/configuration.md</code>, and the model examples on the
+          branch <code>feat/open-weight-model-compat</code>.
+        </li>
+        <li>
+          <a href="https://docs.nvidia.com/noca/docs/overview"
+            >About NVIDIA-Labs Open Computer Agent (NOCA)</a
+          >, for the three execution modes and the controller table.
+        </li>
+        <li>
+          <a href="https://docs.nvidia.com/noca/docs/quickstart/requirements"
+            >Platform requirements</a
+          >, for the operator platforms, the Docker, Cosign and Multipass
+          requirements, and the target session rules.
+        </li>
+        <li>
+          <a href="https://docs.nvidia.com/noca/docs/docs/inference"
+            >Inference</a
+          >, for the router aliases, the provider types including a local
+          server, and the requirement that the general route accepts
+          screenshots.
+        </li>
+        <li>
+          Xuelin Li, Abhishek Pillai, Samir Kumar Nayak, Yuan Chen, Samyak
+          Shrimali, Sanjana Somayajula, Michael Fu, Kris Murphy and Nicola
+          Sessions,
+          <a href="https://arxiv.org/abs/2612.29645"
+            >NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer
+            Use</a
+          >, arXiv:2612.29645, submitted 17 December 2026. Read for the four
+          problems, the security-property table, the evidence-gate limit and the
+          benchmark results.
+        </li>
+        <li>
+          <a
+            href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
+            >Five Controls That Help Keep Computer-Use Agents Within Scope</a
+          >, NVIDIA research blog, 18 December 2026, read for the summary of
+          which control applies in which execution mode.
+        </li>
+        <li>
+          <a href="https://github.com/NVIDIA/OpenShell">NVIDIA/OpenShell</a>,
+          the sandbox runtime NOCA pins and manages, read only for what the
+          architecture page says about it.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
