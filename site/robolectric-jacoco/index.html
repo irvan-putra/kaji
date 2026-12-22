@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Robolectric and JaCoCo: a green suite that measures nothing</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+      .choice {
+        display: flex;
+        gap: 12px;
+        font-weight: 700;
+        align-items: start;
+      }
+      .choice input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+      button {
+        font: inherit;
+        padding: 10px 14px;
+        border: 1px solid #176b60;
+        border-radius: 8px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+      }
+      .optnote {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 12px;
+        padding: 8px 10px;
+        border: 1px solid #cbd8d1;
+        border-radius: 8px;
+        font: inherit;
+        font-size: 0.9rem;
+        background: #fbfaf6;
+      }
+      textarea {
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        min-height: 130px;
+      }
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        margin: 12px 0;
+        background: white;
+      }
+      .tbl th,
+      .tbl td {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .tbl th {
+        background: #eef4f0;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #55605a;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Robolectric and JaCoCo</nav>
+    <main>
+      <p class="tag">
+        ANDROID · UNIT-TEST COVERAGE · CHECKED 22 DEC 2026
+      </p>
+      <h1>Robolectric and JaCoCo: a green suite that measures nothing</h1>
+
+      <p>
+        In
+        <a href="https://github.com/irvan-putra/jumpa">jumpa</a> the JVM tests
+        passed and the coverage report said 9.2% of instructions. Sixteen tests
+        were running, the classes they exercised were reported at zero, and
+        nothing in the output said anything was wrong. The suite was not
+        under-tested. It was not being measured at all.
+      </p>
+
+      <div class="note">
+        <b>Short answer.</b> Robolectric defines your app's classes in its own
+        sandbox classloader, and that classloader reports no source location for
+        the code it loads. JaCoCo skips classes without one, so every class a
+        Robolectric test touches counts as never run. Tell the agent to
+        instrument them anyway, with
+        <code>setIncludeNoLocationClasses(true)</code>, and the same tests
+        measure normally.
+      </div>
+
+      <h2 id="the-number-before-and-after">
+        The number before and after
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-number-before-and-after"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Same code, same tests, one Gradle line apart. The first row is a run of
+        61 tests; the second is the run that added the line and no test.
+      </p>
+      <div class="scroll">
+        <div class="table-scroll" tabindex="0">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th scope="row">Run</th>
+                <th scope="row">Instructions</th>
+                <th scope="row">Branches</th>
+                <th scope="row">Lines</th>
+                <th scope="row">Functions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Robolectric tests, agent as it comes</td>
+                <td>9.2% (323/3498)</td>
+                <td>22.7% (59/260)</td>
+                <td>7.1% (51/722)</td>
+                <td>15.1% (13/86)</td>
+              </tr>
+              <tr>
+                <td>Same tests, <code>includeNoLocationClasses</code> on</td>
+                <td>41.1% (1439/3498)</td>
+                <td>43.5% (113/260)</td>
+                <td>39.6% (286/722)</td>
+                <td>41.9% (36/86)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="muted">
+        The 9.2% was not zero because two of jumpa's classes have plain JVM
+        tests that do not go through Robolectric at all. Those were measured
+        correctly, which is what makes the wrong number look plausible.
+      </p>
+
+      <h2 id="why">
+        Why a classloader decides what gets measured
+        <button
+          type="button"
+          class="permalink"
+          data-section="why"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        JaCoCo instruments classes as they are loaded and writes each hit
+        against a line in a source file. To do that it asks the classloader for
+        the class's code location. A class loaded by the application classloader
+        has one. A class defined by Robolectric's sandbox loader, which reads
+        the same class file from the same directory, reports none, so the
+        instrumentation is skipped: the code runs, and nothing is recorded.
+      </p>
+      <p>
+        <code>includeNoLocationClasses</code> tells the agent to instrument
+        those classes too. It is the documented setting for this case, and it
+        also wants <code>jdk.internal.*</code> excluded, because the JDK's own
+        loader is not this app's code and instrumenting it is noise at best.
+      </p>
+
+      <h2 id="the-lines">
+        The lines, for an Android app module
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-lines"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <pre><code>testOptions {
+    unitTests {
+        isIncludeAndroidResources = true
+        all {
+            it.extensions.configure&lt;org.gradle.testing.jacoco.plugins.JacocoTaskExtension&gt; {
+                setIncludeNoLocationClasses(true)
+                setExcludes(listOf("jdk.internal.*"))
+            }
+        }
+    }
+}</code></pre>
+      <p>
+        With the JaCoCo plugin applied and a report task over
+        <code>testDebugUnitTest</code>. Without the block above, every number
+        below it is a number about the tests that never went through
+        Robolectric.
+      </p>
+
+      <h2 id="how-to-tell">
+        How to tell this apart from a coverage problem
+        <button
+          type="button"
+          class="permalink"
+          data-section="how-to-tell"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The tests are green and the classes they are about sit at exactly zero
+          instructions, zero lines and zero methods. A class with some real
+          coverage usually has some of each.
+        </li>
+        <li>
+          Adding a test does not move the number, not even by one instruction.
+        </li>
+        <li>
+          The classes that do show coverage are the ones whose tests are plain
+          JUnit, with no Robolectric runner.
+        </li>
+      </ul>
+      <p>
+        The question to ask is the other way round from what it looks like: not
+        "why is coverage low" but "is the instrumented class the one the test
+        loaded".
+      </p>
+
+      <h2 id="limits">
+        What this does not cover
+        <button
+          type="button"
+          class="permalink"
+          data-section="limits"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Instrumented tests on a device or emulator are a different measurement
+          with a different agent and its own report; this is about the JVM unit
+          tests only.
+        </li>
+        <li>
+          The numbers above are one project's, on one day, with Robolectric
+          4.14.1 and JaCoCo 0.8.12. The setting is what carries over; the
+          percentages are that project's.
+        </li>
+        <li>
+          Nothing here was measured on a device. jumpa's numbers come from a
+          local run on 22 Dec 2026.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources
+        <button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          JaCoCo agent options, including
+          <code>inclnolocationclasses</code>:
+          <a href="https://www.jacoco.org/jacoco/trunk/doc/agent.html"
+            >jacoco.org, the agent options</a
+          >
+        </li>
+        <li>
+          Gradle's JaCoCo plugin extension, where the setting is reached from:
+          <a
+            href="https://docs.gradle.org/current/dsl/org.gradle.testing.jacoco.plugins.JacocoTaskExtension.html"
+            >docs.gradle.org, JacocoTaskExtension</a
+          >
+        </li>
+        <li>
+          The run that showed it, and the fix, in jumpa:
+          <a href="https://github.com/irvan-putra/jumpa/pull/4">PR #4</a>.
+        </li>
+      </ul>
+      <script>
+        const inputs = [...document.querySelectorAll("input,textarea")];
+        const KEY = "cetakan-deploy-review-v1";
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+          inputs.forEach((e, i) => {
+            if (e.type === "radio" || e.type === "checkbox")
+              e.checked = saved[i] === true;
+            else e.value = saved[i] || "";
+          });
+        } catch {}
+
+        function pick(name) {
+          const s = document.querySelector("input[name=" + name + "]:checked");
+          return s ? s.value : "Not selected";
+        }
+        function noteFor(name) {
+          const sel = pick(name);
+          const e = document.querySelector(
+            'input.optnote[data-for="' +
+              name +
+              '"][data-opt="' +
+              sel.replace(/"/g, '\\"') +
+              '"]',
+          );
+          const v = e ? e.value.trim() : "";
+          return v ? "\n  note: " + v : "";
+        }
+        function rules() {
+          const on = [...document.querySelectorAll("input[data-t]")]
+            .filter((e) => e.checked)
+            .map((e) => "- " + e.dataset.t);
+          return on.length ? on.join("\n") : "- (none ticked)";
+        }
+        function text() {
+          const notes = document.querySelector("#notes").value.trim();
+          return (
+            "cetakan deploy review (9 Dec 2026)\n" +
+            "What ships: " +
+            pick("ship") +
+            noteFor("ship") +
+            "\nPaid hosts: " +
+            pick("hosts") +
+            noteFor("hosts") +
+            "\nServer example: " +
+            pick("example") +
+            noteFor("example") +
+            "\nRules:\n" +
+            rules() +
+            "\nNotes: " +
+            (notes || "None") +
+            "\nNothing changes until this comes back."
+          );
+        }
+        function update() {
+          document.querySelector("#result").value = text();
+          try {
+            localStorage.setItem(
+              KEY,
+              JSON.stringify(
+                Object.fromEntries(
+                  inputs.map((e, i) => [
+                    i,
+                    e.type === "radio" || e.type === "checkbox"
+                      ? e.checked
+                      : e.value,
+                  ]),
+                ),
+              ),
+            );
+          } catch {}
+        }
+        inputs.forEach((e) => e.addEventListener("input", update));
+        update();
+        document.querySelector("#copy").onclick = async () => {
+          update();
+          try {
+            await navigator.clipboard.writeText(text());
+            document.querySelector("#status").textContent = "Copied.";
+          } catch {
+            document.querySelector("#result").select();
+            document.querySelector("#status").textContent =
+              "Select and copy the text below.";
+          }
+        };
+        document.addEventListener("click", async (e) => {
+          const b = e.target.closest(".permalink");
+          if (!b) return;
+          const url = new URL(location.href);
+          url.hash = b.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url.href);
+            b.textContent = "Copied";
+          } catch {
+            location.hash = b.dataset.section;
+          }
+        });
+      </script>
+    </main>
+  </body>
+</html>
+    </main>
+  </body>
+</html>
