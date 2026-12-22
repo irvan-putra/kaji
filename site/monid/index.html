@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Monid: a per-call tool catalog, and what transfers to a phone</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 22 Dec 2026</nav>
+      <h1>Monid: a per-call tool catalog, and what transfers to a phone</h1>
+      <p>
+        Monid describes itself in five words: OpenRouter, but for agent tools.
+        OpenRouter routes model calls across many providers behind one key and
+        one balance; Monid does the same one layer down, for the tool calls an
+        agent makes after it has picked a model. An agent asks for a kind of
+        data, Monid returns the endpoints that fit with their price and health,
+        and the agent runs one of them from a prepaid balance, billed per call.
+        The repository is open under MIT and is not the marketplace: it holds
+        the connector standard, the engine that executes a connector, and 812
+        endpoint definitions across 40 providers. This note asks the question
+        the pitch does not: if an assistant that lives on a phone, runs a small
+        local model and keeps its behaviour in hand-written rules wanted to use
+        this, what would that mean concretely, and would it work? There are
+        three different answers to "integrate", and only one of them survives.
+        <b>Checked 22 Dec 2026.</b>
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Read for this note: the repository at commit
+        <code>604aed9</code> of 22 December 2026 (README, AGENT.md,
+        DEVELOPMENT.md, config.yml, <code>engine/</code>, <code>shared/</code>,
+        the connector tree, the publish workflow), and the vendor's public pages
+        (homepage, llms.txt, SKILL.md, the docs, the API and x402 guides, the
+        tools catalog and two provider price pages). Also Deno's own platform
+        list, for what the engine can run on. Nothing was installed, no account
+        or key was created, no call was run, and no money was spent. Every
+        catalog and price figure below is the vendor's own claim, read on 22
+        December 2026, and the vendor's own numbers disagree with each other.
+        The items I could not check are under Unverified.
+      </div>
+
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The product is a gateway with three verbs, and the first two are free.
+        <b>Discover</b> ranks the whole catalog by what the job is and returns
+        each candidate with its price, its live health, its observed p50 and p95
+        latency, and hints naming a cheaper or better-fitting endpoint.
+        <b>Inspect</b> returns one endpoint's inputs and price.
+        <b>Run</b> executes it and is the only billed step. There are five ways
+        in: a REST API at <code>api.monid.ai</code>, a remote MCP server at
+        <code>mcp.monid.ai/v1</code>, an npm CLI, a skill file the vendor asks
+        agents to install, and x402, which pays per run from a crypto wallet
+        instead of a balance.
+      </p>
+      <p>
+        The catalog is broad and mostly about data an agent cannot get by
+        itself: web search and whole-site scraping, people and company
+        enrichment, social platforms including the Chinese ones, financial and
+        on-chain data, maps and reviews, e-commerce prices, and generative
+        image, video, speech and music. Prices are per endpoint and shown before
+        the call. On the Exa page, read the same day, a question answered with
+        citations is $0.0050 a call, fetching clean content for a list of URLs
+        is $0.0010, and a web search starts at $0.0070. A new account starts
+        with $1 of free credit and no card. Paying by x402 has a $0.01 floor per
+        run and only covers fixed-price endpoints, not time-billed ones.
+      </p>
+      <p>
+        <b>The catalog size is a claim that disagrees with itself.</b> The
+        repository README says "2,000+ tools across 72+ providers". The
+        homepage, the same day, says "4,400+ tools from 112+ providers".
+        <code>llms.txt</code> says "4,800+ tools". All three were read on 22
+        December 2026. Any of them may be true of a different moment, and none
+        of them is checkable from outside, because the catalog is served by the
+        hosted service, not by the repository.
+      </p>
+
+      <h2 id="the-repo">
+        What the open repository actually contains<button
+          class="permalink"
+          type="button"
+          data-section="the-repo"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        MIT, TypeScript, Deno 2.x, 3,687 files. The tree is: 40 provider
+        directories holding 812 endpoint definitions and 348 test files, a
+        14-file <code>engine/</code>, a <code>shared/</code> package that holds
+        the contract and the compiler, 22 scripts, and 54 numbered change
+        records under <code>openspec/</code> with their design rationale. The
+        README says plainly that this is the connector layer, and AGENT.md adds
+        that the legacy imperative adaptors still live in a separate, private
+        repository while connectors are migrated here one change at a time.
+      </p>
+      <p>
+        A connector is declarative. An author writes a provider and an endpoint
+        as data plus a few small functions: a request (method, path, base URL),
+        a zod schema for the input, a usage model, and hooks named
+        <code>input.toRequest</code>, <code>usage.estimate</code>,
+        <code>usage.evidence</code>, <code>output.fromResponse</code> and
+        <code>auth.inject</code>. The compiler turns those into an inert JSON
+        document, replacing every function with a content hash, and stores each
+        distinct function source once in a shared table. The bundle is a pure
+        function of the repository: canonical hashing (RFC 8785), sorted
+        iteration, and a double compile that must be byte-identical. A hook
+        cannot import anything or capture a variable; it is a closed term the
+        engine re-instantiates from source and verifies against its hash before
+        running.
+      </p>
+      <p>
+        The engine's whole job is one pipeline, and the order of it is the
+        interesting part: validate the input against the JSON Schema, build the
+        request with the credential <i>unexecuted</i>, let the transport inject
+        the credential at egress, decode the response, settle usage on the raw
+        envelope <i>before</i> any output mapping, then map the output and
+        validate that too. A metered run first gets an estimate that prices a
+        hold, and settles against what actually came back. A vendor error, an
+        unmatched company or an unresolved person completes as data and settles
+        at zero, so a failed call costs nothing. Credentials never appear in a
+        definition, a document, a bundle or a recorded fixture, and they are
+        only injected for same-origin targets. Publishing the catalog is a git
+        tag; the release artifact is what the hosted service ingests.
+      </p>
+      <p>
+        So the open repository is the standard and the engine, not the
+        marketplace. Serving the catalog, holding the wallet, ranking endpoints
+        by live health and latency, and the migration of thousands of endpoints
+        all live in the hosted service. That distinction matters for everything
+        below: reading this repository tells you how a connector is defined and
+        executed, and tells you nothing about how the catalog behind the
+        homepage was assembled.
+      </p>
+      <h2 id="three-shapes">
+        Three ways to integrate, and what each costs<button
+          class="permalink"
+          type="button"
+          data-section="three-shapes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        "Integration" can mean three very different things, and they fail for
+        different reasons. The assistant here is one that lives on a phone, runs
+        a small local model (a few hundred million to a few billion parameters),
+        keeps its behaviour in hand-written rules, and has a standing rule that
+        nothing it does costs money without an explicit yes.
+      </p>
+
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Shape</th>
+              <th scope="col">What it takes</th>
+              <th scope="col">What it costs on a phone</th>
+              <th scope="col">Fits</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Shape">Call it over the network</td>
+              <td data-label="What it takes">
+                an account, an API key stored on the device, and a funded
+                balance; the assistant sends a query and gets JSON back
+              </td>
+              <td data-label="What it costs on a phone">
+                every query leaves the phone, first to the gateway and then to
+                whichever vendor serves the call; money moves per call; the key
+                is a secret on a device the person carries
+              </td>
+              <td data-label="Fits">
+                no, for two independent reasons: the money and the cloud
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Shape">Run part of it on the phone</td>
+              <td data-label="What it takes">
+                the engine, which is TypeScript on Deno, plus a host that
+                supplies the transport, the catalog, the ownership store and the
+                vendor credentials
+              </td>
+              <td data-label="What it costs on a phone">
+                Deno ships binaries for macOS, Linux and Windows, x64 and arm64,
+                and none for Android; and a self-hosted engine with your own
+                vendor keys is still a network client to paid vendors
+              </td>
+              <td data-label="Fits">no, there is no runtime to run it on</td>
+            </tr>
+            <tr>
+              <td data-label="Shape">Take the design</td>
+              <td data-label="What it takes">
+                reading it, and writing the parts that fit by hand
+              </td>
+              <td data-label="What it costs on a phone">
+                nothing at run time: no dependency, no account, no network
+              </td>
+              <td data-label="Fits">
+                yes, three specific parts, set out below
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <b>Calling it fails on arithmetic before it fails on design.</b> An
+        open-source app cannot carry a shared wallet: every person who installs
+        it would need their own account, their own key and their own balance, so
+        the assistant would be asking its user to go and set up billing with a
+        third party before the first useful answer. A prepaid balance in US
+        dollars is also a poor fit for a rule that says no cost without an
+        explicit yes, because the money is spent at the moment of the call and
+        the person cannot see the price unless the assistant shows it. And the
+        call itself is a network request carrying whatever the person asked
+        about, which is the same thing a no-cloud rule exists to prevent.
+      </p>
+      <p>
+        <b>Running part of it fails on the runtime.</b> Deno publishes builds
+        for macOS, Linux and Windows, on x64 and arm64, and none for Android.
+        The engine is also a library rather than a program: it expects a host to
+        hand it a transport, a credential resolver, a resource store and a
+        compiled catalog. Even if all of that were ported, what would run on the
+        phone is a client for paid vendor APIs, so the network and the money
+        come back. The catalog is aimed at jobs a phone assistant does not have:
+        backlink data, people enrichment, video generation.
+      </p>
+
+      <h2 id="the-model-problem">
+        The consumer of this catalog is a model that can choose<button
+          class="permalink"
+          type="button"
+          data-section="the-model-problem"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Discover returns candidates ranked by fit, with price, health and
+        latency, and hints pointing at a cheaper alternative. That is designed
+        for a model to read and choose from, per call. A rule-based assistant
+        does not choose per call: it decides once, in code, that a note goes to
+        the note store and a reminder to the reminder store. The marketplace's
+        central feature, picking the endpoint at call time against everything
+        available, is the feature a hand-written design has already decided it
+        does not want.
+      </p>
+      <p>
+        Where a model does have to choose, the size decides it. Choosing an
+        endpoint from a ranked list and filling its input schema is tool
+        calling, and a model small enough to load on an eight-gigabyte phone
+        does it badly or not at all. The assistant in question answers with one
+        model call per message and holds no tools at all, so there is nothing
+        yet for a catalog to plug into. The order matters: the tool loop comes
+        first, and a catalog is worth arguing about afterwards.
+      </p>
+
+      <h2 id="what-transfers">
+        What transfers, in order of confidence<button
+          class="permalink"
+          type="button"
+          data-section="what-transfers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <b
+          >A price before the call, settled from what came back, zero when the
+          call fails.</b
+        >
+        This is the part worth copying, and it is the part a budget needs. A
+        metered endpoint is priced before it runs, the price is a hold that gets
+        corrected, and the settled amount is computed from the vendor's raw
+        response envelope before anything is mapped or prettified. A vendor
+        error, an unmatched company, an unresolved person: each completes as
+        data and settles at zero. Stated as a rule for any assistant: the amount
+        a skill may spend is declared, the quote is shown before the call, the
+        settled amount is recorded after it, and a failed call costs nothing.
+        That is cheap to write and it is the difference between a budget the
+        person can trust and a number they find out later.
+      </p>
+      <p>
+        <b>The description is the product.</b> In this design the text an agent
+        sees is what it ranks and chooses by, so the documentation says what an
+        endpoint will not do and which endpoint to reach for instead. One of the
+        sample descriptions ends by naming its own successor. That habit is
+        worth having even without a model choosing: a skill card that states
+        what it does, what it will not do, what it costs and what it returns is
+        the thing a person reads before trusting it, and it is the thing a
+        future small model would have to read anyway.
+      </p>
+      <p>
+        <b>Failure as data with a stable code.</b> The engine returns typed
+        failures instead of throwing prose: a wrong input, a broken contract, a
+        timeout. A hand-written assistant can use the same shape today, one code
+        per refusal carried beside the sentence, so a model gets the same short
+        instruction every time and the person still reads a sentence.
+      </p>
+      <p>
+        <b
+          >What does not transfer is the machinery that makes a catalog
+          deterministic.</b
+        >
+        Byte-identical compiles, hash-pinned functions, a locked list of
+        endpoint ids, semver floors on a document format: that exists because
+        dozens of contributors compile thousands of endpoints into one bundle
+        that a service ingests. A dozen skills in one repository do not need a
+        compiler, and adding one would make the assistant harder to read, which
+        is the opposite of why it exists.
+      </p>
+
+      <h2 id="what-it-is-not">
+        What it is not, and what would change the answer<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is-not"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b
+            >Not offline, not free, and not a way to run a model on the
+            phone.</b
+          >
+          It is a gateway in front of other people's APIs, and it makes its
+          money per call.
+        </li>
+        <li>
+          <b>Its setup path assumes the reader is a coding agent.</b> The README
+          and <code>llms.txt</code> tell an AI reader to fetch a setup file and
+          install it into its own skill directory, and the CLI installs
+          globally. That is a fair statement of who the product is built for: an
+          agent on a workstation with a shell and a file system, not an
+          assistant on a phone that answers messages.
+        </li>
+        <li>
+          <b>It would change if</b> the assistant grew a multi-step tool loop on
+          a three-billion-parameter model and a network budget the person sets
+          in advance. At that point a gateway that quotes before the call and
+          settles after it is the natural first network feature, and this is one
+          of them.
+        </li>
+        <li>
+          <b>It would also change if</b> the assistant moved off the phone. The
+          two blockers here, the runtime and the wallet, are both phone
+          blockers; on a small server the engine would run as intended.
+        </li>
+      </ul>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>The real catalog.</b> The served catalog, its health and latency
+          numbers and its prices were read from public pages, not queried with a
+          key. No discover call was made, so the ranking and the hints are
+          described from documentation, not observed.
+        </li>
+        <li>
+          <b>The catalog size.</b> Three vendor pages give three different
+          counts on one day. Nothing was counted independently.
+        </li>
+        <li>
+          <b>The prices.</b> Quoted from the Exa provider page on 22 December
+          2026. They are the vendor's listed prices, not an invoice, and
+          discounts and free promotions appear on many providers.
+        </li>
+        <li>
+          <b>Whether the code works.</b> The repository was read, not run: no
+          Deno task was executed, no test suite was run, and no endpoint was
+          called with a real key.
+        </li>
+        <li>
+          <b
+            >How many of the 812 in-repo endpoints are live in the served
+            catalog</b
+          >, and how many of the served endpoints are still the private legacy
+          adaptors AGENT.md mentions. The two trees are not comparable from
+          outside.
+        </li>
+        <li>
+          <b>The wallet side.</b> Refunds, holds that are never released, and
+          what happens when a balance runs out mid-run were not tested; the
+          documentation describes settlement, not the failure modes of the
+          billing system itself.
+        </li>
+        <li>
+          <b>The counts.</b> 6,701 stars, 869 forks and 283 open issues on
+          GitHub, read on 22 December 2026. They move.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>All read on 22 December 2026.</p>
+      <ul>
+        <li>
+          <a href="https://github.com/monid-ai/monid">monid-ai/monid</a> at
+          commit <code>604aed9</code>, for the README, AGENT.md, DEVELOPMENT.md,
+          config.yml, <code>engine/</code>, <code>shared/</code>, the connector
+          tree and the publish workflow.
+        </li>
+        <li>
+          <a
+            href="https://raw.githubusercontent.com/monid-ai/monid/main/DEVELOPMENT.md"
+            >DEVELOPMENT.md</a
+          >, for the hook contracts, the compile pipeline, settlement on the raw
+          envelope, the same-origin credential rule, the id lock and the
+          publishing steps.
+        </li>
+        <li>
+          <a
+            href="https://raw.githubusercontent.com/monid-ai/monid/main/AGENT.md"
+            >AGENT.md</a
+          >, for the statement that the repository is the connector standard,
+          the two released artifacts, and the sibling repository holding the
+          legacy adaptors.
+        </li>
+        <li>
+          <a
+            href="https://raw.githubusercontent.com/monid-ai/monid/main/engine/interfaces/mod.ts"
+            >engine/interfaces/mod.ts</a
+          >, for the transport port, the unexecuted auth and the host's
+          ownership window.
+        </li>
+        <li>
+          <a href="https://monid.ai/">monid.ai</a>, for the three verbs, the
+          free discover and inspect, the five ways to connect, and the "4,400+
+          tools from 112+ providers" line.
+        </li>
+        <li>
+          <a href="https://monid.ai/llms.txt">llms.txt</a>, for the OpenRouter
+          comparison, the "4,800+ tools" line, and the setup instruction
+          addressed to an AI reader.
+        </li>
+        <li>
+          <a href="https://monid.ai/docs">the docs</a> and
+          <a href="https://monid.ai/docs/guide/quickstart-api"
+            >the API quickstart</a
+          >, for the REST shape, the Bearer key, and discover, inspect and run.
+        </li>
+        <li>
+          <a href="https://monid.ai/docs/guide/pay-with-x402">Pay with x402</a>,
+          for the USDC networks, the $0.01 floor and the exclusion of
+          time-billed endpoints.
+        </li>
+        <li>
+          <a href="https://monid.ai/tools">the tools catalog</a> and
+          <a href="https://monid.ai/tools/exa">the Exa page</a>, for the
+          provider list and the per-call prices quoted above.
+        </li>
+        <li>
+          <a href="https://docs.deno.com/runtime/fundamentals/installation/"
+            >Deno installation and platforms</a
+          >, for the statement that Deno runs on macOS, Linux and Windows, x64
+          and arm64, and for the release assets it publishes.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
