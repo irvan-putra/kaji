@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Controlling the phone: what Android lets an assistant do</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 22 Dec 2026</nav>
+      <h1>Controlling the phone: what Android lets an assistant do</h1>
+      <p>
+        An assistant that answers questions only needs to be spoken to. An
+        assistant that <i>does</i> things on a phone needs two more things: a
+        way to see the screen, and a way to touch it. Android has opinions about
+        both, and they are stricter than a desktop's, because a wrong click on a
+        phone can pay, send or delete something that no undo reaches. This note
+        sets out the four routes a third-party app has for reading and acting on
+        other apps, what the person has to grant for each, what the system shows
+        while it runs, what Google Play says about it, and what each route
+        cannot do. It then answers the question that decides whether the idea is
+        buildable at all: can a model small enough for a phone pick the next
+        action from a screen and a goal?
+        <b>Checked 22 Dec 2026.</b>
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Read for this note: the Android developer
+        documentation for accessibility services, media projection and the debug
+        bridge; the AppFunctions overview and setup pages; the Android 16 and
+        Android 17 behaviour-change lists; Google's own post on
+        <code>accessibilityDataSensitive</code>; the Google Play policies on the
+        Accessibility API and on sensitive information; the Android Developers
+        blog posts of February and June 2026 on agents; and the papers and model
+        cards listed under Sources. Nothing was built, no accessibility service
+        was enabled, no screen was captured, no debug session was opened and no
+        model was run. Every benchmark number below is the authors' own. The
+        items I could not check are under Unverified.
+      </div>
+
+      <h2 id="what-it-takes">
+        What it takes to act on another app<button
+          class="permalink"
+          type="button"
+          data-section="what-it-takes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Every agent loop on a phone is the same four steps: read the screen,
+        decide the next action, perform it, then check whether the screen
+        changed the way it expected. The interesting part is not the model. It
+        is which of those four steps the operating system is willing to hand to
+        an ordinary app.
+      </p>
+      <p>Reading comes in two shapes, and they are not equivalent:</p>
+      <ul>
+        <li>
+          <b>A tree of elements.</b> The accessibility framework exposes what
+          each view is, what it says, and where it sits. It is compact, it is
+          text, and it is the same data a screen reader uses.
+        </li>
+        <li>
+          <b>Pixels.</b> A screenshot shows exactly what a person sees,
+          including things drawn on a canvas that no tree describes. It costs
+          far more to reason over, and it can be blanked by the app being
+          captured.
+        </li>
+      </ul>
+      <p>
+        Acting has two shapes as well: injecting a touch at a coordinate, or
+        calling a function the other app chose to publish. Everything below is a
+        combination of one way to read and one way to act.
+      </p>
+      <h2 id="the-routes">
+        The routes, side by side<button
+          class="permalink"
+          type="button"
+          data-section="the-routes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Route</th>
+              <th scope="col">Reads</th>
+              <th scope="col">Acts</th>
+              <th scope="col">What the person grants</th>
+              <th scope="col">What the system shows</th>
+              <th scope="col">Google Play</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Route">Accessibility service</td>
+              <td data-label="Reads">
+                the view tree, as text and bounds, if the app publishes one
+              </td>
+              <td data-label="Acts">
+                dispatches taps, swipes and typing; clicks nodes directly
+              </td>
+              <td data-label="What the person grants">
+                the toggle in Settings, behind a warning; a sideloaded APK needs
+                "Allow restricted settings" first
+              </td>
+              <td data-label="What the system shows">
+                a warning when it is turned on, and a reminder notification a
+                day later for apps that are not declared accessibility tools; no
+                permanent indicator
+              </td>
+              <td data-label="Google Play">
+                allowed for deterministic scripts; an app that "autonomously
+                initiates, plans, and executes actions or decisions" is
+                prohibited
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Route">Screen capture</td>
+              <td data-label="Reads">
+                pixels, one screen or one app window at a time
+              </td>
+              <td data-label="Acts">nothing: it is an eye, not a hand</td>
+              <td data-label="What the person grants">
+                a consent dialog for every capture session, since Android 14 one
+                session per consent
+              </td>
+              <td data-label="What the system shows">
+                a status bar chip while anything is shared, recorded or cast,
+                and capture stops when the phone is locked
+              </td>
+              <td data-label="Google Play">
+                no rule found against capturing the screen for a user's own
+                task; the capture itself still grants no way to act
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Route">Debug bridge (adb)</td>
+              <td data-label="Reads">
+                the view tree (<code>uiautomator</code>) and pixels
+                (<code>screencap</code>)
+              </td>
+              <td data-label="Acts">
+                <code>input tap</code>, <code>input text</code>,
+                <code>cmd</code>
+                services, as the shell user
+              </td>
+              <td data-label="What the person grants">
+                developer options, USB debugging and the RSA key prompt; or a
+                pairing code for wireless debugging
+              </td>
+              <td data-label="What the system shows">
+                a persistent "USB debugging connected" notification, or the
+                wireless debugging state in developer options
+              </td>
+              <td data-label="Google Play">
+                not an app capability at all: the client runs on a workstation,
+                not on the phone
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Route">AppFunctions</td>
+              <td data-label="Reads">
+                only what a function returns, in a typed shape
+              </td>
+              <td data-label="Acts">
+                only functions an app chose to publish, with declared parameters
+              </td>
+              <td data-label="What the person grants">
+                nothing per app; the caller side is a privileged permission the
+                system grants to authorised assistants
+              </td>
+              <td data-label="What the system shows">
+                whatever the assistant and the app choose to show; there is no
+                system indicator
+              </td>
+              <td data-label="Google Play">
+                encouraged: it is the official way for an app to be usable by an
+                agent
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Route">Platform UI automation</td>
+              <td data-label="Reads">
+                the screen, in the platform's own assistant
+              </td>
+              <td data-label="Acts">
+                taps and typing on the person's behalf, with a live view and a
+                takeover control
+              </td>
+              <td data-label="What the person grants">
+                nothing extra: it is the system assistant
+              </td>
+              <td data-label="What the system shows">
+                notifications and a live view of the running task; a warning
+                before a sensitive step such as paying
+              </td>
+              <td data-label="Google Play">
+                not applicable: it is not an API a third-party app can call
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The last two rows are the ones people ask about first, so it is worth
+        being plain about them. Google's official agent surface on Android is
+        not a way for your app to drive other apps. It is a way for other apps
+        to be <i>driven</i>.
+      </p>
+      <h2 id="accessibility">
+        The accessibility service: the only general hand<button
+          class="permalink"
+          type="button"
+          data-section="accessibility"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        An accessibility service is the one Android API that both reads the
+        interface and acts on it. The app declares a service in its manifest,
+        asks for <code>canRetrieveWindowContent</code> to see the view tree and
+        <code>canPerformGestures</code> to inject touches, and from then on it
+        receives events about what is on screen and can call
+        <code>dispatchGesture()</code> to tap, swipe or type. The same call can
+        also click an element directly instead of tapping its coordinates, which
+        is the difference between "press the button labelled Send" and "press
+        whatever is at 812, 1990".
+      </p>
+      <p>
+        Android's own documentation is careful about what this is for. It says
+        an accessibility service "is a specialized tool, not a standard way to
+        make your app accessible", and that you should "only build an
+        accessibility service if you are creating a general-purpose assistive
+        tool". A general assistant is not that.
+      </p>
+      <h3>The grant, and the two gates in front of it</h3>
+      <p>
+        The person turns the service on in Settings, under Accessibility, past a
+        warning that the app will be able to view and control the screen and
+        perform actions on their behalf. That is the ordinary gate. Since
+        Android 13 there is a second one for apps that did not arrive through an
+        app store: an APK installed from a browser, a file manager or a chat app
+        is marked with restricted settings, and the accessibility toggle stays
+        greyed out until the person opens the app's info page, uses the
+        three-dot menu, chooses "Allow restricted settings" and authenticates.
+        Apps installed through a store's session-based installer skip that gate,
+        which is why the same code can be easy to enable from Play and awkward
+        to enable from a release page.
+      </p>
+      <p>
+        What the system shows while it runs is thin: the warning at the moment
+        it is switched on, and, for a service that is not declared an
+        accessibility tool and did not come from a trusted installer, a "check
+        access settings" notification about a day later. There is no permanent
+        on-screen badge for an accessibility service, which is precisely the gap
+        the platform has been closing from the other direction, by letting apps
+        defend their own screens.
+      </p>
+      <h3>Android 16 lets an app lock a view</h3>
+      <p>
+        Since Android 16 an app can mark a view or a composable as
+        <code>accessibilityDataSensitive</code>. Any service that has not
+        declared itself a genuine accessibility tool with
+        <code>isAccessibilityTool="true"</code> is then denied both reading that
+        view and interacting with it. Setting
+        <code>setFilterTouchesWhenObscured</code>, the older anti-tapjacking
+        flag, now implies the same protection. Google's own example of who
+        adopts it is a bank, and the list it recommends covers login pages,
+        payment flows and anything showing personal or financial data. In other
+        words: the more sensitive the screen, the more likely the tree is empty
+        and the tap is refused, and the honest reading is that this is the
+        intended direction rather than a bug to route around.
+      </p>
+      <p>
+        The flag cannot be borrowed. Google states that an app which is not an
+        accessibility tool but sets <code>isAccessibilityTool="true"</code> is
+        rejected by Play and blocked by Play Protect on devices.
+      </p>
+      <h3>What Google Play permits</h3>
+      <p>
+        Play's Accessibility API policy draws the line in one sentence: the API
+        "is not designed and cannot be requested for ... an app that
+        autonomously initiates, plans, and executes actions or decisions". It
+        adds the exception that matters here, that this "does not prohibit
+        deterministic, rule-based automation, where behavior follows a static,
+        human-defined script". An app that is not an accessibility tool must
+        also complete a declaration in Play Console, show a prominent in-app
+        disclosure and get affirmative consent, and use narrower APIs wherever
+        one exists.
+      </p>
+      <p>
+        Read together, the policy allows a macro that presses the same three
+        buttons in the same order every time. It does not allow a model that
+        looks at whatever is on screen and decides what to press next. A general
+        assistant is explicitly not an accessibility tool in Play's terms, and
+        the tools Play lists as not qualifying include "automation tools" and
+        "assistants" by name.
+      </p>
+      <p>
+        None of this applies to an app the person installs from a release page
+        rather than from Play, which is how a personal assistant usually ships.
+        Then the gate is the restricted-settings one above, and the constraint
+        that bites is not policy but capability: the tree, the lock, and the
+        model.
+      </p>
+      <h2 id="screen-capture">
+        Screen capture: an eye with no hand<button
+          class="permalink"
+          type="button"
+          data-section="screen-capture"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <code>MediaProjection</code> hands an app the pixels of the display, or
+        of one app window, as a video stream. It is what screen recorders and
+        casters use, and it is the most complete view of the screen an ordinary
+        app can get: it shows what a person sees, including things drawn on a
+        canvas that no view tree describes.
+      </p>
+      <p>Three properties decide whether it can carry an agent:</p>
+      <ul>
+        <li>
+          <b>Consent is per session, and a session is one capture.</b> Since
+          Android 14, reusing the consent for a second capture, or calling
+          <code>createVirtualDisplay()</code> twice on one projection, throws a
+          <code>SecurityException</code>. A long-running agent that wants to
+          look again has to ask again. That single rule removes the "turn it on
+          once and let it watch" design.
+        </li>
+        <li>
+          <b>The person chooses what is shared.</b> Since Android 14 the prompt
+          offers one app window or the whole display, and sharing an app leaves
+          out the status bar, the notifications and other system UI.
+        </li>
+        <li>
+          <b>The system advertises it.</b> On Android 15 QPR1 and later a
+          prominent status bar chip shows while anything is being shared,
+          recorded or cast, tapping it stops the session, and locking the phone
+          stops it too.
+        </li>
+      </ul>
+      <p>
+        Two more limits sit underneath. An app can mark a window
+        <code>FLAG_SECURE</code>, and then its contents come out black in a
+        capture: that is the same flag that blocks screenshots in banking apps.
+        And capture is read-only. There is no input channel in
+        <code>MediaProjection</code> at all, so the eye has to be paired with
+        one of the other routes before anything can be pressed.
+      </p>
+
+      <h2 id="debug-bridge">
+        The debug bridge: reach, and a leash<button
+          class="permalink"
+          type="button"
+          data-section="debug-bridge"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <code>adb</code> is the developer's door into the phone. A client on a
+        workstation talks to a daemon on the device, and the daemon runs as the
+        shell user, which is enough to inject a tap (<code>input tap</code>),
+        type text, dump the view tree (<code>uiautomator</code>), take a
+        screenshot (<code>screencap</code>) and call system services
+        (<code>cmd</code>). It is the most capable route on this list, and it is
+        not an app capability: the client runs on the workstation, the phone
+        only hosts the daemon.
+      </p>
+      <p>
+        Turning it on costs the person developer options, USB debugging and an
+        RSA key prompt for the computer, or, since Android 11, a pairing code
+        for wireless debugging on the same network. Android 17 adds automatic
+        reconnection over a trusted wireless network, which makes it less
+        annoying but no less of a developer setting: the state is visible in
+        developer options and the USB notification says so.
+      </p>
+      <p>
+        There is one way an app borrows this reach without a computer: Shizuku,
+        a third-party app that starts a process with the shell identity once,
+        through adb or root, and then lets apps the person authorises make
+        system calls through it. It works, it is widely used, and it carries the
+        same leash: the start-up step has to be repeated after every reboot when
+        it was started through wireless debugging. That is a fair design for a
+        power user's own phone and a poor one for anything that has to work on
+        the morning someone is in a hurry.
+      </p>
+      <h2 id="official">
+        The official agent surfaces, and who is allowed to call them<button
+          class="permalink"
+          type="button"
+          data-section="official"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Android now has an agent story, and its shape is worth understanding
+        before building anything that duplicates it badly.
+      </p>
+      <p>
+        <b>AppFunctions</b> is the platform's version of the Model Context
+        Protocol, and Google calls it that: an app annotates the functions it
+        wants an agent to be able to use, the library generates a schema, the
+        operating system indexes it, and an assistant can discover and execute
+        it with typed parameters. It is available from Android 16. The half that
+        matters here is the caller side: discovering and calling another app's
+        functions requires <code>EXECUTE_APP_FUNCTIONS</code>, "a privileged
+        permission, which Android grants only to authorized system assistants".
+        An app can call its own functions; it cannot call the phone's other
+        apps. Google's example of it working is Gemini reading Samsung Gallery,
+        on a Samsung phone, as a partner integration.
+      </p>
+      <p>
+        <b>UI automation</b> is the other half, announced in February 2026: a
+        framework in which the platform, not an app, drives other apps' screens.
+        Its first outing is a beta in Gemini on the Galaxy S26 series and select
+        Pixel 10 devices, with a curated set of apps in food delivery, grocery
+        and rideshare in the US and Korea. Google describes the controls
+        precisely: the person can watch a task through notifications or a live
+        view, take manual control at any point, and is warned before a sensitive
+        step such as paying. That is the design the rest of this note argues
+        for, and it is not on offer as an API. Google's own wording is that it
+        is building with "a small set of app developers" and will say more
+        later.
+      </p>
+      <p>
+        <b>The default assistant</b> is the older, quieter door. An app the
+        person selects as their digital assistant receives the current screen as
+        an <code>AssistStructure</code>, the view hierarchy, and a screenshot
+        through <code>onHandleScreenshot()</code> when the session is shown with
+        it. It can launch apps and activities, and it can answer. It cannot
+        inject a touch. Screenshots can also be switched off by the person in
+        settings, which the API documents as a normal state rather than an
+        error.
+      </p>
+
+      <h2 id="not-given">
+        What Android will not hand over<button
+          class="permalink"
+          type="button"
+          data-section="not-given"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>Putting the four routes together, these are the hard edges:</p>
+      <ul>
+        <li>
+          <b>A view an app has marked sensitive</b> cannot be read or touched by
+          a service that is not a declared accessibility tool (Android 16).
+        </li>
+        <li>
+          <b>A password field</b> reports that it is one, and does not hand its
+          text to the service.
+        </li>
+        <li>
+          <b>A secure window</b> comes out black in a capture, and the platform
+          stops capturing when the phone locks.
+        </li>
+        <li>
+          <b>Anything drawn to a canvas</b> has no tree behind it unless the app
+          adds semantics, so the same screenshot can be legible to a person and
+          empty to an agent.
+        </li>
+        <li>
+          <b>Anything the app has not published</b> as an AppFunction cannot be
+          called at all, and a third-party assistant cannot call even the
+          functions it does publish.
+        </li>
+      </ul>
+      <p>
+        The pattern is consistent: the operating system is willing to give an
+        assistant a screen and a touch, and unwilling to give it the screens and
+        touches that matter most, unless the assistant is the platform's own.
+      </p>
+      <h2 id="the-model">
+        The model question, with numbers<button
+          class="permalink"
+          type="button"
+          data-section="the-model"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The question that decides whether any of this is buildable on an
+        ordinary phone is not "can a model see a screen". It is "can a model
+        small enough to sit in eight gigabytes pick the next action, and often
+        enough that the result is usable". There are now measured answers, and
+        they split cleanly in two.
+      </p>
+      <p>
+        <b>Picking a target on one screen: mostly yes.</b> GUI grounding asks
+        for the coordinates of a described element, and a 2-3B model trained for
+        it is competent on ordinary screens.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Size</th>
+              <th scope="col">ScreenSpot-v2</th>
+              <th scope="col">ScreenSpot-Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Model">ShowUI</td>
+              <td data-label="Size">2B</td>
+              <td data-label="ScreenSpot-v2">not reported</td>
+              <td data-label="ScreenSpot-Pro">7.7%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">Qwen2.5-VL</td>
+              <td data-label="Size">3B</td>
+              <td data-label="ScreenSpot-v2">
+                55.5% on ScreenSpot, the earlier version
+              </td>
+              <td data-label="ScreenSpot-Pro">not reported</td>
+            </tr>
+            <tr>
+              <td data-label="Model">ZonUI-3B</td>
+              <td data-label="Size">3B</td>
+              <td data-label="ScreenSpot-v2">86.4%</td>
+              <td data-label="ScreenSpot-Pro">reported, low</td>
+            </tr>
+            <tr>
+              <td data-label="Model">Ferret-UI Lite</td>
+              <td data-label="Size">3B</td>
+              <td data-label="ScreenSpot-v2">91.6%</td>
+              <td data-label="ScreenSpot-Pro">53.3%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">MAI-UI, largest</td>
+              <td data-label="Size">235B-A22B</td>
+              <td data-label="ScreenSpot-v2">not reported</td>
+              <td data-label="ScreenSpot-Pro">73.5%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The ScreenSpot-Pro column is the one to read carefully. It is
+        high-resolution professional software, dense toolbars and small icons,
+        and it is where small models fall over: 7.7% for a 2B model, 53.3% for
+        the best 3B one, 73.5% for a 235B one. A phone screen is friendlier than
+        a CAD window, but a banking app with eight small icons in a row is
+        closer to ScreenSpot-Pro than to a list of text.
+      </p>
+      <p>
+        <b>Finishing a task in several steps: mostly no.</b> AndroidWorld runs
+        116 task templates across 20 real apps on an emulator, and scores
+        whether the task actually got done. The published numbers, by size:
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Size</th>
+              <th scope="col">AndroidWorld success</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Model">Ferret-UI Lite</td>
+              <td data-label="Size">3B</td>
+              <td data-label="AndroidWorld success">28.0%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">Qwen3-VL</td>
+              <td data-label="Size">2B</td>
+              <td data-label="AndroidWorld success">36.4%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">MAI-UI</td>
+              <td data-label="Size">2B</td>
+              <td data-label="AndroidWorld success">49.1%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">UI-Venus 1.5</td>
+              <td data-label="Size">2B</td>
+              <td data-label="AndroidWorld success">55.6%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">Qwen3-VL</td>
+              <td data-label="Size">8B</td>
+              <td data-label="AndroidWorld success">47.6%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">MAI-UI</td>
+              <td data-label="Size">8B</td>
+              <td data-label="AndroidWorld success">70.7%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">UI-Venus 1.5</td>
+              <td data-label="Size">8B</td>
+              <td data-label="AndroidWorld success">73.7%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">MAI-UI</td>
+              <td data-label="Size">32B</td>
+              <td data-label="AndroidWorld success">73.3%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">MAI-UI</td>
+              <td data-label="Size">235B-A22B</td>
+              <td data-label="AndroidWorld success">76.7%</td>
+            </tr>
+            <tr>
+              <td data-label="Model">A person</td>
+              <td data-label="Size">-</td>
+              <td data-label="AndroidWorld success">
+                80%, the benchmark's stated human baseline
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Read the first four rows against the last. A 2B model gets about half of
+        these tasks done; the best published 3B agent gets 28%; the 7-8B class
+        gets 70% or more; and a 235B model still loses one task in four to a
+        person. The gap between 2B and 8B is roughly twenty to forty points of
+        success, and that gap is the whole argument. The OpenPhone authors put
+        the same thing bluntly in 2026: models of 4B or smaller "lack sufficient
+        performance", while the capable ones at 7B and up "are either too large
+        for mobile deployment or prohibitively costly".
+      </p>
+      <p>
+        So the answer is not "it needs a model that will not fit in eight
+        gigabytes". It is narrower and more useful:
+        <b
+          >a 2-3B model fits, and can pick the next action on a screen well
+          enough to be useful one step at a time with a person confirming; what
+          does not fit is the reliability of an unattended multi-step run.</b
+        >
+        A phone assistant can reasonably offer "here is what I would press next,
+        press it?" and cannot yet reasonably offer "I will do the whole thing
+        and tell you when it is done".
+      </p>
+      <h2 id="eight-gigabytes">
+        What that costs in eight gigabytes<button
+          class="permalink"
+          type="button"
+          data-section="eight-gigabytes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        A 2B multimodal model is the smallest class that can do the job, and
+        there is now a measured deployment of one on real phones: MAI-UI-2B,
+        quantised, running AndroidWorld on a OnePlus 13, an OPPO Find X8 and a
+        Redmi K50.
+      </p>
+      <ul>
+        <li>
+          <b>Memory.</b> The agent process peaks at 3.77 GB. The same paper cuts
+          that to 2.57 GB with a runtime that reuses the unchanged part of the
+          prompt and prunes the output head. Either figure is a large fraction
+          of an 8 GB phone, and it is on top of the apps being driven.
+        </li>
+        <li>
+          <b>Storage.</b> 3.28 GB for the model as deployed, 2.30 GB after the
+          same work. That is a download the person has to agree to.
+        </li>
+        <li>
+          <b>Speed.</b> On a current flagship the baseline averages about 11
+          seconds for a one-step task and about 97 seconds for a five-step one;
+          the optimised runtime brings those to 6.8 and 42 seconds. The paper
+          reports latency aggregated across its three phones rather than per
+          device, so the slower half of that range is the honest expectation.
+        </li>
+      </ul>
+      <p>
+        Two consequences follow. The first is that the phone in question matters
+        more than the model: a 2023 mid-range phone is slower than every device
+        in that table, so an assistant that answers in seven seconds on a
+        flagship will take noticeably longer on it, and the only way to know how
+        much longer is to measure. The second is that the operating system has
+        started counting: Android 17 imposes per-app memory limits based on the
+        device's total RAM, which is one more reason a 3 GB model process is a
+        design decision and not a detail.
+      </p>
+
+      <h2 id="a-design">
+        A design that fits the constraints<button
+          class="permalink"
+          type="button"
+          data-section="a-design"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        If the reliable unit is one step, then build one step. The shape that
+        survives everything above:
+      </p>
+      <ol>
+        <li>
+          <b>The model proposes; the app decides.</b> The model returns one
+          action from a small closed set, with the element it chose and the
+          words it read. The app, not the model, checks the action against the
+          policy, executes it and records it. This is the same boundary a
+          computer-use agent needs on a desktop, and it is cheaper here because
+          the action space is smaller.
+        </li>
+        <li>
+          <b>The approval is bound to what was seen.</b> When the person says
+          yes, they are saying yes to that tap on that screen. The approval
+          should carry the screen it was chosen from, expire when the screen
+          changes, and be dropped if the app restarts. A yes/no question with no
+          binding is not consent to an action; it is consent to a sentence.
+        </li>
+        <li>
+          <b>Prefer the tree, and prefer a published function to a tap.</b> The
+          tree is text, it is cheap, and it names elements instead of
+          coordinates. Where an app publishes an AppFunction, that is better
+          still: typed parameters, no coordinates, no guessing.
+        </li>
+        <li>
+          <b>Cap the run, and define done.</b> A step budget, and a check that
+          returns pass or fail rather than the model's opinion. Without both,
+          the failure mode is a loop that looks like work.
+        </li>
+        <li>
+          <b>Record the screen with the action.</b> Every step stores what was
+          on screen when it was chosen, so a wrong tap can be explained
+          afterwards instead of argued about.
+        </li>
+        <li>
+          <b>Ask when the tree is empty.</b> A blank tree, a locked view or a
+          screen that changed under the approval are all reasons to hand the
+          phone back to the person, not to guess.
+        </li>
+      </ol>
+      <h2 id="what-to-measure">
+        What would have to be measured on the phone<button
+          class="permalink"
+          type="button"
+          data-section="what-to-measure"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Every number above comes from an emulator or a flagship. None of it
+        settles whether this works on a particular 2023 mid-range phone with 8
+        GB, and the honest position is that a week of measurement does. Five
+        things, in order of how much they would change the answer:
+      </p>
+      <ol>
+        <li>
+          <b>Grounding on the person's own screens.</b> Fifty screenshots from
+          the ten apps they actually use, one instruction each, scored by
+          whether the model's tap lands inside the right element. This is the
+          number that decides whether the model is useful at all, and it can be
+          run offline without touching the phone.
+        </li>
+        <li>
+          <b>Tree coverage.</b> For the same ten apps, how many screens expose a
+          usable tree and how many come back empty or with one unlabelled node.
+          Apps that draw everything themselves, and apps that mark views
+          sensitive, are where the design has to fall back to asking.
+        </li>
+        <li>
+          <b>Latency and memory on that phone.</b> Seconds per step and peak
+          memory for a 2B model in the runtime the app would actually ship, on
+          the device, not an emulator.
+        </li>
+        <li>
+          <b>Twenty short tasks end to end,</b> with a person confirming each
+          step: how often the task finished, how often the person had to correct
+          the model, and how often the screen had changed between the proposal
+          and the confirmation. That last count is the one that decides whether
+          approvals can be batched or must stay one at a time.
+        </li>
+        <li>
+          <b>Heat and battery</b> over those twenty tasks. A model that takes
+          ten seconds a step is a model that heats a mid-range phone, and a
+          phone that throttles changes every latency number above.
+        </li>
+      </ol>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          Whether a specific manufacturer's build (Samsung's One UI, for
+          instance) adds anything to the standard restricted-settings gate for a
+          sideloaded accessibility service. Not tested on a device.
+        </li>
+        <li>
+          How fast a 2B vision-language model runs on a 2023 mid-range MediaTek
+          chip. No measurement found for that class, and none made here.
+        </li>
+        <li>
+          Which of a person's own apps set
+          <code>accessibilityDataSensitive</code> or <code>FLAG_SECURE</code>.
+          Banks almost certainly do; nobody publishes the list, and it can only
+          be measured app by app.
+        </li>
+        <li>
+          Whether Google Play would accept a model-driven tapper under any
+          framing. The policy text quoted above says no; no submission was made
+          to test it.
+        </li>
+        <li>
+          Whether AppFunctions will ever open to third-party callers. Google's
+          wording is that it is building with a small set of developers and will
+          say more later.
+        </li>
+        <li>
+          Whether the platform's own UI automation will reach phones other than
+          the Galaxy S26 and Pixel 10 previews, and whether it will have a
+          partner API. Nothing announced.
+        </li>
+      </ul>
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>All read on 22 December 2026.</p>
+      <ul>
+        <li>
+          <a
+            href="https://developer.android.com/guide/topics/ui/accessibility/service"
+            >Create an accessibility service</a
+          >, for the service lifecycle, the configuration flags, and the caution
+          that a service is "a specialized tool, not a standard way to make your
+          app accessible".
+        </li>
+        <li>
+          <a
+            href="https://developer.android.com/reference/android/accessibilityservice/AccessibilityService"
+            >AccessibilityService</a
+          >, for <code>dispatchGesture()</code> and the element-click fallback.
+        </li>
+        <li>
+          <a href="https://support.google.com/android/answer/12623953"
+            >Learn about restricted settings</a
+          >, for the gate on a sideloaded app's accessibility toggle.
+        </li>
+        <li>
+          <a
+            href="https://support.google.com/googleplay/android-developer/answer/10964491"
+            >Use of the AccessibilityService API</a
+          >, for the automation guidance, the list of apps that do not qualify
+          as accessibility tools, and the declaration and disclosure
+          requirements.
+        </li>
+        <li>
+          <a
+            href="https://support.google.com/googleplay/android-developer/answer/16558241"
+            >Permissions and APIs that Access Sensitive Information</a
+          >, for the sentence that the Accessibility API cannot be requested for
+          "an app that autonomously initiates, plans, and executes actions or
+          decisions".
+        </li>
+        <li>
+          <a
+            href="https://android-developers.googleblog.com/2025/12/enhancing-android-security-stop-malware.html"
+            >Enhancing Android security: stop malware from snooping on your app
+            data</a
+          >, Google, 11 December 2025, for
+          <code>accessibilityDataSensitive</code> and what it denies a service
+          that is not a declared accessibility tool.
+        </li>
+        <li>
+          <a href="https://developer.android.com/media/grow/media-projection"
+            >Media projection</a
+          >, for per-session consent, app screen sharing, the status bar chip
+          and the stop on lock.
+        </li>
+        <li>
+          <a href="https://developer.android.com/about/versions/15/summary"
+            >Android 15 features and changes</a
+          >, for partial screen sharing and the media projection chip.
+        </li>
+        <li>
+          <a href="https://developer.android.com/tools/adb"
+            >Android Debug Bridge</a
+          >, for the client-server-daemon model, USB debugging and wireless
+          pairing.
+        </li>
+        <li>
+          <a href="https://shizuku.rikka.app/guide/setup/"
+            >Shizuku setup guide</a
+          >
+          and
+          <a href="https://github.com/RikkaApps/Shizuku">RikkaApps/Shizuku</a>,
+          for borrowing the shell identity without a computer and the re-start
+          after each reboot.
+        </li>
+        <li>
+          <a href="https://developer.android.com/ai/appfunctions"
+            >Overview of AppFunctions</a
+          >
+          and
+          <a
+            href="https://developer.android.com/ai/appfunctions/add-appfunctions"
+            >Add the AppFunctions API to your app</a
+          >, for the on-device MCP model, the Android 16 requirement and the
+          privileged caller permission.
+        </li>
+        <li>
+          <a
+            href="https://android-developers.googleblog.com/2026/02/the-intelligent-os-making-ai-agents.html"
+            >The Intelligent OS: making AI agents more helpful for Android
+            apps</a
+          >, Google, 25 February 2026, for the UI automation preview, its
+          devices, categories and controls.
+        </li>
+        <li>
+          <a
+            href="https://android-developers.googleblog.com/2026/06/Android-17.html"
+            >Android 17 is here</a
+          >, Google, 16 June 2026, and
+          <a
+            href="https://developer.android.com/about/versions/17/behavior-changes-all"
+            >behaviour changes for all apps</a
+          >, for the AppFunctions expansion and the RAM-based memory limits.
+        </li>
+        <li>
+          <a
+            href="https://developer.android.com/reference/kotlin/android/service/voice/VoiceInteractionSession"
+            >VoiceInteractionSession</a
+          >, for the assist structure and the screenshot an assistant can
+          receive.
+        </li>
+        <li>
+          Zhen Yang and others,
+          <a href="https://arxiv.org/abs/2509.26539"
+            >Ferret-UI Lite: lessons from building small on-device GUI agents</a
+          >, Apple, 2025, for the 3B grounding and AndroidWorld numbers.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2512.22047">MAI-UI technical report</a>
+          and the
+          <a href="https://huggingface.co/Tongyi-MAI/MAI-UI-2B"
+            >MAI-UI-2B model card</a
+          >, for the AndroidWorld results by size and the grounding scores.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2510.22009"
+            >OpenPhone: mobile agentic foundation models</a
+          >, for the statement that 4B-or-smaller models lack sufficient
+          performance while 7B-and-up models are too large for phones.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2611.08496"
+            >MobiInfer: accelerating on-device GUI agents with workload-aware
+            inference</a
+          >, for peak memory, storage and per-task latency of MAI-UI-2B on three
+          real phones.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2504.07981">ScreenSpot-Pro</a>, for the
+          benchmark and the small-model grounding scores, and
+          <a href="https://arxiv.org/abs/2506.23491">ZonUI-3B</a> for the
+          ScreenSpot-v2 figure.
+        </li>
+        <li>
+          <a href="https://tongyi-mai.github.io/MAI-UI-blog/">MAI-UI blog</a>,
+          for Qwen3-VL-2B at 36.4 and Qwen3-VL-8B at 47.6 on AndroidWorld, and
+          the
+          <a
+            href="https://www.sota2.com/research/sota/end-to-end-gui-navigation-on-androidworld"
+            >SOTA2 AndroidWorld leaderboard</a
+          >, for UI-Venus 1.5 at 55.6 (2B) and 73.7 (8B), both read 22 December
+          2026. The 80% human baseline is as reported in
+          <a href="https://arxiv.org/abs/2602.07787">Minitap</a>.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
