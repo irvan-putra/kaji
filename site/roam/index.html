@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Pi Roam: a shared agent workspace you host yourself, and what transfers to
+      a phone and a code generator
+    </title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 22 Dec 2026</nav>
+      <h1>
+        Pi Roam: a shared agent workspace you host yourself, and what transfers
+        to a phone and a code generator
+      </h1>
+      <p>
+        Pi Roam is Earendil's answer to a different question than the one most
+        agent tools answer. It is not another way to talk to a model. It is a
+        server you run on your own machine, opened in a browser, where several
+        people work in the same session with different roles, and where
+        everything the agent can do, including the coding app itself, is a
+        plugin. Earendil released it as a public alpha on 21 December 2026, from
+        the company that builds the Pi coding agent, and the code is in the same
+        MIT repository. This note asks what two very different consumers could
+        do with it: an assistant that lives on a phone, runs a small local model
+        and keeps its behaviour in hand-written rules, and a deterministic
+        generator that compiles a recipe into one self-contained page. For each
+        of them there are three possible relationships, and the answers are not
+        the same for both. <b>Checked 22 Dec 2026.</b>
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Read for this note: the product page at
+        <code>pi.dev/roam</code>, the launch post ("Pi Goes Roaming", 21
+        December 2026), the Pi landing page, the Radius pricing page, the
+        documentation at <code>docs.earendil.com/pi/latest/roam</code>, and in
+        the MIT repository <code>earendil-works/pi</code> the Roam README
+        (<code>apps/roam/README.md</code>), <code>docs/pi-roam.md</code>,
+        <code>docs/install.md</code>, the first section of
+        <code>docs/target-api.md</code> and <code>apps/roam/package.json</code>.
+        Two independent write-ups from launch day were read for what the launch
+        said and for what people objected to. Nothing was installed, no Pi Roam
+        was started, no Radius account was created, and no invite was sent, so
+        every statement below about how it behaves is the vendor's documentation
+        rather than something observed. Prices are the vendor's listed prices
+        read on 22 December 2026, not an invoice. What I could not check is
+        under Unverified.
+      </div>
+
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Pi is now four products, and the names are easy to confuse.
+        <b>Pi AI</b> is the TypeScript library for talking to model providers.
+        <b>Pi Durable</b> is the harness for agents that survive a crash.
+        <b>Pi CLI</b> is the terminal coding agent. <b>Pi Roam</b> is the new
+        one: an application platform built on the other two, in which each
+        person runs one <i>Pi</i>, a server on a machine they control, and other
+        people join it from a browser.
+      </p>
+      <p>
+        The install is one line,
+        <code>curl -fsSL https://pi.dev/roam/install.sh | sh</code>, and it can
+        install the whole thing (server, machine, the <code>pi-roam</code>
+        command on the PATH) or only the machine part that Radius enrols. The
+        server keeps a worker per session, listens on port 8799 by default, and
+        is started, stopped, restarted and inspected by the
+        <code>pi-roam</code> command.
+      </p>
+      <p>
+        The model underneath is five words:
+        <b>places, things, roles, sessions, agents</b>. A <i>place</i> is a
+        workspace, with Global at the top. A <i>thing</i> is one item of some
+        kind living in a place: a document, a set of instructions, an SSH host,
+        a model-provider sign-in. Content is used where it lives; configuration
+        shapes the place and everything below it, and a place can override or
+        disable what it inherits. A session is itself a place, holding a main
+        agent and the subagents it starts.
+      </p>
+      <p>
+        Permissions are the part worth reading twice. A person, a group or a
+        session's agent holds a role at a place or on a thing: Viewer,
+        Participant, Editor or Admin, or None to take them out. A role at a
+        place holds below it, except where the place is Private. What a role may
+        do with a <i>kind</i> of thing is that kind's own ticks (Read, Write,
+        Use), each one granted from some role up. And one sentence does a lot of
+        work: a session's agents are Editor of their own session and
+        <i>at most Participant</i> on what comes from above, so they see and
+        change only what people gave them.
+      </p>
+      <p>
+        Agents work on a machine, which can be This device, an SSH host, or a
+        Radius machine, inside a folder, with read, write, edit, bash and
+        terminals. Their models come from the providers the Pi's owner signed in
+        to. Their prompt carries the instructions, <code>AGENTS.md</code> files
+        and skills in effect at that session.
+      </p>
+      <p>
+        <b>Beyond a small base, everything is a plugin.</b> Apps, kinds of
+        things, the agents' tools and prompt, machines and model providers are
+        all plugins, and the built-in coding app is one of them. A plugin is a
+        folder with a <code>plugin.json</code> naming it, its code, and
+        optionally its own docs. Plugins come from an npm package, a git
+        repository or a folder, and the command has a verb for each part of the
+        life cycle: install, list, check, turn off, update. An agent with Work
+        on This device can edit a plugin and apply the change while people keep
+        working. An app fills the page: Home, Coding, and whatever the installed
+        plugins add.
+      </p>
+      <p>
+        The interface is the web on purpose. The desktop apps are thin wrappers
+        around the same pages, a link to a session or a thing opens for whoever
+        has permission, and someone you invite can join from a link without an
+        account. Earendil's own framing of the alpha is a "small operating
+        system for agents", and the honest reading is that the operating system
+        here is a permission model plus a plugin host, not a new kernel.
+      </p>
+
+      <h2 id="what-it-costs">
+        What it costs<button
+          class="permalink"
+          type="button"
+          data-section="what-it-costs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The software is free and MIT licensed. The money question is models and
+        a machine that stays on, and the vendor sells an optional service for
+        both of those edges.
+      </p>
+      <p>
+        <b>Models.</b> Pi works with the provider accounts and subscriptions you
+        already pay for, and the landing page puts the number at 40+ providers.
+        Radius is the alternative: one account, one balance, many models.
+        <b>Radius is not required</b>, and its own FAQ says so.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Radius tier</th>
+              <th scope="col">Price</th>
+              <th scope="col">What comes with it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Tier">Free account</td>
+              <td data-label="Price">$0</td>
+              <td data-label="What comes with it">
+                Roaming while Pi Roam is in alpha, the Flint model at 100
+                requests a day, shareable artifacts, Radius MCP tools
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Tier">Light</td>
+              <td data-label="Price">$15 a person a month</td>
+              <td data-label="What comes with it">
+                $18 of usage credit, 12 language models, API keys and bring your
+                own key, web search
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Tier">Pro</td>
+              <td data-label="Price">$35 a person a month</td>
+              <td data-label="What comes with it">
+                $42 of credit, everything in Light plus the frontier Claude and
+                Gemini tiers
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Tier">Heavy</td>
+              <td data-label="Price">$95 a person a month</td>
+              <td data-label="What comes with it">
+                $114 of credit, everything in Pro with more
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Tier">Max</td>
+              <td data-label="Price">$195 a person a month</td>
+              <td data-label="What comes with it">
+                $234 of credit, everything in Heavy plus the top GPT and Claude
+                tiers
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The arithmetic of the tiers is the same in all of them: the membership
+        price becomes usage, plus $1 of free usage for every $5 spent. Unused
+        credit expires monthly and does not carry over. Past the credit, an
+        organisation can turn on pay-as-you-go at API-aligned prices, where a
+        purchase of $50 or more has no processing fee and anything smaller
+        carries 4.5% plus $0.30, and where purchased usage lasts a year.
+      </p>
+      <p>
+        <b>What "free during alpha" actually covers.</b> It covers Radius
+        Roaming, which is the networking that makes your Pi reachable from other
+        devices and shareable with other people. It does not cover inference,
+        hosted compute or storage, and Earendil describes backups, storage and
+        remote compute as services it plans to add. The distinction matters
+        because the tempting reading of "free" is that the whole thing runs at
+        no cost: it runs at no cost only if you already pay for a model
+        somewhere and put the server on a machine you already own.
+      </p>
+      <p>
+        <b>The machine.</b> To be reachable "anywhere" the server has to live on
+        a machine that is on, which is a real cost even when it is a computer
+        you already had. A laptop that sleeps is not that machine.
+      </p>
+
+      <h2 id="what-it-needs">
+        What it needs to run<button
+          class="permalink"
+          type="button"
+          data-section="what-it-needs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>Node 26.15.1 or newer</b> for Pi Roam, from the Roam README. The Pi
+          CLI needs Node 22.19 or newer, so the two have different floors.
+        </li>
+        <li>
+          <b>A browser with the Navigation API</b>: Chrome 102, Safari 26.2 or
+          Firefox 147 and up. A browser without it gets a page that says so.
+        </li>
+        <li>
+          <b>A desktop app or the web page.</b> The macOS app exists, the
+          Windows build is experimental and behind it, and Linux has no desktop
+          app at all, so on Linux the browser is the application.
+        </li>
+        <li>
+          <b>A way in from outside</b>, if you want your phone or a colleague to
+          reach it: your own tunnel, or Radius Roaming.
+        </li>
+        <li>
+          <b>A model provider sign-in</b> for the agent to answer at all. The
+          owner signs in; the agents use what the owner signed in to.
+        </li>
+        <li>
+          <b>No HTTP API.</b> This is the fact that decides the whole first
+          shape below. The <code>pi-roam</code> command talks to its server over
+          a socket in the private data directory, not over HTTP, and sends no
+          token: the trust boundary is the OS user, and any process running as
+          that user may stop or apply. The programmatic surface for anything
+          else is the plugin API, TypeScript imported into the server, not a
+          network endpoint a different program can call.
+        </li>
+      </ul>
+
+      <h2 id="three-shapes">
+        Three shapes, and where each one fails<button
+          class="permalink"
+          type="button"
+          data-section="three-shapes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        "Use it" can mean three different things, and the two consumers in this
+        note fail in different places. The first is an assistant that lives on a
+        phone, runs a model of a few hundred million to a few billion parameters
+        on the device, keeps its behaviour in hand-written rules, and has a
+        standing rule that nothing it does costs money without an explicit yes.
+        The second is a generator that turns a described recipe into one
+        self-contained page, deterministically, with no network at run time.
+      </p>
+
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Shape</th>
+              <th scope="col">What it takes</th>
+              <th scope="col">A phone assistant</th>
+              <th scope="col">A code generator</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Shape">Call it over the network</td>
+              <td data-label="What it takes">
+                an endpoint, a credential, and a program on the other side that
+                answers
+              </td>
+              <td data-label="A phone assistant">
+                no, and not for the usual reason: there is no endpoint. The only
+                surfaces are a TypeScript plugin API inside the server process
+                and a CLI over a local socket with no token
+              </td>
+              <td data-label="A code generator">
+                no, for the same reason, and the generator has nothing to ask it
+                anyway
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Shape">
+                Run it on the device that already exists
+              </td>
+              <td data-label="What it takes">
+                Node 26.15.1, a Navigation API browser, a machine that stays on,
+                a model provider sign-in
+              </td>
+              <td data-label="A phone assistant">
+                no. The phone is a client in this design, not a host, and the
+                model behind every answer is a provider call
+              </td>
+              <td data-label="A code generator">
+                no. It is a server that hosts pages, not a compiler that emits
+                them, and it needs a browser and a model to build the app in the
+                first place
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Shape">Take the design</td>
+              <td data-label="What it takes">
+                reading the permission model, the plugin contract and the
+                session rules, and writing the parts that fit by hand
+              </td>
+              <td data-label="A phone assistant">
+                yes, four specific parts, set out below
+              </td>
+              <td data-label="A code generator">
+                yes, three specific parts, set out below
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <b
+          >For the phone assistant, "call it" dies on the architecture before it
+          reaches any rule.</b
+        >
+        A Pi is a server with agents inside it, not a service that answers a
+        request. To ask it something, a program either loads a plugin into that
+        server or runs the owner's CLI on the owner's machine as the owner's
+        user. There is no bearer token to hold, no URL to post to, and no quota
+        to budget. Even if there were, the answer would come from a model
+        provider the Pi's owner signed in to, so every reply would be a network
+        call carrying the question, and under Radius a paid one: the two rules
+        that make the assistant what it is, both broken at once.
+      </p>
+      <p>
+        <b
+          >"Run it on the phone" fails on the runtime and then on the
+          premise.</b
+        >
+        Pi Roam is a Node server with a worker per session and a web page that
+        needs a modern browser. In the design the phone is what you open it on,
+        which is the opposite of the phone being the machine. Node does run on
+        Android through Termux, and Pi's docs cover Termux for the CLI, but that
+        is the terminal agent rather than the server, and it does not answer the
+        second half: a Pi's agent answers with a provider the owner signed in
+        to, which is the cloud a local-model-only assistant exists to avoid, and
+        the server has to stay up to be reachable.
+      </p>
+      <p>
+        <b
+          >For the code generator, both runtime shapes fail early and for
+          plainer reasons.</b
+        >
+        The generator is a Python program that reads a recipe and writes one
+        HTML file with no network, no server and no browser in the loop. Pi Roam
+        is a Node server that hosts pages and needs a model to write the app
+        before there is a page at all. They point in opposite directions: one
+        compiles a fixed page from a schema, the other keeps an agent in the
+        room to build and change the page. Nothing about one is a substitute for
+        the other, which is why only the design transfers.
+      </p>
+
+      <h2 id="what-transfers-phone">
+        What transfers to a phone assistant<button
+          class="permalink"
+          type="button"
+          data-section="what-transfers-phone"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <b
+          >1. A permission is a role at a place, and a role is a table per kind
+          of thing.</b
+        >
+        Today such an assistant asks a yes/no question at the moment of an
+        action, and the answer is a sentence with no scope, no expiry and no
+        binding to what was on screen when it was given. Roam's model is the
+        shape that fixes all three at once: the person holds a role at a place,
+        the role holds below it unless the place is private, what a role may do
+        with a kind of thing is that kind's own ticks, and the agent's own role
+        is capped at Participant on everything above its session. Written as a
+        rule for a hand-written assistant: name the capability per kind, grant
+        it from a role up, and scope the grant to a place instead of to a
+        moment. That is a table in a JSON file, not a framework, and it is the
+        piece a consent policy is missing.
+      </p>
+      <p>
+        <b>2. The agent cannot exceed the place it works in.</b> "Editor of
+        their own session and at most Participant on what comes from above" is
+        one sentence that removes a class of accident, and it costs nothing to
+        state. An assistant that can read a note, send a message and set a
+        reminder should be able to say which of those it may do inside one
+        conversation, and that the answer does not change because the model
+        became more confident.
+      </p>
+      <p>
+        <b>3. A plugin is a folder with a manifest, checked before it loads.</b>
+        For an assistant whose whole promise is that its behaviour lives in
+        plain files a person can read, this is the same promise with a shape
+        attached. A plugin is a folder with a <code>plugin.json</code>
+        naming it and describing it, its code, and its own docs; it installs
+        from a folder as easily as from a registry; the command can check it
+        without a running server; turning one off is refused with a reason when
+        another plugin needs it; and the agents' own skills, prompts and tool
+        set are plugins too, so the boundary between "the app" and "what it can
+        do" is the same boundary everywhere. The transferable part is not the
+        TypeScript. It is that a capability has a name, a folder, a manifest, a
+        check, and an on/off switch that says why it cannot be turned off.
+      </p>
+      <p>
+        <b>4. A session that survives the interruption.</b> Roam is built on
+        Durable, and the launch post's own example of why is an agent that stops
+        at a deploy and resumes after a reply. That is exactly the property a
+        chat assistant with reminders needs and usually does not have: the
+        process that was thinking when the phone slept, the message that arrived
+        while the model was loading, the run that has to continue tomorrow
+        morning. An assistant that treats a conversation as a row that survives
+        a restart is a smaller change than it sounds and it decides whether
+        reminders and late taps feel reliable.
+      </p>
+
+      <h2 id="what-transfers-generator">
+        What transfers to a code generator<button
+          class="permalink"
+          type="button"
+          data-section="what-transfers-generator"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <b
+          >1. A generated page as an installed app with a manifest, applied
+          rather than reloaded.</b
+        >
+        The generator's open question is what happens after the page exists: a
+        page is a dead end once it is closed, and the usual answer is to
+        regenerate the whole thing. Roam answers a version of that with a rule
+        worth copying: an app is a folder with a manifest, it is applied when it
+        changes, the apply builds only what changed since the last one and rolls
+        it out, and a change to the base answers "restart needed" instead of
+        pretending it took. That is the difference between a page and an
+        installable thing, and the "restart needed" answer is the honest half
+        that generated pages usually skip.
+      </p>
+      <p>
+        <b
+          >2. A kind's ticks are the capability declaration a page does not
+          have.</b
+        >
+        A generated page that can act (send a message, spend, write a file, call
+        a local service) currently declares nothing about what it may do; the
+        permission, if any, lives in whatever hosts the page. In Roam, a kind of
+        thing carries its ticks in its contract, and a role grants each tick
+        from some level up. For a generator that validates a recipe against a
+        schema, this is the natural place for the same declaration: the recipe
+        says what the page may do, the validator checks that the page's actions
+        are all covered by a declared tick, and the person reads that list
+        before they run it. It fits the schema-first premise exactly, and it is
+        the one part of Roam's model that a static page can carry without a
+        server.
+      </p>
+      <p>
+        <b>3. The app fills the page, and the agent writes the app.</b> The
+        strongest precedent here is not a feature but a fact about the
+        architecture: the coding app in Roam is itself a plugin, written against
+        the same contract a third party would use, and an agent can make a new
+        plugin and apply it while people keep working. For a project whose
+        output is a page a chatbot hands over, that is the argument that a
+        generated interface can be a first-class surface with its own address
+        and its own permissions rather than a file in a chat. It does not follow
+        that the generator should grow an agent; it follows that the artifact
+        should be shaped like something that can be installed.
+      </p>
+      <p>
+        <b>What does not transfer, for either of them.</b> The multiplayer half.
+        Invites, groups, roles held by several people, live sessions where
+        everyone sees the same page: none of it has anything to say to an
+        assistant for one person on one phone or to a generator that emits a
+        file for one reader. It is also the half with the most unfinished edges,
+        since the roles govern things inside Roam and not what an agent may do
+        in a shell.
+      </p>
+
+      <h2 id="what-it-is-not">
+        What it is not, and what would change the answer<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is-not"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>Not a sandbox.</b> Earendil says it plainly: agents run with full
+          access to the machines they work on, the same yolo mode as the CLI,
+          and roles decide what agents can do with things in Roam, not what they
+          can do in a shell. For an assistant whose value is that it is bounded,
+          that is the opposite of the property it needs, and it is the second
+          reason "run it" fails after the runtime. Sandboxing is on the vendor's
+          list.
+        </li>
+        <li>
+          <b>Not finished, and it says so.</b> It is an alpha. Windows is
+          experimental and behind the Mac app, Linux has no desktop app, there
+          is no terminal interface yet, and backups and scheduled tasks are
+          named as things still to ship. "Roam does not replace the Pi CLI", and
+          the two do not map onto each other yet.
+        </li>
+        <li>
+          <b>Not a hosted product you can point at.</b> There is no account to
+          buy and no shared URL: you run the server, on your machine, and the
+          networking is either yours or Radius's. That is the point of it, and
+          it is also why nothing here can be adopted by adding a dependency.
+        </li>
+        <li>
+          <b>Not the Pi CLI's desktop GUI.</b> A separate note on this site
+          covers
+          <a href="../pi-desktop/"
+            >a third-party desktop workspace for the Pi CLI</a
+          >, which is a different product with a similar name.
+        </li>
+        <li>
+          <b>It would change for the assistant if</b> the assistant moved off
+          the phone onto a small always-on machine, with a provider subscription
+          the person already pays for and a budget they set in advance. At that
+          point a Pi is a plausible host for its conversation: one place per
+          household, roles for who may see what, a page for the things chat
+          handles badly, and a session that survives the restart. The two
+          blockers today, the runtime and the cloud, are both phone blockers.
+        </li>
+        <li>
+          <b>It would change for the generator if</b> a generated page ever had
+          to live in a shared workspace with more than one person, which is the
+          one case where the plugin contract and the roles are worth writing
+          against instead of inventing.
+        </li>
+        <li>
+          <b>It would change for both if</b> Roam shipped sandboxes and a
+          network API with tokens. The first would make "run it" arguable on a
+          shared machine; the second would make "call it" a real question for
+          the first time.
+        </li>
+      </ul>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <b>Everything about how it behaves.</b> Nothing was installed and no
+          server was started. The command list, the socket behaviour, the
+          permission inheritance and the plugin life cycle are read from the
+          repository's documentation at the commits I read, not observed.
+        </li>
+        <li>
+          <b>Whether the permissions hold under real multiplayer use.</b> The
+          roles and ticks are documented in detail and the model is coherent on
+          paper; nobody outside Earendil has audited the enforcement, and the
+          launch-day objection from readers was the opposite end of the same
+          problem, that there is no sandbox under the roles.
+        </li>
+        <li>
+          <b>Whether a phone browser is a good client in practice.</b> The
+          launch post says the same pages run on desktop and phone with minimal
+          differences, and the Roam README names the browser versions it needs.
+          Nobody has reported using it that way at length.
+        </li>
+        <li>
+          <b>Whether an Android phone can host a Pi at all.</b> Node on Android
+          exists through Termux, and Pi's documentation covers Termux for the
+          CLI, but the Roam server under Termux was not tried here and is not
+          documented as a route.
+        </li>
+        <li>
+          <b>The provider count.</b> "40+ providers" is the landing page's
+          claim, not a list I counted, and which existing subscriptions work
+          directly is something Radius's FAQ addresses in general terms only.
+        </li>
+        <li>
+          <b>The plugin count.</b> A launch-day write-up counted 45 plugin
+          folders under <code>apps/roam/plugins/</code>. I did not count them.
+        </li>
+        <li>
+          <b>Prices and the alpha's free tier.</b> Read from the Radius pricing
+          page on 22 December 2026. Alpha pricing is the kind of thing that
+          changes with an announcement, and nothing here is a quote.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>All read on 22 December 2026.</p>
+      <ul>
+        <li>
+          <a href="https://pi.dev/roam">pi.dev/roam</a>, the product page, for
+          the shape of the pitch, the install line, the roles, the three
+          deployment modes and the alpha warning.
+        </li>
+        <li>
+          <a href="https://earendil.com/posts/pi-roam">Pi Goes Roaming</a>, the
+          launch post of 21 December 2026, for the four products, the reasons
+          the interface is the web, the list of what is missing (sandboxes,
+          backups, scheduled tasks, the Windows and Linux gaps), and the
+          sentence about roles not covering a shell.
+        </li>
+        <li>
+          <a href="https://pi.dev/">pi.dev</a>, for the Pi family, the 40+
+          providers claim and the statement that Pi works without Radius.
+        </li>
+        <li>
+          <a href="https://radius.earendil.com/pricing">Radius pricing</a>, for
+          the tiers, the credit per tier, the $1 per $5 rule, the processing
+          fees on pay-as-you-go, the free account's contents, the
+          100-request-a-day free model, and the FAQ answer that Radius is not
+          needed for Pi Roam.
+        </li>
+        <li>
+          <a href="https://docs.earendil.com/pi/latest/roam"
+            >the Pi Roam documentation</a
+          >, for places, things, roles and ticks, sessions and their agents,
+          apps and plugins.
+        </li>
+        <li>
+          <a
+            href="https://raw.githubusercontent.com/earendil-works/pi/main/apps/roam/README.md"
+            >apps/roam/README.md</a
+          >, for Node 26.15.1, the browser versions, the <code>pi-roam</code>
+          verbs, the file layout, and the socket with no token whose trust
+          boundary is the OS user.
+        </li>
+        <li>
+          <a
+            href="https://raw.githubusercontent.com/earendil-works/pi/main/apps/roam/docs/pi-roam.md"
+            >docs/pi-roam.md</a
+          >, for the model in one page, the plugin rules and the "everything
+          beyond a small base is a plugin" statement.
+        </li>
+        <li>
+          <a
+            href="https://raw.githubusercontent.com/earendil-works/pi/main/apps/roam/docs/install.md"
+            >docs/install.md</a
+          >, for the two install modes and what each one puts on the machine.
+        </li>
+        <li>
+          <a
+            href="https://raw.githubusercontent.com/earendil-works/pi/main/apps/roam/docs/target-api.md"
+            >docs/target-api.md</a
+          >, section 1, for the vocabulary and the rule that roles decide access
+          while a kind carries its own ticks.
+        </li>
+        <li>
+          <a
+            href="https://raw.githubusercontent.com/earendil-works/pi/main/apps/roam/package.json"
+            >apps/roam/package.json</a
+          >, for the package name and version (<code
+            >@earendil-works/pi-roam</code
+          >
+          1.11.0) and the plugin contracts it exports.
+        </li>
+        <li>
+          <a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+          and its
+          <a
+            href="https://raw.githubusercontent.com/earendil-works/pi/main/LICENSE"
+            >LICENSE</a
+          >, for the MIT licence (Earendil Inc., 2026) covering Roam, and for
+          the repository's package table.
+        </li>
+        <li>
+          <a href="https://www.500xengineer.com/blog/pi-roam-alpha/"
+            >500x Engineer's launch-day write-up</a
+          >, for the independent reading of the sandbox gap and the roles'
+          limits, and
+          <a
+            href="https://dev.to/dishant0406/pi-roam-a-server-on-your-machine-and-other-people-in-it-5o"
+            >a second write-up</a
+          >, for the plugin-folder count and the same objection from the launch
+          thread.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
