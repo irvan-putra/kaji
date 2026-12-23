@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The smallest kernel, and what carries people and accounts</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .callout {
+        padding: 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+      }
+      figure svg {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 23 Dec 2026</nav>
+      <h1>
+        The smallest kernel, and the layer that carries many people, devices and
+        accounts
+      </h1>
+      <p>
+        The question was what the smallest operating-system kernel is that can
+        handle several people on several devices with several accounts,
+        overlapping in time. The useful answer splits in two. The kernel part
+        can be very small, and kernels that small already run accounts. The part
+        that handles several devices and several accounts at once is not in the
+        kernel at all.
+      </p>
+      <div class="callout">
+        <b>Short answer.</b> Two of the kernels here publish a binary size, 56
+        KB (SIEOS on x86-64) and about 212 KiB (stafeto), and seL4 keeps its
+        verified core near 10,000 lines of C. SIEOS and stafeto both ship local
+        accounts, passwords and SSH logins at that size. What none of them ships
+        is the layer that ties one person&#x27;s several devices and accounts
+        together: seats and sessions, per-user namespaces, device tokens,
+        revocation and conflict resolution. Those are servers, session managers
+        and standards above the kernel, and that is where the work is.
+      </div>
+
+      <h2 id="one-question-three-sizes">
+        One question, three different sizes<button
+          class="permalink"
+          type="button"
+          data-section="one-question-three-sizes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Smallest can mean three different things, and they do not rank the same
+        systems:
+      </p>
+      <ul>
+        <li>
+          <b>Smallest kernel image.</b> The bytes the kernel occupies. This is
+          the number hobby and research kernels quote, and it is the easiest to
+          measure.
+        </li>
+        <li>
+          <b>Smallest trusted core.</b> The code that must be correct for
+          isolation to hold. seL4 is the reference point here because the core
+          has a machine-checked proof.
+        </li>
+        <li>
+          <b>Smallest system a person can use.</b> Kernel, servers, drivers, a
+          shell and accounts. This number is always much larger than the first
+          two, and it is the one that matters when someone asks whether a kernel
+          can carry several users.
+        </li>
+      </ul>
+      <p>
+        A kernel size is only comparable with the scope it counts. The next
+        section keeps the scopes apart.
+      </p>
+
+      <h2 id="measured-kernels">
+        How small a kernel has been measured<button
+          class="permalink"
+          type="button"
+          data-section="measured-kernels"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every figure below is the one its authors report, read on 23 December
+        2026. None of them was built or run for this note.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <caption>
+            Measured kernels, and what each size number counts
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Kernel</th>
+              <th scope="col">What it is</th>
+              <th scope="col">Size its authors report</th>
+              <th scope="col">What the number counts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">SIEOS</th>
+              <td data-label="What it is">
+                microkernel in C, x86-64 and AArch64
+              </td>
+              <td data-label="Size its authors report">
+                56 KB on x86-64, 86 KB on AArch64
+              </td>
+              <td data-label="What the number counts">
+                the kernel binary; the file system, network, GUI and accounts
+                run as separate servers
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">stafeto</th>
+              <td data-label="What it is">
+                capability microkernel in Rust, AArch64
+              </td>
+              <td data-label="Size its authors report">
+                217,093 bytes, about 212 KiB, with 38 system calls
+              </td>
+              <td data-label="What the number counts">
+                the kernel image; drivers, files, network and the POSIX layer
+                are user-space processes
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">seL4</th>
+              <td data-label="What it is">formally verified microkernel</td>
+              <td data-label="Size its authors report">
+                8,700 lines of C plus 600 lines of Arm assembly at the 2009
+                proof, 7,500 of them verified; about 12,000 lines of C today
+              </td>
+              <td data-label="What the number counts">
+                the kernel only; no drivers, no file system, no network stack
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Plan 9</th>
+              <td data-label="What it is">
+                distributed multi-user system with per-process namespaces
+              </td>
+              <td data-label="Size its authors report">
+                25,000 lines of C for the multiprocessor SGI Power Series; a
+                working kernel with minimal I/O from 6,000 lines
+              </td>
+              <td data-label="What the number counts">
+                the kernel, including four network stacks; the file system runs
+                on another machine
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Linux</th>
+              <td data-label="What it is">monolithic kernel</td>
+              <td data-label="Size its authors report">
+                over 40 million lines in January 2025
+              </td>
+              <td data-label="What the number counts">
+                the kernel including drivers, every file system and every
+                network stack
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The spread is not a difference in skill. It is a difference in what is
+        inside the number. Linux carries drivers for everything and still ships
+        them in the kernel. seL4 carries isolation and nothing else, so its
+        number can be small and provable. SIEOS and stafeto sit between: a small
+        kernel plus servers that the kernel starts and restarts.
+      </p>
+      <p>
+        seL4&#x27;s own manual puts the core at &quot;on the order of 10,000
+        lines of C code, depending on architecture and configured features&quot;
+        (<a href="https://sel4.systems/Info/Docs/seL4-manual-latest.pdf"
+          >seL4 Reference Manual 17.0.0</a
+        >, 30 October 2026). The proof numbers come from the page that recorded
+        the first completed verification in 2009: 8,700 lines of C, 600 lines of
+        Arm assembly, 7,500 lines of C verified, and 200,000 lines of Isabelle
+        proof, about 3,500 A4 pages if printed (<a
+          href="https://trustworthy.systems/projects/OLD/l4.verified/numbers"
+          >Proof Statistics</a
+        >).
+      </p>
+
+      <h2 id="what-the-number-leaves-out">
+        What the kernel number leaves out<button
+          class="permalink"
+          type="button"
+          data-section="what-the-number-leaves-out"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        SIEOS publishes the comparison that most kernel pages leave implicit.
+        Its kernel is 56 KB, and the RAM in use after boot, logged in, is 3.1
+        MiB on the same machine (<a href="https://github.com/omoulin/sieos"
+          >omoulin/sieos</a
+        >). The kernel is 1.7% of what it takes to reach a login prompt. The
+        rest is the file system, the network stack, the window system and the
+        servers that own them.
+      </p>
+      <p>
+        stafeto says the same thing in words: the kernel &quot;holds the
+        objects, the scheduler, memory, interrupts and the commands between
+        CPUs, and nothing else: files, networks, devices with DMA and POSIX live
+        in user space&quot; (<a
+          href="https://stafeto.org/docs/architecture/kernel/"
+          >The kernel</a
+        >). seL4&#x27;s white paper is blunter: the microkernel &quot;provides
+        almost no services: it is just a thin wrapper around hardware, just
+        enough to securely multiplex hardware resources&quot; (<a
+          href="https://sel4.systems/About/seL4-whitepaper.pdf"
+          >The seL4 Microkernel, An Introduction</a
+        >).
+      </p>
+      <p>
+        So a small kernel number answers a real question, how much code must be
+        right for isolation to hold, and a different question, how much system
+        there is, not at all. When someone claims the smallest kernel, the first
+        question is what the number counts.
+      </p>
+
+      <h2 id="what-a-kernel-gives">
+        What a kernel actually gives a multi-user system<button
+          class="permalink"
+          type="button"
+          data-section="what-a-kernel-gives"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Four mechanisms recur across every system that runs more than one
+        person. The first two are kernel mechanisms; the last two are built
+        above the kernel, though Linux puts part of namespaces inside it.
+      </p>
+
+      <h3>Identity</h3>
+      <p>
+        A kernel can stamp who is asking on every request. SIEOS gives each
+        process a uid, a gid and up to 16 more groups at start, never changes
+        them, and stamps them on every message, so a server always knows who
+        asks; only root may start a program under another identity (<a
+          href="https://github.com/omoulin/sieos/blob/main/docs/accounts.md"
+          >Users and logins in SIEOS</a
+        >). That is the classic Unix answer, and it is enough for local
+        accounts.
+      </p>
+      <p>
+        seL4 has no users at all. Authority is a capability, and the white paper
+        argues why: a uid or gid model gives every subject with the same id the
+        same rights to every object with the same mode bits, which it calls
+        &quot;a very coarse-grain form of access control, and a fundamental
+        limitation on what security policies can be enforced&quot; (<a
+          href="https://sel4.systems/About/seL4-whitepaper.pdf"
+          >white paper</a
+        >). Neither model is wrong for its purpose. They answer different
+        questions: who is this, or what may this hold.
+      </p>
+
+      <h3>Capabilities and handle rights</h3>
+      <p>
+        A capability is a reference that carries its own permission. seL4 gives
+        each capability four access rights, Read, Write, Grant and GrantReply,
+        lets a copy be made with a subset of the original rights, and tracks the
+        derivation tree so a revoke can remove every copy at once (<a
+          href="https://raw.githubusercontent.com/seL4/seL4/master/manual/parts/cspace.tex"
+          >seL4 manual, capability spaces</a
+        >). Endpoint capabilities can also be badged, so a server can tell which
+        client is calling without trusting a name.
+      </p>
+      <p>
+        Fuchsia uses the same shape with more rights: rights are associated with
+        handles, each object type has a default set, and a program can only pass
+        on a reduced set through <code>zx_handle_duplicate()</code> or
+        <code>zx_handle_replace()</code> (<a
+          href="https://fuchsia.dev/fuchsia-src/concepts/kernel/rights"
+          >Rights</a
+        >). A capability system is what lets one process hold a narrow,
+        revocable view of a resource, which is the property a per-user or
+        per-device boundary needs later.
+      </p>
+
+      <h3>Namespaces</h3>
+      <p>
+        A namespace is the private view of what exists. Plan 9 made it per
+        process: every resource is a file system, 9P is the protocol, and each
+        process assembles its own tree by attaching servers into it (<a
+          href="https://9p.io/sys/doc/names.html"
+          >The Use of Name Spaces in Plan 9</a
+        >). That is how Plan 9 got several users and several machines without
+        giving any of them the same view of the world.
+      </p>
+      <p>
+        Linux took a narrower route. A user namespace isolates user and group
+        IDs, the root directory, keys and capabilities, and a process can be an
+        ordinary unprivileged user outside while being uid 0 inside (<a
+          href="https://man7.org/linux/man-pages/man7/user_namespaces.7.html"
+          >user_namespaces(7)</a
+        >). That is the mechanism containers use to give each tenant the
+        illusion of a machine.
+      </p>
+      <p>
+        Android draws the distinction between a user and an account that most
+        systems blur: a user is meant to be a different physical person with its
+        own app data, an account lives inside a user and does not define it, and
+        a profile shares some system settings with its parent user (<a
+          href="https://source.android.com/docs/devices/admin/multi-user"
+          >Support multiple users</a
+        >). One person with a work profile and a private profile is several
+        profiles in one user; one person with two Google accounts is two
+        accounts in one profile. The kernel knows about the user. It knows
+        nothing about the accounts.
+      </p>
+
+      <h3>Seats and sessions</h3>
+      <p>
+        The last mechanism is local, and it is where multi-user stops being a
+        kernel question. systemd-logind defines a seat as all hardware devices
+        assigned to a workplace, at least one graphics device and usually
+        keyboard and mouse, and a session as the time a user is logged in until
+        they log out. A session is bound to one seat or none, the latter for
+        virtual SSH logins. Several sessions can sit on one seat but only one is
+        active, one user can have several sessions open at once, and a
+        multi-seat system runs several independent seats simultaneously (<a
+          href="https://www.freedesktop.org/software/systemd/man/latest/sd-login.html"
+          >sd-login</a
+        >). Every device without an explicit seat belongs to <code>seat0</code>.
+      </p>
+      <p>
+        Wayland reuses the word at a smaller scale: a
+        <code>wl_seat</code> groups up to one keyboard and one pointer, and it
+        is rare for a Wayland session to expose more than one seat (<a
+          href="https://wayland-book.com/seat.html"
+          >Seats: handling input</a
+        >). A Wayland session is a logind session from the compositor&#x27;s
+        point of view, so the two layers stack: logind decides who is logged in
+        and which devices belong to the workplace, the compositor decides what
+        input a client sees.
+      </p>
+      <figure>
+        <svg
+          viewBox="0 0 720 400"
+          role="img"
+          aria-label="Four stacked bands. At the bottom, hardware. Above it the kernel: address spaces, threads, IPC, capabilities or uid and gid, quotas. Above that servers: drivers, file system, network, auth. Above that session management: seats, login sessions, switching. At the top, identity and tenancy: accounts, device tokens, revocation, sync and conflict policy. A bracket on the right marks only the kernel band as what the kernel size numbers count, and a second bracket marks the top two bands as where several devices and accounts are handled."
+        >
+          <rect
+            x="1"
+            y="1"
+            width="718"
+            height="398"
+            rx="12"
+            fill="#fffdf8"
+            stroke="#d9dfda"
+          />
+          <g font-family="system-ui, sans-serif">
+            <rect
+              x="40"
+              y="34"
+              width="470"
+              height="60"
+              rx="8"
+              fill="#eef2ec"
+              stroke="#b9c9c0"
+            />
+            <text x="56" y="58" font-size="13" font-weight="600" fill="#202b29">
+              Identity and tenancy
+            </text>
+            <text x="56" y="78" font-size="11.5" fill="#45544e">
+              accounts, device tokens, revocation, sync and conflict policy
+            </text>
+
+            <rect
+              x="40"
+              y="106"
+              width="470"
+              height="60"
+              rx="8"
+              fill="#eef2ec"
+              stroke="#b9c9c0"
+            />
+            <text
+              x="56"
+              y="130"
+              font-size="13"
+              font-weight="600"
+              fill="#202b29"
+            >
+              Session management
+            </text>
+            <text x="56" y="150" font-size="11.5" fill="#45544e">
+              seats, login sessions, switching, one active session per seat
+            </text>
+
+            <rect
+              x="40"
+              y="178"
+              width="470"
+              height="60"
+              rx="8"
+              fill="#f6f1e6"
+              stroke="#d9cfba"
+            />
+            <text
+              x="56"
+              y="202"
+              font-size="13"
+              font-weight="600"
+              fill="#202b29"
+            >
+              Servers
+            </text>
+            <text x="56" y="222" font-size="11.5" fill="#45544e">
+              drivers, file system, network, auth, restart on crash
+            </text>
+
+            <rect
+              x="40"
+              y="250"
+              width="470"
+              height="60"
+              rx="8"
+              fill="#dcebe3"
+              stroke="#156c60"
+            />
+            <text
+              x="56"
+              y="274"
+              font-size="13"
+              font-weight="600"
+              fill="#202b29"
+            >
+              Kernel
+            </text>
+            <text x="56" y="294" font-size="11.5" fill="#45544e">
+              address spaces, threads, IPC, capabilities or uid and gid, quotas
+            </text>
+
+            <rect
+              x="40"
+              y="322"
+              width="470"
+              height="46"
+              rx="8"
+              fill="#f1f1ee"
+              stroke="#cfcfc8"
+            />
+            <text
+              x="56"
+              y="350"
+              font-size="13"
+              font-weight="600"
+              fill="#202b29"
+            >
+              Hardware
+            </text>
+
+            <path
+              d="M522 250 L536 250 L536 310 L522 310"
+              fill="none"
+              stroke="#156c60"
+              stroke-width="1.5"
+            />
+            <text x="544" y="272" font-size="11" fill="#156c60">
+              what a kernel size
+            </text>
+            <text x="544" y="288" font-size="11" fill="#156c60">
+              number counts
+            </text>
+
+            <path
+              d="M522 34 L536 34 L536 166 L522 166"
+              fill="none"
+              stroke="#b98642"
+              stroke-width="1.5"
+            />
+            <text x="544" y="88" font-size="11" fill="#8a6428">
+              where several
+            </text>
+            <text x="544" y="104" font-size="11" fill="#8a6428">
+              devices and
+            </text>
+            <text x="544" y="120" font-size="11" fill="#8a6428">
+              accounts are
+            </text>
+            <text x="544" y="136" font-size="11" fill="#8a6428">
+              actually handled
+            </text>
+          </g>
+        </svg>
+        <figcaption>
+          The layers a multi-user, multi-device system needs, and the part of
+          them a kernel size measures. The kernel band is the only one a kernel
+          size number counts; the two bands above the servers are where several
+          devices and several accounts are handled, and they are ordinary
+          programs.
+        </figcaption>
+      </figure>
+
+      <h2 id="several-devices-one-account">
+        Several devices on one account, in practice<button
+          class="permalink"
+          type="button"
+          data-section="several-devices-one-account"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Once the same person uses the same account from a laptop, a phone and a
+        browser on someone else&#x27;s machine, the kernel is out of the picture
+        and the session token is in it. The pattern that the standards settle on
+        has three parts.
+      </p>
+      <ul>
+        <li>
+          <b>One credential per device.</b> Each device gets its own refresh
+          token, so one device can be revoked without logging the others out.
+        </li>
+        <li>
+          <b>Rotation with reuse detection.</b> The OAuth 2.0 security best
+          current practice requires an authorization server, for public clients,
+          to either bind refresh tokens to the client instance or rotate them: a
+          new refresh token comes with every refresh, the previous one is
+          invalidated, and if an invalidated token is presented the server
+          revokes the active refresh token (<a
+            href="https://www.rfc-editor.org/rfc/rfc9700.html"
+            >RFC 9700</a
+          >, section 4.14.2). That is a deliberate trade: the attack stops, and
+          the legitimate client has to get a fresh authorization.
+        </li>
+        <li>
+          <b>A revocation endpoint.</b> A client can tell the authorization
+          server that a token is no longer needed, and the revocation
+          invalidates that token and, where applicable, other tokens based on
+          the same authorization grant (<a
+            href="https://www.rfc-editor.org/rfc/rfc7009"
+            >RFC 7009</a
+          >).
+        </li>
+      </ul>
+      <p>
+        Devices without a browser or with a poor keyboard get their own grant:
+        the device authorization grant lets them show a code that the person
+        approves on another device (<a
+          href="https://www.rfc-editor.org/rfc/rfc8628"
+          >RFC 8628</a
+        >). This is the standard shape of the television login, and it is the
+        closest thing to a multi-device account protocol that ships everywhere.
+      </p>
+      <p>
+        Data is the second half. Two devices editing the same file at the same
+        time need a rule for what wins. Syncthing keeps a local version, the
+        versions announced by other devices and a global version, and when a
+        file was changed on two devices at once it keeps both: the older
+        modification time is renamed to
+        <code
+          >&lt;filename&gt;.sync-conflict-&lt;date&gt;-&lt;time&gt;-&lt;modifiedBy&gt;.&lt;ext&gt;</code
+        >
+        and propagated as an ordinary file (<a
+          href="https://docs.syncthing.net/users/syncing.html"
+          >Synchronizing</a
+        >). Nobody loses an edit, and the person gets to decide later. That is a
+        policy, not a kernel feature.
+      </p>
+      <p>
+        The same split appears in the server world. Kubernetes states it
+        plainly: it &quot;does not have first-class concepts of end users or
+        tenants&quot;, and tenancy is assembled from namespaces, RBAC, quotas
+        and network policies (<a
+          href="https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+          >Multi-tenancy</a
+        >). A namespace isolates a group of API resources, and the page is
+        explicit that isolating a tenant needs more than the namespace: RBAC,
+        quotas, network policy and other resources.
+      </p>
+      <figure>
+        <svg
+          viewBox="0 0 720 330"
+          role="img"
+          aria-label="Three devices on the left, each holding its own grant. A laptop and a phone hold a refresh token each, and a television holds a device code approved on another device. All three talk to one authorization server in the middle, which rotates each token on every refresh and can revoke one grant without touching the others. On the right the shared data keeps a global version and a conflict copy when two devices edit at once."
+        >
+          <rect
+            x="1"
+            y="1"
+            width="718"
+            height="328"
+            rx="12"
+            fill="#fffdf8"
+            stroke="#d9dfda"
+          />
+          <g font-family="system-ui, sans-serif" font-size="12">
+            <rect
+              x="34"
+              y="40"
+              width="170"
+              height="56"
+              rx="8"
+              fill="#eef2ec"
+              stroke="#b9c9c0"
+            />
+            <text x="48" y="63" font-weight="600" fill="#202b29">Laptop</text>
+            <text x="48" y="82" fill="#45544e">grant A, refresh token</text>
+
+            <rect
+              x="34"
+              y="126"
+              width="170"
+              height="56"
+              rx="8"
+              fill="#eef2ec"
+              stroke="#b9c9c0"
+            />
+            <text x="48" y="149" font-weight="600" fill="#202b29">Phone</text>
+            <text x="48" y="168" fill="#45544e">grant B, refresh token</text>
+
+            <rect
+              x="34"
+              y="212"
+              width="170"
+              height="66"
+              rx="8"
+              fill="#eef2ec"
+              stroke="#b9c9c0"
+            />
+            <text x="48" y="235" font-weight="600" fill="#202b29">
+              Television
+            </text>
+            <text x="48" y="254" fill="#45544e">device code, approved</text>
+            <text x="48" y="270" fill="#45544e">on the phone</text>
+
+            <rect
+              x="266"
+              y="96"
+              width="190"
+              height="130"
+              rx="8"
+              fill="#dcebe3"
+              stroke="#156c60"
+            />
+            <text x="282" y="120" font-weight="600" fill="#202b29">
+              Authorization server
+            </text>
+            <text x="282" y="142" fill="#45544e">
+              grant A, grant B, grant C
+            </text>
+            <text x="282" y="162" fill="#45544e">
+              new token on every refresh
+            </text>
+            <text x="282" y="182" fill="#45544e">reuse revokes the grant</text>
+            <text x="282" y="202" fill="#45544e">
+              revoke one, keep the rest
+            </text>
+
+            <rect
+              x="536"
+              y="96"
+              width="150"
+              height="130"
+              rx="8"
+              fill="#f6f1e6"
+              stroke="#d9cfba"
+            />
+            <text x="550" y="120" font-weight="600" fill="#202b29">
+              Shared data
+            </text>
+            <text x="550" y="142" fill="#45544e">global version</text>
+            <text x="550" y="162" fill="#45544e">local versions</text>
+            <text x="550" y="182" fill="#45544e">conflict copy</text>
+            <text x="550" y="202" fill="#45544e">kept, not merged</text>
+
+            <defs>
+              <marker
+                id="arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0 L10 5 L0 10 z" fill="#156c60" />
+              </marker>
+              <marker
+                id="arrowrev"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0 L10 5 L0 10 z" fill="#b98642" />
+              </marker>
+            </defs>
+
+            <line
+              x1="204"
+              y1="68"
+              x2="266"
+              y2="120"
+              stroke="#156c60"
+              stroke-width="1.5"
+              marker-end="url(#arrow)"
+            />
+            <line
+              x1="204"
+              y1="154"
+              x2="266"
+              y2="154"
+              stroke="#156c60"
+              stroke-width="1.5"
+              marker-end="url(#arrow)"
+            />
+            <line
+              x1="204"
+              y1="240"
+              x2="266"
+              y2="190"
+              stroke="#156c60"
+              stroke-width="1.5"
+              marker-end="url(#arrow)"
+            />
+            <line
+              x1="456"
+              y1="160"
+              x2="536"
+              y2="160"
+              stroke="#156c60"
+              stroke-width="1.5"
+              marker-end="url(#arrow)"
+            />
+            <path
+              d="M300 96 L300 24 Q300 16 292 16 L118 16 Q110 16 110 24 L110 40"
+              fill="none"
+              stroke="#b98642"
+              stroke-width="1.5"
+              stroke-dasharray="5 4"
+              marker-end="url(#arrowrev)"
+            />
+            <text x="316" y="30" fill="#8a6428">
+              revoke A: B and C keep working
+            </text>
+          </g>
+        </svg>
+        <figcaption>
+          One account, three devices, three grants. The server can rotate and
+          revoke each grant on its own, and the shared data keeps both sides of
+          a simultaneous edit instead of picking a winner.
+        </figcaption>
+      </figure>
+
+      <h2 id="where-a-small-kernel-helps">
+        Where a small kernel genuinely helps<button
+          class="permalink"
+          type="button"
+          data-section="where-a-small-kernel-helps"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        None of this makes a small kernel pointless. It changes what the kernel
+        is for: isolation and accounting, not sessions.
+      </p>
+      <ul>
+        <li>
+          <b>A fault stays where it happened.</b> In stafeto every driver and
+          service is an ordinary isolated process, so a fault in a driver ends
+          that driver and <code>init</code> restarts it; programs that hold
+          sessions with it may get errors. In SIEOS, <code>init</code> starts
+          every server and starts it again when it ends, and a crash of the
+          accounts server does not end the sessions already running.
+        </li>
+        <li>
+          <b>The trusted core is small enough to reason about.</b> seL4&#x27;s
+          functional correctness, integrity and confidentiality proofs exist
+          because the core is around 10,000 lines. That is a property no
+          monolithic kernel can offer at any driver count.
+        </li>
+        <li>
+          <b>Resources can be metered per process.</b> stafeto gives each
+          process a quota of kernel memory and time budgets on 64 priority
+          levels. SIEOS gives processes quotas and an identity that servers can
+          charge against. A tenancy layer needs exactly that: an account that
+          cannot take more than its share.
+        </li>
+      </ul>
+      <p>
+        The cost is just as real. Everything that is not the kernel has to be
+        written or ported: drivers, a file system, a network stack, a POSIX
+        layer with the gaps its authors list, and the servers for each service.
+        stafeto ships a page on what POSIX calls fail, and its drivers for
+        virtio, NVMe and the EC2 network device run as processes. SIEOS writes
+        its own file system, C compiler and network stack. A small kernel moves
+        work from the kernel into more programs, and those programs still have
+        to be written, restarted and secured.
+      </p>
+
+      <h2 id="what-does-not-exist">
+        What does not exist yet<button
+          class="permalink"
+          type="button"
+          data-section="what-does-not-exist"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        No small kernel ships a complete multi-tenant story. The honest state of
+        each:
+      </p>
+      <ul>
+        <li>
+          <b>SIEOS</b> has the most complete local story of the small kernels
+          here: up to four accounts from the first-start screen, Argon2id
+          passwords, per-user encrypted homes, <code>useradd</code>,
+          <code>su</code> and an SSH server that asks the same accounts server.
+          What it does not have is anything that ties accounts to a fleet of
+          devices. Its README describes a system, not a service.
+        </li>
+        <li>
+          <b>stafeto</b> has accounts and SSH too, and its own limitation is
+          stated in its documentation: the instance key pair opens the
+          <code>user</code> account alone, and accounts live in files that a
+          data volume carries to another instance. Accounts travel with a disk,
+          not with a person.
+        </li>
+        <li>
+          <b>seL4</b> has no users, no file system and no network stack. Every
+          tenancy decision is userland work, and there is no standard component
+          to reuse: each system on seL4 builds its own.
+        </li>
+        <li>
+          <b>Plan 9</b> came closest to continuity across machines: the
+          <code>cpu</code> command recreates the name space on a remote CPU
+          server and makes the terminal a file server for it, so the session
+          continues on another machine with the same private view. It still
+          authenticates per server, and it never had to manage a person&#x27;s
+          phone, laptop and browser as one account.
+        </li>
+      </ul>
+      <p>
+        The gap is not a missing kernel feature. It is a missing component that
+        most systems assemble from scratch: a directory of people and accounts,
+        a per-device credential with rotation and revocation, a per-account
+        namespace, and a sync policy that says what happens when two devices
+        write at once.
+      </p>
+
+      <h2 id="one-person-several-devices">
+        What this means for one person with several devices and accounts<button
+          class="permalink"
+          type="button"
+          data-section="one-person-several-devices"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        For a personal system, the kernel decision and the account decision are
+        separate decisions, and only the first is about size.
+      </p>
+      <ul>
+        <li>
+          <b>The kernel buys failure containment and a small trusted base.</b>
+          If a driver crash should not take the machine down, and if the code
+          that must be correct should be small, a microkernel with restarted
+          servers is the shape that gives that. The price is writing or porting
+          the servers.
+        </li>
+        <li>
+          <b>Accounts are not kernel users.</b> One person with a laptop, a
+          phone and a work account is one person, several devices and several
+          accounts. Unix uids model the person, not the device or the account,
+          and they do not leave the machine. A per-device credential with
+          rotation and revocation is the unit that works, and it is the same
+          unit the OAuth standards describe.
+        </li>
+        <li>
+          <b>Overlapping use needs a written rule.</b> Two devices writing the
+          same thing at the same time will happen. The choice is between a
+          conflict copy, a merge, and a last-writer-wins rule, and it should be
+          chosen before the first conflict rather than discovered during it.
+        </li>
+        <li>
+          <b>Per-process namespaces are still the cleanest model</b> for giving
+          each account its own view of the same machine, and Plan 9&#x27;s
+          version is the one to read, because it was built for several users on
+          several machines from the start.
+        </li>
+      </ul>
+
+      <h2 id="what-it-is-good-for">
+        What it is good for<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is-good-for"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Judging a claim that some kernel is the smallest: the table above says
+          what each number counts, so two claims can be compared on the same
+          scope or set aside as different questions.
+        </li>
+        <li>
+          Deciding what a kernel must provide for a multi-user system, which is
+          isolation, identity and accounting, and what it cannot provide, which
+          is sessions across devices.
+        </li>
+        <li>
+          Knowing where the work is when someone wants several people, devices
+          and accounts on one system: in the tenancy layer, not in the kernel.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          SIEOS, README with the size table and measured numbers:
+          <a href="https://github.com/omoulin/sieos">github.com/omoulin/sieos</a
+          >. Accounts, identities and sessions:
+          <a href="https://github.com/omoulin/sieos/blob/main/docs/accounts.md"
+            >docs/accounts.md</a
+          >.
+        </li>
+        <li>
+          stafeto, kernel size and contents:
+          <a href="https://stafeto.org/docs/architecture/kernel/"
+            >stafeto.org/docs/architecture/kernel/</a
+          >. Accounts and SSH:
+          <a href="https://stafeto.org/docs/get-started/accounts/"
+            >stafeto.org/docs/get-started/accounts/</a
+          >. Home page, 212 KiB and 38 system calls:
+          <a href="https://stafeto.org/">stafeto.org</a>.
+        </li>
+        <li>
+          seL4 size and proof numbers:
+          <a href="https://trustworthy.systems/projects/OLD/l4.verified/numbers"
+            >trustworthy.systems/projects/OLD/l4.verified/numbers</a
+          >. Current line count:
+          <a href="https://trustworthy.systems/projects/seL4/"
+            >trustworthy.systems/projects/seL4/</a
+          >. Manual:
+          <a href="https://sel4.systems/Info/Docs/seL4-manual-latest.pdf"
+            >seL4 Reference Manual 17.0.0</a
+          >. Capability rights:
+          <a
+            href="https://raw.githubusercontent.com/seL4/seL4/master/manual/parts/cspace.tex"
+            >manual/parts/cspace.tex</a
+          >. White paper:
+          <a href="https://sel4.systems/About/seL4-whitepaper.pdf"
+            >The seL4 Microkernel, An Introduction</a
+          >.
+        </li>
+        <li>
+          Plan 9 namespaces and kernel size:
+          <a href="https://9p.io/sys/doc/names.html"
+            >The Use of Name Spaces in Plan 9</a
+          >.
+        </li>
+        <li>
+          Linux size:
+          <a
+            href="https://www.heise.de/en/news/Linux-breaks-through-the-40-million-line-mark-10256571.html"
+            >heise online, Linux breaks through the 40 million line mark</a
+          >.
+        </li>
+        <li>
+          Seats and sessions:
+          <a
+            href="https://www.freedesktop.org/software/systemd/man/latest/sd-login.html"
+            >sd-login</a
+          >. Wayland seats:
+          <a href="https://wayland-book.com/seat.html"
+            >wayland-book.com/seat.html</a
+          >.
+        </li>
+        <li>
+          Linux user namespaces:
+          <a href="https://man7.org/linux/man-pages/man7/user_namespaces.7.html"
+            >user_namespaces(7)</a
+          >.
+        </li>
+        <li>
+          Android users, accounts and profiles:
+          <a href="https://source.android.com/docs/devices/admin/multi-user"
+            >Support multiple users</a
+          >.
+        </li>
+        <li>
+          Fuchsia handle rights:
+          <a href="https://fuchsia.dev/fuchsia-src/concepts/kernel/rights"
+            >fuchsia.dev, Rights</a
+          >.
+        </li>
+        <li>
+          OAuth:
+          <a href="https://www.rfc-editor.org/rfc/rfc9700.html">RFC 9700</a>,
+          <a href="https://www.rfc-editor.org/rfc/rfc7009">RFC 7009</a>,
+          <a href="https://www.rfc-editor.org/rfc/rfc8628">RFC 8628</a>.
+        </li>
+        <li>
+          Conflict handling in file sync:
+          <a href="https://docs.syncthing.net/users/syncing.html"
+            >Syncthing, Synchronizing</a
+          >.
+        </li>
+        <li>
+          Tenancy above the kernel:
+          <a href="https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+            >Kubernetes, Multi-tenancy</a
+          >.
+        </li>
+      </ul>
+      <footer>
+        Research note, 23 December 2026. Read from the public sources above on
+        that day. Nothing was built, installed or run: every size is the number
+        its source reports, and the two diagrams are original. The scope of each
+        kernel size number differs, which is the point of the first table.
+      </footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
