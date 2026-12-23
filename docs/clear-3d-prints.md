@@ -8,6 +8,14 @@ Page: <https://vanipy.com/kaji/clear-3d-prints/>
 
 A printed window is only as clear as the surface it was printed on. Every build plate they owned had a micro-texture to help parts release, and that texture was copied onto the bottom of the print as hundreds of tiny bumps, scattering light like privacy glass. The fix in the video is two changes: stick glossy high-temperature tape on the smoothest plate so the first layer sits on something glassy, and print wider layer lines. Their clearest window so far, readable from almost any angle. Next test: a different material.
 
+## What the storage is
+
+Infinite Storage is Play Conveyor's 3D-printable storage wall: containers in several sizes that link to each other and hang on Cargo Connect rails, with attachments such as hooks, shelves and pots. Their Patreon post of 14 November 2025 marks one year since Part 1 of the video series, so the wall and the videos start around November 2024, and this clip is part 42.
+
+The containers take interchangeable front panels, which the makers call QuickSwap Panels: clear acrylic, a dry-wipe board or a sheet of paper. The window in the short is that front panel, printed instead of bought, so you can see what is inside without opening the box.
+
+Replacing the acrylic has been a side quest of its own. A Thangs post titled "Mesh Panel Upgrade!" says that after not quite cracking a completely clear window with clear PETG they went to a mesh panel, and this clip is a later attempt at the clear one. The designs are not free downloads: the Patreon post says the only way to get them is through their Thangs membership.
+
 ## What the video shows
 
 - The goal is a completely clear window for the inserts of their storage containers, and they had been trying for over a year.
@@ -49,8 +57,14 @@ From the video's two changes, plus ordinary printing practice. None of this was 
 - Print settings (temperature, speed, extrusion multiplier, layer height) are not given.
 - The material test is announced as the next step and was not part of this clip.
 - Other routes to a clear print, such as a glass plate, flame polishing or vapour smoothing, are outside the video and were not tested here.
+- The clip does not say whether the window insert is one of the files on their Thangs page, or which container sizes it fits.
 
 ## Sources
 
 - Play Conveyor, "We Built Infinite Storage - Part 42", YouTube Short, 1:05, published 7 October 2026, <https://youtube.com/shorts/OYGgnQDBm8U>. Transcript read 22 December 2026.
 - The video's own credits: Bambu Lab P1S printer, Bambu Lab PETG Clear filament, models on their Thangs page.
+- Play Conveyor's Thangs page, which carries the containers and the posts cited here: <https://thangs.com/designer/Play%20Conveyor>.
+- "Cargo Containers - QuickSwap Panels", Thangs post on the interchangeable fronts: <https://thangs.com/designer/Play%20Conveyor/post/Cargo%20Containers%20-%20QuickSwap%20Panels-150817>.
+- "Cargo Containers - New Size!", Patreon, 14 November 2025: the one-year mark for the series, the 2x2 container, and the note that the designs come through their Thangs membership, <https://www.patreon.com/playconveyor/posts/cargo-containers-143555543>.
+
+Hands-on version: Sanggup's 3D modelling path, stage 9 of 12, "Print a window that stays clear", <https://vanipy.com/sanggup/#modelling>.
