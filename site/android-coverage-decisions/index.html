@@ -238,6 +238,17 @@
         lines; one merged figure would hide which side moved.
       </div>
 
+      <div class="note">
+        <b>Scope widened, 23 Dec 2026.</b> The gate counted only
+        <code>app/src/main/java</code>, so a debug-only screen sat outside it.
+        It now counts <code>app/src/main/java</code> and
+        <code>app/src/debug/java</code>: a debug build ships that screen and it
+        writes real files, and it runs on a JVM like the rest. tengok's
+        <code>FixtureActivity</code> (1772 instructions) and
+        <code>FixtureProvider</code> (77) are at 100% on every measure, and the
+        gate's own comment says which two roots it reads.
+      </div>
+
       <h3>3. kemas: how the camera adapter is proven &mdash; decided</h3>
       <p>
         The camera is split: <code>CameraBinder</code> is covered on the JVM
@@ -382,6 +393,7 @@
             "Android coverage decisions review (23 Dec 2026, all five decided)\n" +
             "sapa's lost first tap: DECIDED - fix it the simple way, the box is ticked first and then the adjustment applies\n" +
             "Device-only coverage: DECIDED - one number at 100% of what a JVM can reach, with the platform-call files named on every run\n" +
+            "Gate scope: DECIDED - main and debug source sets both count, no file excused for being debug-only\n" +
             "kemas camera adapter: DECIDED - cover it by faking the camera binding; no red test as proof, no phone-only run, no dropped claim\n" +
             "kemas session guard: DECIDED - mock the missing-session state and reach the guard; fix the cause if one turns up; delete the guard if it cannot be mocked\n" +
             "How sapa closes: DECIDED - finish to 100% with the camera path covered through a fake, no exception\n" +
