@@ -131,7 +131,7 @@
         </button>
       </h2>
 
-      <h3>1. sapa: the first + press is lost</h3>
+      <h3>1. sapa: the first + press is lost &mdash; decided</h3>
       <p>
         In <code>sapa/MainActivity.java</code> the <code>+</code> and
         <code>&minus;</code> buttons change the manual count and then tick the
@@ -142,13 +142,23 @@
         listener was meant to seed manual mode from the camera counts; the order
         of the two lines makes it eat the adjustment instead.
       </p>
+      <div class="note">
+        <b>Decided, 23 Dec 2026.</b> You said a bug is not a decision and it
+        should be fixed. The first tap will apply, and manual mode still starts
+        from the camera's counts: the box is ticked first, then the adjustment
+        is applied. Leaving it in place was never an option worth offering and
+        is no longer on this page.
+      </div>
       <section class="card">
         <label class="choice"
           ><input
             type="radio"
             name="firsttap"
             value="Tick the box first, then apply the adjustment"
-          />A. Tick the box first, then apply the adjustment</label
+            checked
+            disabled
+          />A. Tick the box first, then apply the adjustment &mdash; your
+          answer</label
         >
         <p>
           Two lines swap places. Manual mode still starts from the camera's
@@ -170,6 +180,7 @@
             type="radio"
             name="firsttap"
             value="Guard the listener while the code ticks the box"
+            disabled
           />B. Guard the listener while the code ticks the box</label
         >
         <p>
@@ -188,27 +199,6 @@
           aria-label="Your note for guarding the listener"
         />
       </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="firsttap"
-            value="Leave it and write it down"
-          />C. Leave it and write it down</label
-        >
-        <p>
-          Nothing changes. The first press stays lost and the issue says so.
-          Costs nothing now and keeps a bug you have already seen.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="firsttap"
-          data-opt="Leave it and write it down"
-          placeholder="Your note for this option"
-          aria-label="Your note for leaving it"
-        />
-      </section>
 
       <h3>2. How coverage that only a device can measure is recorded</h3>
       <p>
@@ -220,6 +210,7 @@
         test in kemas measures the model runner on an emulator, but that number
         is not part of the gate.
       </p>
+
       <section class="card">
         <label class="choice"
           ><input
@@ -289,7 +280,7 @@
         />
       </section>
 
-      <h3>3. kemas: how the camera adapter is proven</h3>
+      <h3>3. kemas: how the camera adapter is proven &mdash; decided</h3>
       <p>
         The camera is split: <code>CameraBinder</code> is covered on the JVM
         against a fake, and <code>ProcessCameraProviderBinding</code> is a
@@ -299,74 +290,19 @@
         the virtual scene, the shutter reports "Not bound to a valid Camera".
         That failure is recorded on kemas issue #2.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="camera"
-            value="Keep the red test as the intended proof"
-          />A. Keep the red test as the intended proof</label
-        >
-        <p>
-          Nothing changes. The adapter stays named as device-covered, and the
-          red check stands there saying what would prove it. Honest, and a
-          permanently red check nobody can act on until a camera exists.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="camera"
-          data-opt="Keep the red test as the intended proof"
-          placeholder="Your note for this option"
-          aria-label="Your note for keeping the red test"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="camera"
-            value="Run the capture test once on your phone and record it"
-          />B. Run the capture test once on your phone, and record it</label
-        >
-        <p>
-          A real camera on a real phone proves the binding, and the result goes
-          into the issue with the date and the phone. Then CI skips that test
-          with the reason written down. One manual run, and the proof ages.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="camera"
-          data-opt="Run the capture test once on your phone and record it"
-          placeholder="Your note for this option"
-          aria-label="Your note for a phone run"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="camera"
-            value="Drop the device claim and keep only the fake"
-          />C. Drop the device claim and keep only the fake</label
-        >
-        <p>
-          The adapter and its test go; the fake covers the logic that is left.
-          The gate gets simpler and nothing then proves the app can bind a
-          camera at all.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="camera"
-          data-opt="Drop the device claim and keep only the fake"
-          placeholder="Your note for this option"
-          aria-label="Your note for dropping the claim"
-        />
-      </section>
 
-      <h3>4. kemas: the guard on a session that may not exist</h3>
+      <div class="note">
+        <b>Decided, 23 Dec 2026.</b> The camera adapter is covered, not excused:
+        the binding is faked so a JVM test drives every path the app takes
+        through it, and anything the fake cannot reach is rewritten until it
+        can. Keeping a red test as the proof, running it once on a phone and
+        skipping it in CI, and dropping the device claim altogether are all off
+        the table, because each one leaves a path uncovered.
+      </div>
+
+      <h3>
+        4. kemas: the guard on a session that may not exist &mdash; decided
+      </h3>
       <p>
         In <code>kemas/ui/App.kt</code>, the "take the AFTER photo" screen looks
         its session up first. When the session is not there, it closes itself
@@ -375,71 +311,20 @@
         be protecting a state that cannot happen. The rule you set says a gap is
         rewritten so a test reaches it, mocked, or deleted if it guards nothing.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="guard"
-            value="Keep it and reach it with a test"
-          />A. Keep it, and reach it with a test</label
-        >
-        <p>
-          The screen is opened with a session id the store does not know, and
-          the test checks that it closes. The guard stays, the branch is
-          covered, the rule is satisfied. Assumes the state is worth guarding.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="guard"
-          data-opt="Keep it and reach it with a test"
-          placeholder="Your note for this option"
-          aria-label="Your note for keeping the guard"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="guard" value="Delete it" />B. Delete
-          it</label
-        >
-        <p>
-          The guard goes, the branch goes, the gate closes. If a session can
-          ever disappear while that screen is open, the screen opens with
-          nothing and the crash comes back.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="guard"
-          data-opt="Delete it"
-          placeholder="Your note for this option"
-          aria-label="Your note for deleting the guard"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="guard"
-            value="Tell me a state where it happens"
-          />C. Tell me a state where it happens</label
-        >
-        <p>
-          If you know a way the session disappears under that screen, say it
-          here and the test is written to that state instead of to a fake one.
-          Nothing changes until then.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="guard"
-          data-opt="Tell me a state where it happens"
-          placeholder="Your note for this option"
-          aria-label="Your note for a real state"
-        />
-      </section>
 
-      <h3>5. How sapa closes</h3>
+      <div class="note">
+        <b>Decided, 23 Dec 2026.</b> A session going missing under an open
+        capture screen is itself the bug, and the guard is covering for it. So
+        the order is: find what can take the session away (process death and
+        restore, the camera being released or taken by another app, the
+        permission being revoked, back navigation, a failed bind), fix that
+        cause, and reach the guard with a test for the state that really
+        happens. If it can be mocked, it is reached that way. If nothing can
+        produce it and it cannot be mocked, the guard is deleted. No exception
+        and no "unverified" note either way.
+      </div>
+
+      <h3>5. How sapa closes &mdash; decided</h3>
       <p>
         sapa's branch is at about two thirds of its instructions. What is left
         is the camera path in <code>MainActivity</code>, the JVM lines in the
@@ -448,74 +333,14 @@
         same shape as kemas's: a binder worth faking on the JVM and a real
         binding that only a device can prove.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="sapaclose"
-            value="Same shape as kemas: seam the camera, finish to 100%, close"
-          />A. Same shape as kemas: seam the camera, finish to 100%,
-          close</label
-        >
-        <p>
-          The camera logic is covered on the JVM behind a binder interface, the
-          real binding is named as device-covered, and the rest of the file is
-          finished. Days of work, the number is true, and one forward is still
-          proven only on a device.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="sapaclose"
-          data-opt="Same shape as kemas: seam the camera, finish to 100%, close"
-          placeholder="Your note for this option"
-          aria-label="Your note for the kemas shape"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="sapaclose"
-            value="Close now with the camera path named as unverified"
-          />B. Close now with the camera path named as unverified</label
-        >
-        <p>
-          The PR closes below 100% or with a file left out of the gate. That is
-          an exception to your no-exceptions rule, written down and visible.
-          Fast, and the rule stops meaning what it says.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="sapaclose"
-          data-opt="Close now with the camera path named as unverified"
-          placeholder="Your note for this option"
-          aria-label="Your note for closing early"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="sapaclose"
-            value="Keep it open until a camera run exists"
-          />C. Keep it open until a camera run exists</label
-        >
-        <p>
-          The work sits where it is until a camera is available, and the other
-          repositories carry on. Nothing is claimed that is not proven, and sapa
-          stays open indefinitely.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="sapaclose"
-          data-opt="Keep it open until a camera run exists"
-          placeholder="Your note for this option"
-          aria-label="Your note for keeping it open"
-        />
-      </section>
+      <div class="note">
+        <b>Decided, 23 Dec 2026.</b> sapa is finished to 100% on all four
+        measures, and the camera path is covered too: the binding is faked so a
+        JVM test reaches it, and anything the fake cannot reach is rewritten
+        until it can. Naming a path unverified is not an answer, so closing
+        below the target, leaving the work open, and excusing the camera are all
+        off the table.
+      </div>
 
       <h3>6. Anything else</h3>
       <p>
@@ -566,104 +391,97 @@
       </footer>
 
       <script>
-        const inputs = [...document.querySelectorAll("input,textarea")];
-        const KEY = "android-coverage-decisions-review-v1";
-        try {
-          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-          inputs.forEach((e, i) => {
-            if (e.type === "radio" || e.type === "checkbox")
-              e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
+                        const inputs = [...document.querySelectorAll("input,textarea")];
+                        const KEY = "android-coverage-decisions-review-v1";
+                        try {
+                          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+                          inputs.forEach((e, i) => {
+                            if (e.type === "radio" || e.type === "checkbox")
+                              e.checked = saved[i] === true;
+                            else e.value = saved[i] || "";
+                          });
+                        } catch {}
 
-        function pick(name) {
-          const s = document.querySelector("input[name=" + name + "]:checked");
-          return s ? s.value : "Not selected";
-        }
-        function noteFor(name) {
-          const sel = pick(name);
-          const e = document.querySelector(
-            'input.optnote[data-for="' +
-              name +
-              '"][data-opt="' +
-              sel.replace(/"/g, '\\"') +
-              '"]',
-          );
-          const v = e ? e.value.trim() : "";
-          return v ? "\n  note: " + v : "";
-        }
-        function text() {
-          const notes = document.querySelector("#notes").value.trim();
-          return (
-            "Android coverage decisions review (23 Dec 2026)\n" +
-            "sapa's lost first tap: " +
-            pick("firsttap") +
-            noteFor("firsttap") +
-            "\nHow device-only coverage is recorded: " +
-            pick("devicecov") +
-            noteFor("devicecov") +
-            "\nkemas camera adapter: " +
-            pick("camera") +
-            noteFor("camera") +
-            "\nkemas session guard: " +
-            pick("guard") +
-            noteFor("guard") +
-            "\nHow sapa closes: " +
-            pick("sapaclose") +
-            noteFor("sapaclose") +
-            "\nNotes: " +
-            (notes || "None") +
-            "\nNothing changes in the repositories until this comes back."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              KEY,
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" || e.type === "checkbox"
-                      ? e.checked
-                      : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
-        document.addEventListener("click", async (event) => {
-          const button = event.target.closest(".permalink");
-          if (!button) return;
-          const original = button.textContent;
-          const url =
-            location.origin + location.pathname + "#" + button.dataset.section;
-          try {
-            await navigator.clipboard.writeText(url);
-            button.textContent = "Copied";
-          } catch {
-            button.textContent = "Copy failed";
-          }
-          window.setTimeout(() => {
-            button.textContent = original;
-          }, 1600);
-        });
+                        function pick(name) {
+                          const s = document.querySelector("input[name=" + name + "]:checked");
+                          return s ? s.value : "Not selected";
+                        }
+                        function noteFor(name) {
+                          const sel = pick(name);
+                          const e = document.querySelector(
+                            'input.optnote[data-for="' +
+                              name +
+                              '"][data-opt="' +
+                              sel.replace(/"/g, '\\"') +
+                              '"]',
+                          );
+                          const v = e ? e.value.trim() : "";
+                          return v ? "\n  note: " + v : "";
+                        }
+                        function text() {
+                          const notes = document.querySelector("#notes").value.trim();
+                          return (
+                            "Android coverage decisions review (23 Dec 2026, four decided)\n" +
+                            "sapa's lost first tap: DECIDED - fix it the simple way, the box is ticked first and then the adjustment applies" +
+                            "
+                Device-only coverage: DECIDED - no such category; mock or rewrite so a test reaches it, one number at 100%" +
+                            "
+                kemas camera adapter: DECIDED - cover it by faking the camera binding; no red test as proof, no phone-only run, no dropped claim" +
+                            "
+        kemas session guard: DECIDED - mock the missing-session state and reach the guard; fix the cause if one turns up; delete the guard if it cannot be mocked" +
+                            "\nHow sapa closes: DECIDED - finish to 100% with the camera path covered through a fake, no exception" +
+                            "\nNotes: " +
+                            (notes || "None") +
+                            "\nNothing changes in the repositories until this comes back."
+                          );
+                        }
+                        function update() {
+                          document.querySelector("#result").value = text();
+                          try {
+                            localStorage.setItem(
+                              KEY,
+                              JSON.stringify(
+                                Object.fromEntries(
+                                  inputs.map((e, i) => [
+                                    i,
+                                    e.type === "radio" || e.type === "checkbox"
+                                      ? e.checked
+                                      : e.value,
+                                  ]),
+                                ),
+                              ),
+                            );
+                          } catch {}
+                        }
+                        inputs.forEach((e) => e.addEventListener("input", update));
+                        update();
+                        document.querySelector("#copy").onclick = async () => {
+                          update();
+                          try {
+                            await navigator.clipboard.writeText(text());
+                            document.querySelector("#status").textContent = "Copied.";
+                          } catch {
+                            document.querySelector("#result").select();
+                            document.querySelector("#status").textContent =
+                              "Select and copy the text below.";
+                          }
+                        };
+                        document.addEventListener("click", async (event) => {
+                          const button = event.target.closest(".permalink");
+                          if (!button) return;
+                          const original = button.textContent;
+                          const url =
+                            location.origin + location.pathname + "#" + button.dataset.section;
+                          try {
+                            await navigator.clipboard.writeText(url);
+                            button.textContent = "Copied";
+                          } catch {
+                            button.textContent = "Copy failed";
+                          }
+                          window.setTimeout(() => {
+                            button.textContent = original;
+                          }, 1600);
+                        });
       </script>
     </main>
   </body>
