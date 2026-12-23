@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A force-feedback glove finger for $5.28</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      @media (max-width: 650px) {
+        img,
+        svg {
+          border-radius: 10px;
+        }
+      }
+      img,
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        margin: 30px 0;
+        max-width: 800px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">Kaji</a> /
+        <a href="../hardware-ideas/">Hardware ideas</a> / Force-feedback glove
+        finger
+      </nav>
+      <h1>A force-feedback glove finger for $5.28</h1>
+      <p>
+        A 5:34 video by MinikPide, posted on 23 December 2026 (22 December in
+        UTC), about a one-finger force-feedback rig he spent four months
+        building. A 3D-printed linkage strapped over the index finger stops it
+        in mid-air, or pushes and pulls it, driven by a small geared motor and
+        two potentiometers, with an ESP32 doing the reading. The parts for one
+        finger came to $5.28. This note keeps what the video shows, the one
+        design idea worth taking from it, what the $5.28 does and does not
+        include, and what turns a finger into a glove.
+      </p>
+      <div class="callout">
+        <b>The short version.</b> The idea is in the linkage, not the
+        electronics. To stop a finger you do not have to lock every joint, only
+        the distance from the knuckle to the fingertip, and that part is 6 cents
+        of PLA. The money is the force: a $3.83 geared motor and a $1.32 driver
+        per finger is where the $5 goes. Three things the number leaves out are
+        the ESP32 (he already had one), the failed prints, and the four months
+        of work. The rig can also push but cannot feel, because there is no
+        force sensor anywhere in it. Commercial gloves that do this for a living
+        cost €4,499 to €5,999 a pair.
+      </div>
+
+      <h2 id="what-the-video-shows">
+        What the video shows<button
+          class="permalink"
+          type="button"
+          data-section="what-the-video-shows"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        It opens with the demo that names the idea: a virtual cube on screen
+        stops his finger from closing, and moving the cube away frees it
+        instantly. That is a force-feedback glove, and the reason to build one
+        is that the commercial versions cost hundreds to thousands of dollars.
+        He splits the problem into three systems: sensors to track the finger, a
+        force generator to push, pull and lock it mid-air, and linkages to carry
+        that force to the fingertip while holding the sensors.
+      </p>
+      <ul>
+        <li>
+          <b>0:47 to 2:49, the linkage.</b> A four-bar linkage, with all four
+          bars free to rotate, so stopping the finger would mean stopping all of
+          them. The observation that saves the design: when a finger curls, the
+          distance from the MCP knuckle to the fingertip changes, which is what
+          the extra skin at each knuckle is for. Lock that distance and the
+          finger cannot close. He downloaded an existing low-profile design,
+          found that its sliding parts let the finger slide anyway, and spent
+          two to three weeks on designs from the internet that were all too
+          large. Then he drew a line in front of the fingertip and attached the
+          linkage straight to the tip: if the fingertip cannot move, neither can
+          the finger. The printed part is about 5 g of PLA, 6 cents a finger.
+        </li>
+        <li>
+          <b>2:59 to 3:45, the tracking.</b> Potentiometers, because a
+          potentiometer changes resistance as it moves and the computer can read
+          the angle. He expected one to be enough, since tendons move a finger
+          together and the knuckles should rotate in sync, and it turned out to
+          need at least two. A potentiometer was 23 cents, so the finger stood
+          at 52 cents.
+        </li>
+        <li>
+          <b>3:54 to 4:34, the force.</b> An N20 geared motor and a DRV8833
+          driver in a printed housing, mirror-checked in CAD and then soldered.
+          The motor was $3.83 and the driver $1.32, and one driver serves two
+          fingers, which put the finger at $5.02.
+        </li>
+        <li>
+          <b>4:48 to 5:34, the results and the bill.</b> It simulates touching
+          an unmovable object, a moving object pushing or pulling the finger,
+          pushing movable objects and feeling their weight, and feeling strings,
+          buttons and a heartbeat. With cables and other materials the total was
+          $5.28, 28 cents over the goal. He ends by promising a five-finger
+          glove, and joking that he will delete the channel if that fails.
+        </li>
+      </ul>
+      <p>
+        The cost arithmetic runs on screen in a browser, converting Turkish lira
+        into dollars, which is where the odd cents come from.
+      </p>
+
+      <h2 id="the-idea-that-works">
+        The one idea worth taking<button
+          class="permalink"
+          type="button"
+          data-section="the-idea-that-works"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A force-feedback glove normally fights the hand one joint at a time,
+        which means one actuator per joint or a tendon per finger. The trick
+        here is to notice that a finger's joints are not independent: the skin
+        between the knuckle and the fingertip sets how far the tip can get from
+        the knuckle, so holding that one distance stops the whole finger. The
+        video's own sentence is "if your fingertip can't move, neither can your
+        finger".
+      </p>
+      <figure>
+        <img
+          src="finger-lock.svg"
+          width="900"
+          height="320"
+          alt="Side view of a bent finger with the MCP, PIP and DIP joints marked and a dashed line from the knuckle to the fingertip, labelled as the distance a linkage locks"
+        />
+        <figcaption>
+          Our drawing, not a frame from the video: the distance the linkage has
+          to hold, and why holding it is enough to stop the finger.
+        </figcaption>
+      </figure>
+      <p>
+        What that buys is a very cheap mechanism. The printed linkage is 5 g and
+        6 cents, so the mechanical half of force feedback costs almost nothing;
+        what costs is the motor that pulls it. What it gives up is fine control:
+        it locks a distance rather than driving individual joints, so it can
+        stop a finger and shove it, but it cannot pose the finger, and the video
+        never shows a sideways push being resisted. That reading is ours, not
+        his.
+      </p>
+
+      <h2 id="what-the-money-buys">
+        What the $5.28 buys, and what it leaves out<button
+          class="permalink"
+          type="button"
+          data-section="what-the-money-buys"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Part</th>
+              <th scope="col">Cost</th>
+              <th scope="col">Where it comes from</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Part">Printed four-bar linkage</td>
+              <td data-label="Cost">$0.06</td>
+              <td data-label="Where it comes from">
+                About 5 g of PLA; his figure, failed prints not counted
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">Two potentiometers</td>
+              <td data-label="Cost">$0.46</td>
+              <td data-label="Where it comes from">
+                23 cents each in the video; the description calls them dual
+                linear potentiometers
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">N20 geared motor</td>
+              <td data-label="Cost">$3.83</td>
+              <td data-label="Where it comes from">His figure, on screen</td>
+            </tr>
+            <tr>
+              <td data-label="Part">DRV8833 motor driver</td>
+              <td data-label="Cost">$0.66</td>
+              <td data-label="Where it comes from">
+                $1.32, halved because one driver runs two fingers
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">Cables and other materials</td>
+              <td data-label="Cost">$0.26</td>
+              <td data-label="Where it comes from">
+                The difference between his $5.02 and the $5.28 total
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">Total, one finger</td>
+              <td data-label="Cost">$5.28</td>
+              <td data-label="Where it comes from">His total</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Our arithmetic on the halved driver gives $5.01 rather than his $5.02,
+        which is a cent of rounding and not a disagreement. What matters is what
+        the total is not: the ESP32 is missing because he already owned one, the
+        failed prints are missing by his own joke, the printer and the soldering
+        iron are missing, and four months of his time are missing.
+      </p>
+      <p>
+        The pinned comment on the video, from an account named @minikengineer
+        that reads as the maker's own, says the same thing in his words: the
+        $5.28 covers "the entire cables, printing material (the failed ones
+        doesn't count ahaha) sensors, motor and motor driver for a single
+        Finger", it does not include the ESP32 "because i actually had one lying
+        around", and the board's cost would be split across five fingers anyway.
+        He also says that without the motors the tracking mechanism alone is
+        cheap enough that "the entire glove will cost around 5 dollars", which
+        is a claim about tracking, not about feeling anything.
+      </p>
+
+      <h2 id="what-it-can-and-cannot-do">
+        What it can and cannot do<button
+          class="permalink"
+          type="button"
+          data-section="what-it-can-and-cannot-do"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>It can stop a finger and move it.</b> The demo shows a wall, a
+          moving object pushing and pulling the finger, the weight of something
+          movable, a string, a button and a heartbeat. Those are the four things
+          a one-degree-of-freedom brake can do, and they are enough to make a
+          virtual object feel present.
+        </li>
+        <li>
+          <b>It cannot feel.</b> There is no force sensor in the parts list, so
+          the motor is told to push and nothing measures what the finger meets.
+          A wall feels like a wall because the finger stops, not because the
+          system knows how hard it is pressing.
+        </li>
+        <li>
+          <b>One finger, on a wire.</b> The rig is strapped to one hand and
+          wired to a laptop running the demo. Nothing in the video is a wearable
+          that a person walks around in.
+        </li>
+        <li>
+          <b>The force is small.</b> The N20 datasheet gives 48.9 N·mm of stall
+          torque at 6 V, which at a 10 mm lever is about 4.9 N, roughly half a
+          kilogram of push at the fingertip. The video does not give the lever
+          length, so that is our arithmetic on a guessed arm, and the fingertip
+          force could be several times higher or lower. For scale, HaptX quotes
+          up to 40 lb, about 178 N, per hand on its G1 glove.
+        </li>
+      </ul>
+
+      <h2 id="a-full-glove">
+        What a five-finger glove would cost<button
+          class="permalink"
+          type="button"
+          data-section="a-full-glove"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Multiply his finger by five: 30 cents of linkage, $2.30 of
+        potentiometers, $19.15 of motors and $3.96 of drivers, since three
+        drivers cover five fingers. With cables at his per-finger rate that is
+        about $27, plus the board he left out. An ESP32-C3 was Rp49,500 in
+        Jakarta on 19 December 2026 in
+        <a href="../typing-without-touching/">our own glove costing</a>, so the
+        parts land around Rp450,000 at today's rates. That is the cheap half of
+        the problem and it is not where a glove gets hard.
+      </p>
+      <p>
+        The hard parts are mechanical and electrical, and the video does not
+        reach them: five motors and five drivers sitting on one hand, the weight
+        and where it hangs, a battery, and wiring that survives being worn and
+        flexed. His own plan is to find out in public, with the channel on the
+        line.
+      </p>
+
+      <h2 id="the-commercial-version">
+        What the commercial gloves cost, and why<button
+          class="permalink"
+          type="button"
+          data-section="the-commercial-version"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        SenseGlove's own FAQ puts a pair of Nova gloves at €4,499 excluding VAT
+        and a pair of Nova 2 at €5,999, with a one-year warranty and a two to
+        four week delivery. The Nova tracks four fingers with one sensor each
+        and links the pinky to the ring finger, reads finger movement from the
+        extension of cables, and adds vibration for roughness on the index
+        finger and thumb; the same FAQ says you cannot feel skin deformation or
+        tell glass from wood from plastic. HaptX's G1 puts hundreds of
+        microfluidic actuators against the skin and quotes up to 40 lb of
+        resistive force per hand, and does not publish a price.
+      </p>
+      <p>
+        So the difference is not the idea, which is the same brake on a finger.
+        It is five fingers instead of one, sensing that closes the loop,
+        something you can wear for an hour, and software that other people can
+        build on. A $5.28 finger is a proof of concept that the linkage is
+        cheap, and it is a good one.
+      </p>
+
+      <h2 id="related">
+        Related notes<button
+          class="permalink"
+          type="button"
+          data-section="related"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="../typing-without-touching/"
+            >Typing without touching a keyboard or a screen</a
+          >: the gloves we costed read a hand. This one pushes back on it.
+        </li>
+        <li>
+          <a href="../relativty-vr/"
+            >Relativty, the $200 open-source VR headset</a
+          >: the other half of a cheap VR setup, and the same question about
+          what a maker can build for a fraction of the price.
+        </li>
+        <li>
+          <a href="../information-by-touch/"
+            >Getting information without looking or listening</a
+          >: touch as an output channel, from belts to braille.
+        </li>
+        <li>
+          <a href="../jakarta-3d-print-shops/"
+            >3D printer shops and print services in Jakarta</a
+          >: where the printed parts would come from if this were built here.
+        </li>
+      </ul>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Nothing was built, bought, printed or measured for this note. Every
+          cost is his figure as the video shows it.
+        </li>
+        <li>
+          The lira to dollar conversions on screen were not checked against a
+          rate for that day, so the cents in the total are his arithmetic.
+        </li>
+        <li>
+          How much force the fingertip actually gets, because the video gives no
+          lever length and no measurement.
+        </li>
+        <li>
+          How well the tracking works. No numbers are given for angle accuracy
+          or latency, and nothing is compared with a real tracker.
+        </li>
+        <li>
+          Whether it works with a VR headset. The demo runs on a laptop, and no
+          headset appears in the video.
+        </li>
+        <li>
+          What "AI agents as my little helper angels" did in the build, which
+          the description lists as a tool but does not explain.
+        </li>
+        <li>
+          The posting date. The watch page's details say 23 December 2026 and an
+          earlier metadata read said 22 December, which is the same moment in
+          two time zones, and we did not settle which one YouTube reports.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.youtube.com/watch?v=eax7zgx3JAM"
+            >Feeling an Object That Doesn't Exist ($5 VR Glove)</a
+          >, MinikPide, 5:34, posted 23 December 2026. Read on 23 December 2026
+          as the transcript from YouTube's transcript panel, three frames
+          sampled at 2:30, 3:52 and 4:52, the description, and the video details
+          that show 8,086 views and 1,184 likes on a channel with 625
+          subscribers.
+        </li>
+        <li>
+          The pinned comment on the same video, from @minikengineer: what the
+          $5.28 includes and excludes, and the claim that a motorless glove
+          would be about $5.
+        </li>
+        <li>
+          <a href="https://senseglove.dev.peakfort.nl/faq/">SenseGlove FAQ</a>:
+          Nova at €4,499 and Nova 2 at €5,999 a pair, excluding VAT, plus what
+          the Nova tracks and what it cannot feel, read 23 December 2026.
+        </li>
+        <li>
+          <a href="https://haptx.com/gloves-g1/">HaptX Gloves G1</a>: the
+          microfluidic actuators and up to 40 lb of resistive force per hand,
+          read 23 December 2026.
+        </li>
+        <li>
+          <a href="https://www.canadarobotix.com/products/2835"
+            >N20 micro metal gear motor, 6 V 100 RPM</a
+          >: 48.9 N·mm stall torque, 210 mA stall current, 10 × 12 mm body, for
+          the force arithmetic.
+        </li>
+        <li>
+          <a href="../typing-without-touching/">Typing without touching</a>, for
+          the Jakarta ESP32-C3 price of Rp49,500 seen on 19 December 2026.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
