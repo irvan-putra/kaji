@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Blender developers' blog, and what it is for</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      figure svg {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      td.n {
+        font:
+          600 14px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        color: #55605a;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Reading &middot; 23 Dec 2026</nav>
+      <p class="tag">
+        READING NOTE &middot; BLOG READ 23 DEC 2026 &middot; THIRTEEN POSTS IN
+        2026 LISTED, ELEVEN READ &middot; NOTHING INSTALLED OR RUN
+      </p>
+      <h1>The Blender developers' blog: the reasons the manual leaves out</h1>
+      <div class="callout">
+        <b>Short version.</b> <code>code.blender.org</code> is where Blender's
+        own developers write down why a thing is built the way it is. Not how to
+        use it (that is the manual), not what exactly changed (that is the
+        release notes), not where the work stands today (that is the tracker).
+        Three kinds of post carry the reasoning. A feature post names the
+        decision and the constraint behind it: the project file is a plain text
+        file in the project folder
+        <i>so that it can be diffed and tracked in version control</i>; the
+        texture cache batches misses and relaunches kernels
+        <i>because the CPU cache design does not work on a GPU</i>. A workshop
+        post records the argument a module had in a room, including the option
+        it rejected. A planning or accounting post says what the project is
+        aiming at and, months later, what got done.
+        <b>Checked 23 Dec 2026:</b> every date and every quotation below comes
+        from the post it is attached to; the thirteen posts listed are the
+        blog's own list for 2026, from 16 February to 17 December.
+      </div>
+      <p>
+        The blog's front page has three lists: weekly development updates,
+        module meeting notes, and the latest blog posts. On 23 December 2026 the
+        newest weekly entry was 21 December, marked upcoming, the newest meeting
+        notes were 17 December, and the newest post was 17 December. That mix is
+        the point. The blog is not only announcements; it is also the running
+        record of the meetings where decisions are made.
+      </p>
+
+      <h2 id="what-is-on-it">
+        What is on it now<button
+          class="permalink"
+          type="button"
+          data-section="what-is-on-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Thirteen posts carry a 2026 date. Read together they sort into four
+        kinds, and the kind tells you what to expect before you open one.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Kind</th>
+              <th scope="col">2026 posts</th>
+              <th scope="col">What it gives you</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Kind">A feature's design</td>
+              <td data-label="2026 posts">
+                Project Setup, Cycles Texture Cache, Remote Asset Libraries,
+                Splatting the Gaussians, Material Lighting Nodes, Story Tools
+              </td>
+              <td data-label="What it gives you">
+                the decision, the constraint that forced it, and what is
+                deliberately left for the next release
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Kind">A workshop</td>
+              <td data-label="2026 posts">
+                Layered Actions, Geometry Nodes, Blender on Tablet
+              </td>
+              <td data-label="What it gives you">
+                a design settled in a room, the problems that made it necessary,
+                and the plan that came out
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Kind">Planning</td>
+              <td data-label="2026 posts">Small Teams, Ambitious Projects</td>
+              <td data-label="What it gives you">
+                the goal the project is organising itself around, and the list
+                of targets it admits is not final
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Kind">Accounting</td>
+              <td data-label="2026 posts">
+                Winter of Quality, Geometry Nodes Physics, BCON26 Talks
+              </td>
+              <td data-label="What it gives you">
+                what was actually fixed, what is still experimental and why, and
+                where the talks are
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="the-decision-and-the-reason">
+        A decision, with the reason next to it<button
+          class="permalink"
+          type="button"
+          data-section="the-decision-and-the-reason"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the part the documentation cannot carry. A manual page tells you
+        to tick <i>Texture Cache</i>; it has no reason to explain why the cache
+        had to be designed differently from every earlier one. The blog post
+        does, and the reason is usually a constraint that the feature had to fit
+        around.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Post</th>
+              <th scope="col">The decision</th>
+              <th scope="col">The reason the post gives</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Post">Project Setup, 13 Nov 2026</td>
+              <td data-label="The decision">
+                A project is a root folder with a
+                <code>.blender_project</code> directory holding
+                <code>project.toml</code>, which Blender finds by searching up
+                from the <code>.blend</code> file. Project settings take
+                precedence over user preferences.
+              </td>
+              <td data-label="The reason the post gives">
+                the settings are &quot;built to be easy to read and edit as
+                plain files. That way they can be created or edited by external
+                scripts and diffed or tracked in version control along with the
+                rest of the production.&quot;
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Post">Cycles Texture Cache, 1 May 2026</td>
+              <td data-label="The decision">
+                GPU rendering accumulates texture cache misses from all threads,
+                batch loads the missing tiles, then relaunches the kernels;
+                kernel scheduling was changed so kernels can be re-executed
+                without side effects.
+              </td>
+              <td data-label="The reason the post gives">
+                the classic CPU design, threads holding a least-recently-used
+                tile cache and blocking on a miss, &quot;is not practical on
+                GPU&quot;: thousands of threads in flight, and GPUs do not
+                generally read the disk from inside a kernel.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Post">Remote Asset Libraries, 22 Jul 2026</td>
+              <td data-label="The decision">
+                no server software to host a library: generate a listing with
+                preview images next to the assets and copy the folder to a
+                standard HTTP server. Each asset must be self-contained in one
+                <code>.blend</code>.
+              </td>
+              <td data-label="The reason the post gives">
+                simplicity for individuals and small studios, and offline stays
+                a first-class mode. The post also says where the design stops
+                being right: it is &quot;not necessarily the best solution for
+                asset markets with huge numbers of assets&quot;.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The Project Setup post is the clearest example of a format decision
+        written down as a decision. The choice is not only where settings live;
+        it is that a studio can commit them, review them in a diff, and have a
+        script write them. The same post then lists what 5.4 will add (a
+        per-project add-on folder, variables on almost every path, a project
+        selector) and what was left out of 5.3 on purpose.
+      </p>
+
+      <h2 id="reasons-that-are-constraints">
+        Tool decisions where the reason is a constraint<button
+          class="permalink"
+          type="button"
+          data-section="reasons-that-are-constraints"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Three posts are worth reading for the way they admit a compromise
+        instead of presenting a finished feature.
+      </p>
+      <ul>
+        <li>
+          <b>Splatting the Gaussians into Blender</b> (30 Oct 2026) says
+          outright that the first implementation uses EEVEE's
+          <code>dithered</code>
+          transparency because it was &quot;much easier to get working than the
+          usual sorting/tiling done by other renderers, and had far less
+          friction with EEVEE's architecture&quot;. It then says the cost: the
+          approach is noisy, so raise the sample count. That is the sentence you
+          would otherwise spend an afternoon guessing at.
+        </li>
+        <li>
+          <b>Material Lighting Nodes</b> (11 Dec 2026) starts from the problem
+          rather than the feature: physically based rendering made
+          non-photorealistic workflows worse, and the fix had to be
+          &quot;powerful and artist-friendly&quot; while still fitting the
+          renderer's existing optimisations. It shows what the shader compiler
+          does with the node tree, which is the part a screenshot of the node
+          editor cannot tell you.
+        </li>
+        <li>
+          <b>Story Tools</b> (17 Dec 2026) is an argument about a format: 2D
+          boards are quick to draw and slow to re-draw for a new camera angle,
+          3D boards solve the camera and make posed characters expensive. The
+          post keeps both and shows case studies of artists mixing them, rather
+          than declaring one the winner.
+        </li>
+      </ul>
+
+      <h2 id="workshops">
+        The workshop post: the argument before the decision<button
+          class="permalink"
+          type="button"
+          data-section="workshops"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The <b>Layered Actions Workshop</b> post (3 Nov 2026) is the best single
+        example of why this blog is worth following. It records a day-long
+        workshop held the day before Blender Conference 2026, lists the eleven
+        people in the room, and starts by admitting that the 2025 workshop
+        &quot;never resulted in a blog post&quot; but was presented at the
+        conference. Then it does the useful thing: it states the problem in
+        pictures. Three objects sharing one mesh and one material produce a
+        channel tree in Blender 5.2 that repeats the same data-block under every
+        object and spends vertical space on summary channels. The system being
+        replaced was made 17 years earlier, for Blender 2.50. The proposal that
+        follows, to start the channel list from the Action instead of from the
+        Objects, only makes sense against that evidence.
+      </p>
+      <p>
+        The <b>Geometry Nodes Workshop</b> post (5 Oct 2026) is the same shape
+        and points at the raw material: it says you can also read all the notes
+        taken during the meetings, and links the posts for the six previous
+        workshops. A design argument that ran for years is therefore readable as
+        a series, which is rare.
+      </p>
+      <p>
+        <b>Blender on Tablet: Path to Release</b> (18 Nov 2026) is the planning
+        kind of workshop post. It orders the work (platform support, then
+        continuous builds, then getting builds through the stores, then touch,
+        then the desktop hand-off, then the compact UI), names the first
+        hardware target as high-end Android tablets and recent iOS devices, and
+        puts the hard question to one side in plain words: &quot;The license
+        discussion is outside the scope of this topic. The Foundation is aware
+        of the stores' restrictions regarding GPL licenses.&quot; A roadmap that
+        says which question it is not answering is more useful than one that
+        implies there is no such question.
+      </p>
+
+      <h2 id="planning-and-accounting">
+        Planning, and the accounting afterwards<button
+          class="permalink"
+          type="button"
+          data-section="planning-and-accounting"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Small Teams, Ambitious Projects</b> (10 Sep 2026) states the goal for
+        two years: &quot;making Blender the tool that enables small independent
+        studios to work on long-form projects, such as an animated feature
+        film.&quot; It then names the targets (dynamic overrides, the toil of
+        animation, rigging at scale, board-to-previs transitions, collaborative
+        asset creation, complexity management) and says the list comes from 20
+        years of Open Movies and from conversations with other studios, and is
+        &quot;up to further refinement&quot;. That last clause is what makes the
+        post usable as a forecast rather than as marketing.
+      </p>
+      <p>
+        <b>Winter of Quality 2026</b> (16 Feb 2026) is the accounting. Between 1
+        December 2025 and 31 January 2026 the developers fixed more than 350
+        reported issues, and the post breaks the number down per module. The
+        fourteen figures in that breakdown add up to 355: Modeling 58, VFX and
+        Video 53, User Interface 50, Nodes and Physics 37, Viewport and EEVEE
+        35, Sculpt Paint and Texture 24, Grease Pencil 22, Render and Cycles 20,
+        Animation and Rigging 16, Core 14, Asset System 9, Pipeline and IO 8,
+        Python API 7, Platforms and Builds 2. It also reports the queue:
+        untriaged reports were down to about 20, from more than 90 at the start
+        of December. A project that publishes its own maintenance count is
+        telling you where the effort went, which a release announcement never
+        does.
+      </p>
+
+      <h2 id="what-it-does-not-carry">
+        What it does not carry<button
+          class="permalink"
+          type="button"
+          data-section="what-it-does-not-carry"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The posts are explicit about their own edges, and the edges are the
+        fastest way to know when to stop reading the blog and go somewhere else.
+      </p>
+      <figure>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 900 260"
+          width="900"
+          height="260"
+          role="img"
+          aria-label="A diagram with four boxes: why something is built this way is answered by the developers' blog; how to use it is answered by the Blender Manual; what exactly changed in a release is answered by the release notes; where the work stands now is answered by a tracker task."
+        >
+          <title>Four questions about Blender and where each is answered</title>
+          <rect x="0" y="0" width="900" height="260" fill="#fffdf8" />
+          <g
+            font-family="system-ui, sans-serif"
+            font-size="15"
+            fill="#202b29"
+            text-anchor="middle"
+          >
+            <rect
+              x="20"
+              y="40"
+              width="200"
+              height="170"
+              rx="12"
+              fill="#e1ece6"
+              stroke="#b9cdc3"
+            />
+            <text x="120" y="80" font-weight="600">Why is it</text>
+            <text x="120" y="100" font-weight="600">built this way?</text>
+            <text x="120" y="140" font-size="14">the post's</text>
+            <text x="120" y="160" font-size="14">argument</text>
+            <text x="120" y="190" font-size="13" fill="#55605a">
+              code.blender.org
+            </text>
+
+            <rect
+              x="240"
+              y="40"
+              width="200"
+              height="170"
+              rx="12"
+              fill="#f4efe4"
+              stroke="#d9cdb4"
+            />
+            <text x="340" y="80" font-weight="600">How do I</text>
+            <text x="340" y="100" font-weight="600">use it?</text>
+            <text x="340" y="140" font-size="14">steps and</text>
+            <text x="340" y="160" font-size="14">settings</text>
+            <text x="340" y="190" font-size="13" fill="#55605a">
+              the Blender Manual
+            </text>
+
+            <rect
+              x="460"
+              y="40"
+              width="200"
+              height="170"
+              rx="12"
+              fill="#e6e9f2"
+              stroke="#bcc2d6"
+            />
+            <text x="560" y="80" font-weight="600">What exactly</text>
+            <text x="560" y="100" font-weight="600">changed?</text>
+            <text x="560" y="140" font-size="14">every change</text>
+            <text x="560" y="160" font-size="14">in the release</text>
+            <text x="560" y="190" font-size="13" fill="#55605a">
+              the release notes
+            </text>
+
+            <rect
+              x="680"
+              y="40"
+              width="200"
+              height="170"
+              rx="12"
+              fill="#efe6ee"
+              stroke="#cdbccb"
+            />
+            <text x="780" y="80" font-weight="600">Where is</text>
+            <text x="780" y="100" font-weight="600">the work now?</text>
+            <text x="780" y="140" font-size="14">the open</text>
+            <text x="780" y="160" font-size="14">tasks</text>
+            <text x="780" y="190" font-size="13" fill="#55605a">
+              the tracker
+            </text>
+          </g>
+        </svg>
+        <figcaption>
+          The blog's own posts point at the other three columns; it is written
+          for the first one.
+        </figcaption>
+      </figure>
+      <ul>
+        <li>
+          <b>Instructions.</b> The Remote Asset Libraries post sends you to the
+          manual for &quot;instructions on how to use remote asset
+          libraries&quot;. The blog assumes the manual exists and links it.
+        </li>
+        <li>
+          <b>The complete change list.</b> The Cycles post says the extra
+          controls for render farms are in the release notes. The Geometry Nodes
+          Physics post marks a section with &quot;This section of the article
+          overlaps a lot with the release notes.&quot; Where the two overlap,
+          the release notes are the fuller record.
+        </li>
+        <li>
+          <b>Current state.</b> Progress lives in tasks, and the posts name
+          them: <code>#154504</code> for Layered Actions, the Project Setup 5.4
+          targets task, the Tablet: Path to Release task. A post is a snapshot
+          of the day it was written.
+        </li>
+        <li>
+          <b>Whether a design held.</b> The Geometry Nodes Physics post is
+          honest that the new cloth and hair systems are still marked
+          experimental because &quot;the design might still need to be iterated
+          on slightly as we gain more experience&quot;. A post cannot tell you
+          how that turned out; the next post on the same subject can.
+        </li>
+        <li>
+          <b>User-facing opinion.</b> This is the developers writing to each
+          other and to technical users. Whether an artist likes the result is
+          not in here, except where the post reports a workshop with artists in
+          the room.
+        </li>
+      </ul>
+
+      <h2 id="how-to-read-it">
+        How to read it<button
+          class="permalink"
+          type="button"
+          data-section="how-to-read-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Follow <a href="https://code.blender.org/feed/">the feed</a> rather
+          than the front page. The feed carries the post text, so a post can be
+          read and quoted without opening the site.
+        </li>
+        <li>
+          Read the module meeting notes for the argument while it is still
+          unsettled, and the workshop post afterwards for the decision and the
+          rejected options. The front page keeps both lists current.
+        </li>
+        <li>
+          Check the release a post names before assuming it shipped. A post is
+          dated by publication, and the feature it describes may belong to a
+          release that is still ahead: Project Setup is a 5.3 feature, the
+          texture cache and remote assets are 5.2 LTS.
+        </li>
+        <li>
+          When a post says a feature is experimental or that the design may
+          still change, treat the manual page as the current truth and the post
+          as the reason it exists.
+        </li>
+      </ul>
+
+      <h2 id="related">
+        Related: the Dust3D note<button
+          class="permalink"
+          type="button"
+          data-section="related"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <a href="../dust3d-and-blender/">The Dust3D and Blender note</a> reads a
+        video about a free low-poly modelling tool and finds Blender in three
+        roles in it: as the blog post that started the project, as the Skin
+        modifier the tool's modelling method grew out of, and as the program
+        kept for edge loops, bevels and cleanup. This page is the other half of
+        that last role: it is where Blender's own developers write down what
+        they are doing to the modelling toolset and why.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every date and quotation above comes from one of these pages, read 23
+        December 2026. The post dates are the blog's own publication dates; they
+        are not release dates.
+      </p>
+      <ul>
+        <li>
+          <a href="https://code.blender.org/">https://code.blender.org/</a> -
+          the front page: the weekly development updates list, the module
+          meeting notes list and the latest posts list.
+        </li>
+        <li>
+          <a href="https://code.blender.org/feed/"
+            >https://code.blender.org/feed/</a
+          >
+          - the site's feed, used to confirm each post's date and URL.
+        </li>
+        <li>
+          <a
+            href="https://code.blender.org/2026/11/project-setup-whats-in-and-whats-next/"
+            >https://code.blender.org/2026/11/project-setup-whats-in-and-whats-next/</a
+          >
+          - Project Setup: What's In and What's Next, 13 Nov 2026, Sebastian
+          Parborg and Anastasia Rudina.
+        </li>
+        <li>
+          <a href="https://code.blender.org/2026/05/cycles-texture-cache/"
+            >https://code.blender.org/2026/05/cycles-texture-cache/</a
+          >
+          - Cycles Texture Cache, 1 May 2026, Brecht Van Lommel.
+        </li>
+        <li>
+          <a href="https://code.blender.org/2026/07/remote-asset-libraries/"
+            >https://code.blender.org/2026/07/remote-asset-libraries/</a
+          >
+          - Remote Asset Libraries, 22 Jul 2026, Julian Eisel.
+        </li>
+        <li>
+          <a
+            href="https://code.blender.org/2026/10/splatting-the-gaussians-into-blender/"
+            >https://code.blender.org/2026/10/splatting-the-gaussians-into-blender/</a
+          >
+          - Splatting the Gaussians into Blender, 30 Oct 2026, Mark van de Ruit
+          and Sergey Sharybin.
+        </li>
+        <li>
+          <a
+            href="https://code.blender.org/2026/12/material-lighting-nodes-eevee/"
+            >https://code.blender.org/2026/12/material-lighting-nodes-eevee/</a
+          >
+          - Material Lighting Nodes: Taking Control of Light in EEVEE, 11 Dec
+          2026, Miguel Pozo Cant&oacute;n.
+        </li>
+        <li>
+          <a href="https://code.blender.org/2026/12/story-tools/"
+            >https://code.blender.org/2026/12/story-tools/</a
+          >
+          - Story Tools: Hybrid Approach to Storyboards in Blender, 17 Dec 2026,
+          Habib Gahbiche.
+        </li>
+        <li>
+          <a
+            href="https://code.blender.org/2026/11/layered-actions-workshop-september-2026/"
+            >https://code.blender.org/2026/11/layered-actions-workshop-september-2026/</a
+          >
+          - Layered Actions Workshop: September 2026, 3 Nov 2026, dr. Sybren.
+        </li>
+        <li>
+          <a
+            href="https://code.blender.org/2026/10/geometry-nodes-workshop-september-2026/"
+            >https://code.blender.org/2026/10/geometry-nodes-workshop-september-2026/</a
+          >
+          - Geometry Nodes Workshop: September 2026, 5 Oct 2026, Jacques Lucke.
+        </li>
+        <li>
+          <a href="https://code.blender.org/2026/07/geometry-nodes-physics/"
+            >https://code.blender.org/2026/07/geometry-nodes-physics/</a
+          >
+          - Geometry Nodes Physics, 30 Jul 2026, Jacques Lucke.
+        </li>
+        <li>
+          <a href="https://code.blender.org/2026/11/tablet-path-to-release/"
+            >https://code.blender.org/2026/11/tablet-path-to-release/</a
+          >
+          - Blender on Tablet: Path to Release, 18 Nov 2026, Dalai Felinto and
+          Pablo Vazquez.
+        </li>
+        <li>
+          <a
+            href="https://code.blender.org/2026/09/small-teams-ambitious-projects/"
+            >https://code.blender.org/2026/09/small-teams-ambitious-projects/</a
+          >
+          - Small Teams, Ambitious Projects, 10 Sep 2026, Dalai Felinto.
+        </li>
+        <li>
+          <a href="https://code.blender.org/2026/02/winter-of-quality-2026/"
+            >https://code.blender.org/2026/02/winter-of-quality-2026/</a
+          >
+          - Winter of Quality 2026, 16 Feb 2026, Thomas Dinges.
+        </li>
+        <li>
+          <a
+            href="https://code.blender.org/2026/10/bcon26-talks-by-blender-developers/"
+            >https://code.blender.org/2026/10/bcon26-talks-by-blender-developers/</a
+          >
+          - BCON26 Talks by Blender Developers, 14 Oct 2026, Anastasia Rudina.
+        </li>
+      </ul>
+      <footer>
+        Desk note, 23 Dec 2026. Read from the blog's own pages and feed; nothing
+        was installed or run, and no Blender version was opened to check a
+        claim. The judgments about which post is worth reading are this note's.
+        Not sponsored; no affiliate links.
+      </footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
