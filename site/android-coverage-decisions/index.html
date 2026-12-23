@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Five Android coverage decisions waiting on you</title>
     <link rel="stylesheet" href="../kaji.css" />
-<style>
+    <style>
       :root {
         font-family: system-ui, sans-serif;
         color: #202c30;
@@ -98,26 +98,26 @@
     <nav><a href="../">Kaji</a> / Android coverage decisions</nav>
     <main>
       <p class="tag">
-        DECISION PAGE &middot; NOTHING IN THE REPOSITORIES CHANGES UNTIL YOU PICK
-        &middot; FACTS CHECKED 23 DEC 2026
+        DECISION PAGE &middot; NOTHING IN THE REPOSITORIES CHANGES UNTIL YOU
+        PICK &middot; FACTS CHECKED 23 DEC 2026
       </p>
       <h1>Five Android coverage decisions waiting on you</h1>
 
       <p>
         Five questions came out of the coverage work on kemas, sapa and onda.
-        Each one is a place where the rule "100%, no exclusions" meets
-        something a JVM test cannot run: a camera on an emulator, a native
-        model, a guard nobody can reach. This page says what is true in each
-        repository today, what each answer costs, and what each one leaves
-        unproven. Nothing in any repository changes until you pick.
+        Each one is a place where the rule "100%, no exclusions" meets something
+        a JVM test cannot run: a camera on an emulator, a native model, a guard
+        nobody can reach. This page says what is true in each repository today,
+        what each answer costs, and what each one leaves unproven. Nothing in
+        any repository changes until you pick.
       </p>
       <p>
-        Where the numbers come from: the JVM gate in each repository counts
-        only the source files a JVM test can reach, and prints the names of the
-        files it treats as device-only on every run. kemas is parked at 96.0%
-        of its instructions with its camera test red for an environment
-        reason; sapa is parked with about two thirds of its instructions
-        covered; onda is parked at 78.8%.
+        Where the numbers come from: the JVM gate in each repository counts only
+        the source files a JVM test can reach, and prints the names of the files
+        it treats as device-only on every run. kemas is parked at 96.0% of its
+        instructions with its camera test red for an environment reason; sapa is
+        parked with about two thirds of its instructions covered; onda is parked
+        at 78.8%.
       </p>
 
       <h2 id="your-decisions">
@@ -137,10 +137,10 @@
         <code>&minus;</code> buttons change the manual count and then tick the
         "use manual numbers" box. Ticking the box runs its own listener, which
         copies the camera's counts over the manual ones. So the first press
-        after camera mode does nothing: the number you set is replaced a
-        moment later. Later presses work, because the box is already ticked.
-        The listener was meant to seed manual mode from the camera counts; the
-        order of the two lines makes it eat the adjustment instead.
+        after camera mode does nothing: the number you set is replaced a moment
+        later. Later presses work, because the box is already ticked. The
+        listener was meant to seed manual mode from the camera counts; the order
+        of the two lines makes it eat the adjustment instead.
       </p>
       <section class="card">
         <label class="choice"
@@ -212,9 +212,9 @@
 
       <h3>2. How coverage that only a device can measure is recorded</h3>
       <p>
-        Three kinds of code cannot be measured on a JVM: TensorFlow Lite's
-        model runner in kemas (no desktop library), the camera adapter in kemas
-        (the CI emulator cannot open a camera, tried three ways), and Whisper's
+        Three kinds of code cannot be measured on a JVM: TensorFlow Lite's model
+        runner in kemas (no desktop library), the camera adapter in kemas (the
+        CI emulator cannot open a camera, tried three ways), and Whisper's
         native decode in onda. Today the gate counts everything else at 100%,
         and prints the device-only files by name on every run. The instrumented
         test in kemas measures the model runner on an emulator, but that number
@@ -371,10 +371,9 @@
         In <code>kemas/ui/App.kt</code>, the "take the AFTER photo" screen looks
         its session up first. When the session is not there, it closes itself
         instead of opening with nothing to compare against. Nothing in the app
-        is known to remove a session while that screen is open, so the guard
-        may be protecting a state that cannot happen. The rule you set says a
-        gap is rewritten so a test reaches it, mocked, or deleted if it guards
-        nothing.
+        is known to remove a session while that screen is open, so the guard may
+        be protecting a state that cannot happen. The rule you set says a gap is
+        rewritten so a test reaches it, mocked, or deleted if it guards nothing.
       </p>
       <section class="card">
         <label class="choice"
@@ -400,11 +399,8 @@
       </section>
       <section class="card">
         <label class="choice"
-          ><input
-            type="radio"
-            name="guard"
-            value="Delete it"
-          />B. Delete it</label
+          ><input type="radio" name="guard" value="Delete it" />B. Delete
+          it</label
         >
         <p>
           The guard goes, the branch goes, the gate closes. If a session can
@@ -458,7 +454,8 @@
             type="radio"
             name="sapaclose"
             value="Same shape as kemas: seam the camera, finish to 100%, close"
-          />A. Same shape as kemas: seam the camera, finish to 100%, close</label
+          />A. Same shape as kemas: seam the camera, finish to 100%,
+          close</label
         >
         <p>
           The camera logic is covered on the JVM behind a binder interface, the
@@ -507,8 +504,8 @@
         >
         <p>
           The work sits where it is until a camera is available, and the other
-          repositories carry on. Nothing is claimed that is not proven, and
-          sapa stays open indefinitely.
+          repositories carry on. Nothing is claimed that is not proven, and sapa
+          stays open indefinitely.
         </p>
         <input
           type="text"
@@ -546,8 +543,8 @@
           Sources, read 23 Dec 2026:
           <a href="https://github.com/irvan-putra/kemas/issues/2"
             >kemas issue #2</a
-          >, including the comment of 22 Dec 18:05 WIB with the camera error
-          and the three emulator camera settings tried;
+          >, including the comment of 22 Dec 18:05 WIB with the camera error and
+          the three emulator camera settings tried;
           <a href="https://github.com/irvan-putra/kemas/pull/3">kemas PR #3</a>;
           <a href="https://github.com/irvan-putra/sapa/pull/3">sapa PR #3</a>
           and
