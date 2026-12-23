@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpenPets on Android: what a pet over other apps takes</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 23 Dec 2026</nav>
+      <h1>OpenPets on Android: what a pet over other apps takes</h1>
+      <p>
+        OpenPets (<a href="https://github.com/OpenPetsHQ/openpets"
+          >github.com/OpenPetsHQ/openpets</a
+        >) puts animated pets on a desktop, with a plugin SDK for their
+        behaviour and optional hooks that let coding agents move them. Irvan
+        asked what it would take to have it on Android, thinking of a chat
+        bubble. This note reads the repository, then works out the Android route
+        and marks which parts are checked and which are my judgement.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> OpenPets is an Electron desktop app for macOS,
+        Windows and Linux; nothing in the repository targets Android or iOS, and
+        no issue asks for it. What he saw is the pet&#x27;s speech bubble, drawn
+        by the host inside the pet&#x27;s own window. Android&#x27;s chat bubble
+        is a different thing: a notification feature that floats an avatar over
+        other apps. Two honest routes follow. The notification bubble needs no
+        special permission and can carry a pet avatar, but it stays a
+        notification. A pet that walks over other apps needs an overlay window
+        (<code>SYSTEM_ALERT_WINDOW</code>) plus a foreground service, and on
+        Android 15 and later the overlay has to be visible before that service
+        starts. <b>Proven vs not:</b> the repository facts, the licence and the
+        Android rules below were read at their sources on 23 December 2026.
+        Nobody has built this, and every effort estimate here is my judgement.
+      </div>
+      <h2 id="what-it-is">
+        What OpenPets is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A desktop companion platform under the MIT licence, a pnpm and
+        TypeScript monorepo with an Electron app in <code>apps/desktop</code>.
+        It ships builds for macOS arm64 and x64, Windows x64 and Linux x86_64
+        AppImage, plus a community AUR package. The site calls it free, and the
+        marketplace contract says installed pets and plugins work without an
+        account or the marketplace.
+      </p>
+      <p>The pieces that matter for a port:</p>
+      <ul>
+        <li>
+          <b>Pets.</b> Animated characters in a transparent, frameless,
+          always-on-top window. Classic packages use a sprite atlas; Motion
+          packages use named animated WebP clips with a versioned manifest and
+          semantic bindings (idle, movement, states, actions).
+        </li>
+        <li>
+          <b>Plugins.</b> A JavaScript runtime with a manifest that declares
+          permissions, a host-rendered UI, quotas, storage, schedules, events,
+          audio, notifications, voice, network with a host allowlist, files and
+          an AI gateway. The README calls it SDK v3; the marketplace contract
+          accepts JavaScript SDK protocol 4 with manifest version 3.
+        </li>
+        <li>
+          <b>Official plugins.</b> Focus timers, reminders, mood check-in, a
+          Tamagotchi-style virtual pet, water reminder, magic 8 ball, launch
+          shortcuts, day routine, and an anxiety-aid exercise set.
+        </li>
+        <li>
+          <b>Agent layer.</b> An MCP server (stdio, or one shared loopback HTTP
+          server), Claude Code hooks, OpenCode, Cursor, Zed, Devin, Pi,
+          OpenClaw. Agents trigger reactions and speech; prompts, code, paths
+          and logs are deliberately kept out of the speech.
+        </li>
+        <li>
+          <b>Hosted side.</b> openpets.dev serves catalogs and pet downloads.
+          The Studio is a Python account and pet-generation service that also
+          hosts the plugin marketplace, the feed and challenges.
+        </li>
+      </ul>
+      <h2 id="runtime">
+        What it needs at runtime<button
+          class="permalink"
+          type="button"
+          data-section="runtime"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Layer</th>
+              <th scope="col">Desktop today</th>
+              <th scope="col">What Android would need</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Layer">Shell</td>
+              <td data-label="Desktop today">
+                Electron main process, tray, Control Center window
+              </td>
+              <td data-label="What Android would need">
+                No Electron on Android. A new host in Kotlin, or a WebView app.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Layer">Pet window</td>
+              <td data-label="Desktop today">
+                Transparent frameless window, always on top, per-pixel alpha hit
+                test so only the pet&#x27;s opaque pixels take a click
+              </td>
+              <td data-label="What Android would need">
+                An overlay window: <code>SYSTEM_ALERT_WINDOW</code> plus
+                <code>TYPE_APPLICATION_OVERLAY</code>. Rectangular touch, no
+                per-pixel test.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Layer">Pet artwork</td>
+              <td data-label="Desktop today">
+                Sprite atlas, or Motion packages of animated WebP clips with a
+                JSON manifest
+              </td>
+              <td data-label="What Android would need">
+                <code>ImageDecoder</code> returns an
+                <code>AnimatedImageDrawable</code> for animated WebP, so the
+                artwork itself needs no conversion.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Layer">Plugin runtime</td>
+              <td data-label="Desktop today">
+                JavaScript in a sandboxed BrowserWindow, host-rendered UI,
+                manifest permissions, quotas
+              </td>
+              <td data-label="What Android would need">
+                A JavaScript host (WebView or an embedded engine) plus every
+                host module re-implemented. The largest piece.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Layer">Local IPC</td>
+              <td data-label="Desktop today">
+                Unix socket, Windows named pipe, or loopback TCP, with a
+                discovery file
+              </td>
+              <td data-label="What Android would need">
+                Local sockets exist on Android. The protocol could survive; the
+                plumbing is new.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Layer">Agent hooks</td>
+              <td data-label="Desktop today">
+                MCP over stdio or loopback HTTP, editor config files written by
+                a CLI
+              </td>
+              <td data-label="What Android would need">
+                A phone has no stdio agents and no Claude Code or OpenCode to
+                hook. Loopback HTTP is possible, with nothing there to call it.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Layer">AI</td>
+              <td data-label="Desktop today">
+                Host-mediated provider gateway: Anthropic, OpenAI,
+                OpenAI-compatible (Ollama, LM Studio, vLLM), system TTS,
+                Whisper-compatible STT, keys in a plugin secrets store
+              </td>
+              <td data-label="What Android would need">
+                Cloud providers work the same way and cost the same. Ollama
+                needs a machine. A phone-local model needs a phone that ships
+                one.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="the-bubble">
+        The bubble you saw<button
+          class="permalink"
+          type="button"
+          data-section="the-bubble"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Inside the app, a speech bubble is part of the pet&#x27;s own window.
+        The preload script installs click, hover and drop senses and the
+        bubble&#x27;s action, submit and dismiss handlers, and the host draws
+        the bubble in HTML over the same transparent canvas the pet is drawn on.
+        That is why the bubble follows the pet and sits wherever the pet is.
+      </p>
+      <p>
+        Android&#x27;s bubble is a notification. You attach
+        <code>BubbleMetadata</code> to a notification, reference a long-lived
+        sharing shortcut, and the expanded view is an activity that must be
+        resizable and embeddable. The user turns bubbles on; a bubble shows as
+        an ordinary notification while the device is locked. Android 17
+        formalizes bubbles as a proper windowing mode, like split screen, so
+        users can add any app to the bubble UI alongside notification bubbles.
+      </p>
+      <p>
+        So the thing he remembers seeing has a cousin on Android, and it is a
+        notification, not a roaming pet.
+      </p>
+      <h2 id="bubble-route">
+        Route 1: the notification bubble<button
+          class="permalink"
+          type="button"
+          data-section="bubble-route"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>What it takes:</p>
+      <ol>
+        <li>
+          A notification channel and a notification, with
+          <code>POST_NOTIFICATIONS</code> on Android 13 and later.
+        </li>
+        <li>
+          A long-lived sharing shortcut, pushed with
+          <code>ShortcutManagerCompat</code>.
+        </li>
+        <li>
+          <code>BubbleMetadata</code> on the notification, pointing at an
+          activity marked
+          <code>android:resizeableActivity=&quot;true&quot;</code> and
+          <code>android:allowEmbedded=&quot;true&quot;</code>.
+        </li>
+        <li>
+          The user tapping the bubble button, or an app-level setting, before
+          any of it shows.
+        </li>
+      </ol>
+      <p>
+        What you get: a round pet avatar floating over other apps, expandable
+        into a panel that can hold the pet at a usable size, with the pet&#x27;s
+        line as the notification text. What you do not get: a pet that walks,
+        drags anywhere, or survives the user dismissing the notification. It is
+        the cheapest route, and the one Play has no special reason to question.
+      </p>
+      <h2 id="overlay-route">
+        Route 2: overlay window plus foreground service<button
+          class="permalink"
+          type="button"
+          data-section="overlay-route"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>This is the desktop shape. The order matters:</p>
+      <ol>
+        <li>
+          Declare <code>SYSTEM_ALERT_WINDOW</code> and send the user to
+          <code>Settings.ACTION_MANAGE_OVERLAY_PERMISSION</code>. There is no
+          permission dialog: the user lands on a settings page, and the app
+          checks <code>Settings.canDrawOverlays()</code> when it resumes.
+        </li>
+        <li>
+          Add the window with <code>WindowManager</code> and
+          <code>TYPE_APPLICATION_OVERLAY</code>, which is API 26 and later.
+        </li>
+        <li>
+          Only then start the foreground service, if it is being started from
+          the background. Since Android 15 the old
+          <code>SYSTEM_ALERT_WINDOW</code> exemption for background starts is
+          narrower: the app needs the permission and a visible overlay window
+          first, or the system throws
+          <code>ForegroundServiceStartNotAllowedException</code>.
+        </li>
+        <li>
+          Declare <code>FOREGROUND_SERVICE</code> and a type.
+          <code>specialUse</code> fits a pet that no other type describes, and
+          its subtype property is read by a reviewer when the app is submitted
+          to Play. <code>dataSync</code> would be the wrong type: on Android 15
+          and later it is capped at six hours in any twenty-four.
+        </li>
+      </ol>
+      <p>The constraints that decide how good this can feel:</p>
+      <ul>
+        <li>
+          <b>Touch is rectangular.</b> The desktop app hit-tests the
+          sprite&#x27;s alpha per pixel, so clicks land on the app behind the
+          transparent parts of the window. An overlay window is either
+          touchable, in which case its whole rectangle swallows taps meant for
+          the app underneath, or not touchable
+          (<code>FLAG_NOT_TOUCHABLE</code>), in which case the pet takes no taps
+          at all.
+        </li>
+        <li>
+          <b>Click-through has a limit.</b> Android 12 blocks touches that pass
+          through an untrusted overlay unless the overlay is translucent enough:
+          the combined opacity has to sit under the system&#x27;s maximum
+          obscuring opacity, 0.8 by default. A click-through pet therefore has
+          to be faint, or the window has to shrink to the sprite.
+        </li>
+        <li>
+          <b>The system can move it.</b> For
+          <code>TYPE_APPLICATION_OVERLAY</code> the documentation says the
+          system may change the position, size or visibility of these windows at
+          any time to reduce visual clutter, and they sit below the status bar
+          and the keyboard.
+        </li>
+        <li>
+          <b>Typing is fiddly.</b> An overlay that wants text needs focus flags,
+          and the keyboard is a separate window above it.
+        </li>
+        <li>
+          <b>Review and battery.</b> A permanent overlay plus a permanent
+          service is the combination Play looks at hardest, and the combination
+          a phone&#x27;s battery notices.
+        </li>
+      </ul>
+      <p>
+        What you get: the desktop feel, a pet that walks, plugins driving its
+        window, speech bubbles anchored to it.
+      </p>
+      <h2 id="cheap-routes">
+        Route 3: the cheap ones<button
+          class="permalink"
+          type="button"
+          data-section="cheap-routes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>A home-screen widget.</b> No overlay permission, so it is the easy
+          one to ship, but the pet only exists on the launcher, never over other
+          apps. Widgets are <code>RemoteViews</code>, so animation is limited,
+          and Android 17 adds a strict bitmap memory ceiling per widget update:
+          oversized animated frames are rejected with an
+          <code>IllegalArgumentException</code>.
+        </li>
+        <li>
+          <b>The phone as a remote for the desktop pet.</b> The app already has
+          an opt-in remote control line: line-delimited JSON over TCP, bound to
+          a private or loopback IPv4 address, a paired token, and the default
+          pet only. A small Android app could drive the pet on the PC over
+          Wi-Fi. No pet on the phone, but it is a small app rather than a port.
+        </li>
+      </ul>
+      <h2 id="brain">
+        Where the pet&#x27;s brain would run<button
+          class="permalink"
+          type="button"
+          data-section="brain"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The host owns AI today. Plugins call <code>ctx.ai</code> and the host
+        resolves the provider and the key from its own secrets store, so a
+        plugin never sees a key. Assistant conversation is host-private.
+      </p>
+      <p>On Android that splits three ways:</p>
+      <ul>
+        <li>
+          <b>Cloud provider.</b> Same code path, same keys, same bill. Anthropic
+          and OpenAI are paid per use; an OpenAI-compatible gateway can point at
+          something cheaper or local.
+        </li>
+        <li>
+          <b>A phone-local model.</b> Only on devices that ship one, and the
+          runtime differs per vendor. Whether a given phone supports it is a
+          separate check.
+        </li>
+        <li>
+          <b>No model.</b> Rules, timers, reminders, weather and scripted
+          reactions cover most of what the official plugins do. The virtual
+          pet&#x27;s hunger and affection need no model at all.
+        </li>
+      </ul>
+      <p>
+        Plugins are JavaScript, so a WebView host keeps most plugin source alive
+        if the <code>ctx</code> bridge is rebuilt on the Android side. An
+        embedded engine is lighter, but then the host-rendered UI work moves to
+        Kotlin.
+      </p>
+      <p>
+        The agent hooks are the part that does not travel. Claude Code,
+        OpenCode, Cursor and the MCP server run on a computer. On a phone the
+        pet could listen to the desktop over the LAN, or to the remote control
+        line, but there is no local agent to hook.
+      </p>
+      <h2 id="build-first">
+        What I would build first<button
+          class="permalink"
+          type="button"
+          data-section="build-first"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>My judgement, not the project&#x27;s:</p>
+      <ol>
+        <li>
+          <b>Pet package reader and renderer.</b> Read <code>pet.json</code>,
+          decode the atlas or the WebP clips, play idle and movement. Small, and
+          it is the part that proves the artwork is reusable.
+        </li>
+        <li>
+          <b>The bubble route end to end.</b> Notification, shortcut, activity
+          with the pet in it, speech as notification text. Medium. This is the
+          cheapest way to find out whether the shape is satisfying at all.
+        </li>
+        <li>
+          <b>The overlay route.</b> Permission flow, window, service, and a
+          decision about touch: a small window that hugs the sprite is the
+          honest default. Large.
+        </li>
+        <li>
+          <b>The plugin host bridge.</b> The largest piece, and the one that
+          decides whether this is OpenPets or a pet viewer.
+        </li>
+        <li>
+          <b>The remote line.</b> If the desktop keeps the agent hooks, this is
+          how the phone and the PC stay one thing. Medium.
+        </li>
+      </ol>
+      <p>
+        If it ever becomes an app of ours it would be
+        <code>com.vanipy.openpets</code>, per the namespace rule.
+      </p>
+      <h2 id="paid">
+        Paid and hosted pieces<button
+          class="permalink"
+          type="button"
+          data-section="paid"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The app is MIT and free, and installed pets and plugins work without
+          an account, the marketplace, or a network.
+        </li>
+        <li>
+          Hosted: openpets.dev for catalogs and pet downloads, and the Studio
+          for pet generation, the feed, challenges and the plugin marketplace.
+          Every marketplace release is administrator-reviewed.
+        </li>
+        <li>
+          Studio credits appear in the repository&#x27;s challenge documents.
+          The repository does not say what a credit costs and I did not find a
+          price on the site, so I am not calling them paid. Flagged because paid
+          routes should be named.
+        </li>
+        <li>
+          AI providers are the real recurring cost: Anthropic and OpenAI keys
+          are paid, Ollama is local and free.
+        </li>
+        <li>
+          The MIT licence covers the code. I did not check the terms of
+          individual pet packages, so republishing someone&#x27;s artwork needs
+          its own look.
+        </li>
+      </ul>
+      <h2 id="unsettled">
+        What this note does not settle<button
+          class="permalink"
+          type="button"
+          data-section="unsettled"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Nobody has built this. There is no Android code to read, and no issue
+          or discussion in the repository about mobile.
+        </li>
+        <li>
+          Whether Play would approve a <code>specialUse</code> service for a pet
+          overlay is a reviewer&#x27;s decision, not something the docs promise.
+        </li>
+        <li>
+          Bubble behaviour on One UI and other manufacturer builds was not
+          tested.
+        </li>
+        <li>
+          Battery cost of a permanently animated overlay on a mid-range phone
+          was not measured.
+        </li>
+        <li>Per-pet artwork licences were not checked.</li>
+      </ul>
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          OpenPets repository, read 23 December 2026, <code>main</code> at
+          <code>9b23afa</code>:
+          <a href="https://github.com/OpenPetsHQ/openpets"
+            >github.com/OpenPetsHQ/openpets</a
+          >. Files relied on: <code>README.md</code>, <code>codemap.md</code>,
+          <code>DESIGN.md</code>, <code>LICENSE</code>,
+          <code>docs/architecture.md</code>, <code>docs/pets.md</code>,
+          <code>docs/motion-pets.md</code>, <code>docs/plugins.md</code>,
+          <code>docs/sdk.md</code>, <code>docs/marketplace.md</code>,
+          <code>docs/ipc.md</code>, <code>docs/lan-mode.md</code>,
+          <code>docs/challenges.md</code>, <code>package.json</code>,
+          <code>apps/desktop/src/preload/pet/pet-senses-and-bubbles.ts</code>,
+          <code>apps/desktop/src/preload/pet/pet-hit-test-and-drag.ts</code>,
+          <code>apps/desktop/src/pets/pet-alpha-hit-test.ts</code>.
+        </li>
+        <li>
+          OpenPets site and Studio:
+          <a href="https://openpets.dev/">openpets.dev</a>,
+          <a href="https://openpets.dev/studio/">openpets.dev/studio</a>.
+        </li>
+        <li>
+          Android, notification bubbles:
+          <a
+            href="https://developer.android.com/develop/ui/views/notifications/bubbles"
+            >developer.android.com/develop/ui/views/notifications/bubbles</a
+          >.
+        </li>
+        <li>
+          Android, <code>SYSTEM_ALERT_WINDOW</code>:
+          <a
+            href="https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW"
+            >developer.android.com/reference/android/Manifest.permission</a
+          >.
+        </li>
+        <li>
+          Android, <code>canDrawOverlays</code> and
+          <code>ACTION_MANAGE_OVERLAY_PERMISSION</code>:
+          <a
+            href="https://developer.android.com/reference/android/provider/Settings#ACTION_MANAGE_OVERLAY_PERMISSION"
+            >developer.android.com/reference/android/provider/Settings</a
+          >.
+        </li>
+        <li>
+          Android, <code>TYPE_APPLICATION_OVERLAY</code>:
+          <a
+            href="https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY"
+            >developer.android.com/reference/android/view/WindowManager.LayoutParams</a
+          >.
+        </li>
+        <li>
+          Android 12, untrusted touch events blocked:
+          <a
+            href="https://developer.android.com/about/versions/12/behavior-changes-all"
+            >developer.android.com/about/versions/12/behavior-changes-all</a
+          >.
+        </li>
+        <li>
+          Android, foreground service types including <code>specialUse</code>:
+          <a
+            href="https://developer.android.com/develop/background-work/services/fgs/service-types"
+            >developer.android.com/develop/background-work/services/fgs/service-types</a
+          >.
+        </li>
+        <li>
+          Android, launching a foreground service:
+          <a
+            href="https://developer.android.com/develop/background-work/services/fgs/launch"
+            >developer.android.com/develop/background-work/services/fgs/launch</a
+          >.
+        </li>
+        <li>
+          Android 15, <code>dataSync</code> timeout and the narrower
+          <code>SYSTEM_ALERT_WINDOW</code> start exemption:
+          <a
+            href="https://developer.android.com/about/versions/15/behavior-changes-15"
+            >developer.android.com/about/versions/15/behavior-changes-15</a
+          >.
+        </li>
+        <li>
+          Android 17, RemoteViews memory ceiling for widgets:
+          <a
+            href="https://developer.android.com/about/versions/17/behavior-changes-17"
+            >developer.android.com/about/versions/17/behavior-changes-17</a
+          >.
+        </li>
+        <li>
+          Android, <code>ImageDecoder</code> returning
+          <code>AnimatedImageDrawable</code> for animated WebP:
+          <a
+            href="https://developer.android.com/reference/android/graphics/ImageDecoder"
+            >developer.android.com/reference/android/graphics/ImageDecoder</a
+          >.
+        </li>
+      </ul>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
