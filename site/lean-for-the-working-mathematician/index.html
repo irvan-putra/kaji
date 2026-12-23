@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lean for the working mathematician: the workflow</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      figure.workflow {
+        margin: 24px 0;
+      }
+      figure.workflow img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #dcdad0;
+        border-radius: 12px;
+        background: #f7f8fb;
+      }
+      figure.workflow figcaption {
+        max-width: 80ch;
+        color: #605f58;
+        font-size: 0.9rem;
+        margin-top: 8px;
+      }
+      .status {
+        max-width: 950px;
+        background: #eef2ec;
+        border-left: 4px solid #597269;
+        padding: 18px 22px;
+        margin: 28px 0;
+        font-size: 16px;
+      }
+      .callout {
+        max-width: 950px;
+        background: #fff;
+        border-left: 4px solid #0b6b4f;
+        padding: 18px 22px;
+        margin: 28px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 23 Dec 2026</nav>
+      <h1>Lean for the working mathematician</h1>
+      <p class="status">
+        <strong>Read from:</strong> Mitchell Taylor's 23-slide CodEx webinar,
+        dated 13 October 2026, plus the seminar's abstract and Taylor's own
+        profile. I read all slides, including the workflow screenshots on pages
+        11–20. No slide artwork is reused; the figure below is an original
+        summary of the steps. The deck says University of Oxford, while the
+        CodEx listing says ETH Zurich. Taylor's profile lists both an ETH
+        fellowship and says he would start an Oxford Titchmarsh fellowship in
+        September 2026. I keep those source labels distinct rather than pick
+        one.
+      </p>
+      <div class="callout">
+        <strong>Short version.</strong> The talk is not a pitch for pressing a
+        button and getting a checked theorem. It is a workflow for turning a
+        paper proof into a Lean proof, with a human checking that the Lean
+        statement still means the same thing as the paper. The kernel checks the
+        formal proof, not that translation. Taylor says a paper of roughly 50
+        pages or less can be checked in a day when its prerequisites are already
+        in Lean, then says most of the work is getting those prerequisites
+        written. That is his estimate, not a benchmark.
+      </div>
+
+      <h2 id="what-lean-checks">
+        What Lean checks, and what it does not<button
+          class="permalink"
+          type="button"
+          data-section="what-lean-checks"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Lean is a proof assistant. A proof term is checked by Lean's small
+        kernel, which is the part the language reference identifies as doing the
+        final verification. Tactics and code can help produce the proof, but
+        they do not replace that check. Taylor's talk makes the useful contrast:
+        an LLM can write the formal proof, and the kernel can check it, but
+        neither step knows whether the formal statement matches the mathematics
+        the author intended.
+      </p>
+      <p>
+        That gap is where the talk puts its main warning. A formal proof of a
+        wrong or weaker statement can compile perfectly. Taylor says partial
+        formalizations are delicate and it is surprisingly easy to write a false
+        statement. The person has to check the definitions, hypotheses,
+        quantifiers and conclusion against the original argument before treating
+        the machine's certificate as evidence about the paper.
+      </p>
+
+      <h2 id="the-workflow">
+        The workflow: nine steps around the proof<button
+          class="permalink"
+          type="button"
+          data-section="the-workflow"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The slides walk through a paper about a Riesz-basis result and show how
+        Taylor prepares it for a later LLM pass. The useful part is the order:
+        first settle what the theorem says, then make the proof tractable, and
+        keep checking what the formal artifact actually contains.
+      </p>
+      <figure class="workflow">
+        <img
+          src="workflow.svg"
+          width="960"
+          height="500"
+          alt="An original two-row flow diagram: check the theorem statement, audit the paper and Mathlib, refactor the manuscript, prepare the workflow, build a compiling scaffold, replace assumptions in dependency order, split difficult lemmas, assemble the main theorem, and audit the final statement, compilation and axioms."
+        />
+        <figcaption>
+          An original map of the nine stages in Taylor's talk. The arrows show
+          the order of the work, not a promise that each stage is one prompt or
+          one day.
+        </figcaption>
+      </figure>
+      <ol>
+        <li>
+          <strong>Prepare a self-contained proof.</strong> Give the LLM every
+          step that is not already in Mathlib. Taylor says the expanded TeX can
+          be much longer than the paper, and may take several prompts to fill
+          gaps.
+        </li>
+        <li>
+          <strong>Check the exact Lean statement.</strong> Compare the theorem
+          in Lean with the paper's main result. The slides show Taylor checking
+          its domain, measure, function space, frequency set, span condition and
+          quantifier order. He also writes a separate Lean audit of the
+          definitions, so matching names alone is not enough.
+        </li>
+        <li>
+          <strong>Audit the proof and its library needs.</strong> Decide which
+          lemmas are already in Mathlib and which constructions must be built.
+          Taylor says he does not want to add infrastructure merely to make the
+          translation go through. In his example, a detailed review found the
+          proof was not yet supported at the needed strength by Mathlib.
+        </li>
+        <li>
+          <strong>Refactor the manuscript.</strong> Split a dense argument into
+          named results and explicit dependencies. The deck shows a rewritten
+          TeX proof with 88 labeled items, then a proposed split across 16 Lean
+          files. Taylor says this was a specification for a proof, not Lean
+          code, and not yet a verified theorem.
+        </li>
+        <li>
+          <strong>Prepare a repeatable workflow.</strong> Provide project
+          structure, the blueprint and the constraints the LLM must follow.
+          Taylor's prompt asks it to preserve the order of the existing
+          black-box workflow and add a final verification step.
+        </li>
+        <li>
+          <strong>Start with a compiling scaffold.</strong> Temporary
+          assumptions can let dependent files compile before every proof is
+          ready, but they need to be tracked. The proof ledger records which
+          nodes remain assumed and what depends on them.
+        </li>
+        <li>
+          <strong>Replace assumptions in dependency order.</strong> Prove the
+          small lemmas first, split difficult ones into intermediate results,
+          and keep the build green. The slides show progress through a 106-node
+          blueprint, but that example is a report of one project, not a general
+          success rate.
+        </li>
+        <li>
+          <strong
+            >Assemble the main theorem and review the generated code.</strong
+          >
+          Once the dependencies compile, put them together and inspect the code
+          and its dependencies instead of treating line count or a green build
+          as the whole result.
+        </li>
+        <li>
+          <strong>Audit the final statement and assumptions.</strong> Re-run the
+          comparison against the manuscript, compile from a clean project, and
+          check that the remaining axioms are the expected ones. The slides
+          describe this as the final check of statement correspondence,
+          compilation and axioms.
+        </li>
+      </ol>
+
+      <h2 id="what-the-example-shows">
+        What the example shows<button
+          class="permalink"
+          type="button"
+          data-section="what-the-example-shows"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Taylor's worked example is valuable because the first formalization
+        attempt is not treated as a success just because Lean can compile pieces
+        of it. The talk shows him comparing the manuscript's theorem to the Lean
+        statement, auditing whether the paper's proof is self contained, and
+        checking which parts Mathlib provides. In that review he says the
+        paper's existing argument still needs substantial constructions that are
+        not available at the required strength. The proposed refactor therefore
+        comes before the Lean code.
+      </p>
+      <p>
+        Later slides report a completed run: 106 of 106 blueprint nodes proved,
+        a clean build, and about 8,203 new or changed Lean lines. Taylor then
+        narrows what “verified” means. Lean checks the formal statement and
+        proof, but the link from the English theorem in the paper to the Lean
+        definitions still depends on the separate correspondence audit. That
+        distinction is the strongest part of the talk.
+      </p>
+
+      <h2 id="what-i-would-take-from-it">
+        What I would take from it<button
+          class="permalink"
+          type="button"
+          data-section="what-i-would-take-from-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The talk is useful as a checklist for a mathematician who already has a
+        proof and wants to check it in Lean. Its most practical advice is to
+        read the statements and definitions being used, build a reusable library
+        for the field, and keep the final theorem's assumptions visible. The
+        stages also give a way to split the job: a person checks meaning and
+        scope; the LLM can help produce and repair code; Lean checks the formal
+        proof.
+      </p>
+      <p>
+        I would not read the “50 pages in one day” line as the expected time for
+        any paper. Taylor explicitly conditions it on the prerequisites already
+        being in Lean, and says those prerequisites account for most of the
+        effort. The slides are one practitioner's workflow and one successful
+        example. They are not a controlled comparison of models, mathematical
+        fields or papers, and the talk does not show that Lean can certify the
+        meaning of prose by itself.
+      </p>
+      <p>
+        This is a focused reading of the talk's process, not another comparison
+        of experience reports. For that broader comparison, including Taylor's
+        later written account, see
+        <a href="../formalisation-experience-reports/"
+          >Autoformalising your own paper: the experience reports</a
+        >.
+      </p>
+
+      <h2 id="sources">
+        Sources and related reading<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Mitchell Taylor,
+          <a
+            href="https://www.math.colostate.edu/~king/codex/slides/Taylor_2026_10_13.pdf"
+            >"Lean for the working mathematician"</a
+          >, CodEx Webinar, 13 October 2026. Main source for the nine stages,
+          the example and the 50-page claim.
+        </li>
+        <li>
+          CodEx Seminar,
+          <a
+            href="https://www.math.colostate.edu/~king/codex/abstracts/taylor2026.html"
+            >talk abstract and speaker listing</a
+          >. The listing calls Taylor an ETH Zurich speaker; the slide footer
+          names the University of Oxford.
+        </li>
+        <li>
+          Mitchell Taylor,
+          <a href="https://mitchtaylormath.ca/">personal profile</a>, read 23
+          December 2026. It lists his ETH fellowship and says his Oxford
+          Titchmarsh fellowship began in September 2026.
+        </li>
+        <li>
+          Lean,
+          <a href="https://lean-lang.org/doc/reference/latest/"
+            >The Lean Language Reference</a
+          >. Describes the kernel that checks proof terms; documentation version
+          shown when read was 4.38.0-rc2.
+        </li>
+        <li>
+          leanprover-community,
+          <a href="https://github.com/leanprover-community/mathlib4">Mathlib4</a
+          >, the user-maintained mathematics library Taylor names as the
+          prerequisite base for the workflow.
+        </li>
+        <li>
+          Mitchell Taylor,
+          <a
+            href="https://xenaproject.wordpress.com/2026/11/21/lean-for-the-working-mathematician/"
+            >later written account on the Xena blog</a
+          >, 21 November 2026. It expands on uses of Lean beyond the talk; I
+          have not folded its additional claims into this reading of the October
+          slides.
+        </li>
+        <li>
+          <a href="../formalisation-experience-reports/"
+            >Autoformalising your own paper: the experience reports</a
+          >, the related Kaji note comparing nine first-person accounts. This
+          page focuses on Taylor's talk workflow instead of repeating that
+          comparison.
+        </li>
+      </ul>
+      <footer>
+        Research note, 23 December 2026. Read from the public sources above. The
+        diagram is original, and no slide image is reproduced. The one-day
+        estimate and completion figures are Taylor's reports, not benchmarks. No
+        code was run or theorem independently checked for this note.
+      </footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
