@@ -20,9 +20,9 @@ The fix is the agent setting `includeNoLocationClasses` (`setIncludeNoLocationCl
 
 Same code, same tests, one Gradle line apart. The first row is a run of 61 tests; the second is the run that added the line and no test.
 
-| Run | Instructions | Branches | Lines | Functions |
-| --- | --- | --- | --- | --- |
-| Robolectric tests, agent as it comes | 9.2% (323/3498) | 22.7% (59/260) | 7.1% (51/722) | 15.1% (13/86) |
+| Run                                       | Instructions      | Branches        | Lines           | Functions     |
+| ----------------------------------------- | ----------------- | --------------- | --------------- | ------------- |
+| Robolectric tests, agent as it comes      | 9.2% (323/3498)   | 22.7% (59/260)  | 7.1% (51/722)   | 15.1% (13/86) |
 | Same tests, `includeNoLocationClasses` on | 41.1% (1439/3498) | 43.5% (113/260) | 39.6% (286/722) | 41.9% (36/86) |
 
 The first number was not zero because two of jumpa's classes have plain JUnit tests that never go through Robolectric. Those were measured correctly, which is exactly what makes the wrong number look plausible.
