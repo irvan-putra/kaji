@@ -197,6 +197,65 @@ figcaption {
   margin-top: 8px;
 }
 
+/* A diagram is drawn once and can be zoomed. The controls belong to the
+   component in site/diagram-zoom.js: it wraps each figure's SVG in .dz-view and
+   adds the bar. At the fit size the page scrolls normally; a zoomed diagram
+   takes the drag instead. */
+.dz {
+  position: relative;
+  max-width: 100%;
+}
+.dz-view {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.dz-view:focus-visible {
+  outline: 3px solid #156c60;
+  outline-offset: 2px;
+}
+.dz-view svg {
+  transform-origin: 0 0;
+}
+.dz.is-zoomed .dz-view {
+  height: min(60vh, 520px);
+  touch-action: none;
+  cursor: grab;
+}
+.dz.is-zoomed .dz-view.is-panning {
+  cursor: grabbing;
+}
+.dz-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.dz-bar button {
+  font: inherit;
+  font-size: 15px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid #156c60;
+  border-radius: 8px;
+  background: #fffdf8;
+  color: #156c60;
+  cursor: pointer;
+}
+.dz-bar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.dz-bar button:hover:not(:disabled) {
+  background: #e1ece6;
+}
+.dz-bar .dz-level {
+  min-width: 4ch;
+  text-align: center;
+  color: #45544e;
+  font-size: 14px;
+}
+
 footer {
   font-size: 0.85rem;
   margin-top: 32px;
