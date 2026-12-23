@@ -67,4 +67,4 @@ From the video's two changes, plus ordinary printing practice. None of this was 
 - "Cargo Containers - QuickSwap Panels", Thangs post on the interchangeable fronts: <https://thangs.com/designer/Play%20Conveyor/post/Cargo%20Containers%20-%20QuickSwap%20Panels-150817>.
 - "Cargo Containers - New Size!", Patreon, 14 November 2025: the one-year mark for the series, the 2x2 container, and the note that the designs come through their Thangs membership, <https://www.patreon.com/playconveyor/posts/cargo-containers-143555543>.
 
-Hands-on version: Sanggup's Hardware path has the exercise "Print a window that stays clear", <https://vanipy.com/sanggup/#hardware/dm9>.
+Hands-on version: Sanggup's Hardware path has the exercise "Print a window that stays clear", <https://vanipy.com/sanggup/#hardware/print-a-window-that-stays-clear>.
