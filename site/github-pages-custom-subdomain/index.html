@@ -10,32 +10,37 @@
     <main>
       <nav><a href="../">Kaji</a> / How-to &middot; 22 Dec 2026</nav>
       <p class="tag">
-        HOW-TO &middot; GITHUB DOCS READ 22 DEC 2026 &middot; DNS CHECKED 22 DEC
+        HOW-TO &middot; GITHUB DOCS READ 23 DEC 2026 &middot; DNS CHECKED 23 DEC
         2026 &middot; NO ACCOUNT CHANGED
       </p>
       <h1>Putting a GitHub Pages project site on a custom subdomain</h1>
       <p>
         The site is a project site at
         <code>https://pyconid.github.io/mini-pycon-jkt/</code> and it should
-        answer at <code>https://jakarta-2027.mini.pycon.id</code>. The steps
-        below are in the order that works, with this case's own values in them;
-        for another site, change the domain, the repository and the organisation
-        name.
+        answer at <code>https://jakarta.pycon.id</code>. The steps below are in
+        the order that works, with this case's own values in them; for another
+        site, change the domain, the repository and the organisation name.
       </p>
       <p>
-        A second candidate address for the same site,
-        <code>http://jakarta.pycon.id/mini-2027</code>, carries a path instead
-        of answering at a root. Steps 1 to 5 do not produce it: the section
-        before Undo is the part that changes, and it decides which host owns the
-        record.
+        <code>jakarta.pycon.id</code> sits one level under
+        <code>pycon.id</code>, so this is the plain case: one
+        <code>CNAME</code> record, and the site becomes the root of that name. A
+        path on the same host, <code>jakarta.pycon.id/mini-2027</code>, is a
+        different shape and is covered near the end. The two cannot both be
+        true, because the name resolves to one place: either the root belongs to
+        Pages (steps 1 to 5) or the host serves the files under the path.
       </p>
       <div class="callout">
         <b>What you need.</b> Admin permission on the repository, and access to
         the DNS for the domain: <code>pycon.id</code> is on Cloudflare
         (nameservers <code>keyla.ns.cloudflare.com</code> and
-        <code>david.ns.cloudflare.com</code>, checked 21 Dec 2026). The domain
+        <code>david.ns.cloudflare.com</code>, checked 23 Dec 2026). The domain
         itself does not have to be hosted on GitHub. Nothing about the
-        repository name changes.
+        repository name changes. The domain is already busy in places that do
+        not get in the way: <code>pycon.id</code> answers with a 308 to
+        <code>https://2026.pycon.id/</code> on Vercel, and its mail is on Zoho.
+        The record in step 3 is on <code>jakarta</code> alone, and it changes
+        neither (checked 23 Dec 2026).
       </div>
 
       <h2 id="claim-the-domain-in-the-repository">
@@ -62,9 +67,8 @@
           <b>Pages</b>.
         </li>
         <li>
-          Under "Custom domain", type
-          <code>jakarta-2027.mini.pycon.id</code> and click <b>Save</b>. No
-          <code>https://</code>, no trailing slash, no path.
+          Under "Custom domain", type <code>jakarta.pycon.id</code> and click
+          <b>Save</b>. No <code>https://</code>, no trailing slash, no path.
         </li>
       </ol>
       <p>
@@ -86,7 +90,8 @@
       </p>
 
       <h2 id="verify-the-domain-optional-once">
-        Step 2: verify the domain (optional, once per organisation)<button
+        Step 2: verify the domain (already done for
+        <code>pycon.id</code>)<button
           class="permalink"
           type="button"
           data-section="verify-the-domain-optional-once"
@@ -98,23 +103,40 @@
       </h2>
       <p>
         Verification stops anyone else from publishing to this name even if the
-        repository is deleted or Pages is turned off later. For a site under an
-        organisation account it lives in the organisation's settings, not the
-        repository's (on a personal account, your profile settings, then Pages):
-        organisation <b>Settings</b>, then <b>Pages</b>, then
-        <b>Add a domain</b>. Enter <code>mini.pycon.id</code>, not
-        <code>pycon.id</code>: verifying a domain covers its immediate
-        subdomains, and the name you are about to use sits one level below
-        <code>mini.pycon.id</code>. GitHub then shows a TXT record to create:
+        repository is deleted or Pages is turned off later. It belongs to the
+        domain, not to the page. For a site under an organisation account it
+        lives in the organisation's settings, not the repository's: organisation
+        <b>Settings</b>, then <b>Pages</b>, then <b>Add a domain</b>.
       </p>
       <p>
-        The record name is
-        <code>_github-pages-challenge-pyconid.mini.pycon.id</code>, its type is
-        <code>TXT</code>, and its value is the string GitHub displays.
+        For this target there is nothing to add. GitHub asks for a TXT record
+        named <code>_github-pages-challenge-pyconid.pycon.id</code> when the
+        <code>pyconid</code> organisation verifies <code>pycon.id</code>, and
+        that record is in DNS today (checked 23 Dec 2026). A verified domain
+        covers its immediate subdomains, so <code>jakarta.pycon.id</code>, one
+        level under it, is covered by the same record.
       </p>
       <p>
-        Add it at Cloudflare, confirm it resolves, click <b>Verify</b>, and keep
-        the record. Deleting it later drops the verification.
+        Check it rather than assume it:
+        <code
+          >dig _github-pages-challenge-pyconid.pycon.id +nostats +nocomments
+          +nocmd TXT</code
+        >
+        should return a value.
+      </p>
+      <p>
+        If the record is missing, or the verification belongs to another
+        account, the organisation's <b>Settings</b>, then <b>Pages</b>, then
+        <b>Add a domain</b> takes <code>pycon.id</code>, not
+        <code>jakarta.pycon.id</code>: the entry is the domain whose subdomains
+        you want covered. GitHub shows the TXT record to create; add it at
+        Cloudflare, confirm it resolves, click <b>Verify</b>, and keep the
+        record. Deleting it later drops the verification.
+      </p>
+      <p>
+        I can read the DNS record, not the organisation's settings, so the
+        record is the evidence here. The settings page is where to confirm the
+        verification is still registered.
       </p>
 
       <h2 id="create-the-dns-record">
@@ -147,8 +169,7 @@
           <tr>
             <td>Name</td>
             <td>
-              <code>jakarta-2027.mini</code> (Cloudflare adds
-              <code>.pycon.id</code>)
+              <code>jakarta</code> (Cloudflare adds <code>.pycon.id</code>)
             </td>
           </tr>
           <tr>
@@ -170,28 +191,36 @@
         in it and no <code>https://</code>; on a personal account it is
         <code>&lt;username&gt;.github.io</code>. Do not use the
         <code>*.pages.github.io</code> name that the Pages settings page shows.
-        Apex and <code>www</code> records are not involved here: this is a
-        subdomain, and it gets a CNAME.
+      </p>
+      <p>
+        <b>The apex and <code>www</code> stay as they are.</b> This record is on
+        <code>jakarta</code> alone. <code>pycon.id</code> keeps its A records at
+        Vercel (<code>216.198.79.65</code> and <code>64.29.17.65</code>, a 308
+        to <code>https://2026.pycon.id/</code>), <code>www</code> keeps its
+        CNAME to Vercel's per-project name, and the mail records at the apex
+        stay with Zoho (checked 23 Dec 2026). A subdomain that answers from
+        GitHub Pages does not move any of them.
       </p>
       <p>
         <b>If something is already at that name,</b> delete it. A name cannot
         hold a CNAME and other records at once, so an old A or TXT record at
-        <code>jakarta-2027.mini</code> has to go, not sit next to it.
+        <code>jakarta</code> has to go, not sit next to it. Today nothing is
+        there: <code>jakarta.pycon.id</code> returns NXDOMAIN for A and CNAME
+        (checked 23 Dec 2026).
       </p>
       <p>
-        <b>If a wildcard covers it,</b> such as <code>*.mini</code> or
-        <code>*.pycon.id</code>, an explicit record for
-        <code>jakarta-2027.mini</code> wins over the wildcard, so the record
-        above still works. GitHub recommends against wildcards anyway: a
+        <b>If a wildcard covers it,</b> such as <code>*.pycon.id</code>, an
+        explicit record for <code>jakarta</code> wins over the wildcard, so the
+        record above still works. GitHub recommends against wildcards anyway: a
         wildcard that points at GitHub Pages lets anyone publish a repository to
         any name under it, verification or not. Today nothing covers this name,
         so a record has to be created from scratch (a made-up name under
-        <code>pycon.id</code> returns NXDOMAIN, checked 21 Dec 2026).
+        <code>pycon.id</code> returns NXDOMAIN, checked 23 Dec 2026).
       </p>
       <p>Check it resolves:</p>
       <pre
         tabindex="0"
-      ><code>dig jakarta-2027.mini.pycon.id +nostats +nocomments +nocmd</code></pre>
+      ><code>dig jakarta.pycon.id +nostats +nocomments +nocmd</code></pre>
       <p>
         You want <code>CNAME pyconid.github.io</code> in the answer. DNS changes
         can take up to 24 hours to propagate; on Cloudflare it is usually a
@@ -213,11 +242,11 @@
       <p>
         The custom domain becomes the root of the site. What was
         <code>https://pyconid.github.io/mini-pycon-jkt/</code> is now
-        <code>https://jakarta-2027.mini.pycon.id/</code>, and the repository
-        name disappears from the address. The old address keeps working by
-        redirecting: <code>https://pyconid.github.io/mini-pycon-jkt/docs/</code>
-        answers with a 301 to
-        <code>https://jakarta-2027.mini.pycon.id/docs/</code>, the repository
+        <code>https://jakarta.pycon.id/</code>, and the repository name
+        disappears from the address. The old address keeps working by
+        redirecting:
+        <code>https://pyconid.github.io/mini-pycon-jkt/docs/</code> answers with
+        a 301 to <code>https://jakarta.pycon.id/docs/</code>, the repository
         segment dropped and the rest of the path kept. That is how GitHub Pages
         behaves for a project site with a custom domain; it was checked on
         another project site on 21 Dec 2026, not on this one, which does not
@@ -226,14 +255,13 @@
       <p>
         So the paths inside the site have to stop carrying the repository name.
         A link written as <code>/mini-pycon-jkt/theme/site.css</code> now points
-        at
-        <code>jakarta-2027.mini.pycon.id/mini-pycon-jkt/theme/site.css</code>,
-        which does not exist. Relative links (<code>theme/site.css</code>,
+        at <code>jakarta.pycon.id/mini-pycon-jkt/theme/site.css</code>, which
+        does not exist. Relative links (<code>theme/site.css</code>,
         <code>code-of-conduct.html</code>) and root-relative links without the
         repository name (<code>/theme/site.css</code>) both survive the move.
-        The homepage of this site already uses relative links throughout, so
-        nothing in it needs changing; check the other pages and any generated
-        templates for absolute ones.
+        The homepage of this site uses relative links throughout, so nothing in
+        it needs changing; check the other pages and any generated templates for
+        absolute ones.
       </p>
       <p>
         Links from elsewhere that point at the
@@ -259,8 +287,7 @@
         for a certificate for the domain and installs it itself; there is no
         certificate to upload and nothing to renew by hand. Then, in the same
         Pages settings, tick <b>Enforce HTTPS</b> so requests to
-        <code>http://jakarta-2027.mini.pycon.id</code> redirect to
-        <code>https://</code>.
+        <code>http://jakarta.pycon.id</code> redirect to <code>https://</code>.
       </p>
       <ul>
         <li>
@@ -276,11 +303,15 @@
           <b>CAA records can block it.</b> If the domain has CAA records, at
           least one must allow <code>letsencrypt.org</code>. The CA reads the
           closest CAA record it finds, walking up from the name
-          (<code>jakarta-2027.mini.pycon.id</code>, then
-          <code>mini.pycon.id</code>, then <code>pycon.id</code>) and following
-          the CNAME. There are no CAA records on <code>pycon.id</code> today
-          (checked 21 Dec 2026), so nothing blocks issuance now. If someone adds
-          CAA records later, they need
+          (<code>jakarta.pycon.id</code>, then <code>pycon.id</code>) and
+          following the CNAME. There are no CAA records on
+          <code>pycon.id</code> today (checked 23 Dec 2026), so nothing blocks
+          issuance now. <code>www.pycon.id</code> is separate: it is a CNAME to
+          Vercel, whose target publishes four issuers, including
+          <code>globalsign.com</code>, <code>letsencrypt.org</code>,
+          <code>pki.goog</code> and <code>sectigo.com</code>; this policy
+          belongs to <code>www</code>, not the apex. If someone adds CAA records
+          later, for example while moving the apex to another host, they need
           <code>CAA 0 issue "letsencrypt.org"</code> among them.
         </li>
         <li>
@@ -312,12 +343,12 @@
         <li>Check for CAA records, as above.</li>
         <li>
           Check the length: the whole domain name has to be under 64 characters
-          for a certificate to be created. This one is 26.
+          for a certificate to be created. This one is 16.
         </li>
       </ol>
 
       <h2 id="if-the-address-has-a-path-in-it">
-        If the address has a path in it<button
+        If the target has a path in it<button
           class="permalink"
           type="button"
           data-section="if-the-address-has-a-path-in-it"
@@ -328,11 +359,17 @@
         </button>
       </h2>
       <p>
-        <code>http://jakarta.pycon.id/mini-2027</code> is a different shape from
-        the address above. The host is a subdomain, which is the part Pages
-        handles, and <code>/mini-2027</code> is a path, which it does not. The
-        custom domain field in step 1 takes a domain: no scheme, no trailing
-        slash, no path. A path cannot be added to it.
+        <code>http://jakarta.pycon.id/mini-2027</code> is the other shape. The
+        host is a subdomain, which is the part Pages handles, and
+        <code>/mini-2027</code> is a path, which it does not. The custom domain
+        field in step 1 takes a domain: no scheme, no trailing slash, no path. A
+        path cannot be added to it.
+      </p>
+      <p>
+        If that path is the address you were given, the record in step 3 is not
+        the one to create. The host then belongs to whoever serves the files
+        under the path, and the root of <code>jakarta.pycon.id</code> is theirs,
+        not Pages'. Pick one: the root in steps 1 to 5, or the path below.
       </p>
       <p>
         <b>Where a Pages path comes from.</b> A custom domain on the repository
@@ -345,9 +382,8 @@
         behaviour: if the custom domain for your user site is
         <code>www.octocat.com</code> and a project site has no custom domain of
         its own, that site answers at <code>www.octocat.com/octo-project</code>.
-        So <code>/mini-2027</code>
-        could only come from Pages if the repository were named
-        <code>mini-2027</code> and the account's own site carried
+        So <code>/mini-2027</code> could only come from Pages if the repository
+        were named <code>mini-2027</code> and the account's own site carried
         <code>jakarta.pycon.id</code> as its custom domain, which would also put
         that account site at the root of the same name. The repository is
         <code>mini-pycon-jkt</code>, and <code>pyconid.github.io</code> returns
@@ -358,7 +394,7 @@
         <b>The path has to come from a host that serves the files under it.</b>
         In this case the domain already has one: <code>pycon.id</code> answers
         from Vercel, a 308 to <code>https://2026.pycon.id/</code>, and that
-        address is a Vercel project too (checked 22 Dec 2026). So the record
+        address is a Vercel project too (checked 23 Dec 2026). So the record
         belongs in that project, not at <code>pyconid.github.io</code>. Two
         things follow:
       </p>
@@ -375,9 +411,9 @@
           which shows the record to create. For this zone that is a per-project
           CNAME under <code>vercel-dns-017.com</code> today:
           <code>2026.pycon.id</code> resolves to
-          <code>73063af45ec39786.vercel-dns-017.com</code>. A CNAME to
-          <code>pyconid.github.io</code> would not do, because it puts the site
-          at the root of the name instead of under the path.
+          <code>73063af45ec39786.vercel-dns-017.com</code> (checked 23 Dec
+          2026). A CNAME to <code>pyconid.github.io</code> would not do, because
+          it puts the site at the root of the name instead of under the path.
         </li>
       </ol>
       <p>
@@ -385,32 +421,33 @@
         <code>jakarta.pycon.id</code> returns NXDOMAIN for A, AAAA and CNAME
         from two public resolvers, and a made-up name under
         <code>pycon.id</code> returns NXDOMAIN too, so no wildcard covers it
-        (checked 22 Dec 2026). Nothing at that address answers over http or
-        https until the record is created.
+        (checked 23 Dec 2026). Nothing at that address answers over http or
+        https until a record is created, whichever shape you pick.
       </p>
       <p>
         <b>The trailing slash is load-bearing.</b> The site's links are all
         relative and none of them starts with a slash: the home page carries
-        fifteen <code>href</code> and <code>src</code> attributes and every one
-        of them is a relative path, the stylesheet, the script, the font
-        preload, the mark used three times, the mascot, and the eight links
-        between the pages with the language switch and the
+        twenty-one <code>href</code> and <code>src</code> attributes and every
+        one of them is a relative path (checked 23 Dec 2026), the stylesheet,
+        the script, the font preload, the mark used three times, the mascot, and
+        the links between the pages with the language switch and the
         <code>hreflang</code> alternates among them. Served at
         <code>/mini-2027/</code> they resolve inside the prefix. Served at
         <code>/mini-2027</code> with no slash and no redirect, the browser
-        resolves them against <code>/</code> and all fifteen point one level too
+        resolves them against <code>/</code> and all of them point one level too
         high: the page arrives with no stylesheet, no script, no font, no
         images, and every link dead. Pages already does the redirect for its own
         paths: <code>vanipy.com/kaji</code> answers 301 to
-        <code>vanipy.com/kaji/</code> (checked 22 Dec 2026). A host that strips
+        <code>vanipy.com/kaji/</code> (checked 23 Dec 2026). A host that strips
         the trailing slash instead of adding it breaks this shape, so set the
         redirect, then open the address exactly as it will be shared, with no
         slash, before telling anyone it is live.
       </p>
       <p>
         <b>Nothing in the site names its address.</b> No page carries a
-        <code>rel=canonical</code> or any <code>og:</code> tag, so once the same
-        files answer at <code>pyconid.github.io/mini-pycon-jkt/</code> and at
+        <code>rel=canonical</code> or any <code>og:</code> tag (checked 23 Dec
+        2026), so once the same files answer at
+        <code>pyconid.github.io/mini-pycon-jkt/</code> and at
         <code>jakarta.pycon.id/mini-2027/</code> there are two addresses and
         nothing says which one is the real one. The canonical has to name the
         <code>https</code> form with the path and the trailing slash, with
@@ -473,7 +510,8 @@
       <p>
         Removing the custom domain does not touch the site's files or its
         deployment. Clear the browser cache if the old address keeps redirecting
-        after the removal.
+        after the removal. <code>jakarta.pycon.id</code> goes back to NXDOMAIN
+        once its record is gone, because nothing else is on that name.
       </p>
 
       <h2 id="what-i-checked">
@@ -494,32 +532,38 @@
             href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site"
             >Managing a custom domain for your GitHub Pages site</a
           >
-          (subdomain steps, CNAME target, DNS table, DNS propagation, removing a
-          custom domain) and
+          (subdomain steps, the CNAME target with no repository name in it and
+          not the <code>*.pages.github.io</code> name, DNS propagation, removing
+          a custom domain),
           <a
             href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages"
             >About custom domains</a
           >
           (supported domain types, project sites inheriting an organisation's
-          domain), read 21 Dec 2026.
-        </li>
-        <li>
+          domain) and
           <a
             href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages"
             >Verifying your custom domain</a
           >
-          (organisation settings, TXT record, immediate subdomains),
+          (organisation settings, the
+          <code>_github-pages-challenge-ORGANIZATION</code> TXT record, and
+          "when you verify a domain, any immediate subdomains are also included
+          in the verification"), read 23 Dec 2026.
+        </li>
+        <li>
           <a
             href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https"
             >Securing your site with HTTPS</a
           >
           (automatic certificate, restarting provisioning, the 64-character
-          limit) and
+          limit, and the warning that extra A, AAAA, ALIAS or ANAME records at
+          <code>@</code>, or a CNAME on <code>www</code>, can stop a certificate
+          being created) and
           <a
             href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages"
             >Troubleshooting custom domains</a
           >
-          (CNAME file rules, CAA, the one-hour HTTPS window), read 21 Dec 2026.
+          (CNAME file rules, CAA, the one-hour HTTPS window), read 23 Dec 2026.
         </li>
         <li>
           <a href="https://letsencrypt.org/docs/caa/">Let's Encrypt on CAA</a>,
@@ -527,18 +571,30 @@
           walk up from the name, and that CAA checking follows CNAMEs.
         </li>
         <li>
-          Live DNS on 21 Dec 2026: <code>pycon.id</code> is served by Cloudflare
-          nameservers; <code>mini.pycon.id</code> and
-          <code>jakarta-2027.mini.pycon.id</code> have no records yet; a made-up
-          name under <code>pycon.id</code> returns NXDOMAIN, so no wildcard
-          covers them; <code>pycon.id</code> has no CAA records.
+          Live DNS on 23 Dec 2026: <code>pycon.id</code> is served by Cloudflare
+          nameservers (<code>keyla.ns.cloudflare.com</code>,
+          <code>david.ns.cloudflare.com</code>); its apex has A records
+          <code>216.198.79.65</code> and <code>64.29.17.65</code> and answers
+          308 to <code>https://2026.pycon.id/</code> on Vercel;
+          <code>www</code> is a CNAME to Vercel's per-project name; mail is
+          three Zoho MX records; and <code>pycon.id</code> has no CAA records.
+        </li>
+        <li>
+          Live DNS on 23 Dec 2026 for the target: <code>jakarta.pycon.id</code>
+          returns NXDOMAIN for A and CNAME, a made-up name under
+          <code>pycon.id</code> returns NXDOMAIN, so no wildcard covers it, and
+          the TXT record
+          <code>_github-pages-challenge-pyconid.pycon.id</code> that
+          verification for the <code>pyconid</code> organisation asks for is
+          already present.
         </li>
         <li>
           <code>https://pyconid.github.io/mini-pycon-jkt/</code> is live (200),
-          its homepage links are all relative, and it loads no
-          <code>http://</code> assets, checked 21 Dec 2026. The organisation's
-          Pages root returns 404, so there is no organisation site whose custom
-          domain would be inherited here.
+          its home page carries twenty-one <code>href</code> and
+          <code>src</code> attributes and all of them are relative, and it loads
+          no <code>http://</code> assets, checked 23 Dec 2026. The
+          organisation's Pages root returns 404, so there is no organisation
+          site whose custom domain would be inherited here.
         </li>
         <li>
           The redirect behaviour in step 4 was checked, not assumed:
@@ -565,22 +621,12 @@
           Domains settings show, for an apex domain or a subdomain.
         </li>
         <li>
-          Live DNS on 22 Dec 2026: <code>jakarta.pycon.id</code> returns
-          NXDOMAIN for A, AAAA and CNAME from both Google and Cloudflare
-          resolvers, and a made-up name under <code>pycon.id</code> returns
-          NXDOMAIN, so no wildcard covers it. <code>pycon.id</code> answers 308
-          to <code>https://2026.pycon.id/</code>, both are served by Vercel, and
-          <code>2026.pycon.id</code> resolves to
-          <code>73063af45ec39786.vercel-dns-017.com</code>.
-        </li>
-        <li>
-          Live checks on 22 Dec 2026: <code>vanipy.com/kaji</code> answers 301
-          to <code>vanipy.com/kaji/</code>, a project site served at a path
-          under the account's custom domain; <code>pyconid.github.io</code>
-          returns 404; the Mini PyCon site's home page carries twenty-one
-          <code>href</code> and <code>src</code> attributes, fifteen of them
-          relative paths and none root-relative; and no page carries a canonical
-          or an <code>og:</code> tag.
+          Live checks on 23 Dec 2026: <code>2026.pycon.id</code> resolves to
+          <code>73063af45ec39786.vercel-dns-017.com</code>;
+          <code>vanipy.com/kaji</code> answers 301 to
+          <code>vanipy.com/kaji/</code>, a project site served at a path under
+          the account's custom domain; and no page of the Mini PyCon site
+          carries a canonical or an <code>og:</code> tag.
         </li>
       </ul>
     </main>
