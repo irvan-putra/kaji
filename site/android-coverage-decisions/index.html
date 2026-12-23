@@ -200,7 +200,10 @@
         />
       </section>
 
-      <h3>2. How coverage that only a device can measure is recorded</h3>
+      <h3>
+        2. How coverage that only a device can measure is recorded &mdash;
+        decided
+      </h3>
       <p>
         Three kinds of code cannot be measured on a JVM: TensorFlow Lite's model
         runner in kemas (no desktop library), the camera adapter in kemas (the
@@ -211,74 +214,29 @@
         is not part of the gate.
       </p>
 
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="devicecov"
-            value="Keep one number, name the device files"
-          />A. Keep one number, and name the device files</label
-        >
-        <p>
-          What the repositories do now. The gate is 100% of what a JVM can
-          reach, the device files are named in every run, and an instrumented
-          test proves them where one can run. One number to read; the device
-          files have a name, not a number.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="devicecov"
-          data-opt="Keep one number, name the device files"
-          placeholder="Your note for this option"
-          aria-label="Your note for one number"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="devicecov"
-            value="Publish a second number from the device run"
-          />B. Publish a second number from the device run</label
-        >
-        <p>
-          The instrumented run measures its own coverage and reports it beside
-          the JVM gate. The device files get a real figure instead of a name.
-          Two numbers to read, and the second one needs an emulator run to be
-          green before it means anything.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="devicecov"
-          data-opt="Publish a second number from the device run"
-          placeholder="Your note for this option"
-          aria-label="Your note for a second number"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="devicecov"
-            value="Merge both into one number"
-          />C. Merge both into one number</label
-        >
-        <p>
-          One figure covers everything. Simplest to read, and the one I would
-          not pick: a merged number hides which side moved, and the gate would
-          then depend on an emulator run staying green.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="devicecov"
-          data-opt="Merge both into one number"
-          placeholder="Your note for this option"
-          aria-label="Your note for one merged number"
-        />
-      </section>
+      <div class="note">
+        <b>Rechecked, 23 Dec 2026.</b> With the camera binding faked, what is
+        left that a JVM cannot run is not app logic: it is the call into the
+        platform itself. In these repositories that is ONNX Runtime's session
+        creation and inference in onda's Whisper engine (a native library, so
+        <code>OrtEnvironment</code> and <code>createSession</code> throw on a
+        desktop JVM), TensorFlow Lite's interpreter in kemas's
+        <code>ModelRunner</code> and in kokok's snore classifier, the CameraX
+        provider binding in kemas (22 lines) and sapa, and in tengok
+        <code>PdfRenderer</code> and Media3's codec-backed
+        <code>Transformer</code>. Everything above those calls is our code and
+        can be reached by faking the call, which is why the list is a handful of
+        lines per app rather than a class.
+      </div>
+      <div class="note">
+        <b>Decided, 23 Dec 2026.</b> One number, at 100% of what a JVM test can
+        reach, with the platform-call files named on every run so nobody has to
+        guess what is outside it. The named set only ever shrinks: a file gets
+        out of it by having its platform call put behind a seam, not by being
+        excused. A second number from a device run would mean an instrumented
+        coverage job and a merged report in every repository, for a handful of
+        lines; one merged figure would hide which side moved.
+      </div>
 
       <h3>3. kemas: how the camera adapter is proven &mdash; decided</h3>
       <p>
@@ -391,97 +349,94 @@
       </footer>
 
       <script>
-                        const inputs = [...document.querySelectorAll("input,textarea")];
-                        const KEY = "android-coverage-decisions-review-v1";
-                        try {
-                          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-                          inputs.forEach((e, i) => {
-                            if (e.type === "radio" || e.type === "checkbox")
-                              e.checked = saved[i] === true;
-                            else e.value = saved[i] || "";
-                          });
-                        } catch {}
+        const inputs = [...document.querySelectorAll("input,textarea")];
+        const KEY = "android-coverage-decisions-review-v1";
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+          inputs.forEach((e, i) => {
+            if (e.type === "radio" || e.type === "checkbox")
+              e.checked = saved[i] === true;
+            else e.value = saved[i] || "";
+          });
+        } catch {}
 
-                        function pick(name) {
-                          const s = document.querySelector("input[name=" + name + "]:checked");
-                          return s ? s.value : "Not selected";
-                        }
-                        function noteFor(name) {
-                          const sel = pick(name);
-                          const e = document.querySelector(
-                            'input.optnote[data-for="' +
-                              name +
-                              '"][data-opt="' +
-                              sel.replace(/"/g, '\\"') +
-                              '"]',
-                          );
-                          const v = e ? e.value.trim() : "";
-                          return v ? "\n  note: " + v : "";
-                        }
-                        function text() {
-                          const notes = document.querySelector("#notes").value.trim();
-                          return (
-                            "Android coverage decisions review (23 Dec 2026, four decided)\n" +
-                            "sapa's lost first tap: DECIDED - fix it the simple way, the box is ticked first and then the adjustment applies" +
-                            "
-                Device-only coverage: DECIDED - no such category; mock or rewrite so a test reaches it, one number at 100%" +
-                            "
-                kemas camera adapter: DECIDED - cover it by faking the camera binding; no red test as proof, no phone-only run, no dropped claim" +
-                            "
-        kemas session guard: DECIDED - mock the missing-session state and reach the guard; fix the cause if one turns up; delete the guard if it cannot be mocked" +
-                            "\nHow sapa closes: DECIDED - finish to 100% with the camera path covered through a fake, no exception" +
-                            "\nNotes: " +
-                            (notes || "None") +
-                            "\nNothing changes in the repositories until this comes back."
-                          );
-                        }
-                        function update() {
-                          document.querySelector("#result").value = text();
-                          try {
-                            localStorage.setItem(
-                              KEY,
-                              JSON.stringify(
-                                Object.fromEntries(
-                                  inputs.map((e, i) => [
-                                    i,
-                                    e.type === "radio" || e.type === "checkbox"
-                                      ? e.checked
-                                      : e.value,
-                                  ]),
-                                ),
-                              ),
-                            );
-                          } catch {}
-                        }
-                        inputs.forEach((e) => e.addEventListener("input", update));
-                        update();
-                        document.querySelector("#copy").onclick = async () => {
-                          update();
-                          try {
-                            await navigator.clipboard.writeText(text());
-                            document.querySelector("#status").textContent = "Copied.";
-                          } catch {
-                            document.querySelector("#result").select();
-                            document.querySelector("#status").textContent =
-                              "Select and copy the text below.";
-                          }
-                        };
-                        document.addEventListener("click", async (event) => {
-                          const button = event.target.closest(".permalink");
-                          if (!button) return;
-                          const original = button.textContent;
-                          const url =
-                            location.origin + location.pathname + "#" + button.dataset.section;
-                          try {
-                            await navigator.clipboard.writeText(url);
-                            button.textContent = "Copied";
-                          } catch {
-                            button.textContent = "Copy failed";
-                          }
-                          window.setTimeout(() => {
-                            button.textContent = original;
-                          }, 1600);
-                        });
+        function pick(name) {
+          const s = document.querySelector("input[name=" + name + "]:checked");
+          return s ? s.value : "Not selected";
+        }
+        function noteFor(name) {
+          const sel = pick(name);
+          const e = document.querySelector(
+            'input.optnote[data-for="' +
+              name +
+              '"][data-opt="' +
+              sel.replace(/"/g, '\\"') +
+              '"]',
+          );
+          const v = e ? e.value.trim() : "";
+          return v ? "\n  note: " + v : "";
+        }
+        function text() {
+          const notes = document.querySelector("#notes").value.trim();
+          return (
+            "Android coverage decisions review (23 Dec 2026, all five decided)\n" +
+            "sapa's lost first tap: DECIDED - fix it the simple way, the box is ticked first and then the adjustment applies\n" +
+            "Device-only coverage: DECIDED - one number at 100% of what a JVM can reach, with the platform-call files named on every run\n" +
+            "kemas camera adapter: DECIDED - cover it by faking the camera binding; no red test as proof, no phone-only run, no dropped claim\n" +
+            "kemas session guard: DECIDED - mock the missing-session state and reach the guard; fix the cause if one turns up; delete the guard if it cannot be mocked\n" +
+            "How sapa closes: DECIDED - finish to 100% with the camera path covered through a fake, no exception\n" +
+            "Notes: " +
+            (notes || "None") +
+            "\nNothing changes in the repositories until this comes back."
+          );
+        }
+        function update() {
+          document.querySelector("#result").value = text();
+          try {
+            localStorage.setItem(
+              KEY,
+              JSON.stringify(
+                Object.fromEntries(
+                  inputs.map((e, i) => [
+                    i,
+                    e.type === "radio" || e.type === "checkbox"
+                      ? e.checked
+                      : e.value,
+                  ]),
+                ),
+              ),
+            );
+          } catch {}
+        }
+        inputs.forEach((e) => e.addEventListener("input", update));
+        update();
+        document.querySelector("#copy").onclick = async () => {
+          update();
+          try {
+            await navigator.clipboard.writeText(text());
+            document.querySelector("#status").textContent = "Copied.";
+          } catch {
+            document.querySelector("#result").select();
+            document.querySelector("#status").textContent =
+              "Select and copy the text below.";
+          }
+        };
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
       </script>
     </main>
   </body>
