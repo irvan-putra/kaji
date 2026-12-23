@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FilaLoom: a 3D printer that parks a tool to weave yarn</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 23 Dec 2026</nav>
+      <h1>Yarn in a 3D print: FilaLoom's parked tool and printed anchors</h1>
+      <p>
+        3Dnatives published &quot;Can your 3D printer weave?&quot; on 22
+        December 2026, a 1:11 YouTube Short about FilaLoom, a tool-changing
+        add-on from Delft University of Technology that lets an ordinary FDM
+        printer lay yarn inside a print. This note keeps what the clip shows,
+        adds the numbers the makers&#x27; own preprint gives, and marks what
+        neither settles. Shared by Irvan.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> FilaLoom is three printed parts and a handful of
+        hardware: a yarn depositor that carries a spool and a hollow needle, a
+        cover that locks it to the print head, and a station screwed to the bed
+        where the depositor parks. The printer prints anchors, picks the
+        depositor up, drags yarn from anchor to anchor, parks the depositor,
+        then prints over the yarn. No extra motors or electronics; the
+        printer&#x27;s own movement does all of it. The clip shows the idea in a
+        minute, and the paper says what it costs: 25 mm/s while weaving, 54% of
+        the printer&#x27;s build volume left usable, two yarns at most.
+        <b>Proven vs not:</b> the numbers below are the preprint&#x27;s; nothing
+        was built or printed for this note.
+      </div>
+      <h2 id="what-the-short-shows">
+        What the short shows<button
+          class="permalink"
+          type="button"
+          data-section="what-the-short-shows"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        In order, over seventy-one seconds. The clip has no chapters and no
+        timestamps, so this is the sequence as it plays.
+      </p>
+      <ol>
+        <li>
+          The question, then the claim: a detachable tool-changing system
+          developed by Joram de Haas and fellow researchers at TU Delft.
+        </li>
+        <li>
+          The tool itself, in blue and white, fitted to a Bambu Lab A1. On
+          screen it is a body with a spool of yarn on a horizontal axle and a
+          thin needle pointing down.
+        </li>
+        <li>
+          The printer switching between printing plastic and depositing yarn by
+          picking up and parking a separate tool. The footage shows the tool
+          parked in a blue station at the edge of the bed, and the print head
+          arriving to collect it.
+        </li>
+        <li>
+          Why the yarn stays where it is put: the printer prints small vertical
+          pillars with a groove or hook, and the yarn is laid through them in a
+          pattern.
+        </li>
+        <li>
+          The results, close up: a ring of anchors with yarn laced between them,
+          a straight row of anchors on the bed, and, in the makers&#x27; own
+          posts, a woven handbag.
+        </li>
+        <li>
+          The closing line: the flexibility of textiles plus the strictness of
+          printed plastic.
+        </li>
+      </ol>
+      <p>
+        Read on 23 December 2026, the clip showed 5.1K likes and 65 comments.
+        Its footage is credited on screen to de Haas&#x27;s Instagram.
+      </p>
+      <h2 id="mechanism">
+        The mechanism, part by part<button
+          class="permalink"
+          type="button"
+          data-section="mechanism"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The preprint (10 October 2026) names three parts, and the clip only ever
+        shows them working.
+      </p>
+      <ul>
+        <li>
+          <b>The yarn depositor</b> carries the spool on an axle, with a washer,
+          a compression spring and a bolt that set tension by friction. The yarn
+          runs from the spool through a blunt hollow needle that places it.
+        </li>
+        <li>
+          <b>The print head cover</b> locks onto the depositor with a keyhole
+          and slider lock plus three cones for kinematic coupling, the same idea
+          as the tool changers on a Prusa XL or a Snapmaker U1.
+        </li>
+        <li>
+          <b>The station</b> is screwed to the bed. Two pillars and magnets hold
+          the parked depositor, a loop holds the yarn at the start of a print,
+          and a hook keeps tension between weaving sequences. A double station
+          parks two depositors.
+        </li>
+      </ul>
+      <p>
+        The loop is the whole trick: print the part and its anchors, pick the
+        depositor up, weave yarn through the anchors with custom G-code, park
+        the depositor, print the next layers over the yarn. Then again, until
+        the print ends. Because the pick-up, the weaving and the parking are all
+        print head moves, the system needs no motor and no electronics of its
+        own.
+      </p>
+      <p>
+        Anchors are the part of the idea a person can copy without any of the
+        hardware. They are stubby vertical pillars with a crease or a hook,
+        printed inside the part or in a sacrificial one, and two numbers decide
+        whether they hold: the pillar has to be taller than the yarn is thick,
+        and the crease about half the yarn&#x27;s diameter.
+      </p>
+      <h2 id="what-it-assumes">
+        What it assumes you already have<button
+          class="permalink"
+          type="button"
+          data-section="what-it-assumes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          A printer the released design fits. The parts are modelled for the
+          Bambu Lab A1, a bed-slinger; another printer means redrawing the head
+          cover and the station.
+        </li>
+        <li>
+          PETG for the printed parts, plus three standard parts: a blunt
+          dispensing needle, a 1.5 x 10 x 15 mm compression spring, and 8 x 2 mm
+          neodymium magnets. The assembly PDF in the repository covers the rest.
+        </li>
+        <li>
+          Rhino and Grasshopper. The five scripts that generate yarn G-code are
+          Grasshopper definitions, one per print strategy in the paper, and the
+          repository calls them a foundation for experimentation rather than
+          plug-and-play tools.
+        </li>
+        <li>
+          Enough G-code to merge sequences by hand. Three strategies output
+          complete files; two expect you to paste the weaving moves into a
+          sliced file.
+        </li>
+        <li>
+          Yarn that pulls easily, and a needle to match it. The samples used 1.5
+          mm 475 tex cotton through a 15G needle and 0.6 mm 100 tex polyester
+          through an 11G needle. Stiff yarns such as wire or straw do not work.
+        </li>
+        <li>A brim, and patience with tension.</li>
+      </ul>
+      <h2 id="what-it-is-good-for">
+        What it is good for<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is-good-for"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Objects that need to be soft where printed plastic is rigid: flat
+        semi-woven panels, vertical woven shells, loop-based spacer fabrics,
+        yarn textures on a surface, and cable-driven mechanisms where a yarn
+        works as a tendon inside the print. The paper calls the quality
+        &quot;textileness&quot;, and it is a design-research tool: five
+        strategies demonstrated, not a production process, and not a replacement
+        for a loom or a knitting machine.
+      </p>
+      <h2 id="limits">
+        The limits the paper states<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Speed:</b> 25 mm/s while embedding yarn. Pick-up and parking run up
+          to 133 mm/s, about 3 seconds to pick up and 12 seconds to park,
+          including a nozzle wipe and a priming strip.
+        </li>
+        <li>
+          <b>Reach:</b> the needle hangs 25 mm below the nozzle, so yarn can go
+          25 mm deep into a print with an open roof.
+        </li>
+        <li>
+          <b>Build volume:</b> the station takes 30 x 106 mm of bed, nothing can
+          be printed directly behind it, and yarn cannot reach past 222 mm in Y
+          or 231 mm in Z. Usable volume is 54% of the A1&#x27;s.
+        </li>
+        <li>
+          <b>Clearance:</b> the needle needs 1.5 mm of room; with the 15G
+          needle, the route through a print has to be at least 3.34 mm wide.
+        </li>
+        <li>
+          <b>Tension:</b> set by a bolt and never adjusted during a print, and
+          every parking sequence leaves slack in the yarn.
+        </li>
+        <li>
+          <b>Yarns:</b> two per print, with a double station. More means more
+          stations on the bed.
+        </li>
+        <li>
+          <b>Adhesion:</b> weaving pulls sideways on the part, so brims are
+          recommended, especially on small parts or at high tension.
+        </li>
+      </ul>
+      <h2 id="unverified">
+        What neither settles<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Durability. Neither the clip nor the preprint reports washing,
+          abrasion, UV or long-term behaviour of a yarn-embedded part.
+        </li>
+        <li>
+          Cost. Neither says what a build costs: the printer, the PETG, the
+          hardware, the yarn and a Rhino licence are all on you.
+        </li>
+        <li>
+          The published paper. I read the preprint in the repository, not the
+          SCF &#x27;26 version, and did not open the ACM record.
+        </li>
+        <li>
+          Reuse. The repository is CC BY-NC 4.0: personal experiments are
+          covered, selling what you make from the files is not.
+        </li>
+        <li>
+          Nothing was built, printed or woven for this note. Every number here
+          is the preprint&#x27;s, and every description of the screen is the
+          clip&#x27;s.
+        </li>
+      </ul>
+      <h2 id="related">
+        Related notes<button
+          class="permalink"
+          type="button"
+          data-section="related"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The practice version is a stage in Sanggup&#x27;s 3D path,
+        <a href="https://vanipy.com/sanggup/#modelling/dm10"
+          >anchor yarn inside a print</a
+        >: print the anchors yourself and lace the yarn by hand, which is the
+        part of FilaLoom that needs none of its hardware.
+        <a href="../clear-3d-prints/">A clear 3D print</a> is another printing
+        short from the same month, about the build plate rather than the yarn,
+        and
+        <a href="../circular-knitting-machine/"
+          >the circular knitting machine</a
+        >
+        is yarn again, but a machine that knits a tube instead of a print that
+        holds the yarn in place.
+      </p>
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          3Dnatives, &quot;Can your 3D printer weave?&quot;, YouTube Short,
+          1:11, published 22 December 2026,
+          <a href="https://youtube.com/shorts/XxDK7_KU3Nc"
+            >youtube.com/shorts/XxDK7_KU3Nc</a
+          >. Transcript and frames read 23 December 2026.
+        </li>
+        <li>
+          Joram de Haas, Mehmet Ozdemir, Holly McQuillan and Zjenja Doubrovski,
+          &quot;FilaLoom: A tool changing system for automatic yarn-embedding in
+          FDM-printing&quot;, preprint dated 10 October 2026, to appear in SCF
+          &#x27;26, the 11th ACM Symposium on Computational Fabrication, Tokyo,
+          6 to 8 December 2026,
+          <a href="https://doi.org/10.1145/3828611.3845661"
+            >doi.org/10.1145/3828611.3845661</a
+          >, marked forthcoming. Read 23 December 2026.
+        </li>
+        <li>
+          The makers&#x27; repository,
+          <a href="https://github.com/johaas-ams/FilaLoom"
+            >github.com/johaas-ams/FilaLoom</a
+          >: STLs, the assembly guide, five Grasshopper scripts and the
+          preprint, under CC BY-NC 4.0. 85 stars and 7 forks on 23 December
+          2026.
+        </li>
+      </ul>
+      <footer>
+        Research note, 23 Dec 2026. The clip was watched and the preprint read;
+        the published paper was not, and nothing was built or printed. The
+        numbers are the preprint&#x27;s, and the reading of what is on screen is
+        this note&#x27;s.
+      </footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
