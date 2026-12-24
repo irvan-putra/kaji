@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Haskell Indonesia: CIS 194 in Indonesian</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .callout {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-left: 4px solid #176b60;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 18px 0;
+      }
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+        margin: 14px 0;
+        background: white;
+      }
+      .tbl th,
+      .tbl td {
+        border: 1px solid #cbd8d1;
+        padding: 7px 9px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .tbl th {
+        background: #eef4f1;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 10px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #3c4a44;
+        background: #fbfaf6;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Haskell Indonesia</nav>
+      <p class="tag">
+        HASKELL.WEB.ID · 12 TRANSLATED CHAPTERS · 2 SLIDE DECKS · CHECKED 24 DEC
+        2026
+      </p>
+      <h1>Haskell Indonesia: twelve chapters of CIS 194 in Indonesian</h1>
+
+      <p>
+        Irvan sent <a href="https://haskell.web.id/">haskell.web.id</a> and
+        asked what is on it, what may be copied from it, and where it could be
+        used. The site is small: three pages, a translation of Brent Yorgey's
+        2013 CIS 194 course into Indonesian, and two slide decks from 2015. The
+        copying question has four different answers depending on which part you
+        take. The lectures are CC BY 3.0 and can be reused with credit; the
+        site's own code is BSD-3-Clause; the two slide decks carry no licence at
+        all; and the site's own prose carries none either, so it is link-only.
+      </p>
+
+      <div class="callout">
+        <b>Short version.</b> Twelve chapters, each as an HTML page and as a
+        literate Haskell file, plus one 74-page PDF built from all twelve, are a
+        translation of Brent Yorgey's spring 2013
+        <i>CIS 194: Introduction to Haskell</i> at the University of
+        Pennsylvania, and the lectures page states the licence itself: copyright
+        Brent Yorgey, Creative Commons Attribution 3.0 Unported. That licence
+        allows a copy, a translation and commercial use, provided the credit and
+        the licence link go with it. The repository holding the site is
+        BSD-3-Clause. The two slide decks by Erik Dominikus state no licence in
+        their text, and neither does the home page that lists them, so they are
+        all rights reserved by default. The site's install page is a dead end
+        for a new reader in one respect: it pins GHC 9.6.2 and Cabal 3.10.1 from
+        2023, while the newest GHC release on 24 Dec 2026 was 9.14.2.
+      </div>
+
+      <h2 id="what-the-site-is">
+        What the site is<button
+          type="button"
+          class="permalink"
+          data-section="what-the-site-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Haskell Indonesia, at <code>haskell.web.id</code>, is a static site
+        built with <a href="https://jaspervdj.be/hakyll/">Hakyll</a>, the
+        Haskell static site generator. Its source is
+        <a href="https://github.com/haskell-id/website"
+          >github.com/haskell-id/website</a
+        >, the only public repository in the
+        <a href="https://github.com/haskell-id">haskell-id</a> organisation. The
+        repository was created on 21 May 2014, its licence file is the three-
+        clause BSD licence, and its last commit is dated 20 June 2023, titled
+        "new CI badge". The site's footer reads "Haskell Indonesia © 2014-2023",
+        and the page metadata names its author as <code>kusut</code>.
+      </p>
+      <p>
+        The three pages are the whole site, and the repository confirms it:
+        <code>provider/index.html</code>, <code>provider/install.md</code> and
+        <code>provider/lectures.md</code>, with twelve <code>.lhs</code> files
+        under <code>provider/lectures</code>. There is no blog, no forum, no
+        page for events and no page about the organisation.
+      </p>
+      <p>
+        Two things a reader should know before opening it. Every page loads a
+        Matomo tracker (served from
+        <code>kusut.containers.piwik.pro</code>) and Google Analytics
+        (<code>G-LC6EKVHR9B</code>), and no page carries a cookie notice. And
+        the site links to no community from its home page: no group, no mailing
+        list, no repository. The Telegram group
+        <a href="https://t.me/haskell_id">@haskell_id</a> exists and showed 37
+        subscribers on 24 Dec 2026, but a reader has to find it from somewhere
+        other than the site.
+      </p>
+
+      <h2 id="what-is-on-each-page">
+        What is on each page<button
+          type="button"
+          class="permalink"
+          data-section="what-is-on-each-page"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="scroll">
+        <table class="tbl">
+          <tbody>
+            <tr>
+              <th>Page</th>
+              <th>What it holds</th>
+              <th>State on 24 Dec 2026</th>
+            </tr>
+            <tr>
+              <td><code>/</code></td>
+              <td>
+                Two links (install guide, learning material with a PDF version)
+                and two slide decks
+              </td>
+              <td>Loads; no licence statement anywhere on it</td>
+            </tr>
+            <tr>
+              <td><code>/install.html</code></td>
+              <td>
+                Install with GHCup, then Cabal 3.10.1 and GHC 9.6.2 for this
+                project
+              </td>
+              <td>
+                Loads; the pinned versions match the repository README, and both
+                are from 2023
+              </td>
+            </tr>
+            <tr>
+              <td><code>/lectures.html</code></td>
+              <td>
+                The twelve translated chapters, each as HTML and as
+                <code>.lhs</code>, plus the combined PDF
+              </td>
+              <td>Loads; two of its own links are broken (below)</td>
+            </tr>
+            <tr>
+              <td><code>/static/dasar-haskell.pdf</code></td>
+              <td>All twelve chapters in one file</td>
+              <td>74 pages, XeTeX, created 25 Oct 2017</td>
+            </tr>
+            <tr>
+              <td><code>/static/slides/</code></td>
+              <td>Two decks by Erik Dominikus</td>
+              <td>PDFs from 2015, no licence in either</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="the-twelve-chapters">
+        The twelve chapters<button
+          type="button"
+          class="permalink"
+          data-section="the-twelve-chapters"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The lectures page says plainly what the material is: a translation of
+        <i>CIS 194: Introduction to Haskell</i>, the spring 2013 edition at the
+        University of Pennsylvania, and that the material is Brent Yorgey's
+        copyright, under Creative Commons Attribution 3.0 Unported. The chapter
+        list follows the course's lecture order, twelve chapters:
+      </p>
+      <ol>
+        <li>Pengenalan Haskell: what Haskell is, and the course's themes</li>
+        <li>Algebraic data types</li>
+        <li>Pola rekursi, polimorfisme, dan Prelude: recursion patterns</li>
+        <li>Higher-order programming dan type inference</li>
+        <li>Polimorfisme lanjutan dan type classes</li>
+        <li>Evaluasi lazy</li>
+        <li>Fold dan monoid</li>
+        <li>IO</li>
+        <li>Functor</li>
+        <li>Applicative functor, part one</li>
+        <li>Applicative functor, part two</li>
+        <li>Monad</li>
+      </ol>
+      <p>
+        Each chapter exists twice: an HTML page to read, and a literate Haskell
+        file with the code in <code>&gt;</code> blocks so it can be loaded into
+        GHCi. The files are teaching text rather than workbooks: chapter one is
+        647 lines, chapter twelve is 282, and both explain things a reader hits
+        in a first session, down to how to read a long GHC type error one line
+        at a time. The PDF is those twelve chapters in one document.
+      </p>
+      <p>
+        The homework is not here. The page says the original material "beserta
+        tugas-tugasnya" is on the original course site, and the repository holds
+        only the twelve lecture files, so the exercises stay with Yorgey's
+        course. That link still resolves: on 24 Dec 2026
+        <code>seas.upenn.edu/~cis194/spring13/lectures.html</code> redirected to
+        <code>engineering.upenn.edu/~cis1940/spring13/lectures.html</code> with
+        a 200.
+      </p>
+
+      <h2 id="the-two-slide-decks">
+        The two slide decks<button
+          type="button"
+          class="permalink"
+          data-section="the-two-slide-decks"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Both are by Erik Dominikus, and both are from 2015.
+        <i>Haskell Pragmatis</i> (8 pages, created 19 Sep 2015) argues from
+        cognitive load: why programming is hard, a worked example of summing a
+        list, a section titled "Mental masturbation in Java vs Haskell", then
+        what Haskell helps with, including group work, parallelism and
+        concurrency, type inference, and compiled versus interpreted.
+        <i>Membuat Dunia Sendiri</i> (dated 31 Oct 2015) sets procedural and
+        functional languages side by side: what the building blocks are, what a
+        program means (what the CPU does, versus rewriting an expression), then
+        the basics of a functional language with examples.
+      </p>
+      <p>
+        Neither PDF states a licence, and the home page that lists them states
+        none either. The text of both was searched for "licence", "license",
+        "Creative Commons", "copyright" and "hak cipta" on 24 Dec 2026, and
+        found nothing. These are not the same decks as the two kept in
+        <a href="https://github.com/irvan-putra/haskell-intro"
+          >irvan-putra/haskell-intro</a
+        >, which preserves two other Dominikus decks, an introduction and a
+        three-hour progressive-exercise deck, after his original repository went
+        away.
+      </p>
+
+      <h2 id="what-may-be-copied">
+        What may be copied, and under what<button
+          type="button"
+          class="permalink"
+          data-section="what-may-be-copied"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="scroll">
+        <table class="tbl">
+          <tbody>
+            <tr>
+              <th>Part</th>
+              <th>Licence, as the site and the repository state it</th>
+              <th>What a copy may do</th>
+            </tr>
+            <tr>
+              <td>The site's code: templates, CSS, the Hakyll build</td>
+              <td>
+                BSD 3-Clause, "Copyright (c) 2014, haskell-id", in the
+                repository's
+                <code>LICENSE</code>
+              </td>
+              <td>
+                Copy and modify, keeping the copyright notice, the list of
+                conditions and the disclaimer, and without using the
+                organisation's name to endorse the copy
+              </td>
+            </tr>
+            <tr>
+              <td>The twelve chapters, in any of their three forms</td>
+              <td>
+                CC BY 3.0 Unported, copyright Brent Yorgey, stated on the
+                lectures page
+              </td>
+              <td>
+                Copy, translate, adapt and use commercially, with credit and the
+                licence link; a translation is a derivative work and must go out
+                under CC BY 3.0, a later version, or a compatible licence
+              </td>
+            </tr>
+            <tr>
+              <td>The two slide decks</td>
+              <td>None stated</td>
+              <td>
+                Link and describe them; do not reproduce their text or images
+                without asking Erik Dominikus
+              </td>
+            </tr>
+            <tr>
+              <td>The install page and the home page text</td>
+              <td>
+                None stated; the BSD licence covers the code, not the prose
+              </td>
+              <td>Link to them; do not copy the text</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        For the chapters, the credit CC BY 3.0 asks for is specific: the
+        author's name, the title of the work, its URI, the licence with a link
+        to it, and, for a derivative, a note saying what was changed. Here the
+        derivative is already one step removed, because the Indonesian text is
+        itself a translation, so a copy of a copy should say that the words are
+        a translation of Yorgey's lectures, and name whoever made the copy. The
+        site does not name its translator; the combined PDF's metadata names
+        Erik Dominikus as author, which is a fact about the file rather than a
+        credit line the site gives.
+      </p>
+      <p>
+        One line on the lectures page is a request, not a licence term: Yorgey
+        "akan sangat menghargai jika pembaca tidak mempublikasikan solusi dari
+        tugas-tugasnya online", that is, he would very much appreciate readers
+        not publishing solutions to his homework online. It does not restrict
+        what the licence allows. It does say what the author would rather not
+        see, and a page that republishes the course can honour it at no cost by
+        leaving the exercises out, as the site itself does.
+      </p>
+
+      <h2 id="what-is-broken">
+        What is broken or dated<button
+          type="button"
+          class="permalink"
+          data-section="what-is-broken"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Chapter 12's two links are malformed.</b> The lectures page writes
+          both addresses with a stray leading bracket,
+          <code>(/lectures/12-monads.html)</code> and the same for
+          <code>.lhs</code>, so both return 404. The files themselves are there:
+          both addresses without the bracket returned 200 on 24 Dec 2026.
+        </li>
+        <li>
+          <b>The source link is broken.</b> The lectures page's "github" link is
+          <code>https://github.com/haskell-id/website%22</code>, a stray quote
+          encoded into the path, and it returns 404. The repository is at
+          <code>github.com/haskell-id/website</code>.
+        </li>
+        <li>
+          <b>No robots.txt and no sitemap.</b> Both returned 404 on 24 Dec 2026.
+        </li>
+        <li>
+          <b>The toolchain it installs is from 2023.</b> The install page asks
+          for Cabal 3.10.1 and GHC 9.6.2, the pair the repository README says it
+          was tested with. The newest GHC release directory on 24 Dec 2026 was
+          9.14.2. Nothing on the page says why the pin exists, so a reader
+          following it gets a working but three-year-old compiler.
+        </li>
+        <li>
+          <b>It has not moved since June 2023.</b> Last commit 20 June 2023,
+          footer copyright ending in 2023.
+        </li>
+      </ul>
+
+      <h2 id="how-to-use-it">
+        How to use it<button
+          type="button"
+          class="permalink"
+          data-section="how-to-use-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        For an Indonesian reader who wants a course rather than a reference, the
+        path is short. Install through
+        <a href="https://www.haskell.org/ghcup/">GHCup</a>, the route the site
+        recommends and the route the official Haskell downloads page recommends
+        too, and take its default versions rather than the 2023 pin unless you
+        are rebuilding this exact site. Then read the chapters in order, because
+        the order is the course: types and recursion before type classes,
+        laziness before folds, functors and applicatives before monads. Open the
+        <code>.lhs</code> file when you want the code in GHCi, and the HTML when
+        you want to read. The PDF is the whole course for offline reading, with
+        the cost that it carries no licence line.
+      </p>
+      <p>
+        What it is not: a current course. It is a 2013 course in a 2015-2017
+        translation, and the compiler has moved a long way since. The ideas the
+        twelve chapters teach are the ones still taught, which is why the
+        translation stays useful; the tooling around them is not.
+      </p>
+
+      <h2 id="what-this-page-does-not-say">
+        What this page does not say<button
+          type="button"
+          class="permalink"
+          data-section="what-this-page-does-not-say"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The licence readings are the site's own statements plus the CC BY 3.0
+          and BSD 3-Clause texts. They are not a lawyer's opinion.
+        </li>
+        <li>
+          Nobody at Haskell Indonesia was asked about this page, and Erik
+          Dominikus was not asked about the decks. His intent for them is
+          unknown; the page treats "no licence" as "no permission", which is the
+          safe reading and not proof of what he would say if asked.
+        </li>
+        <li>
+          The Telegram subscriber count, the star count and the commit date are
+          snapshots from 24 Dec 2026. They say nothing about whether the
+          community is active now.
+        </li>
+        <li>
+          The pages were read as served, and the repository as public on GitHub.
+          No account was needed and none was used.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://haskell.web.id/">Haskell Indonesia, home</a>,
+          <a href="https://haskell.web.id/install.html">install</a> and
+          <a href="https://haskell.web.id/lectures.html">lectures</a>, read 24
+          Dec 2026, including the page source for the analytics tags and the
+          malformed links.
+        </li>
+        <li>
+          The twelve chapter pages and their <code>.lhs</code> files under
+          <code>https://haskell.web.id/lectures/</code>, read 24 Dec 2026.
+        </li>
+        <li>
+          <a href="https://haskell.web.id/static/dasar-haskell.pdf"
+            >dasar-haskell.pdf</a
+          >, 74 pages, XeTeX, created 25 Oct 2017.
+        </li>
+        <li>
+          <a href="https://haskell.web.id/static/slides/haskell-pragmatis.pdf"
+            >Haskell Pragmatis</a
+          >
+          and
+          <a
+            href="https://haskell.web.id/static/slides/membuat-dunia-sendiri.pdf"
+            >Membuat Dunia Sendiri</a
+          >, both read in full on 24 Dec 2026.
+        </li>
+        <li>
+          <a href="https://github.com/haskell-id/website"
+            >github.com/haskell-id/website</a
+          >: <code>LICENSE</code>, <code>README.md</code>, the
+          <code>provider/</code> tree, and the commit list, read 24 Dec 2026.
+        </li>
+        <li>
+          <a href="https://creativecommons.org/licenses/by/3.0/"
+            >Creative Commons Attribution 3.0 Unported</a
+          >, including section 4(b) on derivative works.
+        </li>
+        <li>
+          <a href="https://opensource.org/license/bsd-3-clause"
+            >BSD 3-Clause "New" or "Revised" License</a
+          >, the Open Source Initiative's text.
+        </li>
+        <li>
+          <a href="https://www.haskell.org/downloads/">Haskell downloads</a> and
+          <code>downloads.haskell.org/~ghc/latest/</code>, which named GHC
+          9.14.2 on 24 Dec 2026, and
+          <code>engineering.upenn.edu/~cis1940/spring13/lectures.html</code> for
+          the original course.
+        </li>
+      </ul>
+
+      <footer>
+        Read on 24 Dec 2026 from the pages and repository above. Licences are
+        quoted from their own texts, not interpreted for a court.
+        <br />
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </footer>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
