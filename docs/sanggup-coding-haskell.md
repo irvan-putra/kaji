@@ -32,7 +32,7 @@ Haskell; the chapter is optional Indonesian reading linked from the stage.
   written.
 - `SOURCES.md`: two lines dated 24 December 2026, the site and the Kaji note.
 
-Commit `fbf0818` on `main`, authored and committed by `irvan-putra`.
+Commit `40a565c` on `main`, authored and committed by `irvan-putra`.
 
 ## Checks before the commit
 
@@ -43,20 +43,20 @@ Commit `fbf0818` on `main`, authored and committed by `irvan-putra`.
 
 ## The twelve stages, in the app's order
 
-| # | Stage | Chapter | Cost |
-| --- | --- | --- | --- |
-| 1 | Write the type before the function | 1, Pengenalan Haskell | One stage, nothing runs |
-| 2 | Make the illegal state unrepresentable | 2, Algebraic Data Types | One stage, nothing runs |
-| 3 | Name the pattern your loop is | 3, Pola rekursi, polimorfisme, dan Prelude | One stage, nothing runs |
-| 4 | Pass the function, not the copy | 4, Higher-order programming dan type inference | One stage; needs their own compiler to check a type |
-| 5 | Name the capability, not the type | 5, Polimorfisme lanjutan dan type classes | One stage, nothing runs |
-| 6 | Defer the work that may never run | 6, Evaluasi lazy | One stage, the only one asking for a measurement |
-| 7 | Fold it, don't accumulate it | 7, Fold dan monoid | One stage, laws checked on paper |
-| 8 | Keep the effect at the edge | 8, IO | One stage and a small refactor, the largest of the twelve |
-| 9 | Transform inside the box | 9, Functor | One stage, nothing runs |
-| 10 | Combine two contexts without unwrapping | 10, Applicative functor I | One stage; depends on the learner's language having something to reach for |
-| 11 | Collect every error, not the first | 11, Applicative functor II | One stage, nothing runs |
-| 12 | Sequence the steps that depend on each other | 12, Monad | One stage, nothing runs |
+| #   | Stage                                        | Chapter                                        | Cost                                                                       |
+| --- | -------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------- |
+| 1   | Write the type before the function           | 1, Pengenalan Haskell                          | One stage, nothing runs                                                    |
+| 2   | Make the illegal state unrepresentable       | 2, Algebraic Data Types                        | One stage, nothing runs                                                    |
+| 3   | Name the pattern your loop is                | 3, Pola rekursi, polimorfisme, dan Prelude     | One stage, nothing runs                                                    |
+| 4   | Pass the function, not the copy              | 4, Higher-order programming dan type inference | One stage; needs their own compiler to check a type                        |
+| 5   | Name the capability, not the type            | 5, Polimorfisme lanjutan dan type classes      | One stage, nothing runs                                                    |
+| 6   | Defer the work that may never run            | 6, Evaluasi lazy                               | One stage, the only one asking for a measurement                           |
+| 7   | Fold it, don't accumulate it                 | 7, Fold dan monoid                             | One stage, laws checked on paper                                           |
+| 8   | Keep the effect at the edge                  | 8, IO                                          | One stage and a small refactor, the largest of the twelve                  |
+| 9   | Transform inside the box                     | 9, Functor                                     | One stage, nothing runs                                                    |
+| 10  | Combine two contexts without unwrapping      | 10, Applicative functor I                      | One stage; depends on the learner's language having something to reach for |
+| 11  | Collect every error, not the first           | 11, Applicative functor II                     | One stage, nothing runs                                                    |
+| 12  | Sequence the steps that depend on each other | 12, Monad                                      | One stage, nothing runs                                                    |
 
 The page carries each stage's lesson and practice in full, copied from
 `data.js` rather than retyped.
@@ -80,7 +80,7 @@ first.
 
 ## Sources
 
-- <https://github.com/irvan-putra/sanggup/blob/main/data.js> at `fbf0818`.
+- <https://github.com/irvan-putra/sanggup/blob/main/data.js> at `40a565c`.
 - <https://haskell.web.id/lectures.html> and its twelve chapter pages.
 - <https://vanipy.com/kaji/haskell-indonesia/>
 - <https://github.com/irvan-putra/sanggup/blob/main/README.md>
