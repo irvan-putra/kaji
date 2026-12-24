@@ -1176,52 +1176,65 @@
         checks agent, and this page's own numbers stop at the five that were
         handed over.
       </p>
-      <h2 id="coverage-decisions">
-        Three decisions this leaves
+      <h2 id="coverage-plan">
+        The rule, and what is left to do
         <button
           type="button"
           class="permalink"
-          data-section="coverage-decisions"
+          data-section="coverage-plan"
           aria-label="Copy link to this section"
         >
           #
         </button>
       </h2>
-
       <p>
-        Each of these changes what the gate can honestly say. They are written
-        so that picking one is enough.
+        The rule is already settled: no coverage exceptions. Code a test cannot
+        reach is restructured until a test can enter it, using a seam at a real
+        boundary, or deleted if it guards nothing. Nothing is left in place
+        marked unreachable, and nothing is excluded from the gate. That is what
+        happened to kemas's capture screen for a check that is no longer there:
+        deleting a check or an area pops back out of that screen first, so
+        neither the app nor a test could enter the branch, and it was removed.
+        The verdict screen kept its guard because a test does reach it by asking
+        for a check that is not there, and that is now covered.
       </p>
-      <ol>
+      <p>What that means per app, in the order it will be done:</p>
+      <ul>
         <li>
-          <strong>Two seams that do not exist yet.</strong> kemas's widget has
-          two catch branches that need a missing bundled asset or a decoder that
-          throws, and its camera screen has a permission-denied path that the
-          obvious test shape hangs. Both are boundaries where a fake is fair
-          rather than an exclusion. <em>Pick one:</em> build the seams (the
-          widget one is a loader and a decoder handed in, the camera one needs a
-          design that does not raise the system dialog); or leave those lines
-          uncovered and keep the gate red on them; or decide that a boundary
-          whose failure cannot be staged does not belong in the gate at all.
+          <strong>kemas</strong>: two seams. The widget takes its asset loader
+          and its bitmap decoder at the boundary, so a test can make each fail.
+          The camera screen takes its permission answer and its binder in a
+          shape that does not raise the system dialog, because the launcher
+          shape hangs the suite. Everything else on this app is covered or is a
+          Compose-generated side rather than a missing scenario.
         </li>
         <li>
-          <strong>onda's transcription.</strong> 84% of that app's gap is
-          Whisper, and reaching it means a seam inside a 241-line class that
-          opens three ONNX sessions. <em>Pick one:</em> build the seam and write
-          the tests; or leave onda's gate off until someone does; or decide that
-          the on-device model path is covered on a device by the instrumented
-          tests and does not need a JVM gate.
+          <strong>onda</strong>: the Whisper transcription gets the same seam
+          treatment its camera activities already have, then its tests. It is
+          84% of that app's gap.
         </li>
         <li>
-          <strong>saku's missing fixture.</strong> One test reads a KeePass file
-          that CI generates with pykeepass, so it fails anywhere that tool is
-          absent, and the number above was taken without it.
-          <em>Pick one:</em> install pykeepass wherever the gate runs so the
-          fixture always exists; or keep the number as it is and record that one
-          test cannot run outside CI; or leave saku unmeasured until the fixture
-          is generated in the repo instead of at test time.
+          <strong>kokok</strong>: ordinary tests across the 24 files, starting
+          with the night-time listening path and the main screen.
         </li>
-      </ol>
+        <li>
+          <strong>sapa</strong>: ordinary tests, mostly in
+          <code>MainActivity.java</code>, which holds 85% of that app's gap.
+        </li>
+        <li>
+          <strong>saku</strong>: measured in CI first, with pykeepass present so
+          the fixture exists, then the same treatment as kokok.
+        </li>
+      </ul>
+      <p>
+        One note rather than work: two of kemas's remaining lines would only be
+        reachable by giving the store a way to write a state the app never
+        writes, a backdated completion date so the streak can say "days" rather
+        than "day", and a completed check with no change percentage. Either
+        would be production code invented for a counter, so they are recorded
+        here and not built.
+      </p>
+
       <h2 id="limits">
         How this was checked, and its limits
         <button
