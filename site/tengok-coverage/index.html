@@ -436,6 +436,374 @@
         />
       </section>
 
+      <h2 id="kemas-branch-coverage-on-the-compose-ui">
+        kemas: 100% branch coverage on the Compose UI is not reachable by
+        tests<button
+          type="button"
+          class="permalink"
+          data-section="kemas-branch-coverage-on-the-compose-ui"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        This is the second kemas item, and like the first it is a decision
+        rather than a defect. The first one was scope: two files the JVM gate
+        leaves out of its count. This one is the other side of the same gate, a
+        file it counts in full, whose branch measure no amount of test writing
+        brings to 100%. It is not one of the six above either.
+      </p>
+
+      <p>
+        The figures come from <code>jacocoTestReport</code> over the JVM unit
+        suite at kemas commit
+        <a
+          href="https://github.com/irvan-putra/kemas/commit/b5d6cf11c9776835a8aa0dd6d9834d8c77965d0e"
+          ><code>b5d6cf1</code></a
+        >, on the branch that carries the ratchet. The suite was run in four
+        parts and the report task merged their execution data, which is what it
+        is built to do. The totals leave out what the gate leaves out, the two
+        device-only files and the four inlined library files, so they are the
+        gate's own scope rather than the raw report. The tool that reads the
+        report is
+        <a
+          href="https://github.com/irvan-putra/kemas/blob/b5d6cf11c9776835a8aa0dd6d9834d8c77965d0e/tools/coverage-ratchet.py"
+          ><code>tools/coverage-ratchet.py</code></a
+        >.
+      </p>
+
+      <h3>The measures do not move together</h3>
+
+      <div class="scroll">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>measure</th>
+              <th><code>ui/App.kt</code></th>
+              <th>whole report</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>instructions</td>
+              <td>5242 of 5566 (94.2%)</td>
+              <td>9927 of 10333 (96.1%)</td>
+            </tr>
+            <tr>
+              <td>branches</td>
+              <td>358 of 464 (77.2%)</td>
+              <td>604 of 747 (80.9%)</td>
+            </tr>
+            <tr>
+              <td>lines</td>
+              <td>286 of 289 (99.0%)</td>
+              <td>746 of 749 (99.6%)</td>
+            </tr>
+            <tr>
+              <td>functions</td>
+              <td>78 of 84</td>
+              <td>196 of 202</td>
+            </tr>
+            <tr>
+              <td>classes</td>
+              <td>25 of 26</td>
+              <td>57 of 58</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        The shape of it is in those numbers. Three uncovered lines against 324
+        uncovered instructions and 106 uncovered branches means the gap sits
+        inside lines that do run. A branch no test takes costs instructions and
+        branches, not lines, and that is the shape here: almost every line in
+        the file runs, and almost a quarter of its branches never go both ways.
+      </p>
+
+      <h3>Why: Compose compiles its own code into the file</h3>
+
+      <p>
+        Compose inlines its own bodies and its restart lambdas into the caller's
+        file. JaCoCo then attributes them to <code>App.kt</code>, because that
+        is where they are compiled, so the report counts them as this
+        repository's code inside a file this repository does own.
+      </p>
+
+      <p>
+        JaCoCo names the missed functions. What each one is, at that commit:
+      </p>
+
+      <ul>
+        <li>
+          <code>AppKt.App$lambda$25$lambda$24</code> and
+          <code>AppKt.App$lambda$25$lambda$24$lambda$23</code> (line 131), the
+          before-capture callback. It runs when the camera hands a photo back,
+          so on a phone, and the JVM suite never gets there.
+        </li>
+        <li>
+          <code>AppKt$App$10$1.invokeSuspend</code> (line 137), the
+          missing-session path: the after screen pops itself back when the
+          session it was opened for is gone.
+        </li>
+        <li>
+          <code>AppKt.App$lambda$31$lambda$30</code> and
+          <code>AppKt.App$lambda$31$lambda$30$lambda$29</code> (line 143), the
+          after-capture callback, which only runs after a real shutter press.
+        </li>
+        <li>
+          <code>Screen$CaptureBefore.getAreaId</code> (line 60), the sealed
+          interface's <code>areaId</code> property for
+          <code>CaptureBefore</code>, read only inside the callback the shutter
+          fires.
+        </li>
+      </ul>
+
+      <p>
+        The missed branches gather in the same kind of place. These are the
+        lines they sit on, and what the report counts there:
+      </p>
+
+      <div class="scroll">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>line</th>
+              <th>where it is</th>
+              <th>branches</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>93</td>
+              <td><code>AppSafeArea</code></td>
+              <td>10 of 22</td>
+            </tr>
+            <tr>
+              <td>98</td>
+              <td><code>App</code></td>
+              <td>5 of 16</td>
+            </tr>
+            <tr>
+              <td>169</td>
+              <td><code>HomeScreen</code></td>
+              <td>7 of 44</td>
+            </tr>
+            <tr>
+              <td>240</td>
+              <td><code>AreaScreen</code></td>
+              <td>6 of 36</td>
+            </tr>
+            <tr>
+              <td>320</td>
+              <td><code>VerdictScreen</code></td>
+              <td>9 of 46</td>
+            </tr>
+            <tr>
+              <td>432</td>
+              <td><code>SampleConfirmDialog</code></td>
+              <td>3 of 14</td>
+            </tr>
+            <tr>
+              <td>443</td>
+              <td>its confirm <code>TextButton</code></td>
+              <td>6 of 16</td>
+            </tr>
+            <tr>
+              <td>446</td>
+              <td>its dismiss <code>TextButton</code></td>
+              <td>6 of 16</td>
+            </tr>
+            <tr>
+              <td>449</td>
+              <td>its closing brace</td>
+              <td>1 of 2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Each of those lines is a composable's declaration or the line its
+        parameter list closes on, which is where the parameters that carry
+        defaults are declared: the insets on <code>AppSafeArea</code>,
+        <code>demoOn</code> and <code>onToggleDemo</code> on
+        <code>HomeScreen</code>, <code>makeCounter</code> on
+        <code>VerdictScreen</code>. That these branches are the defaults and the
+        code Compose generates around a composable, rather than branches written
+        inside a screen's body, is an inference from where the lines fall. The
+        report itself gives only the line and the count.
+      </p>
+
+      <h3>Why the gate cannot reach it today</h3>
+
+      <p>
+        In one line: the gate drops a file from the report only when no file of
+        that name exists under <code>app/src/main/java</code>. That is how
+        <code>LazyDsl.kt</code>, <code>_Collections.kt</code> and
+        <code>Comparisons.kt</code> go, and it is the right rule for them,
+        because those are inlined library bodies that land under the library's
+        own file name. Every file that does exist is counted in full, with
+        nothing left out. So inlined bodies that land under
+        <code>App.kt</code>'s own name are counted against <code>App.kt</code>,
+        and the gate has no way to tell them apart from code someone here wrote.
+      </p>
+
+      <h3>It is not only <code>App.kt</code></h3>
+
+      <p>
+        <code>ClutterCounter$tally$$inlined$groupingBy$1.keyOf</code> is a
+        Kotlin stdlib inline body counted as a missed function in
+        <code>analysis/ClutterCounter.kt</code>, for the same reason: the file
+        exists, so it is counted, and a body generated from the standard library
+        is counted with it. The mechanism is the same in both places, and it
+        will be the same in any file where Compose or the stdlib inlines
+        something.
+      </p>
+
+      <h3>Two options, and the choice is yours</h3>
+
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="kemasbranches"
+            value="A. The branch measure stops counting bodies Compose and the standard library generate into our files"
+          />A. The branch measure stops counting bodies Compose and the standard
+          library generate into our files</label
+        >
+        <p>
+          This is a change to the gate, not to kemas. The file rule today is one
+          line, and it works because inlined library code lands under the
+          library's own file name. A body inlined into
+          <code>App.kt</code> carries <code>App.kt</code>'s name, so the rule
+          has to get finer than a file name: something per class or per member
+          that tells a generated body from a branch someone wrote. Whatever that
+          rule is, it is a judgement written into the gate, and the branch
+          number stops being a straight read of the report.
+        </p>
+        <p>
+          What it costs is that judgement, and every repository that takes this
+          gate inherits it, so the exception is written once and widens the gate
+          beyond the one repository that needed it. What it risks is the
+          direction that matters: a rule that is too broad hides a branch
+          someone did write, and then the gate passes a file whose own branch is
+          untested. Too narrow, and nothing moves at all.
+        </p>
+        <p>
+          What it buys is a branch measure that means "branches we wrote", which
+          is what the rule was for, and kemas at 100% on all four measures as
+          the code stands.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="kemasbranches"
+          data-opt="A. The branch measure stops counting bodies Compose and the standard library generate into our files"
+          placeholder="Your note on this option"
+          aria-label="Your note on changing the gate"
+        />
+      </section>
+
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="kemasbranches"
+            value="B. Accept the kemas UI below 100% on branches, with the reason written where the gate reads it"
+          />B. Accept the kemas UI below 100% on branches, with the reason
+          written where the gate reads it</label
+        >
+        <p>
+          This leaves the gate's rule alone and writes down what it cannot
+          measure. It costs the rule itself: kemas was 100% on instructions,
+          branches, functions and lines with no exclusions, and this makes the
+          branch measure the exception, permanently, on the Compose UI. It also
+          costs a second change to the ratchet, because the update path refuses
+          to record a baseline that is not fully covered today: it has to record
+          the shortfall for those files, name them, and let everything else stay
+          at 100%.
+        </p>
+        <p>
+          What it risks is that a measure below 100% stops catching new work.
+          The ratchet compares covered counts per file, so a branch added later
+          that no test takes leaves the covered number where it was and passes.
+          In that file, only a drop catches anything. The other three measures
+          are unaffected and can still be held at 100%.
+        </p>
+        <p>
+          What it buys is no new rule and nothing guessed at: the number is what
+          it is, written down where the gate and the next reader see it.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="kemasbranches"
+          data-opt="B. Accept the kemas UI below 100% on branches, with the reason written where the gate reads it"
+          placeholder="Your note on this option"
+          aria-label="Your note on accepting the shortfall"
+        />
+      </section>
+
+      <p>
+        Neither is recommended here. The sweep can say what the gap is; it
+        cannot say which of the two is cheaper to live with, and both change
+        something that was set deliberately.
+      </p>
+
+      <h3>Where the sweep has no view</h3>
+
+      <ul>
+        <li>
+          It did not try Compose UI tests on a JVM, a
+          <code>createComposeRule</code> under Robolectric, against these
+          composables. So it cannot say how much of the missed branch count a UI
+          test would take: the defaults, the callbacks and the restart path are
+          the kind of thing such a test can drive, while the inlined bodies are
+          not. Both options above are being chosen with that split unmeasured.
+        </li>
+        <li>
+          It did not run a Compose-aware coverage tool, so it cannot say whether
+          a different report would attribute those branches somewhere else.
+        </li>
+        <li>
+          It has no figures for the same pattern in the other Compose apps. The
+          mechanism is not kemas-specific, but nobody has measured it there.
+        </li>
+        <li>
+          It cannot say what the branch number will be once the reachable work
+          below lands, because this report predates it.
+        </li>
+      </ul>
+
+      <h3>Where the gate stands today</h3>
+
+      <p>
+        There is no baseline. One was recorded from a run that came in below
+        100% and then dropped again, so
+        <code>tools/coverage-baseline.json</code> is not in the repository. Run
+        the ratchet today and it stops at "no baseline at
+        tools/coverage-baseline.json: run with --update once, deliberately", and
+        <code>--update</code> refuses to write a baseline that is not fully
+        covered. So the gate cannot be made green by recording today's numbers.
+        It goes green when every measure is at 100%, and the branch question
+        above is what stands between the report and that. No workflow runs the
+        ratchet at that commit either, so nothing fails a build today: the gate
+        is a check someone runs by hand, and its verdict is what a hand-run
+        gives.
+      </p>
+
+      <p>
+        What is still reachable on a JVM is being worked:
+        <code>Camera.kt</code> has 19 uncovered branches,
+        <code>MainActivity</code> 11 and <code>KemasWidgetProvider</code> 6.
+        Those are ordinary uncovered branches, a test can take them, and none of
+        them is this problem.
+      </p>
+
       <h2 id="your-decisions">
         Your decisions<button
           type="button"
@@ -1122,20 +1490,20 @@
           <a href="https://github.com/irvan-putra/tengok/issues/12">issue 12</a
           >, a small byte-order-marked SVG opens as hex;
           <a
-            href="https://github.com/irvan-putra/tengok/blob/main/tools/coverage-ratchet.py"
+            href="https://github.com/irvan-putra/tengok/blob/52e3ec0860ce44ea827328f64e8cd2bfcbee3c9b/tools/coverage-ratchet.py"
             >tools/coverage-ratchet.py</a
           >,
           <a
-            href="https://github.com/irvan-putra/tengok/blob/main/tools/coverage-baseline.json"
+            href="https://github.com/irvan-putra/tengok/blob/52e3ec0860ce44ea827328f64e8cd2bfcbee3c9b/tools/coverage-baseline.json"
             >tools/coverage-baseline.json</a
           >,
           <a
-            href="https://github.com/irvan-putra/tengok/blob/main/tools/coverage-exceptions.json"
+            href="https://github.com/irvan-putra/tengok/blob/52e3ec0860ce44ea827328f64e8cd2bfcbee3c9b/tools/coverage-exceptions.json"
             >tools/coverage-exceptions.json</a
           >
           and
           <a
-            href="https://github.com/irvan-putra/tengok/blob/main/.github/workflows/coverage.yml"
+            href="https://github.com/irvan-putra/tengok/blob/52e3ec0860ce44ea827328f64e8cd2bfcbee3c9b/.github/workflows/coverage.yml"
             >.github/workflows/coverage.yml</a
           >. The code the six decisions are about was read in
           <code>ConvertPanel.java</code>, <code>ZipIndex.java</code>,
@@ -1204,6 +1572,9 @@
             "\nkemas, merging the device coverage into the gate: " +
             pick("kemas") +
             noteFor("kemas") +
+            "\nkemas, 100% branch coverage on the Compose UI: " +
+            pick("kemasbranches") +
+            noteFor("kemasbranches") +
             "\nNotes: " +
             (notes || "None") +
             "\nNothing changes in the repository until this comes back."
