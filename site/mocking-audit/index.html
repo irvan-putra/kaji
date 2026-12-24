@@ -3,9 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>
-      Is it mocking? Every repo checked for what stood in for the real code
-    </title>
+    <title>Is it mocking? What stood in for the code, repo by repo</title>
     <link rel="stylesheet" href="../kaji.css" />
   </head>
   <body>
@@ -867,9 +865,11 @@
           covered and it is the rewrite-first order set on 17 December.
         </li>
         <li>
-          <strong>tengok's close arm and kemas's <code>use()</code>.</strong>
-          The compiler's own arms cannot be covered by any double; taking the
-          close into the repo's code is the only way to measure it.
+          <strong>tengok's close arm.</strong>
+          The compiler's own arms cannot be covered by any double, so taking the
+          close into the repo's code is the only way to measure it. kemas's
+          <code>use()</code> looked like the same case and was not: a seam
+          showed its branch can be taken, so it went back.
         </li>
         <li>
           <strong
@@ -904,6 +904,10 @@
       </h2>
       <ul>
         <li>
+          Whether the gate goes on the other 50 repos. It is not there now, so
+          their commit identity, push guard and release hygiene are unchecked.
+        </li>
+        <li>
           Six repos have the coverage work on an unmerged branch
           (<code>coverage-jvm-ratchet</code>). For sapa and onda that branch is
           the only place their tests exist. Merge or hold, and say which.
@@ -918,6 +922,52 @@
           in means Chrome on the CI runner.
         </li>
       </ul>
+
+      <h2 id="gate">
+        The gate is on 35 of the 85 repos
+        <button
+          type="button"
+          class="permalink"
+          data-section="gate"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This came out of the same pass and is worth knowing beside the coverage
+        numbers: only 35 of the 85 repos run patuh's consistency gate at all. Of
+        those, 33 are green and 2 are red.
+      </p>
+      <ul>
+        <li>
+          <strong>denyut</strong> went red on 23 December at the commit that
+          moved the pin to a newer patuh, and the newer gate is right: it found
+          two hardcoded <code>/tmp</code> paths in a test. Fixed on 24 December
+          (9ce8774).
+        </li>
+        <li>
+          <strong>unggun</strong> has been red since 22 December on the
+          push-guard check, which asks every repo for patuh's own guard files.
+          unggun is a fork, and the check is written to skip forks, but the
+          pre-publish path hands it a one-field entry that carries no fork flag,
+          so the skip never applies. That is a bug in the gate, not in unggun;
+          the fix is one line and needs Irvan's word because the gate watches
+          every repo.
+        </li>
+      </ul>
+      <p>
+        The other 50 have no gate at all, so nothing checks their commit
+        identity, their push guard or their release hygiene:
+        PL101ProjectTemplate, adaptek, aiq, anyam, bakat, bayang, bedah, bidik,
+        bingkai, cetakan, code4nation.id, denting, dinding, fantasi,
+        gitsafescan, gotong, hackathonmerdeka.id, haskell-intro, himpun,
+        irvan-putra, irvan-putra.github.io, jasa, jejak, jin, kaca, kaidah,
+        kembang, kenong, kostum, mimpi, monoton, munyuk, naga, pantau,
+        paper2repo, patuh, picu, pustaka, pythonid-10-2026, senyap, skills,
+        suaka, sumo, tanah, tapak, tayang, tembung, utak, vnproject.id, wanda.
+        Adding it anywhere is his call; nothing was added.
+      </p>
 
       <h2 id="clean">
         Repos with tests and nothing to report
