@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Is it mocking? Every repo checked for what stood in for the real code
+    </title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Mocking audit</nav>
+    <main>
+      <p class="tag">
+        AUDIT &middot; 85 REPOSITORIES, 49 WITH TESTS &middot; READ AT HEAD AND
+        FIXED IN PLACE, 24 DEC 2026
+      </p>
+      <h1>
+        Is it mocking? Every repo checked for what stood in for the real code
+      </h1>
+
+      <p>
+        The question came from tengok: the last two uncovered branches were
+        javac's generated <code>close()</code> arms around a try-with-resources,
+        and they were closed by rewriting the code to an explicit
+        <code>Cursor</code> with a <code>finally</code>. Is that also mocking,
+        and has the same shortcut been taken elsewhere because no mocking
+        library was in use?
+      </p>
+
+      <h2 id="answer">
+        The short answer
+        <button
+          type="button"
+          class="permalink"
+          data-section="answer"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        No, the tengok rewrite is not mocking. Nothing stood in for the code:
+        the test ran the real cursor, and the real close. And yes, a great deal
+        of the testing in these repos is mocking, written by hand, in two
+        shapes:
+        <strong>seams</strong> (a function field whose production default is the
+        real call, swapped by a test) and <strong>fakes</strong> (a small class
+        written to look like the platform object). Mocking libraries are
+        installed in four repos: nada, tagih and sambung carry Mockito 5.11.0,
+        and tengok's coverage branch adds 5.14.2.
+      </p>
+      <p>
+        So "we haven't done mocking" is true as a dependency fact and false as a
+        practice fact. What the repos have mostly not done is a mock that hides
+        a failure: every assertion in the seam tests is on what the caller got
+        back, not on what the double was told to return.
+      </p>
+
+      <h2 id="shape">
+        The three shapes, and what a mock can do in each
+        <button
+          type="button"
+          class="permalink"
+          data-section="shape"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every finding below is one of three things done to a line a JVM test
+        cannot reach as written.
+      </p>
+      <ul>
+        <li>
+          <strong>Rewrite.</strong> The line is ours, but it is shaped so no
+          test can arrive at it: a lambda the platform would have called, a
+          branch inside a composable, a resource closed by the compiler. The
+          code moves so the behaviour is real code a test calls. A mock is not
+          needed and would not help, because the problem is the shape, not the
+          dependency.
+        </li>
+        <li>
+          <strong>Seam.</strong> The line calls the platform, and the platform
+          cannot exist in a JVM test. The call moves behind a field whose
+          default is the real call, and the test replaces the field. This is
+          mocking with production surface: a mock without a library, and with
+          the real default still covered.
+        </li>
+        <li>
+          <strong>Delete.</strong> The line guards a state nothing can produce.
+          It goes, and the reason goes in the commit. This is where the rule can
+          be bent: "no test can reach it" is not the same as "nothing can reach
+          it", and one repo made that call where another had already mocked the
+          same call.
+        </li>
+      </ul>
+
+      <h2 id="tengok">
+        tengok: why the close arm is not mocking
+        <button
+          type="button"
+          class="permalink"
+          data-section="tengok"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        In <code>Source.java</code>, <code>queryName</code> and
+        <code>querySize</code> each held a cursor in a try-with-resources.
+        JaCoCo reported two branches on each as missed: the path where the body
+        throws and <code>close()</code> throws with it, and the null check
+        before an early return.
+      </p>
+      <p>
+        A test was written first that made both the read and the close throw.
+        The arms stayed red, because they are javac's own handler around the
+        generated close call, not a condition anyone in this repo wrote. A mock
+        cursor whose <code>close()</code> throws is exactly what that test
+        already built, so a mock could not have turned those two branches green
+        either. What did work was taking the close into the repo's own code: a
+        local <code>Cursor</code>, a <code>finally</code>, and
+        <code>closeQuietly()</code>. The same behaviour (a provider that cannot
+        close cleanly costs the viewer nothing), with both new arms in code the
+        repo owns and both covered.
+      </p>
+      <p class="note">
+        In the same branch Mockito was added where a mock was the right tool:
+        <code>MidiKeyboard</code> cannot be tested without one, because the SDK
+        stub jar has no constructor for <code>MidiOutputPort</code> and
+        Mockito's inline mock maker allocates it without calling one. That is
+        the contrast worth keeping: mock when the obstacle is a class you cannot
+        construct, rewrite when the obstacle is the shape of your own line.
+      </p>
+
+      <h2 id="seams">
+        Mocking by hand: the seam
+        <button
+          type="button"
+          class="permalink"
+          data-section="seams"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The Android repos have no mocking library, so the same job is done with
+        a field on the class: <code>openInputStreamFor</code>,
+        <code>openConnectionFor</code>, <code>openExternal</code>,
+        <code>deliveryCallback</code>, <code>discard(File)</code>. Production
+        keeps the real call as the default; a test assigns its own. It is
+        mocking, with two differences from a library mock: the seam is visible
+        in the app's source, and the real default stays covered, which a static
+        Mockito mock would not give you.
+      </p>
+      <p>
+        The cost is real and one repo found it: in unggah the tests that swapped
+        a seam were putting back a fresh lambda instead of the app's own, so the
+        shipped call never ran again after those tests. That was fixed by
+        keeping and restoring the original, which is now the rule for every seam
+        test here.
+      </p>
+
+      <h2 id="saved">
+        The one deletion a mock would have saved
+        <button
+          type="button"
+          class="permalink"
+          data-section="saved"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        denyut's <code>LocalModelWork</code> lost its null-stream guard with the
+        reason "the resolver's contract allows null only for a provider that
+        hands back nothing, no test can reach it, and a null stream fails inside
+        the import with the same answer". unggah reached exactly that answer by
+        making the resolver a seam (<code>openInputStreamFor</code>) and having
+        a test return null. Same platform call, two judgments, one of them made
+        because no mock was available.
+      </p>
+      <p>
+        That guard is restored below and covered through a resolver seam, which
+        is behaviour-preserving: a null stream now reports the refusal the app
+        already had a message for.
+      </p>
+
+      <h2 id="findings">
+        Findings by repo
+        <button
+          type="button"
+          class="permalink"
+          data-section="findings"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Read at HEAD on 24 December 2026, with the last 300 commits of each repo
+        read for the reasoning. "Mock there?" is what the repo's own test
+        dependencies had at the time. Forks are listed separately; their tests
+        are upstream's.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Repo</th>
+              <th scope="col">File</th>
+              <th scope="col">What was done</th>
+              <th scope="col">Mock there?</th>
+              <th scope="col">Could a mock have covered it?</th>
+              <th scope="col">Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Repo">tengok</td>
+              <td data-label="File"><code>Source.java</code></td>
+              <td data-label="What was done">
+                Try-with-resources replaced with an explicit
+                <code>Cursor</code>, a <code>finally</code> and
+                <code>closeQuietly()</code> (33c9eed, branch
+                <code>coverage-jvm-ratchet</code>)
+              </td>
+              <td data-label="Mock there?">
+                Mockito 5.14.2, added in the same branch
+              </td>
+              <td data-label="Could a mock have covered it?">
+                No. The test already made the close throw; the arms are javac's
+                handler, not a line here
+              </td>
+              <td data-label="Verdict">Leave. Merge the branch</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">tengok</td>
+              <td data-label="File"><code>midi/MidiKeyboard.java</code></td>
+              <td data-label="What was done">
+                No app change; Mockito inline builds the port and device the SDK
+                stub cannot (c4e44a4)
+              </td>
+              <td data-label="Mock there?">Mockito 5.14.2</td>
+              <td data-label="Could a mock have covered it?">
+                Yes, and this is the case it was used for
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">tengok</td>
+              <td data-label="File">
+                <code>SvgModel.arc</code>, <code>MidiFile.finishTiming</code>,
+                <code>MidiPanel.followCursor</code>
+              </td>
+              <td data-label="What was done">
+                Three arms deleted as dead: <code>den == 0</code> with a numeric
+                proof, <code>&amp;&amp; tempos.size() == 1</code>,
+                <code>|| rollScroll == null</code>
+              </td>
+              <td data-label="Mock there?">n/a</td>
+              <td data-label="Could a mock have covered it?">
+                No input could reach them
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kemas</td>
+              <td data-label="File"><code>data/SampleData.kt</code></td>
+              <td data-label="What was done">
+                <code>use()</code> replaced with a stream closed in a
+                <code>finally</code> the repo owns (609b0d0), "same shape as the
+                ruling on unggah"
+              </td>
+              <td data-label="Mock there?">No Mockito, no MockK</td>
+              <td data-label="Could a mock have covered it?">
+                Untested either way: no test with a throwing close is recorded,
+                so the claim that no test can take it was not proven the way
+                tengok proved it
+              </td>
+              <td data-label="Verdict">
+                The branch can be taken through a seam, so <code>use()</code> is
+                back and covered (fe43f9b)
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kemas</td>
+              <td data-label="File"><code>ui/App.kt</code></td>
+              <td data-label="What was done">
+                Shutter callbacks moved out of the composable so a JVM test
+                calls them (e54d0ee); per-screen recompose tests for Compose's
+                skip path (7a3acc6)
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">
+                Not a mock question; a Compose UI test under Robolectric was
+                never tried
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kemas</td>
+              <td data-label="File"><code>ui/App.kt</code> (AreaScreen)</td>
+              <td data-label="What was done">
+                The standalone skip test dropped because it loops on CI
+                (86dc0fa); the path is covered through <code>App()</code>
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">
+                n/a, the branch is still measured
+              </td>
+              <td data-label="Verdict">Leave, reason is in the file</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kemas</td>
+              <td data-label="File">
+                <code>analysis/ModelRunner.kt</code>,
+                <code>ui/ProcessCameraProviderBinding.kt</code>
+              </td>
+              <td data-label="What was done">
+                Left out of the JVM count by name in
+                <code>tools/coverage-ratchet.py</code>; covered by instrumented
+                tests on API 34
+              </td>
+              <td data-label="Mock there?">No Mockito, no MockK</td>
+              <td data-label="Could a mock have covered it?">
+                Yes, now: tengok proved the inline mock maker builds a final
+                class with a package-private constructor, which is what
+                <code>ProcessCameraProvider</code> is
+              </td>
+              <td data-label="Verdict">
+                Mocked on the JVM; the file leaves the exclusion list (1b71ace)
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">jin</td>
+              <td data-label="File">
+                <code>transport/JinProvider.java</code>,
+                <code>MainActivity</code>
+              </td>
+              <td data-label="What was done">
+                Five seams whose default is the real call: the request write,
+                the two moves, the staging pipe, the package read, the battery
+                prompt's settings page (6398aa8, 4e15541, 81a6989)
+              </td>
+              <td data-label="Mock there?">No mocking library</td>
+              <td data-label="Could a mock have covered it?">
+                Yes, from the test side and without a mutable field in the app
+              </td>
+              <td data-label="Verdict">
+                Leave: the seam keeps the real default covered
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">jin</td>
+              <td data-label="File">
+                <code>MainActivity</code> worker, read dialog, publish poll
+              </td>
+              <td data-label="What was done">
+                The worker's body made a field so a test can fail the
+                interpreter (97ba162); two impossible states removed rather than
+                left as dead halves (01c4193)
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">
+                Yes for the worker body
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">jin</td>
+              <td data-label="File">drain thread</td>
+              <td data-label="What was done">
+                A catch the compiler refused deleted (4fc3176)
+              </td>
+              <td data-label="Mock there?">n/a</td>
+              <td data-label="Could a mock have covered it?">Dead code</td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">unggah</td>
+              <td data-label="File"><code>GitHubPushActivity</code></td>
+              <td data-label="What was done">
+                Static <code>openOutputStreamFor</code> and
+                <code>openInputStreamFor</code> swapped by tests; d7c3e07 found
+                the tests restoring a fresh lambda instead of the app's own
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">Yes</td>
+              <td data-label="Verdict">
+                Leave; the restore rule is now in the tests
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">semestanya</td>
+              <td data-label="File"><code>MainActivity</code></td>
+              <td data-label="What was done">
+                <code>startActivity</code> behind <code>openExternal</code> so
+                the no-browser catch runs; the <code>web != null</code> half of
+                Back deleted (11c3d9c)
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">Yes</td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">sapi</td>
+              <td data-label="File">backend screen</td>
+              <td data-label="What was done">
+                <code>openConnectionFor</code> seam so the
+                <code>finally</code>'s null side runs, "instead of noting it"
+                (19da69f)
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">Yes</td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">sambung</td>
+              <td data-label="File"><code>MainActivity</code></td>
+              <td data-label="What was done">
+                Two guards deleted (a nullable Intent, an init check) and two
+                platform lambdas turned into fields (97e81e3); baseline recorded
+                with <code>--force</code> for the deletion (4c9c2ca)
+              </td>
+              <td data-label="Mock there?">Mockito 5.11.0</td>
+              <td data-label="Could a mock have covered it?">
+                The lambdas could have been mocked; fields are simpler and keep
+                the real callback covered
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">sambung, nada, tagih</td>
+              <td data-label="File"><code>MainActivityTest</code></td>
+              <td data-label="What was done">
+                Mockito mocks <code>WebResourceError</code>, which cannot be
+                constructed
+              </td>
+              <td data-label="Mock there?">Mockito 5.11.0</td>
+              <td data-label="Could a mock have covered it?">
+                Yes, and it did
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kapan</td>
+              <td data-label="File">
+                <code>KapanWidgetService</code>, <code>nextCare</code>
+              </td>
+              <td data-label="What was done">
+                An undated row branch and a comparison that could not fire
+                deleted (5b8ce42, 8f2b1e3); the download put behind a field; a
+                <code>PendingResult</code> built by hand because
+                <code>goAsync()</code> answers null
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">
+                The hand-built <code>PendingResult</code> is a mock in all but
+                name; the deletions are dead by the caller's contract
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">denyut</td>
+              <td data-label="File"><code>LocalModelWork</code></td>
+              <td data-label="What was done">
+                The null-stream guard deleted as "no test can reach it"
+                (14f057d)
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">
+                Yes. unggah reached the same resolver answer through a seam
+              </td>
+              <td data-label="Verdict">
+                Restored and covered by the test that already registers a null
+                stream (8cfbf3f)
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">denyut</td>
+              <td data-label="File">
+                <code>MainActivity.ciAutosetup(int)</code>
+              </td>
+              <td data-label="What was done">
+                A production method whose only caller is CI, package-private so
+                a test can watch it give up in a second; it sits behind a
+                DEBUG-only intent extra
+              </td>
+              <td data-label="Mock there?">
+                No; <code>PythonBridge</code> is already a seam
+              </td>
+              <td data-label="Could a mock have covered it?">
+                Yes: a fake bridge removes the method from the app
+              </td>
+              <td data-label="Verdict">
+                Leave: it is the CI path itself, not a double, and a mock would
+                need a new seam in the bridge
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">denyut</td>
+              <td data-label="File">
+                <code>NoticePages</code>, <code>ModelFile</code>,
+                <code>LocalGemma</code>
+              </td>
+              <td data-label="What was done">
+                Two dead guards deleted with an argument from the enclosing
+                check; cleanup pulled out of a <code>finally</code> into
+                <code>discard(File)</code>; a test installs and unloads a fake
+                engine (14f057d, 9e94367, ec495c7)
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">
+                Not needed; the branches are real
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">denyut</td>
+              <td data-label="File">widget provider</td>
+              <td data-label="What was done">
+                Two tests dropped because Robolectric cannot stand up
+                <code>AppWidgetManager</code>, named device-only (2c0bab0,
+                59f775c), then covered on the emulator so nothing is excluded
+                (f220a90)
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">
+                Not in Robolectric
+              </td>
+              <td data-label="Verdict">Resolved</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">bidik</td>
+              <td data-label="File"><code>ScreenRecordService</code></td>
+              <td data-label="What was done">
+                <code>internal var activeShakeModel</code> and
+                <code>activeMotionTrace</code>, marked test-only, on the running
+                service
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">
+                A fake model through the service's own start path would avoid
+                state that exists only for tests
+              </td>
+              <td data-label="Verdict">
+                Leave: instrumentation needs a process-local handle
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">bidik</td>
+              <td data-label="File">device coverage, loop detection</td>
+              <td data-label="What was done">
+                Screen-record class out of the device loop for three runs, now
+                first, gap written down (9e00775, a8ce40d); the on-device loop
+                leg deliberately not gated (5ff46d2)
+              </td>
+              <td data-label="Mock there?">n/a</td>
+              <td data-label="Could a mock have covered it?">n/a</td>
+              <td data-label="Verdict">
+                First is resolved; the ungated leg needs a decision
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">fantasi</td>
+              <td data-label="File">
+                <code>tools/fakes/dom.js</code>,
+                <code>tools/fakes/three.js</code>
+              </td>
+              <td data-label="What was done">
+                A whole DOM and a whole three.js written as doubles, listed as
+                excluded in <code>.c8rc.json</code>, and grown to serve coverage
+                commits
+              </td>
+              <td data-label="Mock there?">
+                jsdom is used for the same job in bendang and sahut; three.js
+                runs in Node
+              </td>
+              <td data-label="Could a mock have covered it?">
+                Yes for the DOM: jsdom is the real thing, not a double
+              </td>
+              <td data-label="Verdict">
+                Not done here; recorded in fantasi's roadmap with its cost
+                (3db708f)
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">daya</td>
+              <td data-label="File"><code>tests/browser_test_view.py</code></td>
+              <td data-label="What was done">
+                A MOCK <code>ItdController</code> injected instead of the real
+                one
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">
+                Only a mock: the real controller belongs to tindak and is not in
+                this repo
+              </td>
+              <td data-label="Verdict">Leave; the browser tests run by hand</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">sahut</td>
+              <td data-label="File"><code>tests/main.test.js</code></td>
+              <td data-label="What was done">
+                jsdom plus a fake database, camera and download
+              </td>
+              <td data-label="Mock there?">jsdom is the real DOM</td>
+              <td data-label="Could a mock have covered it?">
+                IndexedDB and MediaDevices have no jsdom implementation
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">naung</td>
+              <td data-label="File">
+                <code>pay.test.cjs</code>, <code>persistence.test.cjs</code>
+              </td>
+              <td data-label="What was done">
+                <code>global.fetch</code> replaced with a fake Midtrans API;
+                <code>fs.renameSync</code> monkeypatched
+              </td>
+              <td data-label="Mock there?">
+                node:test's <code>mock</code>, on the Node the repo requires
+              </td>
+              <td data-label="Could a mock have covered it?">
+                Yes, but the fake sits at the HTTP boundary, which is the right
+                place
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kaidah</td>
+              <td data-label="File"><code>tools/kaidah.py</code></td>
+              <td data-label="What was done">
+                <code>KAIDAH_TODAY</code>, refused unless
+                <code>KAIDAH_TEST_MODE=1</code>
+              </td>
+              <td data-label="Mock there?">
+                stdlib <code>unittest.mock</code>, used for
+                <code>os.rename</code>
+              </td>
+              <td data-label="Could a mock have covered it?">
+                Not for <code>tests/rehearsal.py</code>, which runs the CLI in a
+                subprocess where a patched clock cannot reach
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">cabang</td>
+              <td data-label="File"><code>test_cabang_core.py</code></td>
+              <td data-label="What was done">
+                Hand-written <code>FakeRpc</code>
+              </td>
+              <td data-label="Mock there?">stdlib</td>
+              <td data-label="Could a mock have covered it?">
+                Yes, but a two-method fake reads better
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">sumo</td>
+              <td data-label="File"><code>sshvps_test.go</code></td>
+              <td data-label="What was done">
+                <code>fakeRunner</code> implementing <code>Runner</code>
+              </td>
+              <td data-label="Mock there?">No gomock</td>
+              <td data-label="Could a mock have covered it?">
+                An interface fake is the Go idiom
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">menit</td>
+              <td data-label="File">
+                <code>diagnostic/tools/emulator-helpers-test.sh</code>
+              </td>
+              <td data-label="What was done">
+                A fake <code>adb</code> on PATH so the probe scripts are tested
+                with no device
+              </td>
+              <td data-label="Mock there?">n/a, shell</td>
+              <td data-label="Could a mock have covered it?">
+                That is the mock
+              </td>
+              <td data-label="Verdict">Leave</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">tampung</td>
+              <td data-label="File">
+                <code>test-results.txt</code>, <code>tests/</code>
+              </td>
+              <td data-label="What was done">
+                16 tests on a fake transport, "no Android or Google account
+                used"
+              </td>
+              <td data-label="Mock there?">No</td>
+              <td data-label="Could a mock have covered it?">
+                The real Drive call is not tested anywhere
+              </td>
+              <td data-label="Verdict">
+                Leave; the real transport stays unproven
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kemas, onda, sapa, saku, kokok, tengok</td>
+              <td data-label="File">
+                branch <code>coverage-jvm-ratchet</code>
+              </td>
+              <td data-label="What was done">
+                The coverage gate and its tests live on an unmerged branch; sapa
+                and onda have no tests on main at all
+              </td>
+              <td data-label="Mock there?">n/a</td>
+              <td data-label="Could a mock have covered it?">n/a</td>
+              <td data-label="Verdict">Merge, or say when</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="changed">
+        What changed
+        <button
+          type="button"
+          class="permalink"
+          data-section="changed"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Three repos changed. Every change is behaviour-preserving: no app
+        behaviour moves, no live code is deleted, and each was run before it was
+        pushed.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Repo</th>
+              <th scope="col">Finding</th>
+              <th scope="col">What changed</th>
+              <th scope="col">Proof</th>
+              <th scope="col">Commit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Repo">denyut</td>
+              <td data-label="Finding">
+                <code>LocalModelWork</code> lost its null-stream guard as "a
+                line no test can reach"
+              </td>
+              <td data-label="What changed">
+                The guard is back. The repo's own test registers a provider that
+                answers with no stream, so a test did reach it; without the
+                guard the null failed inside the import instead. The answer the
+                person sees is the same.
+              </td>
+              <td data-label="Proof">
+                The android workflow's unit tests under coverage, the 100% gate
+                and the emulator job all green on the commit
+              </td>
+              <td data-label="Commit">
+                <a href="https://github.com/irvan-putra/denyut/commit/8cfbf3f"
+                  >8cfbf3f</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kemas</td>
+              <td data-label="Finding">
+                <code>SampleData</code> dropped <code>use()</code> because its
+                close-on-exception branch was called unreachable, with no test
+                shown
+              </td>
+              <td data-label="What changed">
+                Both streams moved behind a seam, a test drives a failing copy
+                and a close that throws, and <code>use()</code> went back. The
+                seam's tests keep and restore the app's own functions, so the
+                shipped defaults stay covered.
+              </td>
+              <td data-label="Proof">
+                Full suite and <code>jacocoTestReport</code> green here;
+                <code>SampleData.kt</code> reads 145/145 instructions, 6/6
+                branches, 12/12 lines, 8/8 methods
+              </td>
+              <td data-label="Commit">
+                <a href="https://github.com/irvan-putra/kemas/commit/fe43f9b"
+                  >fe43f9b</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kemas</td>
+              <td data-label="Finding">
+                <code>ProcessCameraProviderBinding.kt</code> left out of the JVM
+                coverage count because a camera needs a camera
+              </td>
+              <td data-label="What changed">
+                Mockito 5.14.2, test-only, added; a test mocks
+                <code>ProcessCameraProvider</code> and checks both forwards; the
+                file comes off the gate's exclusion list.
+                <code>ModelRunner</code> stays on the device.
+              </td>
+              <td data-label="Proof">
+                Full unit suite and <code>jacocoTestReport</code> green here;
+                the file reads 41/41 instructions, 5/5 lines, 3/3 methods
+              </td>
+              <td data-label="Commit">
+                <a href="https://github.com/irvan-putra/kemas/commit/1b71ace"
+                  >1b71ace</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Repo">fantasi</td>
+              <td data-label="Finding">
+                A hand-written DOM and three.js where jsdom is used elsewhere in
+                these repos
+              </td>
+              <td data-label="What changed">
+                Nothing in the code. The port is recorded in the repo's roadmap
+                with what it costs: the harness, its listener-driven tests, and
+                the 100% gate to keep green.
+              </td>
+              <td data-label="Proof">README section, not started</td>
+              <td data-label="Commit">
+                <a href="https://github.com/irvan-putra/fantasi/commit/3db708f"
+                  >3db708f</a
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Everything else in the findings table was left alone on purpose, and the
+        reason is in its verdict column.
+      </p>
+
+      <h2 id="alone">
+        Left alone, in one line each
+        <button
+          type="button"
+          class="permalink"
+          data-section="alone"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <strong
+            >The seams in jin, unggah, semestanya, sambung, sapi and
+            kapan.</strong
+          >
+          A mock could replace each one, but the seam keeps the real call
+          covered and it is the rewrite-first order set on 17 December.
+        </li>
+        <li>
+          <strong>tengok's close arm and kemas's <code>use()</code>.</strong>
+          The compiler's own arms cannot be covered by any double; taking the
+          close into the repo's code is the only way to measure it.
+        </li>
+        <li>
+          <strong
+            >The deleted arms in tengok, kapan, sambung, semestanya and
+            denyut.</strong
+          >
+          Each has an argument from the code that no input reaches it. Only
+          denyut's null-stream guard did not, and that one is restored.
+        </li>
+        <li>
+          <strong>bidik's test-only handles.</strong>
+          Instrumentation runs in the service's process; a handle there is how
+          the test reaches it, and it is marked as such.
+        </li>
+        <li>
+          <strong>kaidah's <code>KAIDAH_TODAY</code>.</strong>
+          The rehearsal runs the CLI as a subprocess, where a patched clock
+          cannot reach.
+        </li>
+      </ul>
+
+      <h2 id="call">
+        Needs Irvan's call
+        <button
+          type="button"
+          class="permalink"
+          data-section="call"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Six repos have the coverage work on an unmerged branch
+          (<code>coverage-jvm-ratchet</code>). For sapa and onda that branch is
+          the only place their tests exist. Merge or hold, and say which.
+        </li>
+        <li>
+          bidik's on-device loop-detection leg runs outside the gate by design.
+          A check that cannot fail the build is not a gate; decide whether it
+          should be one.
+        </li>
+        <li>
+          daya's browser tests run by hand and are not in the suite. Wiring them
+          in means Chrome on the CI runner.
+        </li>
+      </ul>
+
+      <h2 id="clean">
+        Repos with tests and nothing to report
+        <button
+          type="button"
+          class="permalink"
+          data-section="clean"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        bendang (a jsdom harness that loads the real page), cetakan, denting,
+        dinding, gitsafescan, himpun, jumpa, kenong (mutation testing), kokok,
+        masak, munyuk, pangkas, paper2repo, patuh, sanggup, saku, simak, tanah,
+        tangkai, tindak, tuju, tumbuh, wanda. Their tests call the real code,
+        and where they need a double it is at a boundary a JVM or Node cannot
+        provide.
+      </p>
+
+      <h2 id="notests">
+        Repos with no tests at all
+        <button
+          type="button"
+          class="permalink"
+          data-section="notests"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        36 of the 85: PL101ProjectTemplate, adaptek, aiq, anyam, bakat, bedah,
+        bingkai, buat, code4nation.id, gotong, hackathonmerdeka.id,
+        haskell-intro, irvan-putra, irvan-putra.github.io, jasa, jejak, kaca,
+        kembang, kostum, kunjung, mimpi, monoton, naga, onda, picu, pustaka,
+        pythonid-10-2026, sapa, singgah, skills, suaka, tapak, tayang, utak,
+        vnproject.id. Most are pages, notes, specs or scaffolds. onda and sapa
+        are the two exceptions that matter: their tests exist only on the
+        coverage branch.
+      </p>
+
+      <h2 id="forks">
+        Forks
+        <button
+          class="permalink"
+          type="button"
+          data-section="forks"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        bayang, monoton, pantau, senyap, tembung and unggun carry upstream's
+        tests. Nothing in them was written here to dodge a check, and their test
+        doubles (<code>@VisibleForTesting</code> in pantau's web UI, the Rust
+        test-only APIs in senyap) are upstream's own. They were read, not
+        audited as this repo's work.
+      </p>
+
+      <h2 id="limits">
+        How this was checked, and its limits
+        <button
+          type="button"
+          class="permalink"
+          data-section="limits"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Every repo was cloned at HEAD and read file by file for test
+          configuration, coverage configuration, ignore comments, skip markers,
+          hand-written doubles and test-only fields; the last 300 commits of
+          each repo with tests were read for the reasoning.
+        </li>
+        <li>
+          No suite was re-run to write the findings; the numbers quoted are the
+          ones the repos' own commits and reports state. Fixes are run before
+          they are committed.
+        </li>
+        <li>
+          What this cannot see: a seam named like an ordinary function, and a
+          fake that lives outside a file named like one. The grep for the
+          obvious shapes is complete; the reading is not proof of absence.
+        </li>
+        <li>
+          Nothing was changed in any repo that is not listed under what changed.
+        </li>
+      </ul>
+
+      <footer>
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </footer>
+      <script>
+        document.addEventListener("click", async (e) => {
+          const b = e.target.closest(".permalink");
+          if (!b) return;
+          const url = new URL(location.href);
+          url.hash = b.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url.href);
+            b.textContent = "Copied";
+          } catch {
+            location.hash = b.dataset.section;
+          }
+        });
+      </script>
+    </main>
+  </body>
+</html>
