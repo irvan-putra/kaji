@@ -1067,6 +1067,161 @@
         audited as this repo's work.
       </p>
 
+      <h2 id="coverage">
+        What the five coverage branches actually need
+        <button
+          type="button"
+          class="permalink"
+          data-section="coverage"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The five apps with a coverage branch were measured the same way: the
+        branch's own tests, JaCoCo, and the four measures the gate asks for,
+        with the report read directly. Every number below is instructions
+        covered out of the total, then branches, functions and lines.
+      </p>
+      <p>
+        One correction first, because it changes every number. All of these
+        repos pinned JaCoCo 0.8.12, four releases behind 0.8.16. The older agent
+        counts the synthetic members the Kotlin compiler writes as uncovered
+        code, so the gap it reported was partly the compiler's output rather
+        than missing tests. kemas went from 396 uncovered instructions to 181 on
+        the same tests, and the denominator shrank from 10384 to 8570. Every
+        Android repo in the family, and the template that starts new ones, is
+        now on 0.8.16.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">App</th>
+            <th scope="col">Instructions</th>
+            <th scope="col">Branches</th>
+            <th scope="col">Functions</th>
+            <th scope="col">Lines</th>
+            <th scope="col">What the gap is</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>kemas</td>
+            <td>9815 of 9888 (73 missing)</td>
+            <td>356 of 394</td>
+            <td>246 of 246</td>
+            <td>813 of 813</td>
+            <td>
+              Every line and every function is covered. What is left is two
+              seams that do not exist yet (14), one guard that cannot fail (9),
+              and small Compose-generated sides that are not missing scenarios.
+            </td>
+          </tr>
+          <tr>
+            <td>sapa</td>
+            <td>4206 of 5786 (1580 missing)</td>
+            <td>263 of 384</td>
+            <td>90 of 132</td>
+            <td>442 of 605</td>
+            <td>
+              One file: <code>MainActivity.java</code> holds 1343 of the 1580.
+              The other five files hold 237 between them.
+            </td>
+          </tr>
+          <tr>
+            <td>onda</td>
+            <td>5449 of 6914 (1465 missing)</td>
+            <td>252 of 358</td>
+            <td>92 of 130</td>
+            <td>771 of 1020</td>
+            <td>
+              One feature: transcription. <code>WhisperEngine</code> (820) and
+              <code>WhisperActivity</code> (412) are 84% of it, and the engine
+              cannot be entered by a JVM test until it gets a seam.
+            </td>
+          </tr>
+          <tr>
+            <td>kokok</td>
+            <td>10167 of 11505 (1338 missing)</td>
+            <td>746 of 952</td>
+            <td>303 of 335</td>
+            <td>1629 of 1774</td>
+            <td>
+              Spread over 24 files, led by <code>MainActivity</code> (361),
+              <code>SleepMonitoring</code> (224),
+              <code>SnoreClassifier</code> (148) and
+              <code>FeedStore</code> (106). Ordinary test work.
+            </td>
+          </tr>
+          <tr>
+            <td>saku</td>
+            <td>1835 of 2711 (876 missing)</td>
+            <td>99 of 160</td>
+            <td>67 of 98</td>
+            <td>228 of 338</td>
+            <td>
+              Led by <code>SyncBridge</code> (337),
+              <code>MainActivity</code> (158), <code>SyncEnvelope</code> (134)
+              and <code>SyncWorker</code>
+              (110). One test could not run outside CI: it reads a fixture that
+              CI builds with pykeepass.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The other two of the six branches are not here: tengok belongs to the
+        checks agent, and this page's own numbers stop at the five that were
+        handed over.
+      </p>
+      <h2 id="coverage-decisions">
+        Three decisions this leaves
+        <button
+          type="button"
+          class="permalink"
+          data-section="coverage-decisions"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Each of these changes what the gate can honestly say. They are written
+        so that picking one is enough.
+      </p>
+      <ol>
+        <li>
+          <strong>Two seams that do not exist yet.</strong> kemas's widget has
+          two catch branches that need a missing bundled asset or a decoder that
+          throws, and its camera screen has a permission-denied path that the
+          obvious test shape hangs. Both are boundaries where a fake is fair
+          rather than an exclusion. <em>Pick one:</em> build the seams (the
+          widget one is a loader and a decoder handed in, the camera one needs a
+          design that does not raise the system dialog); or leave those lines
+          uncovered and keep the gate red on them; or decide that a boundary
+          whose failure cannot be staged does not belong in the gate at all.
+        </li>
+        <li>
+          <strong>onda's transcription.</strong> 84% of that app's gap is
+          Whisper, and reaching it means a seam inside a 241-line class that
+          opens three ONNX sessions. <em>Pick one:</em> build the seam and write
+          the tests; or leave onda's gate off until someone does; or decide that
+          the on-device model path is covered on a device by the instrumented
+          tests and does not need a JVM gate.
+        </li>
+        <li>
+          <strong>saku's missing fixture.</strong> One test reads a KeePass file
+          that CI generates with pykeepass, so it fails anywhere that tool is
+          absent, and the number above was taken without it.
+          <em>Pick one:</em> install pykeepass wherever the gate runs so the
+          fixture always exists; or keep the number as it is and record that one
+          test cannot run outside CI; or leave saku unmeasured until the fixture
+          is generated in the repo instead of at test time.
+        </li>
+      </ol>
       <h2 id="limits">
         How this was checked, and its limits
         <button
