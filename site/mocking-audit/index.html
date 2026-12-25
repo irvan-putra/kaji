@@ -95,6 +95,260 @@
         </li>
       </ul>
 
+      <h2 id="shadows">
+        What the platform shadows, and what it does not
+        <button
+          type="button"
+          class="permalink"
+          data-section="shadows"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Across the 30 repos with Android code, the platform edges fall into two
+        sets, and only the small one needs a decision. Most of what the code
+        touches either has a shadow in the test framework or is a plain class a
+        test can use as it is. What cannot be shadowed repeats: widget surfaces,
+        media codecs, the camera, MIDI, PDF rendering, sensors and screen
+        capture. That set is one decision, not thirty.
+      </p>
+      <p>
+        <span class="mark">measured</span> Each repo's Kotlin and Java imports
+        were collected, reduced to distinct platform classes, and checked
+        against the shadow classes shipped in Robolectric 4.14.1. A class that
+        matches a shadow is counted shadowed; everything else is counted
+        unshadowed, which is not the same as undrivable, because a class with no
+        shadow can still be a plain object a test constructs.
+      </p>
+      <p>
+        <span class="mark">measured</span> The first pass over these repos had a
+        bug in exactly the place this page is about. It compared the third
+        segment of each import against the shadow list, which is the class name
+        only when the package is two segments deep: <code>JobScheduler</code> in
+        <code>android.app.job</code> was compared as <code>job</code>, and
+        <code>CameraDevice</code> in <code>android.hardware.camera2</code> as
+        <code>camera2</code>, so every deep import was counted unshadowed. The
+        corrected pass compares the last segment, and the counts rose wherever a
+        repo imports deep packages: bidik from 88 edges and 44 shadowed to 97
+        and 49, menit from 38 and 22 to 41 and 25, pangkas from 40 and 25 to 41
+        and 28. The instrument could not reach the case it was measuring, which
+        is the same failure as a test that cannot reach a line, and it was found
+        the same way: by looking at what the number was made of.
+      </p>
+      <p>
+        <span class="mark">measured</span> Two limits on the numbers. tampung,
+        menit, tangkai and tindak import with wildcards, which the collector
+        records as a package rather than a class, so their totals are floors
+        rather than counts. sapi has no Kotlin or Java source files at all, so
+        it is not an Android code repo and is not in the table.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Repo</th>
+              <th scope="col">Platform classes imported</th>
+              <th scope="col">Of those, shadowed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Repo">bidik</td>
+              <td data-label="Platform classes imported">97</td>
+              <td data-label="Of those, shadowed">49</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">cabang</td>
+              <td data-label="Platform classes imported">15</td>
+              <td data-label="Of those, shadowed">6</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">cetakan</td>
+              <td data-label="Platform classes imported">3</td>
+              <td data-label="Of those, shadowed">2</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">daya</td>
+              <td data-label="Platform classes imported">31</td>
+              <td data-label="Of those, shadowed">16</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">denyut</td>
+              <td data-label="Platform classes imported">31</td>
+              <td data-label="Of those, shadowed">18</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">jin</td>
+              <td data-label="Platform classes imported">45</td>
+              <td data-label="Of those, shadowed">30</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">jumpa</td>
+              <td data-label="Platform classes imported">24</td>
+              <td data-label="Of those, shadowed">13</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kapan</td>
+              <td data-label="Platform classes imported">35</td>
+              <td data-label="Of those, shadowed">23</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kemas</td>
+              <td data-label="Platform classes imported">24</td>
+              <td data-label="Of those, shadowed">13</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">kokok</td>
+              <td data-label="Platform classes imported">52</td>
+              <td data-label="Of those, shadowed">36</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">menit</td>
+              <td data-label="Platform classes imported">41</td>
+              <td data-label="Of those, shadowed">25</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">munyuk</td>
+              <td data-label="Platform classes imported">37</td>
+              <td data-label="Of those, shadowed">24</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">nada</td>
+              <td data-label="Platform classes imported">17</td>
+              <td data-label="Of those, shadowed">7</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">onda</td>
+              <td data-label="Platform classes imported">41</td>
+              <td data-label="Of those, shadowed">26</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">pangkas</td>
+              <td data-label="Platform classes imported">41</td>
+              <td data-label="Of those, shadowed">28</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">pantau</td>
+              <td data-label="Platform classes imported">93</td>
+              <td data-label="Of those, shadowed">43</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">saku</td>
+              <td data-label="Platform classes imported">26</td>
+              <td data-label="Of those, shadowed">18</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">sambung</td>
+              <td data-label="Platform classes imported">14</td>
+              <td data-label="Of those, shadowed">6</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">sanggup</td>
+              <td data-label="Platform classes imported">30</td>
+              <td data-label="Of those, shadowed">14</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">sapa</td>
+              <td data-label="Platform classes imported">21</td>
+              <td data-label="Of those, shadowed">10</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">semestanya</td>
+              <td data-label="Platform classes imported">9</td>
+              <td data-label="Of those, shadowed">5</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">simak</td>
+              <td data-label="Platform classes imported">29</td>
+              <td data-label="Of those, shadowed">19</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">tagih</td>
+              <td data-label="Platform classes imported">18</td>
+              <td data-label="Of those, shadowed">8</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">tampung</td>
+              <td data-label="Platform classes imported">20</td>
+              <td data-label="Of those, shadowed">10</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">tangkai</td>
+              <td data-label="Platform classes imported">30</td>
+              <td data-label="Of those, shadowed">20</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">tengok</td>
+              <td data-label="Platform classes imported">64</td>
+              <td data-label="Of those, shadowed">37</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">tindak</td>
+              <td data-label="Platform classes imported">50</td>
+              <td data-label="Of those, shadowed">24</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">tuju</td>
+              <td data-label="Platform classes imported">14</td>
+              <td data-label="Of those, shadowed">10</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">tumbuh</td>
+              <td data-label="Platform classes imported">32</td>
+              <td data-label="Of those, shadowed">18</td>
+            </tr>
+            <tr>
+              <td data-label="Repo">unggah</td>
+              <td data-label="Platform classes imported">15</td>
+              <td data-label="Of those, shadowed">7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <span class="mark">measured</span> The finding that changes work:
+        <code>RemoteViews</code> and <code>AppWidgetProvider</code> have no
+        shadow, and they appear in ten repos - kemas, sanggup, munyuk, tindak,
+        saku, denyut, kapan, menit, tumbuh and pantau. Every widget arm in this
+        portfolio is the same arm, so it is one decision taken once rather than
+        ten decisions taken separately.
+      </p>
+      <p>
+        <span class="mark">measured</span> bidik's
+        <code>tools/device-only.txt</code> holds up under the same pass. Its
+        unshadowed set is the file's list: <code>CameraDevice</code>,
+        <code>CameraCaptureSession</code> and <code>CaptureRequest</code>,
+        <code>MediaCodecInfo</code>, <code>MediaFormat</code> and
+        <code>media.Image</code>, <code>MediaProjection</code>,
+        <code>MediaProjectionManager</code> and <code>VirtualDisplay</code>,
+        <code>AudioPlaybackCaptureConfiguration</code> and
+        <code>AudioDeviceInfo</code>, the <code>opengl</code> set,
+        <code>SensorEvent</code> and <code>SensorEventListener</code>,
+        <code>SurfaceHolder</code> and <code>TextureView</code>. The file's
+        scope is right even where one of its lines was too broad.
+      </p>
+      <p>
+        <span class="mark">measured</span> Three sets that look blocked are not.
+        <code>WebView</code> is shadowed, so the webview arms in daya, tagih,
+        semestanya, sambung, nada, cabang, tuju and sanggup are coverable; the
+        unshadowed names there are callback classes, which are plain Java.
+        <code>UsageStatsManager</code> and <code>JobScheduler</code> are
+        shadowed, so pangkas, menit and kokok are test gaps rather than platform
+        limits. Sensors are the mixed case: <code>SensorManager</code> is
+        shadowed, <code>SensorEvent</code> and <code>SensorEventListener</code>
+        are not, so a sensor arm needs a listener the test writes, not a shadow.
+      </p>
+      <p>
+        <span class="mark">measured</span> What is genuinely unshadowed and
+        rare: MIDI in pantau and tengok (<code>MidiManager</code>,
+        <code>MidiDevice</code>, <code>MidiOutputPort</code>,
+        <code>MidiReceiver</code>) and PDF rendering in tengok
+        (<code>PdfRenderer</code>). Those are the two places where the platform
+        offers nothing and a seam is the only route.
+      </p>
+
       <h2 id="tengok">
         tengok: why the close arm is not mocking
         <button

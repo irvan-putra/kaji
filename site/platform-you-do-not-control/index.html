@@ -282,6 +282,28 @@
         the boundary between your code and theirs is where the testing gets
         hard, and it is also where the design has the most leverage.
       </p>
+      <p>
+        <span class="mark">measured</span> The framework's own fakes are not the
+        whole answer either. CameraX ships <code>camera-testing</code>, which
+        carries a fake camera, and it does work: a config built from
+        <code>FakeAppConfig.create()</code> and passed to
+        <code>ProcessCameraProvider.configureInstance</code> binds a preview and
+        an analysis use case to the fake, and the screen's own camera setup then
+        runs to the end, with the binding line moving from never executed to
+        executed. It delivers no frames, though, so the analyzer behind it is
+        never called, and that half stays unreachable however the fake is
+        obtained.
+      </p>
+      <p>
+        <span class="mark">measured</span> It is also unusable in this project
+        for a reason that has nothing to do with the idea. The fakes exist only
+        in an alpha, and that alpha cannot be shipped without moving the app to
+        a newer compile SDK and a newer build plugin; as a test-only dependency
+        it still pulls the app's own camera libraries up to the alpha on the
+        test classpath, so the tests would prove a version the app does not
+        ship. A fake that works and a fake you can adopt are two different
+        questions, and only the first one has a clean answer.
+      </p>
 
       <h2 id="the-design-answer">
         The design answer
