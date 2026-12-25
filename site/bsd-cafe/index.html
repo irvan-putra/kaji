@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BSD Cafe: one person running a suite of small services</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      .finding {
+        margin: 18px 0;
+        padding: 14px 18px;
+        background: #eef2ec;
+        border-left: 4px solid #176b60;
+      }
+      .note {
+        background: #fffdf8;
+        border-left: 4px solid #9a541a;
+        padding: 12px 16px;
+        margin: 18px 0;
+      }
+      .note p {
+        margin: 0.3em 0;
+      }
+      .mark {
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #176b60;
+        font-weight: 600;
+      }
+      .tag {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        color: #605f58;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.94rem;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 7px 10px;
+        border-bottom: 1px solid #dcdad0;
+      }
+      th {
+        background: #eceade;
+      }
+      .table-scroll {
+        overflow-x: auto;
+        margin: 14px 0;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      ul li,
+      ol li {
+        margin: 6px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Reference · 26 Dec 2026</nav>
+      <p class="tag">REFERENCE</p>
+      <h1>BSD Cafe: one person running a suite of small services</h1>
+
+      <p class="finding">
+        <strong>The finding.</strong> About fifteen small services, a Mastodon
+        instance with 908 accounts and a forum with 116 topics, all run by one
+        person on FreeBSD jails and funded by coffee money. The money is the
+        easy part: the two rented machines cost €4.29 a month between them. What
+        does not scale is the person, and the two places the Cafe has visibly
+        given way are both about that limit rather than about cost.
+      </p>
+
+      <p>
+        <strong>BSD Cafe</strong> at <a href="https://bsd.cafe/">bsd.cafe</a> is
+        a set of services for people who use the BSDs: a Fediverse instance, a
+        forum, a Matrix server, a wiki, a journal, RSS readers, a bookmark
+        server, a git server and a few utilities. They share a domain, a machine
+        room made of jails, and one administrator.
+      </p>
+      <p>
+        This note is about the operating model rather than the service list,
+        because the list changes and the model is the part worth understanding.
+        <span class="mark">measured</span> Each address below was fetched
+        directly on 26 December 2026, together with the Mastodon instance's API,
+        the forum's API, the status page's API, the journal's post index and the
+        wiki's technical page. No account was created and nothing was signed up
+        for, so anything behind a login is reported as a login page and nothing
+        more. Sources are listed at the end.
+      </p>
+
+      <h2 id="what-is-running">
+        What is actually running
+        <button
+          class="permalink"
+          type="button"
+          data-section="what-is-running"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Seventeen addresses answered
+        something, one did not answer at all. Software names come from the
+        wiki's technical page unless the site itself said otherwise.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Address</th>
+              <th scope="col">What it is</th>
+              <th scope="col">Software</th>
+              <th scope="col">State, 26 Dec 2026</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Address">mastodon.bsd.cafe</td>
+              <td data-label="What it is">
+                The Fediverse instance, the centre of the place
+              </td>
+              <td data-label="Software">Mastodon 4.7.10</td>
+              <td data-label="State">
+                200. 908 accounts, 112,334 posts, 285 active in the last month.
+                Sign-ups are closed.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Address">snac.bsd.cafe</td>
+              <td data-label="What it is">
+                A second, lightweight Fediverse door
+              </td>
+              <td data-label="Software">Snac2</td>
+              <td data-label="State">200</td>
+            </tr>
+            <tr>
+              <td data-label="Address">billboard.bsd.cafe</td>
+              <td data-label="What it is">
+                Forum, and its own ActivityPub door
+              </td>
+              <td data-label="Software">NodeBB</td>
+              <td data-label="State">
+                200. 10 categories, 116 topics, 468 posts.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Address">matrix.bsd.cafe</td>
+              <td data-label="What it is">
+                Matrix homeserver, with a WhatsApp bridge
+              </td>
+              <td data-label="Software">Synapse</td>
+              <td data-label="State">
+                302 to the Matrix static page; element.bsd.cafe serves the web
+                client, 200
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Address">chatmail.bsd.cafe</td>
+              <td data-label="What it is">A Delta Chat relay</td>
+              <td data-label="Software">chatmail</td>
+              <td data-label="State">200</td>
+            </tr>
+            <tr>
+              <td data-label="Address">journal.bsd.cafe</td>
+              <td data-label="What it is">Multi-author blog about the BSDs</td>
+              <td data-label="Software">WordPress, federated</td>
+              <td data-label="State">
+                200. 19 posts since July 2025, four authors, newest 9 Dec 2026
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Address">wiki.bsd.cafe</td>
+              <td data-label="What it is">
+                Project front page, docs, reviews, tutorials and user pages
+              </td>
+              <td data-label="Software">DokuWiki</td>
+              <td data-label="State">200. bsd.cafe redirects here</td>
+            </tr>
+            <tr>
+              <td data-label="Address">miniflux.bsd.cafe, freshrss.bsd.cafe</td>
+              <td data-label="What it is">Two RSS readers</td>
+              <td data-label="Software">Miniflux, FreshRSS</td>
+              <td data-label="State">200, 302 to login</td>
+            </tr>
+            <tr>
+              <td data-label="Address">press.bsd.cafe</td>
+              <td data-label="What it is">Read-later, for saving articles</td>
+              <td data-label="Software">Wallabag</td>
+              <td data-label="State">302 to login</td>
+            </tr>
+            <tr>
+              <td data-label="Address">brew.bsd.cafe</td>
+              <td data-label="What it is">Git hosting for members' projects</td>
+              <td data-label="Software">Forgejo</td>
+              <td data-label="State">200. At least 50 public repositories</td>
+            </tr>
+            <tr>
+              <td data-label="Address">myip.bsd.cafe</td>
+              <td data-label="What it is">
+                Tells you your own address, over http, https, ssh or telnet
+              </td>
+              <td data-label="Software">checkmyip</td>
+              <td data-label="State">200</td>
+            </tr>
+            <tr>
+              <td data-label="Address">ntfy.bsd.cafe</td>
+              <td data-label="What it is">
+                Push notifications for self-hosted apps
+              </td>
+              <td data-label="Software">ntfy</td>
+              <td data-label="State">200</td>
+            </tr>
+            <tr>
+              <td data-label="Address">tube.bsd.cafe</td>
+              <td data-label="What it is">
+                Video, experimental, not open to the public
+              </td>
+              <td data-label="Software">PeerTube</td>
+              <td data-label="State">200</td>
+            </tr>
+            <tr>
+              <td data-label="Address">media.bsd.cafe</td>
+              <td data-label="What it is">
+                Media origin behind the instance's images
+              </td>
+              <td data-label="Software">SeaweedFS</td>
+              <td data-label="State">
+                403 on direct access, as an origin should
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Address">status.bsd.cafe</td>
+              <td data-label="What it is">Public uptime board</td>
+              <td data-label="Software">Uptime Kuma</td>
+              <td data-label="State">
+                200. 17 monitors, no open incident, every one up in the previous
+                24 hours
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <span class="mark">measured</span> One service is gone. The wiki still
+        carries the entry: <code>blendit.bsd.cafe</code>, a Lemmy instance, with
+        "the service has been terminated on 1st May 2026" underneath it, and the
+        host no longer answers at all. The forum, announced in April 2026, was
+        built for the kind of conversation a timeline loses: "a real forum, with
+        categories, threads, and actual conversations that don't disappear in a
+        timeline after six minutes".
+      </p>
+      <div class="note">
+        <p>
+          <strong>Read the status page, not the wiki, for state.</strong> The
+          wiki's list is the project's intention: most entries say "up &amp;
+          running" and one of them is a service that was retired eight months
+          ago. The status page is the live one, and it monitors three things
+          that front page does not mention (the Element client, the media
+          origin, and the experimental video server). Any list copied from that
+          page will be wrong in both directions.
+        </p>
+      </div>
+
+      <h2 id="who-runs-it">
+        Who runs it
+        <button
+          class="permalink"
+          type="button"
+          data-section="who-runs-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Stefano Marinelli, from Italy. The
+        wiki's "Meet the Barista" page gives the shape: born 1979, computer
+        science degree from Bologna in 2003, founded and ran a small IT company
+        doing server management and hosting, now chief executive of the group
+        that company became. He writes the IT Notes blog, runs FediMeteo, which
+        posts weather forecasts for many cities to the Fediverse, and is the
+        barista of a second, smaller place for illumos users at
+        <a href="https://illumos.cafe/">illumos.cafe</a>, which also answers
+        today.
+      </p>
+      <p>
+        <span class="mark">measured</span> The dates are in the record. He
+        registered the domain on 27 December 2022; the Mastodon account dates
+        from July 2023. The design of the place, in his own account, comes from
+        the Italian bar rather than the coffee shop: a counter you walk up to
+        without an appointment, where the person behind it is a fixed point, and
+        where you find the same faces because the theme of the bar is the thing
+        you already care about.
+      </p>
+
+      <h2 id="the-money">
+        The money
+        <button
+          class="permalink"
+          type="button"
+          data-section="the-money"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Donations, and nothing else. The wiki
+        names two: a Ko-fi page and a Liberapay page, both set up in March 2024
+        after users asked how to contribute. Liberapay shows eight patrons, two
+        of them public, and the account does not disclose how much it receives.
+        There is no advertising, no subscription tier, no sponsor slot and no
+        paid feature on any page read here. In December 2026, asked what he
+        wanted for his birthday, he asked people to give the coffee to the Cafe
+        instead, "probably while checking that the backups have finished".
+      </p>
+      <p>
+        <span class="mark">measured</span> What it costs is published in his
+        EuroBSDCon 2025 talk text: a FreeBSD virtual machine at Hetzner in
+        Finland for €3.29 a month, which is the front door and the router for
+        everything else; a second, one-euro-a-month machine that holds the
+        primary nameserver; a jail on a host he already owned at OVH in Poland
+        for the media; and a handful of machines he already runs, spread across
+        Europe and the United States, doing duty as cache nodes and monitoring.
+      </p>
+      <p>
+        <span class="mark">argued</span> So the cash cost of the whole thing is
+        about five euros a month plus storage and bandwidth he was already
+        paying for. That is the number that makes the model look easy, and it is
+        also the number that misleads: the bill that actually grows is the media
+        store, because a Mastodon instance downloads and re-encodes every image
+        it ever sees, and the other bill is his own evenings. Neither of those
+        appears in a hosting invoice.
+      </p>
+
+      <h2 id="what-it-runs-on">
+        What it runs on
+        <button
+          class="permalink"
+          type="button"
+          data-section="what-it-runs-on"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Everything is FreeBSD, and almost
+        everything is a jail. The wiki's technical page, last edited in June
+        2026, lays the machine out service by service: a proxy jail running
+        Nginx and holding the certificates, a jail for the mail relay, a jail
+        for each database, a jail for the media, one or two jails per
+        application. The instances talk to each other over WireGuard, and the
+        machine holding most of the services has no public address at all: it
+        reaches the internet through the proxy machine, which is what lets it be
+        moved without changing anything a user sees.
+      </p>
+      <p>
+        <span class="mark">measured</span> The two details that show this is
+        infrastructure rather than a hobby: backups are ZFS snapshots every five
+        minutes kept for two hours and hourly ones kept for a day, replicated to
+        two machines in data centres other than the production one, plus a copy
+        on a server at his home with encrypted disks. And the media problem was
+        solved by building a small content network: DNS hands out the address of
+        the nearest cache node using a PowerDNS script, and those nodes, running
+        FreeBSD, NetBSD and OpenBSD, fetch each image once and serve it to every
+        instance in their region.
+      </p>
+      <p>
+        <span class="mark">measured</span> He is explicit that this is a choice
+        rather than a necessity: the proxy machine, the services machine and the
+        media jail "could be condensed into a single system if desired", and
+        everything else exists because he had the hardware spare. The whole Cafe
+        has at times run on a mini PC on his desk.
+      </p>
+
+      <h2 id="why-it-is-hard-to-copy">
+        Why the model is hard to copy
+        <button
+          class="permalink"
+          type="button"
+          data-section="why-it-is-hard-to-copy"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> A platform grows by adding users and
+        turning the growth into money, and the shape of its software follows:
+        feeds, recommendations, ads. This is the opposite arrangement. The
+        services are small on purpose, they are chosen because they can run from
+        a garage, and the ones that cannot keep up are retired rather than
+        scaled. In his words, the rule is that every technology used must be
+        able to run "from my garage", with no proprietary service and no cloud
+        dependency in the path.
+      </p>
+      <p>
+        <span class="mark">argued</span> That produces an economics nobody
+        copies easily. The cost of adding a service is one person's evening; the
+        benefit is spread across a community that did not pay for it; there is
+        no advertising inventory to fund moderation, and no growth target that
+        would justify hiring. The reason it works at all is that a single person
+        holds the whole picture: which jail holds what, which certificate is
+        where, what broke last time. That is also exactly what makes it fragile,
+        which is the next section.
+      </p>
+      <p>
+        <span class="mark">measured</span> He does not treat the departure of
+        users as loss. Someone who leaves to run their own instance counts, in
+        the talk, as a success: "one less number in the statistics, but one more
+        success on a technical and ideological level". That is a coherent
+        position for a bar and an impossible one for a platform whose value is
+        the size of its network.
+      </p>
+
+      <h2 id="where-it-gives-way">
+        Where it gives way
+        <button
+          class="permalink"
+          type="button"
+          data-section="where-it-gives-way"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span>
+        <strong>Growth is capped by moderation, not by capacity.</strong> The
+        Mastodon instance has 908 accounts after three years and 285 people
+        active in the last month. Sign-ups are closed, and the reason is on the
+        sign-up page itself: a spam wave, with instructions to write to the
+        administrator for an account. The instance is not full. It is being
+        defended.
+      </p>
+      <p>
+        <span class="mark">measured</span>
+        <strong>There is one administrator and no named second.</strong> The
+        wiki documents the layout of every jail and the reasoning behind it, and
+        he says plainly that this is so members can judge the choices
+        themselves. Documentation is not succession, though. Nothing on the site
+        names a deputy, and the status board is described as living on a machine
+        he keeps for other purposes, watched by a separate monitoring system
+        that only he sees. The single point of failure is a person, and no
+        amount of goodwill fixes that.
+      </p>
+      <p>
+        <span class="mark">measured</span>
+        <strong>Services do get retired.</strong>
+        The Lemmy instance is the worked example: it accumulated every image it
+        saw and never deleted them, and it caused serious trouble on updates. It
+        was closed on 1 May 2026. The forum, announced a month earlier, is the
+        place built for conversations that need to last. A reader should assume
+        the same could happen to any service on the list, including one they
+        come to rely on.
+      </p>
+      <p>
+        <span class="mark">measured</span>
+        <strong>The hardest part is the people.</strong> He says so directly:
+        the most complex part of being the barista is not technical but human.
+        He also records the strongest criticism the place attracts, that a
+        determinedly friendly atmosphere can invalidate people who are having a
+        bad time, and his answer to it: the point is not to deny that suffering
+        exists, but to offer a place where someone is not defined by it for an
+        hour.
+      </p>
+      <p>
+        <span class="mark">argued</span> None of that is a failure of the model.
+        It is the price of the model, paid in a currency that never shows up in
+        a budget: attention, moderation, and the willingness of one person to
+        keep showing up.
+      </p>
+
+      <h2 id="what-to-take-from-it">
+        What to take from it
+        <button
+          class="permalink"
+          type="button"
+          data-section="what-to-take-from-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> If you want to run something like this,
+        the build sheet is public: the wiki's technical page gives the jail
+        layout service by service, and his blog has the two long pieces behind
+        it, one on moving the network from a bridge to WireGuard routing and one
+        on building the media cache network yourself. Nothing about the design
+        is secret, which is the point.
+      </p>
+      <p>
+        <span class="mark">argued</span> The numbers to plan with are small and
+        the ones to plan around are not. Two rented machines, about four euros a
+        month; jails rather than containers, because the operating system is the
+        thing he knows; a media store that grows without being asked; and a
+        person who answers when something breaks. If what you want is permanence
+        with a service-level promise, this is the wrong shape to copy. If what
+        you want is a place where a community actually sits, it is the shape
+        that works, and the reason it works is the part no budget line can buy.
+      </p>
+      <p>
+        Related notes here:
+        <a href="../lowendtalk-lowendbox/">the cheap VPS market</a> for what the
+        machines underneath cost and how that market fails, and
+        <a href="../backup-3-2-1/">the 3-2-1 backup rule</a> for the part of
+        this setup that is easiest to skip.
+      </p>
+
+      <h2 id="sources">
+        Sources read
+        <button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> All read on 26 December 2026. Each
+        service address in the table was fetched directly for its status; the
+        figures come from the sources below, not from memory.
+      </p>
+      <ul>
+        <li>
+          <a href="https://wiki.bsd.cafe/">The wiki's front page</a>: the
+          service list, the funding links, the bar metaphor, and the blendit
+          termination date.
+        </li>
+        <li>
+          <a href="https://wiki.bsd.cafe/bsdcafe-technical-details"
+            >The wiki's technical page</a
+          >: the jail layout, the network, the media store, the backups, the
+          status board.
+        </li>
+        <li>
+          <a href="https://wiki.bsd.cafe/user:stefano"
+            >The barista's wiki page</a
+          >: biography, the second Cafe, the projects.
+        </li>
+        <li>
+          <a href="https://mastodon.bsd.cafe/api/v2/instance"
+            >The Mastodon instance's API</a
+          >: version, account and post counts, monthly actives, and the sign-up
+          message that closes registrations.
+        </li>
+        <li>
+          <a href="https://billboard.bsd.cafe/api/categories"
+            >The forum's category API</a
+          >: category, topic and post counts.
+        </li>
+        <li>
+          <a href="https://status.bsd.cafe/api/status-page/bsdcafe"
+            >The status page's API</a
+          >: the 17 monitors and the absence of an open incident.
+        </li>
+        <li>
+          <a href="https://journal.bsd.cafe/wp-json/wp/v2/posts"
+            >The journal's post index</a
+          >: post count, authors, dates.
+        </li>
+        <li>
+          <a href="https://journal.bsd.cafe/2026/03/31/im-just-the-barista/"
+            >"I'm Just the Barista"</a
+          >: the EuroBSDCon 2025 talk text, with the costs, the infrastructure,
+          the philosophy, the Lemmy problems and the moderation argument.
+        </li>
+        <li>
+          <a
+            href="https://journal.bsd.cafe/2026/04/02/announcing-the-bsd-cafe-billboard/"
+            >The Billboard announcement</a
+          >: what the forum is for, and the reply naming NodeBB.
+        </li>
+        <li>
+          <a href="https://it-notes.dragas.net/about-me/">IT Notes, about</a>:
+          his own account of the work, the second Cafe and the talks.
+        </li>
+        <li>
+          <a
+            href="https://it-notes.dragas.net/2024/08/26/building-a-self-hosted-cdn-for-bsd-cafe-media/"
+            >Building a self-hosted CDN for BSD Cafe media</a
+          >, and
+          <a
+            href="https://it-notes.dragas.net/2024/08/01/evolving-bsd-cafe-from-bridging-to-routing/"
+            >Evolving BSD Cafe from bridging to routing</a
+          >: the two design pieces he points at from the wiki.
+        </li>
+        <li>
+          <a href="https://liberapay.com/bsdcafe">The Liberapay page</a>: eight
+          patrons, two public, amount not disclosed. The Ko-fi page could not be
+          read without JavaScript and cookies, so nothing is claimed from it
+          beyond its existence.
+        </li>
+        <li>
+          <a
+            href="https://www.freebsd.org/status/report-2023-07-2023-09/bsd-cafe/"
+            >The FreeBSD quarterly status report for 2023Q3</a
+          >: the project's own introduction, when it was new.
+        </li>
+      </ul>
+      <p>
+        Not checked: anything behind a login (the RSS readers, the bookmark
+        server, the Matrix rooms), the forum's threads and the instance's actual
+        conversations, and whether the donation income covers the running costs.
+        The Liberapay page does not say, and no other source states it.
+      </p>
+      <footer>
+        <p class="tag">
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
