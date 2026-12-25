@@ -428,6 +428,26 @@
         deploy already use the same headless Chrome.
       </p>
 
+      <p>
+        The limit is wider than accessibility, and it is worth stating on its
+        own because it comes up whenever someone asks why a browser is in the
+        loop at all. jsdom has no layout engine. It builds the document, runs
+        scripts and fires events, and it resolves no CSS and measures nothing,
+        so
+        <code>getBoundingClientRect</code> returns zeros and
+        <code>ResizeObserver</code> never fires. React Testing Library runs on
+        jsdom and does not compute those numbers either; it hands the component
+        whatever the test says the measurement is. That is fine for structure
+        and useless for anything that depends on where a thing landed.
+      </p>
+      <p>
+        Measured on 26 December 2026 in bendang: <code>tools/check.sh</code> is
+        47 steps, and exactly two of them launch Chrome, the accessibility check
+        and the visual check. The other 45 are node and python tooling. So the
+        browser is not the default here and never was; it is the two steps that
+        cannot be answered without a renderer.
+      </p>
+
       <h3 id="axe-adds">
         What it adds to a run<button
           class="permalink"
