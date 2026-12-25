@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>One hook in one place, and CI you can run</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 25 Dec 2026</nav>
+      <h1>
+        One hook in one place, and CI you can run: the tools that exist, and
+        what is worth adopting
+      </h1>
+      <p>
+        Two problems came up on 25 December 2026 while fixing commit identities
+        across 85 public repositories: how to keep one git hook in one place and
+        stop copies drifting, and how to run the same checks locally that CI
+        runs. This note sets out what was built by hand, what mature tools do
+        the same job, and what I would do next, with the cost in repos and work.
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Two of the tools were installed in a throwaway
+        directory and their failure modes observed: pre-commit 4.6.2 and
+        lefthook 2.3.3. Our own installer was run in fresh clones of kembang.
+        The four CI runners were <i>not</i> run at all, because this machine has
+        no Docker and no Podman (<code>docker --version</code> and
+        <code>podman --version</code> both report the command is not found), so
+        everything said about act, wrkflw, local CI and rehearse comes from
+        their own README and documentation. Star counts, creation dates and the
+        repo counts below come from the GitHub API on 25 December 2026. Nothing
+        was installed into any of the 85 repos.
+      </div>
+
+      <h2 id="constraints">
+        The constraints this has to fit<button
+          class="permalink"
+          type="button"
+          data-section="constraints"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>85 public repositories, 6 of them forks.</b> By GitHub's primary
+          language: 32 Python, 16 HTML, 13 JavaScript, 11 Java, 7 Kotlin, 3
+          TypeScript, 2 Go, 1 Rust. There is no single language to pick a
+          toolchain for.
+        </li>
+        <li>
+          <b>All public, so CI minutes are free.</b> GitHub does not bill
+          standard runners for public repositories, so a tool that promises to
+          save CI minutes saves money here only if it saves nothing.
+        </li>
+        <li>
+          <b>Agents do most of the pushing.</b> Whatever guards a push has to
+          work when the pusher is an agent with no human watching the terminal.
+        </li>
+        <li>
+          <b>The hard fact from today: hooks do not fire for agents.</b> The
+          environment agents run commands in sets
+          <code>core.hooksPath=/dev/null</code> on the command line, which beats
+          whatever a clone configures.
+          <code>git config --list --show-origin</code> lists it as
+          <code>command line: core.hookspath=/dev/null</code>. So a hook
+          installed in a clone never runs there, and only the CI check catches
+          an agent's mistake. This is why the identity guard was built to run in
+          CI as well as in a hook.
+        </li>
+        <li>
+          <b>There are already two pin-and-drift patterns in use.</b> The hook
+          pin line (part 1), and reusable workflows pinned by commit sha (part
+          2): 36 of the 85 repos call
+          <code
+            >irvan-putra/patuh/.github/workflows/release-gate.yml@&lt;sha&gt;</code
+          >
+          today.
+        </li>
+      </ul>
+
+      <h2 id="hook-what-we-built">
+        Part 1. What was built by hand<button
+          class="permalink"
+          type="button"
+          data-section="hook-what-we-built"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The hook body lives only in cetakan, as
+        <code>ci/hooks/pre-commit</code> and <code>ci/hooks/pre-push</code>.
+        Each repository carries <code>ci/install-hooks.sh</code> (3,368 bytes of
+        POSIX shell) and a one-line <code>ci/hooks.pin</code>:
+      </p>
+      <pre
+        tabindex="0"
+      ><code>REF=3c4ea725ebc96e3043f377973ec4c48448e1d861 PRE_COMMIT=09a7519a...44caa3 PRE_PUSH=aa5748d7...c1e40</code></pre>
+      <p>
+        The installer fetches both files at that full sha from
+        raw.githubusercontent, checks each sha256 against the line, installs
+        them into <code>.git/cetakan-hooks</code>, and points
+        <code>core.hooksPath</code> there. It needs <code>sh</code>, and either
+        <code>curl</code> or <code>wget</code>, and either
+        <code>sha256sum</code> or <code>shasum</code>. Nothing else.
+      </p>
+      <p><b>Measured today, in fresh clones of kembang:</b></p>
+      <ul>
+        <li>
+          A correct pin installs two hooks and prints that git resolves
+          <code>core.hooksPath</code> to <code>/dev/null</code> in an agent
+          environment, so they will not run there. It says so rather than
+          pretending.
+        </li>
+        <li>
+          One digest changed: exit 1, nothing written, and the message
+          <code>THIS CLONE HAS NO HOOK.</code> in capitals.
+        </li>
+        <li>
+          A ref that does not exist: the fetch 404s, exit 1, and the message
+          says the pin needs moving if cetakan was rewritten.
+        </li>
+      </ul>
+      <p>
+        <b>Where the rollout stands</b> (GitHub contents API, 11:10 WIB on 25
+        Dec 2026, and still moving: it was 38 of 85 twenty minutes earlier): 79
+        of 85 repos carry the pinned installer, 1 still carries only a copied
+        hook body, the older in-tree kind, and 5 have neither. All 6 left are
+        forks, which is where upstream's own commits carry other people's
+        addresses. patuh does not check the pins yet: there is no
+        <code>hooks.pin</code>
+        reference in patuh's code on main, so a pin that falls behind cetakan
+        shows up only when someone looks.
+      </p>
+
+      <h2 id="hook-compare">
+        Part 1. What the tools do<button
+          class="permalink"
+          type="button"
+          data-section="hook-compare"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Two mature tools solve the same problem. pre-commit is the one asked
+        about, and lefthook is the one worth knowing about for repositories like
+        these, because it is a single Go binary and its <code>remotes</code>
+        feature is, in shape, exactly what was hand-built.
+      </p>
+      <table>
+        <caption>
+          The hand-built installer, pre-commit and lefthook, on the questions
+          that decided it
+        </caption>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Our installer</th>
+            <th>pre-commit</th>
+            <th>lefthook remotes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>What a pin is</td>
+            <td data-label="Our installer">
+              A full 40-hex commit sha plus a sha256 for each hook file
+            </td>
+            <td data-label="pre-commit">
+              <code>rev</code>: a tag or a commit sha, cloned with git. It warns
+              that a tag is a mutable reference and says mutable references are
+              never updated after first install
+            </td>
+            <td data-label="lefthook remotes">
+              <code>ref</code>: a branch or tag name, per its docs. A full sha
+              did not sync in our test
+            </td>
+          </tr>
+          <tr>
+            <td>Are the bytes checked</td>
+            <td data-label="Our installer">Yes. A mismatch installs nothing</td>
+            <td data-label="pre-commit">
+              No, it trusts git to check out the rev
+            </td>
+            <td data-label="lefthook remotes">No</td>
+          </tr>
+          <tr>
+            <td>What it needs on every clone</td>
+            <td data-label="Our installer">
+              <code>sh</code>, curl or wget, sha256sum or shasum
+            </td>
+            <td data-label="pre-commit">
+              Python 3 on the machine. Installing it here pulled 8 packages
+            </td>
+            <td data-label="lefthook remotes">
+              The lefthook binary: npm, brew, apt, pipx or a Go install
+            </td>
+          </tr>
+          <tr>
+            <td>When the source repo is rewritten</td>
+            <td data-label="Our installer">
+              Fetch 404s, exit 1, and the message says the pin needs moving
+              (measured)
+            </td>
+            <td data-label="pre-commit">
+              <code>CalledProcessError</code> from <code>git checkout</code>,
+              <code>fatal: reference is not a tree</code>, exit non-zero, a log
+              path and no explanation of the fix (measured)
+            </td>
+            <td data-label="lefthook remotes">
+              Sync fails, the install exits 0, and the next commit runs the last
+              copy it had, or no hook at all, depending on what is cached
+              (measured)
+            </td>
+          </tr>
+          <tr>
+            <td>Where hooks cannot be installed</td>
+            <td data-label="Our installer">
+              Installs anyway and prints that the hooks will not run (measured)
+            </td>
+            <td data-label="pre-commit">
+              Refuses:
+              <code
+                >Cowardly refusing to install hooks with core.hooksPath
+                set</code
+              >
+              (measured)
+            </td>
+            <td data-label="lefthook remotes">
+              Fails with <code>stat /dev/null/pre-commit: not a directory</code>
+              (measured)
+            </td>
+          </tr>
+          <tr>
+            <td>Updating</td>
+            <td data-label="Our installer">
+              Move the pin line, one commit per repo
+            </td>
+            <td data-label="pre-commit">
+              <code>pre-commit autoupdate</code>, or <code>--freeze</code> to
+              write shas; pre-commit.ci can open the pull request
+            </td>
+            <td data-label="lefthook remotes">
+              Edit the ref, or let it refetch on a schedule
+            </td>
+          </tr>
+          <tr>
+            <td>Many hooks, many languages</td>
+            <td data-label="Our installer">
+              No. It installs exactly the two hooks we wrote
+            </td>
+            <td data-label="pre-commit">
+              Yes. Around 20 languages, a separate environment per hook,
+              parallel runs, and meta hooks that check the config itself
+            </td>
+            <td data-label="lefthook remotes">
+              Yes. Jobs, parallel runs, glob and regex filters, and any command
+              you can name
+            </td>
+          </tr>
+          <tr>
+            <td>Offline after setup</td>
+            <td data-label="Our installer">Yes, the hooks are local files</td>
+            <td data-label="pre-commit">
+              Yes, environments are cached in <code>~/.cache/pre-commit</code>
+            </td>
+            <td data-label="lefthook remotes">
+              Yes, with a fallback to the last synced copy, which is also how it
+              hides a broken pin
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="hook-judgement">
+        Part 1. What I would do<button
+          class="permalink"
+          type="button"
+          data-section="hook-judgement"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Keep the installer.</b> The deciding points are the ones measured
+        above. It verifies the bytes rather than a name, it fails with a
+        sentence that says what to do, and it needs nothing on a clone that a
+        POSIX shell does not already have. For one hook across 85 repos of four
+        different languages, a Python dependency on every clone, or a second
+        binary to keep current, buys management of hooks we do not have.
+      </p>
+      <p>
+        <b>pre-commit is the right tool for the next problem, not this one.</b>
+        If the repos ever get a shared set of linters (ESLint, ruff, ktlint,
+        markdownlint) pinned in one place and updated in one command, pre-commit
+        is the mature answer and its multi-language environments are the reason.
+        Two things to remember from today if that happens: it will not install
+        itself where <code>core.hooksPath</code> is set, so the useful form in
+        CI is <code>pre-commit run --all-files</code> with no install step; and
+        its revs should be frozen to shas, because a tag is a moving name and it
+        says so itself.
+      </p>
+      <p>
+        <b
+          >lefthook is the better fit of the two for these repos, and still not
+          worth switching for one hook.</b
+        >
+        A single binary, npm-installable in the Node repos, parallel jobs, and a
+        remote config that is the same idea as ours. But its pin is a ref name,
+        a sha did not work in our test, and when the ref cannot be synced it
+        exits 0 and keeps using the last copy. That last behaviour is precisely
+        the silent-no-hook case the digest check exists to prevent.
+      </p>
+
+      <h2 id="ci-two-problems">
+        Part 2. Two different problems<button
+          class="permalink"
+          type="button"
+          data-section="ci-two-problems"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        "Run the same checks locally that CI runs" is two problems wearing one
+        sentence, and only one of them needs a new tool.
+      </p>
+      <ul>
+        <li>
+          <b>Reusing one workflow across repos.</b> Already solved by GitHub
+          itself: a workflow with <code>on: workflow_call</code> is called from
+          another repo as
+          <code>uses: owner/repo/.github/workflows/file.yml@ref</code>. This is
+          in use here: 36 of 85 repos call patuh's <code>release-gate.yml</code>
+          at a pinned commit sha. The only open question is the same one as the
+          hook pin, that a sha has to be moved by hand when the shared workflow
+          changes.
+        </li>
+        <li>
+          <b>Running a workflow on this machine.</b> That is what act, wrkflw,
+          local CI and rehearse do. It matters when you are editing the workflow
+          file itself, because there is no other way to try a change without
+          pushing it.
+        </li>
+      </ul>
+      <p>
+        For the checks themselves, the repos already have a local command that
+        runs them: <code>npm run check</code> in kaji and cetakan runs the whole
+        group (lint, format, HTML, CSS, markdown, YAML, links, Python, types,
+        tests with a coverage gate). A local runner would re-run that inside a
+        simulated GitHub job, which is slower and no more true.
+      </p>
+
+      <h2 id="ci-tools">
+        Part 2. The runners<button
+          class="permalink"
+          type="button"
+          data-section="ci-tools"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <caption>
+          What each runner does, from its own documentation. None was run here.
+        </caption>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>How it runs a workflow</th>
+            <th>What you need</th>
+            <th>Maturity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://github.com/nektos/act">act</a></td>
+            <td data-label="How it runs a workflow">
+              Reads <code>.github/workflows</code>, builds or pulls a container
+              per job and runs the steps in it. Event payloads have to be
+              supplied for some events. The artifact server is not started
+              unless you pass <code>--artifact-server-path</code>, and artifacts
+              cannot be fetched from another run.
+            </td>
+            <td data-label="What you need">
+              Docker (or a Docker-compatible engine)
+            </td>
+            <td data-label="Maturity">
+              72,885 stars, MIT, created 2019. The default choice, and the one
+              every other tool compares itself to
+            </td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/bahdotsh/wrkflw">wrkflw</a></td>
+            <td data-label="How it runs a workflow">
+              Rust runner with a <code>gate</code> command meant for a pre-push
+              hook. Every run ends with a verdict: <code>verified</code>,
+              <code>partial</code> with what was not checked, or
+              <code>nothing_checked</code>. <code>compare &lt;run URL&gt;</code>
+              checks the tool itself against a finished GitHub run, job by job,
+              and the README publishes the disagreements.
+            </td>
+            <td data-label="What you need">
+              Docker or Podman; Kubernetes and a no-container mode also
+            </td>
+            <td data-label="Maturity">
+              3,369 stars, MIT, created March 2025. Honest conformance tables,
+              including 53 differing jobs out of 115 on repos it had not seen
+              before it was fixed against them
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="https://github.com/redwoodjs/local-ci">local CI</a>
+            </td>
+            <td data-label="How it runs a workflow">
+              Replaces the GitHub API that the official runner talks to, so the
+              same runner binary executes the job locally. Pauses on failure
+              with the container alive so a failed step can be retried, and runs
+              against the working tree rather than a commit.
+            </td>
+            <td data-label="What you need">
+              Docker (OrbStack or Docker Desktop on macOS)
+            </td>
+            <td data-label="Maturity">
+              818 stars, created February 2026. Aimed at AI agents as much as at
+              people
+            </td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/plsft/rehearse">rehearse</a></td>
+            <td data-label="How it runs a workflow">
+              <code>rh run</code> executes the workflow as host subprocesses or
+              in a container, with 18 built-in action shims, and can also
+              offload to a paid VM. Its README lists remote reusable workflows,
+              OIDC and concurrency cancellation as gaps.
+            </td>
+            <td data-label="What you need">
+              Node, and optionally a container backend. Host mode needs no
+              Docker
+            </td>
+            <td data-label="Maturity">
+              3 stars, created May 2026. Its speed claims are its own benchmark
+              against act
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="ci-judgement">
+        Part 2. What I would do<button
+          class="permalink"
+          type="button"
+          data-section="ci-judgement"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Do not add a local runner to the 85 repos.</b> Three reasons, in
+        order of weight:
+      </p>
+      <ol>
+        <li>
+          <b>The thing it would catch is already caught, or cannot be.</b> The
+          failures that cost time this month were wrong commit identities and
+          stale pins, and those are checked in CI on every push. A runner on the
+          agent's machine would not help, because the agent machine has no
+          container runtime: <code>docker</code> and <code>podman</code> are
+          both absent here, checked today.
+        </li>
+        <li>
+          <b>The checks already run locally without a runner.</b>
+          <code>npm run check</code> is the same set CI runs. Adding a runner
+          adds a second way to run them, not the first.
+        </li>
+        <li>
+          <b>The minutes are free.</b> The usual argument for running CI locally
+          is cost, and for public repos there is none.
+        </li>
+      </ol>
+      <p>
+        <b>Where a runner does pay: editing a workflow file.</b> That is the one
+        case with no local substitute. Install act on a machine that has Docker
+        and use it there, ad hoc, when a workflow changes. It needs no repo
+        changes and no pin to maintain.
+      </p>
+      <p>
+        <b>Watch wrkflw rather than adopt it.</b> It is the only one of the four
+        that treats an agent as the user: JSON output on every command, a
+        recorded run history, and an MCP server. Its verdict language is the
+        right shape for a pre-push gate. If agent machines ever get a container
+        runtime, it is the one to try first, with its own conformance data as
+        the reason to trust a <code>verified</code> and to distrust a
+        <code>partial</code>.
+      </p>
+
+      <h2 id="cost">
+        What the options cost<button
+          class="permalink"
+          type="button"
+          data-section="cost"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <caption>
+          Repos touched and work, for each option, counted on 25 December 2026
+        </caption>
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Repos touched</th>
+            <th>Work</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Keep the installer, finish the rollout</td>
+            <td data-label="Repos touched">
+              6 (1 carrying a copied hook, 5 with none; all 6 are forks and may
+              be left alone)
+            </td>
+            <td data-label="Work">
+              One commit each: add the installer and the pin line, delete the
+              copied hook body. Then one check in patuh that each pin matches
+              cetakan's current one, which makes a missed update visible instead
+              of silent.
+            </td>
+          </tr>
+          <tr>
+            <td>Switch to pre-commit</td>
+            <td data-label="Repos touched">85 plus cetakan</td>
+            <td data-label="Work">
+              A <code>.pre-commit-config.yaml</code> per repo, a hook manifest
+              in cetakan, the identity hook rewritten to pre-commit's interface,
+              Python on every machine that commits, patuh's drift check turned
+              into a rev comparison, and a CI step that runs
+              <code>pre-commit run --all-files</code>. It also will not install
+              in the agent environment.
+            </td>
+          </tr>
+          <tr>
+            <td>Switch to lefthook</td>
+            <td data-label="Repos touched">85 plus cetakan</td>
+            <td data-label="Work">
+              A <code>lefthook.yml</code> per repo pointing at one remote
+              config, a binary on every machine, and a rule that the ref it
+              names never moves. The identity check becomes a job in the shared
+              config.
+            </td>
+          </tr>
+          <tr>
+            <td>Add a local runner</td>
+            <td data-label="Repos touched">0 to 85</td>
+            <td data-label="Work">
+              act for workflow edits: one install, no repo changes. A runner
+              wired into every repo as a pre-push gate: 85 repos plus a
+              container runtime on each machine that pushes, which the agent
+              machines do not have.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="unverified">
+        Unverified, and what would settle it<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>The four runners were not run.</b> Everything about act, wrkflw,
+          local CI and rehearse is from their README and docs. Their speed
+          numbers are their own benchmarks. Settling it means running one
+          workflow from a real repo through each on a machine with Docker, and
+          comparing the verdict with the GitHub run.
+        </li>
+        <li>
+          <b>Whether lefthook can pin a commit sha.</b> Its docs say a branch or
+          tag name, and a full sha failed to sync in our test with
+          <code>exit status 128</code>. That may be a limitation or our usage;
+          its issue tracker would settle it.
+        </li>
+        <li>
+          <b>pre-commit against a moved tag on a remote repo.</b> It warns that
+          a mutable ref is never updated after first install, which is the right
+          behaviour. We tested the warning on a local path clone only.
+        </li>
+        <li>
+          <b>Windows.</b> The installer is POSIX shell. None of the 85 repos is
+          developed on Windows, and it has not been tried there.
+        </li>
+        <li>
+          <b>The patuh pin check does not exist yet.</b> Until it does, a pin
+          that falls behind cetakan is found by reading, not by CI.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul class="sources">
+        <li>
+          <a href="https://pre-commit.com/">pre-commit documentation</a>: read,
+          and pre-commit 4.6.2 installed and run in a throwaway repo.
+        </li>
+        <li>
+          <a href="https://lefthook.dev/configuration/remotes/"
+            >lefthook remotes</a
+          >
+          and <a href="https://lefthook.dev/configuration/ref/">ref</a>: read,
+          and lefthook 2.3.3 installed and run in a throwaway repo.
+        </li>
+        <li>
+          <a href="https://github.com/nektos/act">nektos/act</a> and the
+          <a href="https://nektosact.com/usage/index.html">act usage guide</a>:
+          read only.
+        </li>
+        <li>
+          <a href="https://github.com/bahdotsh/wrkflw">bahdotsh/wrkflw</a>: read
+          only, including its conformance tables and its list of what is not yet
+          supported.
+        </li>
+        <li>
+          <a href="https://github.com/redwoodjs/local-ci">redwoodjs/local-ci</a
+          >: read only.
+        </li>
+        <li>
+          <a href="https://github.com/plsft/rehearse">plsft/rehearse</a>: read
+          only, including its own list of gaps.
+        </li>
+        <li>
+          <a
+            href="https://docs.github.com/en/actions/sharing-automations/reusing-workflows"
+            >GitHub: reuse workflows</a
+          >: read, for the <code>workflow_call</code> form and how a caller pins
+          a ref.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/cetakan/tree/main/ci"
+            >cetakan's ci directory</a
+          >, including <code>install-hooks.sh</code> and <code>hooks.pin</code>:
+          read, and the installer run in fresh clones of kembang.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
