@@ -1726,11 +1726,12 @@
         <strong>The one arm left that is ours.</strong> <code>App.kt</code> 409
         is <code>if (current.completedAt != null || working) return</code>: the
         second operand is the screen refusing a second comparison while the
-        first is running. A test can only take it by changing the after-photo
-        input mid-comparison, and the comparison finishes on a background thread
-        before a paused clock can change anything, so the race cannot be driven
-        from a test. It is a real state and it stays: not covered, not excused,
-        and named here rather than written into the code as a limit.
+        first is running. Two tests were written to drive it, both by changing
+        the after-photo input while a comparison was in flight, and neither
+        moved the line: with a paused clock the change lands either before the
+        comparison starts or after it has finished, never inside it. It is a
+        real state and it stays: not covered, not excused, and named here rather
+        than written into the code as a limit.
       </p>
       <h2 id="ask">
         What happens now, and what each device arm needs
