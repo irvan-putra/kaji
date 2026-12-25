@@ -1303,6 +1303,39 @@
         coverage rather than reading it.
       </p>
 
+      <h3>
+        Three defects no test could reach, and all three were shipping
+      </h3>
+      <p>
+        This is the argument for the whole audit in one line: each of these was
+        found by making code reachable, not by reading it, and none of them was
+        reachable by any test that existed.
+      </p>
+      <p>
+        <strong>onda, the download's size-mismatch message.</strong> It was built
+        after the partial file was deleted, so <code>tmp.length()</code> was
+        always 0: every short download reported <code>got 0, expected N</code>
+        whatever it had actually got. A message that names the symptom and lies
+        about the detail is the same defect as a red that says where but not
+        what. The length is read before the delete now, and the test proves a
+        4-of-10 body reports <code>got 4</code> (<code>1717703</code>).
+      </p>
+      <p>
+        <strong>kemas, the widget's guard.</strong> <code>if (bestArea == null ||
+        bestSession == null)</code> had an arm nothing could take, because a
+        check is what chooses its area: the two were assigned together and never
+        apart. The pair is one value now and the dead arm is gone rather than
+        left for a counter to find (<code>0e315b3</code>).
+      </p>
+      <p>
+        <strong>kemas, the capture screen's missing check.</strong> The branch
+        that handled a check that is no longer there could not be entered: the
+        app pops out of that screen before it deletes, so the check is always
+        present when the screen renders. Removed, with the history left to keep
+        it (<code>41bd8f9</code>). The verdict screen keeps its own guard,
+        because there a test can ask for a check that is not there.
+      </p>
+
       <h2 id="reds">
         Three reds that named where but not what
         <button
