@@ -1,43 +1,50 @@
-# Playbooks: 26 board games that print as books
+# Playbooks: converting a game into a book you can play from
 
-Source: ForgeCore, "You can 3D Print all my books!" (YouTube Short, 0:32, 10 December 2026), <https://youtube.com/shorts/q90qhwG5KKk>. Transcript read on 25 December 2026. Shared by Irvan.
+Source: ForgeCore, "You can 3D Print all my books!" (YouTube Short, 0:32, 10 December 2026), <https://youtube.com/shorts/q90qhwG5KKk>. Transcript read on 25 December 2026. Shared by Irvan, who read the teaching as the conversion itself.
 
 Page: <https://vanipy.com/kaji/playbooks/>
 
 ## Short version
 
-Playbooks is a crowdfunded collection of 26 board games, each printed as a book-shaped box so the games sit on a shelf like books and open into a playable board. The clip is a pitch, not a build: it names the collection, a customiser that lets a backer change the cover designs, and a redesigned mini version for the Bambu Lab A1 Mini, so a small printer is not left out. It gives no price, no campaign platform, no delivery date, no licence for printing to sell, and no design detail at all.
+Playbooks is a collection of 26 board games, each repackaged as a book: the game stores inside a book-shaped box, sits on a shelf as a book, and opens into something you can play from. The technique is the conversion, not the printing. A game you can already play is turned into a compact, self-contained object with a spine, a cover and a lid, holding its own components, ready to play without unpacking a separate box. The clip shows the result and the customiser and the mini version; it does not show how the conversion is solved, which is the part a learner has to work out.
 
 ## What the short shows
 
-- The collection is 26 board games that "transform into books", and the shelf is the pitch: the games look like a row of books.
-- Some of the games exist nowhere else, with Playbook Hangman named as the example.
-- A customiser is new for this campaign: backers can change the cover designs so a set matches their own shelf.
-- Every book was redesigned in a mini version for the Bambu Lab A1 Mini, named as the printer that would otherwise be left out.
+- 26 board games that "transform into books", presented as a shelf: the games look like a row of books.
+- Games that exist nowhere else, with Playbook Hangman named as the example, so the format is also a way to publish a game that has no box of its own.
+- A customiser, new for this campaign, so a backer can change the cover designs and make the set match their own shelf.
+- A mini version of every book, redesigned for the Bambu Lab A1 Mini, named as the printer that would otherwise be left out.
 - The close is the ask: back the project.
 
-## What is actually being taught, and what is not
+The finished conversions are published, and that is what makes the exercise checkable: a learner can hold their own book beside a real one instead of judging their work by eye.
 
-Nothing in the clip is instructional. There is no picture of a hinge, a clearance, a print orientation or a failed part, and no claim about how the book opens, how the game stores inside it, or what holds it shut. The one design fact in it is the mini version, which implies the collection was resized to a smaller build volume rather than reprinted at one size.
+## What the conversion asks you to solve
 
-The transferable idea is the shape of the product: a game that lives in a book-shaped box on a shelf, printed rather than bought. That is a modelling exercise about a hinged enclosure that prints as one piece and fits a build plate, and it can be practised without backing anything.
+Irvan's reading, and the clip supports it: the thing being taught is the repackaging. Read that way, the format poses a set of design problems, none of which the clip answers:
 
-## What none of it settles
+- Everything the game needs has to live inside the book: components, dice or cards, and whatever serves as the board.
+- The book has to open into a playable surface, so the lid and the body do more than contain, they arrange.
+- It has to close and stay closed on a shelf, which means a catch, a magnet or a friction fit rather than a box lid.
+- It has to read as a book from outside: a spine with a title, a cover, a consistent height with its neighbours.
+- It has to fit a build plate. The mini version exists because the full-size book does not fit a small printer, so size is part of the design, not an afterthought.
+- A hinge, if there is one, has to be printed in place or assembled, and the clearance that lets it move is the one number that decides whether it works.
 
-- Price, campaign platform, delivery dates and whether the files are included at all. None is named in the clip.
-- The licence. Whether a backer may print these to sell, or only for themselves, is exactly the question a crowdfunding page answers and a 32-second clip does not.
-- Whether the customiser is free, web-based or part of the campaign.
-- How the books open and close, and whether the hinge is printed in place, assembled, or a separate part.
-- How a mini version for one printer's build volume compares in part count with the full-size one.
+## What it leaves you to work out
+
+- How the book opens and closes, and whether the hinge is printed in place, assembled, or a separate part.
+- How the components are laid out so the lid still shuts, and what holds cards or counters in place when the book is carried.
+- How a mini version for one printer's build volume differs in part count from the full-size one.
+- Price, campaign platform, delivery dates and whether the files are included at all: none is named in the clip.
+- The licence. Whether a backer may print these to sell, or only for themselves, is what a crowdfunding page answers and a 32-second clip does not.
 
 ## What to try
 
-Design a hinged box that prints as one piece and holds something small, a deck of cards or a set of dice, sized to a build volume you can actually use, a printer you own, a makerspace, or a print service's stated limit. Print one clearance test first, a pair of test bars with 0.2, 0.3 and 0.4 mm gaps, and pick the gap that moves freely. Then print the box and open and close it twenty times. Done means the box closes on its own catch, the hinge has not seized, and you can say which clearance you used and why.
+Take a small game you already own, or one you can write in an afternoon, and repackage it into a book: a book-shaped box with a spine, holding every component inside, that opens into a surface you can play from and closes on its own catch. Size it to a build volume you can actually use. Print a clearance test first, three pairs of bars at 0.2, 0.3 and 0.4 mm, and use the gap that moves freely for the hinge. Done means the components fit with the lid shut, the game can be played from the open book, the spine carries a title, and you can say which clearance you used and why. Then put it beside one of the published books: compare the fit of the components, how it reads on a shelf next to other books, and how the packing uses the space, and write down where yours differs and what you would change.
 
 ## Related
 
 - [Thermoforming a printed mesh](../thermoforming-printed-mesh/): another route to a shaped part, this one with heat rather than geometry.
-- [PVA: the support material that dissolves](../pva-soluble-supports/): what to do when the inside of a box cannot be reached to clean up.
+- [PVA: the support material that dissolves](../pva-soluble-supports/): what to do when the inside of a book-shaped box cannot be reached to clean up.
 - [Beam interlocking](../beam-interlocking/): the same question as a hinge, holding two printed parts together by shape.
 
 ## Sources
