@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Where the platform's documentation actually lives</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      .finding {
+        margin: 18px 0;
+        padding: 14px 18px;
+        background: #eef2ec;
+        border-left: 4px solid #176b60;
+      }
+      .mark {
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #176b60;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Reference &middot; 26 Dec 2026</nav>
+    <main>
+      <p class="tag">REFERENCE</p>
+      <h1>Where the platform's documentation actually lives</h1>
+
+      <p class="finding">
+        <strong>The finding.</strong> The night of 25 December 2026 did not fail
+        for lack of documentation. It failed on the corpus. The question was
+        whether an Android camera device can exist off a phone, the answer was
+        in the test framework's own jar, and the searching happened in the
+        platform's documentation, which does not cover the test framework at
+        all. Three corpora answer Android questions now, and they are not
+        interchangeable: Google's documentation, the test framework's own source
+        and javadoc, and the jar itself.
+      </p>
+
+      <p>
+        Since that night Google has made the first corpus machine-readable, and
+        Android publishes an agents page that says how it wants to be read. Both
+        are worth knowing about. Neither would have answered the camera
+        question, which is the point of putting them next to each other here.
+      </p>
+
+      <h2 id="docs-server">
+        The platform's docs, as a service
+        <button
+          type="button"
+          class="permalink"
+          data-section="docs-server"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Google runs the Developer Knowledge
+        MCP server. It gives a coding agent three tools over the official
+        documentation for Firebase, Google Cloud, Android, Google Maps Platform
+        and others: <code>search_documents</code> returns the most relevant
+        excerpts with their document names, <code>get_documents</code> returns a
+        whole page as Markdown from a name, and <code>answer_query</code> gives
+        a synthesised answer from the corpus.
+      </p>
+      <p>
+        <span class="mark">measured</span> It connects without credentials for a
+        trial, at lower shared rate limits and without
+        <code>answer_query</code>, or with an API key in an
+        <code>X-Goog-Api-Key</code> header for regular use. Google also
+        publishes the same corpus as a REST API, so an agent that cannot speak
+        MCP is not shut out.
+      </p>
+
+      <h2 id="android-agents">
+        What Android publishes for agents
+        <button
+          type="button"
+          class="permalink"
+          data-section="android-agents"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Android's own "Build Android apps
+        with AI agents" page describes the harness rather than the model:
+        instructions and memory, plus capabilities, which are tools and skills.
+        A tool can be an MCP server or a CLI, and the page names an Android CLI
+        that sets up the SDK, scaffolds projects, manages virtual devices,
+        installs APKs, inspects device screens, and carries a docs search over
+        the Android Knowledge Base.
+      </p>
+      <p>
+        <span class="mark">measured</span> The page also documents the cheapest
+        route of all, which is not an MCP server: append <code>.md</code> to a
+        <code>developer.android.com</code> page URL, or send
+        <code>Accept: text/markdown</code>, and the same page arrives as
+        Markdown instead of HTML. For an agent that just needs to read a page,
+        that is one request with no client library and no key.
+      </p>
+      <p>
+        <span class="mark">measured</span> Its warning about skills is the part
+        worth keeping: skills are static, so they go out of date unless somebody
+        maintains them, and they should hold procedures rather than facts. For
+        current facts the page points at retrieval, which is the docs search.
+      </p>
+
+      <h2 id="framework">
+        The test framework's corpus
+        <button
+          type="button"
+          class="permalink"
+          data-section="framework"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Robolectric's site explains the
+        concept and the mechanism well, and its javadoc is a package index: the
+        packages, then the classes inside them. What it does not publish is the
+        page the night needed, a list, per version, of which framework classes
+        are shadowed and whether each shadow sits on a public API or on a hidden
+        class.
+      </p>
+      <p>
+        <span class="mark">measured</span> That answer was in the artifact
+        itself. Opening <code>shadows-framework-4.14.1.jar</code> and reading
+        the <code>@Implements</code> annotations with <code>javap</code> gives
+        the shadow, the class it implements, and the annotation's
+        <code>isInAndroidSdk</code> flag, which is the public-or-hidden
+        distinction. No documentation required, and no chance of a stale page.
+      </p>
+
+      <h2 id="three-corpora">
+        Three corpora, and how to tell which one you need
+        <button
+          type="button"
+          class="permalink"
+          data-section="three-corpora"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> The platform's documentation answers
+        what the platform does and how it wants to be used. The test framework's
+        source and javadoc answer what the framework does. The jar answers what
+        is actually in the version you are running. A question about whether a
+        test can reach a line is a question about the third corpus, and no
+        amount of searching the first will produce it.
+      </p>
+      <p>
+        <span class="mark">argued</span> The practical rule is to name the
+        corpus before searching, and to prefer the artifact over any page about
+        the artifact when the question is version-specific. A docs server makes
+        the first corpus cheap and current, which is worth having; it does not
+        make the other two unnecessary, and treating it as the whole answer is
+        how an hour goes into a question the jar could have settled.
+      </p>
+      <p>
+        <span class="mark">argued</span> The other half of the rule is about
+        absence. When a fact is not in the documentation, that is not evidence
+        that the capability does not exist. It is evidence that you are reading
+        a corpus that does not cover it, and the next move is to find the corpus
+        that does.
+      </p>
+
+      <h2 id="sources">
+        Sources read<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://developers.google.com/knowledge/mcp"
+            >Google, "Connect to the Developer Knowledge MCP server"</a
+          >, read 26 Dec 2026: the three tools, the products covered, and the
+          authentication options.
+        </li>
+        <li>
+          <a href="https://developers.google.com/knowledge/reference/mcp"
+            >Google, "MCP Reference: developerknowledge.googleapis.com"</a
+          >, read 26 Dec 2026: the tool names and what each returns.
+        </li>
+        <li>
+          <a href="https://developer.android.com/tools/agents"
+            >Android Developers, "Build Android apps with AI agents"</a
+          >, read 26 Dec 2026: the harness, the Android CLI and MCP servers, the
+          <code>.md</code> and <code>Accept: text/markdown</code> route, and the
+          warning that skills go stale.
+        </li>
+        <li>
+          <a href="https://robolectric.org/">Robolectric</a> and its
+          <a href="https://robolectric.org/javadoc/latest/">javadoc index</a>,
+          read 26 Dec 2026: what the project documents, and that the javadoc is
+          a package index.
+        </li>
+        <li>
+          <code>shadows-framework-4.14.1.jar</code> from Maven Central, read
+          with <code>javap</code> on 25 Dec 2026: the
+          <code>@Implements</code> annotation and its
+          <code>isInAndroidSdk</code> flag. The measurements are on
+          <a href="../platform-you-do-not-control/"
+            >The platform you do not control</a
+          >.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
