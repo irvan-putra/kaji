@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A patuh binary for local checks: what it costs</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 25 Dec 2026</nav>
+      <h1>
+        A patuh binary an agent can run locally: what it would give, and what it
+        would cost
+      </h1>
+      <p>
+        The question came out of the note on hooks and CI: if an agent's
+        environment disables git hooks and only CI catches its mistakes, should
+        patuh ship a binary that an agent or a person can run locally and get
+        the same verdict CI gives? This note checks patuh's actual checks
+        against the three groups that decide the answer, costs two ways to build
+        it, and says which part of what he wants is not a binary question at
+        all.
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Everything about patuh here is read from its code
+        on main today: <code>patuh.py</code> (2,346 lines), its tests (2,314
+        lines), <code>conventions.json</code>, <code>projects.json</code> (87
+        projects) and its release-gate workflow. I ran
+        <code>python3 patuh.py --help</code> and read the offline branch of
+        <code>main()</code> line by line; I did not run a full audit, and I
+        built no binary. The sizes and effort below are estimates, marked where
+        they are.
+      </div>
+
+      <h2 id="groups">
+        What patuh checks, and what each check needs<button
+          class="permalink"
+          type="button"
+          data-section="groups"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The three groups are the right frame, and one of them is empty. The
+        boundary in the code is not "what a check does" but where it reads from:
+        patuh audits <i>other</i> repositories, so it reads them through the
+        GitHub API unless it is given a clone.
+      </p>
+      <table>
+        <caption>
+          Where patuh's checks land, read from the offline branch of its main
+          loop
+        </caption>
+        <thead>
+          <tr>
+            <th>Group</th>
+            <th>Checks in it</th>
+            <th>What it needs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Group">Local, file reads only</td>
+            <td data-label="Checks in it">
+              The source-tree pass over one app: repository hygiene (README,
+              licence, AI declaration and the other disclosure files), naming,
+              module and package names, test paths, and the icon family
+            </td>
+            <td data-label="What it needs">
+              A clone of the app, and Pillow, but only for the icon checks and
+              only at exactly 12.3.0: <code>pil()</code> returns "missing" or
+              "bad-version" rather than crashing, so the rest runs without it.
+              The release gate adds the candidate's commit identity and push
+              guard, read from the checkout it already has
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Group">Needs Node</td>
+            <td data-label="Checks in it">
+              <b>None.</b> patuh does not run prettier, markdownlint,
+              html-validate or axe
+            </td>
+            <td data-label="What it needs">
+              Those live in each repo's own <code>npm run check</code>, which is
+              the cetakan setup, not patuh. So this group is not a patuh
+              question, and a patuh binary would not carry it
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Group">Network and a token</td>
+            <td data-label="Checks in it">
+              Registry coverage, default branch, fork names, the AI declaration
+              read through the API, idle workflows, commit identity across
+              repositories, push-guard copies, hook pins, branch drift, the
+              daily commit-day check, release assets and the gallery cards
+            </td>
+            <td data-label="What it needs">
+              The GitHub API and a token for anything private or rate-limited;
+              some of it also clones, so it needs git. This is the larger half
+              of the rule list
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        That split is why the answer does not turn on the interpreter. A local
+        run can only ever cover the first group, and it covers it today:
+        <code>--offline</code> is defined as "skip GitHub API/release/gallery
+        checks; source checks only".
+      </p>
+
+      <h2 id="gap">
+        The gap is a coverage line, not a runtime<button
+          class="permalink"
+          type="button"
+          data-section="gap"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        He wants three things from the command: the same verdict as CI on the
+        local group, one command, and an explicit statement that the rest was
+        not checked. The first two hold today. The third is the part that does
+        not.
+      </p>
+      <ul>
+        <li>
+          <b>What an offline run reports.</b> One skip line is written on
+          purpose,
+          <code
+            >registry-coverage: offline: current owner repositories not
+            verified</code
+          >. The family checks that only run online, commit identity, push
+          guard, hook pins, branch drift, releases and the gallery, write
+          nothing at all in an offline run, so their absence reads the same as a
+          pass.
+        </li>
+        <li>
+          <b>What would fix it.</b> A skip row for each family check the run did
+          not perform, in the same shape as the one above, and a last line that
+          counts them. The report already ends with a sentence for the other
+          direction,
+          <code>skips/reviews above mean parts were not verified</code>, so the
+          vocabulary is there. That is a few lines in <code>main()</code> and a
+          test, not a port.
+        </li>
+        <li>
+          <b>What one command costs.</b>
+          <code>python3 patuh.py --only app --offline --workdir clones</code>
+          needs the clone to exist first. A four-line shell wrapper that clones
+          the one repo and then runs that is the whole of it, and it is what an
+          agent would call.
+        </li>
+      </ul>
+      <p>
+        On the machines in question, the interpreter is not the obstacle either.
+        The agent sandbox here has Python 3.10.12 and no Pillow; CI installs
+        Python 3.12 and <code>pillow==12.3.0</code> per job. A human's laptop is
+        the only place where "install Python" is a real step.
+      </p>
+
+      <h2 id="route-1">
+        Route 1: one file carrying its own interpreter<button
+          class="permalink"
+          type="button"
+          data-section="route-1"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>What it weighs.</b> The CPython runtime plus Pillow plus patuh,
+          compressed into one file: roughly 25 to 35 MB, estimated, since
+          nothing was built. It is one file per platform, not one file.
+        </li>
+        <li>
+          <b>What breaks, by platform.</b> It has to be built on each target: a
+          Linux build will not run on macOS or Windows, and a Linux build made
+          on a new distribution refuses to start on an older one because of
+          glibc. macOS blocks an unsigned, un-notarized binary downloaded from
+          the internet until the quarantine attribute is removed, so a human
+          would meet Gatekeeper on first run. Windows is the one platform where
+          the gain is largest, because it is the one with no Python by default,
+          and it is also the one patuh has never been run on.
+        </li>
+        <li>
+          <b>The version pin is a build constraint.</b> <code>pil()</code>
+          refuses any Pillow but 12.3.0, so the bundled wheel is fixed to that
+          release on every platform, and a bump means rebuilding and
+          re-releasing all of them.
+        </li>
+        <li>
+          <b>What it cannot do.</b> Any online check, which is the larger half,
+          and it does not widen the offline group by a single rule.
+        </li>
+      </ul>
+
+      <h2 id="route-2">
+        Route 2: a rewrite in Go or Rust<button
+          class="permalink"
+          type="button"
+          data-section="route-2"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>What survives.</b> The data: <code>conventions.json</code>,
+          <code>projects.json</code> with its 87 projects, the rule ids and the
+          messages. And the specification: 2,314 lines of tests that say what
+          each rule means, which is the most valuable thing to port and the
+          reason a rewrite is thinkable at all.
+        </li>
+        <li>
+          <b>What does not port mechanically.</b> The icon pipeline. The family
+          badge is rendered through Pillow with a pinned font and compared by
+          pixel distance, so a different rasterizer gives different pixels and
+          every icon check changes verdict. That one check is where a rewrite
+          would spend its risk, not its lines.
+        </li>
+        <li>
+          <b>How much work.</b> 2,346 lines of implementation and 20 check
+          functions across 87 projects, plus a GitHub client, git plumbing and
+          the report format. Weeks rather than days, and the icon pipeline is
+          the part that cannot be estimated from line counts.
+        </li>
+        <li>
+          <b>Maintenance per check added later.</b> If the binary replaces
+          <code>patuh.py</code> and CI runs the binary, one implementation and
+          the same cost as today. If both stay, every new check is written
+          twice, and that is the expensive option nobody names.
+        </li>
+      </ul>
+
+      <h2 id="recommendation">
+        What I would do<button
+          class="permalink"
+          type="button"
+          data-section="recommendation"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b
+          >Neither route yet. The thing he actually wants is smaller than
+          either.</b
+        >
+        An agent that runs one command, gets CI's verdict on the local group and
+        is told what was skipped is: the offline run, a skip row for each family
+        check it did not perform, and a wrapper that clones the one repo first.
+        Hours of work, no new artefact, and it makes the local verdict honest,
+        which is the part that matters. A binary on top of a run that still says
+        nothing about what it skipped would be a faster way to get a misleading
+        pass.
+      </p>
+      <p>
+        <b>If one artefact is still wanted, take route 1 first.</b> A zipapp or
+        a frozen build keeps one implementation, so CI and the laptop cannot
+        disagree, and it removes the Python step on Windows, where that step is
+        real. Its price is 25 to 35 MB per platform, a build and a signature per
+        platform, and a rebuild whenever Pillow moves. Route 2 is the one to
+        take only if the goal is to stop shipping Python at all, and then it
+        should replace <code>patuh.py</code> outright rather than sit beside it.
+      </p>
+      <p>
+        <b>What neither route changes.</b> The identity check that catches an
+        agent's mistake already runs in two places without any of this: the
+        repo's own <code>ci/push.sh</code> before a push, and the patuh gate in
+        CI on every push. A local patuh binary adds the audit of the family, not
+        the guard on the commit.
+      </p>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>No binary was built.</b> The sizes are arithmetic on a CPython
+          runtime and Pillow, not measurements, and PyInstaller and the zipapp
+          route were not tried.
+        </li>
+        <li>
+          <b>No full offline audit was run.</b> The boundary above is read from
+          <code>main()</code>; running one app offline would confirm which rows
+          appear and which stay silent.
+        </li>
+        <li>
+          <b>patuh has never been run on Windows.</b> Whether it works there at
+          all is a separate question from how it would be packaged.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul class="sources">
+        <li>
+          <a href="https://github.com/irvan-putra/patuh/blob/main/patuh.py"
+            >patuh.py</a
+          >
+          on main, read in full for the offline branch, the check list and
+          <code>pil()</code>; <code>python3 patuh.py --help</code> run.
+        </li>
+        <li>
+          <a
+            href="https://github.com/irvan-putra/patuh/blob/main/.github/workflows/release-gate.yml"
+            >patuh's release-gate workflow</a
+          >: read, for Python 3.12 and <code>pillow==12.3.0</code>.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/patuh/tree/main/tests"
+            >patuh's tests</a
+          >
+          and
+          <a href="https://github.com/irvan-putra/patuh/blob/main/projects.json"
+            >projects.json</a
+          >: read, for the 2,314 lines and the 87 projects.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
