@@ -1392,6 +1392,55 @@
         The CI run that had reproduced the failure twice passed on the fix.
       </p>
 
+      <h2 id="unmoving">
+        The gate that would not move, and what it was really saying
+        <button
+          type="button"
+          class="permalink"
+          data-section="unmoving"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <strong>The wrong reading.</strong> kemas' gate sat at 102 missed
+        instructions whatever tests were added. Four tests for named arms
+        landed, the suite went green, and the number did not move by one. The
+        conclusion drawn from that, on the record and to Irvan, was that the
+        gate was not reading the run at all - that the measurement had stopped
+        working and every number reported from it was suspect. That was wrong,
+        and it is worth writing down because it is the reading most people
+        would reach.
+      </p>
+      <p>
+        <strong>What a before-and-after on one line showed.</strong> One class,
+        run alone, with the report generated from that run. At the old head,
+        <code>KemasWidgetProvider.kt</code> line 58 was <em>already</em> fully
+        covered and line 59 had one branch missed. Two tests were then added
+        that take arms rather than the happy path - a missing asset, and an
+        asset that opens but is not a picture - and line 59 went from one branch
+        missed to none, immediately, with nothing else changed. The report had
+        been moving the whole time. The tests were duplicates: they walked paths
+        an existing test already walked, so they were invisible in the total and
+        only the line could show it.
+      </p>
+      <p>
+        The rule: <strong>when a coverage total will not move, read the line,
+        not the total.</strong> A duplicate test is invisible in the total and
+        obvious in the line. And the same mistake had already been made once in
+        this audit, in a different disguise: six tests were written and then
+        dropped because every path they took was already taken. Reading the
+        number instead of the line is what produces both.
+      </p>
+      <p>
+        One honest edge, left standing rather than covered over: after those two
+        tests, line 57 of the same file is still only partially covered, and it
+        is the <code>use</code> block's own close path. That is a thing to
+        understand before another test is written for it, not a thing to write a
+        test around.
+      </p>
+
       <h2 id="seam-defaults">
         The rule that outranks the three reds: a seam hides its own default
         <button
