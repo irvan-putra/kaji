@@ -67,10 +67,10 @@
         <strong>The finding.</strong> Platform code was restructured twice
         before anyone read the test framework's own support for it. The
         framework does ship shadows for both edges, the camera manager and the
-        microphone. The rule that follows is to check the shadow before
-        restructuring: the question is not whether a platform object can be
-        constructed, it is who constructs it in the app and whether a shadow
-        sits at that level.
+        microphone, and both are proven here by driving the real code. The rule
+        that follows is to check the shadow before restructuring: the question
+        is not whether a platform object can be constructed, it is who
+        constructs it in the app and whether a shadow sits at that level.
       </p>
 
       <p>
@@ -227,10 +227,29 @@
         a device and the callbacks that come with it.
       </p>
       <p>
-        <span class="mark">argued</span> That route is expected to work. It has
-        not been driven through an activity yet, so it is not proven, and the
-        design section below is written as a provisional answer rather than a
-        settled one.
+        <span class="mark">measured</span> That route works. With a camera
+        registered through <code>ShadowCameraManager.addCamera</code>,
+        <code>openCamera</code> posts <code>onOpened</code> with a real
+        <code>CameraDeviceImpl</code> without touching the camera service, and
+        <code>ShadowCameraDeviceImpl</code> answers
+        <code>createCaptureSession</code> the same way. The probe's own output:
+        <code>opened latch=true device=CameraDeviceImpl</code>,
+        <code>createCaptureRequest ok</code>, <code>surface valid=true</code>,
+        <code>onConfigured CameraCaptureSessionImpl</code>,
+        <code>session latch=true</code>. Then the screen's own private
+        <code>openCamera</code>, invoked under the test with a camera registered
+        and the permission granted, ran to the end of the method: the camera
+        field was set, the size choice came out as 720 by 1280, and the status
+        line read "ready". No seam anywhere in that path.
+      </p>
+      <p>
+        <span class="mark">measured</span> Where it stops is one line, and it is
+        not the device:
+        <code>val surface = previewView.holder.surface ?: return</code>. A
+        <code>SurfaceView</code> has no surface under the test framework, so the
+        preview session and the recording session behind it are never reached.
+        That is a question about the holder, not about the camera, and it is
+        open. The page does not claim the whole screen.
       </p>
       <p>
         The mistake is worth naming plainly because it is the shape of this
@@ -283,18 +302,26 @@
         enough to read, and is measured on a device rather than pretended at.
       </p>
       <p>
-        <span class="mark">measured</span> The microphone is the precedent that
-        proves the point by being corrected. <code>AudioRecordMic</code> was
-        split out of the recorder behind an interface so the recording logic
-        could be tested without a microphone. Then the platform's shadow turned
-        out to cover the same code: a test that keeps the screen's real capture
-        method and supplies the samples through
-        <code>ShadowAudioRecord.setSource</code>
-        runs the buffer size, the record, the start, the read loop, the stop and
-        the release. On onda that took the screen's uncovered instructions from
-        60 to 17 and the app's gate from 6843 to 6886 of 7030 instructions, with
-        no seam in the way. The seam was not wrong. It was unnecessary for that
-        loop.
+        <span class="mark">measured</span> The microphone is two arms, not one,
+        and the read loop was always coverable. A test that keeps the screen's
+        real capture method and supplies the samples through
+        <code>ShadowAudioRecord.setSource</code> runs the buffer size, the
+        record, the start, the read loop, the stop and the release. On onda that
+        took the screen's uncovered instructions from 60 to 17 and the app's
+        gate from 6843 to 6886 of 7030, with no seam in the way. The seam carved
+        around that loop was unnecessary for it.
+      </p>
+      <p>
+        <span class="mark">measured</span> The other arm is the one that needs a
+        phone, and bidik's <code>tools/device-only.txt</code> entry names it in
+        those terms rather than making a blanket claim about the file.
+        <code>AudioRecordMic.start()</code> calls
+        <code>capture.open()</code> first, and <code>open()</code> builds a
+        fresh <code>AudioRecord</code>
+        before any state is checked, while the shadow's start reports success
+        unconditionally. A record that initializes and then refuses to start
+        cannot be produced off a phone, which is exactly the arm the entry names
+        and the emulator test covers. The listing is accurate for that arm.
       </p>
       <p>
         <span class="mark">argued</span> That is the second time in one evening
@@ -306,22 +333,14 @@
         first, and for treating a seam as the fallback rather than the instinct.
       </p>
       <p>
-        <span class="mark">argued</span> The camera remains the provisional one.
-        The screen's camera lifecycle would move behind a small
-        <code>CameraSession</code> interface with one real implementation
-        wrapping the manager, the device and the capture session, and that split
-        is worth doing for readability whether or not a test needs it.
-      </p>
-      <p>
-        <span class="mark">argued</span> The camera split is the provisional
-        one. It was designed when the four direct routes were the whole picture.
-        With the manager route on the table it may turn out to be a preference
-        rather than a necessity, and the honest position until an activity is
-        driven through <code>ShadowCameraManager</code> is that the split is
-        worth doing for readability and not proven to be required. The interface
-        is shaped by what the screen needs, not by what the framework offers; a
-        method that exists only because the framework has it does not belong on
-        it.
+        <span class="mark">measured</span> The camera split is unnecessary for
+        testability, and that is now shown rather than expected. The manager
+        route drives the choice, the characteristics read, the size choice and
+        the open with no seam at all. What is left is the surface behind the
+        preview holder, which a seam would not fix either. The adapter stays for
+        its other reason, which is deduplication: one place that wraps the
+        manager, the device and the capture session, shaped by what the screen
+        needs rather than by what the framework offers.
       </p>
 
       <h2 id="what-it-costs">
