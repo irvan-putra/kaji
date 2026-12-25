@@ -1621,8 +1621,8 @@
       </h2>
       <p>
         kemas' numbers here are the gate's own, from the CI run on commit
-        <code>402aff6</code> (run 51768410363): 9760 of 9789 instructions and
-        342 of 356 branches, so 29 instructions and 14 branches are uncovered.
+        <code>126e706</code> (run 51772533991): 9924 of 9953 instructions and
+        349 of 362 branches, so 29 instructions and 13 branches are uncovered.
         The baseline this work started from, <code>1ae9911</code>, read 48 and
         20. The gate leaves <code>ModelRunner.kt</code> out by name - it needs
         the phone's model runtime - and leaves four files of inlined library
@@ -1640,15 +1640,6 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td data-label="Kind">Ours, and no test can take it</td>
-            <td data-label="Instructions">0</td>
-            <td data-label="Branches">1</td>
-            <td data-label="Where">
-              kemas: <code>App.kt</code> 409, the second launch of the
-              comparison
-            </td>
-          </tr>
           <tr>
             <td data-label="Kind">The compiler's, not ours</td>
             <td data-label="Instructions">21</td>
@@ -1723,15 +1714,18 @@
         line is what makes that checkable rather than a judgement.
       </p>
       <p>
-        <strong>The one arm left that is ours.</strong> <code>App.kt</code> 409
-        is <code>if (current.completedAt != null || working) return</code>: the
-        second operand is the screen refusing a second comparison while the
-        first is running. Two tests were written to drive it, both by changing
-        the after-photo input while a comparison was in flight, and neither
-        moved the line: with a paused clock the change lands either before the
-        comparison starts or after it has finished, never inside it. It is a
-        real state and it stays: not covered, not excused, and named here rather
-        than written into the code as a limit.
+        <strong>The last arm of ours, and how it closed.</strong>
+        <code>App.kt</code> 409 was
+        <code>if (current.completedAt != null || working) return</code>, where
+        the second operand is the screen refusing a second comparison while one
+        is running. Two tests that changed the after-photo input mid-comparison
+        could not take it: with a paused clock the change lands either before
+        the comparison starts or after it finishes, never inside it. The
+        comparison was inline in the screen, so the state could only be raced.
+        It is a function field now, the same shape as the counter and the
+        shutter already in the file, and the test that holds it open and changes
+        the photo while it runs takes the branch. That is the mock rung doing
+        the work a note would have papered over.
       </p>
       <h2 id="ask">
         What happens now, and what each device arm needs
