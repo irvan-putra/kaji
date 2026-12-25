@@ -1608,6 +1608,258 @@
         </pre>
       </details>
 
+      <h2 id="left">
+        What is left, in three kinds
+        <button
+          type="button"
+          class="permalink"
+          data-section="left"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        kemas' numbers here come from the CI run that measured the baseline
+        commit <code>1ae9911</code> (run 51755487138): 9851 of 9927 instructions
+        and 342 of 362 branches, so 76 instructions and 20 branches are
+        uncovered. onda's come from a full local test run on 25&nbsp;Dec,
+        because onda's own gate still does not run in CI (its open item).
+      </p>
+      <p>
+        Read as arms rather than counters, those 76 instructions and 20 branches
+        fall into three kinds. Only two of the three are a question for Irvan.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Kind</th>
+            <th scope="col">Instructions</th>
+            <th scope="col">Branches</th>
+            <th scope="col">Where</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Kind">Ours, and a test can take it</td>
+            <td data-label="Instructions">22</td>
+            <td data-label="Branches">9</td>
+            <td data-label="Where">kemas: <code>App.kt</code></td>
+          </tr>
+          <tr>
+            <td data-label="Kind">The compiler's, not ours</td>
+            <td data-label="Instructions">18</td>
+            <td data-label="Branches">9</td>
+            <td data-label="Where">
+              kemas: <code>App.kt</code>, <code>Camera.kt</code>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Kind">Ours, and no JVM can reach it</td>
+            <td data-label="Instructions">36</td>
+            <td data-label="Branches">2</td>
+            <td data-label="Where">
+              kemas: <code>ModelRunner.kt</code>, <code>Camera.kt</code>,
+              <code>KemasWidgetProvider.kt</code>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Kind">Ours, and a test can take it</td>
+            <td data-label="Instructions">137</td>
+            <td data-label="Branches">21</td>
+            <td data-label="Where">onda: nine files, listed below</td>
+          </tr>
+          <tr>
+            <td data-label="Kind">Ours, and no JVM can reach it</td>
+            <td data-label="Instructions">156</td>
+            <td data-label="Branches">12</td>
+            <td data-label="Where">
+              onda: <code>CameraModelActivity</code>,
+              <code>WhisperActivity</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Ours, and a test can take it.</strong> In kemas this is one
+        screen's worth of behaviour: the streak line in its three wordings (no
+        streak yet, one day, days); the delete confirmation's wording for an
+        area that has checks and one that has none; the sample-photo
+        confirmation dialog; the verdict screen when a check has no change
+        percentage, no verdict word, or no clutter summary; the verdict screen
+        for a check that is no longer there, which is the guard this audit kept
+        on purpose because there a test can ask for it; a finished or
+        still-working check skipping the capture step; the verdict screen being
+        the screen the app dispatches to; and the safe-area insets default,
+        which the app never uses because it always passes its own.
+      </p>
+      <p>
+        In onda it is everything that is not an activity bound to the camera or
+        the microphone: the model store's download, its size-mismatch message
+        and its missing-file handling; the mel spectrogram and its maximum; the
+        post-processing that drops overlapping boxes; the overlay's label
+        fallback; the tokenizer; the whisper engine's two remaining arms; the
+        classify screen's download callback, its top-three ranking and its label
+        fallback; and the sensors screen's description text and registration.
+        Two of those, the detect and pose screens opening their own session,
+        need the desktop runtime that the whisper work already brought in as a
+        test-only dependency, and then a JVM test can run them the way it runs
+        the engine.
+      </p>
+      <p>
+        <strong>The compiler's, not ours.</strong> Every one of the 18
+        instructions and 9 branches in this kind is code the Kotlin and Compose
+        compilers wrote, and no line of ours owns any of them: the bookkeeping
+        Compose puts at the top of every screen function; the last arm of the
+        sealed-screen dispatch, which Kotlin fills with a throw that cannot
+        happen; the comparisons that decide whether a screen's arguments
+        changed; and the flag checks around <code>remember</code>,
+        <code>LaunchedEffect</code> and modifier chains. The bytecode sits at
+        the line, which is what makes the claim checkable rather than a
+        judgement: for example the whole condition on kemas' permission line is
+        fully covered on the line below it, and what is missed on the line above
+        is the group the compiler opens before the call.
+      </p>
+      <p>
+        <strong>Ours, and no JVM can reach it.</strong> In kemas that is
+        ModelRunner's 28 instructions, which need the phone's own model runtime;
+        the camera preview binding's 7, which need a real camera provider; and
+        the widget's 1, the photo that was only half written. A JVM test's
+        decoder either rejects the header outright or hands back a picture, so
+        the state a phone can produce, a header that reads and pixels that do
+        not, has no input in a JVM test. In onda it is the two screens that hold
+        the camera and the microphone open.
+      </p>
+      <h2 id="ask">
+        What happens now, and what each device arm needs
+        <button
+          type="button"
+          class="permalink"
+          data-section="ask"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <strong>The compiler's code is decided, not asked.</strong> Irvan's
+        words were "why cover other people's code", and the rule that came from
+        them is do not count what the compiler wrote and keep 100% for ours. The
+        tool already applies that rule by the compiler's own markers; the 18
+        instructions and 9 branches in kemas are three shapes those markers do
+        not yet recognise, so the filters are being extended to them. This is
+        his ruling applied, not an exception granted here: each shape is named
+        below, and each filter ships with a test of its own and a
+        before-and-after on this report to prove that nothing of ours disappears
+        with it.
+      </p>
+      <ul>
+        <li>
+          <strong>The bookkeeping at the top of a screen function</strong> - the
+          group the compiler opens before a screen's content, and the flag word
+          it carries (kemas <code>App.kt</code> 95, and the same flag
+          comparisons on 242, 245 and 352).
+        </li>
+        <li>
+          <strong>The last arm of a sealed dispatch</strong> - Kotlin fills the
+          unreachable else of a sealed <code>when</code> with a throw, so the
+          instruction is the compiler's own (kemas <code>App.kt</code> 109).
+        </li>
+        <li>
+          <strong
+            >The flag checks around <code>remember</code>,
+            <code>LaunchedEffect</code> and a modifier chain</strong
+          >
+          - the arms that decide a remembered value or a launched effect can be
+          skipped (kemas <code>Camera.kt</code> 46, 108 and 175).
+        </li>
+      </ul>
+      <p>
+        <strong
+          >The arms no JVM can reach are device work, not a decision.</strong
+        >
+        The rule is no coverage exceptions, so each of these stays red by name
+        until a device test takes it. What each one needs:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Arm</th>
+            <th scope="col">What a device test would do</th>
+            <th scope="col">Suite it needs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Arm">
+              kemas <code>ModelRunner.kt</code>, 28 instructions
+            </td>
+            <td data-label="What a device test would do">
+              Load the bundled model on a phone and run one frame through it,
+              asserting what comes back rather than that it ran.
+            </td>
+            <td data-label="Suite it needs">
+              kemas has no instrumented suite today; it needs one, or a place in
+              the device suite Irvan approved.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Arm">
+              kemas <code>Camera.kt</code>, 7 instructions and 1 branch
+            </td>
+            <td data-label="What a device test would do">
+              Open the real camera provider on a device with a camera, bind the
+              preview and the capture use case, then make the bind fail so the
+              error arm is taken and the screen says why.
+            </td>
+            <td data-label="Suite it needs">The same instrumented suite.</td>
+          </tr>
+          <tr>
+            <td data-label="Arm">
+              kemas <code>KemasWidgetProvider.kt</code>, 1 instruction and 1
+              branch
+            </td>
+            <td data-label="What a device test would do">
+              Write a photo whose header reads and whose pixels are missing to
+              the phone's storage, then ask the widget for its picture; a real
+              decoder returns nothing, where the JVM one returns a picture.
+            </td>
+            <td data-label="Suite it needs">The same instrumented suite.</td>
+          </tr>
+          <tr>
+            <td data-label="Arm">
+              onda <code>CameraModelActivity</code>, 96 instructions and 12
+              branches
+            </td>
+            <td data-label="What a device test would do">
+              Open the camera screen on a device, run one frame through the
+              model, press the shutter and check the result screen.
+            </td>
+            <td data-label="Suite it needs">
+              onda has no instrumented suite today; it needs one.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Arm">
+              onda <code>WhisperActivity</code>, 60 instructions
+            </td>
+            <td data-label="What a device test would do">
+              Grant the microphone, record a short known utterance, and assert
+              the transcript and the recording's start and stop.
+            </td>
+            <td data-label="Suite it needs">The same instrumented suite.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>The 22 instructions and 9 branches that are ours</strong> are
+        ordinary test work and are being written now: the streak line's
+        wordings, the delete confirmation's two messages, the sample-photo
+        confirmation, the verdict screen with a missing change percentage, a
+        missing verdict word and a missing clutter summary, the guarded
+        check-that-is-gone, the capture step a finished check skips, and the
+        safe-area insets default.
+      </p>
       <h2 id="limits">
         How this was checked, and its limits
         <button
