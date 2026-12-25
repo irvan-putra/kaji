@@ -171,6 +171,206 @@
         inside a box or a colour drifts, which is what the one real finding this
         morning was.
       </p>
+      <p>
+        <b>That gives two runs with two meanings, not one.</b> The gate is the
+        structural jsdom checks plus everything Chrome-matched, and a failure
+        there means "this will fail your push", so it blocks. The cross-engine
+        pass is the OS webview, WKWebView on macOS, WebView2 on Windows,
+        WebKitGTK on Linux, Android WebView on a phone, and its findings mean
+        "this might break elsewhere", which is information and never a red. The
+        first is a check; the second is a report. Collapsing them into one
+        verdict would make the local run either blind or wrong.
+      </p>
+
+      <h2 id="split">
+        The split: every check, one column<button
+          class="permalink"
+          type="button"
+          data-section="split"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        He picked the direction: axe-core, mise and hk, and everything else
+        reducing patuh's scope. So this is every rule patuh has, 53 of them, put
+        where it goes. Nothing here was built.
+      </p>
+      <table>
+        <caption>
+          All 53 rule ids from patuh.py, each in one column
+        </caption>
+        <thead>
+          <tr>
+            <th>Where it goes</th>
+            <th>Rules</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Where it goes">Moves to mise</td>
+            <td data-label="Rules">
+              <b>No checks.</b> One duty: installing and pinning every tool the
+              checks run
+            </td>
+            <td data-label="Why">
+              prettier, markdownlint, html-validate, axe-core, node and hk
+              itself become lines in <code>mise.toml</code>, which the repos
+              already have. patuh's Python joins them if patuh stays Python
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Where it goes">Moves to hk</td>
+            <td data-label="Rules">
+              <b>No check logic.</b> The running of them: file selection,
+              ordering, parallelism, the hook itself
+            </td>
+            <td data-label="Why">
+              Today patuh clones each repo, decides what changed
+              (<code>source-unchanged</code>) and runs everything in one pass.
+              hk does the selection over changed files and runs the steps, which
+              is the same job with less machinery
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Where it goes">Moves to the tool itself</td>
+            <td data-label="Rules">
+              format, lint, markdown, HTML, accessibility: the cetakan set, not
+              patuh's today
+            </td>
+            <td data-label="Why">
+              prettier, markdownlint and html-validate are pure JS and run as hk
+              steps; axe runs in jsdom for the gate and in the OS webview for
+              the cross-engine report. patuh never owned these and should not
+              start
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Where it goes">Stays: identity and guards</td>
+            <td data-label="Rules">
+              <code>commit-identity</code>, <code>commit-author</code>,
+              <code>push-guard</code>, <code>hook-pin</code>
+            </td>
+            <td data-label="Why">
+              The thing no off-the-shelf tool does: which address a commit
+              carries, whether the guard copies match patuh's, and whether every
+              repo's pin names the same cetakan commit
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Where it goes">Stays: files and naming</td>
+            <td data-label="Rules">
+              <code>ai-declaration</code>, <code>readme</code>,
+              <code>patuh-json</code>, <code>naming</code>,
+              <code>candidate-name</code>, <code>test-paths</code>,
+              <code>apk-package</code>, <code>apk-reread</code>
+            </td>
+            <td data-label="Why">
+              Disclosure files, the repository's own config, the family's naming
+              rules, test paths and the APK manifest. File reads, no tool covers
+              them
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Where it goes">Stays: the icon family</td>
+            <td data-label="Rules">
+              <code>icon-single</code>, <code>icon-size</code>,
+              <code>icon-variants</code>, <code>icon-adaptive</code>,
+              <code>icon-monochrome</code>, <code>icon-resource</code>,
+              <code>icon-custom</code>, <code>icon-note</code>,
+              <code>icon-pixels</code>, <code>apk-icon</code>,
+              <code>apk-icon-size</code>, <code>apk-icon-variants</code>
+            </td>
+            <td data-label="Why">
+              Pixel comparisons of the family badge against a pinned font. No
+              tool does this, and it is the reason patuh stays Python unless
+              someone ports Pillow's rasteriser too
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Where it goes">Stays: needs the API</td>
+            <td data-label="Rules">
+              <code>registry-coverage</code>, <code>registry-gone</code>,
+              <code>registry-missing</code>, <code>registry-private</code>,
+              <code>registry-unlisted</code>, <code>registry-unconfirmed</code>,
+              <code>default-branch</code>, <code>fork-name</code>,
+              <code>idle-workflows</code>, <code>commit-day</code>,
+              <code>branch-drift</code>, <code>branch-live</code>,
+              <code>branch-merged</code>, <code>branch-pr</code>,
+              <code>branch-upstream</code>, <code>release</code>,
+              <code>release-tag</code>, <code>release-apk-name</code>,
+              <code>release-digest</code>, <code>release-download</code>,
+              <code>release-sidecar</code>, <code>gallery-card</code>,
+              <code>gallery-version</code>
+            </td>
+            <td data-label="Why">
+              A token and the GitHub API, or a clone of a repository the run is
+              not in. None of it can be local, and none of it is a candidate for
+              a laptop binary
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Where it goes">Disappears</td>
+            <td data-label="Rules">
+              <code>coverage</code>, <code>source-type</code>,
+              <code>kind</code>, <code>source-unchanged</code>,
+              <code>gallery-fetch</code>, <code>clone</code>
+            </td>
+            <td data-label="Why">
+              Rows that exist because patuh was the runner and the reporter: a
+              per-app coverage note, the row that says what kind of project this
+              is, the cache that skips unchanged work, the row that says the
+              catalog fetched, and the clone step itself. hk and mise make them
+              moot
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="end-state">
+        What an agent's seat looks like afterwards<button
+          class="permalink"
+          type="button"
+          data-section="end-state"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>One command.</b> <code>hk run check</code>, or the hook fires on
+          commit. It runs the JS steps and the patuh steps over the files that
+          changed.
+        </li>
+        <li>
+          <b>What that needs installed.</b> hk once per machine (<code
+            >hk install --global --mise</code
+          >, Git 2.54 or newer, mise on <code>PATH</code> at install), then
+          <code>mise install</code> in the repo, which brings the pinned
+          prettier, markdownlint, html-validate, axe-core, node, hk and Python.
+          No patuh binary, no wrapper, no installer of our own.
+        </li>
+        <li>
+          <b>The verdict.</b> Two lines, not one: the gate, which fails the
+          commit, and the report, which says what could not be checked here (the
+          token half) and what the cross-engine run found when it ran.
+        </li>
+        <li>
+          <b>What patuh's repo looks like afterwards.</b> <code>patuh.py</code>
+          keeps the identity and guard rules, the naming and disclosure rules,
+          the icon family and the API half, and loses the runner: no
+          <code>--workdir</code> cloning for local runs, no cache, no coverage
+          rows. A <code>patuh.pkl</code>-shaped step list, or a
+          <code>steps</code> block in each repo's <code>hk.pkl</code>, calls it.
+          The CI gate keeps calling <code>patuh.py</code> exactly as it does
+          today, because that half needs a token.
+        </li>
+      </ul>
 
       <h2 id="gap">
         The gap is a coverage line, not a runtime<button
