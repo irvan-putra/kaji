@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The arena landscape: who measures what, and what is missing</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 25 Dec 2026</nav>
+      <h1>
+        The arena landscape: who measures what, and where small models fall off
+      </h1>
+      <p>
+        Irvan asked on 25 December 2026 whether any arena covers all AI, large
+        and small, of every modality, and said he was disappointed that
+        Artificial Analysis does not, which leaves an incomplete Pareto. The
+        question came the same day as
+        <a href="../tts-arena/"
+          >the cost of running a text-to-speech arena of our own</a
+        >
+        turned out to be about $40 of clips and 100 hours of listening. This
+        page is the landscape, read live on 25 December 2026: the boards worth
+        naming, what each one measures, which modalities and which model sizes
+        appear on it, how many votes or tasks stand behind a number, and whether
+        one board's number can be set beside another's. Every source is marked
+        in the list at the end with what was actually read, full, part, abstract
+        only or unreachable, and a claim resting on an abstract is written as
+        one.
+      </p>
+      <div class="callout">
+        <p>
+          <b
+            >No arena covers everything, and none claims to. The landscape is
+            per modality, with a hole at each end: the small models and the
+            modalities nobody votes on.</b
+          >
+          Arena, the largest by votes, runs eleven boards from text to video
+          editing and has no audio, speech, music or 3D board at all. Artificial
+          Analysis covers speech, image, video and music as well as text, but
+          each modality is its own Elo with its own anchor, its own voter pool
+          and its own model population, so its numbers do not add up to one
+          scale. Its small-model category starts at 4B parameters, which leaves
+          a phone-sized model with no board anywhere. The benchmark boards fill
+          the gap that votes cannot: they measure one capability precisely, but
+          they rank a frontier of proprietary models, not a matrix of small
+          ones.
+        </p>
+      </div>
+
+      <h2 id="four-kinds-of-number">
+        Four kinds of number, and only one of them is a vote<button
+          class="permalink"
+          type="button"
+          data-section="four-kinds-of-number"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The word "leaderboard" covers four different things, and most confusion
+        about coverage comes from mixing them.
+      </p>
+      <ol>
+        <li>
+          <b>A human-vote arena.</b> Two models answer the same prompt, a person
+          picks the better one, and a Bradley-Terry or Elo model turns the pairs
+          into a rating. Arena and Artificial Analysis's arenas work this way.
+          It measures preference, which is the only thing that measures whether
+          an answer is pleasant, natural or useful.
+        </li>
+        <li>
+          <b>A benchmark board.</b> A fixed task set, a grader, a percentage
+          solved. SWE-bench, Terminal-Bench, LiveBench, Vals, Scale and the
+          rest. It measures whether a task got done, which is checkable and
+          cheap to reproduce, and says nothing about which output a person would
+          rather read.
+        </li>
+        <li>
+          <b>The provider's own numbers.</b> A launch post or a system card with
+          the benchmarks the lab chose. Benchmark Almanac counted every
+          benchmark named in the 481 launch posts and 147 system cards published
+          in 2026:
+          <a href="https://www.benchmarkalmanac.com/insights/reporting/"
+            >1,106 benchmarks, 700 of them named by a single lab</a
+          >. This is self-report, and it is the most quoted number in the field.
+        </li>
+        <li>
+          <b>Usage and mirrors.</b>
+          <a href="https://openrouter.ai/rankings">OpenRouter's rankings</a>
+          count tokens processed, not quality (110 trillion for DeepSeek V4.1
+          Flash in the week to 24 December 2026). Dozens of sites, LLMBoard,
+          llm-stats, Benchleader, Benchmark Almanac and others, re-publish the
+          first three kinds under one roof. They add reach, not evidence.
+        </li>
+      </ol>
+      <p>
+        Nothing in this survey found a provider running a public cross-vendor
+        arena. What the labs publish is their own scores, and the independent
+        boards are independent in the sense that someone other than the lab runs
+        the task set.
+      </p>
+
+      <h2 id="arena-boards">
+        The human-vote arenas, board by board<button
+          class="permalink"
+          type="button"
+          data-section="arena-boards"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <h3>Arena: eleven boards, no audio</h3>
+      <p>
+        Arena (formerly LMArena, before that Chatbot Arena) is the largest by
+        votes: 397,824,066 sessions on its own counter on 25 December 2026. It
+        was built by UC Berkeley researchers and became Arena Intelligence Inc.
+        in 2025, funded by a16z and the University of California (<a
+          href="https://arena.ai/about"
+          >about page</a
+        >). Its ranking method is
+        <a href="https://arena.ai/leaderboard/methodology">Bradley-Terry</a>
+        fitted over pairwise votes, with
+        <a href="https://arena.ai/blog/ranking-method">style control</a> for
+        response length, formatting and sentiment, 95% confidence intervals, and
+        a rank spread that shows which ranks a model's interval overlaps. Two
+        kinds of board sit under that: battles, where a person picks between two
+        anonymous answers, and the Agent board, which mines signals from real
+        sessions where the orchestrator model was assigned at random, so that
+        differences in outcome can be attributed to it.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Board</th>
+              <th scope="col">Read on</th>
+              <th scope="col">What stands behind the number</th>
+              <th scope="col">Models</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/text">Text</a>
+              </td>
+              <td data-label="Read on">24 Dec 2026</td>
+              <td data-label="What stands behind the number">
+                9,587,327 votes
+              </td>
+              <td data-label="Models">436</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/vision">Vision</a>
+              </td>
+              <td data-label="Read on">23 Dec 2026</td>
+              <td data-label="What stands behind the number">
+                1,730,001 votes
+              </td>
+              <td data-label="Models">180</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/document">Document</a>
+              </td>
+              <td data-label="Read on">23 Dec 2026</td>
+              <td data-label="What stands behind the number">625,294 votes</td>
+              <td data-label="Models">54</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/search">Search</a>
+              </td>
+              <td data-label="Read on">20 Nov 2026</td>
+              <td data-label="What stands behind the number">
+                1,525,100 votes
+              </td>
+              <td data-label="Models">45</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/text-to-image"
+                  >Text to image</a
+                >
+              </td>
+              <td data-label="Read on">16 Dec 2026</td>
+              <td data-label="What stands behind the number">
+                7,395,175 votes
+              </td>
+              <td data-label="Models">90</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/image-edit">Image edit</a>
+              </td>
+              <td data-label="Read on">16 Dec 2026</td>
+              <td data-label="What stands behind the number">
+                33,188,663 votes
+              </td>
+              <td data-label="Models">67</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/text-to-video"
+                  >Text to video</a
+                >
+              </td>
+              <td data-label="Read on">21 Dec 2026</td>
+              <td data-label="What stands behind the number">
+                1,067,013 votes
+              </td>
+              <td data-label="Models">53</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/image-to-video"
+                  >Image to video</a
+                >
+              </td>
+              <td data-label="Read on">21 Dec 2026</td>
+              <td data-label="What stands behind the number">
+                2,906,616 votes
+              </td>
+              <td data-label="Models">53</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/video-edit">Video edit</a>
+              </td>
+              <td data-label="Read on">21 Dec 2026</td>
+              <td data-label="What stands behind the number">73,798 votes</td>
+              <td data-label="Models">14</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/webdev">WebDev</a>
+              </td>
+              <td data-label="Read on">23 Dec 2026</td>
+              <td data-label="What stands behind the number">
+                1,163,800 votes
+              </td>
+              <td data-label="Models">178</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arena.ai/leaderboard/agent">Agent</a>
+              </td>
+              <td data-label="Read on">23 Dec 2026</td>
+              <td data-label="What stands behind the number">
+                5,376,979 sessions, mined for signals, not voted on
+              </td>
+              <td data-label="Models">the models it lists</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        That is every board Arena publishes. There is no audio board: the
+        <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+          >dataset it publishes each board's numbers in</a
+        >
+        carries text, vision, document, search, webdev, agent, text-to-image,
+        image-edit, text-to-video, image-to-video and video-edit, and no speech,
+        music or 3D file. A spoken answer, a generated voice or a piece of music
+        has no Arena number at all.
+      </p>
+      <p>
+        Each board also shows three price tiers above the ranking, Frontier,
+        Daily Driver and Efficient, which is the closest Arena comes to a
+        small-model view: on the text board the Efficient pick is
+        MiMo-V2.6-Flash at "1/100th the price", and the vision board's is Gemma
+        4 31B at 1,265 against a top of 1,364. Those are labels on the same
+        board, not a separate small-model table.
+      </p>
+
+      <h3>Artificial Analysis: five modalities, five different scales</h3>
+      <p>
+        Artificial Analysis calls itself
+        <a href="https://artificialanalysis.ai/">independent analysis of AI</a>
+        and covers more ground than Arena: text, speech to text, text to speech,
+        speech to speech, image generation, video generation and music, plus
+        text-side indexes for cyber, safety, decisions, coding agents, small
+        language models, endpoint accuracy, 3D and a Progress Index. Its text
+        number is the
+        <a href="https://artificialanalysis.ai/leaderboards/models"
+          >Intelligence Index v5.0.2</a
+        >, a weighted score over nine evaluations (AA-Briefcase v1.1,
+        AutomationBench-AA, Terminal-Bench 4.1, FrontierCode-AA 2.0,
+        AA-Omniscience v1.1, GDP.pdf, HLE-Diamond, CritPt v2 on the hard subset,
+        and Terminal-Bench-Science 0.1). Its database holds 781 models, of which
+        about 250 appear on the language-model leaderboard.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Board</th>
+              <th scope="col">What it measures</th>
+              <th scope="col">Who votes</th>
+              <th scope="col">Scale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Board">
+                <a href="https://artificialanalysis.ai/leaderboards/models"
+                  >Text</a
+                >
+              </td>
+              <td data-label="What it measures">
+                Intelligence Index, 0 to 100, nine evals
+              </td>
+              <td data-label="Who votes">nobody, graded tasks</td>
+              <td data-label="Scale">781 models in the database</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a
+                  href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice"
+                  >Text to speech</a
+                >
+              </td>
+              <td data-label="What it measures">
+                Elo from blind listening pairs
+              </td>
+              <td data-label="Who votes">public Speech Arena voters</td>
+              <td data-label="Scale">
+                113 models, 20 open weights; 1,663 to 3,905 samples each, ±13 to
+                ±17
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a
+                  href="https://artificialanalysis.ai/speech-to-text/non-streaming"
+                  >Speech to text</a
+                >
+              </td>
+              <td data-label="What it measures">
+                AA-WER v2.2, word error rate
+              </td>
+              <td data-label="Who votes">nobody, three fixed datasets</td>
+              <td data-label="Scale">about 8 hours of audio</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://artificialanalysis.ai/speech-to-speech"
+                  >Speech to speech</a
+                >
+              </td>
+              <td data-label="What it measures">
+                weighted index of speech reasoning, agentic performance, arena
+                preference and task success
+              </td>
+              <td data-label="Who votes">mixed: graders and arena voters</td>
+              <td data-label="Scale">only models with every part measured</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a
+                  href="https://artificialanalysis.ai/image/leaderboard/text-to-image"
+                  >Text to image</a
+                >
+              </td>
+              <td data-label="What it measures">AA-Image-T2I v2.1, Elo</td>
+              <td data-label="Who votes">
+                validated private evaluators, blind pairs
+              </td>
+              <td data-label="Scale">6,391 to 14,711 samples each</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a
+                  href="https://artificialanalysis.ai/video/leaderboard/text-to-video"
+                  >Text to video</a
+                >
+              </td>
+              <td data-label="What it measures">
+                AA-Video-T2V v2.1, Elo, with and without audio
+              </td>
+              <td data-label="Who votes">validated private evaluators</td>
+              <td data-label="Scale">4,350 to 6,289 samples each</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a
+                  href="https://artificialanalysis.ai/music/leaderboard/instrumental"
+                  >Music</a
+                >
+              </td>
+              <td data-label="What it measures">
+                AA-Music-Instrumental and Vocal v1.1, Elo
+              </td>
+              <td data-label="Who votes">validated private evaluators</td>
+              <td data-label="Scale">2,256 to 3,144 samples each</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Two differences from Arena matter more than the coverage. The first is
+        who votes: TTS and speech-to-speech use a public arena, while image,
+        video and music use "validated private evaluators", a panel Artificial
+        Analysis runs, not a crowd anyone can join. The second is the anchor:
+        its
+        <a href="https://artificialanalysis.ai/methodology/text-to-speech"
+          >TTS methodology</a
+        >
+        says ratings are fixed by anchoring one model per arena at 1,000, so a
+        1,281 in text to speech and a 1,265 in text to image are numbers on two
+        rulers that were never laid end to end.
+      </p>
+
+      <h2 id="benchmark-boards">
+        The benchmark boards, one capability each<button
+          class="permalink"
+          type="button"
+          data-section="benchmark-boards"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        These do not ask anyone's preference. Each one fixes a task set and a
+        grader, and they are the only boards that can be re-run by a stranger.
+        They also age at different speeds, and three of the ones most often
+        cited have stopped or slowed: Aider's polyglot board still has a gpt-5
+        run from August 2025 at the top, BFCL V4 was last updated on 12 April
+        2026, and HELM
+        <a href="https://crfm-helm.readthedocs.io/en/latest/maintenance_mode/"
+          >entered maintenance mode on 1 June 2026</a
+        >
+        with no new evaluations added.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Board</th>
+              <th scope="col">Who runs it</th>
+              <th scope="col">What it measures</th>
+              <th scope="col">Scale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Board">
+                <a href="https://livebench.ai/">LiveBench 2.0</a>
+              </td>
+              <td data-label="Who runs it">Abacus.AI</td>
+              <td data-label="What it measures">
+                real work graded after the fact: decks, reports, bug fixes, apps
+                that run for hours
+              </td>
+              <td data-label="Scale">release 16 Dec 2026, refreshed often</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://labs.scale.com/leaderboard">Scale Labs</a>
+              </td>
+              <td data-label="Who runs it">Scale AI</td>
+              <td data-label="What it measures">
+                20+ private evals, including Enterprise Atlas for agentic
+                enterprise work and PSI-Bench for always-on personal agents
+              </td>
+              <td data-label="Scale">100+ models evaluated</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://www.vals.ai/benchmarks">Vals AI</a>
+              </td>
+              <td data-label="Who runs it">Vals AI</td>
+              <td data-label="What it measures">
+                47 benchmarks across legal, finance, healthcare, coding and
+                math; a Vals Index across four sectors
+              </td>
+              <td data-label="Scale">
+                Vals Index on 41 models; top 71.74% on 22 Dec 2026
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://www.tbench.ai/">Terminal-Bench 4.1</a>
+              </td>
+              <td data-label="Who runs it">
+                the Terminal-Bench team, an open benchmark
+              </td>
+              <td data-label="What it measures">
+                whether an agent completes real terminal tasks, with tokens and
+                cost per run
+              </td>
+              <td data-label="Scale">
+                top 71.2% ± 2.9% for 3.3B tokens and $2.0k
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://www.swebench.com/">SWE-bench</a>
+              </td>
+              <td data-label="Who runs it">the SWE-bench team</td>
+              <td data-label="What it measures">
+                GitHub issues resolved, five views
+              </td>
+              <td data-label="Scale">
+                2,294 instances; Verified 500; Multilingual 300 across 9
+                languages; Multimodal 480
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://gorilla.cs.berkeley.edu/leaderboard.html"
+                  >BFCL V4</a
+                >
+              </td>
+              <td data-label="Who runs it">UC Berkeley</td>
+              <td data-label="What it measures">
+                function and tool calling, including multi-turn and agentic
+              </td>
+              <td data-label="Scale">last updated 12 Apr 2026</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://aider.chat/docs/leaderboards/"
+                  >Aider polyglot</a
+                >
+              </td>
+              <td data-label="Who runs it">Aider</td>
+              <td data-label="What it measures">
+                225 Exercism exercises in six languages, edit format included
+              </td>
+              <td data-label="Scale">top 88.0% from a run dated Aug 2025</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://arcprize.org/leaderboard">ARC Prize</a>
+              </td>
+              <td data-label="Who runs it">ARC Prize Foundation</td>
+              <td data-label="What it measures">
+                abstract reasoning puzzles, ARC-AGI-1, 2 and 3, with cost
+              </td>
+              <td data-label="Scale">one row per system and effort</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://epoch.ai/benchmarks">Epoch AI</a>
+              </td>
+              <td data-label="Who runs it">Epoch AI</td>
+              <td data-label="What it measures">
+                a capability index stitched from 107 benchmarks by item response
+                theory, plus its own math and coding evals
+              </td>
+              <td data-label="Scale">452 models tracked</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a href="https://metr.org/">METR</a>
+              </td>
+              <td data-label="Who runs it">METR</td>
+              <td data-label="What it measures">
+                task-completion time horizons, and independent assessments of
+                specific models
+              </td>
+              <td data-label="Scale">a handful of models per report</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a
+                  href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"
+                  >Open ASR</a
+                >
+              </td>
+              <td data-label="Who runs it">Hugging Face</td>
+              <td data-label="What it measures">
+                word error rate for open speech recognition, multilingual and
+                long-form
+              </td>
+              <td data-label="Scale">community submissions</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a
+                  href="https://huggingface.co/spaces/Vchitect/VBench_Leaderboard"
+                  >VBench</a
+                >
+              </td>
+              <td data-label="Who runs it">Vchitect</td>
+              <td data-label="What it measures">
+                video generation quality over 16 dimensions; VBench++ adds
+                image-to-video, long video and trustworthiness
+              </td>
+              <td data-label="Scale">community submissions</td>
+            </tr>
+            <tr>
+              <td data-label="Board">
+                <a
+                  href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard/discussions/1135"
+                  >Open LLM Leaderboard</a
+                >
+              </td>
+              <td data-label="Who runs it">Hugging Face</td>
+              <td data-label="What it measures">
+                six benchmarks on open weights models, 2024 to 2025
+              </td>
+              <td data-label="Scale">
+                retired 13 Mar 2025 after 13,000 models; 200+ community boards
+                took over
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The gap between these and the arenas is the gap between "did the task
+        get done" and "would a person rather have this answer". Neither
+        substitutes for the other, which is why a full picture needs both and
+        why the benchmark boards cannot close the modality gap on their own:
+        they measure one capability each, chosen by whoever built the board.
+      </p>
+
+      <h2 id="academic-any-to-any">
+        What the academic side measures: any-to-any, and one generalist<button
+          class="permalink"
+          type="button"
+          data-section="academic-any-to-any"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The academic benchmarks are where the modality question is taken
+        seriously. They are also where the small-model question is not.
+      </p>
+      <p>
+        <b>UniM</b> (CVPR 2026,
+        <a href="https://arxiv.org/abs/2603.05075">arXiv 2603.05075</a>, read in
+        part) is the first benchmark built for interleaved any-to-any work:
+        31,000 instances over 30 domains and seven modalities, text, image,
+        audio, video, document, code and 3D, where a model has to take a mixed
+        input and produce a mixed output. It scores three things: semantic
+        correctness and generation quality, the integrity of the response
+        structure, and interleaved coherence, the last judged by a model. Its
+        baselines are the unified any-to-any models, AnyGPT, NExT-GPT and MIO,
+        and they score badly: semantic correctness mostly below 20%, structural
+        scores of 12.9, 2.0 and 1.3 against 50.8 for the authors' own agentic
+        baseline UniMA, and coherence under 50%. The paper's own conclusion is
+        that the task is hard, not that any of these models is good.
+      </p>
+      <p>
+        <b>MM-Vet</b> (ICML 2024,
+        <a href="https://arxiv.org/abs/2308.02490">arXiv 2308.02490</a>,
+        abstract only) measures integrated capability in vision and language:
+        six core capabilities and the 16 combinations of them, scored by a model
+        as judge into one number. <b>MM-NIAH</b> (NeurIPS 2024,
+        <a href="https://mm-niah.github.io/">project page</a>, read in full)
+        measures whether a model can find a needle in a long multimodal
+        document, over three tasks and two needle types; its project page
+        reports that Gemini-1.5 on image needles was no better than a random
+        guess. Both are single-model benchmarks: one model, one score, and the
+        question of which small model to use for which part never arises.
+      </p>
+      <p>
+        The small-model literature exists, and it is narrower than it looks.
+        <b>PRISM-VLM</b> (EMNLP 2026 Findings,
+        <a href="https://aclanthology.org/2026.findings-emnlp.2475.pdf">paper</a
+        >, read in part) is the closest thing to the missing table: it scores
+        compact vision-language models, open weights at or below 10B and
+        low-cost API tiers, along seven axes built from items recycled from
+        fifteen public benchmarks, and combines them into one score. Its finding
+        is that single-axis accuracy hides real differences, and that sycophancy
+        is nearly orthogonal to accuracy. Two more papers look at the same
+        question from other sides:
+        <a
+          href="https://openaccess.thecvf.com/content/CVPR2026/papers/Endo_Downscaling_Intelligence_Exploring_Perception_and_Reasoning_Bottlenecks_in_Small_Multimodal_CVPR_2026_paper.pdf"
+          >Downscaling Intelligence</a
+        >
+        (CVPR 2026, abstract only) on where small multimodal models lose
+        perception and reasoning, and
+        <a href="https://doi.org/10.5281/zenodo.21797576">vlm-cpu-benchmark</a>
+        (Zenodo, 2026, abstract only) on CPU-only latency, peak memory and
+        energy for small vision-language models. SmolVLM (<a
+          href="https://arxiv.org/pdf/2504.05299v1.pdf"
+          >paper</a
+        >, abstract only) is the design paper behind one of them.
+      </p>
+      <p>
+        Read together, they cover vision and language, and mostly one model at a
+        time. None of them builds the matrix Irvan asked for: every small model,
+        every modality in and out, on the same inputs, with the cost and the
+        size beside the score.
+      </p>
+
+      <h2 id="routing">
+        The routing literature builds the matrix, for a different purpose<button
+          class="permalink"
+          type="button"
+          data-section="routing"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One line of research does build quality-and-cost matrices over many
+        models, and it is worth being precise about why it is not the arena
+        Irvan wants.
+      </p>
+      <p>
+        <b>VL-RouterBench</b> (CVPR 2026,
+        <a href="https://arxiv.org/html/2512.23562">arXiv 2512.23562</a>, read
+        in part) takes raw inference logs and builds two matrices over
+        sample-model pairs: whether each model answered each sample correctly,
+        and what that answer cost in tokens at published prices. It covers 14
+        datasets in three task groups, 30,540 samples, 15 open models and 2 API
+        models, 519,180 pairs and 34.5 million tokens. The model pool spans
+        roughly 1B to 78B parameters and includes genuinely small ones:
+        Janus-Pro-1B, SmolVLM2, Phi-3.5-Vision, DeepSeek-VL2-Tiny. It scores
+        routers on accuracy, average cost per 10,000 samples and throughput,
+        with a rank score that harmonically averages normalized cost and
+        accuracy. Its headline result is that the best router reaches accuracy
+        close to the strongest single model at about one fifth of the cost,
+        while still sitting well below the oracle.
+      </p>
+      <p>
+        <b>MMR-Bench</b> (ECCV 2026,
+        <a href="https://arxiv.org/abs/2601.17814">arXiv 2601.17814</a>, read in
+        part) does the same offline, with a budget signal: 11,000 instances, 10
+        models, 8 datasets, 3 scenarios, over 100,000 instance-model pairs, and
+        a rule that the router sees a compute budget with each query. Its result
+        is that multimodal routing matches or beats the strongest single model
+        at about 33% of its cost, and that text-only routing fails exactly where
+        the visual evidence decides the difficulty.
+      </p>
+      <p>
+        <b>Routing among specialised experts</b>
+        (<a href="https://arxiv.org/html/2511.06441">arXiv 2511.06441</a>, read
+        in part) is the closest to a modality-in and modality-out design: it
+        classifies a query by modality, text, image, audio, video or document,
+        then routes it to a pool of experts, with a two-stage vision path that
+        pairs classical detectors with a small language model. It reports
+        matching or beating an always-premium model on MMLU and VQA while
+        cutting reliance on costly models by more than 67%.
+      </p>
+      <p>
+        The distinction that matters: routing measures cost against quality in
+        order to <em>choose a model per query</em>. It does not rank models for
+        a reader, it assumes a cost model and a candidate set chosen by the
+        authors, and its answer is a policy, not a table. It is also mostly
+        vision and language: audio, video and 3D appear as modalities to
+        dispatch, not as outputs to be scored. The small models are in the
+        candidate pool because they are cheap options, not because anyone
+        measured them across every modality.
+      </p>
+
+      <h2 id="small-models">
+        Where small and open models fall off<button
+          class="permalink"
+          type="button"
+          data-section="small-models"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        They do not vanish. They thin out, and the thinning is visible in the
+        numbers.
+      </p>
+      <ul>
+        <li>
+          <b>Arena, text.</b> The board has 436 models and a top of 1,552. The
+          smallest model with a headline on the page is Gemma 4 31B, listed at
+          #90 with 1,452; Qwen3.8-27B is #121 at 1,435. The cheap end of the
+          price frontier is Granite 4.1 8B at 1,304, 248 points below the top.
+          Below 8B, I found no model with a rating and an interval on the page
+          as served.
+        </li>
+        <li>
+          <b>Arena, vision.</b> The Efficient pick is Gemma 4 31B at 1,265
+          against a top of 1,364. Open models do appear, as the cheap tier of a
+          board built around frontier APIs.
+        </li>
+        <li>
+          <b>Arena, generation.</b> The best open model is a named line on each
+          board rather than a competitor for first: Qwen-Image-2.1 at 86% of the
+          frontier score in text to image, MiniMax H3 at 90% in text to video
+          and 95% in image to video.
+        </li>
+        <li>
+          <b>Artificial Analysis, text.</b> Its small-model page is explicitly
+          4B to 40B: 153 models ranked by a Progress Index, not by the
+          Intelligence Index. A 7B model appears (K2 Horizon 7B at 256 on that
+          index). Nothing below 4B is on the page at all.
+        </li>
+        <li>
+          <b>Artificial Analysis, speech.</b> Text to speech lists 113 models,
+          20 of them open weights, and the best open one, Fish Audio Drama 3, is
+          1,281 against a top of 1,360. The engines most people can actually run
+          on a laptop, the ones
+          <a href="../tts-arena/">the arena cost page</a> prices, are mostly not
+          on either board.
+        </li>
+        <li>
+          <b>Artificial Analysis, image and video.</b> The best open weights are
+          1,094 against 1,265 in images, and 1,162 against 1,269 in video. The
+          gap is the same shape everywhere: open models are present, and they
+          are not the subject of the board.
+        </li>
+      </ul>
+      <p>
+        The floor is the real hole. A phone-sized model, a 270M or a 0.6B, has
+        no rating on any board here, in any modality, because no board's model
+        population reaches that far down and no board's category for small
+        models starts below 4B. That is the matrix Irvan asked about, and it
+        does not exist.
+      </p>
+
+      <h2 id="why-absent">
+        Why the small-model matrix is absent<button
+          class="permalink"
+          type="button"
+          data-section="why-absent"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Three reasons carry most of the explanation. Each is marked with what
+        the sources show and where the rest is our reading.
+      </p>
+      <p>
+        <b
+          >1. Small models ship as weights, and a board's unit is an
+          endpoint.</b
+        >
+        The sources support the mechanism: Artificial Analysis's
+        <a href="https://artificialanalysis.ai/methodology/text-to-speech"
+          >TTS methodology</a
+        >
+        says models without a serverless endpoint may still appear in the arenas
+        for quality only, because speed and price require an endpoint; its
+        small-model page lists download weights with price and time per task
+        blank. The one board built for weight submissions, Hugging Face's Open
+        LLM Leaderboard, ran for two years, evaluated 13,000 models, and was
+        retired in March 2025 because its benchmarks had gone stale. Our
+        reading: an arena plots quality against price per token, and a model you
+        run on your own device has no price per token, so it has no x-axis.
+      </p>
+      <p>
+        <b
+          >2. Subjective quality needs human votes, and votes cost attention.</b
+        >
+        The sources support the cost: Arena has 9.6 million votes on its text
+        board alone, Artificial Analysis collects 6,391 to 14,711 samples per
+        image model, and <a href="../tts-arena/">the arena cost page</a> works
+        out that 12,000 votes is 100 hours of listening for ±20 Elo on twelve
+        engines. Our reading: nobody will spend a hundred hours per modality on
+        models that are mostly used by hobbyists, and the identity gate that
+        makes those votes mean anything is engineering, not a purchase.
+      </p>
+      <p>
+        <b>3. There is no shared unit across modalities.</b> The sources show it
+        directly: Artificial Analysis anchors each arena at its own 1,000,
+        Arena's board tops run from 1,264 in search to 1,552 in text, AA-WER is
+        a percentage of words wrong, and Epoch's index stitches only text
+        benchmarks together by item response theory. UniM needs a model as judge
+        to score interleaved coherence. Our reading: a Pareto across modalities
+        needs a unit that does not exist, and every attempt to make one is a
+        weighted average whose weights are somebody's judgement.
+      </p>
+
+      <h2 id="comparability">
+        Can the numbers be compared?<button
+          class="permalink"
+          type="button"
+          data-section="comparability"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Within one board, yes.</b> Arena publishes a 95% interval and a
+          rank spread per model; Artificial Analysis publishes ± and a rank
+          range. Two models whose intervals overlap are tied, and both say so.
+        </li>
+        <li>
+          <b>Across two boards of the same modality, only with care.</b> Arena's
+          text-to-image Elo and Artificial Analysis's image Elo measure the same
+          thing with different voters, different prompts and different anchors.
+          They agree on the order at the top and cannot be subtracted.
+        </li>
+        <li>
+          <b>Across modalities, no.</b> A 1,281 in speech and a 1,265 in images
+          are numbers on rulers that were never laid end to end. The Pareto
+          chart that makes Irvan's point is drawn within one board, per board.
+        </li>
+        <li>
+          <b>Across time, only the indexes try.</b> Epoch's index and Artificial
+          Analysis's Progress Index use item response theory to put models
+          tested on different benchmarks onto one scale; Arena's agent boards
+          apply a constant offset to keep scores stable as sessions accumulate.
+        </li>
+        <li>
+          <b>And some boards simply stop.</b> Aider's top entry is from August
+          2025, BFCL was last updated in April 2026, HELM is in maintenance
+          mode, the Open LLM Leaderboard is retired, and Yupp, a free comparison
+          site with 800 to 900 models and 30 million preference datapoints,
+          wound down on 31 March 2026 after raising $33M. A leaderboard is a
+          maintained service, not a published result.
+        </li>
+      </ul>
+
+      <h2 id="what-a-comprehensive-arena">
+        What a comprehensive arena would have to do<button
+          class="permalink"
+          type="button"
+          data-section="what-a-comprehensive-arena"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Seven things, none of which any board above does today. They are what
+        "all AI, large and small, of all modularities" would actually require.
+      </p>
+      <ol>
+        <li>
+          <b>One population, every modality in and out.</b> Text, image, audio,
+          video, motion, 3D, with each model listed once and its modalities
+          named, rather than eleven boards each with its own guest list.
+        </li>
+        <li>
+          <b>A stated unit per modality, and an explicit refusal to combine.</b>
+          Word error for speech in, preference for speech out, keypoint error
+          for landmarks, depth error for depth, tokens a second and peak memory
+          for cost. The honest version says these are not one scale, instead of
+          averaging them into a number that looks like one.
+        </li>
+        <li>
+          <b>Models with no endpoint.</b> A model that runs on a phone has no
+          price per token. It has a file size, a memory ceiling and a speed on a
+          named device, and the board has to accept those as its x-axis.
+        </li>
+        <li>
+          <b>A funded subjective half, with a gate.</b> Preference needs human
+          votes, and votes need an identity gate to mean anything. That is the
+          part <a href="../tts-arena/">the arena cost page</a> prices at about
+          $40 of clips and 100 hours of listening for one modality and twelve
+          engines; nobody has done it for a small model in four modalities.
+        </li>
+        <li>
+          <b>Small models in the same table as the large ones.</b> Not a
+          separate "small" page with a different index, and not a category that
+          starts at 4B.
+        </li>
+        <li>
+          <b>A published sampling frame.</b> Which models were invited, which
+          declined, which were left out, and what the board's population is a
+          sample of. Arena and Artificial Analysis both list what they tested;
+          neither says what the list is missing.
+        </li>
+        <li>
+          <b>A date on every number and a schedule to re-run it.</b> Three of
+          the boards cited above have stopped or slowed, and a stale board reads
+          exactly like a fresh one.
+        </li>
+      </ol>
+
+      <h2 id="simulation">
+        A simulation would fill half the table, and only half<button
+          class="permalink"
+          type="button"
+          data-section="simulation"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is our proposal, not something that exists. Irvan asked whether the
+        missing matrix could be bootstrapped by simulation. It can, for the half
+        that is measurable, and it cannot for the half that is preference.
+      </p>
+      <p>
+        <b>What simulation fills.</b> Run every small model on the same fixed
+        inputs and report what a machine can measure: word error rate on a fixed
+        set of audio for speech in, keypoint error against labelled frames for
+        landmarks, depth error against a captured depth map, tokens a second,
+        bytes on disk, peak memory, and energy per inference where the device
+        exposes it. That is a table of measurements, not votes, and it is
+        reproducible by anyone with the same inputs and the same device.
+      </p>
+      <p>
+        <b>What it cannot fill.</b> Human preference. Whether a voice sounds
+        natural, whether an image looks right, whether an answer is pleasant to
+        read, is the thing the arenas exist to measure, and a proxy for it is
+        not the measurement. A model used as judge is the same problem one step
+        removed, and if a table uses one it has to name the judge, the prompt
+        and the version, the way MM-Vet names GPT-4 as its evaluator. So the
+        subjective half of the table stays empty, labelled empty, rather than
+        filled with a number that looks like a vote.
+      </p>
+      <p>
+        <b>What the filled half would prove.</b> That these models run, on this
+        device, at this speed and this size, and how accurate each is on a fixed
+        input in its own modality. It would answer "which small model can I
+        afford to run" and "is it accurate enough for this input". It would not
+        answer "which is better", and it should not be presented as if it did.
+      </p>
+      <h3>What each half would cost</h3>
+      <p>
+        An estimate, with its assumptions on the table, not a measured figure.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Line</th>
+              <th scope="col">Assumption</th>
+              <th scope="col">Estimate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Line">Runs</td>
+              <td data-label="Assumption">
+                12 small models × 4 modalities × 200 fixed inputs, three seeds
+                each
+              </td>
+              <td data-label="Estimate">28,800 runs</td>
+            </tr>
+            <tr>
+              <td data-label="Line">Compute</td>
+              <td data-label="Assumption">
+                a rented RTX 4090 at $0.45 an hour, small models at 10 to 50
+                runs a second
+              </td>
+              <td data-label="Estimate">
+                $0.08 to $0.36 of GPU time; under $1 with retries
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Line">Downloads and disk</td>
+              <td data-label="Assumption">
+                12 models at about 100 MB each, plus the inputs
+              </td>
+              <td data-label="Estimate">about 2 GB of disk</td>
+            </tr>
+            <tr>
+              <td data-label="Line">The harness</td>
+              <td data-label="Assumption">
+                one script per modality, written and checked once
+              </td>
+              <td data-label="Estimate">a few days of work, no cash</td>
+            </tr>
+            <tr>
+              <td data-label="Line">A device, if none is at hand</td>
+              <td data-label="Assumption">
+                a second-hand phone of the class being measured
+              </td>
+              <td data-label="Estimate">
+                Rp 2 to 3 million, about $130 to $190
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Line">Spot check of labels</td>
+              <td data-label="Assumption">
+                100 items per modality read by a person
+              </td>
+              <td data-label="Estimate">an hour or two</td>
+            </tr>
+            <tr>
+              <td data-label="Line"><b>Measurable half, total</b></td>
+              <td data-label="Assumption">cash only, device excluded</td>
+              <td data-label="Estimate"><b>about $10 to $50</b></td>
+            </tr>
+            <tr>
+              <td data-label="Line">Votes</td>
+              <td data-label="Assumption">
+                12,000 votes per modality for ±20 Elo on twelve models, 30
+                seconds each
+              </td>
+              <td data-label="Estimate">
+                48,000 votes for four modalities, 400 hours of attention
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Line">Paying the voters</td>
+              <td data-label="Assumption">
+                Rp 25,000 an hour (about $1.5) to Rp 50,000 (about $3), or a $8
+                crowd rate
+              </td>
+              <td data-label="Estimate">$600 to $3,200 per sweep</td>
+            </tr>
+            <tr>
+              <td data-label="Line">Stimuli</td>
+              <td data-label="Assumption">
+                about $40 of speech clips (from the arena cost page), images at
+                $0.04, video at $0.80 a clip
+              </td>
+              <td data-label="Estimate">$40 for speech, $100 to $600 more</td>
+            </tr>
+            <tr>
+              <td data-label="Line">The gate</td>
+              <td data-label="Assumption">
+                accounts, a captcha, behavioural screening, as TTS Arena does
+              </td>
+              <td data-label="Estimate">engineering, no cash</td>
+            </tr>
+            <tr>
+              <td data-label="Line"><b>Subjective half, total</b></td>
+              <td data-label="Assumption">
+                voter time plus stimuli, one four-modality sweep
+              </td>
+              <td data-label="Estimate">
+                <b>about $1,000 to $4,000 and 400 hours</b>, and it decays as
+                models change
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The two halves differ by two orders of magnitude. That is the whole
+        argument for doing the measurable half first: it is cheap enough to
+        build this week, and it would leave the subjective half visibly empty
+        instead of quietly missing.
+      </p>
+
+      <h2 id="sources">
+        Sources, and how much of each was read<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every source is marked with what was actually read, because a claim
+        resting on an abstract should not read like one resting on the paper.
+        <b>full</b> means read to the end, <b>part</b> means the fetch stopped
+        partway (the text fetches cap at 50,000 characters, so a long paper's
+        results tables may be past the end), <b>abstract</b> means the abstract
+        only, and <b>unreachable</b> means the page returned nothing to read.
+        All were read on 25 December 2026.
+      </p>
+      <h3>Arena</h3>
+      <ul>
+        <li>
+          <a href="https://arena.ai/leaderboard">Leaderboard home</a>, full: the
+          397,824,066 sessions and the price tiers.
+        </li>
+        <li>
+          Board pages, each full:
+          <a href="https://arena.ai/leaderboard/text">text</a> (9,587,327 votes,
+          436 models, 24 Dec 2026),
+          <a href="https://arena.ai/leaderboard/vision">vision</a> (1,730,001,
+          180),
+          <a href="https://arena.ai/leaderboard/document">document</a> (625,294,
+          54),
+          <a href="https://arena.ai/leaderboard/search">search</a> (1,525,100,
+          45),
+          <a href="https://arena.ai/leaderboard/text-to-image">text to image</a>
+          (7,395,175, 90),
+          <a href="https://arena.ai/leaderboard/image-edit">image edit</a>
+          (33,188,663, 67),
+          <a href="https://arena.ai/leaderboard/text-to-video">text to video</a>
+          (1,067,013, 53),
+          <a href="https://arena.ai/leaderboard/image-to-video"
+            >image to video</a
+          >
+          (2,906,616, 53),
+          <a href="https://arena.ai/leaderboard/video-edit">video edit</a>
+          (73,798, 14),
+          <a href="https://arena.ai/leaderboard/webdev">webdev</a> (1,163,800,
+          178) and
+          <a href="https://arena.ai/leaderboard/agent">agent</a> (5,376,979
+          sessions).
+        </li>
+        <li>
+          <a href="https://arena.ai/about">About</a> and
+          <a href="https://arena.ai/faq/">FAQ</a>, both full: the Berkeley
+          origin, the 2025 company and funding, and Bradley-Terry with style
+          control.
+        </li>
+        <li>
+          <a href="https://arena.ai/leaderboard/methodology">Methodology</a> and
+          <a href="https://arena.ai/blog/ranking-method"
+            >the ranking-method post</a
+          >, both full: battle boards, agent trace mining, confidence intervals
+          and rank spread.
+        </li>
+        <li>
+          <a
+            href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+            >The leaderboard dataset</a
+          >, full: the list of boards, and the absence of any audio, speech,
+          music or 3D file.
+        </li>
+      </ul>
+      <h3>Artificial Analysis</h3>
+      <ul>
+        <li>
+          <a href="https://artificialanalysis.ai/">Home</a>,
+          <a href="https://artificialanalysis.ai/leaderboards/models"
+            >LLM leaderboard</a
+          >,
+          <a href="https://artificialanalysis.ai/methodology">methodology</a>
+          and
+          <a href="https://artificialanalysis.ai/models/open-source/small"
+            >small open source models</a
+          >, all full: the nine evaluations, 781 models, the 4B to 40B category
+          and its 153 models.
+        </li>
+        <li>
+          <a href="https://artificialanalysis.ai/methodology/text-to-speech"
+            >TTS methodology</a
+          >, full: the 1,000 anchor per arena, and that models without a
+          serverless endpoint may appear for quality only.
+        </li>
+        <li>
+          <a
+            href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice"
+            >Text to speech</a
+          >
+          and its
+          <a
+            href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice/open-weights"
+            >open weights view</a
+          >, both full: 113 models, 20 open, sample counts and intervals.
+        </li>
+        <li>
+          <a href="https://artificialanalysis.ai/speech-to-text/non-streaming"
+            >Speech to text</a
+          >,
+          <a href="https://artificialanalysis.ai/speech-to-speech"
+            >speech to speech</a
+          >,
+          <a
+            href="https://artificialanalysis.ai/image/leaderboard/text-to-image"
+            >text to image</a
+          >,
+          <a
+            href="https://artificialanalysis.ai/video/leaderboard/text-to-video"
+            >text to video</a
+          >
+          and
+          <a href="https://artificialanalysis.ai/music/leaderboard/instrumental"
+            >music</a
+          >, all full: AA-WER v2.2 and its three datasets, the speech-to-speech
+          index, and the sample counts and private evaluators on each arena.
+        </li>
+      </ul>
+      <h3>Benchmark boards</h3>
+      <ul>
+        <li>
+          <a href="https://livebench.ai/">LiveBench 2.0</a>,
+          <a href="https://labs.scale.com/leaderboard">Scale Labs</a>,
+          <a href="https://www.vals.ai/benchmarks">Vals AI</a>,
+          <a href="https://www.tbench.ai/">Terminal-Bench</a>,
+          <a href="https://www.swebench.com/">SWE-bench</a>,
+          <a href="https://aider.chat/docs/leaderboards/">Aider</a>,
+          <a href="https://gorilla.cs.berkeley.edu/leaderboard.html">BFCL V4</a
+          >, <a href="https://arcprize.org/leaderboard">ARC Prize</a>,
+          <a href="https://metr.org/">METR</a> and
+          <a href="https://epoch.ai/benchmarks">Epoch AI's benchmark hub</a>,
+          all full: the scales, the top entries and the last-updated dates
+          quoted above.
+        </li>
+        <li>
+          <a href="https://crfm-helm.readthedocs.io/en/latest/maintenance_mode/"
+            >HELM's maintenance policy</a
+          >, full: maintenance mode from 1 June 2026, no new evaluations.
+        </li>
+        <li>
+          <a
+            href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard/discussions/1135"
+            >The Open LLM Leaderboard's retirement note</a
+          >
+          and
+          <a
+            href="https://huggingface.co/collections/OpenEvals/archived-open-llm-leaderboard-2024-2025"
+            >its archived collection</a
+          >, both full: 13,000 models, the March 2025 retirement, and the 200+
+          community boards.
+        </li>
+        <li>
+          <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"
+            >Open ASR</a
+          >
+          and
+          <a href="https://huggingface.co/spaces/Vchitect/VBench_Leaderboard"
+            >VBench</a
+          >: the Space headers and READMEs only, because the apps themselves did
+          not render (see below).
+        </li>
+      </ul>
+      <h3>Usage, mirrors and a closed arena</h3>
+      <ul>
+        <li>
+          <a href="https://openrouter.ai/rankings">OpenRouter rankings</a>,
+          full: tokens processed, to 24 December 2026.
+        </li>
+        <li>
+          <a href="https://www.benchmarkalmanac.com/insights/reporting/"
+            >Benchmark Almanac's count of what labs report</a
+          >, full: 481 launch posts, 147 system cards, 1,106 benchmarks, 700
+          named by one lab.
+        </li>
+        <li>
+          <a href="https://blog.yupp.ai/winddown/">Yupp's wind-down post</a> and
+          <a
+            href="https://techcrunch.com/2026/03/31/yupp-ai-shuts-down-33m-a16z-crypto-chris-dixon/"
+            >TechCrunch's report</a
+          >, both full: the 31 March 2026 date, the site closing on 15 April,
+          1.3 million users, 800 to 900 models, and the $33M raised.
+        </li>
+      </ul>
+      <h3>Academic and routing</h3>
+      <ul>
+        <li>
+          <a href="https://arxiv.org/abs/2603.05075">UniM</a> (CVPR 2026):
+          abstract full, full text part, and the
+          <a href="https://any2any-mllm.github.io/unim/">project page</a> full.
+        </li>
+        <li>
+          <a href="https://arxiv.org/html/2308.02490v4">MM-Vet</a> (ICML 2024),
+          part: six capabilities, 16 integrations, GPT-4 as the evaluator.
+        </li>
+        <li>
+          <a href="https://mm-niah.github.io/">MM-NIAH</a> (NeurIPS 2024), full:
+          three tasks, two needle types, and the random-guess result on image
+          needles.
+        </li>
+        <li>
+          <a href="https://aclanthology.org/2026.findings-emnlp.2475.pdf"
+            >PRISM-VLM</a
+          >
+          (EMNLP 2026 Findings), part: seven axes, items from fifteen
+          benchmarks, and sycophancy nearly orthogonal to accuracy.
+        </li>
+        <li>
+          <a
+            href="https://openaccess.thecvf.com/content/CVPR2026/papers/Endo_Downscaling_Intelligence_Exploring_Perception_and_Reasoning_Bottlenecks_in_Small_Multimodal_CVPR_2026_paper.pdf"
+            >Downscaling Intelligence</a
+          >
+          (CVPR 2026), part: perception drops as much as reasoning when the
+          language model is shrunk.
+        </li>
+        <li>
+          <a href="https://arxiv.org/pdf/2504.05299v1.pdf">SmolVLM</a>, part: a
+          256M model under 1 GB of GPU memory, and a 2.2B one that rivals models
+          using twice the memory.
+        </li>
+        <li>
+          <a href="https://arxiv.org/html/2512.23562">VL-RouterBench</a> (CVPR
+          2026), part: the quality and cost matrices, 30,540 samples, 519,180
+          pairs, and the 1B to 78B model pool.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2601.17814">MMR-Bench</a> (ECCV 2026),
+          abstract full and full text part: 11,000 instances, 10 models, and the
+          33%-of-cost result.
+        </li>
+        <li>
+          <a href="https://arxiv.org/html/2511.06441"
+            >Routing among specialised experts</a
+          >, part: modality dispatch, and the 67% cut in reliance on costly
+          models.
+        </li>
+        <li>
+          <a href="../tts-arena/">The arena cost page</a>, full: the 12,000
+          votes, the 100 hours, the $40 of clips and the compute prices this
+          page reuses.
+        </li>
+      </ul>
+
+      <h2 id="could-not-check">
+        What this page could not check<button
+          class="permalink"
+          type="button"
+          data-section="could-not-check"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Nothing that mattered here was paywalled, so there is no PDF to fetch
+        from a library. What follows is what a browser would open and this fetch
+        did not, plus the one paper whose open copy would not load.
+      </p>
+      <ul>
+        <li>
+          <b>vlm-cpu-benchmark</b>, Zenodo,
+          <a href="https://doi.org/10.5281/zenodo.21797576"
+            >DOI 10.5281/zenodo.21797576</a
+          >. The DOI returned no content to the fetch, so its latency, memory
+          and energy figures are described from the record's abstract only. The
+          record page or the PDF in a browser would open it; it is open access,
+          not paywalled.
+        </li>
+        <li>
+          <b>HELM's leaderboard</b>,
+          <a href="https://crfm.stanford.edu/helm/latest/"
+            >crfm.stanford.edu/helm/latest</a
+          >. The page returned nothing to read, so only the maintenance policy
+          was used. The site in a browser would open it.
+        </li>
+        <li>
+          <b>Arena's Copilot Arena page</b>,
+          <a href="https://arena.ai/copilot-arena">arena.ai/copilot-arena</a>,
+          returned nothing, and the CMU blog post and the ICML 2025 paper on it
+          were seen in search results only. It is not cited above; the live
+          board in a browser would settle whether it is still running.
+        </li>
+        <li>
+          <b>The VBench and Open ASR leaderboards.</b> Their Hugging Face Space
+          apps did not render in the fetch, so only the headers and READMEs were
+          read; the per-model numbers on both are unchecked. A browser would
+          open them.
+        </li>
+        <li>
+          <b>The long papers.</b> UniM, MM-Vet, Downscaling Intelligence,
+          SmolVLM, VL-RouterBench, MMR-Bench and the specialised-expert paper
+          were cut at 50,000 characters, so their results tables past that point
+          were not read. Every number quoted from them is from the part that was
+          read. Their full texts are open.
+        </li>
+      </ul>
+      <footer>
+        <p
+          style="
+            color: #45544e;
+            font-size: 13px;
+            border-top: 1px solid #d9dfda;
+            padding-top: 14px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
