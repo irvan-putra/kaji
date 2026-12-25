@@ -89,15 +89,23 @@ This is the route that fits, and it is not a patuh binary at all. hk is one Rust
 - **How much work.** 2,346 lines of implementation and 20 check functions across 87 projects, plus a GitHub client, git plumbing and the report format. Weeks rather than days, and the icon pipeline is the part that cannot be estimated from line counts.
 - **Maintenance per check added later.** If the binary replaces `patuh.py` and CI runs the binary, one implementation and the same cost as today. If both stay, every new check is written twice, and that is the expensive option nobody names.
 
+## Before you roll this out
+
+Five things cost time in the pilot, and the next repository will hit all five.
+
+- **hk runs hook steps from outside the worktree.** A step of `sh ci/local-checks.sh` works in a terminal and fails from the hook with "cannot open ci/local-checks.sh". The command has to go through `git rev-parse --show-toplevel`.
+- **hk stashes untracked files before the hook runs.** A check script that is not committed cannot run from the hook at all, and the failure looks like a broken check rather than an uncommitted file. Commit the script first.
+- **Sourcing `ci/git-identity.sh` hides a deliberate mistake.** It exports `GIT_AUTHOR_*` and `GIT_COMMITTER_*`, which beat `git -c user.email=...`, so a "wrong identity" commit carries the right one and passes. The check reads `git var` and catches it; the pilot's first bad commit passed for exactly this reason.
+- **`mise.toml` and `hk.pkl` belong at the repository root.** Put them under `ci/` and mise says "hk is installed but not activated", which reads like a broken install.
+- **A fresh clone needs `mise trust` once.** Without it mise refuses the config it has not been told to trust.
+
 ## What I would do
 
-**Route 0 wins, and the patuh binary should not be built.** One command for an agent is `hk run check` after `hk install --global --mise` once per machine: hk runs the pure-JS checks and a patuh step over the files that changed, mise supplies the pinned versions, and no second installer exists to drift. A patuh binary would be a worse version of that, because it would have to reimplement the runner, the file selection and the tool installation that hk already does, and it would still be Python inside.
+**The pilot settled it: no binary is needed for the local group.** In daya and then denyut, three files and a workflow give one command, `hk run check`, that runs patuh's local rules over changed files: identity, guard copies, pins and the disclosure files. mise pins hk, hk installs the hook, and the CI job runs the same command with nothing written twice. In daya it is green on the branch and on main, and a commit carrying the wrong address turned it red at the identity step, which is the test that matters. The local run takes about half a second.
 
-**And the binary would still overclaim on accessibility.** With axe in jsdom it would run the structural rules and miss contrast and layout, so it would report a clean accessibility pass on a page that Chrome fails. A check that cannot see the failing half has to say so, which is the same coverage line again, in the place where it matters most.
+**So the shape is three files, not one artefact.** `mise.toml` pins the tools, `hk.pkl` names the steps, `ci/local-checks.sh` holds the rules, and a workflow calls the same command. patuh keeps what needs a token and the icon family, and loses the runner. What is left for patuh to add is the one thing no tool supplies: an offline run that names every check it did not perform, so silence cannot read as a pass.
 
-**What is left for patuh, and it is not nothing.** The coverage line: an offline run that names every family check it did not perform, so an agent reading the output cannot mistake silence for a pass. That is the one part of his ask that no tool supplies, and it is a few lines in `main()` and a test. With it, `hk run check` plus that line gives exactly what he asked for: the same verdict as CI on the local group, one command, and a statement of what was not checked.
-
-**If he wants one artefact anyway, route 1 is the cheap one.** A frozen build keeps one implementation, and it removes the Python step on Windows, where that step is real. Its price is 25 to 35 MB per platform for patuh alone, over 100 MB if node comes along for the JS checks, plus a build and a signature per platform. Route 2 only if the goal is to stop shipping Python at all, and then it should replace `patuh.py` outright rather than sit beside it.
+**What the binary would have bought, and what it would have cost.** A single file would remove the mise install on a machine that has neither mise nor hk. For that it would carry a Python runtime, and node if the JS checks came along, and it would still not cover the token half or a renderer for contrast. Against three files that already work, in a family that already pins its tools with mise, that is not a trade worth making.
 
 ## Unverified
 
