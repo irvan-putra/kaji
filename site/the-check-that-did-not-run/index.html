@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The check that passed without running</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      .finding {
+        margin: 18px 0;
+        padding: 14px 18px;
+        background: #eef2ec;
+        border-left: 4px solid #176b60;
+      }
+      .mark {
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #176b60;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Reference &middot; 26 Dec 2026</nav>
+    <main>
+      <p class="tag">REFERENCE</p>
+      <h1>The check that passed without running</h1>
+
+      <p class="finding">
+        <strong>The finding.</strong> A green line says that nothing the check
+        executed failed. It does not say the check executed the thing you think
+        it did. Four shapes keep producing that gap in this work: a check run
+        against a stale input, a check comparing the wrong field, a check that
+        measures nothing, and a check that passes while doing nothing at all.
+        Each one reports success, and each one is cheap to catch if the check is
+        asked to say what it actually did.
+      </p>
+
+      <p>
+        Two of the four happened in one night, in two different tools, which is
+        why this page exists. None of it is a tooling defect in the ordinary
+        sense. The tools did what they were told and reported it honestly. The
+        failure was in reading a green result as a statement about work rather
+        than about the run.
+      </p>
+
+      <h2 id="stale-input">
+        One: the input was stale
+        <button
+          type="button"
+          class="permalink"
+          data-section="stale-input"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> On the night of 25 December 2026, a
+        new test was added to a Maven module and the suite was run. It printed
+        <code>Tests run: 2</code> and passed. The new test was the third. The
+        module's compiled classes were stale, so the test class that ran was the
+        old one and the new test had not run at all.
+      </p>
+      <p>
+        <span class="mark">argued</span> The number was in the output the whole
+        time. Nobody was reading it as a count, only as a pass. A suite that
+        reports how many tests it ran gives you the cheapest possible assertion
+        about itself, and almost nobody asserts on it: the expected count is
+        known when the test is written, so <code>Tests run: 3</code> is the
+        claim that the new test exists.
+      </p>
+
+      <h2 id="wrong-field">
+        Two: the comparison used the wrong field
+        <button
+          type="button"
+          class="permalink"
+          data-section="wrong-field"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> The same night, a sweep checked which
+        Android platform classes a set of repos import against a list of
+        Robolectric shadows. It compared the third segment of each import name
+        against the shadow list. So
+        <code>android.hardware.camera2.CameraDevice</code> was checked as
+        <code>camera2</code>, and every deep import came out unshadowed. The
+        counts were published in a message before the error was found and
+        corrected.
+      </p>
+      <p>
+        <span class="mark">argued</span> Two things would have caught it before
+        anyone read the numbers. Comparing the last segment, which is the class
+        name, is the obvious fix, and it is the kind of fix that gets made once
+        and forgotten. The second is to make the check prove it matched anything
+        at all: if the shadow list and the import list never meet on a single
+        known case, the result is not "nothing is shadowed", it is "the
+        comparison is broken". A positive control costs one line.
+      </p>
+
+      <h2 id="measures-nothing">
+        Three: the check measured nothing
+        <button
+          type="button"
+          class="permalink"
+          data-section="measures-nothing"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> On 22 December 2026, in the jumpa
+        repo, sixteen JVM tests passed and the coverage report said 9.2% of
+        instructions. The classes the tests exercised were reported at zero. A
+        classloader decided which copy of the classes was measured, and it was
+        not the one the tests ran against. Nothing in the output said anything
+        was wrong.
+      </p>
+      <p>
+        <span class="mark">measured</span> The same shape appears in the cetakan
+        audit of 10 December 2026, where six checks were found to pass without
+        proving anything, including a JavaScript coverage step that could never
+        fail. Those are written up on
+        <a href="../test-honesty/"
+          >Tests and checks in cetakan that pass without earning it</a
+        >
+        and are not repeated here.
+      </p>
+
+      <h2 id="does-nothing">
+        Four: the check passed and did nothing
+        <button
+          type="button"
+          class="permalink"
+          data-section="does-nothing"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> On 16 December 2026 a deploy went
+        green and published nothing. A guard stopped the publish step, the job
+        still reported success, and the deployment record did not name the
+        commit it had checked out. The full case, with the run numbers, is on
+        <a href="../coverage-and-deploy/"
+          >the bendang coverage and deploy review</a
+        >.
+      </p>
+      <p>
+        <span class="mark">argued</span> This is the purest version of the
+        pattern: the job's green means "no step failed", and a step that exits
+        early without doing its work has not failed. The fix is not a better
+        exit code. It is to make the job state what it produced, so that
+        producing nothing is a failure.
+      </p>
+
+      <h2 id="the-rule">
+        The rule, and what it costs
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-rule"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> Every check should be able to answer
+        three questions in its own output: how many things did I look at, which
+        input did I look at, and what would have made me fail. If the answer to
+        the first is zero, the check fails. If the answer to the second is a
+        cache, a stale build or a path nobody chose, the check is measuring
+        something else.
+      </p>
+      <p>
+        <span class="mark">argued</span> The cost is small and the returns are
+        uneven, which is why it does not happen by default. Asserting a test
+        count is one line per suite. A positive control is one line per
+        comparison. Making a job name its artifact is a few lines. Against that,
+        the failure it prevents is a page, a message or a decision built on a
+        number that was never measured, and the correction afterwards costs more
+        than the check ever would have.
+      </p>
+      <p>
+        <span class="mark">argued</span> There is a second-order version worth
+        naming, because it happened in the same sweep: a page that publishes
+        counts should say how the counts were computed. A number with a method
+        next to it can be checked by a reader. A number without one can only be
+        believed.
+      </p>
+
+      <h2 id="sources">
+        Sources read<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The night of 25 to 26 December 2026 in Irvan's conversation with
+          Instinct: the Maven run that printed <code>Tests run: 2</code> and
+          passed, and the import sweep that compared the third segment.
+        </li>
+        <li>
+          <a href="../robolectric-jacoco/"
+            >Robolectric and JaCoCo: a green suite that measures nothing</a
+          >, 22 Dec 2026: the classloader case, with the before and after
+          numbers.
+        </li>
+        <li>
+          <a href="../test-honesty/"
+            >Tests and checks in cetakan that pass without earning it</a
+          >, 10 Dec 2026: six findings in the template repo.
+        </li>
+        <li>
+          <a href="../coverage-and-deploy/"
+            >The bendang coverage and deploy review</a
+          >, 16 Dec 2026: the deploy that went green and published nothing, with
+          the run numbers.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
