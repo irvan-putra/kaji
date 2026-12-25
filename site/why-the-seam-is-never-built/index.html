@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Why the testable seam never gets built</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      .finding {
+        margin: 18px 0;
+        padding: 14px 18px;
+        background: #eef2ec;
+        border-left: 4px solid #176b60;
+      }
+      .mark {
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #176b60;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Reference &middot; 26 Dec 2026</nav>
+    <main>
+      <p class="tag">REFERENCE</p>
+      <h1>Why the testable seam never gets built</h1>
+
+      <p class="finding">
+        <strong>The finding.</strong> A seam that makes code testable is a
+        design-time cost paid by the person writing the feature, and the benefit
+        is collected later by whoever writes the test, often someone else. That
+        is why it usually does not get built, and why end-to-end testing wins by
+        default: it needs no agreement, no design work, and it tests the thing
+        that actually ships. Making the test cheaper does not fix that. The
+        expensive half was never typing the test.
+      </p>
+
+      <p>
+        Irvan put it in one line on 26 December 2026, after a night of watching
+        this happen: people think it is better to just run end-to-end tests, so
+        nobody invests in better abstraction to test. This page is the mechanism
+        behind that sentence, with what the night cost as the evidence.
+      </p>
+
+      <h2 id="two-bills">
+        Two bills, paid by different people
+        <button
+          type="button"
+          class="permalink"
+          data-section="two-bills"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> The night's work split cleanly into
+        two kinds. The first was design: reading how the app reaches the
+        platform (through <code>CameraManager.openCamera</code>, not by
+        constructing a device), finding that the test framework already ships a
+        shadow at that level, and removing a seam that had been carved around a
+        loop the shadow could drive. The second was test writing: assertions,
+        fixtures and a snapshot. The second kind took minutes. The first took
+        hours, and almost all of the hours went into being wrong about what
+        could be faked.
+      </p>
+      <p>
+        <span class="mark">argued</span> Those two kinds of work are paid by
+        different people at different times. The design is paid now, by the
+        person who wanted the feature. The test is paid later, by the person who
+        inherits the file, and in a small project that is the same person three
+        weeks on, which is exactly far enough away to feel like somebody else.
+        Nothing in that arrangement rewards the design work, because the reward
+        is a number on a report that the design work did not produce.
+      </p>
+
+      <h2 id="why-end-to-end">
+        Why end-to-end looks like the honest choice
+        <button
+          type="button"
+          class="permalink"
+          data-section="why-end-to-end"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> End-to-end has a moral argument that a
+        seam does not. It runs the code that ships, in the place it ships to,
+        and nobody has to trust a stand-in. A seam, by contrast, is a shape you
+        invented: a test that passes against it proves your imitation behaves,
+        not that the real thing does. When a team is choosing under time
+        pressure, "test what ships" is both easier to defend and easier to do,
+        so it wins even when it is slower and flakier.
+      </p>
+      <p>
+        <span class="mark">measured</span> The limit of that argument showed up
+        on the same night. A whole screen ran end to end on a laptop against the
+        framework's own imitation of the camera, and the picture was never
+        checked, because the imitation returns no frames. End-to-end only tests
+        what ships when the thing you shipped can run outside the phone, and for
+        a camera, a widget or a sensor, it cannot.
+      </p>
+
+      <h2 id="what-ai-changed">
+        What AI changed, and what it did not
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-ai-changed"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> The common claim is that AI makes
+        writing tests cheap, so the reason for skipping them is gone. The first
+        half is true and the second does not follow. Writing the test was never
+        the expensive part of the night. Every costly moment was a wrong belief
+        about what could stand in for the real code: that no camera device could
+        exist off a phone, that a microphone read loop needed a seam, that a
+        filter had to be written rather than a shadow found.
+      </p>
+      <p>
+        <span class="mark">argued</span> Those beliefs are not fixed by
+        generating more test code. They are fixed by reading the platform and
+        the test framework, which is the same design work as before, and which
+        an agent can help with only if somebody asks it to. So AI moves the
+        price of the cheap half closer to zero and leaves the expensive half
+        where it was. The ratio gets worse, not better, for anyone who reads the
+        cheap half as the whole job.
+      </p>
+
+      <h2 id="what-works">
+        What does get a seam built
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-works"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> Three things work, and none of them is
+        an argument about craftsmanship. The first is to make the cost visible
+        where it is paid: a coverage gate on the file the author just wrote puts
+        the red lines in front of the person who can restructure them, in the
+        same sitting, instead of in a report nobody reads. That is what the gate
+        on these repos does, and it is why the seam work happened at all.
+      </p>
+      <p>
+        <span class="mark">measured</span> The second is to look for a seam that
+        already exists before building one. Both of the night's failures were
+        that mistake in opposite directions: a device constructed four ways when
+        the app opens it through a manager the framework already shadows, and a
+        seam carved around a loop a shadow could drive. The framework ships
+        imitations for most platform edges, and checking costs minutes.
+      </p>
+      <p>
+        <span class="mark">argued</span> The third is the design rule that makes
+        the question small: keep the logic in plain functions and classes and
+        the screen thin, so the untestable part is only the drawing. Then the
+        seam is not a separate project, it is the ordinary shape of the code.
+      </p>
+      <p>
+        <span class="mark">argued</span> The general lesson is the one the night
+        kept producing. A cost that lands on one person and a benefit that lands
+        on another does not get paid by asking nicely, and it does not get paid
+        by making the benefit cheaper. It gets paid when the cost becomes
+        visible to the person who owes it, at the moment they can still avoid
+        it.
+      </p>
+
+      <h2 id="sources">
+        Sources read<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The night of 25 to 26 December 2026 in Irvan's own conversation with
+          Instinct: the camera routes, the microphone seam, the coverage numbers
+          and the two failures described above. The measurements are on
+          <a href="../platform-you-do-not-control/"
+            >The platform you do not control</a
+          >
+          and
+          <a href="../coverage-and-the-compiler/"
+            >The coverage number measures code you did not write</a
+          >.
+        </li>
+        <li>
+          <a href="https://www.jacoco.org/jacoco/trunk/doc/changes.html"
+            >JaCoCo's change log</a
+          >, read 26 Dec 2026: the filters arrive one compiler quirk at a time,
+          each with its own issue number, which is the same pattern at the
+          tooling layer.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
