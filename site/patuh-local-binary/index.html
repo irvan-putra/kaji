@@ -571,6 +571,62 @@
         </li>
       </ul>
 
+      <h2 id="route-3">
+        Route 3: one Rust binary with WRY for the cross-engine pass<button
+          class="permalink"
+          type="button"
+          data-section="route-3"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the correction that changes the price. WRY is one Rust crate
+        over the platform webviews: WKWebView on macOS, WebView2 on Windows,
+        WebKitGTK on Linux, Android's WebView. The three harnesses I first
+        priced are one dependency, and the cross-engine pass is feasible in CI,
+        not only on a desktop.
+      </p>
+      <ul>
+        <li>
+          <b>Driving a page without a window.</b>
+          <code>WebViewBuilder::with_visible(false)</code> creates the webview
+          hidden, and <code>evaluate_script</code> runs the same axe-core build
+          in it, with <code>with_ipc_handler</code> taking the JSON back out.
+        </li>
+        <li>
+          <b>Linux in a container.</b> A virtual display is the whole trick:
+          WebKitGTK plus <code>xvfb-run</code>, the same way headless Chrome
+          runs in a container. Only X11 is supported unless the GTK build is
+          used, and GTK wants a display, which is what Xvfb provides.
+        </li>
+        <li>
+          <b>What that image weighs, measured.</b> On Debian trixie amd64,
+          WebKitGTK, JavaScriptCore, GTK3, libsoup3 and xvfb together are about
+          38 MB of packages and 145 MB installed. Chromium is 90 MB and 324 MB.
+          The WebKit path is lighter than the browser the gate uses today, so
+          weight is not the argument for Chrome either.
+        </li>
+        <li>
+          <b>macOS and Windows need no display at all.</b> WKWebView and
+          WebView2 are part of the OS, so the same binary is the local
+          cross-engine runner there with nothing installed.
+        </li>
+        <li>
+          <b>Gate or report.</b> It can run as a gate, and it should still not
+          be one: a WebKit failure means "this might break elsewhere", not "this
+          will fail your push", and a gate whose reds mean two different things
+          stops being a gate. So the gate stays the jsdom structural run plus
+          the pure-JS checks, and the cross-engine pass is a job of its own on
+          three runners, reporting and never blocking. Whether WebKitGTK under
+          Xvfb is stable enough to report reliably is the open question, and the
+          one thing here I did not measure: compositing and GPU paths are where
+          that setup is known to be flaky.
+        </li>
+      </ul>
+
       <h2 id="recommendation">
         What I would do<button
           class="permalink"
@@ -659,6 +715,29 @@
         </button>
       </h2>
       <ul class="sources">
+        <li>
+          <a href="https://github.com/tauri-apps/wry">WRY</a> and its
+          <a href="https://docs.rs/wry/latest/wry/struct.WebViewBuilder.html"
+            >WebViewBuilder reference</a
+          >: read, for the platform engines, <code>with_visible</code>,
+          <code>evaluate_script</code>, the IPC handler, and the WebKitGTK and
+          X11 requirements on Linux.
+        </li>
+        <li>
+          Debian trixie package pages for
+          <a href="https://packages.debian.org/trixie/libwebkit2gtk-4.1-0"
+            >libwebkit2gtk-4.1-0</a
+          >,
+          <a
+            href="https://packages.debian.org/trixie/libjavascriptcoregtk-4.1-0"
+            >libjavascriptcoregtk-4.1-0</a
+          >,
+          <a href="https://packages.debian.org/trixie/libgtk-3-0t64"
+            >libgtk-3-0t64</a
+          >, <a href="https://packages.debian.org/trixie/xvfb">xvfb</a> and
+          <a href="https://packages.debian.org/trixie/chromium">chromium</a>:
+          read, for the download and installed sizes quoted above.
+        </li>
         <li>
           <a href="https://github.com/dequelabs/axe-core">axe-core</a>: read,
           and run in jsdom against three inputs with the same build the site's
