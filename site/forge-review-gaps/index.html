@@ -18,7 +18,10 @@
         argument of ours rather than stating it as fact: the AI-native tools
         mostly make the writing cheaper, which is the half that is already
         cheap, and none of them make the reading cheaper, which is the half that
-        costs him.
+        costs him. The test came back partly against us: the labs that write the
+        most AI code have built review surfaces of their own, so the argument
+        narrows rather than stands as written, and the two sections below say
+        where and how.
       </p>
       <div class="callout">
         <p>
@@ -256,8 +259,198 @@
         </li>
       </ul>
 
+      <h2 id="the-labs">
+        The labs built their own forge<button
+          type="button"
+          class="permalink"
+          data-section="the-labs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the gap Irvan caught in the first version of this page, and it
+        is the most important part of the story: the companies with the most
+        AI-written code did not wait for the products above. They built their
+        own forge, and one of them opened part of it.
+      </p>
+      <p>
+        <b>Anthropic: Scion and Antique.</b> Anthropic
+        <a href="https://www.anthropic.com/research/redesigning-source-control"
+          >replaced git</a
+        >
+        for its monorepo with Scion, a version control system built in house,
+        and moved the whole monorepo onto it in five months. The reasons are his
+        problem at a larger scale: a main-branch history of almost 100 GB, a
+        compressed working copy over 25 GB, and about 25 million checkouts a day
+        for CI, which git served through several hundred mirrors until the
+        mirrors ran out of disk. Merges went from about 2,500 a day in May 2026
+        to over 30,000 a day in September, and coverage reading their own chart
+        puts the peak at 30,401 on 9 September.
+      </p>
+      <p>
+        The review surface built alongside it is called Antique, and one
+        sentence of theirs is why this section exists: the review tooling "can
+        express complex semantic constraints on approvals, which lets us
+        differentiate simple things like comment-only changes from sensitive
+        logical changes, so that human reviewers can focus on the most
+        consequential changes." Seven people built Scion, Antique and half a
+        dozen related systems and finished the migration in five months.
+        <i>What it fixes:</i> which changes deserve a person's attention,
+        decided by what the change is rather than by who asked.
+        <i>What it does not:</i> it is closed and bespoke, and Anthropic says a
+        public version would be hard to make useful; nothing published says what
+        its reading page does at phone width, or where a decision lives.
+      </p>
+      <p>
+        It also connects to Sapling above rather than standing apart from it:
+        Anthropic names Google's Piper and Meta's Sapling as the prior art it
+        built on, and specifically Sapling's server, Mononoke, and its Bonsai
+        data model. Sapling is the ancestor; Scion is the same idea rebuilt for
+        agents.
+      </p>
+      <p>
+        <b>The attribution dispute, and why it belongs on this page.</b> The
+        first account of Scion credited Google's Piper and Meta's Sapling, and
+        Rain Paharia, who helped build Mononoke at Meta and now works at Oxide,
+        said that was too general: Sapling names both a client and a system, and
+        the specific debt was to Mononoke, the server, and the Bonsai data model
+        under it. Paharia's post of 14 October sets Anthropic's description of a
+        Scion changeset beside their own 2022 description of a Bonsai changeset,
+        and the same for derived data, and calls the resemblance deeper than a
+        shared idea. A follow-up on 15 October went further and alleged copying
+        on purpose, citing private confirmation and an overlap in personnel that
+        the post does not name.
+      </p>
+      <p>
+        What happened next is the part worth keeping. Anthropic's author, Nick
+        G., replied on Hacker News the same day: the post credited Sapling
+        because that is how Meta names the whole system, a footnote would name
+        Mononoke, and the Bonsai model had been an inspiration rather than
+        something to hide. The footnote was added on 15 October, and Paharia's
+        own update says sufficient attribution has been added, standing by the
+        posts as written. Gergely Orosz's verdict was blunter: poor form that it
+        took a public complaint. And the person who led Mononoke at Meta put the
+        practical version on LinkedIn while it was running: at Facebook they
+        handled similar volume in 2021, and if he were building Scion's server
+        he would have started from Mononoke's open source repository.
+      </p>
+      <p>
+        Stated as what it is, an allegation and not a finding: the public
+        technical record shows substantial shared architecture between Mononoke
+        and Scion, the credit for it was made specific only after a public
+        complaint, and the claim about intent rests on evidence Paharia has not
+        published. What the episode shows for this page's own question is
+        smaller and harder to dismiss: a design that came out of one company's
+        monorepo was still the best starting point for the next company's, and
+        the only person in a position to check the debt was someone who had been
+        inside the original. That is the reading problem, in his terms, turned
+        on the tools themselves.
+      </p>
+      <p>
+        <b>OpenAI: keep git, rebuild underneath it.</b> OpenAI went the other
+        way. Pando is a new backend for git repositories that keeps the git
+        protocol and the client, so the way the team works did not change:
+        median push latency fell by nearly five times, and it now serves close
+        to a petabyte of git data a day. Reporting from a conference talk by an
+        OpenAI go-to-market lead adds an internal tool called Flow that queues
+        human reviews; that is a second-hand line, not a published description.
+      </p>
+      <p>
+        <b>Meta: automate the low-risk read.</b> Two papers describe the review
+        side rather than the writing side. RADAR classifies each diff by
+        authorship and source, applies eligibility gates, static heuristics, a
+        learned risk score, model review and validation, then lands what
+        qualifies: 535,000 diffs reviewed and 331,000 landed, with a revert rate
+        a third of the diffs it did not touch. ARCTIC goes at the harder half:
+        it predicts why a change was made from conversation logs and metadata,
+        measures the drift between that intent and what the agent produced, and
+        ranks the parts of a diff that most need a human.
+      </p>
+      <p>
+        <b>Google: review the design, not only the diff.</b> Google's
+        Elephant-Goldfish Model plugin was internal before it was open sourced
+        in October 2026 under Apache-2.0. One session holds the context and
+        drafts a specification; reviewers with no memory of that conversation
+        read it fresh; the person makes the trade-offs and approves.
+        <i>What it fixes:</i>
+        the decisions that otherwise get made silently while the code is
+        written.
+        <i>What it does not:</i> it is a harness for agents rather than a forge,
+        and what it reviews is a document.
+      </p>
+      <p>
+        Against his three failures, this is the honest score. The phone-sized
+        diff is not fixed anywhere found: the labs moved the problem instead, by
+        reviewing on the server (Scion), by automating the low-risk majority
+        (RADAR), or by moving review earlier, to the spec (Google). Why a number
+        moved has one real attempt, ARCTIC, and it infers the reason from
+        conversation logs rather than giving the commit a field for it. The
+        decision recorded beside the code is still missing, though a spec
+        written before the code is the nearest thing to it.
+      </p>
+
+      <h2 id="the-pyramid">
+        A practitioner's answer: move the checks down<button
+          type="button"
+          class="permalink"
+          data-section="the-pyramid"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Irvan asked for this one by name, and it is the other side of the same
+        question. Lauren Tan, who posts as poteto and works on the Grok Bot app
+        and its client framework, Dune, answered it from a working team rather
+        than from a lab's forge: put the checks as low as they will go, so that
+        a person only ever reads what nothing below caught. Her own page on Kaji
+        (<a href="https://vanipy.com/kaji/software-factory/">the tooling list</a
+        >) records the seven groups of techniques; what follows is the part that
+        bears on this note.
+      </p>
+      <p>
+        <b>The pyramid.</b> The cheap layers sit in the codebase: a shape that
+        makes the mistake impossible to write, a lint that reads every line, a
+        test on what comes out, a model checker that walks every order, a
+        restart that lands in the same state, the same command on your machine
+        and in CI. Above them sit the expensive ones, the rules file or skill
+        that asks a model nicely and does nothing when it is skipped, and above
+        that a person, reading the same class of mistake again. Prose and review
+        are the layers that cost the most, so her argument is to keep them the
+        smallest. When the same mistake arrives twice it moves up: her
+        <code>/correct</code> turns the note into a check in the highest layer
+        that can hold it, and then it fails by itself.
+      </p>
+      <p>
+        <b>Fix the loop before you automate it.</b> Her line, and the reason it
+        belongs here: a factory is just a trigger on an agent loop. Automate a
+        low-trust loop, where the agent writes and a person checks, and you get
+        what she calls a thousand pull requests that are all crap, arriving on
+        their own. The loop is ready when the agent writes code it can verify
+        itself; only then does the trigger help. Her team's talk description
+        puts the result at 11,000 pull requests in one month with a revert rate
+        around 0.5%, with an agent doing the first pass. pstack, her plugin of
+        skills, is public under the MIT licence.
+      </p>
+      <p>
+        <b>How it sits beside Antique.</b> Both answer "who reads this change",
+        from opposite ends. Antique decides which changes deserve a person by
+        looking at what the change is. She arranges that most changes never
+        reach a person, because a machine below already stopped them. Neither
+        setup is available to anyone outside its own organisation: Antique is
+        closed, and her loop runs on her team's framework, CI and harness, even
+        though the plugin itself can be installed. What it does not touch is the
+        rest of his list: a diff at phone width, and a decision recorded where
+        the code lives.
+      </p>
+
       <h2 id="the-argument">
-        The argument, and what would contradict it<button
+        The argument, and what the evidence did to it<button
           type="button"
           class="permalink"
           data-section="the-argument"
@@ -268,31 +461,54 @@
         </button>
       </h2>
       <p>
-        Ours, not a fact: the AI-native tools are aimed at the writing half,
-        which is now the cheap half, and none of them is aimed at the reading
-        half, which is the half that costs him. The evidence for it is the shape
-        of what the vendors promise. Every one of them sells a first pass, a
-        second opinion, or a summary; not one of them publishes a measured
-        reduction in the time a person spends reading a change, and the ones
-        that mention the human at all hand the decision back to them.
+        The first version of this page ended with an argument of ours: the
+        AI-native tools are aimed at the writing half, which is now the cheap
+        half, and none of them at the reading half, which is the half that costs
+        him. Irvan caught what that left out, and the section above is what he
+        was pointing at. <b>The argument does not survive as written.</b>
       </p>
       <p>
-        What would contradict it: a tool that reports reviewer time saved rather
-        than comments produced; a forge that renders a large change at phone
-        width instead of refusing it; or a review flow that records the reason
-        for a change where the code lives. None of the pages read for this note
-        does any of those three, and two of them are older ideas that the newer
-        products did not pick up: Gerrit's per-commit review and its attention
-        set are review-side fixes from long before this wave, and the tools
-        advertising AI collaboration have not adopted them.
+        What the evidence shows is not that nobody works on the reading side.
+        The labs that write the most AI code have all published work on it: Meta
+        on automating the low-risk read and on inferring why a change was made,
+        Google on reviewing a design before any code exists, Anthropic on
+        routing a reviewer's attention by what a change is. The claim that the
+        newer tools only make writing cheaper is false for the companies that
+        had the problem worst.
+      </p>
+      <p>
+        What survives is narrower, and it is worth saying plainly. All of it was
+        built inside a lab, for that lab's own monorepo or harness, and none of
+        it is a thing a person on GitHub can switch on today. Antique is closed,
+        and Anthropic says a public version would be hard to make useful. RADAR
+        and ARCTIC are papers about Meta's internals. Google's plugin is open
+        source, and it reviews a specification inside an agent harness rather
+        than a diff on a phone. The products sold to everyone else still sell a
+        first pass and hand the decision back, and none of them publishes
+        reviewer time saved.
+      </p>
+      <p>
+        So the corrected argument, ours: the reading-side fixes exist, and they
+        belong to the companies that could afford to build a forge and a review
+        surface for themselves. What is left for everyone else is the same as
+        before, which is his three failures, two of them untouched.
+      </p>
+      <p>
+        The strongest support for his framing is not a gap in the market. It is
+        that the labs reached his diagnosis on their own and acted on it by
+        building in house: "coding is no longer the bottleneck", Anthropic
+        wrote, the bottleneck is the infrastructure built for human scale. A
+        person with one repository and a phone cannot build Antique. That
+        asymmetry is worth keeping from this note, and the observation behind it
+        is his.
       </p>
       <p>
         The half that did get cheaper is real. Writing a change, splitting it,
         restacking it, and getting a first pass on it are all easier than they
         were, and Sapling, Jujutsu and the stacking tools deserve the credit for
-        the first two. But his three failures from one evening were all on the
-        reading side, and nothing in the landscape above would have caught any
-        of them.
+        the first two. His three failures from one evening were all on the
+        reading side, and none of the systems above would have caught any of
+        them for him: they were built for a monorepo, not for a phone.
       </p>
 
       <h2 id="sources">
@@ -377,6 +593,132 @@
           their own pages, each read in part.
         </li>
         <li>
+          <a
+            href="https://www.anthropic.com/research/redesigning-source-control"
+            >Anthropic on redesigning source control</a
+          >
+          (13 October 2026): Scion, the migration off git, Antique, the semantic
+          constraints on approvals, seven people in five months, and the merge
+          rate going from about 2,500 a day in May to over 30,000 in September.
+          Read in full.
+        </li>
+        <li>
+          <a
+            href="https://blog.pragmaticengineer.com/the-pulse-anthropic-builds-its-own-source-control-system/"
+            >The Pragmatic Engineer on Scion and Antique</a
+          >
+          (22 October 2026): that Scion is closed source, Antique's Go and React
+          stack, and how the seven split their work. Read in full.
+        </li>
+        <li>
+          <a
+            href="https://hackernoon.com/claude-merged-30401-changes-in-one-day-git-couldnt-keep-up"
+            >HackerNoon on the 30,401 day</a
+          >
+          (13 November 2026): the 9 September peak, read off Anthropic's own
+          chart, and a checkout time that fell from 7.1 minutes to 5.1 seconds.
+          Read in full.
+        </li>
+        <li>
+          <a href="https://openai.com/index/scaling-git-at-openai/"
+            >OpenAI on scaling git</a
+          >
+          (2 November 2026): Pando, keeping the git protocol and the client,
+          median push latency down nearly five times, and close to a petabyte of
+          git data a day. Read in full.
+        </li>
+        <li>
+          Meta's <a href="https://arxiv.org/abs/2605.30208">RADAR</a> and
+          <a href="https://arxiv.org/abs/2607.29516">ARCTIC</a> papers:
+          automated review of low-risk diffs, then intent prediction, drift and
+          code spotlight for AI-written changes. Read as abstracts.
+        </li>
+        <li>
+          Google's
+          <a
+            href="https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html"
+            >Elephant-Goldfish Model plugin announcement</a
+          >
+          and its
+          <a href="https://github.com/google/elephant-goldfish-model"
+            >repository</a
+          >: an internal plugin open sourced under Apache-2.0. Read in part: the
+          announcement and the repository README.
+        </li>
+        <li>
+          Rain Paharia on the resemblance:
+          <a href="https://sunshowers.io/posts/anthropic-mononoke/"
+            >Anthropic's Scion is heavily inspired by Mononoke</a
+          >
+          (14 October 2026) and
+          <a href="https://sunshowers.io/posts/anthropic-mononoke-2/"
+            >More on Anthropic's Scion ripping off Mononoke</a
+          >
+          (15 October 2026, with the update that sufficient attribution had been
+          added). Read in full.
+        </li>
+        <li>
+          <a href="https://news.ycombinator.com/item?id=50107559"
+            >Nick G.'s reply on Hacker News</a
+          >
+          (15 October 2026): why Sapling was credited, the footnote that
+          followed, and what inspired the work. Read in full.
+        </li>
+        <li>
+          <a
+            href="https://magica.com/news/anthropic-scion-mononoke-attribution-dispute"
+            >Magica's account of the dispute</a
+          >
+          (15 October 2026): the timeline, and the line that the technical
+          record supports substantial shared architecture but does not by itself
+          establish intent. Read in full.
+        </li>
+        <li>
+          <a
+            href="https://disputeindex.com/cases/anthropic-scion-mononoke-credit-attribution-rain"
+            >The Dispute Index's case page</a
+          >
+          (16 October 2026): the statements on both sides, and Orosz's comment
+          that it was poor form it took a public complaint. Read in part.
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/posts/alexhornby_redesigning-source-control-at-anthropic-activity-7516275001772310528-pgkb"
+            >Alex Hornby's LinkedIn comment</a
+          >
+          (14 October 2026), from the person who led Mononoke at Meta. Read in
+          part: the post page as served without signing in.
+        </li>
+        <li>
+          <a
+            href="https://techgig.com/news/ai/openai-software-factory-shifts-engineering-bottlenecks-from-writing-code-to-requirements/136888802"
+            >TechGig's report from QCon AI New York</a
+          >
+          (20 December 2026): an OpenAI tool called Flow that queues human
+          reviews. Read in part; a conference talk, reported second hand.
+        </li>
+        <li>
+          Wayne Chiu's notes on Lauren Tan's method:
+          <a href="https://wayne.is-a.dev/blog/poteto-seven-layers/"
+            >the seven layers</a
+          >
+          (8 December 2026) and
+          <a href="https://wayne.is-a.dev/blog/poteto-software-factory/"
+            >fix the loop before you automate it</a
+          >
+          (14 December 2026), the second carrying the 11,000 pull requests and
+          the 0.5% revert rate from her talk description. Read in full.
+        </li>
+        <li>
+          <a
+            href="https://pjfp.com/lauren-tan-software-factories-fix-loop-before-automating/"
+            >PJFP's write-up of her stream with Matt Palmer</a
+          >
+          (11 December 2026): the low-trust and high-trust loops, and the second
+          version of her pyramid with prose and review at the expensive top.
+          Read in full.
+        </li>
+        <li>
           Irvan's own work, linked where it bears:
           <a href="https://vanipy.com/kaji/honesty/">the honesty page</a>,
           <a href="https://vanipy.com/jejak/">Jejak</a> and
@@ -387,7 +729,9 @@
       <p class="muted">
         Nothing here was tested by opening a large pull request on a phone, and
         no vendor was asked for numbers. The three failures are Irvan's own
-        account of one evening, and the argument in the middle is ours.
+        account of one evening. The argument is ours, and so is the correction:
+        he found the gap, and the evidence narrowed the claim rather than
+        confirming it.
       </p>
     </main>
     <footer>
