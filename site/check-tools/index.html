@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Our five check tools: the job, the reason, the cost</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 25 Dec 2026</nav>
+      <h1>
+        The tools our checks are built on: mise, hk, axe-core, patuh and cacah
+      </h1>
+      <p>
+        On 25 December 2026 Irvan asked where the reasoning behind our check
+        tools is kept. Part of it was written and part of it lived only as a
+        comment at the top of a script, so this page is the one place for it:
+        for each tool, the job it does, why that tool rather than the
+        alternatives, what it costs in time or money, and where the per-repo
+        table lives. The long comparisons stay on their own pages, linked from
+        here and not copied.
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Everything below was read from the repositories at
+        head on 25 December 2026: the <code>mise.toml</code>,
+        <code>mise.lock</code>, <code>hk.pkl</code>,
+        <code>ci/local-checks.sh</code> and <code>docs/checks.md</code> of each
+        repo named, the two <code>package.json</code> files that pin axe-core,
+        patuh's README and <code>patuh.py</code>, and cacah's README and its
+        three open issues. axe-core's licence was read from its own LICENSE
+        file, and Lighthouse's from its <code>package.json</code>. Page counts
+        are counted from the clones: 31 pages in bendang, 267 audited in kaji.
+        The jsdom-versus-renderer split is the measurement published on
+        <a href="../patuh-local-binary/">the patuh binary note</a>, not re-run
+        here. No tool was installed to write this page, and nothing was changed
+        in a repository except the link to it.
+      </div>
+
+      <h2 id="one-table">
+        The five, in one table<button
+          class="permalink"
+          type="button"
+          data-section="one-table"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>The job it does</th>
+            <th>Why this one, in a line</th>
+            <th>What it costs</th>
+            <th>Where the table lives</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Tool">mise</td>
+            <td data-label="The job it does">
+              Installs and pins every tool the checks run, and runs the steps
+            </td>
+            <td data-label="Why this one, in a line">
+              One file and one lock with a download URL and a sha256 per tool,
+              and CI installs from the lock
+            </td>
+            <td data-label="What it costs">
+              One install per cold CI job, one <code>mise trust</code> per fresh
+              clone. No money
+            </td>
+            <td data-label="Where the table lives">
+              bendang's <code>mise.toml</code> and
+              <code>docs/checks.md</code>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Tool">hk</td>
+            <td data-label="The job it does">
+              Installs the git hook and runs patuh's local rules over the files
+              a commit touches
+            </td>
+            <td data-label="Why this one, in a line">
+              One binary, a step is a shell command, and it installs once per
+              machine with mise
+            </td>
+            <td data-label="What it costs">
+              About half a second per commit locally
+            </td>
+            <td data-label="Where the table lives">
+              <code>hk.pkl</code> in each repo, with the rules in
+              <code>ci/local-checks.sh</code>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Tool">axe-core</td>
+            <td data-label="The job it does">
+              The accessibility check: every page, in a real headless browser
+            </td>
+            <td data-label="Why this one, in a line">
+              The WCAG rule set that runs in a renderer, as one pinned
+              dependency
+            </td>
+            <td data-label="What it costs">
+              About a minute for the whole site: one headless Chrome, one tab
+              per page. No money
+            </td>
+            <td data-label="Where the table lives">
+              bendang's <code>docs/checks.md</code>, the Accessibility row;
+              kaji's <code>package.json</code>, the <code>a11y</code> script
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Tool">patuh</td>
+            <td data-label="The job it does">
+              The rules that only make sense across repositories
+            </td>
+            <td data-label="Why this one, in a line">
+              No check inside one repo can compare two repos
+            </td>
+            <td data-label="What it costs">
+              The weekly audit, plus the local steps through hk. No money
+            </td>
+            <td data-label="Where the table lives">
+              patuh's README, "What it checks", and
+              <a href="https://vanipy.com/patuh/">the live report</a>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Tool">cacah</td>
+            <td data-label="The job it does">
+              The coverage filters: a JaCoCo that does not count the bytecode
+              the Kotlin and Compose compilers wrote
+            </td>
+            <td data-label="Why this one, in a line">
+              A 100% gate cannot be met without them, and excluding by file or
+              line hides our own code
+            </td>
+            <td data-label="What it costs">
+              A fork to keep in step with upstream. No money, no change to build
+              time
+            </td>
+            <td data-label="Where the table lives">
+              cacah's README, "What differs from upstream"
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The shape is the same in all five, and it is the shape Irvan picked on
+        25 December: each one does a single job, each is pinned by a version,
+        and each exists so that patuh can stop doing something it was never the
+        best tool for. His words were "i like the idea of axe-core, mise, hk,
+        and everything else reducing patuh scope".
+      </p>
+
+      <h2 id="mise">
+        mise: one list of tool versions<button
+          class="permalink"
+          type="button"
+          data-section="mise"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>The job.</b> <code>mise.toml</code> names an exact version for every
+        tool the checks run, <code>mise.lock</code> records the download URL and
+        the sha256 of each one, and <code>mise run check</code> runs the steps
+        in the order CI runs them. In CI the install is
+        <code>mise install --locked</code>, so a tool the lock does not cover
+        fails the job instead of installing some other version.
+      </p>
+      <p>
+        <b>Why this one.</b> The problem it answers was measured, not imagined:
+        on 13 December 2026 a hand-installed tool one version off a green laptop
+        run turned into seven red pushes. The reason it is mise and not the
+        language package managers is that most of the tools are not in one.
+        bendang's file pins twelve entries, and only node and python come from a
+        language; ruff, pyright, yamllint, actionlint, shellcheck, gitleaks,
+        lychee, typos, uv and pip-audit belong to no package manifest in the
+        repo. mise puts them in the same file as node and python, with one lock.
+        It also stays out of the way where a manifest already pins exactly:
+        prettier and eslint come from <code>package.json</code> through
+        <code>npm ci</code>, and pytest and coverage come from
+        <code>requirements-dev.txt</code>, because "a second list for one tool
+        is how the two drift apart", as the file's own header says. He suggested
+        it himself ("try mise", 13 December 2026 08:30), and the pinning landed
+        the next day as bendang issue #31 with a regression test that the mise
+        steps stay locked.
+      </p>
+      <p>
+        <b>What it costs.</b> One install step in each CI job and one
+        <code>mise trust</code> on a fresh clone, which is the one step people
+        forget. The pins have to be moved by hand when a tool moves, which is
+        the point. No money: the repositories are public, and GitHub does not
+        bill standard runners for public repositories. A container image would
+        have pinned the same versions, and it is not an option here: the
+        machines that push have neither Docker nor Podman, checked on 25
+        December.
+      </p>
+      <p>
+        <b>Where the table is.</b> The <code>[tools]</code> block of
+        <code>mise.toml</code>, and the paragraph naming those tools at the top
+        of bendang's <code>docs/checks.md</code>. Five of the repositories
+        checked today carry a <code>mise.toml</code> (bendang, kaji, cetakan,
+        daya, denyut); patuh and cacah do not, and daya's and denyut's files pin
+        only hk so far.
+      </p>
+
+      <h2 id="hk">
+        hk: the hook, and the run over changed files<button
+          class="permalink"
+          type="button"
+          data-section="hk"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>The job.</b> <code>hk.pkl</code> names four steps, identity, guards,
+        pins and files, and each one is a shell string that calls
+        <code>sh ci/local-checks.sh &lt;step&gt;</code>. hk selects the files a
+        commit touches, runs the steps in parallel, and installs the hook. The
+        rules stay patuh's; hk is the runner. The script's own header puts it
+        that way: "This is the pilot: the rules are patuh's, the running of them
+        is hk's."
+      </p>
+      <p>
+        <b>Why this one.</b> Three reasons, in the order they decided it. A
+        step's <code>check</code> is a shell string, so a patuh rule is a line
+        of configuration and needs no plugin or adapter.
+        <code>hk install --global --mise</code> installs the hook once per
+        machine, records mise's path so git does not have to find it at hook
+        time, and exits silently in a repository with no <code>hk.pkl</code>:
+        that is the closest anyone gets to one hook for every repo. And hk is
+        itself pinned in <code>mise.toml</code>, so the hook and the tools it
+        runs share one pin, with no second line to keep in step. The
+        alternatives were measured on
+        <a href="../hook-and-ci-tooling/">the hooks and CI note</a>: pre-commit
+        wants Python on every clone and refuses to install at all where
+        <code>core.hooksPath</code> is set, which is exactly the agent
+        environment; lefthook pins a branch or tag rather than a sha, and when a
+        sync fails it exits 0 and keeps running the last copy, which is the
+        silent no-hook case; and the hand-built installer kept the hook in one
+        place but could only install it, never run the checks. mise can generate
+        a hook of its own (<code>mise generate git-pre-commit</code>), and its
+        documentation points at hk when a full hook manager is wanted.
+      </p>
+      <p>
+        <b>What it costs.</b> About half a second for the local run, measured in
+        the daya pilot. The global install needs Git 2.54 or newer (the CI
+        runner reports 2.56.1); older git falls back to a per-repo install. The
+        pilot cost five traps, all written down on
+        <a href="../patuh-local-binary/">the patuh binary note</a>: hk runs the
+        hook from outside the worktree, it stashes untracked files before the
+        hook runs, sourcing <code>ci/git-identity.sh</code> hides a deliberate
+        identity mistake, <code>mise.toml</code> and <code>hk.pkl</code> have to
+        sit at the repository root, and a fresh clone needs
+        <code>mise trust</code> once. No money.
+      </p>
+      <p>
+        <b>The honest limit.</b> Hooks do not fire for an agent at all. The
+        environment agents run in sets <code>core.hooksPath=/dev/null</code> on
+        the command line, which beats whatever a clone configures, so hk is the
+        local gate for a person at a terminal and CI is still the gate for a
+        push an agent makes. That is why the identity check also runs in CI.
+      </p>
+      <p>
+        <b>Where the table is.</b> <code>hk.pkl</code> in each repository, one
+        step per rule family, with the rules themselves in
+        <code>ci/local-checks.sh</code>. Four repositories carry both today
+        (kaji, cetakan, daya, denyut). bendang still carries the older cetakan
+        hook installer (<code>ci/hooks.pin</code>) and has no
+        <code>hk.pkl</code>.
+      </p>
+
+      <h2 id="axe">
+        axe-core: the accessibility check<button
+          class="permalink"
+          type="button"
+          data-section="axe"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>The job.</b> Every page the site serves is opened in headless Chrome,
+        axe-core is injected into the page, and the run fails on any violation,
+        naming the rule, the page and the number of elements. In bendang that is
+        <code>npm run a11y</code> over 31 pages; in kaji it is
+        <code>npm run a11y</code> over 267. The browser is driven over the
+        DevTools protocol with node's own WebSocket, so axe-core is the only
+        dependency, and it is injected into the page rather than installed into
+        it.
+      </p>
+
+      <h3 id="axe-why">
+        Why axe, and not another checker<button
+          class="permalink"
+          type="button"
+          data-section="axe-why"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h3>
+      <p>
+        axe-core is not only a runner, it is the rule set. Its rules are written
+        against WCAG 2.0, 2.1 and 2.2 at levels A, AA and AAA, plus best
+        practice, and each finding carries a rule id that says what is wrong
+        (<code>image-alt</code>, <code>color-contrast</code>,
+        <code>scrollable-region-focusable</code>). Its own README claims it
+        finds on average 57% of WCAG issues automatically and marks the rest
+        "incomplete" where it cannot be certain, which is the honest shape for
+        an automated check: a gate on the part that can be decided, and a
+        pointer to the part that needs a person. It is MPL-2.0, and it is the
+        engine under most of the alternatives, which is the argument against
+        them.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Alternative</th>
+            <th>Why it is not the gate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Alternative">
+              <code>html-validate</code>, already in the same check set
+            </td>
+            <td data-label="Why it is not the gate">
+              It reads the markup, which is the right tool for HTML correctness,
+              and it cannot see a computed colour, a clipped label or a target
+              that is too small to hit. It stays, for that job, next to axe and
+              not instead of it.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Alternative">pa11y</td>
+            <td data-label="Why it is not the gate">
+              A runner with two engines: HTML_CodeSniffer by default and axe as
+              an option. Choosing pa11y means choosing axe underneath anyway,
+              plus a second Node package that brings its own browser handling.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Alternative">Lighthouse</td>
+            <td data-label="Why it is not the gate">
+              Its accessibility category is axe-core (Lighthouse 13.9.0 depends
+              on axe-core 4.14.1), wrapped in a full audit that also measures
+              performance, and it answers with a score. A gate wants a rule id
+              and a page. bendang runs Lighthouse weekly as a report that never
+              fails, which is the right place for it.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Alternative">
+              WAVE, or the axe DevTools extension
+            </td>
+            <td data-label="Why it is not the gate">
+              A person, one page at a time, and in WAVE's case a hosted service.
+              At 31 pages per push in bendang and 267 in kaji, that is not a
+              check.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Alternative">IBM Equal Access</td>
+            <td data-label="Why it is not the gate">
+              Its own rule set and engine, so a second vocabulary for the same
+              findings, and nothing here needs it. Not tried; named as the other
+              serious open checker, not as a rejected one.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Alternative">A screen-reader pass by hand</td>
+            <td data-label="Why it is not the gate">
+              The ground truth, and the part automation cannot replace. It
+              cannot run on every push, which is why the 57% is worth having
+              automatically.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="axe-browser">
+        Why a real browser, and not a DOM simulation<button
+          class="permalink"
+          type="button"
+          data-section="axe-browser"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h3>
+      <p>
+        Half of what axe checks is layout. The check's own header says it in one
+        sentence: "a label that is present but clipped, a button with no
+        accessible name because its text is a background image, a colour that
+        fails contrast: none of that exists in a DOM without a renderer, and a
+        check that cannot see it would pass a page a screen reader cannot read."
+        That is not a preference, it was measured the same day: a real page that
+        Chrome failed on <code>scrollable-region-focusable</code> reported
+        nothing in jsdom, low-contrast text reported no
+        <code>color-contrast</code> in jsdom, and an image with no alt reported
+        <code>image-alt</code> in both. The measurement and its method are on
+        <a href="../patuh-local-binary/">the patuh binary note</a>, which is
+        where the local-versus-CI split is argued.
+      </p>
+      <p>
+        The OS webview is not the answer either, and not because of size: every
+        system has one, but they are different engines, and accessibility is
+        exactly where engines disagree, so the verdict would depend on which
+        machine ran it. Chrome is one engine everywhere, and it is not extra
+        machinery here: the page checks, the visual regression check and the
+        deploy already use the same headless Chrome.
+      </p>
+
+      <h3 id="axe-adds">
+        What it adds to a run<button
+          class="permalink"
+          type="button"
+          data-section="axe-adds"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h3>
+      <ul>
+        <li>
+          <b>It reads the page the way a renderer does.</b> Contrast from the
+          rendered colours, accessible names from the accessibility tree,
+          targets too small to hit, regions that scroll and cannot be focused.
+          None of the other checks in the set can see those, and a person
+          checking by eye on a phone finds them by luck.
+        </li>
+        <li>
+          <b>It turns "I looked at it" into a rule id and a page path.</b> A
+          failure reads <code>site/page.html: color-contrast (serious) x3</code>
+          and stops the run, so the fix is named and the next page cannot
+          inherit the mistake.
+        </li>
+        <li>
+          <b>It covers every page, not a sample.</b> The whole site is in the
+          gate, including the pages nobody opens, which is where a missing label
+          survives longest.
+        </li>
+        <li>
+          <b>It is honest about today's state.</b> Both sites are clean in both
+          engines right now: no violations across 267 pages in Chrome and 254 in
+          jsdom in kaji, which is why the split above had to be measured with
+          fixtures rather than with current findings. The check earns its place
+          the day a colour drifts or a box starts scrolling, which is what the
+          one real finding of that morning was.
+        </li>
+      </ul>
+      <p>
+        <b>What it costs.</b> One headless Chrome launch per run and one tab per
+        page, which is the run time of the accessibility step on every push and
+        on a local <code>npm run a11y</code>. Measured on this machine while
+        writing this page: 55 seconds for all 267 pages, no violations. No
+        second browser to install, and no money: MPL-2.0, and public CI minutes
+        are free. Each repository pins its own axe-core (4.14.1 in kaji, 4.11.1
+        in bendang), which is the one place the two checks differ today and a
+        version to move on purpose.
+      </p>
+      <p>
+        <b>Where the table is.</b> bendang's <code>docs/checks.md</code>, one
+        row: Accessibility, <code>npm run a11y</code>, axe-core in headless
+        Chrome over every page, failing on any violation or a page the browser
+        could not read. In kaji the table is <code>package.json</code>, the
+        <code>a11y</code> script, with the check itself in
+        <code>tools/a11y_check.js</code>.
+      </p>
+
+      <h2 id="patuh">
+        patuh: the rules that span repositories<button
+          class="permalink"
+          type="button"
+          data-section="patuh"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>The job.</b> 53 rules over 87 projects, and every one of them is a
+        comparison a single repository cannot make: the same version in the
+        build file, the release tag, the APK file name, the gallery card and the
+        icon badge; every repository's hook pin equal to cetakan's line, field
+        for field; every repository on GitHub present in the registry, and no
+        entry for one that is gone; the commit identity allowlist over every
+        branch and tag; the AI declaration; the fork-name rule; idle workflows;
+        the daily commit-day check; the icon family compared pixel by pixel
+        against a badge drawn from a pinned font.
+      </p>
+      <p>
+        <b>Why this one.</b> Because nothing else can do it. A check inside a
+        repository sees one repository; a reusable workflow still runs inside
+        the caller, so it cannot compare the caller with its neighbours. The
+        alternative to patuh is a person with a spreadsheet, which is what it
+        replaced, and the checks that only watched one repository moved into
+        that repository when saksi was deleted. patuh also reads and reports
+        only, and never changes a project, so drift shows up as a red line and
+        the fix stays his decision. That matters most for the identity rule: a
+        rewrite of history is not something a checker should do by itself.
+      </p>
+      <p>
+        <b>What it costs.</b> A weekly audit, Monday 09:00 WIB, plus on demand,
+        on free public-repository minutes. The local half is now the four hk
+        steps, about half a second. Its one credential is a token for the
+        private fork (satpam), which is the only reason it holds one at all.
+      </p>
+      <p>
+        <b>Its scope is shrinking on purpose.</b> mise installs, hk runs, the
+        cetakan set does format, lint, markdown, HTML and accessibility, and
+        patuh keeps what none of them covers. The whole 53-rule split, rule id
+        by rule id, is on
+        <a href="../patuh-local-binary/">the patuh binary note</a>. What it
+        keeps is the token half, the icon family, naming and the disclosure
+        files, and the identity and guard rules.
+      </p>
+      <p>
+        <b>Where the table is.</b> patuh's README, under "What it checks", which
+        is the rule list and what fails each one, and
+        <a href="https://vanipy.com/patuh/">the live report</a>, which is every
+        check for every project in one table.
+      </p>
+
+      <h2 id="cacah">
+        cacah: the coverage filters<button
+          class="permalink"
+          type="button"
+          data-section="cacah"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>The job.</b> cacah is a fork of JaCoCo, the Java coverage library,
+        that does not count three shapes the Kotlin and Compose compilers write:
+        the restart-group bookkeeping Compose emits around a composable with a
+        defaulted parameter, the generated
+        <code>NoWhenBranchMatchedException</code> throw at the end of an
+        exhaustive dispatch that sits inside a restart group, and the close path
+        the compiler writes around an inlined <code>use</code> whose body cannot
+        throw.
+      </p>
+      <p>
+        <b>Why this one.</b> The coverage gates ask for 100% of the code we
+        wrote. Those three shapes are written by the compiler, no call site can
+        reach them, and they were the difference between a gate that can be
+        satisfied and one that cannot. Excluding them by file or by line was not
+        acceptable, because it hides our own code when it sits on the same line,
+        so they are excluded by the markers the compiler itself leaves in the
+        bytecode, the same way upstream's Kotlin and Compose filters already
+        work. The alternatives each give up something the gate exists for:
+        lowering the threshold makes the number mean less everywhere, a file
+        exclusion is what <code>tools/coverage-ratchet.py</code> already does by
+        name and is the thing the mocking audit had to undo (a camera binding
+        left out of the count because a camera needs a camera, then brought back
+        by a mock), annotating the code is not possible because the compiler
+        writes it, and dropping the Compose UI would drop the app. Sending it
+        upstream is his call and he made it: "cacah still not allowed to contact
+        upstream".
+      </p>
+      <p>
+        <b>What it costs.</b> A fork to keep in step with upstream JaCoCo, which
+        is a version to track and a diff to re-apply. No money and no change to
+        build time. Three issues are open in cacah: the filters it adds, and the
+        ones we still need. It is also new today: no repository depends on it
+        yet, so no gate is different this morning, and the per-repo side below
+        is where the dependency will be named.
+      </p>
+      <p>
+        <b>Where the table is.</b> cacah's README, under "What differs from
+        upstream", which is the three filters and nothing else changed. On the
+        repository side it is each Android repo's coverage gate, the
+        <code>jacoco</code> configuration and
+        <code>tools/coverage-ratchet.py</code>, which is the file that will name
+        cacah.
+      </p>
+
+      <h2 id="elsewhere">
+        Where the rest of the reasoning lives<button
+          class="permalink"
+          type="button"
+          data-section="elsewhere"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="../hook-and-ci-tooling/"
+            >One hook in one place, and CI you can run</a
+          >: mise, hk and Earthly set against each other, the one-binary
+          question, the four local CI runners, and the hand-built installer
+          measured in fresh clones.
+        </li>
+        <li>
+          <a href="../patuh-local-binary/"
+            >A patuh binary an agent can run locally</a
+          >: the 53-rule split, the local-binary routes and their prices, the
+          jsdom-versus-renderer measurement, and the pilot's five traps.
+        </li>
+        <li>
+          <a href="../mocking-audit/">Is it mocking?</a>: coverage and mocking
+          reasoning repo by repo, with the bytecode that made the difference.
+        </li>
+        <li>
+          <a href="../test-honesty/"
+            >Tests and checks that pass without earning it</a
+          >: the cetakan findings; the bendang half lives in bendang's
+          <code>docs/engineering-practice.md</code>.
+        </li>
+        <li>
+          In the repositories: bendang's <code>docs/checks.md</code> for what
+          each check fails on and <code>docs/engineering-practice.md</code> for
+          the practice around them, patuh's README for the cross-repo rules,
+          cacah's README for the filters, and each repo's
+          <code>mise.toml</code>, <code>hk.pkl</code> and
+          <code>ci/local-checks.sh</code> for what actually runs.
+        </li>
+      </ul>
+
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          No mise install, hk run or axe run was made for this page. The half
+          second is the pilot's measurement in daya, and the jsdom-versus-Chrome
+          split is the one published on the patuh binary note.
+        </li>
+        <li>
+          Other version managers (asdf, aqua, nix) were not compared hands-on.
+          The reason mise is here is the lock with a URL and a sha256 per tool,
+          and one file covering the tools no language manifest owns; that is
+          read from the repositories, not from a bake-off.
+        </li>
+        <li>
+          IBM Equal Access was not tried, and WAVE and the axe DevTools
+          extension are described from their own documentation.
+        </li>
+        <li>
+          The axe-core versions (4.14.1 in kaji, 4.11.1 in bendang) are read
+          from the two <code>package.json</code> files today and will drift.
+        </li>
+        <li>
+          The rollout counts move: four repositories carry hk today, five carry
+          mise, and bendang is still on the older hook installer.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/irvan-putra/bendang/blob/main/mise.toml"
+            >bendang's mise.toml</a
+          >
+          and <code>mise.lock</code>: read, for the twelve pinned tools and the
+          reasons in the header.
+        </li>
+        <li>
+          <a
+            href="https://github.com/irvan-putra/bendang/blob/main/docs/checks.md"
+            >bendang's docs/checks.md</a
+          >: read, for the check list, the mise paragraph, the Accessibility
+          row, and the 13 December version-drift incident.
+        </li>
+        <li>
+          <a
+            href="https://github.com/irvan-putra/bendang/blob/main/tools/a11y_check.js"
+            >bendang's a11y_check.js</a
+          >
+          and <code>a11y_browser.js</code>: read, for the browser reasoning and
+          how axe is injected and run.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/kaji/blob/main/hk.pkl"
+            >kaji's hk.pkl</a
+          >
+          and <code>ci/local-checks.sh</code>: read, for the four steps and the
+          rules they call.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/kaji/blob/main/package.json"
+            >kaji's package.json</a
+          >
+          and bendang's: read, for the pinned axe-core versions and the
+          <code>a11y</code> script.
+        </li>
+        <li>
+          <a href="https://github.com/dequelabs/axe-core">axe-core</a>: its
+          README read for the rule set and the 57% claim, its LICENSE for
+          MPL-2.0.
+        </li>
+        <li>
+          <a href="https://github.com/GoogleChrome/lighthouse">Lighthouse</a>:
+          <code>package.json</code> read for its axe-core dependency.
+        </li>
+        <li>
+          <a href="https://github.com/pa11y/pa11y">pa11y</a>: README read for
+          the two engines and the default.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/patuh">patuh</a>: README read
+          for the rule list, <code>patuh.py</code> for the 53 rules and the
+          offline branch.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/cacah">cacah</a>: README read
+          for the three filters and the reason, and its three open issues.
+        </li>
+        <li>
+          <a href="https://hk.jdx.dev">hk</a>: its install and configuration
+          documentation read for the global install, the mise integration, Git
+          2.54, and a step's <code>check</code> being a shell command.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
