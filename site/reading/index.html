@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reading list: the pages published for me</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .reading {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin: 14px 0;
+      }
+      .reading label {
+        display: flex;
+        gap: 12px;
+        align-items: start;
+        font-weight: 600;
+      }
+      .reading input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        margin-top: 2px;
+      }
+      .reading .meta {
+        display: block;
+        font-weight: 400;
+        font-size: 0.88rem;
+        color: #5d675f;
+        margin-top: 4px;
+      }
+      .reading.done label {
+        color: #5d675f;
+        text-decoration: line-through;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        margin: 18px 0 8px;
+      }
+      .bar button {
+        font: inherit;
+        padding: 8px 12px;
+        border: 1px solid #176b60;
+        border-radius: 8px;
+        background: transparent;
+        color: #176b60;
+        cursor: pointer;
+      }
+      #count {
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Reading · 25 Dec 2026</nav>
+      <h1>Reading list: the pages published for me</h1>
+      <p>
+        Every page written for Irvan, newest first, with a box to tick when he
+        has read it. It exists because he could not keep track of which of them
+        he had actually read. The ticks are stored in this browser on this
+        device only: nothing about what he has read leaves the phone, and the
+        page has no server behind it.
+      </p>
+
+      <div class="bar">
+        <span id="count">0 of 0 read</span>
+        <button type="button" id="clear">Clear all ticks</button>
+      </div>
+
+      <h2 id="pages">
+        The pages<button
+          type="button"
+          class="permalink"
+          data-section="pages"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <!-- One block per row. To add a page, copy a block and change the
+           id, the href, the title and the date. Newest goes at the top. -->
+      <div class="reading" data-key="auditing-agent-prices">
+        <label>
+          <input type="checkbox" id="tick-auditing-agent-prices" />
+          <span>
+            <a href="../auditing-agent-prices/"
+              >Who audits what an agent does to a price</a
+            >
+            <span class="meta">25 Dec 2026</span>
+          </span>
+        </label>
+      </div>
+      <div class="reading" data-key="forge-review-gaps">
+        <label>
+          <input type="checkbox" id="tick-forge-review-gaps" />
+          <span>
+            <a href="../forge-review-gaps/"
+              >What code forges still do not give a reviewer</a
+            >
+            <span class="meta">25 Dec 2026</span>
+          </span>
+        </label>
+      </div>
+      <div class="reading" data-key="booking-cut-disclosure">
+        <label>
+          <input type="checkbox" id="tick-booking-cut-disclosure" />
+          <span>
+            <a href="../booking-cut-disclosure/"
+              >Who sees the cut when the chat books a hotel</a
+            >
+            <span class="meta">25 Dec 2026</span>
+          </span>
+        </label>
+      </div>
+      <div class="reading" data-key="bidik-last-two-activities">
+        <label>
+          <input type="checkbox" id="tick-bidik-last-two-activities" />
+          <span>
+            <a href="../bidik-last-two-activities/"
+              >Bidik: the last two screens, and how to close them</a
+            >
+            <span class="meta">25 Dec 2026</span>
+          </span>
+        </label>
+      </div>
+      <div class="reading" data-key="daya-small-models-experiment">
+        <label>
+          <input type="checkbox" id="tick-daya-small-models-experiment" />
+          <span>
+            <a href="https://vanipy.com/daya/small-models-experiment.html"
+              >What a small-model table would take (Daya)</a
+            >
+            <span class="meta">25 Dec 2026</span>
+          </span>
+        </label>
+      </div>
+      <div class="reading" data-key="inferred-not-measured">
+        <label>
+          <input type="checkbox" id="tick-inferred-not-measured" />
+          <span>
+            <a href="../inferred-not-measured/"
+              >Inferred, not measured: preference and the mismatch axis</a
+            >
+            <span class="meta">25 Dec 2026</span>
+          </span>
+        </label>
+      </div>
+      <div class="reading" data-key="arena-landscape">
+        <label>
+          <input type="checkbox" id="tick-arena-landscape" />
+          <span>
+            <a href="../arena-landscape/"
+              >The arena landscape: where small models fall off</a
+            >
+            <span class="meta">25 Dec 2026</span>
+          </span>
+        </label>
+      </div>
+      <div class="reading" data-key="tts-arena">
+        <label>
+          <input type="checkbox" id="tick-tts-arena" />
+          <span>
+            <a href="../tts-arena/">Our own TTS arena: what it costs to run</a>
+            <span class="meta">25 Dec 2026</span>
+          </span>
+        </label>
+      </div>
+
+      <h2 id="how-it-works">
+        How the ticks work<button
+          type="button"
+          class="permalink"
+          data-section="how-it-works"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Each tick is saved in this browser's local storage under one key. It is
+        not sent anywhere, there is no account, and a different phone or a
+        cleared browser starts empty, which is what the clear button is for. If
+        a page is renamed or removed, its tick stays in storage and does
+        nothing.
+      </p>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      const KEY = "kaji-reading-v1";
+      const rows = [...document.querySelectorAll(".reading")];
+      const count = document.querySelector("#count");
+
+      function load() {
+        try {
+          return JSON.parse(localStorage.getItem(KEY) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function save(state) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      function render() {
+        const state = load();
+        let read = 0;
+        rows.forEach((row) => {
+          const box = row.querySelector("input");
+          const done = state[row.dataset.key] === true;
+          box.checked = done;
+          row.classList.toggle("done", done);
+          if (done) read += 1;
+        });
+        count.textContent = read + " of " + rows.length + " read";
+      }
+
+      rows.forEach((row) => {
+        row.querySelector("input").addEventListener("change", (event) => {
+          const state = load();
+          if (event.target.checked) state[row.dataset.key] = true;
+          else delete state[row.dataset.key];
+          save(state);
+          render();
+        });
+      });
+
+      document.querySelector("#clear").addEventListener("click", () => {
+        save({});
+        render();
+      });
+
+      render();
+
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
