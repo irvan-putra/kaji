@@ -416,10 +416,16 @@
       <p>
         I ran the same fit to get the shape for twelve models: Bradley-Terry by
         the repository's own method, twelve models spread the way the top twelve
-        on the live board are, random pairings, forty runs at each point, and
-        intervals from the observed information rather than a bootstrap. The
+        on the live board are, random pairings, a hundred runs at each point,
+        and intervals from the observed information rather than a bootstrap. The
         simulation lands within a few points of both boards at the same vote
         count, which is the only check I can offer that the arithmetic is right.
+        The script is in the repository at
+        <a
+          href="https://github.com/irvan-putra/kaji/blob/main/tools/tts_arena_votes.py"
+          ><code>tools/tts_arena_votes.py</code></a
+        >: <code>python3 tools/tts_arena_votes.py</code> prints the table below
+        in about fifteen seconds, and each row carries its own seed.
       </p>
       <table>
         <thead>
@@ -436,22 +442,22 @@
             <td data-label="Votes a model">100</td>
             <td data-label="Votes for 12 models">600</td>
             <td data-label="95% interval">±81</td>
-            <td data-label="Top model right">3%</td>
-            <td data-label="A 50-Elo pair ordered right">71%</td>
+            <td data-label="Top model right">5%</td>
+            <td data-label="A 50-Elo pair ordered right">70%</td>
           </tr>
           <tr>
             <td data-label="Votes a model">200</td>
             <td data-label="Votes for 12 models">1,200</td>
             <td data-label="95% interval">±58</td>
-            <td data-label="Top model right">43%</td>
-            <td data-label="A 50-Elo pair ordered right">76%</td>
+            <td data-label="Top model right">50%</td>
+            <td data-label="A 50-Elo pair ordered right">77%</td>
           </tr>
           <tr>
             <td data-label="Votes a model">400</td>
             <td data-label="Votes for 12 models">2,400</td>
             <td data-label="95% interval">±42</td>
             <td data-label="Top model right">100%</td>
-            <td data-label="A 50-Elo pair ordered right">82%</td>
+            <td data-label="A 50-Elo pair ordered right">83%</td>
           </tr>
           <tr>
             <td data-label="Votes a model">800</td>
@@ -465,7 +471,7 @@
             <td data-label="Votes for 12 models">9,600</td>
             <td data-label="95% interval">±21</td>
             <td data-label="Top model right">100%</td>
-            <td data-label="A 50-Elo pair ordered right">91%</td>
+            <td data-label="A 50-Elo pair ordered right">92%</td>
           </tr>
           <tr>
             <td data-label="Votes a model">3,200</td>
@@ -479,15 +485,23 @@
             <td data-label="Votes for 12 models">38,400</td>
             <td data-label="95% interval">±11</td>
             <td data-label="Top model right">100%</td>
-            <td data-label="A 50-Elo pair ordered right">96%</td>
+            <td data-label="A 50-Elo pair ordered right">95%</td>
           </tr>
         </tbody>
       </table>
       <p>
         Read it as: ±20 Elo is about 1,600 votes a model, which is 12,000 votes
         for twelve models, because every vote counts for two of them. At that
-        point a pair 50 Elo apart is ordered correctly 91 times in 100. Getting
+        point a pair 50 Elo apart is ordered correctly 92 times in 100. Getting
         to ±10 takes four times as many votes.
+      </p>
+      <p>
+        One condition sits under every number here: each vote has to come from a
+        different person, or at least from an account that can only vote once.
+        The interval arithmetic assumes independent listeners. If the same
+        twenty people vote a hundred times each, the interval narrows and the
+        ranking does not get truer, so without an identity gate the ±20 is
+        fiction.
       </p>
       <p>
         And ±20 Elo is a small difference in sound. A 20-Elo gap is a 53%
