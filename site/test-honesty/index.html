@@ -184,6 +184,64 @@
         show up green, and two of them make a claim in the README false. Part 3
         is housekeeping.
       </div>
+
+      <div class="note">
+        <b>Update, 25 December 2026.</b> Irvan ruled on this page today: C1 to
+        C5 <b>fix as recommended</b>, C6 leave it. Checked against cetakan at
+        <code>279898b</code> afterwards, the five need no change to the code,
+        and two of them were misread when this page was written.
+        <ul>
+          <li>
+            <b
+              >C1 is already gated, in <code>.c8rc.json</code> rather than on
+              the command line.</b
+            >
+            <code>check-coverage</code> is on at 100 for lines, branches,
+            functions and statements, with the test files excluded by name, and
+            c8 reads that file whenever the step runs. Run over a tree under the
+            threshold it stops with
+            <code
+              >ERROR: Coverage for lines (23.78%) does not meet global threshold
+              (100%)</code
+            >, and the same for the other three. The README's claim was true on
+            10 December too: this finding read <code>package.json</code> and
+            missed the config beside it.
+          </li>
+          <li>
+            <b>C2 is the same misreading.</b> <code>.coveragerc</code> carries
+            <code>[report] fail_under = 100</code>, so
+            <code>coverage report</code> exits non-zero under it. A run on 25
+            December: 5 tests passed, <code>tools/check_titles.py</code> at 100%
+            of statements and branches, report exit 0.
+          </li>
+          <li>
+            <b>C3 was fixed on 10 December, the morning after this audit.</b>
+            <code>tools/have_files.sh</code>
+            (<a
+              href="https://github.com/irvan-putra/cetakan/commit/123c196d60b4ab7862a81aae9b32f35c0fc1a33f"
+              >123c196</a
+            >) fails the step when its glob matches nothing:
+            <code>sh tools/have_files.sh '*.no-such-type'</code> exits 1, and a
+            glob that matches exits 0.
+          </li>
+          <li>
+            <b>C4 was fixed the same day.</b> <code>pages.yml</code> (<a
+              href="https://github.com/irvan-putra/cetakan/commit/13f7e2551c81fb69aecbe1924cfe39497e8ac088"
+              >13f7e25</a
+            >) runs <code>npm run check</code> in the deploy job before the
+            artifact upload, so a failing check stops the publish.
+          </li>
+          <li>
+            <b>C5 needed nothing.</b> Its own recommendation is no change, and
+            the two log steps still say they are log output, not gates.
+          </li>
+        </ul>
+        <p class="muted">
+          Part 1 therefore closes without a code change: two findings were
+          config-blind, and two had been fixed hours after the audit. C6 was
+          never a finding.
+        </p>
+      </div>
       <p>
         Each finding has the same three fields: what it bypasses today, why it
         exists, and what I recommend. Under each one pick
