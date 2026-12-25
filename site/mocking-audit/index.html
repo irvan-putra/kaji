@@ -1392,6 +1392,48 @@
         The CI run that had reproduced the failure twice passed on the fix.
       </p>
 
+      <h2 id="seam-defaults">
+        The rule that outranks the three reds: a seam hides its own default
+        <button
+          type="button"
+          class="permalink"
+          data-section="seam-defaults"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        From the bidik audit this morning, and it is the better general rule:
+        <strong>a test that replaces a seam leaves the default behind it
+        unmeasured, and whether anything else happens to measure it is luck.</strong>
+        Four arms surfaced in bidik that way, all found by the coverage gate
+        rather than by a person: the recorder's catch, the strip's
+        <code>drawBitmap</code>, the loader's stale post, and a seam's default
+        clock. Each was reachable in principle, none was reached, because every
+        test that could have reached it handed in a replacement.
+      </p>
+      <p>
+        The same shape appears here. Two of onda's remaining lines are exactly
+        its seam defaults - <code>makeEngine()</code> building the real engine
+        and <code>startDownload()</code> calling the real download - and no test
+        reaches either, because every test that reaches the screen hands in a
+        replacement. Whether an emulator run could reach them is a separate
+        question this page does not answer yet; the third remaining block, the
+        <code>AudioRecord</code> body, is a device boundary rather than a
+        default. Where a default can be run for real, the honest test runs the
+        real thing: onda already does that once, opening the detector the app
+        ships and running a frame through it.
+      </p>
+      <p>
+        Two models bidik now copies, and this page recommends with it: a test
+        that runs the real default instead of a stand-in, and a test that states
+        the condition it waits for rather than sleeping past it. Both are the
+        same idea as the rule above - measure the thing, and wait for the fact
+        rather than for time - and both are written up in bidik's
+        <code>docs/verification/testing.md</code>.
+      </p>
+
       <h2 id="limits">
         How this was checked, and its limits
         <button
