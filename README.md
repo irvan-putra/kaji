@@ -44,3 +44,7 @@ Below that dated list the index also carries the source notes that only exist as
 ---
 
 Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
+
+## Licence
+
+Code: AGPL-3.0, Copyright (c) 2026 Irvan Putra, in [LICENSE](LICENSE).
