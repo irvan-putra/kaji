@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Lumirion: a 360° scanner from a used car lidar and one shared clock
+    </title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 25 Dec 2026</nav>
+      <h1>
+        Lumirion: a 360° scanner from a used car lidar and one shared clock
+      </h1>
+      <p>
+        9nl published a 25-second clip on 29 November 2026 announcing that
+        Lumirion, a tripod-mounted 3D scanner built around a used Hesai Pandar
+        40P lidar, is now fully open source with a step-by-step build guide. The
+        clip has no captions and shows almost nothing of the build itself, so
+        this note takes what it does show and puts it beside the repository, the
+        published write-ups and the separate build video. Shared by Irvan.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> A lidar designed to spin fast is mounted on its
+        side, where each of its ten turns a second measures one vertical slice
+        of the room; a gimbal motor then turns the whole head slowly so the
+        slices sweep the full sphere. The second axis costs a motor, a driver
+        and a bearing. What makes it work is not the sensor but the timing: the
+        points and the head angle are stamped by the same clock, so correcting
+        the smear is an interpolation rather than a synchronisation problem.
+        <b>Proven vs not:</b> the hardware and the software are the
+        builder&#x27;s and are published; the accuracy, the range and the total
+        price are published nowhere, and nothing was built or measured for this
+        note.
+      </div>
+      <h2 id="what-the-short-shows">
+        What the short shows<button
+          class="permalink"
+          type="button"
+          data-section="what-the-short-shows"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Eight frames across the 25 seconds. There are no captions, so the only
+        words are the ones on screen.
+      </p>
+      <ul>
+        <li>
+          0:01. A man outdoors in a park, a black unit on a tripod beside him
+          and an arrow pointing at it: the scanner, not a product shot.
+        </li>
+        <li>
+          0:04 and 0:07. The scanner on its tripod in woodland, with a phone
+          screen inset labelled &quot;SAMPLE SCAN&quot;: a timer running from
+          00:00:14 to 00:00:17, a red STOP button, a temperature reading of 54.5
+          °C rising to 55.1 °C, &quot;2300 RPM&quot;, and a bar of segments
+          filling as the scan runs.
+        </li>
+        <li>
+          0:10 to 0:16. Point clouds coloured by height in blue, cyan and green:
+          a yard with a shed, trees and a fence, seen from inside the cloud.
+        </li>
+        <li>
+          0:19 to 0:24. More of the same scan: a house wall with windows, a
+          fence line, the ground in blue.
+        </li>
+        <li>
+          The description carries the rest: built around a Hesai Pandar 40P,
+          adaptable to any 360° spinning lidar, free design files and processing
+          software on GitHub, and the full build guide as a longer video.
+        </li>
+      </ul>
+      <h2 id="how-the-scanner-works">
+        How the scanner works<button
+          class="permalink"
+          type="button"
+          data-section="how-the-scanner-works"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>From the project&#x27;s own README and the write-ups linked below:</p>
+      <ul>
+        <li>
+          The Pandar 40P is a 40-channel spinning lidar. Mounted on its side,
+          each of its ten turns per second measures one vertical slice of the
+          room.
+        </li>
+        <li>
+          A 4015 gimbal motor turns the whole head slowly on a thrust bearing,
+          direct drive with no gearing, sweeping that slice around the vertical
+          axis. An AS5600 magnetic encoder reports the head angle.
+        </li>
+        <li>
+          A Teensy 4.0 runs closed-loop velocity control through a SimpleFOC
+          Mini driver, reads the encoder over I2C and streams the head angle to
+          the host 200 times a second. The builder published a small
+          through-hole carrier board for that link in KiCad.
+        </li>
+        <li>
+          A Raspberry Pi 5 with an NVMe drive runs Ubuntu 24.04 and ROS2 Jazzy,
+          takes the lidar points over Ethernet, records scans as rosbag2 files
+          and serves a web dashboard. A phone or laptop on the same Wi-Fi
+          becomes the control panel.
+        </li>
+        <li>
+          Everything, including a 12 V battery pack and a 2.5 A fuse, rides in
+          the rotating head, so no cable crosses the joint. Only the base plate
+          is fixed to the tripod.
+        </li>
+        <li>
+          The enclosure is three printed parts, head top, head bottom and base,
+          in PETG at 15 percent infill.
+        </li>
+      </ul>
+      <h2 id="the-part-that-makes-it-work">
+        The part that makes it work<button
+          class="permalink"
+          type="button"
+          data-section="the-part-that-makes-it-work"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A lidar on a turning platform produces a smeared cloud: the beams keep
+        moving while the head moves, so a wall bends into a curve and edges
+        double. Correcting it needs the head angle at the instant each point was
+        measured.
+      </p>
+      <p>
+        Lumirion gets that from one clock. The Pi stamps both the points and the
+        encoder angles with its own time, so aligning them is an interpolation
+        rather than a synchronisation problem: no PTP, no GPS time source, no
+        extra sync hardware. Raw scans are recorded, then deskewed offline by
+        rotating every point back around the lidar axis by the head angle at its
+        own timestamp. That is the decision that lets a hobby budget stand in
+        for survey-grade electronics, and it is why the project is interesting
+        beyond this one build: the same pattern fits turntables, pan-tilt rigs
+        and any project where two data streams have to agree about time.
+      </p>
+      <h2 id="the-software">
+        The software<button
+          class="permalink"
+          type="button"
+          data-section="the-software"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The processing side is a separate desktop application, DeskewStudio,
+        published on 27 November 2026. It opens a recording, lets you tune the
+        rotation axis, direction, angle offset and time offset against a live
+        frame, and shows whether consecutive sweeps land on top of each other,
+        which is the real test of a calibration. It can split a scan into its
+        two 180-degree halves and use the mismatch between them as a calibration
+        signal, feeding an iterative closest point alignment into a solver that
+        reports the mount offset in millimetres. It also does slice merging,
+        outlier filtering, ground levelling, Poisson meshing, OBJ and PLY
+        export, and it opens PCD, PLY, LAS, LAZ and NPZ files generally, not
+        only Lumirion&#x27;s own.
+      </p>
+      <h2 id="what-it-costs">
+        What it costs, and what it is not<button
+          class="permalink"
+          type="button"
+          data-section="what-it-costs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          No total build price is published anywhere in the material, and the
+          used Pandar 40P is the dominant line, so the total moves with whatever
+          that sensor costs you.
+        </li>
+        <li>
+          It is not a rival to the sub-500-dollar structured-light and
+          photogrammetry scanners. It measures by time of flight, so it does not
+          care about light and will map a cave or a yard at night; the trade is
+          40 channels rather than millions of points, and a multi-position
+          tripod workflow rather than a handheld sweep.
+        </li>
+        <li>
+          The licences are split by folder: software MIT, hardware (CAD, PCB,
+          bill of materials, build guide) CC BY-NC-SA 4.0. A printed head or a
+          board you sell is what the non-commercial clause rules out.
+        </li>
+        <li>
+          A smaller, cheaper &quot;Lumirion Lite&quot; kit is described in the
+          README as in development, with no price and no preorder.
+        </li>
+      </ul>
+      <h2 id="what-none-of-them-settle">
+        What none of them settle<button
+          class="permalink"
+          type="button"
+          data-section="what-none-of-them-settle"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Accuracy, precision and range against a commercial scanner. No figure
+          is published, and nothing was built or measured for this note.
+        </li>
+        <li>
+          The real total, since the lidar is bought used and its price is the
+          market&#x27;s.
+        </li>
+        <li>
+          Whether a PETG head holds its alignment as it warms. The phone panel
+          in the clip reads 54.5 °C and rising during a scan, and no source
+          discusses thermal drift, so that is a question, not a finding.
+        </li>
+        <li>
+          The clip itself teaches nothing: it is a teaser with no captions, and
+          every technical claim here comes from the repository, the two
+          write-ups and the separate build video.
+        </li>
+      </ul>
+      <h2 id="what-to-try">
+        What to try<button
+          class="permalink"
+          type="button"
+          data-section="what-to-try"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Price the build before thinking about buying it: open the
+        repository&#x27;s bill of materials, list every line, and put the used
+        Pandar 40P on its own line, since it dominates the total. Then, with no
+        lidar at all, download DeskewStudio and open a point cloud you can get
+        hold of, a public PCD, PLY, LAS or NPZ file or a scan from a phone app,
+        and measure one doorway in it. Measure the same doorway with a tape and
+        write the two numbers side by side.
+      </p>
+      <h2 id="related">
+        Related<button
+          class="permalink"
+          type="button"
+          data-section="related"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="../relativty-vr/"
+            >Relativty: the $200 open-source DIY VR headset</a
+          >: another open-hardware build read from its repository, with a price
+          on the table.
+        </li>
+        <li>
+          <a href="../jakarta-3d-print-shops/"
+            >3D printer shops and print services in Jakarta</a
+          >: where the three PETG parts of this build could be printed without
+          owning a printer.
+        </li>
+        <li>
+          <a href="../clear-3d-prints/">A clear 3D print</a>: the other side of
+          printing a part that has to do an optical job.
+        </li>
+      </ul>
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          9nl, &quot;My 360° LiDAR scanner is now fully open source with a
+          complete step-by-step build guide&quot;, YouTube Short, 0:25,
+          published 29 November 2026,
+          <a href="https://youtube.com/shorts/3qgZasuXnY8"
+            >youtube.com/shorts/3qgZasuXnY8</a
+          >. Eight frames read 25 December 2026; no captions available.
+        </li>
+        <li>
+          Tyler, &quot;Lumirion&quot;, GitHub, MIT software and CC BY-NC-SA 4.0
+          hardware,
+          <a href="https://github.com/tthom289/Lumirion"
+            >github.com/tthom289/Lumirion</a
+          >. README read 25 December 2026: the hardware, the deskew script and
+          the licence table.
+        </li>
+        <li>
+          &quot;A Used Automotive Lidar, Three Printed Parts and a Shared Clock:
+          Lumirion Is an Open Terrestrial Scanner&quot;, Fast3DPrinters, 1
+          December 2026,
+          <a
+            href="https://fast3dprinters.com/article/lumirion-open-source-lidar-terrestrial-scanner-dec-2026"
+            >fast3dprinters.com/article/lumirion</a
+          >. The 4015 motor, the 200 Hz angle stream, DeskewStudio&#x27;s
+          features and the licence split.
+        </li>
+        <li>
+          &quot;Maker Turns a Used Hesai Car Lidar on Its Side Into a DIY 3D
+          Scanner That Sees in the Dark&quot;, Circuit Digest, 2 December 2026,
+          <a
+            href="https://circuitdigest.com/news/maker-turns-a-used-hesai-car-lidar-on-its-side-into-a-diy-3d-scanner-that-sees-in-the-dark"
+            >circuitdigest.com/news</a
+          >. The access-point control panel and the comparison with earlier
+          rotating-lidar scanners.
+        </li>
+        <li>
+          9nl, &quot;How to Build a 3D Scanner That Sees in Total
+          Darkness&quot;, the full build video the clip points at,
+          <a href="https://www.youtube.com/watch?v=ViL8DdrDuQI"
+            >youtube.com/watch?v=ViL8DdrDuQI</a
+          >. Not watched for this note; listed because it is the build guide the
+          short advertises.
+        </li>
+      </ul>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
