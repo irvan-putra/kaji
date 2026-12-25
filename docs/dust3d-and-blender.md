@@ -8,6 +8,8 @@ Kaji / Video · 13 Dec 2026
 
 InspirationTuts published "Free 3D Software For Lazy 3D Artists" on 6 Dec 2026: 8:22, about Dust3D, a free low-poly modelling tool by Jeremy Hu, MIT licensed. At the time of reading it had 115,000 views and 1,700 likes. This note reads the video's narration with its timestamps and checks what it says against Hu's own interview, the project's manual and changelog, and the repository. Nothing was installed or run, so every judgment about how the tool feels is the video's.
 
+The exercise that goes with this note is the Sanggup stage [Block out before detail](https://vanipy.com/sanggup/#hardware/block-out-before-detail), the stage in Craft that practises it.
+
 ## What the video covers
 
 | Time | What happens                                                                                                                                                                     |
