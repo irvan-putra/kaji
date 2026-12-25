@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>What code forges still do not give a reviewer</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 25 Dec 2026</nav>
+      <h1>What code forges still do not give a reviewer</h1>
+      <p>
+        Irvan's framing on 25 December 2026: GitHub is missing many things, and
+        the newer forges that advertise human and AI collaboration still feel
+        too AI for his taste. This note starts from three failures in his own
+        work that night, checks the landscape against them, and tests one
+        argument of ours rather than stating it as fact: the AI-native tools
+        mostly make the writing cheaper, which is the half that is already
+        cheap, and none of them make the reading cheaper, which is the half that
+        costs him.
+      </p>
+      <div class="callout">
+        <p>
+          <b
+            >The three failures are about reading, not writing: a diff too large
+            to open on a phone, a commit that says what changed but not why a
+            number moved, and a decision that had to leave the issue tracker
+            because an issue was the wrong shape.</b
+          >
+          Every tool below is measured against those three, and against the five
+          things he wants to be able to do: review from a phone, keep files
+          small and per-topic, land one commit per file, have AI authorship
+          declared rather than implied, and find a recorded decision later. The
+          writing side of the market is crowded; the reading side is where the
+          three failures live.
+        </p>
+      </div>
+
+      <h2 id="the-three-failures">
+        The three failures, as they happened<button
+          type="button"
+          class="permalink"
+          data-section="the-three-failures"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        These are his, from one evening's work, and they are described here as
+        he described them rather than as a survey result.
+      </p>
+      <ul>
+        <li>
+          <b>A diff too large for the web view on a phone.</b> The change
+          existed and was correct; the page that would have shown it refused,
+          and a phone has no clone to fall back on. GitHub documents exactly
+          this: a pull request's total diff is capped at 20,000 lines or 1 MB, a
+          single file's at 20,000 lines or 500 KB, and a diff holds at most 300
+          files. The cap is not a bug; it is a design limit that lands hardest
+          on the reviewer with the smallest screen.
+        </li>
+        <li>
+          <b>A commit that says what changed but not why a number moved.</b> The
+          message carried the change; the reason for the new figure lived
+          somewhere else, in a conversation. Git has no field for it, and no
+          forge asks for one.
+        </li>
+        <li>
+          <b>A decision that had to live on a review page.</b> An issue was the
+          wrong shape for it, so the decision went to a page of its own. That
+          worked, but it means the decision is now outside the place where the
+          code lives, and the tool did nothing to help either way.
+        </li>
+      </ul>
+
+      <h2 id="what-he-wants">
+        What he wants to be able to do<button
+          type="button"
+          class="permalink"
+          data-section="what-he-wants"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>Review from a phone, without a laptop and without a clone.</li>
+        <li>Keep files small and one topic each.</li>
+        <li>Land one commit per file, so a change is one thing to read.</li>
+        <li>
+          Have AI authorship declared, not implied by a footer nobody reads.
+        </li>
+        <li>Find the decision later, where the code is.</li>
+      </ul>
+      <p>
+        His own projects are the reference points for the last two.
+        <a href="https://vanipy.com/kaji/honesty/">The honesty page</a> records
+        every wording change made so that nothing implies a person did work an
+        assistant did. <a href="https://vanipy.com/jejak/">Jejak</a> is a
+        proposal for traceability in both directions, requirement to code and
+        code back to the requirement that caused it.
+        <a href="https://vanipy.com/bedah/">Bedah</a>, the review canvas that
+        began as Vana, is where a review happens in sections rather than in a
+        diff.
+      </p>
+
+      <h2 id="review-first-forges">
+        The forges built around review<button
+          type="button"
+          class="permalink"
+          data-section="review-first-forges"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Gerrit</b>, and Google's Critique behind it, reviews one commit at a
+        time rather than a branch, keeps a chain of changes that depend on each
+        other, tracks whether each comment has been answered, and keeps an
+        "attention set" of whose turn it is to act. <i>What it fixes:</i> two of
+        the three failures. A change is one commit, so it stays small, and a
+        stack of small changes is the normal way to work rather than a
+        workaround; the reviewer's queue is explicit.
+        <i>What it does not:</i> it is a desktop tool in practice, its interface
+        is dense on a phone, and it says nothing about why a number moved or
+        where a decision is recorded.
+      </p>
+      <p>
+        <b>Sapling</b> is Meta's source control client, built for stacks of
+        commits and for understanding a repository quickly.
+        <i>What it fixes:</i> the mechanics of keeping a stack of small commits
+        alive while they are reviewed, which is the thing that makes per-file
+        commits survive contact with a reviewer. <i>What it does not:</i> it is
+        not a forge, and its server-side scaling is not public, so it changes
+        the author's tool rather than the reviewer's page.
+      </p>
+      <p>
+        <b>Jujutsu</b> is a version control system that keeps a stack rebased as
+        you edit, and can split one commit into several.
+        <i>What it fixes:</i> the cost of producing the small commits in the
+        first place, including splitting a change that grew too large.
+        <i>What it does not:</i> review. It works with Gerrit and with GitHub
+        and is not itself a place where anyone reads a change.
+      </p>
+      <p>
+        <b>Graphite</b> puts stacks of pull requests on top of GitHub, adds a
+        review inbox, and now runs AI review inside the pull request.
+        <i>What it fixes:</i> the stacking workflow for teams already on GitHub,
+        and the queue. <i>What it does not:</i> the page you read is still
+        GitHub's, so the diff limits above still apply, and a stack of small
+        pull requests does not make a single large file's diff smaller.
+      </p>
+
+      <h2 id="the-platforms">
+        The forge platforms<button
+          type="button"
+          class="permalink"
+          data-section="the-platforms"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>GitHub</b> is the default and the one his failures happened on. It
+        documents the diff caps above. Authorship of a shared commit is a
+        <code>Co-authored-by</code> trailer in the message, which is a
+        convention the forge displays, not a field it checks. Copilot code
+        review is now built in as a first pass. <i>What it fixes:</i> reach,
+        integrations, and a first pass at review. <i>What it does not:</i> a
+        phone-sized review of a large change, a place for the reason behind a
+        number, or a decision record that outlives the thread.
+      </p>
+      <p>
+        <b>GitLab</b> has approvals, reviewer assignment, suggested changes the
+        author can apply from the page, and AI review through Duo.
+        <i>What it fixes:</i> the coordination of who reviews what, and small
+        fixes applied without a round trip. <i>What it does not:</i> the same
+        class of web diff ceiling, and the same absence of a decision record.
+      </p>
+      <p>
+        <b>Forgejo</b>, and Codeberg on top of it, is a lightweight self-hosted
+        forge under a non-profit, with a deliberate focus on federation, privacy
+        and being small enough to run yourself. <i>What it fixes:</i> ownership
+        and weight; it is the closest thing to a forge that does not want to be
+        a platform. <i>What it does not:</i> review ergonomics. Its review
+        features are the familiar pull request ones, and it makes no claim about
+        large diffs, phone review or decision records.
+      </p>
+
+      <h2 id="the-ai-tools">
+        The tools that write and review pull requests<button
+          type="button"
+          class="permalink"
+          data-section="the-ai-tools"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        These are the products the phrase "human and AI collaboration" usually
+        points at. Each line is what the vendor says it does, and what that
+        leaves for the person reading.
+      </p>
+      <ul>
+        <li>
+          <b>Copilot code review</b> runs a first pass on a pull request and
+          leaves suggestions; its own page says to bring the team in for the
+          decisions that need a human eye. <i>Fixes:</i> the first read.
+          <i>Does not:</i> the decision, which it hands back.
+        </li>
+        <li>
+          <b>CodeRabbit</b> reviews pull requests and offers committable
+          suggestions, with governance and control as its pitch.
+          <i>Fixes:</i> finding small defects before a person looks.
+          <i>Does not:</i> reduce what the person has to read; it adds a thread
+          to it.
+        </li>
+        <li>
+          <b>Greptile</b> reviews, tests and validates pull requests, and says
+          thousands of teams use it. <i>Fixes:</i> a second opinion at scale.
+          <i>Does not:</i> answer why a number moved, or where the decision
+          goes.
+        </li>
+        <li>
+          <b>Bugbot</b>, from Cursor, reviews for logic bugs and advertises a
+          low false-positive rate. <i>Fixes:</i> the class of defect a quick
+          read misses. <i>Does not:</i> the reading.
+        </li>
+        <li>
+          <b>Graphite Chat</b> answers questions about a pull request inside it.
+          <i>Fixes:</i> some of the asking around a change. <i>Does not:</i> the
+          diff limits, or the record.
+        </li>
+      </ul>
+
+      <h2 id="the-argument">
+        The argument, and what would contradict it<button
+          type="button"
+          class="permalink"
+          data-section="the-argument"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Ours, not a fact: the AI-native tools are aimed at the writing half,
+        which is now the cheap half, and none of them is aimed at the reading
+        half, which is the half that costs him. The evidence for it is the shape
+        of what the vendors promise. Every one of them sells a first pass, a
+        second opinion, or a summary; not one of them publishes a measured
+        reduction in the time a person spends reading a change, and the ones
+        that mention the human at all hand the decision back to them.
+      </p>
+      <p>
+        What would contradict it: a tool that reports reviewer time saved rather
+        than comments produced; a forge that renders a large change at phone
+        width instead of refusing it; or a review flow that records the reason
+        for a change where the code lives. None of the pages read for this note
+        does any of those three, and two of them are older ideas that the newer
+        products did not pick up: Gerrit's per-commit review and its attention
+        set are review-side fixes from long before this wave, and the tools
+        advertising AI collaboration have not adopted them.
+      </p>
+      <p>
+        The half that did get cheaper is real. Writing a change, splitting it,
+        restacking it, and getting a first pass on it are all easier than they
+        were, and Sapling, Jujutsu and the stacking tools deserve the credit for
+        the first two. But his three failures from one evening were all on the
+        reading side, and nothing in the landscape above would have caught any
+        of them.
+      </p>
+
+      <h2 id="sources">
+        Sources, and how much of each was read<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a
+            href="https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits"
+            >GitHub's documented diff limits</a
+          >: 20,000 lines or 1 MB for a pull request, 500 KB for one file, 300
+          files in a diff. Read in full.
+        </li>
+        <li>
+          <a
+            href="https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors"
+            >GitHub's page on multiple authors</a
+          >: the <code>Co-authored-by</code> trailer. Read in full.
+        </li>
+        <li>
+          <a
+            href="https://gerrit.googlesource.com/gerrit/+/v3.12.0/Documentation/user-attention-set.txt"
+            >Gerrit's attention set documentation</a
+          >: whose turn it is, and the rules that maintain it. Read in full.
+        </li>
+        <li>
+          <a
+            href="https://gerrit-documentation.storage.googleapis.com/Documentation/3.6.3/intro-gerrit-walkthrough-github.html"
+            >Gerrit's walkthrough for GitHub users</a
+          >: one commit as the unit of review, and relation chains. Read in
+          full.
+        </li>
+        <li>
+          <a href="https://github.com/golang/go/discussions/61182"
+            >The Go project's discussion of GitHub pull requests versus
+            Gerrit</a
+          >: unresolved comments blocking submit, the attention set, stacked
+          changes. Read in part.
+        </li>
+        <li>
+          <a href="https://sapling-scm.com/docs/introduction/"
+            >Sapling's introduction</a
+          >: stacks of commits, and the server and virtual filesystem that are
+          not public. Read in part.
+        </li>
+        <li>
+          <a href="https://jj-vcs.github.io/jj/latest/"
+            >Jujutsu's documentation</a
+          >: the system, and its pages for working with Gerrit and GitHub. Read
+          in part: the introduction and the table of contents.
+        </li>
+        <li>
+          <a href="https://graphite.dev/features">Graphite's features page</a>:
+          stacking, the pull request inbox, Graphite Chat, the merge queue. Read
+          in full.
+        </li>
+        <li>
+          <a href="https://forgejo.org/">Forgejo</a>: a self-hosted lightweight
+          forge, run by a non-profit, focused on federation and privacy. Read in
+          part.
+        </li>
+        <li>
+          <a href="https://docs.gitlab.com/user/project/merge_requests/reviews/"
+            >GitLab's merge request review documentation</a
+          >: reviewers, approvals, suggested changes. Read in part.
+        </li>
+        <li>
+          <a href="https://github.com/features/copilot/code-review"
+            >Copilot code review</a
+          >: a first pass, with the team brought in for decisions.
+          <a href="https://www.coderabbit.ai/">CodeRabbit</a>,
+          <a href="https://www.greptile.com/">Greptile</a> and
+          <a href="https://cursor.com/bugbot">Bugbot</a>: the same reading of
+          their own pages, each read in part.
+        </li>
+        <li>
+          Irvan's own work, linked where it bears:
+          <a href="https://vanipy.com/kaji/honesty/">the honesty page</a>,
+          <a href="https://vanipy.com/jejak/">Jejak</a> and
+          <a href="https://vanipy.com/bedah/">Bedah</a> (the review canvas that
+          began as Vana). Read on this site.
+        </li>
+      </ul>
+      <p class="muted">
+        Nothing here was tested by opening a large pull request on a phone, and
+        no vendor was asked for numbers. The three failures are Irvan's own
+        account of one evening, and the argument in the middle is ours.
+      </p>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
