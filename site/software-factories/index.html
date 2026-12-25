@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The software factory is sold in pieces</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      .finding {
+        margin: 18px 0;
+        padding: 14px 18px;
+        background: #eef2ec;
+        border-left: 4px solid #176b60;
+      }
+      .mark {
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #176b60;
+        font-weight: 600;
+      }
+      .parts {
+        table-layout: auto;
+      }
+      .parts th {
+        letter-spacing: 0;
+      }
+      td.yes {
+        color: #176b60;
+        font-weight: 600;
+      }
+      td.no {
+        color: #7a3b2e;
+      }
+      td.part {
+        color: #6b5a20;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 26 Dec 2026</nav>
+    <main>
+      <p class="tag">RESEARCH</p>
+      <h1>The software factory is sold in pieces</h1>
+
+      <p class="finding">
+        <strong>The finding.</strong> Nobody sells the whole factory. Every
+        product below holds two or three of its six parts and leaves the rest to
+        the reader: the code hosts hold the mirror and rent out the checks, the
+        review tools hold one check and nothing else, and the one company that
+        sells the part that actually decides whether output is acceptable,
+        Antithesis, does not host code at all. The seam between the host and the
+        verifier is where the failures show up, and it is nobody's product.
+      </p>
+
+      <p>
+        On 26 December 2026 Irvan asked for this: "Kaji this and include
+        checking entire.io and other AI code forges / software factory
+        platforms". The claim underneath the request is his, and it is the spine
+        of the page, so it goes first and gets tested rather than restated.
+      </p>
+
+      <h2 id="the-claim">
+        The claim this page tests
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-claim"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> The claim, as he put it: when a machine
+        produces the artefact, the workspace stops being the valuable part, and
+        the value moves to whatever decides whether the output is acceptable.
+        Checks, pinned inputs, provenance, an artefact store, and the ability to
+        rebuild the same thing months later. He also observed that GitHub is a
+        workspace with a factory bolted on, that the factory parts are separate
+        products at separate prices, and that the seams between them show up as
+        failures. The same evening he said of the business question, in his
+        words, "Phabricator is cautionary tale of it all".
+      </p>
+      <p>
+        <span class="mark">argued</span> The claim is testable, which is why the
+        page is worth reading. If a workspace is cheap, then a market full of
+        agent platforms should be competing on the workspace, and the factory
+        should be either bundled somewhere or visibly missing everywhere. If the
+        factory is what is scarce, then the most expensive line items in this
+        market should be the ones that decide acceptability, not the ones that
+        store bytes. What follows reads each vendor's own material and asks
+        which parts it holds.
+      </p>
+      <p>
+        <span class="mark">argued</span> One correction to his framing before
+        using it. "Workspace" is doing two jobs: the place code is stored, and
+        the place people and agents meet. The storage half really has become
+        cheap, which is why hosting is free at Entire and why Forgejo runs on a
+        small machine. The meeting half has not: review, intent, and the
+        argument about whether a change is right are still the expensive part,
+        and that is the half every product on this page is actually selling.
+      </p>
+
+      <h2 id="six-parts">
+        What a factory has to hold
+        <button
+          type="button"
+          class="permalink"
+          data-section="six-parts"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> Six parts, and the list is the
+        yardstick for the rest of the page. A <strong>mirror</strong>: history
+        that exists somewhere other than the one machine, and can be read
+        without that machine. <strong>Pinned inputs</strong>: every toolchain,
+        dependency and container resolved to a version or digest, so the same
+        recipe produces the same thing. <strong>Provenance</strong>: which
+        commit, which agent, which prompt, which session produced this.
+        <strong>Checks</strong>: the things that decide acceptability, run
+        against every candidate rather than once at the end. An
+        <strong>artefact store</strong>: the built thing kept, not just the
+        recipe for it. And a <strong>rebuild</strong>: the same bytes produced
+        months later from the pins and the recipe.
+      </p>
+      <p>
+        <span class="mark">argued</span> A factory needs all six at once,
+        because each one is what makes the next one mean something. Checks
+        without pinned inputs test a moving target. Provenance without an
+        artefact store tells you who made a thing you no longer have. An
+        artefact store without a rebuild path is an archive, not a factory. That
+        is the standard the market is being held to here, and it is a
+        deliberately hard one.
+      </p>
+
+      <h2 id="entire">
+        Entire: the forge that keeps the prompt
+        <button
+          type="button"
+          class="permalink"
+          data-section="entire"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> The address Irvan gave, entire.io, is
+        the same company: it answers with a 301 to
+        <code>entire.com/?redirected_from=entire.io</code>, checked on 26
+        December 2026. Everything below is from entire.com, its documentation
+        and its CLI repository, read the same day.
+      </p>
+      <p>
+        <span class="mark">measured</span> Entire calls itself "the Git forge
+        for agent-human collaboration" and is built around a claim about intent:
+        it stores the prompt and the session next to the commit.
+        <code>entire enable</code> installs Git hooks, and each commit that
+        includes agent work gets a checkpoint, meaning the prompts, the
+        transcript and the files touched, linked to the commit by an
+        <code>Entire-Checkpoint</code>
+        trailer. Checkpoints are kept as their own refs
+        (<code>refs/entire/checkpoints/…</code>) and pushed alongside the code.
+        <code>entire checkpoint explain</code> prints the prompt, transcript and
+        files behind one.
+      </p>
+      <p>
+        <span class="mark">measured</span> The review unit is not a pull request
+        but a Trail: a change that can span repositories, carrying the stated
+        intent, the agent sessions, eval scores from review agents, findings and
+        CI results. Agents are configurable jobs, with presets for code review,
+        security review and "slop" (duplication, unnecessary complexity, work
+        beyond the scope of the change). Gates are the merge requirements, and
+        they combine cleared findings, human approvals and CI from Buildkite,
+        Depot, RWX or Dagger. Auto-merge exists only on repositories hosted on
+        Entire; a mirrored GitHub repository still merges through a linked pull
+        request, and Entire's review and GitHub's review are separate.
+      </p>
+      <p>
+        <span class="mark">measured</span> The pricing is the interesting part
+        for his thesis. Code hosting, Trails, session storage, continuous memory
+        and agentic search are free for every developer and team. Review agents
+        are the paid part: prepaid credit, billed at each model provider's token
+        rates, with a published example of one run over a 4,000-line diff
+        costing $0.41 on Claude Opus 5.5, $0.20 on GPT-6.1 Sol and $0.42 on GLM
+        5 through Amazon Bedrock. Enterprise adds SOC 2, SSO, audit logging,
+        agent review credits and on-premises deployment. So the workspace is
+        free and the deciding is metered, which is exactly the shape the thesis
+        predicts.
+      </p>
+      <p>
+        <span class="mark">measured</span> The numbers Entire leads with are its
+        own claims, not measurements anyone else has repeated: up to 418 pushes
+        per second on a single repository against 4.7 for GitHub, measured with
+        forgemark, an open-source Git benchmark Entire publishes; up to 89 times
+        faster than the competition; up to 71% fewer tokens with continuous
+        memory; 99.99% uptime; and SOC 2 Type II, listed on the site as "audit
+        in progress". A benchmark written by the vendor and run by the vendor is
+        a vendor claim. It may well be true; it has not been checked here, and
+        the page says so rather than repeating the multiplier.
+      </p>
+      <p>
+        <span class="mark">argued</span> Against the six parts, Entire holds the
+        mirror (it will host, or mirror GitHub), provenance better than anyone
+        else on this page (the prompt and session are the thing GitHub has never
+        had a place for), and checks in the sense of gates and review agents.
+        Its review agents are model-based judgement, though, which is a
+        different kind of check from a test that passes or fails for a reason
+        you can rerun.
+      </p>
+
+      <h2 id="entire-missing">
+        What Entire does not describe
+        <button
+          type="button"
+          class="permalink"
+          data-section="entire-missing"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Read across entire.com, its docs and
+        the CLI README on 26 December 2026, three of the six parts are not
+        described anywhere: pinned inputs, an artefact store, and a rebuild of a
+        past commit's output. There is no lockfile of the build environment, no
+        retention promise for a built artefact, and no command that reproduces
+        what a trail produced months ago. The checkpoint preserves the reasoning
+        and the diff; it does not preserve the machine.
+      </p>
+      <p>
+        <span class="mark">argued</span> That absence is not an accusation. A
+        forge that kept the prompt has solved the part of provenance that
+        mattered most once agents started writing the code, and it is the only
+        product here that treats intent as a first-class object. But it is worth
+        naming precisely, because it is the same hole GitHub has, moved one
+        layer up: both remember what was decided and neither remembers what was
+        built.
+      </p>
+
+      <h2 id="review-layer">
+        The review layer: sold per pull request
+        <button
+          type="button"
+          class="permalink"
+          data-section="review-layer"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Prices read from each vendor's own
+        pricing page on 26 December 2026. CodeRabbit sells reviews in units of
+        one "Carrot" worth one dollar, one Carrot per review on its Essentials
+        plan, with risk-based approvals, slop detection, one-click fixes and
+        auto-merge of low-risk pull requests. Greptile sells credits at $1 each
+        with 100 free to start, a $100-a-month Core plan with unlimited "Lite"
+        reviews for a single developer, and an Enterprise plan that adds
+        self-hosting, SSO and support for GitHub Enterprise Server and Cloud,
+        GitLab self-managed, Bitbucket Data Center, Gitea and Perforce. Graphite
+        is $20 per user per month on Starter and $40 on Team, where the AI
+        reviews become unlimited and the merge queue appears. Cursor sells
+        Bugbot as AI review on pull requests, claiming the hardest logic bugs
+        with a low false-positive rate, which is a vendor claim like the rest.
+      </p>
+      <p>
+        <span class="mark">argued</span> All four hold one of the six parts, the
+        checks, and only in the weakest form: a model reads a diff and says
+        something about it. None hosts the mirror, none pins an input, none
+        keeps an artefact, and the check itself is not reproducible in the sense
+        a test is, because the same diff run twice can produce different
+        findings. They are the clearest example of the seam: a product that
+        exists because the host does not do the deciding, priced per review, and
+        portable across hosts precisely because it holds nothing else.
+      </p>
+
+      <h2 id="agent-platforms">
+        The agent platforms: the factory is the marketing word
+        <button
+          type="button"
+          class="permalink"
+          data-section="agent-platforms"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Factory is the vendor that uses
+        Irvan's phrase most directly. Its site says "Build your software
+        factory", and the building blocks it lists are surfaces (terminal, IDE,
+        desktop, browser), integrations through MCP servers and APIs, a model
+        router across frontier and open-weight models, and compute to run agents
+        in parallel. That is a factory in the sense of a production line for
+        code: many agents, many models, one place to watch them. It is not a
+        factory in the sense of this page, because nothing in that list decides
+        whether the output is acceptable.
+      </p>
+      <p>
+        <span class="mark">measured</span> Kiro describes its agents as
+        planning, building, reviewing and verifying work, on the local machine
+        or in the cloud, with a shared team workspace, memory sync and policy as
+        code. The verifying there is the agent's own loop rather than an
+        independent check. Cursor, Claude Code, Codex, Copilot, Amp and OpenCode
+        are the harnesses Entire lists as supported, and each of them is the
+        same shape: a capable producer with hooks and rules files, which is a
+        workspace with an agent attached.
+      </p>
+      <p>
+        <span class="mark">argued</span> This is the part of the market where
+        the thesis is easiest to confirm, because the vocabulary gives it away.
+        When these products say factory they mean throughput: how many agents,
+        how many models, how fast they push. The question of whether the output
+        is acceptable is answered by a person at the end, or by one of the
+        review tools above, or not at all. The word moved; the factory did not.
+      </p>
+
+      <h2 id="github">
+        GitHub: the parts at separate prices
+        <button
+          type="button"
+          class="permalink"
+          data-section="github"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> From GitHub's own pricing page on 26
+        December 2026: free gets unlimited repositories, Dependabot, 2,000 CI/CD
+        minutes a month and 500MB of Packages storage. Team is $4 per user a
+        month, with 3,000 minutes, 2GB of Packages and repository rules, and
+        lists Secret Protection and Code Security as featured add-ons.
+        Enterprise is $21 per user a month with Copilot included, 50,000
+        minutes, 50GB of Packages, SAML, an audit log API and data residency.
+        The parts of the factory that GitHub sells are minutes, storage,
+        security scanning and agents, each priced separately, which is Irvan's
+        observation in its own words.
+      </p>
+      <p>
+        <span class="mark">measured</span> Two numbers make the point sharper
+        than the price list. Artifact attestations give a signed claim about
+        where and how an artefact was built, and GitHub states that on its own
+        this reaches SLSA v1.0 Build Level 2, with the next level requiring
+        shared, vetted build definitions across repositories, which is a
+        discipline you adopt rather than a product you buy. And the retention
+        policy: artifacts, logs, checks, workflow runs and commit statuses are
+        kept 90 days by default, configurable to between 1 and 90 days on a
+        public repository and between 1 and 400 days on a private one, with
+        checks and statuses coming under the same policy from 1 October 2026.
+      </p>
+      <p>
+        <span class="mark">argued</span> That retention number is the tell. The
+        artefact store exists, is competent, and forgets by default inside a
+        quarter, which means the rebuild question cannot be asked of it at all:
+        there is nothing left to compare against. GitHub holds the mirror, the
+        provenance in the narrow sense of who committed what, and checks through
+        Actions, and it holds them well. What it sells is not a factory but the
+        shelf the factory parts are stacked on, and the shelf has an expiry
+        date.
+      </p>
+
+      <h2 id="self-hosted">
+        The self-hosted forges: you get the mirror
+        <button
+          type="button"
+          class="permalink"
+          data-section="self-hosted"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Forgejo describes itself as a
+        self-hosted lightweight software forge, run by a community under
+        Codeberg e.V., free software throughout, with security, scaling,
+        federation and privacy as its focus. It settles one of the six parts
+        completely: the mirror is yours, on your machine, and no vendor can
+        decide to stop serving it.
+      </p>
+      <p>
+        <span class="mark">measured</span> GitLab is the most bundled of the
+        forges, and its price list shows how it bundles. Free is $0 with source
+        control, CI/CD, 400 compute minutes a month, 10 GiB of storage per
+        project and static application security testing, for up to five users
+        per top-level group. Premium is $29 per user a month billed annually
+        with 10,000 minutes, advanced CI/CD and $8 of GitLab Credits per user a
+        month. Ultimate is custom-priced and adds application security testing,
+        software supply chain security and vulnerability management. AI features
+        are credits, bought on top. The artefact store is real: GitLab's
+        integrated container registry stores images per project on every tier,
+        on GitLab.com, self-managed and dedicated.
+      </p>
+      <p>
+        <span class="mark">argued</span> GitLab is the closest any code host
+        gets to the whole list: mirror, checks, an artefact store in the
+        container registry, and supply-chain tooling in the top tier. What it
+        does not provide is the part Antithesis sells, an independent
+        determination that the system behaves correctly under faults, and it
+        does not pin your inputs for you: your lockfiles do that, or nothing
+        does. Self-hosting moves the same gaps onto your own machine, where they
+        are your gaps rather than a vendor's.
+      </p>
+
+      <h2 id="phabricator">
+        Phabricator: the shape that does not fork cleanly
+        <button
+          type="button"
+          class="permalink"
+          data-section="phabricator"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Phabricator was a suite rather than a
+        product: Differential for review, Diffusion for repository browsing,
+        Herald for change monitoring, Maniphest for tasks, Phriction for a wiki,
+        with Arcanist as the command-line client. It began inside Facebook,
+        followed its author Evan Priestley to Phacility in 2011, and ended when
+        Phacility wound down. Phacility's own post, dated 29 May 2021, says new
+        hosted instances could not be created after 1 June 2021, existing ones
+        would stay online indefinitely, support would be very limited after 31
+        August 2021, and there would be "no way to request new features".
+      </p>
+      <p>
+        <span class="mark">measured</span> The community fork, Phorge, announced
+        its first stable release on 7 September 2022 and is still active.
+        Wikimedia moved its instance onto the Phorge codebase on 23 August 2023.
+        Read on 26 December 2026, the Phorge instance's front page shows
+        security cherry-picks dated 21 November 2026 and a handful of open
+        discussions, including one titled "Thoughts on LLM policy" started on 22
+        December 2026.
+      </p>
+      <p>
+        <span class="mark">argued</span> Irvan's line about Phabricator as a
+        cautionary tale is about shape, not about losing to a competitor. It did
+        not lose; it stopped. And because a suite is one product with one
+        maintainer, when the maintainer stops there is no clean line to fork
+        along, only a pile that one volunteer inherits, which is what happened.
+        The coherence that made it good is the same property that made it
+        fragile: every part was designed together, so no part stands alone.
+        Phorge is the continuation, and its pulse is a few discussions a month,
+        which is what a volunteer-run suite looks like from outside.
+      </p>
+      <p>
+        <span class="mark">argued</span> The same tension at a much smaller
+        scale is on <a href="../bsd-cafe/">the bsd.cafe page</a>: one person
+        running about fifteen small services, donations only, and moderation
+        named as the hardest part. That page measures it; this one only points
+        at it, because the argument is the same and repeating the numbers would
+        not add anything.
+      </p>
+
+      <h2 id="antithesis">
+        Antithesis: the counterweight
+        <button
+          type="button"
+          class="permalink"
+          data-section="antithesis"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Antithesis sells deterministic
+        simulation testing. You give it your system as container images,
+        including dependencies and workloads, plus the properties it should
+        always satisfy. It runs the whole thing inside a simulator built on its
+        own hypervisor, injects clock, scheduling, network and storage faults,
+        fuzzes the inputs, and explores many interleavings rather than one fixed
+        run, which it calls the multiverse. Because everything is deterministic,
+        every failure it finds can be replayed exactly, with a time-travelling
+        debugger and an automated root-cause report. The team built the
+        simulation harness for FoundationDB before founding Antithesis in 2018;
+        the platform came out of stealth in February 2024 and raised a $105
+        million Series A led by Jane Street in December 2025, with Jane Street
+        as both investor and customer. Fortune reported in March 2026 that the
+        company had about 40 clients, including MongoDB and the Ethereum
+        network.
+      </p>
+      <p>
+        <span class="mark">measured</span> Pricing, read on 26 December 2026:
+        open source is free through two tools it publishes, Bombadil and Hegel.
+        Teams is $2,999 a month, after a 14-day trial with 500 compute hours,
+        with 2,400 compute hours a month included, $2.50 for each additional
+        compute hour, 30 days of log retention and Google Workspace login.
+        Enterprise is custom, with an annual compute pool, OIDC, single-tenant
+        isolation and retention from 90 days to a year. A compute hour is one
+        CPU core running simulations for one hour.
+      </p>
+      <p>
+        <span class="mark">measured</span> Its limits are in its own
+        documentation, which is worth more than the marketing. Deterministic
+        simulation is hardest to adopt for systems that were not designed for
+        it: external dependencies have to be mocked or plugged in for
+        determinism to hold, and the approach suits systems where concurrency,
+        state and coordination matter, such as databases, financial engines,
+        blockchains, microservices and asynchronous workflows. It is a
+        verification service, not a host: it has no mirror of your code, no
+        record of who wrote what, and no store for the artefact you ship.
+      </p>
+      <p>
+        <span class="mark">measured</span> The headline claims on its site are
+        vendor claims: 40 times faster change verification, 75-plus severe bugs
+        that all other testing missed, 10 times faster time to release, "100%
+        deterministic", and a headline that says "bug-free systems". Its CEO is
+        on the record in Fortune asking for the opposite reading: "Don't be too
+        thirsty and don't over promise", and "Every product sucks at something.
+        I'm just going to tell you what it is." The second quote is the one to
+        hold the first set of numbers against.
+      </p>
+      <p>
+        <span class="mark">argued</span> Antithesis is the counterweight the
+        page needs, because it is proof that the factory can be sold on its own.
+        It holds three of the six parts and holds them properly: the container
+        images are pinned inputs, the deterministic replay is a rebuild of the
+        run, and the property checks are the deciding. What it does not sell is
+        the workspace, which is the whole point: the part that decides
+        acceptability is valuable enough to be a standalone product at $2,999 a
+        month, and it is sold by a company that does not host a single line of
+        your code.
+      </p>
+
+      <h2 id="who-holds-what">
+        Who holds which part
+        <button
+          type="button"
+          class="permalink"
+          data-section="who-holds-what"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> The table is a reading of the material
+        above, not a measurement: "yes" means the vendor describes it and it is
+        part of the product, "partial" means it exists but is thin or is left to
+        your own discipline, "not described" means it is absent from the
+        vendor's own published material as read on 26 December 2026, and "not
+        its job" means the product does not claim to host code at all.
+      </p>
+      <table class="parts">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Mirror</th>
+            <th>Pinned inputs</th>
+            <th>Provenance</th>
+            <th>Checks</th>
+            <th>Artefact store</th>
+            <th>Rebuild later</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Product">GitHub</td>
+            <td data-label="Mirror" class="yes">yes</td>
+            <td data-label="Pinned inputs" class="part">partial</td>
+            <td data-label="Provenance" class="part">partial</td>
+            <td data-label="Checks" class="yes">yes</td>
+            <td data-label="Artefact store" class="part">90 days</td>
+            <td data-label="Rebuild later" class="no">not described</td>
+          </tr>
+          <tr>
+            <td data-label="Product">GitLab</td>
+            <td data-label="Mirror" class="yes">yes</td>
+            <td data-label="Pinned inputs" class="part">partial</td>
+            <td data-label="Provenance" class="part">partial</td>
+            <td data-label="Checks" class="yes">yes</td>
+            <td data-label="Artefact store" class="yes">yes</td>
+            <td data-label="Rebuild later" class="no">not described</td>
+          </tr>
+          <tr>
+            <td data-label="Product">Forgejo</td>
+            <td data-label="Mirror" class="yes">yes</td>
+            <td data-label="Pinned inputs" class="no">not its job</td>
+            <td data-label="Provenance" class="no">not its job</td>
+            <td data-label="Checks" class="part">partial</td>
+            <td data-label="Artefact store" class="no">not its job</td>
+            <td data-label="Rebuild later" class="no">not its job</td>
+          </tr>
+          <tr>
+            <td data-label="Product">Entire</td>
+            <td data-label="Mirror" class="yes">yes</td>
+            <td data-label="Pinned inputs" class="no">not described</td>
+            <td data-label="Provenance" class="yes">yes</td>
+            <td data-label="Checks" class="part">partial</td>
+            <td data-label="Artefact store" class="no">not described</td>
+            <td data-label="Rebuild later" class="no">not described</td>
+          </tr>
+          <tr>
+            <td data-label="Product">Factory, Kiro</td>
+            <td data-label="Mirror" class="no">not its job</td>
+            <td data-label="Pinned inputs" class="part">partial</td>
+            <td data-label="Provenance" class="part">partial</td>
+            <td data-label="Checks" class="part">agent loop</td>
+            <td data-label="Artefact store" class="no">not its job</td>
+            <td data-label="Rebuild later" class="no">not its job</td>
+          </tr>
+          <tr>
+            <td data-label="Product">CodeRabbit, Greptile, Graphite</td>
+            <td data-label="Mirror" class="no">not its job</td>
+            <td data-label="Pinned inputs" class="no">not its job</td>
+            <td data-label="Provenance" class="no">not its job</td>
+            <td data-label="Checks" class="part">one check</td>
+            <td data-label="Artefact store" class="no">not its job</td>
+            <td data-label="Rebuild later" class="no">not its job</td>
+          </tr>
+          <tr>
+            <td data-label="Product">Antithesis</td>
+            <td data-label="Mirror" class="no">not its job</td>
+            <td data-label="Pinned inputs" class="yes">yes</td>
+            <td data-label="Provenance" class="no">not its job</td>
+            <td data-label="Checks" class="yes">yes</td>
+            <td data-label="Artefact store" class="no">not its job</td>
+            <td data-label="Rebuild later" class="yes">yes</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <span class="mark">argued</span> Read down the columns and the shape of
+        the market is clear. The mirror is held by everyone who hosts and by
+        nobody who does not, which is why it is free. The checks are held in
+        some form by almost everyone, which is why they are the crowded part.
+        The artefact store is held properly by one, and the rebuild by one, and
+        they are not the same company. No row has six yeses, and no pair of rows
+        covers the six without a gap.
+      </p>
+      <p>
+        <span class="mark">argued</span> So the answer to the question the page
+        was written to ask: nobody bundles it, and the closest things are
+        different shapes rather than one winner. On the forge side, GitLab holds
+        the most parts and Entire holds the one that matters most now, the
+        intent. On the verification side, Antithesis holds the parts that decide
+        and sells them alone. What nobody sells is the join between them: the
+        product that takes the trail's intent, the pinned inputs, the checks and
+        the artefact, and can rebuild the last one from the other three a year
+        later. That gap is the business Irvan was undecided about, and this page
+        does not settle it; it only says where the gap is.
+      </p>
+
+      <h2 id="the-third-answer">
+        The answer the practitioners already gave
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-third-answer"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Kaji already has a page on this term:
+        <a href="../software-factory/">Software factory, made concrete</a>,
+        recorded on 8 December 2026 from Lauren Tan's post. Her first move is to
+        refuse the label, which she calls "so semantically diffused to become a
+        meaningless weasel word", and her second is to list techniques instead:
+        codebase shape, static analysis, testing, formal methods, runtime checks
+        including deterministic simulation testing, then the feedback loop of CI
+        gates, hermetic and reproducible builds and sandboxes, with agent
+        judgement last, for what none of those can decide. Her conclusion is
+        that "the best 'factories' are the ones you build and design yourself
+        with your own code".
+      </p>
+      <p>
+        <span class="mark">argued</span> That is the same finding from the other
+        direction, and it is worth putting next to the vendor material because
+        it was written by a practitioner rather than sold by a company. Her list
+        is the six parts, assembled by hand, in the order that makes them work:
+        the deterministic parts first and the model last. Nobody's product does
+        that assembly, which is why the person who does it ends up owning
+        something no vendor can take away, and why the phrase survives as
+        marketing while the practice is a list of tools you adopt one at a time.
+      </p>
+
+      <h2 id="what-is-left-out">
+        What is left out, and why
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-is-left-out"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> Several things are missing on purpose,
+        and naming them is part of the evidence.
+      </p>
+      <ul>
+        <li>
+          No product was tried. Everything here is read from vendor sites,
+          documentation, pricing pages and repositories on 26 December 2026.
+          Nothing was installed, no trail was opened, no simulation was run.
+        </li>
+        <li>
+          Vendor performance numbers are reported as claims and not repeated as
+          facts: Entire's pushes per second, token savings and uptime;
+          Antithesis' 40x, 75-plus and 10x; Cursor's false-positive rate;
+          CodeRabbit's "slop detection" accuracy. None of them was independently
+          checked, and the page says so wherever one appears.
+        </li>
+        <li>
+          Enterprise pricing is left out where it is sales-only: Entire, GitLab
+          Ultimate, Antithesis Enterprise and Greptile Enterprise are all
+          custom. Quoting a number for them would be inventing one.
+        </li>
+        <li>
+          Products that market themselves as a software factory but publish
+          nothing checkable were left out rather than described plausibly. The
+          phrase is now common enough that a list of everyone using it would be
+          longer than this page and worth less.
+        </li>
+        <li>
+          One claim I could not verify is left out entirely rather than
+          softened: a secondary source says Phorge was mentioned in 2026 as an
+          inspiration for new GitHub features. I could not reach the underlying
+          reporting, so it is not in the Phabricator section.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources read<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://entire.com/">entire.com</a> and
+          <a href="https://docs.entire.com/guides/trails/overview"
+            >its Trails documentation</a
+          >, read 26 Dec 2026: the forge claim, trails, gates, review agents and
+          the CI integrations. <code>entire.io</code> was checked the same day
+          and answers 301 to entire.com.
+        </li>
+        <li>
+          <a href="https://entire.com/pricing">entire.com/pricing</a>, read 26
+          Dec 2026: what is free, what is metered, and the per-diff cost
+          examples.
+        </li>
+        <li>
+          <a href="https://github.com/entireio/cli">entireio/cli</a>, read 26
+          Dec 2026: checkpoints, the <code>Entire-Checkpoint</code> trailer, the
+          <code>refs/entire/checkpoints/…</code> refs, and the agent list.
+        </li>
+        <li>
+          <a href="https://github.com/pricing">GitHub pricing</a> and
+          <a
+            href="https://docs.github.com/en/organizations/managing-organization-settings/configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization"
+            >GitHub's retention documentation</a
+          >, read 26 Dec 2026: the plan contents and the 90-day default.
+        </li>
+        <li>
+          <a
+            href="https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+            >GitHub's artifact attestations documentation</a
+          >, read 26 Dec 2026: what an attestation claims and the SLSA v1.0
+          Build Level 2 statement.
+        </li>
+        <li>
+          <a href="https://about.gitlab.com/pricing/">GitLab pricing</a>, read
+          26 Dec 2026: the three tiers, compute minutes, storage and security
+          tiers.
+        </li>
+        <li>
+          <a href="https://forgejo.org/">Forgejo</a>, read 26 Dec 2026: what it
+          is and who runs it, and
+          <a href="https://docs.gitlab.com/user/packages/container_registry/"
+            >GitLab's container registry documentation</a
+          >, read the same day: the integrated registry and its tiers.
+        </li>
+        <li>
+          <a href="https://www.phacility.com/phabricator/"
+            >Phacility's Phabricator page</a
+          >
+          and
+          <a
+            href="https://blog.phacility.com/post/11/phacility_is_winding_down_operations/"
+            >its wind-down post of 29 May 2021</a
+          >, plus
+          <a href="https://en.wikipedia.org/wiki/Phabricator"
+            >Wikipedia's Phabricator entry</a
+          >
+          for the suite's parts and the Phorge dates, and
+          <a href="https://we.phorge.it/">we.phorge.it</a> read 26 Dec 2026 for
+          its current activity.
+        </li>
+        <li>
+          <a href="https://antithesis.com/">Antithesis</a>,
+          <a
+            href="https://antithesis.com/docs/introduction/how_antithesis_works/"
+            >how it works</a
+          >,
+          <a
+            href="https://antithesis.com/docs/resources/deterministic_simulation_testing/"
+            >its deterministic simulation testing note</a
+          >
+          and <a href="https://antithesis.com/pricing/">its pricing</a>, read 26
+          Dec 2026: the mechanism, the limits and the plans. The funding, client
+          count and the two quoted sentences are from
+          <a
+            href="https://fortune.com/2026/03/23/antithesis-janestreet-ethereum-will-wilson-foundationdb-software/"
+            >Fortune, 23 March 2026</a
+          >.
+        </li>
+        <li>
+          <a href="https://coderabbit.ai/pricing">CodeRabbit</a>,
+          <a href="https://www.greptile.com/pricing">Greptile</a>,
+          <a href="https://graphite.dev/pricing">Graphite</a> and
+          <a href="https://cursor.com/bugbot">Cursor Bugbot</a> pricing and
+          product pages, read 26 Dec 2026.
+        </li>
+        <li>
+          <a href="https://factory.ai/">Factory</a> and
+          <a href="https://kiro.dev/">Kiro</a>, read 26 Dec 2026: the software
+          factory language and what each lists as its building blocks.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
