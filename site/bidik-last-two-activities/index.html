@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bidik: the last two screens, and how to close them</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+      .choice {
+        display: flex;
+        gap: 12px;
+        font-weight: 700;
+        align-items: start;
+      }
+      .choice input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+      button {
+        font: inherit;
+        padding: 10px 14px;
+        border: 1px solid #176b60;
+        border-radius: 8px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+      }
+      .optnote {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 12px;
+        padding: 8px 10px;
+        border: 1px solid #cbd8d1;
+        border-radius: 8px;
+        font: inherit;
+        font-size: 0.9rem;
+        background: #fbfaf6;
+      }
+      textarea {
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        min-height: 190px;
+      }
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        margin: 12px 0;
+        background: white;
+      }
+      .tbl th,
+      .tbl td {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .tbl th {
+        background: #eef4f0;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #55605a;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .tag {
+        font-size: 0.8rem;
+        letter-spacing: 0.06em;
+        color: #55605a;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Bidik</nav>
+    <main>
+      <p class="tag">
+        DECISION PAGE &middot; NOTHING IN BIDIK CHANGES UNTIL YOU PICK &middot;
+        NUMBERS FROM 25 DEC 2026
+      </p>
+      <h1>Bidik: the last two screens, and how to close them</h1>
+
+      <p>
+        Bidik's test gate is at 100 everywhere except two screens: the main
+        screen, where you record, and the teleprompter. There are three ways to
+        finish them, and they cost differently: one spends work now and little
+        later, one spends risk now and less later, one spends almost nothing now
+        and a wait on every change after it. Nothing in Bidik changes until you
+        pick one.
+      </p>
+
+      <h2 id="what-is-left">
+        What is actually left<button
+          type="button"
+          class="permalink"
+          data-section="what-is-left"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The gate counts instructions, which is the smallest step of code it can
+        see; it also reports lines, which is easier to picture. Both screens
+        have a lot of code the gate never runs.
+      </p>
+      <div class="scroll">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th scope="col">Screen</th>
+              <th scope="col">Lines run by the tests</th>
+              <th scope="col">Lines the gate never runs</th>
+              <th scope="col">Instructions missed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Screen">The main recording screen</td>
+              <td data-label="Lines run by the tests">189 (23.1%)</td>
+              <td data-label="Lines the gate never runs">628</td>
+              <td data-label="Instructions missed">3,859</td>
+            </tr>
+            <tr>
+              <td data-label="Screen">The teleprompter screen</td>
+              <td data-label="Lines run by the tests">500 (56.4%)</td>
+              <td data-label="Lines the gate never runs">386</td>
+              <td data-label="Instructions missed">1,977</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Every other file still short of the gate is under 40 instructions, so
+        these two screens are almost the whole remaining work. The numbers are
+        from the coverage report of the build on 25 December 2026, the same
+        report the gate prints on every run.
+      </p>
+
+      <h2 id="the-three-routes">
+        The three routes, in plain words<button
+          type="button"
+          class="permalink"
+          data-section="the-three-routes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Pick the number you want. You can add a note to any of them, and you can
+        copy your answer at the bottom and send it back.
+      </p>
+
+      <section class="card">
+        <label class="choice"
+          ><input type="radio" name="route" value="1" />1. Drive the two screens
+          as they are with tests that run on the computer</label
+        >
+        <p>
+          You write tests that pretend to be the camera, the screen and the
+          teleprompter, and run the screens themselves. The screens are not
+          touched at all.
+        </p>
+        <p>
+          <b>What it costs you:</b> the most writing of the three, because the
+          tests have to stand in for everything the screen talks to. Some of it
+          may not be reachable that way: the parts that really need a camera or
+          the teleprompter would still need a run on a phone, or a written note
+          saying which part is not measured and why.
+        </p>
+        <p>
+          <b>What you wait for:</b> nothing at the end. Once the tests exist
+          they run with every other test, in seconds.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="route"
+          data-opt="1"
+          placeholder="Your note for this route"
+          aria-label="Your note for route 1"
+        />
+      </section>
+
+      <section class="card">
+        <label class="choice"
+          ><input type="radio" name="route" value="2" />2. Take the logic out of
+          each screen first, then test it</label
+        >
+        <p>
+          The work each screen does moves into small classes beside it, and the
+          screen keeps only the part that draws and listens for taps. The small
+          classes are easy to test; the screen becomes thin enough to leave out
+          of the count with a clear reason, or to cover with a few tests.
+        </p>
+        <p>
+          <b>What it costs you:</b> this is the most invasive of the three. It
+          means rewriting the two screens you use every day, in pieces. Each
+          piece is a real change to working code, and each one can break
+          something you would notice.
+        </p>
+        <p>
+          <b>What you wait for:</b> nothing permanent. The gate grows as the
+          pieces land, no phone is needed to check them, and every later change
+          to these screens stays as fast as any other.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="route"
+          data-opt="2"
+          placeholder="Your note for this route"
+          aria-label="Your note for route 2"
+        />
+      </section>
+
+      <section class="card">
+        <label class="choice"
+          ><input type="radio" name="route" value="3" />3. Measure both screens
+          on the phone emulator instead of the computer</label
+        >
+        <p>
+          The two screens move out of the fast gate and into a run on the
+          emulator, which is a phone simulated on the computer. Nothing in the
+          screens is rewritten and no new tests are written.
+        </p>
+        <p>
+          <b>What it costs you:</b> the least work now. The screens stay exactly
+          as they are.
+        </p>
+        <p>
+          <b>What you wait for:</b> every change to those two screens, from now
+          on. They stop being checked in the seconds-long run and start needing
+          an emulator run, which takes minutes and is its own thing to keep
+          working. The gate also stops covering them, so a break there shows up
+          later than a break anywhere else.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="route"
+          data-opt="3"
+          placeholder="Your note for this route"
+          aria-label="Your note for route 3"
+        />
+      </section>
+
+      <h2 id="my-read">
+        What I would do<button
+          type="button"
+          class="permalink"
+          data-section="my-read"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Route 2, taken in small pieces. It is the only one of the three where
+        the gate grows without a permanent tax on every later change, and the
+        tax in route 3 is the kind you stop noticing until the day it matters.
+        Taking it in pieces means one piece can land at a time and the screens
+        keep working after each, so the risk is spread rather than taken at
+        once.
+      </p>
+      <p>
+        It is also the most invasive, and that is a real cost, not a footnote:
+        it is two screens you use every day, rewritten while you are using them.
+        If you would rather leave the screens alone than have the gate cover
+        them, route 3 is a fair answer, and the price is written above.
+      </p>
+
+      <h2 id="what-to-do-next">
+        What to do next<button
+          type="button"
+          class="permalink"
+          data-section="what-to-do-next"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>Answer with one number: 1, 2 or 3.</b> That is the whole decision.
+        Nothing in Bidik changes until it comes back.
+      </p>
+      <p>
+        <button type="button" id="copy">Copy my review as text</button>
+        <span class="muted" id="status"></span>
+      </p>
+      <p>
+        <textarea
+          id="result"
+          readonly
+          aria-label="Your review as text"
+        ></textarea>
+      </p>
+      <p class="muted">
+        A note on any route, or a different route altogether, is just as good an
+        answer as a number.
+      </p>
+
+      <footer>
+        <p>
+          Sources, read 25 Dec 2026: the coverage report from the build of 25
+          December 2026 in the
+          <a href="https://github.com/irvan-putra/bidik">bidik repository</a>,
+          which gives the covered and missed counts for both screens and the
+          instruction counts for every file still short of the gate. The three
+          routes are the ones the coverage work left open; the costs above are
+          read from what each route changes in the repository.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+
+      <script>
+        const inputs = [...document.querySelectorAll("input,textarea")];
+        const KEY = "bidik-last-two-activities-review-v1";
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+          inputs.forEach((e, i) => {
+            if (e.type === "radio" || e.type === "checkbox")
+              e.checked = saved[i] === true;
+            else e.value = saved[i] || "";
+          });
+        } catch {}
+
+        function pick() {
+          const s = document.querySelector("input[name=route]:checked");
+          return s ? s.value : "";
+        }
+        function noteFor() {
+          const sel = pick();
+          const e = document.querySelector(
+            'input.optnote[data-for="route"][data-opt="' + sel + '"]',
+          );
+          const v = e ? e.value.trim() : "";
+          return v ? " (note: " + v + ")" : "";
+        }
+        const names = {
+          1: "Drive the two screens as they are with tests that run on the computer",
+          2: "Take the logic out of each screen first, then test it",
+          3: "Measure both screens on the phone emulator instead of the computer",
+        };
+        function text() {
+          const sel = pick();
+          const notes = document.querySelector("#notes")
+            ? document.querySelector("#notes").value.trim()
+            : "";
+          return (
+            "Bidik: the last two screens, 25 Dec 2026\n" +
+            "Route: " +
+            (sel ? sel + " - " + names[sel] + noteFor() : "not selected") +
+            "\nNotes: " +
+            (notes || "None") +
+            "\nNothing in Bidik changes until this comes back."
+          );
+        }
+        function update() {
+          document.querySelector("#result").value = text();
+          try {
+            localStorage.setItem(
+              KEY,
+              JSON.stringify(
+                Object.fromEntries(
+                  inputs.map((e, i) => [
+                    i,
+                    e.type === "radio" || e.type === "checkbox"
+                      ? e.checked
+                      : e.value,
+                  ]),
+                ),
+              ),
+            );
+          } catch {}
+        }
+        inputs.forEach((e) => e.addEventListener("input", update));
+        update();
+        document.querySelector("#copy").onclick = async () => {
+          update();
+          try {
+            await navigator.clipboard.writeText(text());
+            document.querySelector("#status").textContent = "Copied.";
+          } catch {
+            document.querySelector("#result").select();
+            document.querySelector("#status").textContent =
+              "Select and copy the text below.";
+          }
+        };
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
