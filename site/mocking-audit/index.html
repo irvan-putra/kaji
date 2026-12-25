@@ -1507,6 +1507,97 @@
         <code>docs/verification/testing.md</code>.
       </p>
 
+      <h2 id="hundred">
+        A question for Irvan: what should 100% mean here?
+        <button
+          type="button"
+          class="permalink"
+          data-section="hundred"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One part of the kemas count cannot be finished by writing tests, and the
+        decision about it belongs to Irvan rather than to this audit.
+      </p>
+      <p>
+        <strong>What the number is measuring on those lines.</strong> The two
+        lines in question are the opening of the app's safe-area wrapper - the
+        thing that keeps content clear of the status bar and the keyboard. The
+        instructions the coverage tool counts as missed there are not the
+        wrapper's own work. They are the bookkeeping the Compose compiler
+        generates around every composable: it compares the flags a call site
+        passes, asks the composer whether an argument changed, and records the
+        answer before the body runs. A caller sets those flags. It cannot make
+        the composer walk every arm of the check that reads them.
+      </p>
+      <p>
+        <strong>Why the three things a caller can do are all there are.</strong>
+        The wrapper takes one optional argument (the insets) and one required
+        block of content. So a caller can supply the insets or leave them out,
+        and it can compose again with different insets - three cases, and each
+        one is already a test. A fourth test was written for the recomposition
+        case, measured against the line, and moved nothing, so it was reverted
+        rather than kept. That is the whole space a test can occupy.
+      </p>
+      <p>
+        <strong>The two options, as choices rather than recommendations.</strong>
+      </p>
+      <ul>
+        <li>
+          <em>A stated limit, written per line, like the other two this audit
+          has already named</em> - the widget's stream-close path and the
+          camera's bind callback. Cost: it puts a judgement in the source that
+          the gate cannot check, so a reader has to trust the note, and the
+          count keeps a number it can never reach.
+        </li>
+        <li>
+          <em>A baseline that records the number measured today and refuses to
+          fall below it</em>, instead of demanding 100%. Cost: it changes what
+          the gate means - it becomes a ratchet against regressions rather than
+          a promise of completeness - and the number it records carries this
+          audit's judgement inside it.
+        </li>
+      </ul>
+      <p>
+        <strong>What it would mean beyond this file.</strong> This will not stay
+        in one app. Every Compose screen in the family - kemas, onda, and
+        whatever is written next - generates the same bookkeeping, so whichever
+        answer is chosen becomes the family's answer, and the other repositories
+        will meet it as soon as they get a gate.
+      </p>
+      <details>
+        <summary>The evidence, if you want to look at it</summary>
+        <pre>
+21: iload_3          // the flags the call site passes
+24: iload_3
+25: bipush 6
+27: iand
+28: ifne 58          // one arm of the bookkeeping check
+31: iload 5
+33: iload 4
+35: iconst_1
+36: iand
+37: ifne 54          // another: was this argument supplied by the caller?
+40: aload_2
+42: invokeinterface Composer.changed(Object)
+47: ifeq 54          // and another: did it change since the last composition?
+50: iconst_4
+51: goto 55
+54: iconst_2
+55: ior
+56: istore 5
+</pre>
+        <p>
+          Read from the compiled wrapper with <code>javap</code>: the three
+          branches are the flag test, the "was this argument supplied" test, and
+          the composer's changed test. Everything the tool reports missed on
+          those two lines lives in this block.
+        </p>
+      </details>
+
       <h2 id="limits">
         How this was checked, and its limits
         <button
