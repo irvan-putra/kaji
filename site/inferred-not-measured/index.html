@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inferred, not measured: preference and the mismatch axis</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 25 Dec 2026</nav>
+      <h1>
+        Inferred instead of measured: preference extrapolation, and where the
+        mismatch check fires
+      </h1>
+      <p>
+        Two follow-ups from Irvan on 25 December 2026, after
+        <a href="../arena-landscape/">the arena landscape</a> showed that the
+        small-model matrix does not exist. First, can human preference be
+        interpolated or extrapolated instead of measured, so the table fills
+        itself. Second, are some modalities structurally outside the uncanny
+        valley, which would explain why a small model can be pleasant in voice
+        and plainly wrong on a face. Both are answered from the literature read
+        that day, with what is sourced, what is our reading, and what could not
+        be read marked throughout.
+      </p>
+      <div class="callout">
+        <p>
+          <b
+            >Preference interpolates inside a measured neighbourhood and fails
+            outward, and the failure is confident rather than visibly wrong. No
+            modality is exempt from the uncanny valley; each has its own
+            mismatch surface, and that is what differs.</b
+          >
+          Matrix completion and item response models predict a missing cell well
+          when the model and the task both have measured neighbours: on HELM's
+          core leaderboard, 68 models by 16 tasks at 82.5% empty, factorisation
+          predicts the missing scores with low error, and BenchPress gets pooled
+          error down to about four points with five probes. Nothing in that
+          literature licenses a rating for a model family nobody measured, in a
+          style nobody voted on, and that is exactly where a tight interval
+          becomes a confident lie. On the second question, the uncanny valley
+          evidence points at mismatch and deviation, not at realism, and it
+          shows up in voices, in written text and in music as well as in faces.
+          The honest version of Irvan's hypothesis is not that some modalities
+          are exempt, but that the mismatch check fires on a different surface
+          in each, and is easier to satisfy in a voice than in a face.
+        </p>
+      </div>
+
+      <h2 id="interpolation">
+        What a rating can be interpolated from<button
+          class="permalink"
+          type="button"
+          data-section="interpolation"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Four lines of work are relevant, and they answer slightly different
+        questions.
+      </p>
+      <p>
+        <b>Matrix completion over leaderboards.</b> A leaderboard is a sparse
+        matrix of model by task, and the collaborative-filtering literature
+        treats the empty cells as predictable. The CPP4LLM work presented at
+        EMNLP 2024 takes HELM's core leaderboard, 68 models by 16 tasks at 82.5%
+        sparsity, and shows that matrix factorisation with a latent dimension of
+        ten predicts the missing scores with low error (<a
+          href="https://fuyuanlyu.github.io/assets/pdf/EMNLP2024_CPP4LLM_poster.pdf"
+          >poster</a
+        >, read in full). Its own framing matters: prediction is limited to one
+        model family and one metric when it starts from scaling laws, and the
+        collaborative approach is what lets it cross families at all.
+      </p>
+      <p>
+        <b>Prediction inside one model's profile.</b> BenchPress (<a
+          href="https://arxiv.org/html/2606.24020"
+          >arXiv 2606.24020</a
+        >, read in part) predicts a model's unseen benchmark scores from the
+        scores it already has. Error drops sharply after a few revealed scores
+        from the same model, and with five probe benchmarks chosen on the
+        current matrix the pooled median absolute error is 3.93 points. Its
+        reliability analysis says where the predictions can be trusted: error
+        falls when the target model has richer observed evidence and
+        behaviourally similar peers. That sentence is the whole answer to the
+        interpolation question in miniature.
+      </p>
+      <p>
+        <b>Bradley-Terry and item response models with structure.</b> The
+        Bradley-Terry model behind every arena is a latent-strength model, and
+        the recent survey of it (<a href="https://arxiv.org/html/2601.14727"
+          >arXiv 2601.14727</a
+        >, read in part) sets out the asymptotic regime in which estimates and
+        intervals are trustworthy, which assumes both the number of objects and
+        the number of comparisons grow. Extensions add covariates, and a
+        covariate-adjusted version with covariate shift (<a
+          href="https://arxiv.org/abs/2503.18256"
+          >arXiv 2503.18256</a
+        >, abstract only) exists precisely because the population you measure is
+        not always the population you care about. Arena's style control is a
+        covariate in the same sense: response length, formatting and sentiment
+        are modelled so the rating reflects quality rather than style (<a
+          href="https://arena.ai/leaderboard/methodology"
+          >methodology</a
+        >, full).
+      </p>
+      <p>
+        <b>Reward models as the same problem.</b> A reward model is a preference
+        predictor, and the RLHF literature is where its failure modes are
+        measured. The statistical survey of RLHF (<a
+          href="https://arxiv.org/abs/2604.02507"
+          >arXiv 2604.02507</a
+        >, abstract only) lists latent utility estimation, active learning,
+        experimental design and uncertainty quantification as the components,
+        which is the same toolkit a leaderboard would need. The reward-model
+        papers are the ones that show what happens when the predictor is used
+        outside its data.
+      </p>
+
+      <h2 id="active">
+        Active learning is the honest way to need fewer votes<button
+          class="permalink"
+          type="button"
+          data-section="active"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        If votes are the expensive input, the cheapest real saving is not
+        predicting them, it is choosing which pairs to ask about.
+        <a href="https://arxiv.org/abs/2611.37600"
+          >Active preference collection for model routing</a
+        >
+        (arXiv 2611.37600, abstract and introduction read) samples comparisons
+        by their relative uncertainty instead of uniformly, and proves a
+        minimax-optimal regret bound under semiparametric convergence rates,
+        with gains over uniform sampling on three real LLM evaluation datasets.
+        The older NLG result (<a
+          href="https://aclanthology.org/2022.acl-long.600/"
+          >Active Evaluation</a
+        >, ACL 2022, abstract only) makes the same point for identifying a top
+        system from few pairwise comparisons, and the NeurIPS 2024 work on
+        <a
+          href="https://proceedings.neurips.cc/paper_files/paper/2024/file/8443219a991f068c34d9491ad68ffa94-Paper-Conference.pdf"
+          >ordering items in and out of sample</a
+        >
+        (abstract only) adds the caveat that shared structure between items is
+        what makes the saving possible, and that comparison noise varies between
+        pairs.
+      </p>
+      <p>
+        So the 100 hours in
+        <a href="../tts-arena/">the arena cost page</a> is not fixed. It can be
+        cut by asking better questions, and that is a measured, published
+        saving, unlike a predicted rating for a model nobody compared.
+      </p>
+
+      <h2 id="cold-start">
+        Cold start: the first rating for a model nobody has voted on<button
+          class="permalink"
+          type="button"
+          data-section="cold-start"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Arena's own history is the clearest account. When the platform launched,
+        it paired models according to prior expectations from benchmarks rather
+        than at random (<a href="https://www.lmsys.org/blog/2023-05-03-arena/"
+          >launch post</a
+        >, read in full), and by December 2023 it had moved from an online Elo
+        update to a Bradley-Terry fit and was writing about how new models enter
+        (<a href="https://www.lmsys.org/blog/2023-12-07-leaderboard/"
+          >new models and Elo update</a
+        >, read in part). A new entrant starts with a wide interval and a
+        seeding choice; the interval is the honest part, and the seed is where a
+        prior becomes a number.
+      </p>
+      <p>
+        The failure mode to watch is not the wide interval, which nobody
+        misreads. It is the interval that narrows while the model is still being
+        tested on prompts unlike the ones a reader cares about. That is where a
+        leaderboard looks most authoritative and is least informative.
+      </p>
+
+      <h2 id="holds-fails">
+        Where interpolation holds, and where extrapolation fails<button
+          class="permalink"
+          type="button"
+          data-section="holds-fails"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>The literature is consistent enough to draw the line.</p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Situation</th>
+              <th scope="col">Does prediction hold?</th>
+              <th scope="col">Why, from the sources</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Situation">
+                a missing cell inside a dense matrix, same models and tasks
+              </td>
+              <td data-label="Does prediction hold?">yes, well</td>
+              <td data-label="Why, from the sources">
+                matrix factorisation on HELM's 68 by 16 matrix at 82.5% sparsity
+                predicts the missing scores with low error (CPP4LLM)
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Situation">
+                a new benchmark for a model that already has several scores
+              </td>
+              <td data-label="Does prediction hold?">yes, with a few probes</td>
+              <td data-label="Why, from the sources">
+                BenchPress: pooled median absolute error 3.93 points with five
+                probes, and error falls with richer evidence and similar peers
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Situation">
+                a model with no measured neighbours
+              </td>
+              <td data-label="Does prediction hold?">no</td>
+              <td data-label="Why, from the sources">
+                the collaborative methods work through shared latent structure;
+                with no neighbour there is nothing to share
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Situation">
+                a style or prompt domain nobody voted on
+              </td>
+              <td data-label="Does prediction hold?">no</td>
+              <td data-label="Why, from the sources">
+                style is a covariate that moves scores enough for Arena to model
+                it out; a new style is outside the fitted covariate range
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Situation">a modality with no matrix at all</td>
+              <td data-label="Does prediction hold?">not at all</td>
+              <td data-label="Why, from the sources">
+                nothing to interpolate between; see the coverage in
+                <a href="../arena-landscape/">the arena landscape</a>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Situation">
+                a population where who gets measured is skewed
+              </td>
+              <td data-label="Does prediction hold?">
+                no, and the error is systematic
+              </td>
+              <td data-label="Why, from the sources">
+                The Leaderboard Illusion: private variants and data asymmetry,
+                with the top two providers taking 19.2% and 20.4% of all arena
+                data while 83 open-weight models share the rest
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <b>What failure looks like in practice.</b> Three measured versions
+        exist, and all three produce a number that rises while the thing it
+        stands for falls.
+      </p>
+      <ul>
+        <li>
+          <b>Reward overoptimization.</b> Optimizing against a proxy reward past
+          a point makes the proxy rise while the gold reward falls, and the
+          coefficients scale smoothly with the number of reward-model parameters
+          (<a href="https://arxiv.org/html/2210.10760"
+            >Gao, Schulman and Hilton, arXiv 2210.10760</a
+          >, abstract read). A leaderboard score used as a target behaves the
+          same way: it is a proxy, and optimizing against it degrades the thing
+          it proxies.
+        </li>
+        <li>
+          <b>Implicit reward models generalize worse than assumed.</b> The
+          implicit reward inside DPO approximates an explicit one only in the
+          infinite-data limit; in practice its generalization is limited (<a
+            href="https://aclanthology.org/2024.findings-emnlp.940/"
+            >EMNLP 2024 Findings</a
+          >, abstract only). A preference model fitted on one distribution does
+          not carry its ranking to another.
+        </li>
+        <li>
+          <b>The measured population is not the population.</b>
+          <a href="https://arxiv.org/abs/2504.20879"
+            >The Leaderboard Illusion</a
+          >
+          (NeurIPS 2025, abstract and quoted figures read) audits the arena and
+          finds private testing by preferred providers and large data access
+          asymmetries, which leads to overfitting on arena-specific data. The
+          score is accurate about the sample and wrong about the field.
+        </li>
+      </ul>
+      <p>
+        There is a fourth, quieter one: the estimator itself is not stable. Elo
+        fitted iteratively depends on the order of the samples, which is why
+        alternatives such as am-ELO (<a href="https://arxiv.org/pdf/2505.03475"
+          >arXiv 2505.03475</a
+        >, abstract only) exist, and why Arena moved to a single Bradley-Terry
+        fit over the whole vote history rather than an online update.
+      </p>
+      <p>
+        <b>The danger Irvan named is real and specific.</b> A confident number
+        for an unrated style is not a wide interval; it is a narrow interval
+        around an extrapolation. The interval measures how many comparisons went
+        into the estimate, not how far the estimate sits from anything measured.
+        Nothing in the interpolation literature fixes that, because the missing
+        information is not in the matrix.
+      </p>
+
+      <h2 id="uncanny">
+        The uncanny valley is about mismatch, not realism<button
+          class="permalink"
+          type="button"
+          data-section="uncanny"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Mori's 1970 proposal is a dip in affinity as an entity approaches human
+        likeness. The empirical literature since has mostly tested competing
+        explanations, and the ones that survive are about mismatch.
+      </p>
+      <ul>
+        <li>
+          A review of the evidence (<a
+            href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2015.00390/full"
+            >Frontiers in Psychology, 2015</a
+          >, read in full) reports good support for the perceptual-mismatch
+          hypotheses, including inconsistent realism in four of four studies,
+          and weaker or mixed support for the naive and movement accounts.
+        </li>
+        <li>
+          <b>Inconsistent realism, not uncertainty.</b> Chattopadhyay and
+          MacDorman (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5024669/"
+            >Journal of Vision, 2016</a
+          >, abstract read) find that reducing realism consistency made animals
+          and humans look unfamiliar and eerie, and objects did not, which is
+          the first hint that the effect needs a humanlike referent.
+        </li>
+        <li>
+          <b>Both atypical features and category ambiguity.</b> The 2017
+          Frontiers study (<a
+            href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.01366/full"
+            >paper</a
+          >, abstract read) found both atypical and ambiguous agents eerier than
+          prototypic ones, with effect sizes of 2.07 and 2.02.
+        </li>
+        <li>
+          <b>Configural processing wins.</b> Testing nine classes of theory
+          against 10 stimulus classes, Diel and MacDorman (<a
+            href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8024776/"
+            >Journal of Vision, 2021</a
+          >, abstract read) found configural processing predicted eight of nine
+          significant effects, atypicality in its extended form eight, threat
+          avoidance seven, and perceptual mismatch and category accounts six.
+        </li>
+        <li>
+          <b>Cross-modal mismatch.</b> A mismatch in the human realism of a face
+          and a voice is enough to make a character eerie (<a
+            href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485769/"
+            >Mitchell et al., i-Perception, 2011</a
+          >, abstract read). This is the result that matters most for a model
+          that generates one modality at a time.
+        </li>
+      </ul>
+
+      <h2 id="no-exemption">
+        No modality is exempt, but the surfaces differ<button
+          class="permalink"
+          type="button"
+          data-section="no-exemption"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The tempting version of Irvan's hypothesis is that text and music have
+        no face or body, so the valley does not apply. The literature does not
+        support that.
+      </p>
+      <ul>
+        <li>
+          <b>Voice has the weakest and most contested valley.</b> A listening
+          study of realistic synthesised voices found evidence compatible with
+          only a slight plateau in an otherwise positive relation between
+          realism and pleasantness (<a
+            href="https://www.isca-archive.org/speechprosody_2024/ross24_speechprosody.pdf"
+            >Speech Prosody 2024</a
+          >, abstract and abstract-level results read). Earlier work with
+          synthetic and real voices failed to find a valley at all, and a 2024
+          paper argues that deviation from typical organic voices explains what
+          there is (<a href="https://doi.org/10.1016/j.chbr.2024.100430"
+            >CHBR 2024</a
+          >, abstract only). One study found humanlike synthetic voices less
+          eerie and more likable than less humanlike ones (<a
+            href="https://www.frontiersin.org/journals/neurorobotics/articles/10.3389/fnbot.2020.593732/full"
+            >Frontiers in Neurorobotics, 2020</a
+          >, abstract only).
+        </li>
+        <li>
+          <b>Written text is not exempt.</b> A study of written text found its
+          uncanniness explained by configural deviation, not by processing
+          disfluency (<a href="https://doi.org/10.1177/03010066221114436"
+            >Perception, 2022</a
+          >, abstract only). Chatbot studies report uncanny effects in text
+          interaction (<a href="https://doi.org/10.1016/j.future.2018.01.055"
+            >FGCS 2018</a
+          >
+          and
+          <a href="https://doi.org/10.17011/ht/urn.201902201607"
+            >Human Technology 2019</a
+          >, both abstract only).
+        </li>
+        <li>
+          <b>Music has its own audio valley.</b> The AI-human album Hello World
+          is discussed through what its author calls the audio uncanny valley
+          (<a href="https://www.mdpi.com/2076-0752/8/4/130">Arts, 2019</a>, read
+          in part).
+        </li>
+      </ul>
+      <p>
+        What differs is the surface the check runs on, and how sharp the
+        perceiver's internal model of the target is.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Modality</th>
+              <th scope="col">What the perceiver compares against</th>
+              <th scope="col">Where a small model fails</th>
+              <th scope="col">How fast it shows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Modality">Voice</td>
+              <td data-label="What the perceiver compares against">
+                an organic human voice: prosody, timing, breath, timbre
+              </td>
+              <td data-label="Where a small model fails">
+                flat affect, odd stress, mispronunciation, clipped pauses
+              </td>
+              <td data-label="How fast it shows">
+                seconds, but a consistent non-human character reads as a choice
+                rather than a defect
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Modality">Face and image</td>
+              <td data-label="What the perceiver compares against">
+                a familiar human face and the configuration of its features
+              </td>
+              <td data-label="Where a small model fails">
+                eyes, teeth, hands, skin, and inconsistency between features
+              </td>
+              <td data-label="How fast it shows">
+                instantly, and inconsistency between features is the strongest
+                driver
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Modality">Motion and video</td>
+              <td data-label="What the perceiver compares against">
+                human kinematics: weight, timing, anticipation
+              </td>
+              <td data-label="Where a small model fails">
+                foot sliding, jitter, speed that ignores mass
+              </td>
+              <td data-label="How fast it shows">
+                within a second or two of movement
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Modality">Text</td>
+              <td data-label="What the perceiver compares against">
+                a human writer's style and coherence
+              </td>
+              <td data-label="Where a small model fails">
+                repetition, register shifts, over-explanation
+              </td>
+              <td data-label="How fast it shows">
+                across paragraphs, not in a glance
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Modality">Music</td>
+              <td data-label="What the perceiver compares against">
+                an organic performance: micro-timing, dynamics, timbre
+              </td>
+              <td data-label="Where a small model fails">
+                looped repetition, sterile timing, thin timbre
+              </td>
+              <td data-label="How fast it shows">within a phrase</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="hypothesis">
+        Does the mismatch axis explain voice-good and faces-bad?<button
+          class="permalink"
+          type="button"
+          data-section="hypothesis"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>What the numbers show.</b> In
+        <a href="../arena-landscape/">the arena landscape</a>, the best open
+        model sits at 94% of the top rating in text to speech (1,281 against
+        1,360), 86% in images (1,094 against 1,265), 92% in video (1,162 against
+        1,269), and 86 to 95% on Arena's generation boards. Read naively, that
+        is the pattern Irvan describes: open and small models get close in voice
+        and stay further back on images.
+      </p>
+      <p>
+        <b>Why the comparison is not clean.</b> Those numbers come from
+        different voter pools, different anchors, different model populations
+        and different prompts. A 94% in speech and an 86% in images are not the
+        same distance, because the rulers differ. So the arena data is
+        consistent with the hypothesis and does not test it.
+      </p>
+      <p>
+        <b>Our reading, marked as such.</b> The hypothesis is plausible and
+        worth testing, and the form that would test it is specific: take one
+        family of small models across modalities, have the same voters rate the
+        same kind of task, and measure the mismatch check separately from
+        overall quality, by asking "does this read as a real one" alongside "is
+        this good". If the mismatch axis is the real one, the two questions
+        should come apart by modality, and the gap between open and frontier
+        should track the first rather than the second.
+      </p>
+      <p>
+        <b>The practitioner examples are practice, not evidence.</b> Animators'
+        smearing, a voice actor's clearly fantasy accent and motion capture
+        performers moving wider are Irvan's examples. I found no study that
+        measures any of them, so they are recorded here as craft knowledge, and
+        the reading that they are compensations for the mismatch check is ours,
+        not a sourced finding.
+      </p>
+
+      <h2 id="stylization">
+        Stylization is the axis, not realism<button
+          class="permalink"
+          type="button"
+          data-section="stylization"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Irvan's own observation, added the same day: there is no need to go for
+        realism all the time. Animation compensates with smear and exaggeration,
+        voice acting with an accent that is clearly not a real person, motion
+        capture by performing wider than natural. If the research agrees, the
+        finding is that what reads wrong is a mismatch between stylization
+        levels in one scene, not realism missing.
+      </p>
+      <p>
+        <b>The sources support the principle.</b> The review found good support
+        for perceptual mismatch and poor support for the naive claim that any
+        step toward human likeness produces the valley (<a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4392592/"
+          >Kätsyri et al., Frontiers in Psychology, 2015</a
+        >, abstract and hypothesis definitions read). Its own wording is the
+        useful one: characters with inconsistent artificial and humanlike
+        features should read worse than characters that are consistently
+        artificial or consistently humanlike. A 2015 paper in Cognition puts the
+        same finding in its title: reducing consistency in human realism
+        increases the uncanny valley effect, while increasing category
+        uncertainty does not (<a
+          href="https://doi.org/10.1016/j.cognition.2015.09.019"
+          >Cognition, 2015</a
+        >, abstract only). The face-and-voice mismatch result is the same
+        principle across modalities (<a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485769/"
+          >Mitchell et al., 2011</a
+        >, abstract read).
+      </p>
+      <p>
+        <b>What that means in practice.</b> A model that commits to one level of
+        stylization all the way through has a consistent target, and the
+        perceiver's check has nothing to catch. A model that reaches most of the
+        way to a person and stops leaves the mismatch where the eye and ear are
+        sharpest: an almost-human face with synthetic eyes, an almost-human
+        voice with flat stress, an almost-natural gait with sliding feet. The
+        compensating practices Irvan named are the craft version of the same
+        move: pick a style far enough from the person that the check does not
+        fire.
+      </p>
+      <p>
+        <b>Marked as ours, not the sources'.</b> I found no study measuring
+        smear frames, fantasy accents or exaggerated mocap performance, so those
+        stay as Irvan's observation and craft knowledge. The claim that they
+        work by keeping stylization consistent within a scene is our reading of
+        the mismatch evidence, not a measured result.
+      </p>
+
+      <h2 id="sources">
+        Sources, and how much of each was read<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The same rule as
+        <a href="../arena-landscape/">the arena landscape</a>: <b>full</b> means
+        read to the end, <b>part</b> means the fetch stopped partway, and
+        <b>abstract</b> means the abstract only, which is where most of the
+        psychology papers sit. All read on 25 December 2026.
+      </p>
+      <h3>Preference and prediction</h3>
+      <ul>
+        <li>
+          CPP4LLM,
+          <a
+            href="https://fuyuanlyu.github.io/assets/pdf/EMNLP2024_CPP4LLM_poster.pdf"
+            >EMNLP 2024 poster</a
+          >, full: HELM core at 68 models by 16 tasks and 82.5% sparsity, and
+          matrix factorisation predicting the missing scores.
+        </li>
+        <li>
+          <a href="https://arxiv.org/html/2606.24020">BenchPress</a>, part: the
+          3.93-point pooled median error with five probes, and the reliability
+          conditions.
+        </li>
+        <li>
+          <a href="https://arxiv.org/html/2601.14727"
+            >The Bradley-Terry survey</a
+          >, part: the asymptotic regime and the extensions.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2503.18256"
+            >Covariate-adjusted Bradley-Terry with covariate shift</a
+          >, abstract.
+        </li>
+        <li>
+          <a href="https://arena.ai/leaderboard/methodology"
+            >Arena's methodology</a
+          >, full: style control as a covariate, and the fitting method.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2604.02507"
+            >RLHF: a statistical perspective</a
+          >, abstract.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2611.37600"
+            >Active preference collection for routing</a
+          >, abstract and introduction.
+        </li>
+        <li>
+          <a href="https://aclanthology.org/2022.acl-long.600/"
+            >Active Evaluation</a
+          >
+          (ACL 2022) and
+          <a
+            href="https://proceedings.neurips.cc/paper_files/paper/2024/file/8443219a991f068c34d9491ad68ffa94-Paper-Conference.pdf"
+            >active preference learning in and out of sample</a
+          >
+          (NeurIPS 2024), both abstract.
+        </li>
+        <li>
+          <a href="https://www.lmsys.org/blog/2023-05-03-arena/"
+            >Arena's launch post</a
+          >, full, and
+          <a href="https://www.lmsys.org/blog/2023-12-07-leaderboard/"
+            >the new-models and Elo update</a
+          >, part: the cold-start practice.
+        </li>
+        <li>
+          <a href="https://arxiv.org/html/2210.10760"
+            >Scaling laws for reward model overoptimization</a
+          >, abstract: the proxy rises while the gold reward falls.
+        </li>
+        <li>
+          <a href="https://aclanthology.org/2024.findings-emnlp.940/"
+            >The limited generalization of DPO's implicit reward</a
+          >, abstract.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2504.20879">The Leaderboard Illusion</a
+          >, abstract and the quoted figures: private variants, the 19.2% and
+          20.4% shares, and 83 open-weight models sharing the rest.
+        </li>
+        <li>
+          <a href="https://arxiv.org/pdf/2505.03475">am-ELO</a>, abstract: Elo's
+          order dependence.
+        </li>
+      </ul>
+      <h3>The uncanny valley</h3>
+      <ul>
+        <li>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4392592/"
+            >Kätsyri et al., Frontiers in Psychology, 2015</a
+          >, abstract and the hypothesis definitions read: no consistent support
+          for the naive valley, good support for perceptual mismatch.
+        </li>
+        <li>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5024669/"
+            >Chattopadhyay and MacDorman, Journal of Vision, 2016</a
+          >, abstract: realism inconsistency makes humans and animals eerie,
+          objects unaffected.
+        </li>
+        <li>
+          <a href="https://doi.org/10.1016/j.cognition.2015.09.019"
+            >Cognition, 2015</a
+          >, abstract: reducing consistency increases the effect, increasing
+          category uncertainty does not.
+        </li>
+        <li>
+          <a
+            href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.01366/full"
+            >Frontiers in Psychology, 2017</a
+          >, abstract: atypical features and category ambiguity both provoke
+          aversion, effect sizes 2.07 and 2.02.
+        </li>
+        <li>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8024776/"
+            >Diel and MacDorman, Journal of Vision, 2021</a
+          >, abstract: configural processing predicted eight of nine effects.
+        </li>
+        <li>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485769/"
+            >Mitchell et al., i-Perception, 2011</a
+          >, abstract: a face and voice at different realism levels produce the
+          valley.
+        </li>
+        <li>
+          <a
+            href="https://www.isca-archive.org/speechprosody_2024/ross24_speechprosody.pdf"
+            >Ross, Corley and Lai, Speech Prosody 2024</a
+          >, abstract: a slight plateau at most.
+        </li>
+        <li>
+          <a href="https://doi.org/10.1016/j.chbr.2024.100430">CHBR 2024</a>,
+          abstract: deviation from typical organic voices explains the vocal
+          valley.
+        </li>
+        <li>
+          <a
+            href="https://www.frontiersin.org/journals/neurorobotics/articles/10.3389/fnbot.2020.593732/full"
+            >Frontiers in Neurorobotics, 2020</a
+          >, abstract: humanlike synthetic voices less eerie and more likable.
+        </li>
+        <li>
+          <a href="https://doi.org/10.1177/03010066221114436"
+            >Perception, 2022</a
+          >, abstract: written text's uncanniness follows configural deviation.
+        </li>
+        <li>
+          <a href="https://doi.org/10.1016/j.future.2018.01.055">FGCS 2018</a>
+          and
+          <a href="https://doi.org/10.17011/ht/urn.201902201607"
+            >Human Technology 2019</a
+          >, both abstract: uncanny effects in text chatbots.
+        </li>
+        <li>
+          <a href="https://www.mdpi.com/2076-0752/8/4/130"
+            >Avdeeff, Arts, 2019</a
+          >, part: the audio uncanny valley in AI-made music.
+        </li>
+        <li>
+          <a href="../arena-landscape/">The arena landscape</a> and
+          <a href="../tts-arena/">the arena cost page</a>, both full: the
+          open-versus-frontier numbers compared above, and the vote cost.
+        </li>
+      </ul>
+
+      <h2 id="could-not-check">
+        What this page could not check<button
+          class="permalink"
+          type="button"
+          data-section="could-not-check"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Four papers that matter are behind a wall, and Irvan can reach them from
+        January through a university library. None of them is needed for the
+        argument above, and none is quoted beyond its abstract.
+      </p>
+      <ul>
+        <li>
+          <b>Perception, 2022</b>, "The uncanniness of written text is explained
+          by configural deviation and not by processing disfluency",
+          <a href="https://doi.org/10.1177/03010066221114436"
+            >DOI 10.1177/03010066221114436</a
+          >, SAGE. Paywalled; no open copy found in the search. A library
+          subscription would open it.
+        </li>
+        <li>
+          <b>Cognition, 2015</b>, "Reducing consistency in human realism
+          increases the uncanny valley effect; increasing category uncertainty
+          does not",
+          <a href="https://doi.org/10.1016/j.cognition.2015.09.019"
+            >DOI 10.1016/j.cognition.2015.09.019</a
+          >, Elsevier. Paywalled; library access.
+        </li>
+        <li>
+          <b>CHBR 2024</b>, "Deviation from typical organic voices best explains
+          a vocal uncanny valley",
+          <a href="https://doi.org/10.1016/j.chbr.2024.100430"
+            >DOI 10.1016/j.chbr.2024.100430</a
+          >, Elsevier. The journal is open access and the DOI returned nothing
+          to the fetch, so this is a page that needs a browser rather than a
+          library.
+        </li>
+        <li>
+          <b>FGCS 2018</b>, "In the shades of the uncanny valley: an
+          experimental study of human-chatbot interaction",
+          <a href="https://doi.org/10.1016/j.future.2018.01.055"
+            >DOI 10.1016/j.future.2018.01.055</a
+          >, Elsevier. Paywalled; library access.
+        </li>
+      </ul>
+      <p>
+        Two more could not be read at all: the PMLR page for "Can we predict
+        performance of large models across vision-language tasks?" returned
+        nothing, so it is known only from its search abstract and is not relied
+        on above; and the bodies of the 2015 and 2017 Frontiers papers did not
+        render past their abstracts and tables.
+      </p>
+      <p>
+        The practitioner examples, smear frames, fantasy accents and exaggerated
+        mocap, have no study behind them that I could find. They are Irvan's
+        observation and craft knowledge, and the reading of them is ours.
+      </p>
+      <footer>
+        <p
+          style="
+            color: #45544e;
+            font-size: 13px;
+            border-top: 1px solid #d9dfda;
+            padding-top: 14px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
