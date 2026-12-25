@@ -45,10 +45,12 @@
         </button>
       </h2>
       <p>
-        The three groups are the right frame, and one of them is empty. The
-        boundary in the code is not "what a check does" but where it reads from:
-        patuh audits <i>other</i> repositories, so it reads them through the
-        GitHub API unless it is given a clone.
+        The right split is not "needs node" against "does not", because node can
+        be carried inside a binary. It is pure JavaScript, against a browser,
+        against a token. And for patuh's own checks the boundary in the code is
+        not what a check does but where it reads from: patuh audits <i>other</i>
+        repositories, so it reads them through the GitHub API unless it is given
+        a clone.
       </p>
       <table>
         <caption>
@@ -79,15 +81,28 @@
             </td>
           </tr>
           <tr>
-            <td data-label="Group">Needs Node</td>
+            <td data-label="Group">Pure JavaScript</td>
             <td data-label="Checks in it">
-              <b>None.</b> patuh does not run prettier, markdownlint,
-              html-validate or axe
+              prettier, markdownlint and html-validate. <b>Not in patuh</b>:
+              they live in each repo's own <code>npm run check</code>, which is
+              the cetakan setup
             </td>
             <td data-label="What it needs">
-              Those live in each repo's own <code>npm run check</code>, which is
-              the cetakan setup, not patuh. So this group is not a patuh
-              question, and a patuh binary would not carry it
+              Node, and Node can be carried: a single executable application has
+              existed since 19.7, and 25.5 added <code>--build-sea</code> so one
+              can be built without a separate tool. The price is the size of the
+              node binary itself
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Group">Needs a browser</td>
+            <td data-label="Checks in it">
+              axe, the accessibility check in the same cetakan set
+            </td>
+            <td data-label="What it needs">
+              A headless Chrome. That is the one dependency nothing here can
+              carry: a browser is not embeddable in a binary the way node is, so
+              this check stays a CI or a laptop check
             </td>
           </tr>
           <tr>
@@ -166,8 +181,72 @@
         the only place where "install Python" is a real step.
       </p>
 
+      <h2 id="route-0">
+        Route 0: mise and hk, which is the leading option<button
+          class="permalink"
+          type="button"
+          data-section="route-0"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the route that fits, and it is not a patuh binary at all. hk is
+        one Rust binary that installs git hooks and runs checks over changed
+        files, and it has a mise integration that removes the second installer.
+      </p>
+      <ul>
+        <li>
+          <b>What it needs on the machine.</b> The hk binary and, for the global
+          launcher, mise on <code>PATH</code> at install time.
+          <code>hk install --global --mise</code> writes into the user's global
+          git config, records mise's path so git does not need to find it at
+          hook time, and runs <code>mise x</code> to prepare each project's
+          environment. Repositories without an <code>hk.pkl</code> exit
+          silently. A Pkl CLI is not needed: the evaluator is built in.
+        </li>
+        <li>
+          <b>The Git version.</b> The global install needs Git 2.54 or newer,
+          because it uses git's own config-based hooks rather than files in
+          <code>.git/hooks</code>. Older git falls back to
+          <code>hk install --mise</code> per repository, which works on any
+          supported version. The CI runner here reports git 2.56.1.
+        </li>
+        <li>
+          <b>Windows.</b> Prebuilt binaries exist for Windows on x86_64 and
+          arm64, so it is a supported target in a way patuh is not. The global
+          launcher is the part I would check first on Windows, since it depends
+          on how that git reads global config.
+        </li>
+        <li>
+          <b>Can a check be a command patuh owns.</b> Yes, and this is the
+          decisive detail: a step's <code>check</code> takes either a shell
+          string or a structured command, so a patuh check is a line like
+          <code>check = "python3 patuh.py --only app --offline"</code>. No
+          plugin, no adapter. Builtins configure commands but do not install the
+          tools they run, which is what the mise side is for.
+        </li>
+        <li>
+          <b>What it does for the drift problem.</b> More than the hook
+          installer does today, in one respect: hk itself is pinned per repo in
+          <code>mise.toml</code>, the same file that already pins the
+          toolchains, and the checks are pinned in <code>hk.pkl</code> beside
+          it. There is no second pin line to keep in step.
+        </li>
+      </ul>
+      <p>
+        <b>What patuh stops doing if this wins.</b> It stops being the thing
+        anyone installs or wraps. There is no patuh binary, no wrapper script
+        and no installer: hk is the installer and the runner, and patuh becomes
+        a step in <code>hk.pkl</code> plus the CI auditor it already is. What
+        patuh keeps is the half that needs a token, and the source-tree rules it
+        owns, still in Python, still called by the step.
+      </p>
+
       <h2 id="route-1">
-        Route 1: one file carrying its own interpreter<button
+        Route 1: one file carrying its own runtime<button
           class="permalink"
           type="button"
           data-section="route-1"
@@ -179,9 +258,12 @@
       </h2>
       <ul>
         <li>
-          <b>What it weighs.</b> The CPython runtime plus Pillow plus patuh,
-          compressed into one file: roughly 25 to 35 MB, estimated, since
-          nothing was built. It is one file per platform, not one file.
+          <b>What it weighs.</b> For patuh alone: the CPython runtime plus
+          Pillow plus <code>patuh.py</code>, compressed into one file, roughly
+          25 to 35 MB, estimated, since nothing was built. Add node and the JS
+          checks and it is the node binary plus the bundled scripts, which is
+          over 100 MB before anything else. It is one file per platform, not one
+          file.
         </li>
         <li>
           <b>What breaks, by platform.</b> It has to be built on each target: a
@@ -257,33 +339,33 @@
         </button>
       </h2>
       <p>
-        <b
-          >Neither route yet. The thing he actually wants is smaller than
-          either.</b
-        >
-        An agent that runs one command, gets CI's verdict on the local group and
-        is told what was skipped is: the offline run, a skip row for each family
-        check it did not perform, and a wrapper that clones the one repo first.
-        Hours of work, no new artefact, and it makes the local verdict honest,
-        which is the part that matters. A binary on top of a run that still says
-        nothing about what it skipped would be a faster way to get a misleading
-        pass.
+        <b>Route 0 wins, and the patuh binary should not be built.</b> One
+        command for an agent is <code>hk run check</code> after
+        <code>hk install --global --mise</code> once per machine: hk runs the
+        pure-JS checks and a patuh step over the files that changed, mise
+        supplies the pinned versions, and no second installer exists to drift. A
+        patuh binary would be a worse version of that, because it would have to
+        reimplement the runner, the file selection and the tool installation
+        that hk already does, and it would still be Python inside.
       </p>
       <p>
-        <b>If one artefact is still wanted, take route 1 first.</b> A zipapp or
-        a frozen build keeps one implementation, so CI and the laptop cannot
-        disagree, and it removes the Python step on Windows, where that step is
-        real. Its price is 25 to 35 MB per platform, a build and a signature per
-        platform, and a rebuild whenever Pillow moves. Route 2 is the one to
-        take only if the goal is to stop shipping Python at all, and then it
-        should replace <code>patuh.py</code> outright rather than sit beside it.
+        <b>What is left for patuh, and it is not nothing.</b> The coverage line:
+        an offline run that names every family check it did not perform, so an
+        agent reading the output cannot mistake silence for a pass. That is the
+        one part of his ask that no tool supplies, and it is a few lines in
+        <code>main()</code> and a test. With it, <code>hk run check</code> plus
+        that line gives exactly what he asked for: the same verdict as CI on the
+        local group, one command, and a statement of what was not checked.
       </p>
       <p>
-        <b>What neither route changes.</b> The identity check that catches an
-        agent's mistake already runs in two places without any of this: the
-        repo's own <code>ci/push.sh</code> before a push, and the patuh gate in
-        CI on every push. A local patuh binary adds the audit of the family, not
-        the guard on the commit.
+        <b>If he wants one artefact anyway, route 1 is the cheap one.</b> A
+        frozen build keeps one implementation, and it removes the Python step on
+        Windows, where that step is real. Its price is 25 to 35 MB per platform
+        for patuh alone, over 100 MB if node comes along for the JS checks, plus
+        a build and a signature per platform. Route 2 only if the goal is to
+        stop shipping Python at all, and then it should replace
+        <code>patuh.py</code>
+        outright rather than sit beside it.
       </p>
 
       <h2 id="unverified">
@@ -326,6 +408,20 @@
         </button>
       </h2>
       <ul class="sources">
+        <li>
+          <a href="https://hk.jdx.dev/mise_integration.html"
+            >hk's mise integration</a
+          >, <a href="https://hk.jdx.dev/cli/install.html">hk install</a> and
+          <a href="https://hk.jdx.dev/configuration.html"
+            >hk's configuration reference</a
+          >: read, for the global launcher, Git 2.54, and a step's check being a
+          shell command.
+        </li>
+        <li>
+          <a href="https://nodejs.org/api/single-executable-applications.html"
+            >Node's single executable applications</a
+          >: read, for 19.7 and the <code>--build-sea</code> flag added in 25.5.
+        </li>
         <li>
           <a href="https://github.com/irvan-putra/patuh/blob/main/patuh.py"
             >patuh.py</a
