@@ -133,10 +133,12 @@
         of 85 repos carry the pinned installer, 1 still carries only a copied
         hook body, the older in-tree kind, and 5 have neither. All 6 left are
         forks, which is where upstream's own commits carry other people's
-        addresses. patuh does not check the pins yet: there is no
-        <code>hooks.pin</code>
-        reference in patuh's code on main, so a pin that falls behind cetakan
-        shows up only when someone looks.
+        addresses. patuh checks the pins now (commit c687db5): it hashes
+        cetakan's hooks at the commit its own line names, so a hand-edited
+        digest or a cetakan commit that moved without a pin bump fails, and it
+        requires every other repo's line to equal cetakan's field for field. It
+        passed for all 78 public non-fork repos when it landed. Forks are
+        outside that check, and all six still to do are forks.
       </p>
 
       <h2 id="hook-compare">
@@ -543,9 +545,9 @@
             </td>
             <td data-label="Work">
               One commit each: add the installer and the pin line, delete the
-              copied hook body. Then one check in patuh that each pin matches
-              cetakan's current one, which makes a missed update visible instead
-              of silent.
+              copied hook body. patuh's pin check already exists, added the same
+              morning, so a repo left on an older cetakan fails a check instead
+              of quietly installing an older hook.
             </td>
           </tr>
           <tr>
@@ -618,8 +620,9 @@
           developed on Windows, and it has not been tried there.
         </li>
         <li>
-          <b>The patuh pin check does not exist yet.</b> Until it does, a pin
-          that falls behind cetakan is found by reading, not by CI.
+          <b>Forks are outside the pin check.</b> patuh skips forks, and all six
+          repos still without the installer are forks, so a fork left behind
+          would be noticed by a person reading, not by a check.
         </li>
       </ul>
 
