@@ -24,17 +24,6 @@
         padding: 20px;
         margin: 16px 0;
       }
-      .choice {
-        display: flex;
-        gap: 12px;
-        font-weight: 700;
-        align-items: start;
-      }
-      .choice input {
-        width: 22px;
-        height: 22px;
-        flex: none;
-      }
       button {
         font: inherit;
         padding: 10px 14px;
@@ -49,24 +38,6 @@
         padding: 0 7px;
         background: transparent;
         color: #176b60;
-      }
-      .optnote {
-        width: 100%;
-        box-sizing: border-box;
-        margin-top: 12px;
-        padding: 8px 10px;
-        border: 1px solid #cbd8d1;
-        border-radius: 8px;
-        font: inherit;
-        font-size: 0.9rem;
-        background: #fbfaf6;
-      }
-      textarea {
-        font: inherit;
-        width: 100%;
-        box-sizing: border-box;
-        padding: 10px;
-        min-height: 130px;
       }
       .tbl {
         width: 100%;
@@ -317,90 +288,6 @@
         </li>
       </ul>
       <script>
-        const inputs = [...document.querySelectorAll("input,textarea")];
-        const KEY = "cetakan-deploy-review-v1";
-        try {
-          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-          inputs.forEach((e, i) => {
-            if (e.type === "radio" || e.type === "checkbox")
-              e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
-
-        function pick(name) {
-          const s = document.querySelector("input[name=" + name + "]:checked");
-          return s ? s.value : "Not selected";
-        }
-        function noteFor(name) {
-          const sel = pick(name);
-          const e = document.querySelector(
-            'input.optnote[data-for="' +
-              name +
-              '"][data-opt="' +
-              sel.replace(/"/g, '\\"') +
-              '"]',
-          );
-          const v = e ? e.value.trim() : "";
-          return v ? "\n  note: " + v : "";
-        }
-        function rules() {
-          const on = [...document.querySelectorAll("input[data-t]")]
-            .filter((e) => e.checked)
-            .map((e) => "- " + e.dataset.t);
-          return on.length ? on.join("\n") : "- (none ticked)";
-        }
-        function text() {
-          const notes = document.querySelector("#notes").value.trim();
-          return (
-            "cetakan deploy review (9 Dec 2026)\n" +
-            "What ships: " +
-            pick("ship") +
-            noteFor("ship") +
-            "\nPaid hosts: " +
-            pick("hosts") +
-            noteFor("hosts") +
-            "\nServer example: " +
-            pick("example") +
-            noteFor("example") +
-            "\nRules:\n" +
-            rules() +
-            "\nNotes: " +
-            (notes || "None") +
-            "\nNothing changes until this comes back."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              KEY,
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" || e.type === "checkbox"
-                      ? e.checked
-                      : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
         document.addEventListener("click", async (e) => {
           const b = e.target.closest(".permalink");
           if (!b) return;

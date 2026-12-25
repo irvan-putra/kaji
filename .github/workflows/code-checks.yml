@@ -81,7 +81,14 @@ jobs:
       # checks job installs before it runs a check that needs a package.
       - name: Install the check tools
         run: npm ci --legacy-peer-deps
-      - name: Titles, links
+      # bombadil is fetched by tools/bootstrap.js, pinned and sha256 checked; the cache keeps a
+      # 21 MB download off every run, keyed by the file that holds the version.
+      - name: Restore the fetched binary
+        uses: actions/cache@v4
+        with:
+          path: .tools/bin
+          key: binaries-${{ runner.os }}-${{ hashFiles('tools/bootstrap.js') }}
+      - name: Titles, links, accessibility, bombadil
         run: npm run check:page
 
   python:
