@@ -1620,11 +1620,15 @@
         </button>
       </h2>
       <p>
-        kemas' numbers here come from the CI run that measured the baseline
-        commit <code>1ae9911</code> (run 51755487138): 9851 of 9927 instructions
-        and 342 of 362 branches, so 76 instructions and 20 branches are
-        uncovered. onda's come from a full local test run on 25&nbsp;Dec,
-        because onda's own gate still does not run in CI (its open item).
+        kemas' numbers here are the gate's own, from the CI run on the baseline
+        commit <code>1ae9911</code> (run 51756173528): 9757 of 9805 instructions
+        and 342 of 362 branches, so 48 instructions and 20 branches are
+        uncovered. That is 28 fewer instructions than the raw report, because
+        the gate already leaves <code>ModelRunner.kt</code> out by name - it
+        needs the phone's model runtime - and leaves four files of inlined
+        library bodies out as not this repository's code. onda's numbers come
+        from a full local test run on 25&nbsp;Dec, because onda's own gate still
+        does not run in CI (its open item).
       </p>
       <p>
         Read as arms rather than counters, those 76 instructions and 20 branches
@@ -1656,10 +1660,10 @@
           </tr>
           <tr>
             <td data-label="Kind">Ours, and no JVM can reach it</td>
-            <td data-label="Instructions">36</td>
+            <td data-label="Instructions">8</td>
             <td data-label="Branches">2</td>
             <td data-label="Where">
-              kemas: <code>ModelRunner.kt</code>, <code>Camera.kt</code>,
+              kemas: <code>Camera.kt</code>,
               <code>KemasWidgetProvider.kt</code>
             </td>
           </tr>
@@ -1721,14 +1725,14 @@
         is the group the compiler opens before the call.
       </p>
       <p>
-        <strong>Ours, and no JVM can reach it.</strong> In kemas that is
-        ModelRunner's 28 instructions, which need the phone's own model runtime;
-        the camera preview binding's 7, which need a real camera provider; and
-        the widget's 1, the photo that was only half written. A JVM test's
-        decoder either rejects the header outright or hands back a picture, so
-        the state a phone can produce, a header that reads and pixels that do
-        not, has no input in a JVM test. In onda it is the two screens that hold
-        the camera and the microphone open.
+        <strong>Ours, and no JVM can reach it.</strong> In kemas the gate
+        already leaves ModelRunner's 28 out, and the 8 it still counts are the
+        camera preview binding's 7, which need a real camera provider, and the
+        widget's 1, the photo that was only half written. A JVM test's decoder
+        either rejects the header outright or hands back a picture, so the state
+        a phone can produce, a header that reads and pixels that do not, has no
+        input in a JVM test. In onda it is the two screens that hold the camera
+        and the microphone open.
       </p>
       <h2 id="ask">
         What happens now, and what each device arm needs
@@ -1779,7 +1783,9 @@
           >The arms no JVM can reach are device work, not a decision.</strong
         >
         The rule is no coverage exceptions, so each of these stays red by name
-        until a device test takes it. What each one needs:
+        until a device test takes it. ModelRunner is the one that is already
+        named and left out of the gate; the other two in kemas and both of
+        onda's are still counted. What each one needs:
       </p>
       <table>
         <thead>
@@ -1858,7 +1864,10 @@
         confirmation, the verdict screen with a missing change percentage, a
         missing verdict word and a missing clutter summary, the guarded
         check-that-is-gone, the capture step a finished check skips, and the
-        safe-area insets default.
+        safe-area insets default. Two of them are done and pushed: the streak
+        line's plural wording and the verdict screen with nothing measured
+        (kemas <code>512fe00</code>), and the gate on that commit reads 44
+        instructions and 18 branches instead of 48 and 20.
       </p>
       <h2 id="limits">
         How this was checked, and its limits
