@@ -1621,8 +1621,8 @@
       </h2>
       <p>
         kemas' numbers here are the gate's own, from the CI run on commit
-        <code>126e706</code> (run 51772533991): 9924 of 9953 instructions and
-        349 of 362 branches, so 29 instructions and 13 branches are uncovered.
+        <code>8ac531e</code> (run 51785766779): 9924 of 9948 instructions and
+        349 of 362 branches, so 24 instructions and 13 branches are uncovered.
         The baseline this work started from, <code>1ae9911</code>, read 48 and
         20. The gate leaves <code>ModelRunner.kt</code> out by name - it needs
         the phone's model runtime - and leaves four files of inlined library
@@ -1642,10 +1642,10 @@
         <tbody>
           <tr>
             <td data-label="Kind">The compiler's, not ours</td>
-            <td data-label="Instructions">21</td>
+            <td data-label="Instructions">16</td>
             <td data-label="Branches">11</td>
             <td data-label="Where">
-              kemas: <code>App.kt</code> 93, 95, 109, 153, 243, 246, 314, 353;
+              kemas: <code>App.kt</code> 93, 95, 153, 243, 246, 314, 353;
               <code>Camera.kt</code> 46, 108, 175
             </td>
           </tr>
@@ -1711,7 +1711,12 @@
         that decide whether a screen's arguments changed, and the flag checks
         around <code>remember</code>, <code>LaunchedEffect</code> and a modifier
         chain. No source line of ours owns any of them, and the bytecode at each
-        line is what makes that checkable rather than a judgement.
+        line is what makes that checkable rather than a judgement. One shape has
+        already been taken off the gate this way: the else branch of the sealed
+        dispatch compiles to a group that opens and closes around the generated
+        throw, and the fork's fourth filter ignores the group with the throw.
+        Five instructions left the gate with it and nothing of ours went with
+        them.
       </p>
       <p>
         <strong>The last arm of ours, and how it closed.</strong>
