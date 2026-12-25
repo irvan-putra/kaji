@@ -461,8 +461,176 @@
               against act
             </td>
           </tr>
+          <tr>
+            <td>earthly</td>
+            <td data-label="How it runs a workflow">
+              Does not run a GitHub Actions workflow at all: it runs Earthfile
+              targets, each in a container, on a laptop or in CI
+            </td>
+            <td data-label="What you need">Docker or Podman</td>
+            <td data-label="Maturity">
+              12,054 stars, MPL-2.0, created March 2020.
+              <b>Unmaintained:</b> Earthly Technologies ended active maintenance
+              of the open source project and shut down Earthly Cloud, Satellites
+              included, on 16 July 2025. The last release is v0.8.16 of that
+              date, and the only commits since are the unmaintained notice
+              itself; the company now sells Earthly Lunar. A community fork,
+              EarthBuild, continues it
+            </td>
+          </tr>
         </tbody>
       </table>
+
+      <h2 id="ci-no-daemon">
+        Part 2. One binary, no container runtime<button
+          class="permalink"
+          type="button"
+          data-section="ci-no-daemon"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The question here is narrower than "is there a CI tool": which open
+        source runners ship as a single binary and can run a check on a repo
+        with no container runtime underneath. The dependency is the whole point,
+        because the machines that push here have none.
+      </p>
+      <table>
+        <caption>
+          What each one needs besides its own binary, read from its own
+          repository and docs
+        </caption>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>What it is</th>
+            <th>What you need besides the binary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>act</td>
+            <td data-label="What it is">
+              Reads <code>.github/workflows</code> and runs each job in a
+              container
+            </td>
+            <td data-label="What you need besides the binary">
+              Docker, or an engine that speaks its API. No runtime, no act
+            </td>
+          </tr>
+          <tr>
+            <td>wrkflw</td>
+            <td data-label="What it is">
+              Reads <code>.github/workflows</code>; one Rust binary
+            </td>
+            <td data-label="What you need besides the binary">
+              Nothing, if you pick the right mode: auto prefers Docker, then
+              Podman, and falls back to emulation, and
+              <code>--runtime emulation</code> or secure emulation runs the
+              steps as host processes with no container at all. It is the only
+              workflow runner here that will run on a machine like this one
+            </td>
+          </tr>
+          <tr>
+            <td>dagger</td>
+            <td data-label="What it is">
+              Pipelines written as code, executed as container operations
+            </td>
+            <td data-label="What you need besides the binary">
+              An engine, which is itself a container: Docker or Podman on the
+              machine, or Dagger Cloud
+            </td>
+          </tr>
+          <tr>
+            <td>earthly</td>
+            <td data-label="What it is">
+              Earthfile targets, executed in containers
+            </td>
+            <td data-label="What you need besides the binary">
+              Docker or Podman, plus the project being maintained, which it is
+              not: see above
+            </td>
+          </tr>
+          <tr>
+            <td>woodpecker</td>
+            <td data-label="What it is">
+              A CI server with agents; pipelines are its own format
+            </td>
+            <td data-label="What you need besides the binary">
+              A server, an agent, and containers for the steps.
+              <code>woodpecker-cli exec</code> runs a pipeline locally, and the
+              docs assume containers throughout
+            </td>
+          </tr>
+          <tr>
+            <td>act_runner</td>
+            <td data-label="What it is">The runner for Gitea Actions</td>
+            <td data-label="What you need besides the binary">
+              A Gitea instance to register with, and Docker for container jobs;
+              host jobs run on the machine itself
+            </td>
+          </tr>
+          <tr>
+            <td>lefthook</td>
+            <td data-label="What it is">A git hook manager, one Go binary</td>
+            <td data-label="What you need besides the binary">
+              Nothing. It runs whatever commands its config names, and it does
+              not read <code>.github/workflows</code>
+            </td>
+          </tr>
+          <tr>
+            <td>pre-commit</td>
+            <td data-label="What it is">
+              A hook manager with per-language environments
+            </td>
+            <td data-label="What you need besides the binary">Python 3</td>
+          </tr>
+          <tr>
+            <td><code>npm run check</code></td>
+            <td data-label="What it is">
+              What these repos already carry: the same checks CI runs
+            </td>
+            <td data-label="What you need besides the binary">
+              Node. No runner, no workflow, no daemon, and it is what the repos
+              use today
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <b
+          >For running a workflow with no container runtime, one tool qualifies,
+          and only in a mode it does not default to:</b
+        >
+        wrkflw's emulation, which its own docs put behind Docker and Podman for
+        the answer closest to GitHub. Everything else either needs a runtime, a
+        server, or a pipeline format of its own.
+      </p>
+      <p>
+        <b
+          >For running a check on a repo with no daemon, it already exists and
+          it is not a CI runner:</b
+        >
+        <code>npm run check</code> in these repos, or lefthook as a single
+        binary if the same check should also be a git hook. A runner adds the
+        workflow layer on top, which is the part that costs.
+      </p>
+      <p>
+        <b>What building one would cost.</b> Reading
+        <code>.github/workflows</code>
+        means implementing the expression evaluator, the matrix expansion, the
+        step and job contexts, the artifact protocol and the cache API: act has
+        had seven years and 73,000 stars to get there, and wrkflw, nine months
+        old, still differed on 53 of 115 jobs in its own sweep of repositories
+        it had not been fixed against. A binary that runs a type check, a lint
+        and a test without reading the workflow is small, and it is
+        <code>npm run check</code>. And neither version would touch the drift
+        problem this note is about: drift is a pin, and the pin is checked in
+        patuh, not by anything that runs locally.
+      </p>
 
       <h2 id="ci-judgement">
         Part 2. What I would do<button
@@ -503,6 +671,17 @@
         case with no local substitute. Install act on a machine that has Docker
         and use it there, ad hoc, when a workflow changes. It needs no repo
         changes and no pin to maintain.
+      </p>
+      <p>
+        <b>Earthly is the cautionary case, not a candidate.</b> It is a build
+        tool with its own Earthfile format, so it would not run the workflows
+        this page is about, and it would not touch drift: a repo would still
+        need its pin, and Earthly would add an Earthfile to keep in step with
+        the check it duplicates. Its cost per repo is an Earthfile, a container
+        runtime on every machine, and a community fork to track, for a project
+        whose company stopped maintaining it in July 2025. That last part is the
+        headline: 12,000 stars and a hosted service are not a promise, and the
+        same is true of anything in the tables above.
       </p>
       <p>
         <b>Watch wrkflw rather than adopt it.</b> It is the only one of the four
@@ -616,6 +795,12 @@
           behaviour. We tested the warning on a local path clone only.
         </li>
         <li>
+          <b>Earthly's fork was not looked at.</b> The README points to
+          EarthBuild as the community continuation; its release cadence and what
+          it changed were not checked, because Earthly does not fit the job
+          either way.
+        </li>
+        <li>
           <b>Windows.</b> The installer is POSIX shell. None of the 85 repos is
           developed on Windows, and it has not been tried there.
         </li>
@@ -666,6 +851,27 @@
         <li>
           <a href="https://github.com/plsft/rehearse">plsft/rehearse</a>: read
           only, including its own list of gaps.
+        </li>
+        <li>
+          <a href="https://github.com/earthly/earthly">earthly/earthly</a>:
+          read, including the notice at the top of its README that the project
+          is no longer maintained and that Earthly Cloud was shut down on 16
+          July 2025, and its releases and commit dates through the GitHub API.
+        </li>
+        <li>
+          <a href="https://github.com/dagger/dagger">dagger/dagger</a>,
+          <a href="https://github.com/woodpecker-ci/woodpecker"
+            >woodpecker-ci/woodpecker</a
+          >
+          and <a href="https://gitea.com/gitea/runner">gitea/runner</a>: read
+          only.
+        </li>
+        <li>
+          <a
+            href="https://github.com/bahdotsh/wrkflw/blob/main/docs/runtimes.md"
+            >wrkflw's runtime modes</a
+          >: read, for what emulation and secure emulation run without a
+          container.
         </li>
         <li>
           <a
