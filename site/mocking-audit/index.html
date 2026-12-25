@@ -1620,15 +1620,16 @@
         </button>
       </h2>
       <p>
-        kemas' numbers here are the gate's own, from the CI run on commit
-        <code>8ac531e</code> (run 51785766779): 9924 of 9948 instructions and
-        349 of 362 branches, so 24 instructions and 13 branches are uncovered.
-        The baseline this work started from, <code>1ae9911</code>, read 48 and
-        20. The gate leaves <code>ModelRunner.kt</code> out by name - it needs
-        the phone's model runtime - and leaves four files of inlined library
-        bodies out as not this repository's code. onda's numbers come from a
-        full local test run on 25&nbsp;Dec, because onda's own gate still does
-        not run in CI (its open item).
+        kemas' numbers here are the gate's own, from the CI runs on
+        <code>b9a42d8</code> (run 51822322414) and <code>fe435ef</code> (run
+        51822326570): 9932 of 9940 instructions and 350 of 352 branches, so 8
+        instructions and 2 branches are uncovered. The baseline this work
+        started from, <code>1ae9911</code>, read 48 and 20. The gate leaves
+        <code>ModelRunner.kt</code> out by name - it needs the phone's model
+        runtime - and leaves four files of inlined library bodies out as not
+        this repository's code. onda's numbers come from a full local test run
+        on 25&nbsp;Dec, because onda's own gate still does not run in CI (its
+        open item).
       </p>
       <table>
         <thead>
@@ -1642,30 +1643,44 @@
         <tbody>
           <tr>
             <td data-label="Kind">The compiler's, not ours</td>
-            <td data-label="Instructions">16</td>
-            <td data-label="Branches">11</td>
+            <td data-label="Instructions">0</td>
+            <td data-label="Branches">0</td>
             <td data-label="Where">
-              kemas: <code>App.kt</code> 93, 95, 153, 243, 246, 314, 353;
-              <code>Camera.kt</code> 46, 108, 175
+              none left. <code>App.kt</code> 93, 95 and 153 went with the cacah
+              filters tagged v0.8.17-cacah.2 to .5; <code>App.kt</code> 243,
+              246, 314, 353 and <code>Camera.kt</code> 46, 108, 175 went with
+              tests that pass a changed value or a new callback instance, which
+              is what the compiler's check asks about
             </td>
           </tr>
           <tr>
             <td data-label="Kind">Ours, and no JVM can reach it</td>
-            <td data-label="Instructions">8</td>
-            <td data-label="Branches">2</td>
+            <td data-label="Instructions">7</td>
+            <td data-label="Branches">1</td>
             <td data-label="Where">
-              kemas: <code>Camera.kt</code> 121, 122, 128 and
-              <code>KemasWidgetProvider.kt</code> 80
+              kemas: <code>Camera.kt</code> 121, 122 and 128 - the listener that
+              CameraX calls back, so a phone or an emulator
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Kind">Ours, and a seam would take it</td>
+            <td data-label="Instructions">1</td>
+            <td data-label="Branches">1</td>
+            <td data-label="Where">
+              kemas: <code>KemasWidgetProvider.kt</code> 80 - the null side of a
+              decode that succeeded for the bounds and failed for the pixels, so
+              it needs a truncated file and a real decoder, or a seam
             </td>
           </tr>
           <tr>
             <td data-label="Kind">Ours, and a test can take it</td>
-            <td data-label="Instructions">105</td>
-            <td data-label="Branches">21</td>
+            <td data-label="Instructions">3</td>
+            <td data-label="Branches">7</td>
             <td data-label="Where">
-              onda: nine files, the model store, the mel spectrogram, the box
-              post-processing, the overlay label, the tokenizer, the engine, the
-              classify screen and the sensors screen
+              onda: the sensors screen's refused listener, the model store's
+              last edge, and the classify screen's label and ranking edges. The
+              other 102 instructions and 14 branches that were here on 25 Dec
+              are now covered by tests
             </td>
           </tr>
           <tr>
@@ -1680,10 +1695,11 @@
           <tr>
             <td data-label="Kind">Ours, and no JVM can reach it</td>
             <td data-label="Instructions">156</td>
-            <td data-label="Branches">12</td>
+            <td data-label="Branches">11</td>
             <td data-label="Where">
-              onda: <code>CameraModelActivity</code>,
-              <code>WhisperActivity</code>
+              onda: <code>CameraModelActivity</code> and
+              <code>WhisperActivity</code> - the camera session and
+              <code>AudioRecord</code>
             </td>
           </tr>
         </tbody>

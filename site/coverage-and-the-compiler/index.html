@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The coverage number measures code you did not write</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      .finding {
+        margin: 18px 0;
+        padding: 14px 18px;
+        background: #eef2ec;
+        border-left: 4px solid #176b60;
+      }
+      .mark {
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #176b60;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Reference &middot; 26 Dec 2026</nav>
+    <main>
+      <p class="tag">REFERENCE</p>
+      <h1>The coverage number measures code you did not write</h1>
+
+      <p class="finding">
+        <strong>The finding.</strong> A coverage gate on a Compose app measures
+        code the author did not write. The compiler's restart groups, change
+        checks and default-argument guards land inside the function body the
+        author wrote, on the author's own source lines. No current tool
+        separates that from the author's code. So there are three honest
+        choices: restructure so the logic sits outside the composable, cover the
+        generated arms with tests that assert behaviour, or correct the
+        measurement case by case with a filter that names a compiler shape.
+      </p>
+
+      <p>
+        The rest of this page is why each of those is true, and what the three
+        choices cost. Each section is marked <span class="mark">measured</span>
+        when it comes from a run, a bytecode dump or a source read, and
+        <span class="mark">argued</span> when it is reasoning that has not been
+        tested.
+      </p>
+
+      <h2 id="what-it-measures">
+        What the number actually measures
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-it-measures"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> A coverage report is built from
+        compiled classes and mapped back to source lines through the line number
+        table the compiler wrote. The instrumentation runs on the debug build's
+        unit tests, on the JVM. So the thing being measured is a debug artifact,
+        read through a mapping the compiler produced, and it is not the artifact
+        that ships to a phone.
+      </p>
+      <p>
+        That distinction matters because an optimizer runs after all of this. R8
+        may remove code that the coverage report still counts, and it may keep
+        code the report never saw. The report is not wrong about the class it
+        was handed. It is simply not looking at the thing the phone runs.
+      </p>
+      <p>
+        In kemas the gate reads, on both branches, 9932 of 9940 instructions and
+        350 of 352 branches, with functions and lines already at 100% (runs
+        51822322414 and 51822326570). Eight instructions and two branches are
+        the whole remaining gap, and none of them are the compiler's.
+      </p>
+
+      <h2 id="what-the-compiler-adds">
+        What the compiler adds
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-the-compiler-adds"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> For a composable, the Compose
+        compiler plugin in the Kotlin compiler rewrites the function body. It
+        adds the <code>Composer</code> parameter and an integer bitmask of
+        change flags to the signature, opens and closes restart groups around
+        the body, lifts lambdas that capture nothing into a singleton holder
+        class, and inserts calls to <code>Composer.changed(...)</code> whose
+        results decide whether a piece of the body is skipped. On top of that,
+        Kotlin's own compiler emits default-argument checks for functions with
+        optional parameters.
+      </p>
+      <p>
+        All of that lands inside the method the author wrote, on the author's
+        own source lines. It is not a separate member that could be named and
+        excluded, which is the reason the rest of this page exists.
+      </p>
+      <p>
+        <span class="mark">measured</span> Some of it is also unnecessary.
+        Kotlin commit
+        <a
+          href="https://github.com/JetBrains/kotlin/commit/e59e7269044711631cb10720b5b764a3f102a301"
+          >e59e726</a
+        >
+        (5 May 2026) stops generating groups in inline lambdas that contain no
+        composable calls, fixing a regression that made every inline lambda in a
+        function with two or more inline parameters open a group. Groups are
+        only needed where there are composable calls. That part is the compiler
+        producing work nothing can use.
+      </p>
+
+      <h2 id="what-can-never-run">
+        Why some of it can never run from your code
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-can-never-run"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> The default-argument check is the
+        clearest case, and it is the heart of the matter. A composable with an
+        optional parameter can be called from somewhere that does not pass it:
+        from Java, from a call site in another module, from code the compiler
+        never sees when it compiles this one. So the check has to exist. Every
+        call site in this repository skips it, which is why the arm reads as
+        uncovered, and it is still correct code.
+      </p>
+      <p>
+        That gives a way to separate the two kinds. Ask whether the generated
+        code has a purpose at any call site at all. If nothing can ever reach it
+        and it guards nothing outside this code, it is the compiler's waste. If
+        it exists for callers the compiler cannot see, it is correct, and it
+        stays counted.
+      </p>
+      <p>
+        This is also why the answer to a coverage gap is not "exclude the
+        generated code". The two kinds look identical in the report and have
+        opposite justifications.
+      </p>
+
+      <h2 id="why-tools-dont-solve-it">
+        Why the tools do not solve it
+        <button
+          type="button"
+          class="permalink"
+          data-section="why-tools-dont-solve-it"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> JaCoCo filters by member: synthetic
+        methods, bridge methods, try-with-resources, coroutine state machines
+        and Kotlin's generated members are all handled. What it cannot do is
+        remove part of a method body, because that is where Compose writes.
+      </p>
+      <p>
+        <span class="mark">measured</span> Kover, JetBrains' own Kotlin coverage
+        tool, goes further. Its instrumentation engine carries four Compose
+        filters,
+        <a
+          href="https://github.com/JetBrains/intellij-coverage/tree/master/instrumentation/src/com/intellij/rt/coverage/instrumentation/filters/compose"
+          >in intellij-coverage</a
+        >: one for the branches that follow <code>getSkipping</code>,
+        <code>changed</code> and <code>endRestartGroup</code>, one for the group
+        key check, one for the <code>skipToGroupEnd</code> line and one for the
+        trace-start line. It is not the same as JaCoCo.
+      </p>
+      <p>
+        It still is not enough.
+        <a href="https://github.com/Kotlin/kotlinx-kover/issues/756"
+          >Kover #756</a
+        >
+        reports a composable with every parameter covered and branch coverage
+        stuck at two of four. It was closed on 15 Oct 2025 not as fixed but
+        because the engine was being retired: the recommendation in the thread
+        is to run Kover on the JaCoCo agent, and a reporter in the thread
+        confirmed JaCoCo gets it wrong too, with different counts.
+      </p>
+      <p>
+        <span class="mark">measured</span> The direction of travel settles it.
+        <a href="https://github.com/Kotlin/kotlinx-kover/issues/720"
+          >Kover #720</a
+        >
+        is the decision to switch to the JaCoCo agent, and
+        <a href="https://github.com/Kotlin/kotlinx-kover/issues/746"
+          >Kover #746</a
+        >
+        sets the strategy: new features and fixes in the Kover plugin are
+        discontinued, the functionality moves into the Kotlin Gradle Plugin, and
+        that plugin uses JaCoCo exclusively. The
+        <a href="https://kotlin.github.io/kotlinx-kover/gradle-plugin/"
+          >Kover docs</a
+        >
+        say plainly that its extra filters do not work with the JaCoCo library.
+        So the Compose filters would be lost, not gained.
+      </p>
+
+      <h2 id="why-annotations-cannot">
+        Why annotations cannot do it either
+        <button
+          type="button"
+          class="permalink"
+          data-section="why-annotations-cannot"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> The obvious cheap answer is a marker:
+        have the compiler tag what it generates, then filter on the tag. Checked
+        with <code>javap</code> on kemas' compiled classes, the markers that
+        survive into bytecode are these.
+      </p>
+      <ul>
+        <li>
+          <code>androidx.compose.runtime.internal.StabilityInferred</code>, on
+          classes the compiler judged stable. It is on classes the author wrote:
+          <code>Detection</code> and <code>ClutterCounter</code> both carry it.
+        </li>
+        <li>
+          <code>ComposableTarget</code> and
+          <code>ComposableInferredTarget</code>, on composable functions and on
+          the generated composable lambda classes alike.
+        </li>
+        <li>
+          <code>Composable</code>, on the author's composables and on the
+          generated lambda classes.
+        </li>
+        <li><code>kotlin.Metadata</code>, on everything, generated or not.</li>
+      </ul>
+      <p>
+        The generated holders carry nothing else.
+        <code>ComposableSingletons$AppKt</code> and its
+        <code>lambda-N$1</code> classes, fourteen of them in
+        <code>App.kt</code> alone, have exactly one class level annotation:
+        <code>kotlin.Metadata</code>. There is no <code>@Generated</code>, and
+        no Compose-specific "the plugin wrote this" marker.
+      </p>
+      <p>
+        Retention is not the obstacle. All of these are BINARY, which a coverage
+        tool can read. Discrimination is the obstacle: every marker the compiler
+        leaves is one it also puts on code the author wrote.
+      </p>
+      <p>
+        And the structural reason is stronger than that. Annotations attach to
+        classes, methods and fields. They cannot attach to an instruction inside
+        a method. The arms that remain are branches inside composable bodies, so
+        even a compiler that started marking everything it generated tomorrow
+        could not reach them.
+      </p>
+
+      <h2 id="why-forking-is-the-wrong-lever">
+        Why forking is the wrong lever
+        <button
+          type="button"
+          class="permalink"
+          data-section="why-forking-is-the-wrong-lever"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> Forking Compose would change nothing.
+        The shapes come from the compiler plugin in the Kotlin compiler, not
+        from the Compose libraries, which are only the thing being called.
+      </p>
+      <p>
+        <span class="mark">argued</span> Forking R8 is the wrong trade for a
+        different reason. A coverage fork, when it is wrong, produces a wrong
+        number. An optimizer fork, when it is wrong, removes code the app
+        needed, and that failure appears at release time on a phone rather than
+        in a report. It also ties the fork to the Android Gradle Plugin version,
+        so it has to track upstream permanently.
+      </p>
+      <p>
+        The cheap version of the R8 idea does exist: R8 takes rules, so dead
+        generated code can be removed with a rule rather than a fork. Whether
+        rules can remove this code is being tested on kemas now. It is an open
+        question on this page until that finishes.
+      </p>
+
+      <h2 id="what-works">
+        What does work
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-works"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Most of the compiler's arms can be
+        covered by tests, because they are deterministic and they answer a
+        question a test can change the answer to. The Compose "changed" check
+        asks about one parameter per triple, and the arm that goes uncovered is
+        usually the "new instance, re-read" side. Passing a callback built
+        inline around a changing value covers it, and the test asserts something
+        a person would notice. In kemas that closed five arms in
+        <code>App.kt</code> and two in <code>Camera.kt</code>, with no filter
+        involved.
+      </p>
+      <p>
+        <span class="mark">measured</span> A filter earns its place only when it
+        describes a shape the compiler emits and nothing else. The fork used
+        here carries four rules of that kind: the throw after an exhaustive
+        <code>when</code> inside a restart group, the defaults-invalid guard,
+        the skip path of a defaulted parameter, and the collapse of the check
+        that leads into an ignored range.
+      </p>
+      <p>
+        <span class="mark">argued</span> The design answer is the durable one.
+        Logic in plain functions and classes counts cleanly and tests normally.
+        Composables stay thin, so the uncountable part is only the drawing. That
+        makes the rule "a screen is thin enough that its compiler-generated arms
+        are a handful" rather than a filter that has to keep up with the
+        compiler.
+      </p>
+      <p>
+        What is left after both is small and honest: in kemas, seven
+        instructions and one branch in a listener that only CameraX calls back,
+        and one instruction and one branch behind a decode that succeeds for the
+        bounds and fails for the pixels.
+      </p>
+
+      <h2 id="the-rule">
+        The rule for a filter
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-rule"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <blockquote>
+        A rule names the compiler's shape, never a file or a project. It has to
+        fire wherever the compiler emits that shape, so it works in any repo. A
+        rule that only holds because of what one file looks like is a patch, not
+        a rule, and it will be wrong in the next project.
+      </blockquote>
+      <p>
+        <span class="mark">measured</span> Applied to the four rules above: the
+        first three name an instruction sequence and fire on any class where the
+        compiler emits it. The fourth, which collapses the check that leads into
+        an ignored range, passes the letter of the rule but finds its jump by
+        position inside a range and scans the whole method to do it. The jump
+        has a shape of its own, an integer load, a mask and a conditional jump
+        whose fall-through enters the guard, and matching that directly is the
+        rewrite.
+      </p>
+      <p>
+        <span class="mark">measured</span> The same standard applies to the
+        tests of a filter. A test that asserts an ignored range but carries no
+        jump in its fixture proves half of what it looks like it proves.
+      </p>
+
+      <h2 id="sources">
+        Sources read<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a
+            href="https://github.com/JetBrains/kotlin/commit/e59e7269044711631cb10720b5b764a3f102a301"
+            >JetBrains/kotlin e59e726</a
+          >, groups in inline lambdas without composable calls, 5 May 2026.
+        </li>
+        <li>
+          <a href="https://github.com/Kotlin/kotlinx-kover/issues/756"
+            >Kover #756</a
+          >, wrong branch coverage for composables, closed 15 Oct 2025.
+        </li>
+        <li>
+          <a href="https://github.com/Kotlin/kotlinx-kover/issues/720"
+            >Kover #720</a
+          >, switching to the JaCoCo agent.
+        </li>
+        <li>
+          <a href="https://github.com/Kotlin/kotlinx-kover/issues/746"
+            >Kover #746</a
+          >, Kotlin coverage development strategy.
+        </li>
+        <li>
+          <a href="https://kotlin.github.io/kotlinx-kover/gradle-plugin/"
+            >Kover Gradle plugin docs</a
+          >, filters, verification and the JaCoCo option.
+        </li>
+        <li>
+          <a
+            href="https://github.com/JetBrains/intellij-coverage/tree/master/instrumentation/src/com/intellij/rt/coverage/instrumentation/filters/compose"
+            >intellij-coverage Compose filters</a
+          >.
+        </li>
+        <li>
+          kemas CI runs 51822322414 (<code>b9a42d8</code>) and 51822326570
+          (<code>fe435ef</code>), and <code>javap</code> over that build's
+          classes.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
