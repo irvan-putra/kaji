@@ -2,6 +2,8 @@
 
 Page: <https://vanipy.com/kaji/haskell-indonesia/>
 
+The exercise that goes with this note is the Sanggup stage [Write the type before the function](https://vanipy.com/sanggup/#coding/write-the-type-before-the-function), the stage that opens the Haskell run in Coding.
+
 Irvan sent <https://haskell.web.id> in the app on 24 Dec 2026, asking what is on
 it, what may be copied from it, and where it could be used. The page answers the
 first two questions. Whether any of his own projects should link to it is not
