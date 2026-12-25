@@ -1237,10 +1237,10 @@
         already do. The earlier note here said that needed a backdated
         completion date the app never writes; the app never writes one, but the
         file is the app's own format and a test may. That note was too strict,
-        and the sitting below corrects it. A completed check with no change percentage is still a state the app
-        does not write, and is still recorded rather than built.
+        and the sitting below corrects it. A completed check with no change
+        percentage is still a state the app does not write, and is still
+        recorded rather than built.
       </p>
-
 
       <h2 id="sitting">
         The sitting that closed them: kemas and onda, 25 Dec
@@ -1259,12 +1259,15 @@
         report.
       </p>
       <p>
-        <strong>onda, <code>WhisperEngine</code>: 0 of 843 instructions to 845 of
-        845, 139 of 139 lines, 50 of 52 branches.</strong> The file had no test
-        because nothing could touch it: <code>ai.onnxruntime.OnnxTensorLike</code>
-        loads its native library when the class initialises, and the Android
-        artifact carries arm64 libraries only, so every reference to a tensor -
-        including mocking one - died with <code>UnsatisfiedLinkError</code>
+        <strong
+          >onda, <code>WhisperEngine</code>: 0 of 843 instructions to 845 of
+          845, 139 of 139 lines, 50 of 52 branches.</strong
+        >
+        The file had no test because nothing could touch it:
+        <code>ai.onnxruntime.OnnxTensorLike</code> loads its native library when
+        the class initialises, and the Android artifact carries arm64 libraries
+        only, so every reference to a tensor - including mocking one - died with
+        <code>UnsatisfiedLinkError</code>
         before any seam was reached. The desktop build of the same runtime, as a
         test-only dependency, is what made the engine runnable on a JVM. Nothing
         in the APK changed.
@@ -1283,16 +1286,18 @@
         frame through it. A real model, not a mock, and a better test for it.
       </p>
       <p>
-        <strong>kemas: the suite is green in CI and the gate is red at 74 named
-        instructions.</strong> At <code>ed1d6ed</code>: 9878 of 9980
-        instructions, 854 of 859 lines, 340 of 364 branches, 255 of 258 methods;
-        102 missing, of which 28 are <code>ModelRunner</code>'s device-only
-        exception. Four tests the squashed port had dropped were restored
-        (the newest check across areas, an older check in a later area, a
-        finished check whose photos are gone, and an area with no checks of its
-        own), and the widget's dead branch was removed rather than covered: the
-        newest check and its area are found together, so the guard's second arm
-        could never be taken.
+        <strong
+          >kemas: the suite is green in CI and the gate is red at 74 named
+          instructions.</strong
+        >
+        At <code>ed1d6ed</code>: 9878 of 9980 instructions, 854 of 859 lines,
+        340 of 364 branches, 255 of 258 methods; 102 missing, of which 28 are
+        <code>ModelRunner</code>'s device-only exception. Four tests the
+        squashed port had dropped were restored (the newest check across areas,
+        an older check in a later area, a finished check whose photos are gone,
+        and an area with no checks of its own), and the widget's dead branch was
+        removed rather than covered: the newest check and its area are found
+        together, so the guard's second arm could never be taken.
       </p>
       <p>
         Six tests were written in this sitting and then dropped, all six of
@@ -1303,29 +1308,29 @@
         coverage rather than reading it.
       </p>
 
-      <h3>
-        Three defects no test could reach, and all three were shipping
-      </h3>
+      <h3>Three defects no test could reach, and all three were shipping</h3>
       <p>
         This is the argument for the whole audit in one line: each of these was
         found by making code reachable, not by reading it, and none of them was
         reachable by any test that existed.
       </p>
       <p>
-        <strong>onda, the download's size-mismatch message.</strong> It was built
-        after the partial file was deleted, so <code>tmp.length()</code> was
-        always 0: every short download reported <code>got 0, expected N</code>
-        whatever it had actually got. A message that names the symptom and lies
-        about the detail is the same defect as a red that says where but not
-        what. The length is read before the delete now, and the test proves a
-        4-of-10 body reports <code>got 4</code> (<code>1717703</code>).
+        <strong>onda, the download's size-mismatch message.</strong> It was
+        built after the partial file was deleted, so
+        <code>tmp.length()</code> was always 0: every short download reported
+        <code>got 0, expected N</code> whatever it had actually got. A message
+        that names the symptom and lies about the detail is the same defect as a
+        red that says where but not what. The length is read before the delete
+        now, and the test proves a 4-of-10 body reports
+        <code>got 4</code> (<code>1717703</code>).
       </p>
       <p>
-        <strong>kemas, the widget's guard.</strong> <code>if (bestArea == null ||
-        bestSession == null)</code> had an arm nothing could take, because a
-        check is what chooses its area: the two were assigned together and never
-        apart. The pair is one value now and the dead arm is gone rather than
-        left for a counter to find (<code>0e315b3</code>).
+        <strong>kemas, the widget's guard.</strong>
+        <code>if (bestArea == null || bestSession == null)</code> had an arm
+        nothing could take, because a check is what chooses its area: the two
+        were assigned together and never apart. The pair is one value now and
+        the dead arm is gone rather than left for a counter to find
+        (<code>0e315b3</code>).
       </p>
       <p>
         <strong>kemas, the capture screen's missing check.</strong> The branch
@@ -1355,12 +1360,12 @@
       <ol>
         <li>
           <strong>The line report said nothing was missing.</strong> JaCoCo's
-          line entries carry their counters as attributes -
-          <code>mi</code>, <code>ci</code>, <code>mb</code>, <code>cb</code> -
-          not as child <code>&lt;counter&gt;</code> elements like the class and
-          method entries do. A reader who parses it like the rest of the file
-          concludes that no line has a miss while the totals say otherwise, and
-          then guesses. Six duplicate tests came out of that guess.
+          line entries carry their counters as attributes - <code>mi</code>,
+          <code>ci</code>, <code>mb</code>, <code>cb</code> - not as child
+          <code>&lt;counter&gt;</code> elements like the class and method
+          entries do. A reader who parses it like the rest of the file concludes
+          that no line has a miss while the totals say otherwise, and then
+          guesses. Six duplicate tests came out of that guess.
         </li>
         <li>
           <strong>The gate said "no baseline".</strong> A ratchet that refuses a
@@ -1372,11 +1377,11 @@
           says nothing beyond "below the record", it is breakage again.
         </li>
         <li>
-          <strong>The artifact carried the XML and not the HTML.</strong> The XML
-          says which line a miss is on and stops there; which arm of a branch is
-          missing only exists in the HTML report. The CI now uploads that report
-          beside the XML, named with the commit and kept three days, so the next
-          red names the arm.
+          <strong>The artifact carried the XML and not the HTML.</strong> The
+          XML says which line a miss is on and stops there; which arm of a
+          branch is missing only exists in the HTML report. The CI now uploads
+          that report beside the XML, named with the commit and kept three days,
+          so the next red names the arm.
         </li>
       </ol>
       <p>
@@ -1410,8 +1415,8 @@
         conclusion drawn from that, on the record and to Irvan, was that the
         gate was not reading the run at all - that the measurement had stopped
         working and every number reported from it was suspect. That was wrong,
-        and it is worth writing down because it is the reading most people
-        would reach.
+        and it is worth writing down because it is the reading most people would
+        reach.
       </p>
       <p>
         <strong>What a before-and-after on one line showed.</strong> One class,
@@ -1426,16 +1431,23 @@
         only the line could show it.
       </p>
       <p>
-        The rule: <strong>when a coverage total will not move, read the line,
-        not the total.</strong> A duplicate test is invisible in the total and
-        obvious in the line. And the same mistake had already been made once in
-        this audit, in a different disguise: six tests were written and then
-        dropped because every path they took was already taken. Reading the
-        number instead of the line is what produces both.
+        The rule:
+        <strong
+          >when a coverage total will not move, read the line, not the
+          total.</strong
+        >
+        A duplicate test is invisible in the total and obvious in the line. And
+        the same mistake had already been made once in this audit, in a
+        different disguise: six tests were written and then dropped because
+        every path they took was already taken. Reading the number instead of
+        the line is what produces both.
       </p>
       <p>
-        <strong>Two kinds of arm that will not move, and they look identical in
-        a total.</strong> Within an hour both turned up in the same file.
+        <strong
+          >Two kinds of arm that will not move, and they look identical in a
+          total.</strong
+        >
+        Within an hour both turned up in the same file.
       </p>
       <ul>
         <li>
@@ -1449,20 +1461,20 @@
           instructions, which are the inlined <code>use</code>'s
           close-on-exception path: the catch, <code>closeFinally</code>, and the
           rethrow after it, bytecode 84-103. It runs only if the block throws,
-          and the block is <code>BitmapFactory.decodeStream</code>, which returns
-          null on a bad stream rather than throwing. The platform does not
-          produce the case, so no test can take it, and the honest response is a
-          stated limit in the file with the bytecode range and the reason - not
-          a test that pretends, and not a change to production code to chase
+          and the block is <code>BitmapFactory.decodeStream</code>, which
+          returns null on a bad stream rather than throwing. The platform does
+          not produce the case, so no test can take it, and the honest response
+          is a stated limit in the file with the bytecode range and the reason -
+          not a test that pretends, and not a change to production code to chase
           Kotlin's stdlib frames.
         </li>
       </ul>
       <p>
         They are told apart the same way in both cases: run the test that should
-        take the arm, and read that one line before and after. If the line moves,
-        it was duplicates. If it does not, and the arm is generated code for a
-        case the platform cannot produce, it is a limit - written down where the
-        code is, not left as a silent red.
+        take the arm, and read that one line before and after. If the line
+        moves, it was duplicates. If it does not, and the arm is generated code
+        for a case the platform cannot produce, it is a limit - written down
+        where the code is, not left as a silent red.
       </p>
 
       <h2 id="seam-defaults">
@@ -1478,8 +1490,10 @@
       </h2>
       <p>
         From the bidik audit this morning, and it is the better general rule:
-        <strong>a test that replaces a seam leaves the default behind it
-        unmeasured, and whether anything else happens to measure it is luck.</strong>
+        <strong
+          >a test that replaces a seam leaves the default behind it unmeasured,
+          and whether anything else happens to measure it is luck.</strong
+        >
         Four arms surfaced in bidik that way, all found by the coverage gate
         rather than by a person: the recorder's catch, the strip's
         <code>drawBitmap</code>, the loader's stale post, and a seam's default
@@ -1519,22 +1533,26 @@
         </button>
       </h2>
       <p>
-        Irvan answered the question in his own words: <em>"why the heck we cover
-        other people code?"</em> The rule that follows, for the whole family:
-        <strong>do not count code the compiler wrote; keep 100% as the target for
-        everything we wrote.</strong>
+        Irvan answered the question in his own words:
+        <em>"why the heck we cover other people code?"</em> The rule that
+        follows, for the whole family:
+        <strong
+          >do not count code the compiler wrote; keep 100% as the target for
+          everything we wrote.</strong
+        >
       </p>
       <p>
         <strong>What that turned out to mean.</strong> The coverage tool already
         does this, and by exactly the mechanism the rule asks for - the markers
         the compiler puts on its own output, not file names or line numbers.
-        This build ships more than thirty such filters, keyed on Kotlin metadata,
-        on the debug information that maps generated bytecode back to a source
-        line, and on the bytecode shapes Compose emits; one of them exists only
-        for Compose. They run on every report. The clearest evidence is the size
-        of the count itself: this app's compiled code is 9980 instructions, and
-        the generated bookkeeping around Compose alone is far more than that, so
-        what is being counted has already been through the filters.
+        This build ships more than thirty such filters, keyed on Kotlin
+        metadata, on the debug information that maps generated bytecode back to
+        a source line, and on the bytecode shapes Compose emits; one of them
+        exists only for Compose. They run on every report. The clearest evidence
+        is the size of the count itself: this app's compiled code is 9980
+        instructions, and the generated bookkeeping around Compose alone is far
+        more than that, so what is being counted has already been through the
+        filters.
       </p>
       <p>
         <strong>What is left after them, and why.</strong> Three shapes survive,
@@ -1546,14 +1564,17 @@
         Changing that means changing the tool, not this repository.
       </p>
       <p>
-        <strong>The one lever this repository has, and why it is not being
-        pulled.</strong> The generated classes could be dropped by name - they
-        carry markers like <code>$lambda$</code> and <code>$inlined$</code> - but
-        this app has fifty such classes and most of them contain lambdas we
-        wrote: a dialog's confirm button, a list's row click. Dropping them by
-        pattern would drop our code with the compiler's, which is the one thing
-        the rule forbids. So the setting is not shipped, and the residue is named
-        line by line instead, with the reason, where the code is.
+        <strong
+          >The one lever this repository has, and why it is not being
+          pulled.</strong
+        >
+        The generated classes could be dropped by name - they carry markers like
+        <code>$lambda$</code> and <code>$inlined$</code> - but this app has
+        fifty such classes and most of them contain lambdas we wrote: a dialog's
+        confirm button, a list's row click. Dropping them by pattern would drop
+        our code with the compiler's, which is the one thing the rule forbids.
+        So the setting is not shipped, and the residue is named line by line
+        instead, with the reason, where the code is.
       </p>
       <p>
         <strong>What it would mean beyond this file.</strong> Every Compose
@@ -1568,9 +1589,9 @@
         <p>
           The dispatch's generated throw, read from the compiled app with
           <code>javap</code>: after the last real branch, the compiler emits
-          <code>new kotlin/NoWhenBranchMatchedException</code> and throws it. The
-          set it dispatches over is sealed in the same file and every member is
-          handled, so that throw cannot run.
+          <code>new kotlin/NoWhenBranchMatchedException</code> and throws it.
+          The set it dispatches over is sealed in the same file and every member
+          is handled, so that throw cannot run.
         </p>
         <pre>
 21: iload_3          // the flags the call site passes
