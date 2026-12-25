@@ -1434,11 +1434,35 @@
         number instead of the line is what produces both.
       </p>
       <p>
-        One honest edge, left standing rather than covered over: after those two
-        tests, line 57 of the same file is still only partially covered, and it
-        is the <code>use</code> block's own close path. That is a thing to
-        understand before another test is written for it, not a thing to write a
-        test around.
+        <strong>Two kinds of arm that will not move, and they look identical in
+        a total.</strong> Within an hour both turned up in the same file.
+      </p>
+      <ul>
+        <li>
+          <em>Won't move because the tests are duplicates.</em> Line 59 of
+          <code>KemasWidgetProvider.kt</code> had one branch missed while my
+          tests walked the path next to it. The fix is a test that takes the
+          arm, and the line moves the moment it does.
+        </li>
+        <li>
+          <em>Won't move because nothing can reach it.</em> Line 57, five
+          instructions, which are the inlined <code>use</code>'s
+          close-on-exception path: the catch, <code>closeFinally</code>, and the
+          rethrow after it, bytecode 84-103. It runs only if the block throws,
+          and the block is <code>BitmapFactory.decodeStream</code>, which returns
+          null on a bad stream rather than throwing. The platform does not
+          produce the case, so no test can take it, and the honest response is a
+          stated limit in the file with the bytecode range and the reason - not
+          a test that pretends, and not a change to production code to chase
+          Kotlin's stdlib frames.
+        </li>
+      </ul>
+      <p>
+        They are told apart the same way in both cases: run the test that should
+        take the arm, and read that one line before and after. If the line moves,
+        it was duplicates. If it does not, and the arm is generated code for a
+        case the platform cannot produce, it is a limit - written down where the
+        code is, not left as a silent red.
       </p>
 
       <h2 id="seam-defaults">
