@@ -325,6 +325,28 @@
         the silent-no-hook case the digest check exists to prevent.
       </p>
 
+      <p>
+        <b
+          >Two more hook managers belong in this list, and neither changes the
+          answer.</b
+        >
+        mise, which these repos already use for toolchains, can generate a git
+        hook that runs a task:
+        <code>mise generate git-pre-commit --write --task=pre-commit</code>
+        writes it into the hooks directory, and <code>--hook</code> makes the
+        same hook for pre-push. It carries the staged files in
+        <code>STAGED</code>, passes the message file for the message hooks, and
+        drops the other arguments. hk is the fuller one, by the same author: a
+        Rust binary, Pkl config, steps run in parallel with file locks, and
+        <code>hk install --global</code> on Git 2.54 and later that installs it
+        once for every repository and exits silently where there is no hk
+        config. Both can host the identity check. Neither touches the drift: the
+        hook is still generated per repo, mise or hk becomes a requirement on
+        every clone, and the pin that says which version of the check a repo has
+        is still the thing that goes stale. hk's global install is the closest
+        anyone gets to one hook for every repo, and it is a hook with no version
+        pinned in the repo at all.
+      </p>
       <h2 id="ci-two-problems">
         Part 2. Two different problems<button
           class="permalink"
@@ -587,6 +609,33 @@
               A hook manager with per-language environments
             </td>
             <td data-label="What you need besides the binary">Python 3</td>
+          </tr>
+          <tr>
+            <td>mise</td>
+            <td data-label="What it is">
+              A toolchain and task runner;
+              <code>mise generate git-pre-commit</code>
+              writes a git hook that runs a mise task with the staged files in
+              <code>STAGED</code>
+            </td>
+            <td data-label="What you need besides the binary">
+              Nothing beyond the binary. Its <code>[hooks]</code> are shell
+              lifecycle hooks (enter, leave, cd, preinstall), not git hooks; the
+              git path is the generated hook, which is pre-commit by default and
+              <code>--hook</code> for the others
+            </td>
+          </tr>
+          <tr>
+            <td>hk</td>
+            <td data-label="What it is">
+              A git hook and project-check manager, one Rust binary, configured
+              in Pkl, by mise's author
+            </td>
+            <td data-label="What you need besides the binary">
+              Nothing beyond the binary; a Pkl evaluator is built in. The
+              linters it runs must be on <code>PATH</code>, since hk configures
+              how to run them but does not install them
+            </td>
           </tr>
           <tr>
             <td><code>npm run check</code></td>
@@ -857,6 +906,14 @@
           read, including the notice at the top of its README that the project
           is no longer maintained and that Earthly Cloud was shut down on 16
           July 2025, and its releases and commit dates through the GitHub API.
+        </li>
+        <li>
+          <a href="https://mise.jdx.dev/cli/generate/git-pre-commit.html"
+            >mise: <code>generate git-pre-commit</code></a
+          >
+          and <a href="https://hk.jdx.dev">hk</a> with
+          <a href="https://github.com/jdx/hk">its repository</a>: read, plus
+          hk's releases and commit dates through the GitHub API.
         </li>
         <li>
           <a href="https://github.com/dagger/dagger">dagger/dagger</a>,
