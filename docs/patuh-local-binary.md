@@ -91,13 +91,15 @@ This is the route that fits, and it is not a patuh binary at all. hk is one Rust
 
 ## Before you roll this out
 
-Five things cost time in the pilot, and the next repository will hit all five.
+Seven things cost time in the pilot, and the next repository will hit all seven.
 
 - **hk runs hook steps from outside the worktree.** A step of `sh ci/local-checks.sh` works in a terminal and fails from the hook with "cannot open ci/local-checks.sh". The command has to go through `git rev-parse --show-toplevel`.
 - **hk stashes untracked files before the hook runs.** A check script that is not committed cannot run from the hook at all, and the failure looks like a broken check rather than an uncommitted file. Commit the script first.
 - **Sourcing `ci/git-identity.sh` hides a deliberate mistake.** It exports `GIT_AUTHOR_*` and `GIT_COMMITTER_*`, which beat `git -c user.email=...`, so a "wrong identity" commit carries the right one and passes. The check reads `git var` and catches it; the pilot's first bad commit passed for exactly this reason.
 - **`mise.toml` and `hk.pkl` belong at the repository root.** Put them under `ci/` and mise says "hk is installed but not activated", which reads like a broken install.
 - **A fresh clone needs `mise trust` once.** Without it mise refuses the config it has not been told to trust.
+- **Never replace a file you are adding to.** cetakan is the template and its `mise.toml` already pinned the whole toolchain and defined 24 tasks; copying the pilot's two-line file over it deleted every one of them, and the repo went red at the install step. Merge into the file instead: hk goes in `[tools]`, `mise.lock` is regenerated, and the file is read before it is written.
+- **A check that reads the network will lie.** The guards step fetched patuh's copies from raw.githubusercontent.com and compared them; a 503 turned three green repositories red in one afternoon. The reference belongs in the repository: `ci/guards.pin` holds the two sha256s and the hook line, the check reads it, and only a real mismatch fails.
 
 ## What I would do
 

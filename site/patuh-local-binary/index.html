@@ -639,8 +639,8 @@
         </button>
       </h2>
       <p>
-        Five things cost time in the pilot, and the next repository will hit all
-        five.
+        Seven things cost time in the pilot, and the next repository will hit
+        all seven.
       </p>
       <ul>
         <li>
@@ -678,6 +678,23 @@
         <li>
           <b>A fresh clone needs <code>mise trust</code> once.</b> Without it
           mise refuses the config it has not been told to trust.
+        </li>
+        <li>
+          <b>Never replace a file you are adding to.</b> cetakan is the template
+          and its <code>mise.toml</code> already pinned the whole toolchain and
+          defined 24 tasks; copying the pilot's two-line file over it deleted
+          every one of them, and the repo went red at the install step. Merge
+          into the file instead: hk goes in <code>[tools]</code>,
+          <code>mise.lock</code> is regenerated, and the file is read before it
+          is written.
+        </li>
+        <li>
+          <b>A check that reads the network will lie.</b> The guards step
+          fetched patuh's copies from raw.githubusercontent.com and compared
+          them; a 503 turned three green repositories red in one afternoon. The
+          reference belongs in the repository: <code>ci/guards.pin</code> holds
+          the two sha256s and the hook line, the check reads it, and only a real
+          mismatch fails.
         </li>
       </ul>
 
