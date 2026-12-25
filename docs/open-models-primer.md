@@ -34,6 +34,8 @@ The consequence is the sentence the page should keep: open weights do not make a
 - **Other modalities.** Kokoro for speech, Whisper and Cohere for transcription, YOLO and Winnow for classifiers, ComfyUI with Flux, Qwen Image or Pruna for images, WAN or MiniMax for video, and Zeta2 from Zed for the fill-in-the-middle autocomplete he misses.
 - **Security.** `.safetensors` holds weights only and cannot execute code; the risk is the harness that acts on them, so read a harness's default tool-call permissions before using it.
 
+Two exercises go with this list, both in the Coding path of Sanggup and both immediately before the stage that enters PAN: [Run a small model on your own machine](https://vanipy.com/sanggup/#coding/run-a-small-model-on-your-own-machine) takes the local route as far as one served model with its own tokens-per-second number, and [Price the free route before you subscribe](https://vanipy.com/sanggup/#coding/price-the-free-route-before-you-subscribe) prices the hosted, rented and subscribed routes against each other with the data terms beside the price.
+
 ## What I could check
 
 Checked on 25 December 2026:
