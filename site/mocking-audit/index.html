@@ -11,7 +11,7 @@
     <main>
       <p class="tag">
         AUDIT &middot; 85 REPOSITORIES, 49 WITH TESTS &middot; READ AT HEAD AND
-        FIXED IN PLACE, 24 DEC 2026
+        FIXED IN PLACE, 24&ndash;25 DEC 2026
       </p>
       <h1>
         Is it mocking? Every repo checked for what stood in for the real code
@@ -1201,17 +1201,20 @@
       <p>What that means per app, in the order it will be done:</p>
       <ul>
         <li>
-          <strong>kemas</strong>: two seams. The widget takes its asset loader
-          and its bitmap decoder at the boundary, so a test can make each fail.
-          The camera screen takes its permission answer and its binder in a
-          shape that does not raise the system dialog, because the launcher
-          shape hangs the suite. Everything else on this app is covered or is a
-          Compose-generated side rather than a missing scenario.
+          <strong>kemas</strong>: the camera screen's permission seam is in and
+          the suite is green in CI. The coverage gate is red at 74 named
+          instructions (9878 of 9980 at <code>ed1d6ed</code>, lines 854 of 859,
+          branches 340 of 364, methods 255 of 258; 28 of the 102 missing are
+          <code>ModelRunner</code>'s device-only exception). What is left is a
+          list of single arms on lines that are already covered, which is the
+          next sitting's work, not a design problem.
         </li>
         <li>
-          <strong>onda</strong>: the Whisper transcription gets the same seam
-          treatment its camera activities already have, then its tests. It is
-          84% of that app's gap.
+          <strong>onda</strong>: done for the Whisper engine. 845 of 845
+          instructions, 139 of 139 lines, 50 of 52 branches; the two branches
+          left are in <code>decodeInternal</code> and cannot be attributed to a
+          source line. <code>WhisperActivity</code>'s own seam is the next
+          piece, at 353 instructions.
         </li>
         <li>
           <strong>kokok</strong>: ordinary tests across the 24 files, starting
@@ -1227,12 +1230,133 @@
         </li>
       </ul>
       <p>
-        One note rather than work: two of kemas's remaining lines would only be
-        reachable by giving the store a way to write a state the app never
-        writes, a backdated completion date so the streak can say "days" rather
-        than "day", and a completed check with no change percentage. Either
-        would be production code invented for a counter, so they are recorded
-        here and not built.
+        One note rather than work: kemas's streak line can say "days" only for a
+        streak longer than one day, and a test can reach that without inventing
+        anything: the store reads its data file, and a test may seed a completed
+        check from an earlier day into it, which is what the widget tests
+        already do. The earlier note here said that needed a backdated
+        completion date the app never writes; the app never writes one, but the
+        file is the app's own format and a test may. That note was too strict,
+        and the sitting below corrects it. A completed check with no change percentage is still a state the app
+        does not write, and is still recorded rather than built.
+      </p>
+
+
+      <h2 id="sitting">
+        The sitting that closed them: kemas and onda, 25 Dec
+        <button
+          type="button"
+          class="permalink"
+          data-section="sitting"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Two branches were carried to a measured state. Both numbers below come
+        from the CI run for the commit named beside them, not from a local
+        report.
+      </p>
+      <p>
+        <strong>onda, <code>WhisperEngine</code>: 0 of 843 instructions to 845 of
+        845, 139 of 139 lines, 50 of 52 branches.</strong> The file had no test
+        because nothing could touch it: <code>ai.onnxruntime.OnnxTensorLike</code>
+        loads its native library when the class initialises, and the Android
+        artifact carries arm64 libraries only, so every reference to a tensor -
+        including mocking one - died with <code>UnsatisfiedLinkError</code>
+        before any seam was reached. The desktop build of the same runtime, as a
+        test-only dependency, is what made the engine runnable on a JVM. Nothing
+        in the APK changed.
+      </p>
+      <p>
+        Two things in that file were wrong rather than untested. The seam the
+        previous sitting added covered the encoder pass only:
+        <code>decodeInternal</code> called <code>decoderInit.run</code> and
+        <code>decoderPast.run</code> straight on the fields, so the "one call
+        into a session" the seam was for was not one call. Both go through
+        <code>runSession</code> now. And the seam's own two default calls could
+        not be covered by any test that catches their failure, because JaCoCo
+        does not credit a line whose call throws before the probe; the test that
+        covers them opens the detector the app already ships
+        (<code>app/src/main/assets/models/yolov8n.onnx</code>) and runs one
+        frame through it. A real model, not a mock, and a better test for it.
+      </p>
+      <p>
+        <strong>kemas: the suite is green in CI and the gate is red at 74 named
+        instructions.</strong> At <code>ed1d6ed</code>: 9878 of 9980
+        instructions, 854 of 859 lines, 340 of 364 branches, 255 of 258 methods;
+        102 missing, of which 28 are <code>ModelRunner</code>'s device-only
+        exception. Four tests the squashed port had dropped were restored
+        (the newest check across areas, an older check in a later area, a
+        finished check whose photos are gone, and an area with no checks of its
+        own), and the widget's dead branch was removed rather than covered: the
+        newest check and its area are found together, so the guard's second arm
+        could never be taken.
+      </p>
+      <p>
+        Six tests were written in this sitting and then dropped, all six of
+        them. They targeted the screens' default parameters, they passed, and
+        they moved the counters by nothing: every one of those paths was already
+        taken by an existing test. The commit that removes them names, for each,
+        the test that already claims it. That is the shape of guessing at
+        coverage rather than reading it.
+      </p>
+
+      <h2 id="reds">
+        Three reds that named where but not what
+        <button
+          type="button"
+          class="permalink"
+          data-section="reds"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The pattern worth keeping from this sitting is that three separate reds
+        told the reader where the problem was and not what it was, and each time
+        the fix was to make the tool say more rather than to work harder.
+      </p>
+      <ol>
+        <li>
+          <strong>The line report said nothing was missing.</strong> JaCoCo's
+          line entries carry their counters as attributes -
+          <code>mi</code>, <code>ci</code>, <code>mb</code>, <code>cb</code> -
+          not as child <code>&lt;counter&gt;</code> elements like the class and
+          method entries do. A reader who parses it like the rest of the file
+          concludes that no line has a miss while the totals say otherwise, and
+          then guesses. Six duplicate tests came out of that guess.
+        </li>
+        <li>
+          <strong>The gate said "no baseline".</strong> A ratchet that refuses a
+          partial baseline is right - it only records 100% of what exists - but
+          on a port in progress that means the red names nothing at all: no
+          number, no file, no line. The rule that follows is on this page
+          because it is easy to lose: a red gate on a port in progress is the
+          ratchet working only while it names what is missing. The moment a red
+          says nothing beyond "below the record", it is breakage again.
+        </li>
+        <li>
+          <strong>The artifact carried the XML and not the HTML.</strong> The XML
+          says which line a miss is on and stops there; which arm of a branch is
+          missing only exists in the HTML report. The CI now uploads that report
+          beside the XML, named with the commit and kept three days, so the next
+          red names the arm.
+        </li>
+      </ol>
+      <p>
+        One more, not a tool but a suite: kemas's
+        <code>DeleteScreensTest</code> went red twice in CI with
+        <code>AppNotIdleException</code>, "Compose did not get idle after
+        3335087 attempts in 60 SECONDS". It was not one slow test and not one
+        polluter: three Compose classes in one JVM reproduce it, any two do not,
+        so it is cumulative. Graphics mode was not the cause. The three delete
+        tests now own the Compose clock - <code>autoAdvance</code> off, a frame
+        advanced after <code>setContent</code> and after each press - which
+        asserts exactly what they asserted before and does not raise a timeout.
+        The CI run that had reproduced the failure twice passed on the fix.
       </p>
 
       <h2 id="limits">
@@ -1254,9 +1378,10 @@
           each repo with tests were read for the reasoning.
         </li>
         <li>
-          No suite was re-run to write the findings; the numbers quoted are the
-          ones the repos' own commits and reports state. Fixes are run before
-          they are committed.
+          The findings were read from the repos at HEAD; the numbers in the
+          sitting above are measured from the CI run for the commit named beside
+          each, and every fix was run before it was committed. Where a number
+          here and a number in a repo disagree, the repo's latest run wins.
         </li>
         <li>
           What this cannot see: a seam named like an ordinary function, and a
