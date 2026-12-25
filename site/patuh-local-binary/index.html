@@ -100,9 +100,9 @@
               axe, the accessibility check in the same cetakan set
             </td>
             <td data-label="What it needs">
-              A headless Chrome. That is the one dependency nothing here can
-              carry: a browser is not embeddable in a binary the way node is, so
-              this check stays a CI or a laptop check
+              A renderer for part of it and nothing for the rest. axe-core runs
+              in jsdom, so the structural rules can be judged with no browser at
+              all; contrast and layout need a real one. Measured below
             </td>
           </tr>
           <tr>
@@ -126,6 +126,50 @@
         run can only ever cover the first group, and it covers it today:
         <code>--offline</code> is defined as "skip GitHub API/release/gallery
         checks; source checks only".
+      </p>
+
+      <h2 id="axe-split">
+        What axe can judge without a browser, measured<button
+          class="permalink"
+          type="button"
+          data-section="axe-split"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The webview idea does not survive either, and not because of size: every
+        OS has one, but each is a different engine, and accessibility is exactly
+        where engines disagree, so the local verdict would stop matching CI. The
+        useful split is inside axe itself, and I measured it with the same
+        axe-core build the site uses, run in jsdom on three inputs:
+      </p>
+      <ul>
+        <li>
+          <b>A real page from this morning.</b> Headless Chrome failed it on
+          <code>scrollable-region-focusable</code>, a serious rule. In jsdom the
+          same page reports nothing, because the rule measures whether a region
+          actually overflows, which needs layout.
+        </li>
+        <li>
+          <b>Low-contrast text.</b> jsdom reports the fixture's own missing
+          title and landmark, and not <code>color-contrast</code>: the rule
+          needs a rendered colour, which jsdom cannot compute.
+        </li>
+        <li>
+          <b>An image with no alt.</b> jsdom reports <code>image-alt</code>, so
+          the structural rules do work there.
+        </li>
+      </ul>
+      <p>
+        So a local run covers the structural half of accessibility and not the
+        visual half. Today the whole site passes both: 254 pages in jsdom and
+        266 in Chrome, no violations in either, so there is no current finding
+        to sort into the two sides. The split shows up the moment a page scrolls
+        inside a box or a colour drifts, which is what the one real finding this
+        morning was.
       </p>
 
       <h2 id="gap">
@@ -349,6 +393,13 @@
         that hk already does, and it would still be Python inside.
       </p>
       <p>
+        <b>And the binary would still overclaim on accessibility.</b> With axe
+        in jsdom it would run the structural rules and miss contrast and layout,
+        so it would report a clean accessibility pass on a page that Chrome
+        fails. A check that cannot see the failing half has to say so, which is
+        the same coverage line again, in the place where it matters most.
+      </p>
+      <p>
         <b>What is left for patuh, and it is not nothing.</b> The coverage line:
         an offline run that names every family check it did not perform, so an
         agent reading the output cannot mistake silence for a pass. That is the
@@ -408,6 +459,11 @@
         </button>
       </h2>
       <ul class="sources">
+        <li>
+          <a href="https://github.com/dequelabs/axe-core">axe-core</a>: read,
+          and run in jsdom against three inputs with the same build the site's
+          accessibility check uses, for the split above.
+        </li>
         <li>
           <a href="https://hk.jdx.dev/mise_integration.html"
             >hk's mise integration</a
