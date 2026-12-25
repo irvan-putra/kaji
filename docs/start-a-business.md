@@ -83,20 +83,15 @@ Source: a PDF summary of the video from about 37 minutes onward, produced by Gem
 - **Where it may not carry over (our reasoning):** the examples are in dollars and pounds, in the
   UK, US and Hong Kong, for clients who can pay $2,000 or more. Whether that price level and the "rich clients, boring services" advice fit Indonesian small businesses is not covered by the video. Survivorship is also likely: stories of people who succeeded.
 
-## Does it fit Sanggup? (our suggestion, not a decision)
+## Does it fit Sanggup? (decided 25 December 2026)
 
-Irvan asked "and maybe Sanggup?". The Sanggup prototype that is described as the cooking one is the Cooking path (five stages). We read data.js and README in the sanggup repo today; we did not run the app.
+Irvan asked "and maybe Sanggup?" on 30 November 2026 and decided on 25 December 2026: yes for the Career path, no for Cooking. The stages are already in the app, not still an idea: four client-work stages came in on 30 November 2026 in sanggup commit f88a3db, written from this note.
 
-- **Cooking path: weak fit.** The only cooking link is the $20 dinner example, which is a
-  business-validation story, not cooking skill. Putting selling into a home-cooking path would also bring in rules for selling food that we have not looked into (unverified). Our suggestion: leave Cooking alone.
-- **Career, Client work (consulting and freelancing) and Branding: good fit, partly covered
-  already.** The Career path already has stages titled "Pick one sellable service", "Design one consultation", "Decide price and terms before you are asked", "Find clients: cold outreach, warmed up", "Follow up without nagging" and the milestone "run one real consultation". Branding has marketing and "Give a real freebie". So most of Steps 5 to 7 in the video overlaps with what exists.
-- **Possible gaps (our reading of stage titles; we did not read every lesson):** a search for
-  "pre-order", "willing to pay", "first client" and "three customers" in data.js found nothing. Ideas the video adds that we did not find: (1) sell before you build, asking three people you know for a small paid pre-order; (2) pick between ideas with the like it / can I help / will they pay check; (3) talk to 30 potential customers before committing; (4) a three-month test with one clear success mark; (5) handling "let me think about it" after a sales call (now covered by the Step 7 summary above: book the next meeting inside the current one, and use assumed yes with a clear call-off deadline).
-- **If Irvan wants to add any, a small version:** two or three practice stages in Career, Client
-  work, each ending in something real, not a milestone invented from the video's advice. Following his rule that Sanggup holds tutorials and Kaji holds explanation, this page would be the explainer and Sanggup would link here. Before adding anything, the pre-order idea needs a safety note: do not take money for something you cannot deliver, and check the rules where you live (unverified).
-- **Not recommended without checking:** copying the $2,000 package target into a lesson as a number.
-  It comes from the video's context (rich clients, high-income countries) and is not tested for Indonesia.
+- **Taken, the two he named.** [Sell before you build: a small paid pre-order](https://vanipy.com/sanggup/#work/sell-before-you-build-a-small-paid-pre-order) and [Talk to about 30 people before you commit](https://vanipy.com/sanggup/#work/talk-to-about-30-people-before-you-commit), both in Career's client-work run, between the pricing stages and the client-finding ones. Each of them links back to this page.
+- **Also in from the same commit:** "Choose between ideas: like it, can help, will pay" and "Run a three-month test". They went in four weeks before this decision, so whether they stay is his call and not ours to remove quietly.
+- **Left out: the Cooking path.** The only cooking link is the $20 dinner example, which is a business-validation story rather than cooking skill, and selling food brings licensing rules this note has not looked into. Cooking stays alone.
+- **Left out: the $2,000 package target.** It comes from the video's context, rich clients in high-income countries, and is not tested for Indonesia, so no stage carries it as a number.
+- **Corrected 25 December 2026.** An earlier version of this section said a search of data.js found no stage for any of these ideas. That was wrong: the search looked for phrases such as "pre-order" and "willing to pay", and the four stages had been in the path since 30 November 2026 under titles that do not repeat those words.
 
 ## Unverified
 
