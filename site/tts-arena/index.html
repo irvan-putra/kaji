@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Our own TTS arena: what it costs to run</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 25 Dec 2026</nav>
+      <h1>Our own TTS arena: what it costs to run</h1>
+      <p>
+        Irvan asked on 25 December 2026, after the
+        <a href="https://vanipy.com/skills/voice/">voice page</a>'s chart moved
+        to arena Elo, what it would cost to build an arena of our own. What
+        follows is read from the arena's own source (TTS-AGI/TTS-Arena, Apache
+        2.0, cloned and read on 25 December 2026), the live board's numbers (its
+        API, read the same day), and current prices for the compute and the API
+        calls. The short version: the code is free and the clips for a
+        twelve-engine board cost about $40. What it costs is 100 hours of
+        strangers listening, and the identity check that makes those 100 hours
+        mean anything.
+      </p>
+      <div class="callout">
+        <p>
+          <b
+            >Free code, about $40 of clips, and 12,000 votes to reach ±20 Elo on
+            twelve engines.</b
+          >
+          One design choice decides the bill. Generate a clip when someone votes
+          and the GPU has to stay warm, which is $329 to $584 a month whatever
+          the traffic is. Pre-generate a fixed set of lines and the whole job is
+          one GPU-day, then no GPU at run time and votes that cost nothing. The
+          expensive part either way is not the machine: 12,000 votes at 30
+          seconds each is 100 hours of people listening, and without an identity
+          gate those votes are twenty friends' opinions with error bars.
+        </p>
+      </div>
+
+      <h2 id="what-the-arena-is">
+        What the arena is, and what it needs to run<button
+          class="permalink"
+          type="button"
+          data-section="what-the-arena-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The whole thing is open source:
+        <a href="https://github.com/TTS-AGI/TTS-Arena">TTS-AGI/TTS-Arena</a>,
+        Apache 2.0, created on 31 October 2026. A Bun monorepo with three parts
+        that matter. <code>apps/web</code> is the Next.js arena, leaderboard and
+        admin. <code>apps/router</code> is a small service that holds the
+        provider keys and turns a line of text into audio.
+        <code>packages/shared</code> holds the rating maths: Bradley-Terry for
+        the public board, fitted over the whole vote history at once, and
+        Glicko-2 for the running update as each vote lands. Twenty provider
+        plugins sit in <code>packages/providers</code>, one per service.
+      </p>
+      <p>
+        What it needs, from its own
+        <a href="https://docs.ttsarena.org/development">development guide</a>:
+        Bun 1.4.0, a Postgres database, a Hugging Face OAuth app for sign-in,
+        and a key for each provider. The
+        <a href="https://docs.ttsarena.org/voting">voting rules</a> tie a vote
+        to a Hugging Face account at least 30 days old, put a captcha in front
+        of a browser once and again if risk rises, and shadow-exclude votes the
+        risk model flags.
+      </p>
+      <p>
+        The board anyone can vote on today runs on a CPU-only Space. Nothing in
+        the ranking needs a GPU, because the models are other people's APIs.
+        That is the first thing that changes when the twelve engines are ours.
+      </p>
+
+      <h2 id="what-a-vote-is">
+        What a vote costs in characters<button
+          class="permalink"
+          type="button"
+          data-section="what-a-vote-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A vote is two clips of one line of text. Only clean votes on a line that
+        has not been voted on before count, and a line is claimed once for the
+        whole board when a vote counts, so every counting vote pays for two
+        fresh generations and nothing is reused. A line typed by hand is
+        synthesized too, but it never moves the board.
+      </p>
+      <p>
+        The prompt corpus that ships with the repository decides the price:
+        <a
+          href="https://github.com/TTS-AGI/TTS-Arena/blob/main/apps/web/data/combined_prompts.txt"
+          ><code>apps/web/data/combined_prompts.txt</code></a
+        >, 502,518 lines, 62 MB. Its mean line is 122 characters (median 110,
+        99th percentile 285, longest 502). So one counting vote is about 244
+        characters of synthesis.
+      </p>
+      <p>
+        At the rate the
+        <a href="https://huggingface.co/hexgrad/Kokoro-82M"
+          >Kokoro model card</a
+        >
+        gives, 1,000 characters is about a minute of speech, so 122 characters
+        is about 7.3 seconds of audio per clip. Every clip is normalized with
+        ffmpeg to -16 LUFS EBU R128 before it is served, so no engine wins by
+        being louder.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Hosted engine</th>
+            <th scope="col">Price</th>
+            <th scope="col">1,000 counting votes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Hosted engine">Eleven v4</td>
+            <td data-label="Price">$80 per 1M characters</td>
+            <td data-label="1,000 counting votes">$19.50</td>
+          </tr>
+          <tr>
+            <td data-label="Hosted engine">Eleven v3</td>
+            <td data-label="Price">$100 per 1M characters</td>
+            <td data-label="1,000 counting votes">$24.40</td>
+          </tr>
+          <tr>
+            <td data-label="Hosted engine">Gemini 3.8 Flash TTS</td>
+            <td data-label="Price">
+              $9 per 1M audio tokens, about $0.81 an hour of audio
+            </td>
+            <td data-label="1,000 counting votes">$3.30</td>
+          </tr>
+          <tr>
+            <td data-label="Hosted engine">Google Chirp 3 HD</td>
+            <td data-label="Price">$30 per 1M characters</td>
+            <td data-label="1,000 counting votes">$7.30</td>
+          </tr>
+          <tr>
+            <td data-label="Hosted engine">Azure neural</td>
+            <td data-label="Price">$15 per 1M characters</td>
+            <td data-label="1,000 counting votes">$3.70</td>
+          </tr>
+          <tr>
+            <td data-label="Hosted engine">Azure neural HD</td>
+            <td data-label="Price">$22 per 1M characters</td>
+            <td data-label="1,000 counting votes">$5.40</td>
+          </tr>
+          <tr>
+            <td data-label="Hosted engine">
+              MOSS-TTS-2.0-Pro, the cheapest on Artificial Analysis's board
+            </td>
+            <td data-label="Price">$2.99 per 1M characters</td>
+            <td data-label="1,000 counting votes">$0.73</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Prices read on 25 December 2026 from
+        <a href="https://elevenlabs.io/pricing">ElevenLabs</a>,
+        <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini</a>,
+        <a href="https://cloud.google.com/text-to-speech/pricing"
+          >Google Cloud</a
+        >,
+        <a
+          href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/"
+          >Azure</a
+        >
+        and
+        <a href="https://artificialanalysis.ai/text-to-speech/leaderboard"
+          >Artificial Analysis's leaderboard</a
+        >, which lists a price per million characters beside every model. One
+        line needs watching: ElevenLabs' retail credit plans work out at about
+        $180 per million characters, while Artificial Analysis lists Eleven v4
+        at $80. Which one we pay depends on whether we buy credits or API
+        access. The table uses the API price. Gemini's token price doubles on 1
+        January 2027, and OpenAI's TTS models shut down on 6 January 2027, so a
+        board built after that has eleven of the twelve engines and one hole to
+        fill.
+      </p>
+
+      <h2 id="open-engines">
+        The open engines cost compute, not characters<button
+          class="permalink"
+          type="button"
+          data-section="open-engines"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Seven of the twelve engines on the voice page run on our own machine:
+        Piper, Kokoro, XTTS-v2, F5-TTS, Chatterbox, Orpheus and IndexTTS-2.5.
+        Their price is the rented machine divided by what it produces, and the
+        only speeds that exist are each project's own claim.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Engine</th>
+            <th scope="col">What it needs</th>
+            <th scope="col">Published speed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Engine">
+              <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>
+            </td>
+            <td data-label="What it needs">A CPU</td>
+            <td data-label="Published speed">
+              Keeps up with real time on a laptop CPU. No RTF published.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Engine">
+              <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>
+            </td>
+            <td data-label="What it needs">A CPU, 82M parameters</td>
+            <td data-label="Published speed">
+              No RTF published. The model card quotes hosted prices instead:
+              under $1 per million characters.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Engine">
+              <a href="https://github.com/coqui-ai/TTS">XTTS-v2</a>
+            </td>
+            <td data-label="What it needs">A GPU to be comfortable</td>
+            <td data-label="Published speed">No RTF published.</td>
+          </tr>
+          <tr>
+            <td data-label="Engine">
+              <a href="https://github.com/SWivid/F5-TTS">F5-TTS</a>
+            </td>
+            <td data-label="What it needs">A GPU</td>
+            <td data-label="Published speed">
+              <a href="https://arxiv.org/abs/2410.06885">RTF 0.15</a>, from the
+              paper.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Engine">
+              <a href="https://github.com/resemble-ai/chatterbox">Chatterbox</a>
+            </td>
+            <td data-label="What it needs">
+              A GPU for the 0.5B model, a CPU for Nano
+            </td>
+            <td data-label="Published speed">
+              Nano runs on a CPU at about three times real time. No RTF for the
+              0.5B model.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Engine">
+              <a href="https://github.com/canopyai/Orpheus-TTS">Orpheus</a>
+            </td>
+            <td data-label="What it needs">A GPU, Llama 3B</td>
+            <td data-label="Published speed">
+              Streams from about 200 ms. No RTF published.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Engine">
+              <a href="https://github.com/index-tts/index-tts">IndexTTS-2.5</a>
+            </td>
+            <td data-label="What it needs">A GPU, CUDA 12.8</td>
+            <td data-label="Published speed">No RTF published.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Where a project publishes nothing, this page assumes a real-time factor
+        of 0.3 on a rented GPU, which is a middling figure for a diffusion or
+        autoregressive speech model. The sensitivity lines below say what
+        happens if that is wrong by a factor of three either way.
+      </p>
+      <p>
+        At 2,000 votes a model, each model produces about 4.1 hours of audio:
+        2,000 clips of 7.3 seconds. Seven of them is 28.5 hours of audio. At a
+        real-time factor of 0.3 that is 8.5 GPU-hours, which is $3.80 at Vast's
+        median RTX 4090 rate and $6.80 on Hugging Face's L4. At a real-time
+        factor of 1.0, the worst case where nothing is faster than playback, it
+        is $12.80 to $22.80. That is the whole compute bill for the open
+        engines.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Rented machine</th>
+            <th scope="col">Per hour</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Rented machine">
+              <a href="https://huggingface.co/docs/hub/spaces-gpus"
+                >Hugging Face T4 small</a
+              >
+            </td>
+            <td data-label="Per hour">$0.40</td>
+          </tr>
+          <tr>
+            <td data-label="Rented machine">Hugging Face L4, 24 GB</td>
+            <td data-label="Per hour">$0.80</td>
+          </tr>
+          <tr>
+            <td data-label="Rented machine">Hugging Face L40S, 48 GB</td>
+            <td data-label="Per hour">$1.80</td>
+          </tr>
+          <tr>
+            <td data-label="Rented machine">Hugging Face A100, 80 GB</td>
+            <td data-label="Per hour">$2.50</td>
+          </tr>
+          <tr>
+            <td data-label="Rented machine">
+              <a href="https://vast.ai/pricing">Vast.ai RTX 4090, median</a>
+            </td>
+            <td data-label="Per hour">$0.45</td>
+          </tr>
+          <tr>
+            <td data-label="Rented machine">
+              <a href="https://www.runpod.io/pricing">Runpod L40S</a>, page
+              updated 15 December 2026
+            </td>
+            <td data-label="Per hour">$1.09</td>
+          </tr>
+          <tr>
+            <td data-label="Rented machine">
+              <a href="https://lambda.ai/pricing">Lambda A100 40 GB</a>
+            </td>
+            <td data-label="Per hour">$1.99</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The trap is not the rate, it is the hours. If a clip is generated when
+        someone votes, the GPU has to be up whenever a stranger arrives. A GPU
+        left running for a month at $0.45 an hour is $329; on Hugging Face's L4
+        it is $584. Ten votes an hour do not make that cheaper, and a cold start
+        on a serverless GPU puts five seconds of waiting in front of the first
+        clip of every vote.
+      </p>
+
+      <h2 id="hosting-and-storage">
+        Hosting and storage<button
+          class="permalink"
+          type="button"
+          data-section="hosting-and-storage"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The app is a Next.js server and a router, so it fits on the smallest
+        box. A Space that runs compute needs a paid plan, which is
+        <a href="https://huggingface.co/pricing">$9 a month for PRO</a>. A
+        <a href="https://www.hetzner.com/cloud/">Hetzner cloud server</a> starts
+        at about €5.49 a month. The repository also ships a compose file that
+        runs the whole stack against SQLite, if Postgres is more than we need.
+      </p>
+      <p>
+        Audio is deleted after the vote, so storage is the size of the sessions
+        in flight rather than the size of the history: a hundred people mid-vote
+        is about 70 MB of WAV. The corpus is 62 MB and stays. Twelve thousand
+        votes are twelve thousand rows.
+      </p>
+      <p>
+        A pre-generated design is the one that needs storage. 24,000 clips at
+        about 58 KB of MP3 each is 1.4 GB, which is three cents a month on
+        <a href="https://developers.cloudflare.com/r2/pricing/"
+          >Cloudflare R2 at $0.0185 a gigabyte</a
+        >.
+      </p>
+
+      <h2 id="how-many-votes">
+        How many votes before the ranking means anything<button
+          class="permalink"
+          type="button"
+          data-section="how-many-votes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The arena's own answer, from its
+        <a href="https://docs.ttsarena.org/ranking">ranking page</a>: a model
+        needs 100 votes to appear, is marked Preliminary under 300, and is
+        sorted by the bottom of its confidence interval, so a lucky streak
+        cannot top the board. Artificial Analysis sorts on a 95% interval for
+        the same reason.
+      </p>
+      <p>
+        Both boards publish the curve. On 25 December 2026 TTS Arena V2 listed
+        48 models and 44,121 votes in total, a median of 440 votes a model. The
+        models at 1,850 to 2,716 votes carry ±19 to ±21 Elo; the one at 709
+        carries ±30; the ones at 380 to 480 carry ±33 to ±42. Artificial
+        Analysis's board shows ±17 at 1,763 samples, ±13 at 3,905 and ±10 at
+        6,632.
+      </p>
+      <p>
+        I ran the same fit to get the shape for twelve models: Bradley-Terry by
+        the repository's own method, twelve models spread the way the top twelve
+        on the live board are, random pairings, forty runs at each point, and
+        intervals from the observed information rather than a bootstrap. The
+        simulation lands within a few points of both boards at the same vote
+        count, which is the only check I can offer that the arithmetic is right.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Votes a model</th>
+            <th scope="col">Votes for 12 models</th>
+            <th scope="col">95% interval</th>
+            <th scope="col">Top model right</th>
+            <th scope="col">A 50-Elo pair ordered right</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Votes a model">100</td>
+            <td data-label="Votes for 12 models">600</td>
+            <td data-label="95% interval">±81</td>
+            <td data-label="Top model right">3%</td>
+            <td data-label="A 50-Elo pair ordered right">71%</td>
+          </tr>
+          <tr>
+            <td data-label="Votes a model">200</td>
+            <td data-label="Votes for 12 models">1,200</td>
+            <td data-label="95% interval">±58</td>
+            <td data-label="Top model right">43%</td>
+            <td data-label="A 50-Elo pair ordered right">76%</td>
+          </tr>
+          <tr>
+            <td data-label="Votes a model">400</td>
+            <td data-label="Votes for 12 models">2,400</td>
+            <td data-label="95% interval">±42</td>
+            <td data-label="Top model right">100%</td>
+            <td data-label="A 50-Elo pair ordered right">82%</td>
+          </tr>
+          <tr>
+            <td data-label="Votes a model">800</td>
+            <td data-label="Votes for 12 models">4,800</td>
+            <td data-label="95% interval">±30</td>
+            <td data-label="Top model right">100%</td>
+            <td data-label="A 50-Elo pair ordered right">88%</td>
+          </tr>
+          <tr>
+            <td data-label="Votes a model">1,600</td>
+            <td data-label="Votes for 12 models">9,600</td>
+            <td data-label="95% interval">±21</td>
+            <td data-label="Top model right">100%</td>
+            <td data-label="A 50-Elo pair ordered right">91%</td>
+          </tr>
+          <tr>
+            <td data-label="Votes a model">3,200</td>
+            <td data-label="Votes for 12 models">19,200</td>
+            <td data-label="95% interval">±15</td>
+            <td data-label="Top model right">100%</td>
+            <td data-label="A 50-Elo pair ordered right">94%</td>
+          </tr>
+          <tr>
+            <td data-label="Votes a model">6,400</td>
+            <td data-label="Votes for 12 models">38,400</td>
+            <td data-label="95% interval">±11</td>
+            <td data-label="Top model right">100%</td>
+            <td data-label="A 50-Elo pair ordered right">96%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Read it as: ±20 Elo is about 1,600 votes a model, which is 12,000 votes
+        for twelve models, because every vote counts for two of them. At that
+        point a pair 50 Elo apart is ordered correctly 91 times in 100. Getting
+        to ±10 takes four times as many votes.
+      </p>
+      <p>
+        And ±20 Elo is a small difference in sound. A 20-Elo gap is a 53%
+        expected win rate, a 50-Elo gap 57%, a 100-Elo gap 64%. Two engines 20
+        points apart are a coin flip with a slight lean, which is worth knowing
+        before anyone spends a month collecting the votes to prove it.
+      </p>
+
+      <h2 id="what-it-adds-up-to">
+        What it adds up to<button
+          class="permalink"
+          type="button"
+          data-section="what-it-adds-up-to"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col">A twelve-engine board at 12,000 votes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Line">Code and licence</td>
+            <td data-label="A twelve-engine board at 12,000 votes">
+              $0, Apache 2.0
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Line">Hosted API calls, five engines</td>
+            <td data-label="A twelve-engine board at 12,000 votes">
+              about $34, more than half of it ElevenLabs
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Line">GPU time, seven open engines</td>
+            <td data-label="A twelve-engine board at 12,000 votes">
+              $4 to $7 at a real-time factor of 0.3, $13 to $23 at 1.0
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Line">Hosting</td>
+            <td data-label="A twelve-engine board at 12,000 votes">
+              $5 to $11 a month
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Line">Storage</td>
+            <td data-label="A twelve-engine board at 12,000 votes">
+              under $1 a month
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Line">Generating the clips</td>
+            <td data-label="A twelve-engine board at 12,000 votes">
+              about $40, once
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Line">Listening</td>
+            <td data-label="A twelve-engine board at 12,000 votes">
+              100 hours of people's attention
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Every price in that table could be wrong by a factor of three and the
+        bill stays under $100. What does not move is the last line: 12,000 votes
+        at 30 seconds each is 100 hours of people listening. At 400 votes a day,
+        which is a good day for a small public board, that is a month of
+        strangers. The arena has taken 44,121 votes on Hugging Face, where the
+        Space carries 998 likes.
+      </p>
+
+      <h2 id="what-is-not-money">
+        What the money does not buy<button
+          class="permalink"
+          type="button"
+          data-section="what-is-not-money"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>An identity gate.</b> The arena's votes are tied to a Hugging Face
+        account at least 30 days old, with a captcha and behavioural screening,
+        and coordinated rings are swept out afterwards. Without a gate, 12,000
+        votes from twenty friends is twenty opinions with error bars. That gate
+        is the part we would have to build or borrow, and it is the part that
+        makes the number mean something.
+      </p>
+      <p>
+        <b>Blindness.</b> The
+        <a href="https://docs.ttsarena.org/integrity">integrity policy</a> bans
+        providers voting on their own models and bans any side channel that
+        reveals which side is theirs, including endpoint logs and audio tells.
+        Our board would need the same rule. For the twelve engines on the voice
+        page it is easy, since none of them is ours.
+      </p>
+      <p>
+        <b>The right question.</b> The Elo answers "which of these two sounds
+        more human" on English lines. It does not answer which is more
+        expressive, and it does not answer which speaks Indonesian. That was the
+        reason the voice page's chart moved to arena Elo in the first place: it
+        is the closest public measure to intonation, and it is still a different
+        question.
+      </p>
+      <p>
+        <b>Comparability.</b> The open engines are mostly not on either board,
+        which is the argument for building our own: it would be the only place
+        the twelve meet. It also means our numbers cannot be set beside theirs.
+        A twelve-engine board with 12,000 votes is a small board.
+      </p>
+      <p>
+        <b>A prompt corpus we can use.</b> The corpus ships with the repository
+        and carries no stated provenance or licence. A copy of our own needs its
+        own lines: public-domain books and transcripts are the usual source, and
+        a pool of 500,000 is a few hours of work rather than a project.
+      </p>
+
+      <h2 id="what-i-would-do">
+        What I would do<button
+          class="permalink"
+          type="button"
+          data-section="what-i-would-do"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Pre-generate instead of generating per vote. Two thousand lines from the
+        corpus, twelve engines, one voice each: 24,000 clips, about $40, one
+        GPU-day, and no GPU at run time. Votes then cost nothing and arrive
+        instantly, which matters more than it sounds, because the arena's flow
+        makes a listener wait for two API calls before they hear anything.
+      </p>
+      <p>
+        Keep the rule that a line is used once. Draw each of the 2,000 lines
+        once per engine and never again. That is what the first-use rule
+        protects, and pre-generation keeps it.
+      </p>
+      <p>
+        Put the gate on the vote endpoint, not on the audio. A vote needs an
+        account we can name, one vote per account, and the recognition test the
+        arena already publishes: a voter who picks one model almost every time
+        it appears is telling us they can hear which one it is, and a blind test
+        where nobody is blind is not a vote.
+      </p>
+      <p>
+        Then the honest expectation. A twelve-engine board with 12,000 votes
+        answers which of these twelve our listeners prefer, at about ±20 Elo. It
+        does not answer which is best, and it will not settle the intonation
+        question on its own. It is worth about $40 and a month of asking people
+        to listen, which is cheap enough to try and small enough to say so.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/TTS-AGI/TTS-Arena">TTS-AGI/TTS-Arena</a>:
+          the code, the licence, the provider plugins, the rating maths and the
+          prompt corpus. Cloned and read on 25 December 2026.
+        </li>
+        <li>
+          Its documentation:
+          <a href="https://docs.ttsarena.org/ranking">ranking</a>,
+          <a href="https://docs.ttsarena.org/voting">voting</a>,
+          <a href="https://docs.ttsarena.org/development">development</a>,
+          <a href="https://docs.ttsarena.org/integrity">integrity policy</a> and
+          <a href="https://docs.ttsarena.org/submit-a-model">submit a model</a>.
+        </li>
+        <li>
+          <a href="https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2"
+            >TTS Arena V2</a
+          >, the live board, and its
+          <a href="https://tts-agi-tts-arena-v2.hf.space/api/leaderboard"
+            >leaderboard API</a
+          >, which gave the 48 models, 44,121 votes and the intervals quoted
+          above. Read on 25 December 2026.
+        </li>
+        <li>
+          <a href="https://artificialanalysis.ai/text-to-speech/leaderboard"
+            >Artificial Analysis's speech arena</a
+          >: Elo, sample counts and price per million characters. Read on 25
+          December 2026.
+        </li>
+        <li>
+          Prices:
+          <a href="https://elevenlabs.io/pricing">ElevenLabs</a>,
+          <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini</a>,
+          <a href="https://cloud.google.com/text-to-speech/pricing"
+            >Google Cloud Text-to-Speech</a
+          >,
+          <a
+            href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/"
+            >Azure Speech</a
+          >. Read on 25 December 2026.
+        </li>
+        <li>
+          Compute and hosting:
+          <a href="https://huggingface.co/docs/hub/spaces-gpus"
+            >Hugging Face Spaces hardware</a
+          >, <a href="https://huggingface.co/pricing">Hugging Face plans</a>,
+          <a href="https://www.runpod.io/pricing">Runpod</a>,
+          <a href="https://vast.ai/pricing">Vast.ai</a>,
+          <a href="https://lambda.ai/pricing">Lambda</a>,
+          <a href="https://www.hetzner.com/cloud/">Hetzner</a> and
+          <a href="https://developers.cloudflare.com/r2/pricing/"
+            >Cloudflare R2</a
+          >. Read on 25 December 2026.
+        </li>
+        <li>
+          Engine speeds:
+          <a href="https://arxiv.org/abs/2410.06885">the F5-TTS paper</a> for
+          its real-time factor,
+          <a href="https://huggingface.co/hexgrad/Kokoro-82M"
+            >Kokoro's model card</a
+          >
+          for 1,000 characters being about a minute of speech, and each engine's
+          own repository for the rest. Where none is published, the page says
+          so.
+        </li>
+        <li>
+          <a href="https://vanipy.com/skills/voice/">The voice page</a>: the
+          twelve engines this page prices, and the reason the chart moved to
+          arena Elo.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
