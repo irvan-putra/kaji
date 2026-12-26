@@ -12,6 +12,7 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 26 December 2026: <https://youtu.be/gszavsaoGTQ> - "Everything Is Open Source If You Try Hard Enough", Kitsuri Studio's 1:38 promo for ADA, a disassembler and decompiler it says arrives in 2027. Used in `site/everything-is-open-source/index.html`.
 - 21 December 2026: <https://yue.noizai.net> - Yue2, the music model site. Used in `site/yue/index.html`.
 - 21 December 2026: <https://worrydream.com/DrawingDynamicVisualizationsTalkAddendum> - Additional Notes on "Drawing Dynamic Visualizations". Used in `site/drawing-dynamic-visualizations/index.html`.
 - 21 December 2026: <https://programminghistorian.org/en/lessons/introduction-to-stylometry-with-python> - Introduction to stylometry with Python | Programming Historian. Used in `site/stylometry-and-pan/index.html`.
