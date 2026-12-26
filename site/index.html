@@ -329,25 +329,28 @@
       <ul class="index">
         <li>
           <a href="coverage-gate-compiler-arms/"
-            >A coverage gate and the lines the Compose compiler writes</a
+            >A correction: the emulator does not reach the arms</a
           >
           <time datetime="2026-12-26T21:12:29+07:00">26 Dec 2026, 21:12</time>
           <p class="summary">
-            How a coverage gate at a hundred percent handles the lines the
-            Compose compiler writes: kemas is a Compose app, and the compiler
-            puts a check at the start of every screen asking whether its inputs
-            changed, two of whose answers no test in that app can produce - one
-            needs the enclosing screen to be skipping while the inner piece
-            composes, the other needs the area screen composed with the inputs
-            it already had, which the app never does. The decision is to measure
-            those screens on a device, the way sapa measures the methods that
-            call a native library, with the gate already merging both reports
-            and failing when either is missing; the page records the experiment
-            that shows the shape is not the cause (hoisting the changing input
-            out of the parameter list cost 71 instructions, 3 branches and 2
-            functions and left every arm unanswered), why an exclusion list and
-            a permanently red gate were not taken, and the finding that of the
-            app repositories checked only kemas and onda use Compose.
+            A correction to an earlier page on the same question: how a coverage
+            gate at a hundred percent handles the lines the Compose compiler
+            writes. The earlier version said the route was settled on a device,
+            and the measurement says it is not: in kemas&#x27;s main screen file
+            the run that also measures the emulator closed 25 instructions and 2
+            branch sides against the unit-only report, both of them camera lines
+            a laptop cannot run, and none of the compiler&#x27;s arms. The page
+            keeps the reason, because it is what settles the matter: the
+            compiler&#x27;s skip arm can only be taken when the enclosing group
+            is being skipped, and a skipped group never runs the call that would
+            take it, so a phone runs the same compiler output and reaches no
+            further. It then puts forward the route that fits, a filter that
+            names the compiler&#x27;s shape rather than a file or a screen, says
+            plainly that this narrows what the gate counts rather than excusing
+            our code, keeps it honest with a check that every arm it drops
+            really matches that shape and that the number dropped cannot grow,
+            and leaves the call open because the rule about exceptions is
+            Irvan&#x27;s.
           </p>
         </li>
         <li>

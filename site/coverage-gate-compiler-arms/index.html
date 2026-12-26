@@ -3,32 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>A coverage gate and the lines the Compose compiler writes</title>
+    <title>A correction: the emulator does not reach the arms</title>
     <link rel="stylesheet" href="../kaji.css" />
   </head>
   <body>
     <main>
-      <nav><a href="../">Kaji</a> / Question &middot; 26 Dec 2026</nav>
-      <p class="tag">QUESTION &middot; ONE DECISION &middot; AI-WRITTEN</p>
+      <nav><a href="../">Kaji</a> / Correction &middot; 26 Dec 2026</nav>
+      <p class="tag">
+        CORRECTION &middot; ONE OPEN QUESTION &middot; AI-WRITTEN
+      </p>
       <h1>
-        What a coverage gate should do about the lines the Compose compiler
+        A correction: the emulator does not reach the lines the Compose compiler
         writes
       </h1>
 
       <p>
-        This records what a gate does about the lines a compiler writes, under
-        the rule Irvan set: every check gates at a hundred percent, with no
-        exclusions and no ignore lists. It came up while bringing kemas, the
-        Android app for before-and-after cleaning checks, up to that rule. The
-        route is settled: those screens are measured on a device, the way sapa
-        measures the methods that call a native library.
+        This page replaces an earlier version of itself that said the route was
+        settled: that those lines would be measured on a device, the way sapa
+        measures the methods that call a native library. That was wrong, and the
+        claim is withdrawn. The device was tried and measured, and it does not
+        reach them. What follows is the measurement, the reason no device can
+        reach them, and the route that fits instead.
       </p>
 
-      <h2 id="the-situation">
-        The situation<button
+      <h2 id="the-correction">
+        The correction, in numbers<button
           class="permalink"
           type="button"
-          data-section="the-situation"
+          data-section="the-correction"
           aria-label="Copy link to this section"
           title="Copy link to this section"
         >
@@ -36,40 +38,60 @@
         </button>
       </h2>
       <p>
-        kemas is written in Compose. Almost everything the gate counts is now
-        covered: the store that keeps the areas and the checks, the arithmetic
-        that compares two photos, the widget, and the behaviour of every screen.
-        What is left is mostly not something anyone wrote by hand. Compose's
-        compiler writes a check into the start of every screen and every piece
-        of a screen, asking whether its inputs changed: yes means redraw, no
-        means skip. The gate counts both answers, and in kemas two of them
-        cannot be produced by any test.
+        kemas is the Android app for before-and-after cleaning checks. On one
+        commit, its main screen file misses 489 instructions and 165 branch
+        sides when only the unit tests are counted. The run that also measures
+        the emulator misses 464 and 163. The device is worth 25 instructions and
+        2 branch sides in that file, and both of them are camera lines that a
+        laptop cannot run. Not one of the compiler's arms closed.
       </p>
       <p>
-        The first is the skip answer. It only happens when the screen around it
-        is itself being skipped while the inner piece is still being composed,
-        and no arrangement of tests puts a composition in that state.
+        So the earlier version of this page promised a route that does not
+        exist. The device is still needed in kemas, for the camera and the
+        model, and the gate still merges that report. But it is not the answer
+        to these arms.
+      </p>
+
+      <h2 id="why-no-device-reaches-them">
+        Why no device reaches them<button
+          class="permalink"
+          type="button"
+          data-section="why-no-device-reaches-them"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Compose's compiler writes a check into the start of every screen and
+        every piece of a screen, asking whether its inputs changed. When the
+        answer is that they did not, it asks the composer a second question: is
+        the group I belong to being skipped? If yes, it returns early and draws
+        nothing.
       </p>
       <p>
-        The second is the answer that says &quot;yes, and I already had these
-        exact inputs&quot;. That one needs a screen to be composed a second time
-        with the inputs it already had, which most screens in kemas now are,
-        because composing a screen twice with nothing changed is a test anyone
-        can write. One screen is the exception: the area screen is only ever
-        opened from the app, and every reason the app has to redraw while that
-        screen is on top is a change to a number the app passes it. So it is
-        never composed with the inputs it already had.
+        That second answer can only be yes for a piece whose enclosing group is
+        already being skipped, and a skipped group does not run the code inside
+        it. The call that would ask the question is never made. So the arm is
+        not reached by a unit test, and it is not reached on a phone either: a
+        device runs the same compiler output as a laptop. What the emulator adds
+        is the platform calls a JVM cannot make, not a new arrangement of the
+        composition.
       </p>
       <p>
-        What that leaves is a gate that is red on about a hundred and seventy
-        branch answers and a handful of instructions that the compiler wrote
-        rather than us. Everything else in kemas is either covered or measured
-        on a phone: the camera binding, the shutter and the model need the
-        device itself, and the instrumented run already measures them.
+        The other arm is a different kind of problem. It is the answer that says
+        &quot;yes, and I already had these exact inputs&quot;, and in principle
+        a test can produce it by composing a screen a second time with nothing
+        changed. Most screens in kemas now are, because that is an ordinary
+        test. One is not: the area screen is only ever opened from the app, and
+        every reason the app has to redraw while that screen is on top is a
+        change to a number it passes. So it is never composed with the inputs it
+        already had.
       </p>
 
       <h2 id="the-evidence">
-        The evidence that this is not our shape<button
+        The evidence that the shape is not the cause<button
           class="permalink"
           type="button"
           data-section="the-evidence"
@@ -95,11 +117,11 @@
         changes that.
       </p>
 
-      <h2 id="the-route">
-        The route: measure those screens on a device<button
+      <h2 id="the-route-that-fits">
+        The route that fits: a filter on the compiler's shape<button
           class="permalink"
           type="button"
-          data-section="the-route"
+          data-section="the-route-that-fits"
           aria-label="Copy link to this section"
           title="Copy link to this section"
         >
@@ -107,19 +129,55 @@
         </button>
       </h2>
       <p>
-        Where a unit test cannot produce an answer, the device run produces it.
-        kemas already runs instrumented tests on an emulator with coverage on,
-        and the gate already reads that report and the unit report together,
-        failing when either one is missing. So the work is the instrumented
-        tests that walk the screens, and the rule stays as it is: nothing is
-        excluded, and every answer is measured somewhere it can be produced.
+        The gate stops counting the arms of that one compiler-written check: the
+        early return that happens because the enclosing group is being skipped.
+        Nothing else. It names the compiler's shape, which is the same in every
+        Compose app: a comparison against the compiler's own change bits,
+        followed by the composer's skip question, inside the wrapper the
+        compiler puts at the top of a composable. It never names a file, a
+        screen, or a project, so no screen can be added to it by hand.
       </p>
       <p>
-        It is the same answer Irvan gave for sapa's methods that call a native
-        library, so the two apps are held to one rule rather than two. What it
-        costs is that the gate now depends on the slowest job in the repository,
-        the emulator run on every push, and that a device test has to be written
-        for each screen whose answers the unit tests cannot reach.
+        This narrows what the gate counts. It does not excuse anything written
+        by hand, and it should be read that way. What is given up is that those
+        answers are not counted anywhere, in kemas or in the next Compose app,
+        and no test in either of them could have produced them. What it costs is
+        a step that reads the coverage report and drops those arms, a test for
+        that step, and upkeep: when the compiler's output changes between
+        versions, the step's own test fails rather than silently dropping
+        something else.
+      </p>
+      <p>
+        It is not settled here. The rule that the gate is at a hundred percent
+        with no exclusions is Irvan's, so whether a filter of this shape counts
+        as narrowing the count or as making an exception is his call, and this
+        page is where he reads it.
+      </p>
+
+      <h2 id="what-keeps-it-honest">
+        What keeps it honest<button
+          class="permalink"
+          type="button"
+          data-section="what-keeps-it-honest"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The filter is itself checked. A test asserts that every arm it drops
+        matches that shape, meaning the only code in it is the compiler's own
+        group and skip calls with no statement of ours, and that every arm it
+        keeps is still counted. So a screen that later grows real logic inside
+        those arms no longer matches the shape, and is measured again. A second
+        assertion holds the number of dropped arms to the number the compiler
+        emitted for those composables, so the filter cannot quietly grow.
+      </p>
+      <p>
+        The device report keeps doing what it does now: the camera and the model
+        are measured on the emulator, the gate reads both reports, and it fails
+        when either one is missing.
       </p>
 
       <h2 id="what-was-not-taken">
@@ -134,12 +192,14 @@
         </button>
       </h2>
       <p>
-        <b>A list of the compiler's arms the gate does not count.</b> The
-        smallest change, and it would make the gate green today. It gives up the
-        rule itself: the gate would stop counting part of what the repository
-        compiles, and the next awkward answer is one line away from the same
-        list. It also stops counting those answers for good, so a screen that
-        later grows real logic inside them would not be measured.
+        <b>Measuring them on a device.</b> Tried, measured, and it does not
+        reach them. This is the correction this page is about.
+      </p>
+      <p>
+        <b>A list of the compiler's arms by file or screen.</b> The smallest
+        change, and it would make the gate green today. It gives up the rule
+        itself: the gate would stop counting a named piece of a named screen,
+        and the next awkward answer is one line away from the same list.
       </p>
       <p>
         <b>Leaving the gate red on those answers.</b> Nothing excluded, no
@@ -164,13 +224,15 @@
         wall, because the compiler writes the same check into all of them. Of
         the app repositories I checked today, two use Compose: kemas and onda.
         The others build their screens with Android's older views, where no such
-        check is written, so the rule that comes out of this decision governs
+        check is written, so the answer that comes out of this page governs
         those two for now and any Compose repository added later.
       </p>
 
       <p>
-        So the rule stands as he set it: where a test cannot produce an answer,
-        the device produces it, and the gate counts both reports or fails.
+        One question is open, then, and it is the first one this page ever
+        asked, asked again with better evidence: does a filter on the compiler's
+        shape count as narrowing what the gate counts, rather than as an
+        exception to the rule?
       </p>
     </main>
     <script>
