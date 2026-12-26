@@ -16,11 +16,12 @@
       </h1>
 
       <p>
-        This is one question, written for Irvan to answer, about the rule he
-        already set: every check gates at a hundred percent, with no exclusions
-        and no ignore lists. It came up while bringing kemas, the Android app
-        for before-and-after cleaning checks, up to that rule. Nothing here
-        changes until he picks.
+        This records what a gate does about the lines a compiler writes, under
+        the rule Irvan set: every check gates at a hundred percent, with no
+        exclusions and no ignore lists. It came up while bringing kemas, the
+        Android app for before-and-after cleaning checks, up to that rule. The
+        route is settled: those screens are measured on a device, the way sapa
+        measures the methods that call a native library.
       </p>
 
       <h2 id="the-situation">
@@ -94,11 +95,11 @@
         changes that.
       </p>
 
-      <h2 id="the-three-ways">
-        The three ways<button
+      <h2 id="the-route">
+        The route: measure those screens on a device<button
           class="permalink"
           type="button"
-          data-section="the-three-ways"
+          data-section="the-route"
           aria-label="Copy link to this section"
           title="Copy link to this section"
         >
@@ -106,40 +107,26 @@
         </button>
       </h2>
       <p>
-        <b>One: measure those screens on a device.</b> kemas already runs
-        instrumented tests on an emulator with coverage on, and the gate already
-        reads that report and the unit report together, failing when either one
-        is missing. This way says that where a unit test cannot produce an
-        answer, the device run is where the answer is measured, exactly as sapa
-        does with the methods that call into a native library. Nothing is
-        excluded: every answer is measured somewhere it can be produced. What it
-        costs is the tests that walk the screens on the emulator, and a gate
-        that depends on the slowest job in the repository, which is the emulator
-        run on every push.
+        Where a unit test cannot produce an answer, the device run produces it.
+        kemas already runs instrumented tests on an emulator with coverage on,
+        and the gate already reads that report and the unit report together,
+        failing when either one is missing. So the work is the instrumented
+        tests that walk the screens, and the rule stays as it is: nothing is
+        excluded, and every answer is measured somewhere it can be produced.
       </p>
       <p>
-        <b>Two: name the compiler's arms as lines the gate does not count.</b>
-        The gate gets a list that says which answers are excluded and why, in
-        one place a reader can check. It is the smallest change and it makes the
-        gate green today. What it gives up is the rule itself: the gate stops
-        counting part of what the repository compiles, and the next awkward
-        answer is one line away from being added to the same list. It also stops
-        counting those answers for good, so a screen that later grows real logic
-        inside them will not be measured.
-      </p>
-      <p>
-        <b>Three: leave the gate red on those answers.</b> Nothing is excluded
-        and no machinery is added. What it gives up is the gate as a signal: it
-        would be red on every push for a reason nobody can fix, and a check that
-        is always red stops being read, which is the failure the whole rule
-        exists to prevent.
+        It is the same answer Irvan gave for sapa's methods that call a native
+        library, so the two apps are held to one rule rather than two. What it
+        costs is that the gate now depends on the slowest job in the repository,
+        the emulator run on every push, and that a device test has to be written
+        for each screen whose answers the unit tests cannot reach.
       </p>
 
-      <h2 id="my-pick">
-        My pick<button
+      <h2 id="what-was-not-taken">
+        What was not taken<button
           class="permalink"
           type="button"
-          data-section="my-pick"
+          data-section="what-was-not-taken"
           aria-label="Copy link to this section"
           title="Copy link to this section"
         >
@@ -147,14 +134,18 @@
         </button>
       </h2>
       <p>
-        The first way. He chose it once already, for the same kind of problem:
-        sapa's methods that call a native library are measured on a device
-        rather than excused. kemas is the easier of the two cases, because the
-        two reports are already merged and the gate already fails when one of
-        them is missing; what is missing is instrumented tests that walk the
-        screens, which the app needs for its own sake. It also measures what the
-        app does instead of describing what a test cannot do, and it keeps the
-        rule that nothing is excluded.
+        <b>A list of the compiler's arms the gate does not count.</b> The
+        smallest change, and it would make the gate green today. It gives up the
+        rule itself: the gate would stop counting part of what the repository
+        compiles, and the next awkward answer is one line away from the same
+        list. It also stops counting those answers for good, so a screen that
+        later grows real logic inside them would not be measured.
+      </p>
+      <p>
+        <b>Leaving the gate red on those answers.</b> Nothing excluded, no
+        machinery added. But the gate would be red on every push for a reason
+        nobody can fix, and a check that is always red stops being read, which
+        is the failure the whole rule exists to prevent.
       </p>
 
       <h2 id="what-it-means-for-the-other-repositories">
@@ -178,10 +169,8 @@
       </p>
 
       <p>
-        The question, in one line: when the compiler writes a check into a
-        screen and no test can produce one of its answers, should the gate
-        measure that screen on a device, excuse the answers by name, or stay red
-        on them?
+        So the rule stands as he set it: where a test cannot produce an answer,
+        the device produces it, and the gate counts both reports or fails.
       </p>
     </main>
     <script>

@@ -329,30 +329,39 @@
       <ul class="index">
         <li>
           <a href="coverage-gate-compiler-arms/"
-            >What a coverage gate should do about the lines the Compose compiler
-            writes</a
+            >A coverage gate and the lines the Compose compiler writes</a
           >
-          <time datetime="2026-12-26T21:10:00+07:00">26 Dec 2026, 21:10</time>
+          <time datetime="2026-12-26T21:12:29+07:00">26 Dec 2026, 21:12</time>
           <p class="summary">
-            one question for Irvan: kemas is written in Compose, and the
-            compiler writes a check into every screen asking whether its inputs
-            changed, whose two answers no test in that app can produce, so the
-            page sets out measuring those screens on a device and adding the
-            reports up, excusing the answers by name, or leaving the gate red,
-            with the experiment that shows the shape is not the cause.
+            How a coverage gate at a hundred percent handles the lines the
+            Compose compiler writes: kemas is a Compose app, and the compiler
+            puts a check at the start of every screen asking whether its inputs
+            changed, two of whose answers no test in that app can produce - one
+            needs the enclosing screen to be skipping while the inner piece
+            composes, the other needs the area screen composed with the inputs
+            it already had, which the app never does. The decision is to measure
+            those screens on a device, the way sapa measures the methods that
+            call a native library, with the gate already merging both reports
+            and failing when either is missing; the page records the experiment
+            that shows the shape is not the cause (hoisting the changing input
+            out of the parameter list cost 71 instructions, 3 branches and 2
+            functions and left every arm unanswered), why an exclusion list and
+            a permanently red gate were not taken, and the finding that of the
+            app repositories checked only kemas and onda use Compose.
           </p>
         </li>
         <li>
           <a href="coverage-gate-device-only-lines/"
-            >What a coverage gate should do about lines only a device can run</a
+            >A coverage gate and lines only a device can run</a
           >
-          <time datetime="2026-12-26T19:15:00+07:00">26 Dec 2026, 19:15</time>
+          <time datetime="2026-12-26T19:16:50+07:00">26 Dec 2026, 19:16</time>
           <p class="summary">
-            one question for Irvan: sapa's three methods that call ONNX
-            Runtime's native library cannot run in a unit test, and the gate
-            that counts everything wants them covered, so the page sets out
-            measuring them on a device and adding the reports up, excusing them
-            by name, or moving them into a class the device measures on its own.
+            One question for Irvan about a gate that wants every line covered:
+            sapa&#x27;s three methods that call ONNX Runtime&#x27;s native
+            library cannot run in a unit test, so the page sets out the three
+            ways - measure them on a device and add the reports up, excuse them
+            by name, or move them into a class the device measures on its own -
+            with what each costs, a pick, and what it means for onda and kemas.
           </p>
         </li>
         <li>
