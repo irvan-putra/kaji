@@ -80,15 +80,19 @@
       <h1>Every rule names the check that enforces it</h1>
 
       <p class="finding">
-        <strong>The idea.</strong> A rule in these repositories is one of two
-        things. Either a check enforces it, so breaking it fails a run, or it
-        exists only as words: a line in an issue, a sentence in a README, a
-        message in chat. Three of the second kind matter and were each stated in
-        the last five weeks. patuh is being given a registry now, one entry per
-        rule naming the check that enforces it, and a reader that fails when a
-        rule names no check, or names one that has not run when its schedule
-        says it should. It is not built yet. This page is the idea, what it
-        buys, and where it stops.
+        <strong>The idea, and now the file.</strong> A rule in these
+        repositories is one of two things. Either a check enforces it, so
+        breaking it fails a run, or it exists only as words: a line in an issue,
+        a sentence in a README, a message in chat. Three of the second kind
+        matter, and each was stated in the last five weeks. On 26 December 2026
+        that changed by one file: patuh carries <code>rules.json</code> now, 27
+        rules with the check that enforces each one, 4 of them written down as
+        judgement with a reason instead of a check, and a reader that fails a
+        run when a rule names no check or names one that did not run. Run here
+        against the repository it reads 27 rules, 23 enforced, 4 judgement,
+        CLEAN. Three rules are still waiting for a check and are deliberately
+        not in the file. This page is the idea, what the file buys, and where it
+        stops.
       </p>
 
       <h2 id="what-he-said">
@@ -115,9 +119,10 @@
         <span class="mark">argued</span> That middle line is the whole problem
         in six words. Most of the rules do exist in code. The question is which
         ones do not, and today nothing answers it. A person can list what patuh
-        checks by reading its README. Nobody can list what the family has agreed
-        to and left unchecked, because that list was never written down in one
-        place.
+        checks by reading its README. Nobody could list what the family had
+        agreed to and left unchecked, because that list was never written down
+        in one place. Since 26 December 2026 it partly is, which is what the
+        rest of this page is about.
       </p>
 
       <h2 id="two-kinds-of-rule">
@@ -203,43 +208,62 @@
         </button>
       </h2>
       <p>
-        <span class="mark">proposal</span> One entry per rule, with six fields:
+        <span class="mark">measured</span> <code>rules.json</code> at
+        <code>2bdfe72</code> holds one entry per rule, and every entry carries
+        these fields:
       </p>
       <ul>
         <li>
-          <strong>The rule</strong>, in one sentence, in his words when they are
-          his, with the date he said it. Paraphrasing a rule is how its edge
-          gets lost.
+          <strong><code>id</code></strong
+          >, the name the output uses, so a failure reads
+          <code>issue-first</code> rather than pointing at a line in a file.
         </li>
         <li>
-          <strong>The check</strong> that enforces it, by check id. Empty is a
-          legal value, and that is the point: a rule that is listed with an
-          empty check is a fact about the family, while a rule that is not
-          listed at all is invisible.
+          <strong><code>rule</code></strong
+          >, in one sentence, with the edge kept: "No commit on any branch
+          carries an identity this family does not record", not "commit authors
+          are checked".
         </li>
         <li>
-          <strong>Where it runs</strong>: the weekly audit, the push gate, a
-          per-repository workflow, the release gate, or a scheduled workflow of
-          its own.
+          <strong><code>kind</code></strong
+          >: <code>check</code> or <code>judgement</code>. There is no third
+          value, and an entry with neither fails the run.
         </li>
         <li>
-          <strong>How often</strong> it is supposed to run, because "has not run
-          when its schedule says it should" is a failure the reader has to be
-          able to test, and a cadence that exists only in someone's head cannot
-          be tested.
+          <strong><code>check</code></strong
+          >, as <code>patuh:&lt;check id&gt;</code> or
+          <code>script:&lt;path&gt;</code>, which is the join key into the
+          report.
         </li>
         <li>
-          <strong>Which repositories it covers</strong>. Most checks here cover
-          a subset, since apps, websites and inventory-only repositories are
-          treated differently, and a rule enforced on three repositories out of
-          forty should say so on its own line.
+          <strong><code>where</code></strong
+          >, the runs that have to produce it: <code>weekly</code>,
+          <code>commit-day</code>, <code>push</code>, <code>release-gate</code>,
+          <code>discovery</code>. A separate <code>runs</code> block names the
+          workflow behind each run and the command that has to appear in it, so
+          a rule can point at a run whose schedule was quietly dropped.
         </li>
         <li>
-          <strong><code>judgement</code></strong> with a reason, for the rules
-          no check can settle: whether the art looks good, whether the wording
-          is right, whether an issue is honest about what is left.
+          <strong><code>repos</code></strong
+          >, what the rule covers, in words. The file says plainly that this is
+          for a reader and is not a filter.
+        </li>
+        <li>
+          <strong><code>source</code></strong
+          >, where the rule came from, with his words and the date where they
+          are his; or, for a judgement entry,
+          <strong><code>reason</code></strong> instead of a check.
         </li>
       </ul>
+      <p>
+        <span class="mark">argued</span> The file is not a list of every rule. A
+        rule goes in only with its check or with a written reason it cannot have
+        one, so nothing sits in it pretending to be enforced. The rules still
+        waiting are kept on the issue instead. That is deliberate and it is the
+        honest choice: a file that listed them would look more complete and
+        would tell a reader less, because every line would then need to be read
+        to see which ones fail anything.
+      </p>
 
       <h2 id="what-the-reader-does">
         What the reader does
@@ -253,8 +277,9 @@
         </button>
       </h2>
       <p>
-        <span class="mark">proposal</span> The reader is a check like any other:
-        it reads the registry and fails the run when one of four things is true.
+        <span class="mark">measured</span> <code>check_rules()</code> in
+        <code>patuh.py</code>, reached by <code>python3 patuh.py --rules</code>,
+        fails the run when any of these is true.
       </p>
       <table>
         <thead>
@@ -265,28 +290,46 @@
         </thead>
         <tbody>
           <tr>
-            <td>An entry with no check and no judgement mark</td>
+            <td>An entry that names no check and is not a judgement</td>
             <td>
-              The rule is either unenforced by accident or enforced by nothing
-              anyone recorded. Both are the state this exists to end.
+              Nothing fails when the rule breaks, which is the state the file
+              exists to end.
             </td>
           </tr>
           <tr>
-            <td>A check id that never appears in a report</td>
             <td>
-              The entry points at something that no longer runs. A renamed or
-              deleted check leaves the rule looking enforced.
+              A check id <code>patuh.py</code> does not emit, or a script that
+              is not in the repository
+            </td>
+            <td>
+              The entry points at something that is not there. A renamed or
+              deleted check would otherwise leave the rule looking enforced.
             </td>
           </tr>
           <tr>
-            <td>A check that has not run inside its stated cadence</td>
             <td>
-              The check exists and is asleep. That is worse than missing,
-              because the registry says the rule is covered.
+              A run whose workflow no longer invokes the check, or has lost the
+              trigger that made it run
+            </td>
+            <td>
+              The check exists and nothing calls it. This is the drift a
+              registry alone would miss, and the reason the file names the
+              workflow and the command inside it.
             </td>
           </tr>
           <tr>
-            <td>A judgement mark with no reason written beside it</td>
+            <td>
+              A check that emitted nothing in the run that should have produced
+              it
+            </td>
+            <td>
+              The check did not run anywhere. The weekly audit passes every
+              check's own rows in, so this is decided on what ran, not on what
+              the file claims, and only when that run is the one asking.
+            </td>
+          </tr>
+          <tr>
+            <td>A judgement entry with no reason written down</td>
             <td>
               A judgement mark is a decision. A blank one is a decision nobody
               made.
@@ -295,10 +338,18 @@
         </tbody>
       </table>
       <p>
-        <span class="mark">proposal</span> The reverse case, a report line whose
-        check id no entry names, warns and does not fail. A check without a rule
-        behind it is worth a look, but it is not a broken promise, and failing
-        on it would punish the checks that were added early.
+        <span class="mark">measured</span> It also refuses an entry with no id,
+        a duplicate id, no rule text, no source or no scope, so an entry cannot
+        be a stub. Each judgement rule is printed as an <code>INFO</code> line
+        on every run with its reason, so the gap appears in the output and not
+        only in the file.
+      </p>
+      <p>
+        <span class="mark">proposal</span> The reverse case is not built: a
+        report line whose check id no entry names is not flagged today. A check
+        without a rule behind it is worth a look, but it is not a broken
+        promise, and failing on it would punish the checks that were added
+        early.
       </p>
       <p>
         <span class="mark">argued</span> The sentence to keep in view: a green
@@ -307,12 +358,12 @@
         checkers ask the right question.
       </p>
 
-      <h2 id="the-three-rules-with-no-check">
-        The three rules with no check today
+      <h2 id="the-three-rules-that-started-this">
+        The three rules that started this
         <button
           type="button"
           class="permalink"
-          data-section="the-three-rules-with-no-check"
+          data-section="the-three-rules-that-started-this"
           aria-label="Copy link to this section"
         >
           #
@@ -320,7 +371,9 @@
       </h2>
       <p>
         <span class="mark">measured</span> These three were stated by him, in
-        his words, and none of them fails anything today.
+        his words, and each has ended up somewhere different: one is a judgement
+        entry in the file, one is not in the file at all, and one is partly
+        covered by two checks that ask a narrower question.
       </p>
 
       <h3 id="issue-before-starting">Create the issue before starting</h3>
@@ -331,11 +384,20 @@
         <span class="mark">app chat, 19 December 2026</span>
       </blockquote>
       <p>
-        <span class="mark">argued</span> Nothing checks it because the rule is
-        about the order of two events, and a repository only sees the issue
-        after it exists. A check could read a branch or a pull request and fail
-        when its first commit is older than the issue that names the work, or
-        when there is no issue at all. Not built.
+        <span class="mark">measured</span> It is in the file as
+        <code>issue-first</code>, <code>kind: judgement</code>, and its reason
+        is the one I would have written: nothing records when the work started
+        relative to the issue, and which repository a piece of work lands in is
+        read from the conversation. A checker can see that an issue exists, not
+        that it came first.
+      </p>
+      <p>
+        <span class="mark">argued</span> The reason is honest, and it is worth
+        saying what it costs. The rule is now a line in the output on every run,
+        which is more than a paragraph in a chat, and it is still not enforced:
+        nothing goes red when the work starts without an issue. That is the
+        difference between recording a gap and closing it, and the file is
+        deliberately clear about which one it did.
       </p>
 
       <h3 id="roadmap-first">Roadmap first, then code</h3>
@@ -347,13 +409,19 @@
         >
       </blockquote>
       <p>
+        <span class="mark">measured</span> This one is not in
+        <code>rules.json</code> at all, and not among the four judgement rules.
+        It is not in the file because it has no check yet, and the file holds
+        only rules that have one or a written reason they cannot.
+      </p>
+      <p>
         <span class="mark">argued</span> A check could compare a commit that
         changes code against the roadmap in the same repository: the roadmap
         line and its issue should land in the same commit or an earlier one, and
-        code that lands first should fail. Not built. The awkward part is the
-        repositories that keep no roadmap at all, where the check would have
-        nothing to compare against and would need a written exemption rather
-        than a pass.
+        code that lands first should fail. The awkward part is the repositories
+        that keep no roadmap at all, where the check would have nothing to
+        compare against and would need a written exemption rather than a pass.
+        Not built.
       </p>
 
       <h3 id="no-new-repo">No new repository without his approval</h3>
@@ -363,15 +431,18 @@
         <span class="mark">WhatsApp, 24 November 2026, after one appeared</span>
       </blockquote>
       <p>
-        <span class="mark">measured</span> This one is partly covered by
-        accident. <code>registry-coverage</code> already fails for a repository
-        that is missing from <code>projects.json</code>, so a new repository
-        shows up red until someone registers it.
+        <span class="mark">measured</span> Two checks in the file now ask the
+        narrower questions around it. <code>registry-coverage</code> fails for a
+        repository that is missing from <code>projects.json</code>, so a new
+        repository shows up red until someone registers it.
+        <code>discovery-proposes</code> says patuh never enrolls a repository
+        itself: an unregistered one is proposed in one issue and registered as
+        inventory-only, which is the only write patuh makes.
       </p>
       <p>
         <span class="mark">argued</span> Registration is not approval, and the
-        check cannot tell an approved repository from an unapproved one. It only
-        asks whether a name is written down, and it asks after the repository
+        checks cannot tell an approved repository from an unapproved one. They
+        ask whether a name is written down, and they ask after the repository
         exists. The rule that would actually hold is a permission, an agent that
         cannot create a repository at all, which is not a test and does not
         belong in this list.
@@ -454,18 +525,105 @@
         </button>
       </h2>
       <p>
-        <span class="mark">measured</span> patuh at commit <code>0241926</code>
-        (26 December 2026, 07:04 WIB) has no registry file. The work is a
-        separate task that starts with an issue in patuh, then the file and its
-        reader, then the backfill of the rules that already have checks so the
-        first run is green, then the text-only rules one commit at a time, with
-        the ones that turn out to be judgement marked as judgement.
+        <span class="mark">measured</span> It landed on 26 December 2026, in
+        three commits on
+        <a href="https://github.com/irvan-putra/patuh">irvan-putra/patuh</a>.
+        <a
+          href="https://github.com/irvan-putra/patuh/commit/7e15cb817e55257bd02b577d0f9187f5c275ef59"
+          ><code>7e15cb8</code></a
+        >
+        added <code>rules.json</code>, <code>check_rules()</code>,
+        <code>--rules</code>, and the weekly audit reading it.
+        <a
+          href="https://github.com/irvan-putra/patuh/commit/2d53ee7561263d35e5c80905438db7512219cc55"
+          ><code>2d53ee7</code></a
+        >
+        made the first conversion, the rule that patuh holds no personal token.
+        <a
+          href="https://github.com/irvan-putra/patuh/commit/2bdfe720e0fec4df002dc2a6d07c199b7e3ee71f"
+          ><code>2bdfe72</code></a
+        >
+        added the first rule he approved ahead of the rest: never write to a
+        repository outside the account, with the two writes that already
+        happened named as dated exceptions. The work is tracked in
+        <a href="https://github.com/irvan-putra/patuh/issues/11"
+          >patuh issue #11</a
+        >.
       </p>
       <p>
-        <span class="mark">measured</span> So the state is: the idea is
-        approved, the file does not exist, and none of the three rules above is
-        enforced by anything. This page is written from the plan, not from a
-        landed file, and it gets updated when the first green run exists.
+        <span class="mark">measured</span> Run for this page on 26 December 2026
+        at 10:00 WIB, at <code>2bdfe72</code>:
+        <code>python3 patuh.py --rules</code> reads 27 rules, 23 enforced and 4
+        judgement, with 1 pass, 4 info and 0 failures, and exits CLEAN. It runs
+        in three places: <code>--rules</code>
+        on its own in seconds with no network, the weekly audit alongside every
+        other check, and the commit-day run. Not the release gate, because
+        callers pin patuh by commit, so a registry change cannot reach a release
+        mid-flight.
+      </p>
+      <p>
+        <span class="mark">measured</span> The four judgement rules, each with
+        its reason in the file:
+      </p>
+      <ul>
+        <li>
+          <strong><code>issue-first</code></strong
+          >: nothing records when the work started relative to the issue, and
+          which repository a piece of work lands in is read from the
+          conversation.
+        </li>
+        <li>
+          <strong><code>follow-on-in-its-issue</code></strong
+          >: which issue a request came from is a fact about the conversation,
+          and two issues can both be honest and still split one decision.
+        </li>
+        <li>
+          <strong><code>unit-tests-first</code></strong
+          >: whether a fake would lie about a given screen is a judgement about
+          what the test proves, not a property of the code.
+        </li>
+        <li>
+          <strong><code>report-never-changes</code></strong
+          >: a GraphQL read and a mutation are the same POST, so telling them
+          apart means reading every query. The one write patuh makes is its own
+          registry in discovery, which the rule already names.
+        </li>
+      </ul>
+      <p>
+        <span class="mark">measured</span> Three rules are still waiting, and
+        none of them is in the file, because a rule goes in only with its check:
+      </p>
+      <ul>
+        <li>
+          <strong>Every repository's tests cover 100% of its code.</strong>
+          patuh reads source, not test output, so this needs a per-repository
+          result feed before a check could fail anything.
+        </li>
+        <li>
+          <strong>Every link a repository publishes resolves.</strong> patuh has
+          no link reader; it needs a fetch per link with a cached result.
+        </li>
+        <li>
+          <strong>A browser harness is one checked-in file, reused.</strong> The
+          canonical copy has to exist in patuh first. The first landed in pantau
+          on 26 December 2026 and the other repositories are still being wired,
+          so a check today would be red for work in progress.
+        </li>
+      </ul>
+      <p>
+        <span class="mark">measured</span> The scope limit, in the builder's own
+        words: the outside-owner rule reads files in patuh's workflows, tools
+        and guard scripts, which is where patuh's own writes start. A push typed
+        by hand in a sandbox is outside anything a file can prove, and the rule
+        does not claim to catch it.
+      </p>
+      <p>
+        <span class="mark">argued</span> So what changed is narrower than it
+        sounds, and worth being exact about. A rule that used to live in a chat
+        is now a line that fails a run when its check disappears, and four rules
+        that cannot have a check now print on every run with the reason they
+        cannot. Nothing there makes an agent honest. The gap it closes is
+        memory; the gap it leaves is conduct.
       </p>
 
       <h2 id="unverified">
@@ -481,21 +639,22 @@
       </h2>
       <ul>
         <li>
-          Whether a check can settle the issue-first rule from the GitHub API
-          without reading every issue in the repository. Not tested.
+          Whether the three waiting rules get checks, and when. Each needs work
+          that does not exist yet: a result feed, a link reader, a canonical
+          harness.
         </li>
         <li>
-          How many repositories keep a roadmap in a form a check could read. Not
-          counted.
+          Whether the reverse case gets built, a report line whose check id no
+          entry names. Today it passes without a word.
         </li>
         <li>
-          How many rules the family holds in total. The README lists roughly two
-          dozen checks, and rules and checks are not one to one: one rule can
-          need three checks, and one check can enforce two rules.
+          How many rules the family holds in total. The file holds 27 because a
+          rule goes in only with a check or a reason, so 27 is not a count of
+          the rules, it is a count of the ones that can be pointed at.
         </li>
         <li>
-          Whether the reader should live in the weekly audit or in a workflow of
-          its own. Not decided.
+          Nothing forces a second look at the judgement entries. They print on
+          every run, and a printed gap does not expire.
         </li>
       </ul>
 
@@ -513,13 +672,22 @@
       <ul>
         <li>
           <a href="https://github.com/irvan-putra/patuh">irvan-putra/patuh</a>
-          at <code>0241926</code>, read 26 December 2026:
-          <code>README.md</code> for the checks and for the "What it does not
-          check" list, <code>patuh.py</code> for the report rows and the check
-          ids, <code>conventions.json</code> for the rules that carry their
-          source, <code>tools/check_groups.json</code> for what runs in which
-          group, and <code>.github/workflows/</code> for the weekly audit and
-          the gates.
+          at <code>2bdfe72</code>, read 26 December 2026:
+          <code>rules.json</code> for the 27 entries and their fields,
+          <code>patuh.py</code> for <code>check_rules()</code> and the report
+          rows, <code>README.md</code> for the checks and for the "What it does
+          not check" list, <code>conventions.json</code> for the rules that
+          carry their source, and <code>.github/workflows/</code> for the weekly
+          audit, the commit-day run and the gates. The counts above are from
+          running <code>python3 patuh.py --rules</code> there, not from the
+          issue.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/patuh/issues/11"
+            >patuh issue #11</a
+          >, read 26 December 2026: the plan, the four judgement rules, the
+          three rules still waiting, and the scope limit on the outside-owner
+          rule.
         </li>
         <li>
           <a href="../check-tools/">Our five check tools</a>, for which of these
