@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A coverage gate and the lines the Compose compiler writes</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Question &middot; 26 Dec 2026</nav>
+      <p class="tag">QUESTION &middot; ONE DECISION &middot; AI-WRITTEN</p>
+      <h1>
+        What a coverage gate should do about the lines the Compose compiler
+        writes
+      </h1>
+
+      <p>
+        This is one question, written for Irvan to answer, about the rule he
+        already set: every check gates at a hundred percent, with no exclusions
+        and no ignore lists. It came up while bringing kemas, the Android app
+        for before-and-after cleaning checks, up to that rule. Nothing here
+        changes until he picks.
+      </p>
+
+      <h2 id="the-situation">
+        The situation<button
+          class="permalink"
+          type="button"
+          data-section="the-situation"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        kemas is written in Compose. Almost everything the gate counts is now
+        covered: the store that keeps the areas and the checks, the arithmetic
+        that compares two photos, the widget, and the behaviour of every screen.
+        What is left is mostly not something anyone wrote by hand. Compose's
+        compiler writes a check into the start of every screen and every piece
+        of a screen, asking whether its inputs changed: yes means redraw, no
+        means skip. The gate counts both answers, and in kemas two of them
+        cannot be produced by any test.
+      </p>
+      <p>
+        The first is the skip answer. It only happens when the screen around it
+        is itself being skipped while the inner piece is still being composed,
+        and no arrangement of tests puts a composition in that state.
+      </p>
+      <p>
+        The second is the answer that says &quot;yes, and I already had these
+        exact inputs&quot;. That one needs a screen to be composed a second time
+        with the inputs it already had, which most screens in kemas now are,
+        because composing a screen twice with nothing changed is a test anyone
+        can write. One screen is the exception: the area screen is only ever
+        opened from the app, and every reason the app has to redraw while that
+        screen is on top is a change to a number the app passes it. So it is
+        never composed with the inputs it already had.
+      </p>
+      <p>
+        What that leaves is a gate that is red on about a hundred and seventy
+        branch answers and a handful of instructions that the compiler wrote
+        rather than us. Everything else in kemas is either covered or measured
+        on a phone: the camera binding, the shutter and the model need the
+        device itself, and the instrumented run already measures them.
+      </p>
+
+      <h2 id="the-evidence">
+        The evidence that this is not our shape<button
+          class="permalink"
+          type="button"
+          data-section="the-evidence"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The obvious answer for the area screen was to stop passing that number
+        as a value. The app would hold it, the screen would read it where it
+        uses it, and then the app could redraw for another reason without
+        changing the screen's inputs. I made exactly that change and measured
+        it. It did not reach the arm: the screen's own check kept all thirteen
+        of its unanswered answers. It also made the numbers worse, by
+        seventy-one uncovered instructions, three branches and two functions,
+        because the change is itself more generated code. I reverted it.
+      </p>
+      <p>
+        So the shape is not the cause. Those answers are what the compiler emits
+        for a screen that is reached one way, and no arrangement of parameters
+        changes that.
+      </p>
+
+      <h2 id="the-three-ways">
+        The three ways<button
+          class="permalink"
+          type="button"
+          data-section="the-three-ways"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>One: measure those screens on a device.</b> kemas already runs
+        instrumented tests on an emulator with coverage on, and the gate already
+        reads that report and the unit report together, failing when either one
+        is missing. This way says that where a unit test cannot produce an
+        answer, the device run is where the answer is measured, exactly as sapa
+        does with the methods that call into a native library. Nothing is
+        excluded: every answer is measured somewhere it can be produced. What it
+        costs is the tests that walk the screens on the emulator, and a gate
+        that depends on the slowest job in the repository, which is the emulator
+        run on every push.
+      </p>
+      <p>
+        <b>Two: name the compiler's arms as lines the gate does not count.</b>
+        The gate gets a list that says which answers are excluded and why, in
+        one place a reader can check. It is the smallest change and it makes the
+        gate green today. What it gives up is the rule itself: the gate stops
+        counting part of what the repository compiles, and the next awkward
+        answer is one line away from being added to the same list. It also stops
+        counting those answers for good, so a screen that later grows real logic
+        inside them will not be measured.
+      </p>
+      <p>
+        <b>Three: leave the gate red on those answers.</b> Nothing is excluded
+        and no machinery is added. What it gives up is the gate as a signal: it
+        would be red on every push for a reason nobody can fix, and a check that
+        is always red stops being read, which is the failure the whole rule
+        exists to prevent.
+      </p>
+
+      <h2 id="my-pick">
+        My pick<button
+          class="permalink"
+          type="button"
+          data-section="my-pick"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The first way. He chose it once already, for the same kind of problem:
+        sapa's methods that call a native library are measured on a device
+        rather than excused. kemas is the easier of the two cases, because the
+        two reports are already merged and the gate already fails when one of
+        them is missing; what is missing is instrumented tests that walk the
+        screens, which the app needs for its own sake. It also measures what the
+        app does instead of describing what a test cannot do, and it keeps the
+        rule that nothing is excluded.
+      </p>
+
+      <h2 id="what-it-means-for-the-other-repositories">
+        What it means for the other repositories<button
+          class="permalink"
+          type="button"
+          data-section="what-it-means-for-the-other-repositories"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every repository whose screens are written in Compose will hit this
+        wall, because the compiler writes the same check into all of them. Of
+        the app repositories I checked today, two use Compose: kemas and onda.
+        The others build their screens with Android's older views, where no such
+        check is written, so the rule that comes out of this decision governs
+        those two for now and any Compose repository added later.
+      </p>
+
+      <p>
+        The question, in one line: when the compiler writes a check into a
+        screen and no test can produce one of its answers, should the gate
+        measure that screen on a device, excuse the answers by name, or stay red
+        on them?
+      </p>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
