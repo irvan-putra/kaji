@@ -264,36 +264,46 @@
         </button>
       </h2>
       <p>
-        pangkas is the app that clears a phone's storage. Its tests are twelve
-        files that run on Robolectric, which loads Android's own framework
-        inside the test machine instead of on a device. That is what lets them
-        finish in seconds on a laptop, and it is also the wall: the coverage
-        library cannot see a class that Robolectric loads in its own classloader
-        on JDK 17, and the setting that used to make it look breaks the test
-        machine it is measuring. A gate wired to that report would either miss
-        those classes or read them at zero and pass, having measured nothing.
+        Two apps, one shape. In tangkai and in pangkas, the code the tests do
+        not reach is the Android layer: the screen and the view that only a
+        device or an emulator can run.
       </p>
       <p>
-        The question: does the hundred percent rule mean growing instrumented
-        tests, which run on a phone or an emulator, until those classes can be
-        measured, or does it mean an exclusion written down where the gate is
-        configured, so the classes and the reason are visible to anyone reading
-        the gate?
+        In tangkai, 633 of its 700 uncovered lines sit in two classes. The main
+        screen is 7 covered lines out of 473, and the map view is 0 out of 167.
+        The project has no Robolectric at all, so nothing in its test run can
+        load either class. Measured with JaCoCo 0.8.12 on JDK 17, the repository
+        is at 31.3 percent of lines (319 of 1019), 31.9 percent of branches and
+        33.3 percent of methods.
       </p>
       <p>
-        This is not hypothetical. munyuk already hit the same wall: its build
-        file excludes six Robolectric-covered classes from its gate, names them
-        one by one, says why in the same place, and records that the
-        instrumented run is the later fix. What pangkas would add is the same
-        arrangement, for an app whose screens are most of what its tests drive.
+        pangkas is the same shape from the other side. Its tests do run on
+        Robolectric, which loads Android's framework inside the test machine,
+        and that is exactly what the coverage library cannot see on JDK 17: a
+        class Robolectric loads in its own classloader. The setting that used to
+        make it look breaks the test machine it is measuring. A unit-coverage
+        gate there would report on the plain-Java part and stay silent about the
+        part that matters, which is a gate that passes while measuring almost
+        nothing.
       </p>
       <p>
-        <b>Recommendation: exclude them now, in writing.</b> Name the classes
-        where the gate is configured and give the reason in the same file, so a
-        reader of the gate can see what it does not cover. Grow the instrumented
-        tests later, as their own work, and take the exclusion out when they can
-        carry it. A gate that measures nothing is worse than no gate: it reports
-        green over code no test has run, and its number stops meaning anything.
+        Two ways out. Allow the Android layer to sit outside the unit gate,
+        named with its reason where the gate is configured rather than buried in
+        a file nobody reads. Or require instrumented tests for that layer, which
+        a unit-coverage gate does not see either, so it is the bigger change and
+        needs its own report to count. Neither repository is wired today.
+      </p>
+      <p>
+        <b
+          >Recommendation: the named exclusion now, the instrumented tests
+          later.</b
+        >
+        Name the classes where the gate is configured and give the reason in the
+        same place, so a reader of the gate can see what it does not cover, and
+        grow the instrumented tests as their own work and take the exclusion out
+        when they can carry it. A gate that measures nothing is worse than no
+        gate: it reports green over code no test has run, and its number stops
+        meaning anything.
       </p>
     </main>
     <script>
