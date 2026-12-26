@@ -83,16 +83,19 @@
         <strong>The idea, and now the file.</strong> A rule in these
         repositories is one of two things. Either a check enforces it, so
         breaking it fails a run, or it exists only as words: a line in an issue,
-        a sentence in a README, a message in chat. Three of the second kind
-        matter, and each was stated in the last five weeks. On 26 December 2026
-        that changed by one file: patuh carries <code>rules.json</code> now, 27
-        rules with the check that enforces each one, 4 of them written down as
-        judgement with a reason instead of a check, and a reader that fails a
+        a sentence in a README, a message in chat. On 26 December 2026 the
+        second kind shrank, twice in one morning. patuh carries
+        <code>rules.json</code>, 36 rules with the check that enforces each one
+        and 2 written down as judgement with a reason, and a reader that fails a
         run when a rule names no check or names one that did not run. Run here
-        against the repository it reads 27 rules, 23 enforced, 4 judgement,
-        CLEAN. Three rules are still waiting for a check and are deliberately
-        not in the file. This page is the idea, what the file buys, and where it
-        stops.
+        against the repository it reads 36 rules, 34 enforced, 2 judgement,
+        CLEAN. Most of the difference came from one question: if a rule is
+        judgement, what could be observed instead? Two of the four judgement
+        rules became checks with their blind spot written down, one stayed
+        judgement with a signal beside it, and one was narrowed to the part a
+        file can read. Eleven checks landed in about half an hour, with a
+        vocabulary for issues and commits and a size budget for roadmaps. This
+        page is the idea, what the file buys, and where it stops.
       </p>
 
       <h2 id="what-he-said">
@@ -123,6 +126,18 @@
         agreed to and left unchecked, because that list was never written down
         in one place. Since 26 December 2026 it partly is, which is what the
         rest of this page is about.
+      </p>
+      <p>
+        <span class="mark">measured</span> The same morning, between 10:32 and
+        11:00, the rules changed shape again. He set the commit-title rule:
+        every commit title carries the issue number it belongs to, and a commit
+        that cannot links the issue in its body. He pointed at what could be
+        observed for a rule the file had called judgement, and each answer
+        landed as its own commit: an issue's creation time, a
+        <code>Follows:</code> line, a <code>Fake would miss:</code> line, and a
+        narrower check under its own name. He set a size budget for roadmaps,
+        approved six kinds of work and three reasoning labels, and asked for a
+        smell test that warns and never gates.
       </p>
 
       <h2 id="two-kinds-of-rule">
@@ -254,6 +269,22 @@
           are his; or, for a judgement entry,
           <strong><code>reason</code></strong> instead of a check.
         </li>
+        <li>
+          <strong><code>blind_spot</code></strong
+          >, on the entries added on 26 December 2026: what the check cannot
+          see, in the file rather than in a reader's head.
+          <code>issue-first</code> says it reads the commit, not the work before
+          it. <code>roadmap-budget</code> says it names the oldest items and
+          does not judge whether any is worth keeping.
+        </li>
+        <li>
+          <strong><code>signal</code></strong
+          >, on a judgement entry with a check that narrows where to look:
+          <code>follow-on-in-its-issue</code> names
+          <code>patuh:issue-sources</code> as its signal, and
+          <code>signal_note</code> says the grouping narrows the question
+          without deciding it.
+        </li>
       </ul>
       <p>
         <span class="mark">argued</span> The file is not a list of every rule. A
@@ -358,6 +389,231 @@
         checkers ask the right question.
       </p>
 
+      <h2 id="from-judgement-to-check">
+        Turning a judgement into a check
+        <button
+          type="button"
+          class="permalink"
+          data-section="from-judgement-to-check"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Four rules were written down as
+        judgement on the morning of 26 December 2026, each with a reason no
+        checker could decide it. Within the hour each had a different answer,
+        and the file shows which:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Rule</th>
+            <th>What is observable now, and what stays a judgement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>issue-first</code></td>
+            <td>
+              A check since 10:32. Every commit written from that minute that
+              names an issue names one opened before the commit, and the failure
+              says which of the two is later. GitHub records each issue's
+              creation time, which is what made it checkable at all.
+              <strong>But</strong> work done before the first commit leaves no
+              timestamp, so an issue opened halfway through a piece of work
+              passes, and the entry says so in its own blind spot line.
+            </td>
+          </tr>
+          <tr>
+            <td><code>follow-on-in-its-issue</code></td>
+            <td>
+              Two lines on the issue: <code>Follows: #12</code> when it
+              continues another, <code>Standalone: yes</code> when it does not,
+              and a <code>Follows:</code> naming an issue that does not exist
+              fails. Beside it, a signal:
+              <code>patuh:issue-sources</code> groups open issues by their
+              <code>From:</code> line and reports any ask that produced more
+              than one ticket. <strong>But</strong> whether two issues are one
+              job split up stays a judgement: the grouping reads the line, not
+              the intent, and it reports without failing.
+            </td>
+          </tr>
+          <tr>
+            <td><code>unit-tests-first</code></td>
+            <td>
+              A check since 10:56: a repository whose only tests drive a real
+              browser or a device has nothing cheap proving its logic, and fails
+              once it is pushed to again. With it,
+              <code>Fake would miss:</code>, one line at the top of every
+              browser or device test file saying what a fake would get wrong.
+              <strong>But</strong> whether a fake would lie about a given screen
+              stays a judgement: the check reads paths and labels, so a file
+              under <code>tests/</code> that launches Chrome counts as a browser
+              test whatever it asserts.
+            </td>
+          </tr>
+          <tr>
+            <td><code>report-never-changes</code></td>
+            <td>
+              Narrowed rather than converted: <code>patuh-writes-declared</code>
+              reads every API write call and every GraphQL document in
+              <code>patuh.py</code> and <code>tools/</code>, with the one
+              registry write to <code>projects.json</code> named as the file
+              write it makes. <strong>But</strong> a write made by hand, a write
+              made by another program and a write no source file shows stay
+              outside it, and the judgement entry keeps that list rather than
+              pretending the check covers it.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <span class="mark">measured</span> What the four have in common is the
+        method: find the thing the machine already records, add a line to the
+        issue or the test file where no record exists, and write down what the
+        check still cannot see. The one that could not be narrowed stays a
+        judgement, and it prints on every run.
+      </p>
+      <p>
+        <span class="mark">argued</span> The blind spot line is the part worth
+        copying. A check without one reads as complete, and the first person to
+        rely on it will believe it covers what it cannot. Written down, it is a
+        sentence a reader can argue with, which is more than the old judgement
+        paragraph offered.
+      </p>
+
+      <h2 id="the-vocabulary">
+        The vocabulary a new issue and commit carry
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-vocabulary"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> From 26 December 2026 an issue and a
+        commit carry lines a check can read. An issue opened since 10:50 carries
+        <code>From:</code>, where it came from; <code>Why later:</code>, why it
+        can wait; and <code>Follows: #12</code> or <code>Standalone: yes</code>.
+      </p>
+      <p>
+        <span class="mark">measured</span> An issue opened since 11:00 also
+        carries <code>Type:</code>, one of bug, feature, test, docs, chore or
+        refactor, and each claim it makes carries a reasoning label:
+        <code>MEASURED: &lt;claim&gt; - &lt;source&gt;</code>,
+        <code>ARGUED: &lt;claim&gt;</code>, or
+        <code>ASSUMED: &lt;claim&gt;</code>. A measured claim has to name its
+        source, and an assumed claim may sit beside the others but never carry
+        an issue alone. A commit written since 11:00 starts with the same kind
+        as a prefix, "bug: fix the empty navigation stack (#6)", and a commit
+        since 10:32 carries its issue number in the title or the issue in its
+        body. Bots and merge commits are exempt.
+      </p>
+      <p>
+        <span class="mark">measured</span> Both lists live in
+        <code>conventions.json</code> under <code>vocabulary</code>, so adding a
+        kind or a label is one edit there and no change to
+        <code>patuh.py</code>. Each check starts from the minute he approved it,
+        so nothing already written is judged: a rule cannot be met by history
+        already written.
+      </p>
+      <p>
+        <span class="mark">argued</span> This is the same move as the registry,
+        one level down. A rule about how work is written down used to need a
+        person to remember it. Now the line is required, the check reads that it
+        is there and has something after it, and the issue fails when it is
+        missing. What the check reads is the line's presence, never its truth,
+        which is the next question and a harder one.
+      </p>
+
+      <h2 id="the-roadmap-budget">
+        The roadmap budget, and how long an issue has sat
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-roadmap-budget"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> A roadmap is an overview, so it has a
+        size: 20 open items. From 21 to 40 it is reported as growing and nothing
+        moves. At 41 or more it fails and lists the items to move to the project
+        board, oldest first, and moves nothing itself. He raised the fail line
+        from 31 to 41 a minute after first naming it.
+      </p>
+      <p>
+        <span class="mark">measured</span> Underneath it sits the rule that
+        makes the count mean something: every open issue is recorded, either on
+        its repository's project board with a status set, or in the repository's
+        roadmap with a line of its own. A repository with an open issue and
+        neither fails. bendang and bingkai are judged by their board, the rest
+        by their roadmap.
+      </p>
+      <p>
+        <span class="mark">measured</span> For a repository with a board, the
+        audit also prints an age line: the oldest open item, the column it sits
+        in, how many days since it last changed, and the median. It is a report,
+        not a failure.
+      </p>
+      <p>
+        <span class="mark">argued</span> A budget without an age is a number
+        that can be met by never closing anything: twenty items, all of them
+        four months old, passes. The age line is what makes the budget honest,
+        and it is deliberately not a gate, because how long an item may sit is a
+        judgement about the work rather than a property of the board.
+      </p>
+
+      <h2 id="the-smell-test">
+        The smell test, not built
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-smell-test"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Nothing in patuh does this today. At
+        <code>1122429</code> there is no model, no prompt and no ledger in the
+        repository, so what follows is the design rather than a description of
+        code.
+      </p>
+      <p>
+        <span class="mark">proposal</span> A small pinned model reads the
+        reasoning lines in the weekly audit and flags the ones that do not hold
+        up. It warns and never gates, because a fuzzy verdict must not turn a
+        repository red or stop a release. Each flag carries the line it read,
+        its reason and a link to the issue or commit it came from, so the reader
+        can check it in one click. Every flag that is overruled goes into a
+        ledger, so a wrong verdict costs a line in a file.
+      </p>
+      <p>
+        <span class="mark">argued</span> The ledger is the part that makes the
+        rest acceptable. A warning nobody records is noise; a warning whose
+        overrules are written down becomes a record of where the model is wrong,
+        which is the only thing that makes tuning it honest. It also sets the
+        cost of being wrong at one line, which is what makes it reasonable to
+        run a model over his own words at all.
+      </p>
+      <p>
+        <span class="mark">argued</span> Two things would have to hold for this
+        to be worth building. The reasoning lines have to be written often
+        enough to read, which is what the vocabulary above is for. And the model
+        has to be pinned by version and digest, the way the check tools in these
+        repositories are, because an unpinned model is a different judge every
+        Monday and its ledger records nothing comparable.
+      </p>
+
       <h2 id="the-three-rules-that-started-this">
         The three rules that started this
         <button
@@ -371,9 +627,9 @@
       </h2>
       <p>
         <span class="mark">measured</span> These three were stated by him, in
-        his words, and each has ended up somewhere different: one is a judgement
-        entry in the file, one is not in the file at all, and one is partly
-        covered by two checks that ask a narrower question.
+        his words, and each has ended up somewhere different: one is a check
+        now, one is not in the file at all, and one is partly covered by two
+        checks that ask a narrower question.
       </p>
 
       <h3 id="issue-before-starting">Create the issue before starting</h3>
@@ -384,20 +640,20 @@
         <span class="mark">app chat, 19 December 2026</span>
       </blockquote>
       <p>
-        <span class="mark">measured</span> It is in the file as
-        <code>issue-first</code>, <code>kind: judgement</code>, and its reason
-        is the one I would have written: nothing records when the work started
-        relative to the issue, and which repository a piece of work lands in is
-        read from the conversation. A checker can see that an issue exists, not
-        that it came first.
+        <span class="mark">measured</span> It was a judgement entry for about an
+        hour. At 10:38 he pointed at the thing that makes it checkable: GitHub
+        records each issue's creation time. So <code>issue-first</code> is a
+        check now. Every commit written from 10:32 that names an issue names one
+        opened before the commit, and the failure says which of the two is
+        later.
       </p>
       <p>
-        <span class="mark">argued</span> The reason is honest, and it is worth
-        saying what it costs. The rule is now a line in the output on every run,
-        which is more than a paragraph in a chat, and it is still not enforced:
-        nothing goes red when the work starts without an issue. That is the
-        difference between recording a gap and closing it, and the file is
-        deliberately clear about which one it did.
+        <span class="mark">argued</span> The conversion is real and it is
+        partial, and the entry says so itself: work done before the first commit
+        leaves no timestamp, so an issue opened halfway through a piece of work
+        passes. What changed is that the common case now fails a run instead of
+        resting on memory. What did not change is that the check reads a record,
+        and the record starts at the first commit.
       </p>
 
       <h3 id="roadmap-first">Roadmap first, then code</h3>
@@ -512,6 +768,31 @@
         the wrong thing. The first is cheap to remove and the second is not, so
         removing the first is worth doing without pretending it is the second.
       </p>
+      <p>
+        <span class="mark">argued</span> Two more of the same came with today's
+        additions. A written reason can be false. The <code>From:</code>,
+        <code>Why later:</code> and <code>Fake would miss:</code> lines are
+        claims, and the checks read that they are there and have something after
+        them. An issue can say "Why later: waiting on the vendor" and be waiting
+        on nothing. That is the old gap moved from the rule to the reason: the
+        line is visible now, and visible is not true.
+      </p>
+      <p>
+        <span class="mark">argued</span> And a model's verdict is fuzzy. If the
+        smell test is built as designed, the weekly audit gains a judgement that
+        is not his, on his own words, delivered as a warning that never gates.
+        The ledger is what keeps that honest, and it is also why the verdict can
+        never be more than a signal: a warning whose overrules are recorded is a
+        measurement of the model, not of the work.
+      </p>
+      <p>
+        <span class="mark">argued</span> None of that argues against the file.
+        It argues for reading it the way the file reads itself. A green run says
+        every rule has a checker, and that the checker ran. It says nothing
+        about whether the checker asks the right question, whether a reason
+        written beside a judgement is true, or whether a model reading those
+        reasons is right.
+      </p>
 
       <h2 id="status">
         Status, as of 26 December 2026
@@ -525,68 +806,72 @@
         </button>
       </h2>
       <p>
-        <span class="mark">measured</span> It landed on 26 December 2026, in
-        three commits on
+        <span class="mark">measured</span> It landed on 26 December 2026, in two
+        rounds, on
         <a href="https://github.com/irvan-putra/patuh">irvan-putra/patuh</a>.
+        The first:
         <a
           href="https://github.com/irvan-putra/patuh/commit/7e15cb817e55257bd02b577d0f9187f5c275ef59"
           ><code>7e15cb8</code></a
         >
         added <code>rules.json</code>, <code>check_rules()</code>,
-        <code>--rules</code>, and the weekly audit reading it.
+        <code>--rules</code>, and the weekly audit reading it;
         <a
           href="https://github.com/irvan-putra/patuh/commit/2d53ee7561263d35e5c80905438db7512219cc55"
           ><code>2d53ee7</code></a
         >
-        made the first conversion, the rule that patuh holds no personal token.
+        made the first conversion, the rule that patuh holds no personal token;
         <a
           href="https://github.com/irvan-putra/patuh/commit/2bdfe720e0fec4df002dc2a6d07c199b7e3ee71f"
           ><code>2bdfe72</code></a
         >
-        added the first rule he approved ahead of the rest: never write to a
+        added the rule he approved ahead of the rest, never write to a
         repository outside the account, with the two writes that already
-        happened named as dated exceptions. The work is tracked in
+        happened named as dated exceptions.
+      </p>
+      <p>
+        <span class="mark">measured</span> The second round, between 10:32 and
+        11:00, added eleven checks: the commit title carrying its issue number,
+        every open issue recorded, the issue's own <code>From:</code>,
+        <code>Why later:</code> and <code>Follows:</code> lines, the kind of
+        work on an issue and on a commit, the roadmap budget, the grouping of
+        issues by their source, the <code>Fake would miss:</code> line,
+        <code>issue-first</code>, <code>unit-tests-first</code>, and the
+        declared writes in patuh's own source. Each commit title carries
+        <code>(#11)</code>, and the work is tracked in
         <a href="https://github.com/irvan-putra/patuh/issues/11"
           >patuh issue #11</a
         >.
       </p>
       <p>
         <span class="mark">measured</span> Run for this page on 26 December 2026
-        at 10:00 WIB, at <code>2bdfe72</code>:
-        <code>python3 patuh.py --rules</code> reads 27 rules, 23 enforced and 4
-        judgement, with 1 pass, 4 info and 0 failures, and exits CLEAN. It runs
-        in three places: <code>--rules</code>
-        on its own in seconds with no network, the weekly audit alongside every
-        other check, and the commit-day run. Not the release gate, because
-        callers pin patuh by commit, so a registry change cannot reach a release
-        mid-flight.
+        at 11:03 WIB, at <code>1122429</code>:
+        <code>python3 patuh.py --rules</code> reads 36 rules, 34 enforced and 2
+        judgement, with 1 pass, 2 info and 0 failures, and exits CLEAN. It runs
+        in three places: <code>--rules</code> on its own in seconds with no
+        network, the weekly audit alongside every other check, and the
+        commit-day run. Not the release gate, because callers pin patuh by
+        commit, so a registry change cannot reach a release mid-flight.
       </p>
       <p>
-        <span class="mark">measured</span> The four judgement rules, each with
-        its reason in the file:
+        <span class="mark">measured</span> Two rules are still judgement, each
+        with its reason in the file:
       </p>
       <ul>
         <li>
-          <strong><code>issue-first</code></strong
-          >: nothing records when the work started relative to the issue, and
-          which repository a piece of work lands in is read from the
-          conversation.
-        </li>
-        <li>
           <strong><code>follow-on-in-its-issue</code></strong
-          >: which issue a request came from is a fact about the conversation,
-          and two issues can both be honest and still split one decision.
-        </li>
-        <li>
-          <strong><code>unit-tests-first</code></strong
-          >: whether a fake would lie about a given screen is a judgement about
-          what the test proves, not a property of the code.
+          >: which issues are one piece of work is read from the conversation,
+          and two issues can both be honest and still be one job split up. Its
+          signal is <code>patuh:issue-sources</code>, which reports an ask that
+          produced more than one ticket and never fails.
         </li>
         <li>
           <strong><code>report-never-changes</code></strong
           >: a GraphQL read and a mutation are the same POST, so telling them
-          apart means reading every query. The one write patuh makes is its own
-          registry in discovery, which the rule already names.
+          apart means reading every query. The part that can be read is checked
+          by <code>patuh-writes-declared</code>; what it cannot cover, a write
+          made by hand, a write made by another program, and a write no source
+          file shows, the entry keeps.
         </li>
       </ul>
       <p>
@@ -619,11 +904,10 @@
       </p>
       <p>
         <span class="mark">argued</span> So what changed is narrower than it
-        sounds, and worth being exact about. A rule that used to live in a chat
-        is now a line that fails a run when its check disappears, and four rules
-        that cannot have a check now print on every run with the reason they
-        cannot. Nothing there makes an agent honest. The gap it closes is
-        memory; the gap it leaves is conduct.
+        sounds, and worth being exact about. The file now carries 36 rules, 34
+        of them with a check that runs, and 2 that print with the reason they
+        cannot have one. Nothing there makes an agent honest. The gap it closes
+        is memory; the gap it leaves is conduct.
       </p>
 
       <h2 id="unverified">
@@ -644,17 +928,26 @@
           harness.
         </li>
         <li>
+          Whether the smell test gets built at all. Nothing in the repository
+          does it today: no model, no prompt, no ledger.
+        </li>
+        <li>
+          Whether the vocabulary holds up in practice. Every one of those checks
+          starts from the minute he approved it, so the next weeks decide
+          whether the lines get written or the checks just go red.
+        </li>
+        <li>
           Whether the reverse case gets built, a report line whose check id no
           entry names. Today it passes without a word.
         </li>
         <li>
-          How many rules the family holds in total. The file holds 27 because a
-          rule goes in only with a check or a reason, so 27 is not a count of
-          the rules, it is a count of the ones that can be pointed at.
+          How many rules the family holds in total. The file holds 36 because a
+          rule goes in only with a check or a reason, so 36 is a count of the
+          ones that can be pointed at, not of the rules.
         </li>
         <li>
-          Nothing forces a second look at the judgement entries. They print on
-          every run, and a printed gap does not expire.
+          Nothing forces a second look at the two judgement entries. They print
+          on every run, and a printed gap does not expire.
         </li>
       </ul>
 
@@ -672,22 +965,27 @@
       <ul>
         <li>
           <a href="https://github.com/irvan-putra/patuh">irvan-putra/patuh</a>
-          at <code>2bdfe72</code>, read 26 December 2026:
-          <code>rules.json</code> for the 27 entries and their fields,
-          <code>patuh.py</code> for <code>check_rules()</code> and the report
-          rows, <code>README.md</code> for the checks and for the "What it does
-          not check" list, <code>conventions.json</code> for the rules that
-          carry their source, and <code>.github/workflows/</code> for the weekly
-          audit, the commit-day run and the gates. The counts above are from
-          running <code>python3 patuh.py --rules</code> there, not from the
+          at <code>1122429</code>, read 26 December 2026:
+          <code>rules.json</code> for the 36 entries, their fields, their blind
+          spots and the signal on the follow-on rule, <code>patuh.py</code> for
+          <code>check_rules()</code>, <code>check_roadmap_budget()</code>,
+          <code>check_issue_sources()</code> and
+          <code>check_unit_tests_first()</code>,
+          <code>conventions.json</code> for <code>vocabulary</code>,
+          <code>roadmap_budget</code>, <code>issue_first</code>,
+          <code>issue_provenance</code> and <code>commit_titles</code>,
+          <code>README.md</code> for the checks and for the "What it does not
+          check" list, and <code>.github/workflows/</code> for the weekly audit,
+          the commit-day run and the gates. The counts above are from running
+          <code>python3 patuh.py --rules</code> there at 11:03 WIB, not from the
           issue.
         </li>
         <li>
           <a href="https://github.com/irvan-putra/patuh/issues/11"
             >patuh issue #11</a
-          >, read 26 December 2026: the plan, the four judgement rules, the
-          three rules still waiting, and the scope limit on the outside-owner
-          rule.
+          >, read 26 December 2026: the plan, the judgement rules and their
+          reasons, the three rules still waiting, and the scope limit on the
+          outside-owner rule.
         </li>
         <li>
           <a href="../check-tools/">Our five check tools</a>, for which of these
