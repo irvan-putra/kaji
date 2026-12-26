@@ -151,7 +151,7 @@ was fetched once on 21 December 2026.
 - 19 December 2026: <https://github.com/irvan-putra/bendang/issues/2> - Code checks · Issue #2 · irvan-putra/bendang. Used in `docs/coverage-and-deploy.md`, `site/coverage-and-deploy/index.html`.
 - 18 December 2026: <https://vanipy.com/tumbuh> - Tumbuh - proposals, not a launch. Used in `gallery/honesty.json`, `gallery/web.json`, `site/honesty/index.html`.
 - 18 December 2026: `vanipy.com/kaji/tumbuh` - His kaji tumbuh page (now 404). Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
-- 18 December 2026: <https://vanipy.com/kaji/economics-synthetic> - Cash and time: two break-evens, one hypothetical download. Used in `old-details.md`, `docs/economics-synthetic.md`.
+- 18 December 2026: <https://vanipy.com/kaji/economics-synthetic> - Cash and time: two break-evens, one hypothetical download. Used in `docs/economics-synthetic.md`.
 - 18 December 2026: <https://github.com/irvan-putra/kaji/blob/main/docs/lottie-rive-android-animation.md> - Kaji/docs/lottie-rive-android-animation.md at main · irvan-putra/kaji. Used in `site/lottie-rive-android-animation/index.html`.
 - 18 December 2026: `github.com/irvan-putra/kaji/blob/main/docs/idsw-2026.md` - Kaji docs page idsw-2026.md, which he asked to merge into simak. Page no longer opens (404 on 21 Dec 2026). Not used in this repo.
 - 18 December 2026: `github.com/irvan-putra/kaji/blob/main/docs/designing-an-ai-chat-composer.md` - Designing an ai chat composer. Could not be checked on 21 Dec 2026. Used in `site/designing-an-ai-chat-composer/index.html`.
