@@ -11,7 +11,7 @@
     <main>
       <p class="tag">
         AUDIT &middot; 85 REPOSITORIES, 49 WITH TESTS &middot; READ AT HEAD AND
-        FIXED IN PLACE, 24&ndash;25 DEC 2026
+        FIXED IN PLACE, 24&ndash;26 DEC 2026
       </p>
       <h1>
         Is it mocking? Every repo checked for what stood in for the real code
@@ -1881,9 +1881,10 @@
         started from, <code>1ae9911</code>, read 48 and 20. The gate leaves
         <code>ModelRunner.kt</code> out by name - it needs the phone's model
         runtime - and leaves four files of inlined library bodies out as not
-        this repository's code. onda's numbers come from a full local test run
-        on 25&nbsp;Dec, because onda's own gate still does not run in CI (its
-        open item).
+        this repository's code. onda's numbers below come from a full local test
+        run on 25&nbsp;Dec; onda's gate now runs in CI as well
+        (<code>coverage.yml</code>, onda#3), which closes the open item this
+        paragraph used to name.
       </p>
       <table>
         <thead>
@@ -2104,6 +2105,546 @@
           </tr>
         </tbody>
       </table>
+      <h2 id="rule">
+        The rule that now reads this, and the sixteen repositories it reports
+        <button
+          type="button"
+          class="permalink"
+          data-section="rule"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The audit was a reading of every repository, once. On 26&nbsp;December
+        it became two checks in patuh, so the question is asked on every weekly
+        run instead of when someone remembers to ask it. Both come from his own
+        words that morning, and the reasoning behind each lives in
+        <code>conventions.json</code> rather than in the check.
+      </p>
+      <p>
+        <strong>unit-tests-first.</strong> Unit tests are the primary route, and
+        a real browser runs only where a fake would be dishonest. A repository
+        whose only tests drive a browser or a device is reported, not failed, so
+        nothing is turned red for what it already was; it fails once the
+        repository is pushed to again. Today that is
+        <strong>denting</strong> alone. denting's tests are
+        <code>tests/browser/*.cjs</code> driving Playwright, beside a
+        hand-rolled runner at <code>tests/run.js</code> that the check does not
+        read as a unit suite; the unit tests that would make the runner the
+        primary route are ordinary work, filed as denting#4.
+      </p>
+      <p>
+        <strong>fake-line.</strong> Every test file that drives a real browser
+        or a real device carries one line in its first twelve lines:
+        <code>Fake would miss: &lt;what a fake would get wrong here&gt;</code>.
+        A file without the line fails, and so does the label with nothing after
+        it. A repository whose last real push predates the rule is reported
+        instead of failed, and a documentation commit does not count as going
+        back to work. What it cannot read is whether the sentence is true, the
+        same blind spot the issue lines have.
+      </p>
+      <p>
+        <span class="measured">Measured</span> today, by running the check's own
+        two patterns over the default branch of every repository:
+        <strong
+          >sixteen repositories, forty-seven files, none carrying the
+          line.</strong
+        >
+        No repository is red for it, because none of the sixteen has been pushed
+        to since 10:55 this morning; the first real change to one of these files
+        is what turns its repository red.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Repository</th>
+            <th scope="col">Files</th>
+            <th scope="col">The test files that owe the line</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Repository">bidik</td>
+            <td data-label="Files">12</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: AppAudioRecorder, AudioLoudness,
+              DubMuxer, DubRecorderMic, FrameDecoder, Mp4ExactTrimmer,
+              Mp4Trimmer, Mp4VideoAudio, ScreenRecord, SoundCleaner, TestClips,
+              TrimDialog
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">cacah</td>
+            <td data-label="Files">1</td>
+            <td data-label="The test files that owe the line">
+              <code>ExecuteInstrumentedCodeScenario.java</code> in the vendored
+              JaCoCo tree - a false positive: the word "instrumented" in
+              upstream's path, not a test of ours
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">daya</td>
+            <td data-label="Files">5</td>
+            <td data-label="The test files that owe the line">
+              <code>tests/browser/</code>: compose-driver, view-driver,
+              view-mock, web-driver, web-seeder
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">denting</td>
+            <td data-label="Files">7</td>
+            <td data-label="The test files that owe the line">
+              <code>tests/browser/</code>: assistant-bridge, coverage,
+              fresh-aim, guide-flow, guide-viewport, player-timeline,
+              score-chords
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">denyut</td>
+            <td data-label="Files">4</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: LitertEngineTest, LocalModelImportTest,
+              ModelLoadTest, PythonBridgeTest
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">jin</td>
+            <td data-label="Files">3</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: BotServiceStartTest, MenuEntryTest;
+              <code>src/test</code>: MainActivityOldAndroidTest
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">kapan</td>
+            <td data-label="Files">1</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: CountdownNotificationDeviceTest
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">kemas</td>
+            <td data-label="Files">2</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: CaptureInstrumentedTest,
+              ClutterCounterInstrumentedTest
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">kokok</td>
+            <td data-label="Files">1</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: YamnetSnoreClassifierTest
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">nada</td>
+            <td data-label="Files">1</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: WebViewSmokeTest
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">onda</td>
+            <td data-label="Files">1</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: ModelInferenceTest
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">saku</td>
+            <td data-label="Files">4</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: SyncApplierInstrumentedTest,
+              SyncInstrumentedTest; the keepassdx-local-vault prototype's
+              LocalVaultStore and SyncPayload instrumented tests
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">sambung</td>
+            <td data-label="Files">1</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: SambungFlowTest
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">sanggup</td>
+            <td data-label="Files">1</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: WidgetHostTest
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">sapa</td>
+            <td data-label="Files">1</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: KeyVaultDeviceTest
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">tagih</td>
+            <td data-label="Files">2</td>
+            <td data-label="The test files that owe the line">
+              <code>androidTest</code>: InvoiceLifecycleTest, WebViewSmokeTest
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>What the rule cannot see, measured the same way.</strong> The
+        browser half matches a <code>browser/</code>, <code>e2e/</code>,
+        <code>playwright/</code> or <code>cypress/</code> directory, a
+        <code>.browser.</code> or <code>.e2e.</code> suffix, or a Playwright or
+        Cypress config. A browser test outside those names is invisible to it:
+        <strong>tengok, sahut and simak</strong> each carry
+        <code>tools/v8-coverage.test.cjs</code> driving a real Chrome, and
+        <strong>sanggup</strong> carries <code>tests/browser.cjs</code>, and
+        none of the four is asked for a line. The device half matches
+        <code>androidTest</code> or the word "instrumented" in a path, which is
+        why a vendored upstream file in cacah is asked for a line it should not
+        owe. And a Robolectric test in <code>src/test</code> is not asked at
+        all, correctly by the rule's wording, which means the check says nothing
+        about the hand-written shadows those tests carry - the half of this
+        audit that a line in a file cannot enforce.
+      </p>
+
+      <h2 id="since">
+        What changed after the first reading, and what is still open
+        <button
+          type="button"
+          class="permalink"
+          data-section="since"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Every row below was read in the repository today, at the commit named
+        beside it. Two rows cite a repository at HEAD instead of a commit,
+        because the change landed on a branch that was reverted and merged
+        again, so the old object no longer exists to point at.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Repository</th>
+            <th scope="col">File</th>
+            <th scope="col">What was wrong</th>
+            <th scope="col">What was done</th>
+            <th scope="col">Commit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Repository">denyut</td>
+            <td data-label="File"><code>LocalModelWork.java</code></td>
+            <td data-label="What was wrong">
+              The null-stream guard was deleted as "no test can reach it".
+            </td>
+            <td data-label="What was done">
+              Restored, and covered by a test that already registered a provider
+              answering with no stream.
+            </td>
+            <td data-label="Commit"><code>8cfbf3f</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">denyut</td>
+            <td data-label="File"><code>LocalGemmaTest.java</code></td>
+            <td data-label="What was wrong">
+              Two hardcoded <code>/tmp</code> paths in a test.
+            </td>
+            <td data-label="What was done">
+              Built from a temp directory the test makes and removes.
+            </td>
+            <td data-label="Commit"><code>9ce8774</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">kemas</td>
+            <td data-label="File">
+              <code>ui/ProcessCameraProviderBinding.kt</code>
+            </td>
+            <td data-label="What was wrong">
+              Excluded from the JVM count by name, because the provider is final
+              with a package-private constructor.
+            </td>
+            <td data-label="What was done">
+              Mockito inline builds the provider and the test checks what is
+              bound; the file is off the exclusion list, which now names
+              <code>ModelRunner.kt</code> alone.
+            </td>
+            <td data-label="Commit">at HEAD</td>
+          </tr>
+          <tr>
+            <td data-label="Repository">kemas</td>
+            <td data-label="File"><code>data/SampleData.kt</code></td>
+            <td data-label="What was wrong">
+              <code>use()</code> rewritten into an explicit close to take the
+              branch out of the count, with no test of a close that throws.
+            </td>
+            <td data-label="What was done">
+              A seam in <code>SampleData</code>, tests for a failing copy and a
+              throwing close, and <code>use()</code> back.
+            </td>
+            <td data-label="Commit">at HEAD</td>
+          </tr>
+          <tr>
+            <td data-label="Repository">tengok</td>
+            <td data-label="File"><code>Source.java</code></td>
+            <td data-label="What was wrong">
+              Two branches on javac's generated <code>close()</code> that no
+              test could move.
+            </td>
+            <td data-label="What was done">
+              The close moved into the repo's own code: an explicit
+              <code>Cursor</code>, a <code>finally</code>,
+              <code>closeQuietly()</code>.
+            </td>
+            <td data-label="Commit"><code>33c9eed</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">tengok</td>
+            <td data-label="File"><code>midi/MidiKeyboard.java</code></td>
+            <td data-label="What was wrong">
+              The SDK stub jar has no constructor for
+              <code>MidiOutputPort</code>, so the class could not be built in a
+              test at all.
+            </td>
+            <td data-label="What was done">
+              Mockito's inline mock maker allocates it without calling one.
+            </td>
+            <td data-label="Commit"><code>c4e44a4</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">unggah</td>
+            <td data-label="File"><code>GitHubPushActivity</code></td>
+            <td data-label="What was wrong">
+              The seam tests put back a fresh lambda instead of the app's own,
+              so the shipped call never ran again after those tests.
+            </td>
+            <td data-label="What was done">
+              The original is kept and restored by every test.
+            </td>
+            <td data-label="Commit"><code>d7c3e07</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">jin</td>
+            <td data-label="File">
+              <code>transport/JinProvider.java</code>, <code>MainActivity</code>
+            </td>
+            <td data-label="What was wrong">
+              Five platform calls with no way into them, a worker body that was
+              not callable, and two states nothing could produce.
+            </td>
+            <td data-label="What was done">
+              Seams whose default is the real call, the worker body made a
+              field, and the two impossible states removed rather than left as
+              dead halves.
+            </td>
+            <td data-label="Commit">
+              <code>6398aa8</code>, <code>97ba162</code>, <code>01c4193</code>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">onda</td>
+            <td data-label="File"><code>whisper/WhisperEngine.java</code></td>
+            <td data-label="What was wrong">
+              No JVM test could touch the file: the Android runtime loads its
+              native library at class initialisation and ships arm64 libraries
+              only, so every reference to a tensor died with
+              <code>UnsatisfiedLinkError</code> - mocking one included.
+            </td>
+            <td data-label="What was done">
+              The desktop build of the same runtime as a test-only dependency,
+              with Mockito beside it, so the engine's own plumbing really runs.
+              Nothing in the APK changed.
+            </td>
+            <td data-label="Commit"><code>a3b2619</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">onda</td>
+            <td data-label="File">
+              <code>WhisperActivity</code>, <code>ModelStore</code>
+            </td>
+            <td data-label="What was wrong">
+              The download and the read loop could only run on a phone.
+            </td>
+            <td data-label="What was done">
+              A transport seam, a download seam and a sample-source seam, each
+              defaulting to the real call.
+            </td>
+            <td data-label="Commit">
+              <code>b5a7245</code>, <code>7e96ac3</code>, <code>d4a4d3c</code>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">onda</td>
+            <td data-label="File">the microphone path</td>
+            <td data-label="What was wrong">
+              A hand-written fake stood in for the platform recorder.
+            </td>
+            <td data-label="What was done">
+              Robolectric's own shadow drives the real path: 187 to 144
+              instructions uncovered.
+            </td>
+            <td data-label="Commit"><code>638d225</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">senyap</td>
+            <td data-label="File">
+              <code>scripts/fake_relay.py</code>, <code>client.py</code>,
+              <code>account.py</code>
+            </td>
+            <td data-label="What was wrong">
+              The relay existed but nothing drove it, and the client and account
+              wrappers were barely covered.
+            </td>
+            <td data-label="What was done">
+              The fake relay serves chatmail's own ports and the client is
+              driven through it end to end; <code>client.py</code> 14% to 96%,
+              <code>account.py</code> 47% to 95%.
+            </td>
+            <td data-label="Commit">
+              <code>34feda5</code>, <code>398632c</code>, <code>c067389</code>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">bidik</td>
+            <td data-label="File"><code>TeleprompterActivity</code></td>
+            <td data-label="What was wrong">
+              The microphone's refused-start arm sat on the device list.
+            </td>
+            <td data-label="What was done">
+              Taken off the list and proved on the JVM.
+            </td>
+            <td data-label="Commit"><code>4d059a9</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">bidik</td>
+            <td data-label="File">the camera failure line</td>
+            <td data-label="What was wrong">
+              Built inline in the screen, so no test could prove it.
+            </td>
+            <td data-label="What was done">
+              A function a test calls, with the screen's behaviour unchanged.
+            </td>
+            <td data-label="Commit"><code>4cb0d40</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">daya</td>
+            <td data-label="File"><code>tests/browser/*</code></td>
+            <td data-label="What was wrong">
+              Browser tests ran and measured nothing.
+            </td>
+            <td data-label="What was done">
+              Run in Node with a CDP collector, so what they cover is counted.
+            </td>
+            <td data-label="Commit"><code>0617a3f</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">bendang</td>
+            <td data-label="File">the test suite</td>
+            <td data-label="What was wrong">
+              A test handed its stub to the next test, and a throwing assertion
+              left the game changed under the two tests after it.
+            </td>
+            <td data-label="What was done">
+              The stub no longer outlives its test, so a failure names the fault
+              it found.
+            </td>
+            <td data-label="Commit"><code>6b3636d</code></td>
+          </tr>
+          <tr>
+            <td data-label="Repository">fantasi</td>
+            <td data-label="File">the coverage config</td>
+            <td data-label="What was wrong">
+              The hand-written DOM and the loader were excluded from the count.
+            </td>
+            <td data-label="What was done">
+              No exclusion of any kind; the doubles are measured with everything
+              else. The jsdom port is recorded as roadmap, not done.
+            </td>
+            <td data-label="Commit">
+              <code>b220022</code>, <code>3c9f9f5</code>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">sahut, simak, tengok</td>
+            <td data-label="File"><code>tools/</code></td>
+            <td data-label="What was wrong">
+              A page measured in a real browser had no coverage figure at all.
+            </td>
+            <td data-label="What was done">
+              A CDP coverage collector, proven against a real browser; sahut's
+              drives the camera too.
+            </td>
+            <td data-label="Commit">
+              <code>6d57755</code>, <code>2917073</code>, <code>a42e297</code>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Repository">cacah</td>
+            <td data-label="File">the JaCoCo fork</td>
+            <td data-label="What was wrong">
+              The compiler's inlined <code>use()</code> close and a defaulted
+              parameter's skip path counted as our code.
+            </td>
+            <td data-label="What was done">
+              Two filters, each with its own test and a before-and-after on the
+              report; published as <code>0.8.17-cacah.2</code> to
+              <code>.15</code>.
+            </td>
+            <td data-label="Commit">
+              <code>df3168a</code>, <code>87d9511</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Still open, as of the evening of 26 December.</strong></p>
+      <ul>
+        <li>
+          <strong>The sixteen repositories above.</strong> Their forty-seven
+          files get the line with the next real change to each repository. None
+          is red today; the first push that touches one of those files is what
+          makes it a failure, which is the rule working as written and not a
+          backlog anyone has to chase.
+        </li>
+        <li>
+          <strong>denting.</strong> Six browser test files, the line on each,
+          and the unit tests that would make them the exception rather than the
+          rule (denting#4).
+        </li>
+        <li>
+          <strong>satpam.</strong> The coverage work tonight reported its gate
+          at 4402 of 4503 statements and 1167 of 1230 branches, thirty short
+          figures across fifteen files, all device arms. satpam is private, so I
+          could not clone it and read that myself: this is the coverage agent's
+          report, not a measurement of mine.
+        </li>
+        <li>
+          <strong>onda's device arms.</strong> The gate runs in CI now; the
+          camera session and <code>AudioRecord</code> are still unreachable from
+          a JVM, and onda has no instrumented suite to take them.
+        </li>
+        <li>
+          <strong>kemas' device arms.</strong> Seven instructions and one branch
+          in <code>Camera.kt</code>, and one instruction and one branch in
+          <code>KemasWidgetProvider.kt</code>. kemas has no instrumented suite
+          either; both apps wait on the same decision, which is Irvan's.
+        </li>
+        <li>
+          <strong>saku.</strong> Measured in CI first, with pykeepass present so
+          the fixture exists, then the same treatment as kokok and sapa.
+        </li>
+        <li>
+          <strong>The gate itself.</strong> Thirty-five of eighty-five
+          repositories run a consistency gate; the rest are his call, not a gap
+          this audit can close on its own.
+        </li>
+      </ul>
+
       <h2 id="limits">
         How this was checked, and its limits
         <button
