@@ -173,7 +173,10 @@ def main(argv=None):
     doc = load(args.history)
     added = append(doc, dict(run_id=run_id, run_at=now, **counts))
     with open(args.history, "w", encoding="utf-8") as f:
-        json.dump(doc, f, indent=1)
+        # Two spaces, because this file is committed and Prettier checks it: a
+        # history written in another style fails the formatting check on main
+        # the moment a run records a point.
+        json.dump(doc, f, indent=2)
         f.write("\n")
     print("coverage_point: %s run %s (%s lines)" % ("recorded" if added else "already recorded",
                                                     run_id, counts.get("lines")))

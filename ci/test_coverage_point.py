@@ -93,6 +93,14 @@ class History(unittest.TestCase):
         self.assertEqual(doc["points"][0]["lines"], 97.25)
         self.assertEqual(doc["points"][0]["run_id"], "51940000000")
 
+    def test_the_file_is_written_in_the_repository_json_style(self):
+        report = os.path.join(self.dir, "coverage.json")
+        json.dump(COVERAGE_JSON, open(report, "w"))
+        cpt.main(["--coverage-json", report, "--history", self.history,
+                  "--run-id", "1", "--now", "2026-12-26T12:00:00Z"])
+        written = open(self.history, encoding="utf-8").read()
+        self.assertEqual(written, json.dumps(json.loads(written), indent=2) + "\n")
+
     def test_main_refuses_without_a_report(self):
         self.assertEqual(cpt.main(["--history", self.history, "--run-id", "1"]), 2)
 
