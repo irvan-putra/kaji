@@ -252,6 +252,49 @@
         check is written, so the answer that comes out of this page governs
         those two for now and any Compose repository added later.
       </p>
+      <h2 id="classes-only-a-phone-can-load">
+        Classes only a real phone can load<button
+          class="permalink"
+          type="button"
+          data-section="classes-only-a-phone-can-load"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        pangkas is the app that clears a phone's storage. Its tests are twelve
+        files that run on Robolectric, which loads Android's own framework
+        inside the test machine instead of on a device. That is what lets them
+        finish in seconds on a laptop, and it is also the wall: the coverage
+        library cannot see a class that Robolectric loads in its own classloader
+        on JDK 17, and the setting that used to make it look breaks the test
+        machine it is measuring. A gate wired to that report would either miss
+        those classes or read them at zero and pass, having measured nothing.
+      </p>
+      <p>
+        The question: does the hundred percent rule mean growing instrumented
+        tests, which run on a phone or an emulator, until those classes can be
+        measured, or does it mean an exclusion written down where the gate is
+        configured, so the classes and the reason are visible to anyone reading
+        the gate?
+      </p>
+      <p>
+        This is not hypothetical. munyuk already hit the same wall: its build
+        file excludes six Robolectric-covered classes from its gate, names them
+        one by one, says why in the same place, and records that the
+        instrumented run is the later fix. What pangkas would add is the same
+        arrangement, for an app whose screens are most of what its tests drive.
+      </p>
+      <p>
+        <b>Recommendation: exclude them now, in writing.</b> Name the classes
+        where the gate is configured and give the reason in the same file, so a
+        reader of the gate can see what it does not cover. Grow the instrumented
+        tests later, as their own work, and take the exclusion out when they can
+        carry it. A gate that measures nothing is worse than no gate: it reports
+        green over code no test has run, and its number stops meaning anything.
+      </p>
     </main>
     <script>
       document.addEventListener("click", async (event) => {
