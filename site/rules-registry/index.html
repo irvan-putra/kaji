@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Every rule names the check that enforces it</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      pre {
+        overflow-x: auto;
+        padding: 12px 14px;
+        background: #eef2ec;
+        border-left: 4px solid #176b60;
+      }
+      pre code {
+        font-size: 0.86em;
+      }
+      .finding {
+        margin: 18px 0;
+        padding: 14px 18px;
+        background: #eef2ec;
+        border-left: 4px solid #176b60;
+      }
+      .mark {
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #176b60;
+        font-weight: 600;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 14px 0;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 8px 10px;
+        border-bottom: 1px solid #dcdad0;
+      }
+      th {
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #176b60;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 26 Dec 2026</nav>
+    <main>
+      <p class="tag">RESEARCH</p>
+      <h1>Every rule names the check that enforces it</h1>
+
+      <p class="finding">
+        <strong>The idea.</strong> A rule in these repositories is one of two
+        things. Either a check enforces it, so breaking it fails a run, or it
+        exists only as words: a line in an issue, a sentence in a README, a
+        message in chat. Three of the second kind matter and were each stated in
+        the last five weeks. patuh is being given a registry now, one entry per
+        rule naming the check that enforces it, and a reader that fails when a
+        rule names no check, or names one that has not run when its schedule
+        says it should. It is not built yet. This page is the idea, what it
+        buys, and where it stops.
+      </p>
+
+      <h2 id="what-he-said">
+        What he said
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-he-said"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> On 26 December 2026, in the app chat,
+        Irvan wrote: "i do feel like creating a harness in Github for you, haha,
+        but too much depending on issues text rather than checkers code". Told
+        that most of the checks already exist in code and that the gap is the
+        rules that live in text, he answered "i thought we already have those
+        checks in code". Once the shape was spelled out, he said "okay let's do
+        it, and create a Kaji about it. It seems interesting".
+      </p>
+      <p>
+        <span class="mark">argued</span> That middle line is the whole problem
+        in six words. Most of the rules do exist in code. The question is which
+        ones do not, and today nothing answers it. A person can list what patuh
+        checks by reading its README. Nobody can list what the family has agreed
+        to and left unchecked, because that list was never written down in one
+        place.
+      </p>
+
+      <h2 id="two-kinds-of-rule">
+        Two kinds of rule
+        <button
+          type="button"
+          class="permalink"
+          data-section="two-kinds-of-rule"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> patuh opens its README with what it
+        is for: it checks that every app and repo in the account follows the
+        same rules, and it only reads and reports. Further down, under "What it
+        does not check", it lists the licence ladder and gives the reason
+        plainly: the ladder is the rule, and no check enforces it yet. The
+        ladder was set on 25 December 2026, and the audit against it is
+        <a href="../repo-licences/">a page</a>, not a gate. So the tool that
+        checks everything else keeps its own written list of the rules it cannot
+        check.
+      </p>
+      <p>
+        <span class="mark">argued</span> Both of those are "written down", and
+        they are not the same thing. A rule in a README is found by whoever
+        reads the README. A rule in a check is found by whoever breaks it, at
+        the moment they break it, and the failing run is the notice. The first
+        depends on somebody's attention at the right time. The second does not,
+        which is the only reason to prefer it.
+      </p>
+      <p>
+        <span class="mark">argued</span> The distinction is not about effort. A
+        rule that is easy to write is not easy to check, and the interesting
+        rules here are the ones where the two come apart: "create the issue
+        before starting" is one sentence to state and awkward to test, because
+        it is about the order of two events rather than the state of one file.
+      </p>
+
+      <h2 id="a-check-already-has-a-name">
+        A check already has a name
+        <button
+          type="button"
+          class="permalink"
+          data-section="a-check-already-has-a-name"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> Every line patuh prints is a row of
+        four fields: the project, the severity, a check id, and the message.
+        <code>rep.add(project, severity, check_id, message)</code> in
+        <code>patuh.py</code> is the only way a line gets into the report. The
+        ids are stable strings, and they are what the report page groups by:
+        <code>default-branch</code>, <code>fork-name</code>,
+        <code>commit-identity</code>, <code>push-guard</code>,
+        <code>ai-declaration</code>, <code>idle-workflows</code>,
+        <code>commit-day</code>, <code>registry-coverage</code>, and a couple of
+        dozen more. A check that is about the account rather than about one
+        repository reports under the pseudo-project <code>(registry)</code> or
+        <code>(owner)</code>, so even the account-wide ones have a place in the
+        same table.
+      </p>
+      <p>
+        <span class="mark">argued</span> That is why this is a small job rather
+        than a rewrite. The join key between a rule and its check already exists
+        in the report. The registry only has to use it, and the reader only has
+        to compare two lists.
+      </p>
+
+      <h2 id="what-an-entry-holds">
+        What an entry holds
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-an-entry-holds"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">proposal</span> One entry per rule, with six fields:
+      </p>
+      <ul>
+        <li>
+          <strong>The rule</strong>, in one sentence, in his words when they are
+          his, with the date he said it. Paraphrasing a rule is how its edge
+          gets lost.
+        </li>
+        <li>
+          <strong>The check</strong> that enforces it, by check id. Empty is a
+          legal value, and that is the point: a rule that is listed with an
+          empty check is a fact about the family, while a rule that is not
+          listed at all is invisible.
+        </li>
+        <li>
+          <strong>Where it runs</strong>: the weekly audit, the push gate, a
+          per-repository workflow, the release gate, or a scheduled workflow of
+          its own.
+        </li>
+        <li>
+          <strong>How often</strong> it is supposed to run, because "has not run
+          when its schedule says it should" is a failure the reader has to be
+          able to test, and a cadence that exists only in someone's head cannot
+          be tested.
+        </li>
+        <li>
+          <strong>Which repositories it covers</strong>. Most checks here cover
+          a subset, since apps, websites and inventory-only repositories are
+          treated differently, and a rule enforced on three repositories out of
+          forty should say so on its own line.
+        </li>
+        <li>
+          <strong><code>judgement</code></strong> with a reason, for the rules
+          no check can settle: whether the art looks good, whether the wording
+          is right, whether an issue is honest about what is left.
+        </li>
+      </ul>
+
+      <h2 id="what-the-reader-does">
+        What the reader does
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-the-reader-does"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">proposal</span> The reader is a check like any other:
+        it reads the registry and fails the run when one of four things is true.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>What it finds</th>
+            <th>Why that is a failure</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>An entry with no check and no judgement mark</td>
+            <td>
+              The rule is either unenforced by accident or enforced by nothing
+              anyone recorded. Both are the state this exists to end.
+            </td>
+          </tr>
+          <tr>
+            <td>A check id that never appears in a report</td>
+            <td>
+              The entry points at something that no longer runs. A renamed or
+              deleted check leaves the rule looking enforced.
+            </td>
+          </tr>
+          <tr>
+            <td>A check that has not run inside its stated cadence</td>
+            <td>
+              The check exists and is asleep. That is worse than missing,
+              because the registry says the rule is covered.
+            </td>
+          </tr>
+          <tr>
+            <td>A judgement mark with no reason written beside it</td>
+            <td>
+              A judgement mark is a decision. A blank one is a decision nobody
+              made.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <span class="mark">proposal</span> The reverse case, a report line whose
+        check id no entry names, warns and does not fail. A check without a rule
+        behind it is worth a look, but it is not a broken promise, and failing
+        on it would punish the checks that were added early.
+      </p>
+      <p>
+        <span class="mark">argued</span> The sentence to keep in view: a green
+        run means every rule has a checker, and that checker ran. It does not
+        mean every rule is obeyed, and it says nothing about whether the
+        checkers ask the right question.
+      </p>
+
+      <h2 id="the-three-rules-with-no-check">
+        The three rules with no check today
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-three-rules-with-no-check"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> These three were stated by him, in
+        his words, and none of them fails anything today.
+      </p>
+
+      <h3 id="issue-before-starting">Create the issue before starting</h3>
+      <blockquote>
+        "create the issues first before developing, and update the issues while
+        developing, so we can resume later and not forgetting"
+        <br />
+        <span class="mark">app chat, 19 December 2026</span>
+      </blockquote>
+      <p>
+        <span class="mark">argued</span> Nothing checks it because the rule is
+        about the order of two events, and a repository only sees the issue
+        after it exists. A check could read a branch or a pull request and fail
+        when its first commit is older than the issue that names the work, or
+        when there is no issue at all. Not built.
+      </p>
+
+      <h3 id="roadmap-first">Roadmap first, then code</h3>
+      <blockquote>
+        "Don't forget to add to roadmaps first"
+        <br />
+        <span class="mark"
+          >app chat, 13 December 2026, and again for cetakan</span
+        >
+      </blockquote>
+      <p>
+        <span class="mark">argued</span> A check could compare a commit that
+        changes code against the roadmap in the same repository: the roadmap
+        line and its issue should land in the same commit or an earlier one, and
+        code that lands first should fail. Not built. The awkward part is the
+        repositories that keep no roadmap at all, where the check would have
+        nothing to compare against and would need a written exemption rather
+        than a pass.
+      </p>
+
+      <h3 id="no-new-repo">No new repository without his approval</h3>
+      <blockquote>
+        "please don't create new repo without my explicit approval"
+        <br />
+        <span class="mark">WhatsApp, 24 November 2026, after one appeared</span>
+      </blockquote>
+      <p>
+        <span class="mark">measured</span> This one is partly covered by
+        accident. <code>registry-coverage</code> already fails for a repository
+        that is missing from <code>projects.json</code>, so a new repository
+        shows up red until someone registers it.
+      </p>
+      <p>
+        <span class="mark">argued</span> Registration is not approval, and the
+        check cannot tell an approved repository from an unapproved one. It only
+        asks whether a name is written down, and it asks after the repository
+        exists. The rule that would actually hold is a permission, an agent that
+        cannot create a repository at all, which is not a test and does not
+        belong in this list.
+      </p>
+
+      <h2 id="the-cost">
+        The cost: the list can drift
+        <button
+          type="button"
+          class="permalink"
+          data-section="the-cost"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> A registry is a second copy of
+        something the code already knows, and second copies lie. There are three
+        ways it goes wrong, and they are not equally easy to catch.
+      </p>
+      <ul>
+        <li>
+          <strong>A check is renamed or deleted</strong> and the entry keeps
+          naming the old id. The reader catches this, and it is the easy case.
+        </li>
+        <li>
+          <strong>A rule is retired</strong> and its entry stays. Nothing in the
+          code can tell a retired rule from a live one, so that line has to be
+          deleted by hand, on purpose, in a commit someone can read later.
+        </li>
+        <li>
+          <strong>An entry marked judgement should have become a check.</strong>
+          No check can catch a decision not to write a check. This is the
+          residue, and the most a reader can do is count the judgement marks and
+          print the number, so the pile stays visible instead of comfortable.
+        </li>
+      </ul>
+
+      <h2 id="what-this-does-not-buy">
+        What this does not buy
+        <button
+          type="button"
+          class="permalink"
+          data-section="what-this-does-not-buy"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">argued</span> This site already has the same trap one
+        level down. A coverage gate asks whether every line ran; it cannot ask
+        whether the assertion on that line is honest.
+        <a href="../bombadil-and-hegel/">A page published here today</a> records
+        three pages that threw on load. Until today none of the checks this site
+        runs on a page would have noticed: the title check, the link check and
+        the accessibility check look at the page as text and markup, and the
+        thing that found them was a tool that opens the page and watches it run.
+      </p>
+      <p>
+        <span class="mark">argued</span> The registry has that shape one level
+        up. It can prove that a rule has an enforcer and that the enforcer ran.
+        It cannot prove the enforcer asks the right question. What it removes is
+        one whole class of failure, the rule that exists only in someone's
+        memory. What stays is the other class, the check that exists and checks
+        the wrong thing. The first is cheap to remove and the second is not, so
+        removing the first is worth doing without pretending it is the second.
+      </p>
+
+      <h2 id="status">
+        Status, as of 26 December 2026
+        <button
+          type="button"
+          class="permalink"
+          data-section="status"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> patuh at commit <code>0241926</code>
+        (26 December 2026, 07:04 WIB) has no registry file. The work is a
+        separate task that starts with an issue in patuh, then the file and its
+        reader, then the backfill of the rules that already have checks so the
+        first run is green, then the text-only rules one commit at a time, with
+        the ones that turn out to be judgement marked as judgement.
+      </p>
+      <p>
+        <span class="mark">measured</span> So the state is: the idea is
+        approved, the file does not exist, and none of the three rules above is
+        enforced by anything. This page is written from the plan, not from a
+        landed file, and it gets updated when the first green run exists.
+      </p>
+
+      <h2 id="unverified">
+        Unverified
+        <button
+          type="button"
+          class="permalink"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Whether a check can settle the issue-first rule from the GitHub API
+          without reading every issue in the repository. Not tested.
+        </li>
+        <li>
+          How many repositories keep a roadmap in a form a check could read. Not
+          counted.
+        </li>
+        <li>
+          How many rules the family holds in total. The README lists roughly two
+          dozen checks, and rules and checks are not one to one: one rule can
+          need three checks, and one check can enforce two rules.
+        </li>
+        <li>
+          Whether the reader should live in the weekly audit or in a workflow of
+          its own. Not decided.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources read
+        <button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/irvan-putra/patuh">irvan-putra/patuh</a>
+          at <code>0241926</code>, read 26 December 2026:
+          <code>README.md</code> for the checks and for the "What it does not
+          check" list, <code>patuh.py</code> for the report rows and the check
+          ids, <code>conventions.json</code> for the rules that carry their
+          source, <code>tools/check_groups.json</code> for what runs in which
+          group, and <code>.github/workflows/</code> for the weekly audit and
+          the gates.
+        </li>
+        <li>
+          <a href="../check-tools/">Our five check tools</a>, for which of these
+          rules the tools now do instead of patuh.
+        </li>
+        <li>
+          <a href="../repo-licences/">The licence audit</a>, for the ladder that
+          has no check behind it.
+        </li>
+        <li>
+          <a href="../coverage-and-deploy/">Coverage and deploy</a>, for the
+          coverage gate this page compares the registry against.
+        </li>
+        <li>
+          Irvan's messages in the app chat on 26 December 2026, on WhatsApp on
+          24 November 2026, and in the app chat on 13 and 19 December 2026,
+          quoted as written.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
