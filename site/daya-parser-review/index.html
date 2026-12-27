@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Daya: two sentences the parser gets wrong</title>
+    <link rel="stylesheet" href="../../kaji.css" />
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+      .choice {
+        display: flex;
+        gap: 12px;
+        font-weight: 700;
+        align-items: start;
+      }
+      .choice input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+      button {
+        font: inherit;
+        padding: 10px 14px;
+        border: 1px solid #176b60;
+        border-radius: 8px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+      }
+      select,
+      textarea {
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+      }
+      textarea {
+        min-height: 130px;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #55605a;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Daya review</nav>
+    <main>
+      <p class="tag">
+        REVIEW &middot; ONE CHOICE AND ONE FIX &middot; NOTHING IN DAYA CHANGES
+        UNTIL YOU ANSWER &middot; FACTS CHECKED 27 DEC 2026
+      </p>
+      <h1>Daya: two sentences the parser gets wrong</h1>
+
+      <p>
+        Two things in how daya reads a sentence came out of the same sweep. The
+        first is a choice between two ways to fix it. The second is a plain bug
+        that is being fixed to match what daya already does elsewhere, and you
+        can say if you would rather it stayed as it is.
+      </p>
+
+      <h2 id="name">
+        1. A list named in the middle of a sentence<button
+          type="button"
+          class="permalink"
+          data-section="name"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Put the name at the end and everything is right. This sentence builds a
+        list called Groceries, with milk and bread in it:
+        <code>a todo list with items: milk and bread, called "Groceries"</code>.
+      </p>
+      <p>
+        Put the name before the items and daya does not refuse. It builds the
+        list anyway, and it is wrong in three ways at once. This sentence:
+      </p>
+      <p><code>a shopping list called "Groceries" with items: milk</code></p>
+      <p>
+        comes back as a list with no items in it, a title that keeps the rest of
+        the sentence (<code>"Groceries" with items: milk</code>), and a file
+        name made from the whole remainder instead of the name that was given.
+        The same happens with
+        <code>a todo list called "Groceries" with items: milk and bread</code>.
+      </p>
+      <div class="note">
+        <b>Why that matters.</b> The sentence that fails is the one a person
+        types when they are writing normally: name first, then what is in it.
+        What comes back looks like a list, so nothing tells them it did not
+        listen. The empty list is the outcome that should not survive whichever
+        way this is answered.
+      </div>
+      <p>Two ways to answer it:</p>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="fix"
+            value="A. Take the name in either position"
+          />A. Take the name in either position</label
+        >
+        <p>
+          The middle form builds the list the person meant: Groceries, with milk
+          in it. Nothing about the end form changes, and no name is ever
+          invented.
+        </p>
+        <p>
+          <b>What it costs:</b> daya learns a second shape for the same
+          sentence, and every phrasing that shape allows needs a test behind it,
+          so there is more surface to keep working than there is today.
+        </p>
+        <p>
+          <b>What it deliberately does not do:</b> it does not accept a name
+          anywhere else in the sentence, and it does not touch any other part of
+          how a list is described.
+        </p>
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="fix"
+            value="B. Refuse the middle position"
+          />B. Refuse the middle position</label
+        >
+        <p>
+          Daya stops instead of building, and shows the same "Supported
+          phrasings" message it already gives for the other wrong form, the one
+          that ends by showing how to add a name.
+        </p>
+        <p>
+          <b>What it costs:</b> the person has to write the sentence again in
+          the documented order. The message tells them how, so it is one retype
+          rather than a puzzle.
+        </p>
+        <p>
+          <b>What it deliberately does not do:</b> it does not add a phrasing,
+          and it keeps one documented order for everyone.
+        </p>
+      </section>
+      <p>
+        <b>What I would do: A.</b> The wrong output comes from people writing
+        what reads naturally, and refusing them costs them the sentence they
+        meant to write. If you would rather keep one documented order and one
+        shape to test, B is a fair answer, and the price is written above: one
+        retype, with a message that says what to do.
+      </p>
+
+      <h2 id="first-item">
+        2. The first item swallows the introducing phrase<button
+          type="button"
+          class="permalink"
+          data-section="first-item"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This one is a bug, not a choice. One of the two ways daya can read a
+        sentence leaves the introducing words inside the first item, so this
+        sentence:
+      </p>
+      <p>
+        <code>a shopping list with items: milk, bread and butter</code>
+      </p>
+      <p>
+        comes back with a first item of <code>with items: milk</code>, then
+        <code>bread</code> and <code>butter</code>.
+        <code>a todo list with milk and bread</code> comes back with
+        <code>with milk</code> and <code>bread</code>. The same sentences read
+        the other way, through the rules daya uses by default, return the clean
+        list, and the phrasing is one the command line's own error message lists
+        as supported.
+      </p>
+      <p>
+        You only see it if you pick that other reader in the page's picker,
+        because the automatic path stops at the default one first. That is why
+        nothing caught it before.
+      </p>
+      <div class="note">
+        <b>What is happening to it.</b> It is being fixed to match the default
+        reader, so both give the same clean list. Nothing else about that reader
+        changes. If you would rather it stayed loose, say so and it stays; that
+        is the only thing to confirm on this item, and a note below is enough.
+      </div>
+
+      <h2 id="scope">
+        What this does not change<button
+          type="button"
+          class="permalink"
+          data-section="scope"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>Nothing in daya changes until you answer.</li>
+        <li>
+          The end-position form keeps working exactly as it does now, whichever
+          answer you give on item 1.
+        </li>
+        <li>
+          No other phrasing changes, and no name is guessed from a sentence.
+        </li>
+        <li>Nothing is released off the back of this page.</li>
+      </ul>
+
+      <h2 id="review">
+        Return your review<button
+          type="button"
+          class="permalink"
+          data-section="review"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Item 1 needs A or B. Item 2 needs nothing unless you want it left loose,
+        and a note is enough for that.
+      </p>
+      <label for="notes">Anything to adjust</label
+      ><textarea id="notes" placeholder="Optional notes"></textarea>
+      <p>
+        <button type="button" id="copy">Copy my review as text</button>
+        <span id="status" role="status"></span>
+      </p>
+      <textarea
+        id="result"
+        readonly
+        aria-label="Review text ready to copy"
+      ></textarea>
+      <p class="muted">
+        Selections stay in this browser. Nothing is sent. Paste the review into
+        your conversation when ready. A choice covers only these two changes,
+        not unrelated work.
+      </p>
+
+      <footer>
+        Read 27 Dec 2026: daya issue 35, where the first item's command, its
+        output and the working order are recorded.
+        <a href="https://github.com/irvan-putra/daya/issues/35"
+          >daya issue 35</a
+        >
+        &middot;
+        <a href="https://github.com/irvan-putra/daya">Daya source</a>
+        <br />
+        AI-written review, 27 Dec 2026. Nothing was changed to write it.
+      </footer>
+
+      <script>
+        const inputs = [
+          ...document.querySelectorAll("input[type=radio],#notes"),
+        ];
+        const KEY = "daya-parser-review-v1";
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+          inputs.forEach((e, i) => {
+            if (e.type === "radio") e.checked = saved[i] === true;
+            else e.value = saved[i] || "";
+          });
+        } catch {}
+        function text() {
+          const selected = document.querySelector("input[name=fix]:checked");
+          return (
+            "Daya parser review, 27 Dec 2026\n" +
+            "1. A list named in the middle: " +
+            (selected ? selected.value : "Not selected") +
+            "\n2. The first item swallowing the introducing phrase: fix it to match the default reader" +
+            "\nNotes: " +
+            (document.querySelector("#notes").value || "None") +
+            "\nScope: these two changes only; nothing else in daya changes."
+          );
+        }
+        function update() {
+          document.querySelector("#result").value = text();
+          try {
+            localStorage.setItem(
+              KEY,
+              JSON.stringify(
+                Object.fromEntries(
+                  inputs.map((e, i) => [
+                    i,
+                    e.type === "radio" ? e.checked : e.value,
+                  ]),
+                ),
+              ),
+            );
+          } catch {}
+        }
+        inputs.forEach((e) => e.addEventListener("input", update));
+        update();
+        document.querySelector("#copy").onclick = async () => {
+          update();
+          try {
+            await navigator.clipboard.writeText(text());
+            document.querySelector("#status").textContent = "Copied.";
+          } catch {
+            document.querySelector("#result").select();
+            document.querySelector("#status").textContent =
+              "Select and copy the text below.";
+          }
+        };
+        document.addEventListener("click", async (e) => {
+          const b = e.target.closest(".permalink");
+          if (!b) return;
+          const url = new URL(location.href);
+          url.hash = b.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url.href);
+            b.textContent = "Copied";
+          } catch {
+            location.hash = b.dataset.section;
+          }
+        });
+      </script>
+    </main>
+  </body>
+</html>
