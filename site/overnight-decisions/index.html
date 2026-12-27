@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Two questions and a correction: what ran overnight</title>
+    <title>Three questions and a correction: what ran overnight</title>
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       .note {
@@ -106,7 +106,7 @@
       <p class="tag">
         MORNING NOTE &middot; 28 DECEMBER 2026 &middot; NOTHING APPLIED
       </p>
-      <h1>Two questions and a correction: what ran overnight</h1>
+      <h1>Three questions and a correction: what ran overnight</h1>
 
       <p>
         Two things want a decision from you, one earlier report needs
@@ -235,6 +235,184 @@
         both names in the heading. That is one decision: the label is not wrong
         today, and the change is only worth making with the nine pages and their
         baselines in the same pass.
+      </p>
+
+      <h2 id="what-a-100-gate-means-on-a-fork">
+        What a 100% coverage gate means on a fork<button
+          class="permalink"
+          type="button"
+          data-section="what-a-100-gate-means-on-a-fork"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        senyap's Rust coverage gate measures the whole workspace for the first
+        time. Until yesterday the recorder read only the last lcov record, which
+        is how a tree at 83% reported 165 of 173 lines and looked healthy. The
+        real figures, from the run at <code>017ac49</code>:
+      </p>
+      <div class="scroll">
+        <table class="tbl">
+          <tbody>
+            <tr>
+              <th>Measure</th>
+              <th>Covered</th>
+              <th>Total</th>
+              <th>Percent</th>
+            </tr>
+            <tr>
+              <td>lines</td>
+              <td>36,743</td>
+              <td>44,034</td>
+              <td>83.44%</td>
+            </tr>
+            <tr>
+              <td>branches</td>
+              <td>4,542</td>
+              <td>6,104</td>
+              <td>74.41%</td>
+            </tr>
+            <tr>
+              <td>functions</td>
+              <td>3,484</td>
+              <td>4,109</td>
+              <td>84.79%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        91 of the 95 files the gate carries are below 100, and eight of them
+        have no covered line at all:
+      </p>
+      <div class="scroll">
+        <table class="tbl">
+          <tbody>
+            <tr>
+              <th>File</th>
+              <th>Lines</th>
+            </tr>
+            <tr>
+              <td><code>src/imap/idle.rs</code></td>
+              <td>0 of 89</td>
+            </tr>
+            <tr>
+              <td><code>src/imap/select_folder.rs</code></td>
+              <td>0 of 133</td>
+            </tr>
+            <tr>
+              <td><code>src/imap/session.rs</code></td>
+              <td>0 of 55</td>
+            </tr>
+            <tr>
+              <td><code>src/log/stream.rs</code></td>
+              <td>0 of 86</td>
+            </tr>
+            <tr>
+              <td><code>src/net/session.rs</code></td>
+              <td>0 of 54</td>
+            </tr>
+            <tr>
+              <td><code>src/smtp/send.rs</code></td>
+              <td>0 of 17</td>
+            </tr>
+            <tr>
+              <td><code>src/storage_usage.rs</code></td>
+              <td>0 of 105</td>
+            </tr>
+            <tr>
+              <td><code>src/internals_for_benches.rs</code></td>
+              <td>0 of 22</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The number is new information, not a regression: it was invisible until
+        the recorder started measuring the workspace. The question is whether a
+        gate at 100 is the right shape for a fork that carries chatmail/core's
+        whole tree, where most of those files are upstream's code that you did
+        not write and would not be writing tests for.
+      </p>
+
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="coverage"
+            value="A. The gate as it stands"
+          />A. The gate as it stands</label
+        >
+        <p>
+          Every figure at 100 on every file the repository carries, which means
+          covering upstream's code as well as yours. Cost: the work lands in
+          code you did not write and now maintain, and every upstream merge
+          becomes a test-writing job.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="coverage"
+          aria-label="Note on A"
+          placeholder="Note on A (optional)"
+        />
+      </section>
+
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="coverage"
+            value="B. The gate on the fork's own diff only"
+          />B. The gate on the fork's own diff only</label
+        >
+        <p>
+          Upstream's tree is measured separately, or not at all. Cost: the gate
+          has to know which files are yours, so that definition has to be
+          maintained and can drift; and a number that covers only part of the
+          tree can still look healthy the way 165 of 173 did.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="coverage"
+          aria-label="Note on B"
+          placeholder="Note on B (optional)"
+        />
+      </section>
+
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="coverage"
+            value="C. A stated exclusion for the vendored tree"
+          />C. A stated exclusion for the vendored tree</label
+        >
+        <p>
+          The reason is written on the page rather than implied by a number.
+          Cost: an exclusion is only honest while the reason holds, and an
+          excluded tree is not watched at all, so a regression in it would
+          arrive silently.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="coverage"
+          aria-label="Note on C"
+          placeholder="Note on C (optional)"
+        />
+      </section>
+
+      <p class="note">
+        No recommendation on this one. It changes what a check means across
+        every fork you own, so it is your call and it should not arrive with my
+        opinion attached. What it does carry is the fact that the 83% is new
+        information rather than a regression: the number was invisible until
+        yesterday.
       </p>
 
       <h2 id="a-correction">
@@ -384,9 +562,9 @@
         </button>
       </h2>
       <p class="muted">
-        Pick a shape for the realm name, add a note if you want, then copy the
-        text and send it back. Nothing changes until it comes back. The identity
-        question has its own page and its own pick.
+        Pick a shape for each of the two questions that have shapes, add a note
+        if you want, then copy the text and send it back. Nothing changes until
+        it comes back. The identity question has its own page and its own pick.
       </p>
       <p>
         <textarea
@@ -424,6 +602,10 @@
             "- What a walkthrough page calls its realm: " +
               pick("realm") +
               note("realm"),
+            "",
+            "- A 100% coverage gate on a fork: " +
+              pick("coverage") +
+              note("coverage"),
             "",
             "- The identity check is on its own page: " +
               "https://vanipy.com/kaji/identity-check-scope/",
