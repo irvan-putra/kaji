@@ -107,8 +107,8 @@
     <nav><a href="../">Kaji</a> / tumbuh app decisions</nav>
     <main>
       <p class="tag">
-        DECISION PAGE &middot; NOTHING IN THE REPOSITORIES CHANGES UNTIL YOU
-        PICK &middot; CODE READ 27 DEC 2026
+        DECISION RECORD &middot; ALL FOUR ANSWERED 27 DEC 2026 &middot; CODE
+        READ 27 DEC 2026
       </p>
       <h1>Four small tumbuh app decisions</h1>
 
@@ -119,12 +119,10 @@
         what it would cost.
       </p>
       <p>
-        Two of the four are not fully open. The launcher icon is already settled
-        by a decision you made on 23 Nov, and the gate that enforces it lives in
-        Patuh, so the page says that instead of offering you a second variant
-        that would fail its own release. In the version question, going back to
-        0.2.1 is ruled out by what already shipped. Everything else is a real
-        choice with its tradeoff written next to it.
+        All four were answered on 27 December 2026, in the app chat, one
+        question at a time. The launcher icon was already settled by his 23
+        November rule, and the gate that enforces it lives in Patuh; going back
+        to 0.2.1 was ruled out by what had already shipped.
       </p>
 
       <div class="scroll">
@@ -222,87 +220,23 @@
         called 0.2.1 with a higher version code than the first one. That is why
         the choice below is only about how to fix the string.
       </div>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q1"
-            value="A. Type 0.2.2 into BuildInfo.java"
-          />A. Type 0.2.2 into BuildInfo.java</label
+      <p>
+        <strong
+          >Decided 27 December 2026: move to 0.3.3 in both places, and add the
+          check that fails when they drift.</strong
         >
-        <p>
-          One line. The About screen, the backup filename and the saved file all
-          say 0.2.2 from the next build.
-        </p>
-        <p class="muted">
-          Does not do: it is still a second copy of the version, so the next
-          bump can leave it behind again and nothing would notice.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q1"
-          data-opt="A. Type 0.2.2 into BuildInfo.java"
-          placeholder="Your note for this option"
-          aria-label="Your note for option A"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q1"
-            value="B. Type 0.2.2 and add a test that fails when BuildInfo disagrees with the installed APK"
-          />B. Type 0.2.2 and add a test that fails when it drifts again</label
-        >
-        <p>
-          The string stays where it is, and a Robolectric test compares it with
-          the version the package manager reports for the installed app. The
-          suite already runs under Robolectric, so the merged manifest is there
-          to read. Next time a bump forgets the file, the build goes red instead
-          of shipping.
-        </p>
-        <p class="muted">
-          Does not do: it leaves the second copy in place on purpose, and the
-          test is one more thing to keep passing.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q1"
-          data-opt="B. Type 0.2.2 and add a test that fails when BuildInfo disagrees with the installed APK"
-          placeholder="Your note for this option"
-          aria-label="Your note for option B"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q1"
-            value="C. Delete BuildInfo and read BuildConfig.VERSION_NAME everywhere"
-          />C. Delete BuildInfo and read the build's own value</label
-        >
-        <p>
-          <code>BuildConfig.VERSION_NAME</code> is generated from the one
-          <code>appVersionName</code>, so the About screen, the backup filename
-          and the saved file all read the same value the APK carries. No second
-          copy exists, so nothing can drift. Three files and two tests change.
-        </p>
-        <p class="muted">
-          Does not do: it removes a small class rather than adding a guard, so
-          the check is the compiler instead of a test.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q1"
-          data-opt="C. Delete BuildInfo and read BuildConfig.VERSION_NAME everywhere"
-          placeholder="Your note for this option"
-          aria-label="Your note for option C"
-        />
-      </section>
-
+        The build and <code>BuildInfo.java</code> both read 0.3.3, the version
+        code is raised with it, and a test compares the string with the version
+        the package manager reports so the next bump cannot leave it behind.
+      </p>
+      <p>
+        His words, 14:09: "or let's just move into 0.3.3", then "yes add
+        checkers" when asked about the test. Typing 0.2.2 into the file (A),
+        typing it and adding the test (B), and deleting
+        <code>BuildInfo</code> for <code>BuildConfig.VERSION_NAME</code> (C)
+        were the three on the page; moving the number up took the same work as B
+        and cleared the stale string in one go.
+      </p>
       <h3>2. Restore adopts the loaded list before it saves it</h3>
       <p>
         The Restore button in <code>MainActivity</code> (lines 344 to 348) does
@@ -334,86 +268,28 @@
         clicks Restore. It only reads the toast, so it passes today without
         looking at what happened to the list in memory.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q2"
-            value="A. Save the loaded list first, then adopt it"
-          />A. Save the loaded list first, then adopt it</label
+      <p>
+        <strong
+          >Decided 27 December 2026: keep the backup, and make restore save
+          first.</strong
         >
-        <p>
-          The save goes first, into the file the app is showing, and
-          <code>items = loaded</code> comes after it. A failed save leaves the
-          list and the file exactly as they were, and the toast tells the truth
-          with no rollback code. The existing test grows one line: after the
-          failed restore, the saved list still holds the old item.
-        </p>
-        <p class="muted">
-          Does not do: nothing on screen changes until the write finishes, so
-          the tap after the confirm dialog waits for one file write.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q2"
-          data-opt="A. Save the loaded list first, then adopt it"
-          placeholder="Your note for this option"
-          aria-label="Your note for option A"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q2"
-            value="B. Adopt it, then put the old list back if the save fails"
-          />B. Adopt it, then put the old list back if the save fails</label
-        >
-        <p>
-          The order stays. A local variable holds the old list and the catch
-          restores it, so the field ends where it started when the write fails.
-          The same guard test applies.
-        </p>
-        <p class="muted">
-          Does not do: it keeps two places that must agree, and the code still
-          reads as if the list were already replaced during the write.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q2"
-          data-opt="B. Adopt it, then put the old list back if the save fails"
-          placeholder="Your note for this option"
-          aria-label="Your note for option B"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q2"
-            value="C. Keep the order and change the words"
-          />C. Keep the order and change the words</label
-        >
-        <p>
-          The toast becomes something the code can stand behind, for example
-          "Restore failed. The list on screen may not match the saved file."
-        </p>
-        <p class="muted">
-          Does not do: it leaves the app holding a list the file does not, which
-          is the state the backup exists to get you out of.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q2"
-          data-opt="C. Keep the order and change the words"
-          placeholder="Your note for this option"
-          aria-label="Your note for option C"
-        />
-      </section>
-
+        The save goes first and the loaded list is adopted only after it lands,
+        so a failed save leaves the list and the file exactly as they were and
+        the toast tells the truth with no rollback code.
+      </p>
+      <p>
+        He added the case the page had missed, at 14:20: "oh restore and working
+        copy can disagree". So restore also copies the working copy aside and
+        compares the two first, showing what the backup does not have rather
+        than overwriting it. Then, at 14:21: "sure, let's do it your way".
+      </p>
+      <p>
+        The backup stays because the list is the whole product and that file is
+        its only copy; removing it before the January Drive backup or sync lands
+        would leave one lost phone between him and everything in it. Adopting
+        first and rolling back (B) and changing only the words (C) were the
+        other two on the page. The demo-mode bug is fixed in the same change.
+      </p>
       <h3>3. targetSdk stays at 34</h3>
       <p>
         <code>build.gradle.kts</code> has <code>compileSdk = 35</code> (line 16)
@@ -447,64 +323,19 @@
         The one thing that will push on it anyway is issue #1, the status-bar
         pill for Android 16.
       </div>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="q3" value="A. Stay at targetSdk 34" />A.
-          Stay at 34</label
-        >
-        <p>
-          Nothing on screen changes. The lint acceptance stays, with its reason
-          written next to it, and the release gate is untouched.
-        </p>
-        <p class="muted">
-          Does not do: the app stays one targetSdk behind, edge-to-edge stays
-          off, and the acceptance has to be argued again at the next lint
-          upgrade.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q3"
-          data-opt="A. Stay at targetSdk 34"
-          placeholder="Your note for this option"
-          aria-label="Your note for option A"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q3"
-            value="B. Move to 35 with inset handling, and check it on an API 35 emulator and on your phone"
-          />B. Move to 35 with the inset work</label
-        >
-        <p>
-          The screens pad themselves from the real insets instead of a fixed
-          36dp, <code>OldTargetApi</code> comes off the lint list, the emulator
-          workflow moves to 35, and the screenshots are compared before release.
-          Then a run on your phone.
-        </p>
-        <p class="muted">
-          Does not do: it does not change any behaviour the app promises, but it
-          does change how every screen sits on Android 15 and up, and any new
-          lint warning the move turns on fails the build, because warnings are
-          errors here.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q3"
-          data-opt="B. Move to 35 with inset handling, and check it on an API 35 emulator and on your phone"
-          placeholder="Your note for this option"
-          aria-label="Your note for option B"
-        />
-      </section>
-      <div class="note">
-        <b>Not an option: 35 without the inset work.</b> That puts the header
-        under the status bar on Android 15 and up, which is the defect the
-        current comment exists to prevent, so it is not on this page.
-      </div>
-
+      <p>
+        <strong>Decided 27 December 2026: stay at targetSdk 34.</strong> Nothing
+        on screen changes, the lint acceptance stays with its reason written
+        next to it, and the release gate is untouched.
+      </p>
+      <p>
+        His words, 14:35: "okay, 34, but why are we asking this question". The
+        question should not have been put to him: 25 of the 31 repositories with
+        an Android build target 34, nothing forces the move because tumbuh is
+        not on Play, and his own phone runs Android 14, so the edge-to-edge
+        result could not be checked. Moving to 35 with the inset work (B) was
+        the other option on the page.
+      </p>
       <h3>4. The launcher icon is one 192px picture</h3>
       <p>
         The manifest points at <code>@drawable/ic_launcher</code>, and that is
@@ -526,61 +357,20 @@
         picture is not a tumbuh choice today. The only real question is whether
         that family rule still holds.
       </div>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q4"
-            value="A. Keep the single 192px picture"
-          />A. Keep the single picture</label
+      <p>
+        <strong
+          >Decided 27 December 2026: keep the single 192px picture.</strong
         >
-        <p>
-          Nothing changes in the app. The lint acceptance stays with its reason,
-          and the dead <code>DENSITIES</code> map can go in the same commit so
-          the file stops advertising something it does not do.
-        </p>
-        <p class="muted">
-          Does not do: the launcher keeps scaling one bitmap, which is what
-          every app in the family already does, and nothing is drawn sharper at
-          any density than it is now.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q4"
-          data-opt="A. Keep the single 192px picture"
-          placeholder="Your note for this option"
-          aria-label="Your note for option A"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q4"
-            value="B. Change the family rule and emit density variants"
-          />B. Change the family rule</label
-        >
-        <p>
-          The generator writes 48, 72, 96, 144 and 192 into mipmap folders, and
-          Patuh's single-variant check is rewritten to expect them.
-        </p>
-        <p class="muted">
-          Does not do: it does not stop at tumbuh. It undoes a decision you made
-          on 23 Nov, touches Patuh, the gallery and about twenty copies of
-          <code>badge_icon.py</code> across the family, and makes every APK
-          bigger for a difference you cannot see at launcher size.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q4"
-          data-opt="B. Change the family rule and emit density variants"
-          placeholder="Your note for this option"
-          aria-label="Your note for option B"
-        />
-      </section>
-
+        Nothing changes in the app. Patuh checks that there are no density
+        mipmaps or extra launcher drawables, so adding variants would turn it
+        red.
+      </p>
+      <p>
+        His answer, 14:37, after Patuh's verdict was read out: "great". The dead
+        <code>DENSITIES</code> map in the badge script can go in the same
+        commit. Changing the family rule (B) was the other option, and it would
+        have touched about twenty copies of the icon script.
+      </p>
       <h2 id="found-while-reading">
         Found while reading, not offered as a choice<button
           type="button"
@@ -607,7 +397,7 @@
       </p>
 
       <h2 id="after-you-pick">
-        What happens after you pick<button
+        What happened after he picked<button
           type="button"
           class="permalink"
           data-section="after-you-pick"
@@ -624,34 +414,18 @@
         </li>
         <li>
           Nothing is released off the back of this page. The next release is its
-          own step, and the phone run in question 3 has to happen before it.
+          own step.
         </li>
         <li>
-          If an answer turns out to be blocked by something the code does, you
-          get that back as a note on the issue, not as a silent rewrite of what
-          you chose.
+          Question 3 needs no work at all: 34 stays until a phone or a store
+          rule forces the move.
         </li>
       </ul>
 
       <h3>Anything else</h3>
       <p>
-        <textarea
-          id="notes"
-          placeholder="Anything you want to add, change or rule out"
-          aria-label="Overall notes"
-        ></textarea>
-      </p>
-
-      <p>
-        <button type="button" id="copy">Copy my review as text</button>
-        <span class="muted" id="status"></span>
-      </p>
-      <p>
-        <textarea
-          id="result"
-          readonly
-          aria-label="Your review as text"
-        ></textarea>
+        Nothing to send back. All four answers are recorded above, with his
+        words and the times he gave them.
       </p>
 
       <footer>
@@ -699,103 +473,21 @@
       </footer>
 
       <script>
-        const inputs = [...document.querySelectorAll("input,textarea")];
-        const KEY = "tumbuh-app-decisions-review-v1";
-        try {
-          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-          inputs.forEach((e, i) => {
-            if (e.type === "radio" || e.type === "checkbox")
-              e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
-
-        function pick(name) {
-          const s = document.querySelector("input[name=" + name + "]:checked");
-          return s ? s.value : "Not selected";
-        }
-        function noteFor(name) {
-          const sel = pick(name);
-          const e = document.querySelector(
-            'input.optnote[data-for="' +
-              name +
-              '"][data-opt="' +
-              sel.replace(/"/g, '\\"') +
-              '"]',
-          );
-          const v = e ? e.value.trim() : "";
-          return v ? "\n  note: " + v : "";
-        }
-        function text() {
-          const notes = document.querySelector("#notes").value.trim();
-          return (
-            "tumbuh app decisions review (27 Dec 2026)\n" +
-            "1. Version label: " +
-            pick("q1") +
-            noteFor("q1") +
-            "\n2. Restore order: " +
-            pick("q2") +
-            noteFor("q2") +
-            "\n3. targetSdk: " +
-            pick("q3") +
-            noteFor("q3") +
-            "\n4. Launcher icon: " +
-            pick("q4") +
-            noteFor("q4") +
-            "\nNotes: " +
-            (notes || "None") +
-            "\nNothing changes in the tumbuh repository until this comes back."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              KEY,
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" || e.type === "checkbox"
-                      ? e.checked
-                      : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        document
-          .querySelectorAll("input[type=radio]")
-          .forEach((e) => e.addEventListener("change", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
         document.addEventListener("click", async (event) => {
           const button = event.target.closest(".permalink");
           if (!button) return;
-          const original = button.textContent;
-          const url =
-            location.origin + location.pathname + "#" + button.dataset.section;
+          const url = new URL(location.href);
+          url.hash = button.dataset.section;
+          history.replaceState(null, "", url);
           try {
-            await navigator.clipboard.writeText(url);
+            await navigator.clipboard.writeText(url.href);
             button.textContent = "Copied";
+            setTimeout(() => {
+              button.textContent = "#";
+            }, 1400);
           } catch {
-            button.textContent = "Copy failed";
+            button.textContent = "#";
           }
-          window.setTimeout(() => {
-            button.textContent = original;
-          }, 1600);
         });
       </script>
     </main>
