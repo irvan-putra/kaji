@@ -12,6 +12,7 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 27 December 2026: <https://youtube.com/shorts/oTkvOVP4YzI> - "You've Been Hanging Your Clothes Wrong This Whole Time", DuYgunsyv's 1:29 short with eight clothes-hanging tricks and no sources. Used in `site/clothes-hanging/index.html`.
 - 27 December 2026: <https://youtube.com/shorts/RETLDEI6YOM> - "How Do You Pump Water Automatically Without Electricity?", The Universe Disagrees' 2:59 short on building a hydraulic ram pump one move at a time. Used in `site/ram-pump/index.html`.
 - 27 December 2026: <https://x.com/gippp69/status/2136794493215002818> - Gipp's (@gippp69) post listing ten Google DeepMind robotics links under the claim that the stack was open sourced for $0. Used in `site/deepmind-robotics-stack/index.html`.
 - 27 December 2026: <https://www.youtube.com/watch?v=lKXe3HUG2l4> - "The Mess We're In", Joe Armstrong's Strange Loop 2014 keynote, 45:50, on software complexity, physical limits and content addressing. Used in `site/the-mess-were-in/index.html`.
