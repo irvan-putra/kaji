@@ -35,8 +35,21 @@ def pages():
 
 
 dates = {}
+undated = []
 for path in pages():
-    dates[path] = created_from_git(path)
+    value = created_from_git(path)
+    if not value:
+        # A page that is not committed yet has no commit that added it, and an empty date
+        # would render as no timestamp at all. Say which pages, rather than writing "".
+        undated.append(path)
+    dates[path] = value
+
+if undated:
+    raise SystemExit(
+        "no commit adds these pages yet, so they have no date: "
+        + ", ".join(undated)
+        + ". Commit the page first, then run this again."
+    )
 
 out = root / "gallery" / "page-dates.json"
 out.write_text(json.dumps(dict(sorted(dates.items())), indent=1) + "\n")
