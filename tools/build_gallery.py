@@ -177,20 +177,32 @@ def web():
     )
 
 
+_page_dates = None
+
+
+def page_dates():
+    global _page_dates
+    if _page_dates is None:
+        _page_dates = json.loads((root / "gallery" / "page-dates.json").read_text())
+    return _page_dates
+
+
 def created(repo_path):
-    # The first commit that added a page is its creation timestamp. Needs full
-    # git history (the CI staleness check checks out with fetch-depth: 0).
-    try:
-        out = subprocess.run(
-            ["git", "log", "--diff-filter=A", "--format=%aI", "--", repo_path],
-            cwd=root,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.split()
-        return out[-1] if out else ""
-    except Exception:
-        return ""
+    # The date a page was published is recorded in gallery/page-dates.json, not read from
+    # git. A commit date moves under an amend or a rebase - the author rewrite that landed
+    # the Cheetah page moved its commit by three minutes - and the generated index then
+    # disagreed with its own source through no change to any page. The manifest is the
+    # source of truth; tools/make_page_dates.py writes it from history once.
+    #
+    # A page with no entry fails the build rather than silently getting today's date or an
+    # empty one, so a new page cannot be published without a date being chosen for it.
+    dates = page_dates()
+    if repo_path not in dates:
+        raise SystemExit(
+            f"gallery/page-dates.json has no date for {repo_path}. "
+            "Add one, or run tools/make_page_dates.py on a full clone to regenerate it."
+        )
+    return dates[repo_path]
 
 
 def _created_key(iso):
