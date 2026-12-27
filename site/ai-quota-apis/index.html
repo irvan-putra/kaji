@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI quota APIs: what gets an account suspended</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      table {
+        table-layout: auto;
+      }
+      th,
+      td {
+        vertical-align: top;
+      }
+      td code {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research &middot; 27 Dec 2026</nav>
+      <h1>
+        Reading your AI quota: what the terms allow, and what gets an account
+        suspended
+      </h1>
+      <p>
+        On 27 December 2026 Irvan asked whether Google really bans people who
+        build harnesses, dashboards or monitoring that read Gemini quota and
+        limits through its internal API, and what the other providers' stance
+        is. The claim as it circulates bundles three things that need
+        separating: reading quota, how you read it, and what the punishment is.
+      </p>
+      <div class="callout">
+        <b>Half true, and the wrong half is the loud one.</b> Google does
+        suspend access for third-party tools that use an Antigravity login's
+        OAuth token to call Antigravity's own quota endpoints. It does not close
+        the Google account for it, and it does not ban quota dashboards as a
+        category: it documents a quota command for exactly that, and a whole API
+        for the paid Gemini product. Everything below was read on 27 Dec 2026;
+        nothing was called or tested.
+      </div>
+
+      <h2 id="short-version">
+        The short version<button
+          class="permalink"
+          type="button"
+          data-section="short-version"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>True:</b> the Antigravity terms forbid using its credentials
+          "directly within third-party software", Google's February 2026 ban
+          wave was announced as being about "3rd party tools or proxies to
+          access Antigravity resources and quotas", and at least four tools
+          removed exactly that code in November and December 2026.
+        </li>
+        <li>
+          <b>False:</b> that it costs you your Google account. Google's own
+          statement of 29 November 2026 says a policy violation disables that
+          one service, after a warning, and "would not affect access to the rest
+          of your Google account". The suspension that went viral was an
+          anti-hijacking false positive.
+        </li>
+        <li>
+          <b>False:</b> that dashboards and monitors are banned as a category.
+          Google documents the Cloud Quotas API, the Cloud Monitoring figures
+          behind its own dashboards, and <code>agy usage --json</code>,
+          described in its docs as the form "for scripts".
+        </li>
+        <li>
+          <b>Not found anywhere else:</b> none of OpenAI, Anthropic, xAI,
+          Mistral, Cohere or Groq restricts reading your own usage. Four publish
+          organisation-level usage and rate-limit APIs; two publish limits and
+          console dashboards. Their terms ban circumventing limits, not
+          measuring them.
+        </li>
+      </ul>
+
+      <h2 id="antigravity-terms">
+        What the Antigravity terms actually say<button
+          class="permalink"
+          type="button"
+          data-section="antigravity-terms"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Section 6 of the
+        <a href="https://antigravity.google/terms/"
+          >Antigravity Additional Terms of Service</a
+        >
+        is the operative text. It forbids:
+      </p>
+      <blockquote>
+        <p>
+          (a) using entitlements or credentials (such as OAuth tokens) provided
+          by the Antigravity service directly within third-party software,
+          tools, or services outside the official Antigravity runtime; (b)
+          modifying or bypassing the Antigravity runtime, or repurposing the
+          Antigravity harness to act as a raw model proxy for an external agent
+          loop or inference backend; or (c) sharing, pooling, or reselling
+          individual entitlements across multiple users.
+        </p>
+      </blockquote>
+      <p>And it permits:</p>
+      <blockquote>
+        <p>
+          running the unmodified Antigravity harness through its supported
+          interfaces, such as wrapping it with a third-party user interface
+          (e.g., via agent client protocol), calling it as a tool or subagent
+          from another harness, using the Antigravity CLI in headless mode, or
+          configuring it through supported customization and extension
+          mechanisms.
+        </p>
+      </blockquote>
+      <p>
+        The same section sets the penalty: "Violations may result in suspension
+        of your Antigravity access with an appeal path for re-enablement. This
+        will have no impact on your broader Google account." The
+        <a href="https://antigravity.google/docs/faq/">FAQ</a> repeats both
+        halves in plain words and reaches the quota case without naming it: "you
+        may not use Antigravity entitlements or credentials (such as OAuth
+        tokens) directly inside third-party software, tools, or services outside
+        the official Antigravity runtime".
+      </p>
+      <p>
+        So a harness that wraps the unmodified runtime over ACP is fine, and a
+        harness that takes the token and calls the backend itself is the
+        violation, whatever it does with the answer.
+      </p>
+
+      <h2 id="quota-case">
+        The quota case specifically<button
+          class="permalink"
+          type="button"
+          data-section="quota-case"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Two threads on Google's AI developer forum put the question directly. On
+        20 November 2026 an iOS developer building a usage tracker asked whether
+        a read-only quota call with the user's Google sign-in was allowed, and
+        reported the quota request returning <code>403 SERVICE_DISABLED</code>.
+        On 22 November 2026 a developer building a terminal app asked whether
+        running <code>agy -p /usage</code>, or reusing the OAuth token to call
+        <code>retrieveUserQuotaSummary</code>, was acceptable. The replies, on
+        23 November, say there is "no public read-only quota API, OAuth scope,
+        or developer access program", that reusing or reading a user's
+        Antigravity OAuth token "is not permitted under our Terms of Service and
+        FAQ and can result in account suspension", and that users should check
+        quota in the official client or CLI.
+      </p>
+      <p>
+        One caveat about those replies: the answering account carries the
+        forum's "Regular" badge, not a Google staff badge, so treat them as an
+        experienced reading of the published terms rather than as a company
+        statement. The terms and the FAQ are the company statement, and they say
+        the same thing.
+      </p>
+      <p>
+        The enforcement record is real, and Google announced it. On 27 February
+        2026 a Gemini CLI maintainer wrote in
+        <a href="https://github.com/google-gemini/gemini-cli/discussions/20632"
+          >discussion 20632</a
+        >
+        that a wave of Antigravity bans had gone out "to address violations of
+        the Antigravity Terms of Service (ToS), specifically the use of 3rd
+        party tools or proxies to access Antigravity resources and quotas", that
+        the bans also caught Gemini CLI users through a shared backend layer,
+        that affected accounts were being unbanned system-wide, and that a
+        flagged account would from then on get an email, a self-service form and
+        automatic reinstatement on recertifying that "bypassing system measures
+        or circumventing usage limits is prohibited", with a second violation
+        permanent. On 18 March 2026
+        <a href="https://github.com/google-gemini/gemini-cli/discussions/22970"
+          >the Gemini CLI service update</a
+        >
+        announced "more robust detection for policy-violating use cases (e.g.
+        using Gemini CLI oAuth with third-party software)" and pointed users at
+        their own API keys "to get direct control over your own quotas and
+        billing".
+      </p>
+      <p>
+        The effect on tools is in their own repositories.
+        <a href="https://github.com/pingdotgg/t3code/pull/43026"
+          >T3 Code pull request 43026</a
+        >, merged 25 November 2026, deleted 1,842 lines that read Antigravity
+        quota from <code>cloudcode-pa.googleapis.com</code>
+        (<code>retrieveUserQuotaSummary</code>,
+        <code>fetchAvailableModels</code>); its description says "Antigravity
+        supports only ACP for external clients. Google told us that calling its
+        internal APIs can get an account flagged."
+        <a href="https://nowdex.app/blog/antigravity-account-risk/"
+          >Nowdex's notice</a
+        >
+        of 27 November 2026 warns its own users that this is how it reads quota
+        and offers a disconnect switch.
+        <a href="https://github.com/steipete/CodexBar/issues/5420"
+          >CodexBar issue 5420</a
+        >
+        of 7 December 2026 proposes dropping the OAuth and local-server probes
+        and keeping <code>agy usage --json</code>, the status-line hook and an
+        offline count.
+        <a href="https://github.com/robinebers/openusage/issues/1739"
+          >OpenUsage issue 1739</a
+        >
+        records the same internal endpoint, called while identifying as
+        <code>antigravity/hub/2.24.0</code>.
+      </p>
+      <p>
+        There is also a documented way to do it. The
+        <a href="https://antigravity.google/docs/cli/commands/usage/"
+          >Antigravity CLI usage docs</a
+        >
+        describe <code>agy usage</code> as checking quota without starting a
+        session, and <code>agy usage --json</code> as the same output "for
+        scripts", identical to <code>agy -p "/usage"</code>, unavailable when
+        you sign in with a Gemini API key. A single-account dashboard can be
+        built on that. A multi-account dashboard, which is what the suspended
+        tools were doing, cannot: the command reads whichever account the CLI is
+        signed into.
+      </p>
+
+      <h2 id="google-apis">
+        What Google does provide, on the paid API<button
+          class="permalink"
+          type="button"
+          data-section="google-apis"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The Gemini API's quota story on Google Cloud is documented and meant to
+        be automated. The
+        <a href="https://cloud.google.com/docs/quotas/reference/rest"
+          >Cloud Quotas API</a
+        >
+        "provides Google Cloud service consumers with management and
+        observability for resource usage, quotas, and restrictions of the
+        services they consume", and its
+        <a href="https://docs.cloud.google.com/docs/quotas/api-overview"
+          >overview</a
+        >
+        describes automating adjustments when a resource reaches 80% of quota,
+        cloning quota configurations across projects and serving customer quota
+        requests. The
+        <a href="https://aistudio.google.com/docs/troubleshoot-ai-studio"
+          >AI Studio troubleshooting page</a
+        >
+        lists the permissions behind its own dashboards: the usage dashboard
+        needs <code>monitoring.timeSeries.list</code>, the rate limit dashboard
+        needs <code>cloudquotas.quotas.get</code>, and the Viewer role can see
+        dashboards without changing keys. Google's own quota UI is built on the
+        interfaces a third party would call.
+      </p>
+      <p>
+        Two clauses bound how you may use them. Section 4d of the
+        <a href="https://developers.google.com/terms">Google APIs Terms</a>:
+        "Google sets and enforces limits on your use of the APIs ... You agree
+        to, and will not attempt to circumvent, such limitations documented with
+        each API." The
+        <a href="https://cloud.google.com/terms/aup"
+          >Cloud Acceptable Use Policy</a
+        >
+        forbids using the services "to alter, disable, interfere with or
+        circumvent any aspect of the Services" or to "test or reverse-engineer
+        the Services in order to find limitations or vulnerabilities". Reading a
+        documented quota is not circumvention. Reading an undocumented endpoint
+        to get around what the documented one does not expose is much harder to
+        defend.
+      </p>
+
+      <h2 id="account-bans">
+        The account ban that was not<button
+          class="permalink"
+          type="button"
+          data-section="account-bans"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The story that made this gossip travel is the one Google answered
+        directly. On 29 November 2026 Google
+        <a
+          href="https://blog.google/innovation-and-ai/technology/safety-security/google-account-suspensions-recovery-update/"
+          >published an update</a
+        >
+        saying a widely shared suspension was "a mistake on our part", that its
+        automated systems look for signs of account hijacking, that "this
+        temporary account suspension was not the result of Antigravity or Gemini
+        usage", and that for actual policy violations "our standard approach is
+        to disable access to that particular service (and we would warn the user
+        first). If that service is disabled, it would not affect access to the
+        rest of your Google account."
+      </p>
+      <p>
+        The same month Google opened an officially supported route for
+        third-party agents: a pilot, through 9 January 2027, letting Google AI
+        Ultra subscribers use Gemini 4 in seven named coding agents with a
+        separate allowance. The
+        <a
+          href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+          >announcement</a
+        >
+        is explicit: "Only connect your Google AI Ultra plan to officially
+        listed eligible apps ... Using your subscription in unlisted apps,
+        unofficial plugins, or proxies may result in permanent loss of access to
+        this feature", and "Reusing an Antigravity login or unofficial plugin in
+        a third-party app remains against Antigravity's Terms of Service." That
+        is the clearest statement of the line: the account and the app can be
+        supported; the borrowed Antigravity credential cannot.
+      </p>
+
+      <h2 id="other-providers">
+        The other providers<button
+          class="permalink"
+          type="button"
+          data-section="other-providers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        All six document how to read usage, and none of the terms I read
+        restricts building a dashboard on it.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Documented way to read usage and limits</th>
+            <th>Who can call it</th>
+            <th>Terms on building on it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <a
+                href="https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage"
+                >OpenAI</a
+              >
+            </td>
+            <td>
+              Admin API usage and costs endpoints; the Analytics usage
+              dashboard; rate-limit headers on every response
+            </td>
+            <td>Organisation owners and admins with an admin key</td>
+            <td>
+              Services Agreement 3.3(i) forbids violating or circumventing usage
+              limits; reading them is the documented path
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a
+                href="https://platform.claude.com/docs/en/manage-claude/rate-limits-api"
+                >Anthropic</a
+              >
+            </td>
+            <td>
+              Admin API Rate Limits API
+              (<code>/v1/organizations/rate_limits</code>); Usage and Cost
+              Analytics API (beta); the legacy usage and cost API
+            </td>
+            <td>
+              Claude Console organisations only, not the claude.ai Team plan,
+              not an individual account
+            </td>
+            <td>
+              Commercial Terms D.4 forbids building a competing product or
+              reselling the service
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="https://docs.grok.com/developers/management-api-guide"
+                >xAI</a
+              >
+            </td>
+            <td>
+              Management API at <code>management-api.x.ai</code> with a separate
+              management key; Usage Explorer in the console; rate-limit docs
+            </td>
+            <td>Enterprise and team admins</td>
+            <td>
+              The Management API exists to be automated; no monitoring
+              restriction found
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="https://docs.mistral.ai/admin/admin-api/usage-metrics"
+                >Mistral</a
+              >
+            </td>
+            <td>
+              Admin API usage metrics and rate-limit endpoints; billing usage
+              and product analytics
+            </td>
+            <td>Organisation admins with an admin key</td>
+            <td>No monitoring restriction found</td>
+          </tr>
+          <tr>
+            <td>
+              <a href="https://docs.cohere.com/docs/rate-limits">Cohere</a>
+            </td>
+            <td>
+              Rate limits by key type and model; the console keys page; trial
+              keys capped at 1,000 calls a month
+            </td>
+            <td>Any account holder</td>
+            <td>
+              No usage API found in the docs read; nothing forbids a dashboard
+              over the documented limits
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="https://console.groq.com/docs/rate-limits">Groq</a>
+            </td>
+            <td>
+              Organisation-level limits returned in response headers; console
+              Usage, Metrics and Limits pages; Projects
+            </td>
+            <td>Organisation members</td>
+            <td>No monitoring restriction found</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The gap that matters for this gossip is subscriptions rather than APIs.
+        None of the six documents a quota API for a consumer chat subscription:
+        the documented interfaces are organisation-level, keyed to admin
+        credentials and priced for API customers. A dashboard for a personal
+        Gemini, ChatGPT or Claude subscription has no supported interface to
+        call, which is exactly why the tools that wanted one ended up on
+        internal endpoints.
+      </p>
+
+      <h2 id="documented-vs-rumour">
+        Documented and rumour, side by side<button
+          class="permalink"
+          type="button"
+          data-section="documented-vs-rumour"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Claim</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              Google bans tools that read Gemini quota through internal APIs
+            </td>
+            <td>
+              <b>True</b> for Antigravity consumer plans: terms section 6(a),
+              the FAQ, and the February 2026 announcement that names "resources
+              and quotas"
+            </td>
+          </tr>
+          <tr>
+            <td>Google bans the whole Google account for it</td>
+            <td>
+              <b>False</b> as policy: the 29 November 2026 statement says the
+              service is disabled, the account is not
+            </td>
+          </tr>
+          <tr>
+            <td>Google bans quota dashboards as a category</td>
+            <td>
+              <b>False</b>: the Cloud Quotas API, Cloud Monitoring and
+              <code>agy usage --json</code> are documented and meant to be used
+            </td>
+          </tr>
+          <tr>
+            <td>Google bans harnesses</td>
+            <td>
+              <b>Partly</b>: wrapping the unmodified runtime over ACP or
+              headless is permitted; reusing credentials or acting as a raw
+              model proxy is not
+            </td>
+          </tr>
+          <tr>
+            <td>Other providers ban quota dashboards</td>
+            <td>
+              <b>Not found</b>: all six publish usage or limit interfaces, and
+              none of the terms read restricts reading your own usage
+            </td>
+          </tr>
+          <tr>
+            <td>
+              The viral account ban came from using Gemini with a third-party
+              tool
+            </td>
+            <td>
+              <b>False</b> per Google: an anti-hijacking false positive, and the
+              account was restored
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="if-you-build-one">
+        If you build one<button
+          class="permalink"
+          type="button"
+          data-section="if-you-build-one"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Read quota through the documented interface for the account type you
+          have: Cloud Quotas API and Cloud Monitoring for a paid Gemini project,
+          <code>agy usage --json</code> for one Antigravity login, an admin
+          usage API for an organisation.
+        </li>
+        <li>
+          Never reuse a first-party client's OAuth token, keyring entry or user
+          agent to call a backend the vendor has not published. That is the
+          specific act the Antigravity terms and every enforcement report
+          describe.
+        </li>
+        <li>
+          Do not build a multi-account view on a single-account command. The
+          supported command reads the signed-in account; looping it over saved
+          accounts is the pattern the suspended tools used.
+        </li>
+        <li>
+          Keep the appeal path visible. Antigravity suspensions carry one, and
+          Google says the rest of the account is untouched, so a user who hits
+          it needs to know where to go.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://antigravity.google/terms/"
+            >Google Antigravity Additional Terms of Service</a
+          >: section 6, read 27 Dec 2026.
+        </li>
+        <li>
+          <a href="https://antigravity.google/docs/faq/">Antigravity FAQ</a>:
+          the third-party software and headless-mode answers.
+        </li>
+        <li>
+          <a href="https://antigravity.google/docs/cli/commands/usage/"
+            >Antigravity CLI: model quotas (/usage)</a
+          >: <code>agy usage</code> and <code>--json</code> for scripts.
+        </li>
+        <li>
+          <a
+            href="https://discuss.ai.google.dev/t/is-there-a-supported-read-only-quota-api-for-antigravity-personal-accounts/203171"
+            >Forum thread 203171</a
+          >, 20 November 2026, and
+          <a
+            href="https://discuss.ai.google.dev/t/is-read-only-usage-quota-checking-allowed-for-third-party-apps-cli-usage-vs-oauth-token/203779"
+            >thread 203779</a
+          >, 22 November 2026, with replies on 23 November.
+        </li>
+        <li>
+          <a
+            href="https://github.com/google-gemini/gemini-cli/discussions/20632"
+            >Gemini CLI discussion 20632</a
+          >, 27 February 2026: Antigravity bans, the unban, and the
+          recertification path.
+        </li>
+        <li>
+          <a
+            href="https://github.com/google-gemini/gemini-cli/discussions/22970"
+            >Gemini CLI discussion 22970</a
+          >, 18 March 2026: abuse detection and traffic priority.
+        </li>
+        <li>
+          <a
+            href="https://blog.google/innovation-and-ai/technology/safety-security/google-account-suspensions-recovery-update/"
+            >An update on Google Account suspensions and recovery</a
+          >, 29 November 2026.
+        </li>
+        <li>
+          <a
+            href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+            >Use your Google AI Ultra plan in eligible coding agents</a
+          >, 9 December 2026, and the
+          <a
+            href="https://aistudio.google.com/docs/google-ai-plan-in-other-apps"
+            >user guide</a
+          >.
+        </li>
+        <li>
+          <a href="https://docs.cloud.google.com/docs/quotas/api-overview"
+            >Cloud Quotas API overview</a
+          >
+          and the
+          <a href="https://cloud.google.com/docs/quotas/reference/rest"
+            >REST reference</a
+          >.
+        </li>
+        <li>
+          <a href="https://developers.google.com/terms"
+            >Google APIs Terms of Service</a
+          >, section 4d, and the
+          <a href="https://cloud.google.com/terms/aup"
+            >Cloud Acceptable Use Policy</a
+          >.
+        </li>
+        <li>
+          <a href="https://aistudio.google.com/docs/troubleshoot-ai-studio"
+            >Troubleshoot Google AI Studio</a
+          >: the permissions behind the usage and rate-limit dashboards.
+        </li>
+        <li>
+          <a href="https://github.com/pingdotgg/t3code/pull/43026"
+            >T3 Code pull request 43026</a
+          >, merged 25 November 2026; and
+          <a href="https://nowdex.app/blog/antigravity-account-risk/"
+            >Nowdex's notice</a
+          >, 27 November 2026.
+        </li>
+        <li>
+          <a href="https://github.com/steipete/CodexBar/issues/5420"
+            >CodexBar issue 5420</a
+          >, 7 December 2026, and
+          <a href="https://github.com/robinebers/openusage/issues/1739"
+            >OpenUsage issue 1739</a
+          >, 26 November 2026.
+        </li>
+        <li>
+          Provider pages:
+          <a
+            href="https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage"
+            >OpenAI usage and costs</a
+          >,
+          <a
+            href="https://help.openai.com/en/articles/10478918-reviewing-api-usage-and-costs"
+            >OpenAI's usage help page</a
+          >,
+          <a href="https://openai.com/policies/services-agreement/"
+            >OpenAI Services Agreement</a
+          >,
+          <a
+            href="https://platform.claude.com/docs/en/manage-claude/rate-limits-api"
+            >Anthropic Rate Limits API</a
+          >,
+          <a
+            href="https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api"
+            >Anthropic Usage and Cost Analytics API</a
+          >,
+          <a href="https://www.anthropic.com/legal/commercial-terms"
+            >Anthropic Commercial Terms</a
+          >,
+          <a href="https://docs.grok.com/developers/management-api-guide"
+            >xAI Management API</a
+          >,
+          <a href="https://docs.grok.com/console/usage">xAI Usage Explorer</a>,
+          <a href="https://docs.mistral.ai/admin/admin-api/usage-metrics"
+            >Mistral usage metrics</a
+          >,
+          <a href="https://docs.cohere.com/docs/rate-limits"
+            >Cohere rate limits</a
+          >,
+          <a href="https://console.groq.com/docs/rate-limits"
+            >Groq rate limits</a
+          >.
+        </li>
+      </ul>
+
+      <h2 id="not-checked">
+        What was not checked<button
+          class="permalink"
+          type="button"
+          data-section="not-checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        No account was created, no API called, no quota read. No enforcement
+        action is documented publicly by name: the February 2026 announcement
+        and the November 2026 statement are the company's own words, and the
+        tool changes are the tools' own commits, but no list of suspended
+        accounts exists to inspect. The forum answers quoted carry a "Regular"
+        badge rather than a Google staff badge.
+      </p>
+      <p>
+        One contradiction is left standing: the FAQ permits wrapping the
+        unmodified harness, including headless CLI use, while a forum reply says
+        running <code>agy -p /usage</code> from a third-party app "is not
+        supported under consumer plans". The newer documented
+        <code>agy usage --json</code> is the safer reading, and Google has not
+        reconciled the two in anything I read. xAI's per-response
+        <code>cost_in_usd_ticks</code> field and its billing semantics were seen
+        only in secondary write-ups and are not relied on here.
+      </p>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
