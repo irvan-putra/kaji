@@ -162,11 +162,18 @@
         milestones. The map that is live now is a 5 by 5 grid of progress rings.
       </p>
       <div class="note">
-        <b>Short answer.</b> Take <b>B</b>, the forest, with a path opening into
-        its own branches. It is the only one of the three whose picture is the
-        structure sanggup actually has, it is the only one that can show the
-        talk and slides runs separately, and it names all 25 paths at phone
-        width. <b>A</b> looks most like a game and is the least true;
+        <b>Decided 13 December 2026: none of the three.</b> He set the map's job
+        himself, and the answer was the relatedness landscape, variant 2, which
+        is
+        <a href="../sanggup-skill-landscape/">the next page in this review</a>.
+        The three shapes below stay as the comparison they were.
+      </div>
+      <div class="note">
+        <b>What this page argued.</b> Take <b>B</b>, the forest, with a path
+        opening into its own branches. It is the only one of the three whose
+        picture is the structure sanggup actually has, it is the only one that
+        can show the talk and slides runs separately, and it names all 25 paths
+        at phone width. <b>A</b> looks most like a game and is the least true;
         <b>C</b> is the cheapest and quietly lies about the order.
       </div>
       <p>
@@ -539,7 +546,7 @@
       </p>
 
       <h2 id="ruling">
-        Your call<button
+        His call<button
           class="permalink"
           type="button"
           data-section="ruling"
@@ -549,84 +556,27 @@
           #
         </button>
       </h2>
-      <div class="choices">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="pick"
-            value="A"
-            data-fid="pick"
-            data-title="A: the constellation, 25 nodes in six groups with connectors"
-          /><span
-            ><b>A. The constellation</b><br /><span class="detail"
-              >25 icon nodes in six groups with connectors, no names at phone
-              width, about 2 days, invents prerequisites</span
-            ></span
-          ></label
-        >
-        <label class="choice"
-          ><input
-            type="radio"
-            name="pick"
-            value="B"
-            data-fid="pick"
-            data-title="B: the forest, 25 branches with stage leaves, paths open in place"
-          /><span
-            ><b>B. The forest</b><span class="tag">MY PICK</span><br /><span
-              class="detail"
-              >one trunk, 25 named branches, 305 ticks, a path opens into its
-              own branches, about 1 day</span
-            ></span
-          ></label
-        >
-        <label class="choice"
-          ><input
-            type="radio"
-            name="pick"
-            value="C"
-            data-fid="pick"
-            data-title="C: the route, 25 paths as stations along one road"
-          /><span
-            ><b>C. The route</b><br /><span class="detail"
-              >one snake road, 25 named stations, counts only, about half a day,
-              invents an order</span
-            ></span
-          ></label
-        >
-      </div>
-      <label class="notelabel" for="note-a">Note on A</label>
-      <textarea
-        id="note-a"
-        data-note="a"
-        rows="2"
-        placeholder="Optional"
-      ></textarea>
-      <label class="notelabel" for="note-b">Note on B</label>
-      <textarea
-        id="note-b"
-        data-note="b"
-        rows="2"
-        placeholder="Optional"
-      ></textarea>
-      <label class="notelabel" for="note-c">Note on C</label>
-      <textarea
-        id="note-c"
-        data-note="c"
-        rows="2"
-        placeholder="Optional"
-      ></textarea>
-      <label class="notelabel" for="notes">Anything for the whole page</label>
-      <textarea id="notes" rows="3" placeholder="Optional"></textarea>
       <p>
-        <button type="button" id="copy">Copy my ruling</button>
-        <span class="muted" id="status"></span>
+        <strong
+          >Decided 13 December 2026: draw none of A, B or C. The map becomes the
+          relatedness landscape, variant 2.</strong
+        >
+        Standing on one skill, what is near enough to be worth a look, with the
+        22 shared steps drawn faintly. The three shapes below all answer a
+        different question: which picture of the 305 stages is most honest.
       </p>
-      <textarea
-        id="result"
-        rows="10"
-        readonly
-        aria-label="The result, as text"
-      ></textarea>
+      <p>
+        His words, 20:09 that evening: "My intention for the map is for the
+        student to know which skills may interesting them next, and so maybe
+        mapping them as relative to each other might be more useful". Then, at
+        20:25: "yeah let's do variant 2, and keep the numbers and scripts ready
+        inside sanggup so when we update skills, it can be regenerated".
+      </p>
+      <p>
+        What shipped is that landscape with a hand-placed layout, on its own Map
+        tab rather than on home. The forest (B), the constellation (A) and the
+        route (C) were the three on this page.
+      </p>
 
       <footer>
         <p>
@@ -641,109 +591,21 @@
       </footer>
     </main>
     <script>
-      const key = "kaji-sanggup-map-review-v1";
-      const radios = [
-        ...document.querySelectorAll("input[type=radio][data-fid]"),
-      ];
-      const notes = [...document.querySelectorAll("textarea[data-note]")];
-
-      function load() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(key) || "{}");
-          radios.forEach((r) => {
-            r.checked = saved.pick === r.value;
-          });
-          notes.forEach((t) => {
-            t.value = saved["note-" + t.dataset.note] || "";
-          });
-          document.getElementById("notes").value = saved.notes || "";
-        } catch (e) {}
-      }
-
-      function save() {
-        const state = {};
-        radios.forEach((r) => {
-          if (r.checked) state.pick = r.value;
-        });
-        notes.forEach((t) => {
-          if (t.value.trim()) state["note-" + t.dataset.note] = t.value;
-        });
-        const overall = document.getElementById("notes").value;
-        if (overall.trim()) state.notes = overall;
-        try {
-          localStorage.setItem(key, JSON.stringify(state));
-        } catch (e) {}
-      }
-
-      function reviewText() {
-        const lines = ["Sanggup map review, 13 Dec 2026", ""];
-        const picked = radios.find((r) => r.checked);
-        lines.push(
-          picked
-            ? "- Pick: " + picked.value + " (" + picked.dataset.title + ")"
-            : "- Pick: not answered yet",
-        );
-        notes.forEach((t) => {
-          const note = t.value.trim();
-          if (note)
-            lines.push(
-              "- Note on " + t.dataset.note.toUpperCase() + ": " + note,
-            );
-        });
-        const overall = document.getElementById("notes").value.trim();
-        if (overall) lines.push("", "Notes for the whole page: " + overall);
-        lines.push(
-          "",
-          picked ? "Answered: 1 of 1 choices." : "Answered: 0 of 1 choices.",
-        );
-        lines.push(
-          "Scope: the map only. The live 5 by 5 map stays until this comes back.",
-        );
-        return lines.join("\n");
-      }
-
-      function update() {
-        document.getElementById("result").value = reviewText();
-        save();
-      }
-
-      load();
-      radios.forEach((r) => r.addEventListener("change", update));
-      notes.forEach((t) => t.addEventListener("input", update));
-      document.getElementById("notes").addEventListener("input", update);
-      update();
-
-      document.getElementById("copy").onclick = async () => {
-        update();
-        const text = reviewText();
-        try {
-          await navigator.clipboard.writeText(text);
-          document.getElementById("status").textContent =
-            "Copied. Paste it into the chat.";
-        } catch (e) {
-          const box = document.getElementById("result");
-          box.focus();
-          box.select();
-          document.getElementById("status").textContent =
-            "Select the text below and copy it.";
-        }
-      };
-
       document.addEventListener("click", async (event) => {
         const button = event.target.closest(".permalink");
         if (!button) return;
-        const original = button.textContent;
-        const url =
-          location.origin + location.pathname + "#" + button.dataset.section;
+        const url = new URL(location.href);
+        url.hash = button.dataset.section;
+        history.replaceState(null, "", url);
         try {
-          await navigator.clipboard.writeText(url);
+          await navigator.clipboard.writeText(url.href);
           button.textContent = "Copied";
-        } catch (e) {
-          button.textContent = "Copy failed";
+          setTimeout(() => {
+            button.textContent = "#";
+          }, 1400);
+        } catch {
+          button.textContent = "#";
         }
-        window.setTimeout(() => {
-          button.textContent = original;
-        }, 1600);
       });
     </script>
   </body>
