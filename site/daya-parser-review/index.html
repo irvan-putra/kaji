@@ -70,16 +70,18 @@
     <nav><a href="../">Kaji</a> / Daya review</nav>
     <main>
       <p class="tag">
-        REVIEW &middot; ONE CHOICE AND ONE FIX &middot; NOTHING IN DAYA CHANGES
-        UNTIL YOU ANSWER &middot; FACTS CHECKED 27 DEC 2026
+        DECISION RECORD &middot; BOTH ANSWERED 27 DEC 2026 &middot; WORK STARTED
+        &middot; FACTS CHECKED 27 DEC 2026
       </p>
       <h1>Daya: two sentences the parser gets wrong</h1>
 
       <p>
-        Two things in how daya reads a sentence came out of the same sweep. The
-        first is a choice between two ways to fix it. The second is a plain bug
-        that is being fixed to match what daya already does elsewhere, and you
-        can say if you would rather it stayed as it is.
+        Two things in how daya reads a sentence came out of the same sweep. He
+        answered both on 27 December 2026: the first takes option A, the name in
+        either position, and the second is fixed to match the default reader.
+        His scope was these two changes and nothing else in daya. The work
+        starts now, and this page carries the commits and the test evidence as
+        they land.
       </p>
 
       <h2 id="name">
@@ -116,60 +118,27 @@
         listen. The empty list is the outcome that should not survive whichever
         way this is answered.
       </div>
-      <p>Two ways to answer it:</p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="fix"
-            value="A. Take the name in either position"
-          />A. Take the name in either position</label
-        >
-        <p>
-          The middle form builds the list the person meant: Groceries, with milk
-          in it. Nothing about the end form changes, and no name is ever
-          invented.
-        </p>
-        <p>
-          <b>What it costs:</b> daya learns a second shape for the same
-          sentence, and every phrasing that shape allows needs a test behind it,
-          so there is more surface to keep working than there is today.
-        </p>
-        <p>
-          <b>What it deliberately does not do:</b> it does not accept a name
-          anywhere else in the sentence, and it does not touch any other part of
-          how a list is described.
-        </p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="fix"
-            value="B. Refuse the middle position"
-          />B. Refuse the middle position</label
-        >
-        <p>
-          Daya stops instead of building, and shows the same "Supported
-          phrasings" message it already gives for the other wrong form, the one
-          that ends by showing how to add a name.
-        </p>
-        <p>
-          <b>What it costs:</b> the person has to write the sentence again in
-          the documented order. The message tells them how, so it is one retype
-          rather than a puzzle.
-        </p>
-        <p>
-          <b>What it deliberately does not do:</b> it does not add a phrasing,
-          and it keeps one documented order for everyone.
-        </p>
-      </section>
       <p>
-        <b>What I would do: A.</b> The wrong output comes from people writing
-        what reads naturally, and refusing them costs them the sentence they
-        meant to write. If you would rather keep one documented order and one
-        shape to test, B is a fair answer, and the price is written above: one
-        retype, with a message that says what to do.
+        <strong
+          >Decided 27 December 2026: A, take the name in either
+          position.</strong
+        >
+        The middle form builds the list the person meant: Groceries, with milk
+        in it. Nothing about the end form changes, and no name is ever invented.
+      </p>
+      <p>
+        What it costs: daya learns a second shape for the same sentence, and
+        every phrasing that shape allows needs a test behind it, so there is
+        more surface to keep working than there is today. What it deliberately
+        does not do: it does not accept a name anywhere else in the sentence,
+        and it does not touch any other part of how a list is described.
+      </p>
+      <p class="muted">
+        The other answer was B, refuse the middle position with the same
+        "Supported phrasings" message the parser already gives for the other
+        wrong form. It was the smaller change, and it cost the person one
+        retype. He took A because the wrong output comes from people writing
+        what reads naturally.
       </p>
 
       <h2 id="first-item">
@@ -204,12 +173,14 @@
         because the automatic path stops at the default one first. That is why
         nothing caught it before.
       </p>
-      <div class="note">
-        <b>What is happening to it.</b> It is being fixed to match the default
-        reader, so both give the same clean list. Nothing else about that reader
-        changes. If you would rather it stayed loose, say so and it stays; that
-        is the only thing to confirm on this item, and a note below is enough.
-      </div>
+      <p>
+        <strong
+          >Decided 27 December 2026: fix it to match the default reader.</strong
+        >
+        Both readers then give the same clean list, and nothing else about that
+        reader changes. This was a confirm rather than a choice, and he
+        confirmed it.
+      </p>
 
       <h2 id="scope">
         What this does not change<button
@@ -222,7 +193,9 @@
         </button>
       </h2>
       <ul>
-        <li>Nothing in daya changes until you answer.</li>
+        <li>
+          His scope was these two changes only; nothing else in daya changes.
+        </li>
         <li>
           The end-position form keeps working exactly as it does now, whichever
           answer you give on item 1.
@@ -233,8 +206,32 @@
         <li>Nothing is released off the back of this page.</li>
       </ul>
 
+      <h2 id="landed">
+        What landed<button
+          type="button"
+          class="permalink"
+          data-section="landed"
+          aria-label="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The work starts now, on the two issues this page came from:
+        <a href="https://github.com/irvan-putra/daya/issues/35">issue 35</a> for
+        the name in the middle, taken as option A, and
+        <a href="https://github.com/irvan-putra/daya/issues/36">issue 36</a> for
+        the first item swallowing the introducing phrase, fixed to match the
+        default reader.
+      </p>
+      <p>
+        This section carries the commit for each and the test evidence when they
+        land: a test that fails on today's code and passes on the change, for
+        each of the two.
+      </p>
+
       <h2 id="review">
-        Return your review<button
+        Nothing to answer<button
           type="button"
           class="permalink"
           data-section="review"
@@ -244,24 +241,8 @@
         </button>
       </h2>
       <p>
-        Item 1 needs A or B. Item 2 needs nothing unless you want it left loose,
-        and a note is enough for that.
-      </p>
-      <label for="notes">Anything to adjust</label
-      ><textarea id="notes" placeholder="Optional notes"></textarea>
-      <p>
-        <button type="button" id="copy">Copy my review as text</button>
-        <span id="status" role="status"></span>
-      </p>
-      <textarea
-        id="result"
-        readonly
-        aria-label="Review text ready to copy"
-      ></textarea>
-      <p class="muted">
-        Selections stay in this browser. Nothing is sent. Paste the review into
-        your conversation when ready. A choice covers only these two changes,
-        not unrelated work.
+        Both answers are recorded above, with the date he gave them. Nothing to
+        copy and nothing to send back.
       </p>
 
       <footer>
@@ -273,62 +254,11 @@
         &middot;
         <a href="https://github.com/irvan-putra/daya">Daya source</a>
         <br />
-        AI-written review, 27 Dec 2026. Nothing was changed to write it.
+        AI-written review, 27 Dec 2026; record written the same evening. Nothing
+        was changed to write it.
       </footer>
 
       <script>
-        const inputs = [
-          ...document.querySelectorAll("input[type=radio],#notes"),
-        ];
-        const KEY = "daya-parser-review-v1";
-        try {
-          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-          inputs.forEach((e, i) => {
-            if (e.type === "radio") e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
-        function text() {
-          const selected = document.querySelector("input[name=fix]:checked");
-          return (
-            "Daya parser review, 27 Dec 2026\n" +
-            "1. A list named in the middle: " +
-            (selected ? selected.value : "Not selected") +
-            "\n2. The first item swallowing the introducing phrase: fix it to match the default reader" +
-            "\nNotes: " +
-            (document.querySelector("#notes").value || "None") +
-            "\nScope: these two changes only; nothing else in daya changes."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              KEY,
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" ? e.checked : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
         document.addEventListener("click", async (e) => {
           const b = e.target.closest(".permalink");
           if (!b) return;
