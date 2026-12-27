@@ -4,7 +4,7 @@
 
 [Kaji](../) / Research · 8 Dec 2026
 
-Consolidated on 8 Dec 2026 from project research notes in [tindak](https://github.com/irvan-putra/tindak), [tampung](https://github.com/irvan-putra/tampung) and [denyut](https://github.com/irvan-putra/denyut), so the vendor facts live in one place. Vendor pages were read 16-18 Nov 2026 (each fact keeps its date below). Free tiers, limits and prices change without notice; the check date is part of the content. Nothing was signed up for, deployed or tested; no accounts were created. Project decisions stay in the project repos, which keep short notes linking here.
+Consolidated on 8 Dec 2026 from project research notes in [tindak](https://github.com/irvan-putra/tindak), [tampung](https://github.com/irvan-putra/tampung) and [denyut](https://github.com/irvan-putra/denyut), so the vendor facts live in one place. Vendor pages were read 16-18 Nov 2026 (each fact keeps its date below). Free tiers, limits and prices change without notice; the check date is part of the content. Nothing was signed up for, deployed or tested; no accounts were created. Project decisions stay in the project repos, which keep short notes linking here. Static personal-site hosting, rather than app backends, is in the [Neocities note](https://vanipy.com/kaji/neocities/).
 
 ## Always-on VMs and bot hosting
 
