@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DeepMind's robotics stack: the code is open, the brain is not</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 27 Dec 2026</nav>
+    <main>
+      <p class="tag">RESEARCH NOTE</p>
+      <h1>DeepMind's robotics stack: the code is open, the brain is not</h1>
+      <p>
+        You sent
+        <a href="https://x.com/gippp69/status/2136794493215002818"
+          >this post by Gipp (@gippp69)</a
+        >
+        with "Kaji this and add to Sanggup skills, especially Coding and Craft"
+        (27 Dec 2026). It lists ten links under the claim that Google DeepMind
+        engineers "quietly open sourced their entire robotics stack for $0".
+        This page checks each of the ten against its own page, then says what is
+        open, what is rented, and what a laptop can actually run tonight.
+      </p>
+      <div class="note">
+        <b>Proven vs not.</b> Read on 27 Dec 2026: the post and the replies
+        under it, all ten links, the READMEs of the SDK, MuJoCo, MuJoCo
+        Menagerie, MuJoCo Playground, dm_robotics and Open X-Embodiment, the
+        Gemini API robotics page with its price table, and the Gemini Robotics
+        model page. Star counts and archive flags are GitHub's API answers on
+        that day. Nothing was installed or run: no MuJoCo, no SDK, no model
+        call, no robot. The prices are the published ones and change on 1
+        January 2027.
+      </div>
+
+      <h2 id="what-the-post-claims">
+        1. What the post claims<button
+          type="button"
+          class="permalink"
+          data-section="what-the-post-claims"
+          aria-label="Copy link to what the post claims"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The post is one long list with a short argument on each side of it. The
+        argument: physics engines, humanoid models, training datasets and the
+        Gemini Robotics SDK all sit in public repositories, so "you can boot a
+        full robotics lab on your own machine tonight". The list: the Gemini
+        Robotics models and their API docs, the Gemini Robotics SDK, MuJoCo,
+        MuJoCo Menagerie, MuJoCo Playground, MuJoCo Warp, dm_robotics, Robotics
+        Transformer, and Open X-Embodiment.
+      </p>
+      <p>
+        It closes with "Full breakdown below &darr;", and the breakdown is on
+        <a href="https://robotbuildlab.dev">robotbuildlab.dev</a>, the author's
+        own site. That is the first thing worth knowing about the post: it is a
+        list of links anyone can follow, wrapped around an advert. The links are
+        real. The framing is not neutral.
+      </p>
+
+      <h2 id="the-ten-checked">
+        2. The ten, checked<button
+          type="button"
+          class="permalink"
+          data-section="the-ten-checked"
+          aria-label="Copy link to the ten, checked"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Stars, licences and archive flags from GitHub on 27 Dec 2026. "State" is
+        what the repository or page says about itself, not what the post says
+        about it.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Licence and stars, 27 Dec 2026</th>
+            <th scope="col">State, in its own words</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Item">
+              <b>1. Gemini Robotics models</b> Three models: Gemini Robotics 2.5
+              (vision-language-action), Robotics ER 2 (embodied reasoning), and
+              On-Device 2, a lighter VLA for local hardware.
+            </td>
+            <td data-label="Licence and stars, 27 Dec 2026">
+              no licence published
+            </td>
+            <td data-label="State, in its own words">
+              Not open weights. Access runs through a trusted-tester waitlist;
+              the page counts "100+ trusted testers".
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Item">
+              <b>2. Gemini Robotics API docs</b> The Gemini Developer API guide
+              to the ER model: endpoints, spatial reasoning, task orchestration,
+              limits, and a price table.
+            </td>
+            <td data-label="Licence and stars, 27 Dec 2026">n/a</td>
+            <td data-label="State, in its own words">
+              ER 2 is in preview. Free tier available; paid tier priced per
+              million tokens.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Item">
+              <b>3. Gemini Robotics SDK</b> A repository named Safari SDK:
+              Python package <code>safari-sdk</code>, with code to fetch a
+              checkpoint, serve it, evaluate it on a robot and in sim, upload
+              data and fine-tune.
+            </td>
+            <td data-label="Licence and stars, 27 Dec 2026">
+              Apache-2.0, 649 stars
+            </td>
+            <td data-label="State, in its own words">
+              Active, and the README opens with "This is not an officially
+              supported Google product", then says most of its functions need
+              the Trusted Tester Program.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Item">
+              <b>4. MuJoCo</b> The physics engine: C API, Python bindings, Unity
+              plug-in, native and browser viewers.
+            </td>
+            <td data-label="Licence and stars, 27 Dec 2026">
+              Apache-2.0, 19,307 stars
+            </td>
+            <td data-label="State, in its own words">
+              Maintained by DeepMind. The repository has been public since 27
+              Aug 2021.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Item">
+              <b>5. MuJoCo Menagerie</b> A curated model library: industrial
+              arms, quadrupeds including a robot dog, humanoids, each as XML,
+              meshes and a README.
+            </td>
+            <td data-label="Licence and stars, 27 Dec 2026">
+              Apache-2.0, 4,707 stars; each model directory carries its own
+              LICENSE
+            </td>
+            <td data-label="State, in its own words">
+              Maintained, public since 5 Sep 2022; "not an officially supported
+              Google product".
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Item">
+              <b>6. MuJoCo Playground</b> Robot environments,
+              reinforcement-learning tasks and hardware workflows, built on
+              reaf-sim, MuJoCo and MuJoCo Warp; robots in sim or paired with a
+              real counterpart.
+            </td>
+            <td data-label="Licence and stars, 27 Dec 2026">
+              Apache-2.0, 2,440 stars
+            </td>
+            <td data-label="State, in its own words">
+              Maintained; quickstart Colab and a PyPI package named
+              <code>playground</code>.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Item">
+              <b>7. MuJoCo Warp</b> A GPU build of MuJoCo for NVIDIA hardware,
+              made for many parallel rollouts at once.
+            </td>
+            <td data-label="Licence and stars, 27 Dec 2026">
+              Apache-2.0, 1,751 stars
+            </td>
+            <td data-label="State, in its own words">
+              Maintained, public since 17 Mar 2025.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Item">
+              <b>8. DeepMind Robotics tools (<code>dm_robotics</code>)</b>
+              Transformations, geometry, vision, AgentFlow, manipulation meshes,
+              MoMa environments, and a QP-optimisation controller.
+            </td>
+            <td data-label="Licence and stars, 27 Dec 2026">
+              Apache-2.0, 416 stars
+            </td>
+            <td data-label="State, in its own words">
+              Archived. The README's second line: "This project is no longer
+              maintained. The last available release is 0.10.0".
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Item">
+              <b>9. Robotics Transformer</b> Google Research's RT-1 code, which
+              maps camera frames and a task string to motor commands.
+            </td>
+            <td data-label="Licence and stars, 27 Dec 2026">
+              Apache-2.0, 1,743 stars
+            </td>
+            <td data-label="State, in its own words">
+              Archived; last push 31 Jan 2024. Research code, frozen.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Item">
+              <b>10. Open X-Embodiment</b> A dataset of robot episodes in RLDS
+              format across many robots, with the dataset list in a spreadsheet
+              and a colab that plays episodes back.
+            </td>
+            <td data-label="Licence and stars, 27 Dec 2026">
+              Apache-2.0, 2,128 stars
+            </td>
+            <td data-label="State, in its own words">
+              Maintained, public since 20 Oct 2023.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Three of the rows need more than a table cell. The
+        <b>SDK</b> is the item the post calls "official code to deploy and test
+        Gemini policies on actual hardware". It is Apache-2.0 and it is real
+        code, but its own README says it is not an officially supported Google
+        product, and that "most of the functionality requires you to join Gemini
+        Robotics Trusted Tester Program". Code you can clone, around a
+        checkpoint you cannot fetch.
+      </p>
+      <p>
+        <b>dm_robotics</b> is the one the post describes as "internal libraries,
+        control loops and manipulation tasks from the DeepMind Robotics team".
+        That is accurate, and it is also the reason it is archived: internal
+        libraries published as a snapshot, then left. Last release 0.10.0,
+        Python 3.8 to 3.10. Anyone building on it in 2026 is building on a
+        frozen snapshot.
+      </p>
+      <p>
+        <b>Menagerie</b> is the most useful link in the list and the one with
+        the most complicated licence. The repository is Apache-2.0, but its
+        README says the XML and asset files in each model directory are under
+        their own terms, and points at the LICENSE inside each model. A model
+        you can simulate is not automatically a model you can redistribute.
+      </p>
+
+      <h2 id="three-kinds-of-open">
+        3. Three kinds of open, and only two are here<button
+          type="button"
+          class="permalink"
+          data-section="three-kinds-of-open"
+          aria-label="Copy link to three kinds of open"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        "Open source" in this list means three different things, and the post
+        uses one word for all of them.
+      </p>
+      <ul>
+        <li>
+          <b>Code you can clone and run.</b> MuJoCo, Playground, Warp, the SDK,
+          RT-1 and dm_robotics. All Apache-2.0. Two of the six are archived and
+          one says outright that it is no longer maintained, so "open" here
+          means "readable and forkable", not "supported".
+        </li>
+        <li>
+          <b>Data you can download.</b> Open X-Embodiment, in RLDS episodes,
+          with the list of contributing datasets in a spreadsheet and a colab
+          that plays them back. This is the part of the list that most changes
+          what a person without a lab can do, and it is the part the post spends
+          one line on.
+        </li>
+        <li>
+          <b>A model you can only call.</b> Gemini Robotics 2.5 and On-Device 2
+          are behind a trusted-tester waitlist; ER 2 is a preview endpoint on
+          the Gemini Developer API with a free tier and a price list. No weights
+          are published for any of them. This is the "brain" the post says
+          Google put "in public view", and it is the one piece that is not.
+        </li>
+      </ul>
+      <p>
+        That is the whole correction, and it is not a small one. A learner can
+        install the simulator, load a humanoid and watch it fall over tonight,
+        for nothing. The same learner cannot run the policy that would keep it
+        standing, because that part is a service.
+      </p>
+
+      <h2 id="what-the-model-costs">
+        4. What the model costs<button
+          type="button"
+          class="permalink"
+          data-section="what-the-model-costs"
+          aria-label="Copy link to what the model costs"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The published Gemini API prices for the ER model, per million tokens, as
+        they read on 27 Dec 2026. Both ER 2 endpoints carry the same input and
+        output prices.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col">Free tier</th>
+            <th scope="col">Paid, to 31 Dec 2026</th>
+            <th scope="col">Paid, from 1 Jan 2027</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Line">Input (text, image, video, audio)</td>
+            <td data-label="Free tier">Free</td>
+            <td class="n" data-label="Paid, to 31 Dec 2026">$1.00</td>
+            <td class="n" data-label="Paid, from 1 Jan 2027">$2.00</td>
+          </tr>
+          <tr>
+            <td data-label="Line">Output, thinking tokens included</td>
+            <td data-label="Free tier">Free</td>
+            <td class="n" data-label="Paid, to 31 Dec 2026">$5.00</td>
+            <td class="n" data-label="Paid, from 1 Jan 2027">$10.00</td>
+          </tr>
+          <tr>
+            <td data-label="Line">Context caching</td>
+            <td data-label="Free tier">Not available</td>
+            <td class="n" data-label="Paid, to 31 Dec 2026">$0.10</td>
+            <td class="n" data-label="Paid, from 1 Jan 2027">$0.20</td>
+          </tr>
+          <tr>
+            <td data-label="Line">
+              Cache storage, per million tokens per hour
+            </td>
+            <td data-label="Free tier">Not available</td>
+            <td class="n" data-label="Paid, to 31 Dec 2026">$0.50</td>
+            <td class="n" data-label="Paid, from 1 Jan 2027">$1.00</td>
+          </tr>
+          <tr>
+            <td data-label="Line">
+              Your data used to improve Google's products
+            </td>
+            <td data-label="Free tier">Yes</td>
+            <td data-label="Paid, to 31 Dec 2026">No</td>
+            <td data-label="Paid, from 1 Jan 2027">No</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        So "$0" is true for the simulator, the model library, the dataset and
+        the SDK source. It is not true for the model, and the free tier is the
+        tier where your inputs are used to improve the product. For a learner
+        pointing a camera around a room, that last line is the one to read.
+      </p>
+
+      <h2 id="what-a-laptop-can-run">
+        5. What a laptop can run tonight<button
+          type="button"
+          class="permalink"
+          data-section="what-a-laptop-can-run"
+          aria-label="Copy link to what a laptop can run tonight"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        From the READMEs, not from a run: nothing here was installed on 27 Dec
+        2026.
+      </p>
+      <ol>
+        <li>
+          <b>MuJoCo.</b> <code>pip install mujoco</code>, or the prebuilt
+          binaries on the releases page. Python bindings included. A CPU is
+          enough to step a model.
+        </li>
+        <li>
+          <b>A model.</b> A Menagerie directory is an XML file, meshes and a
+          README; the README names the minimum MuJoCo version for that model.
+          Menagerie also ships as a PyPI package, <code>mujoco-menagerie</code>.
+        </li>
+        <li>
+          <b>Tasks.</b> Playground has a quickstart Colab, a PyPI package named
+          <code>playground</code> and its own docs. Its hardware workflows pair
+          a simulated robot with a real one, which is the part you cannot do
+          without the robot.
+        </li>
+        <li>
+          <b>Parallel rollouts.</b> MuJoCo Warp wants an NVIDIA GPU; on a laptop
+          without one, plain MuJoCo is the path.
+        </li>
+        <li>
+          <b>The SDK.</b> <code>pip install safari-sdk</code> installs; most of
+          what it does then needs the Trusted Tester Program.
+        </li>
+        <li>
+          <b>The model.</b> The ER endpoint needs an API key from AI Studio. The
+          docs' first example points at objects in a still image and returns
+          normalised coordinates, which runs on a laptop with no robot attached.
+        </li>
+      </ol>
+      <p>
+        The honest version of "a full robotics lab tonight": a simulator, a
+        library of real robot models, and a vision model you can ask questions
+        about a photo. Not a robot that acts on its own.
+      </p>
+
+      <h2 id="where-the-post-overstates">
+        6. Where the post overstates<button
+          type="button"
+          class="permalink"
+          data-section="where-the-post-overstates"
+          aria-label="Copy link to where the post overstates"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>"Their entire robotics stack."</b> The stack's brain is not in the
+          list as open weights. Two of the ten are the model and its waitlist;
+          the third is code for the model you still need the waitlist for.
+        </li>
+        <li>
+          <b>"Quietly open sourced."</b> MuJoCo's repository has been public
+          since August 2021, Menagerie since September 2022, Open X-Embodiment
+          since October 2023. Nothing was opened quietly this week. The author
+          concedes it in a reply: "I think that was a long time ago it's just
+          that hardly anyone actually saw it".
+        </li>
+        <li>
+          <b>"Official code."</b> The SDK's README says it is not an officially
+          supported Google product. Menagerie's says the same.
+        </li>
+        <li>
+          <b>Two of the ten are archived.</b> dm_robotics is archived and says
+          it is no longer maintained; RT-1 is archived and has not moved since
+          January 2024. Listing them beside maintained repositories implies a
+          support level they do not have.
+        </li>
+        <li>
+          <b>"18.9K stars."</b> 19,307 on 27 Dec 2026. Trivial, and the only
+          number in the post that is simply out of date.
+        </li>
+        <li>
+          <b>"Boot a full robotics lab."</b> Simulator yes, robot no, and the
+          policy is a service with a price list that doubles in January.
+        </li>
+      </ul>
+
+      <h2 id="the-advert">
+        7. The post is an advert<button
+          type="button"
+          class="permalink"
+          data-section="the-advert"
+          aria-label="Copy link to the post is an advert"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <a href="https://robotbuildlab.dev">robotbuildlab.dev</a> is a browser
+        lab: pick a rover, a six-axis arm, a robot dog, a drone or a controller
+        board, drag sliders to move each joint, read schematics, use calculators
+        for echo time, servo pulse width and battery runtime, then assemble the
+        robot part by part, wire pins to a board, and run a small script with an
+        Arduino C++ version to copy. A parts catalogue and a find-the-part game
+        sit at the bottom. It is a good teaching page.
+      </p>
+      <p>
+        It is also the product the post is selling, and the author says so in
+        the thread: "You can take all of this for free; tomorrow I'll show you
+        how it works". Asked whether it was made by real Google engineers, he
+        answers "they created a repository, and Gemini Neo visualized all of
+        it": the repositories are Google's, the visualisation is his. That
+        distinction is exactly the one the post blurs, and the replies are where
+        he says it plainly.
+      </p>
+      <p>
+        None of this makes the ten links wrong. They are the right ten links. It
+        makes the post a funnel, and a funnel is a reason to read the licence
+        files rather than the adjectives.
+      </p>
+
+      <h2 id="what-sanggup-takes">
+        8. What Sanggup takes from it<button
+          type="button"
+          class="permalink"
+          data-section="what-sanggup-takes"
+          aria-label="Copy link to what Sanggup takes from it"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Three stages, added at your ask ("especially Coding and Craft"). The
+        exercises are written, as every Coding stage is: Sanggup does not run
+        your code.
+      </p>
+      <ul>
+        <li>
+          <a href="https://vanipy.com/sanggup/#coding"
+            >Coding: separate the code from the weights</a
+          >. Take one "X is open source" claim and write four lines: the
+          licence, whether the repository is archived, what the README says you
+          need before you can use it, and what it costs per million tokens. Then
+          say what you could use tonight.
+        </li>
+        <li>
+          <a href="https://vanipy.com/sanggup/#coding"
+            >Coding: trace one robot command from camera to motor</a
+          >. Draw the chain for "pick up the cup" as five boxes, mark what is
+          code you run, an API you call or hardware, and name the two seams you
+          cannot test at home with the smallest substitute for each.
+        </li>
+        <li>
+          <a href="https://vanipy.com/sanggup/#craft"
+            >Craft: simulate the mechanism before you print it</a
+          >. Load an arm or gripper from Menagerie, move it through the range
+          your printed linkage would use, and write down the angle where it
+          binds, the travel at the tip and the torque the joint asks for.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        9. Sources<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to sources"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://x.com/gippp69/status/2136794493215002818"
+            >The post, Gipp (@gippp69), 26 Dec 2026</a
+          >: the ten links, the claim, and the replies quoted above.
+        </li>
+        <li>
+          <a href="https://robotbuildlab.dev">robotbuildlab.dev</a>: the lab the
+          post points at.
+        </li>
+        <li>
+          <a href="https://deepmind.google/models/gemini-robotics/"
+            >Gemini Robotics model page</a
+          >: the three models, and the trusted-tester waitlist.
+        </li>
+        <li>
+          <a href="https://ai.google.dev/gemini-api/docs/robotics-overview"
+            >Gemini API: Gemini Robotics ER</a
+          >: endpoints, capabilities, limits and the price table.
+        </li>
+        <li>
+          <a href="https://github.com/google-deepmind/gemini-robotics-sdk"
+            >google-deepmind/gemini-robotics-sdk</a
+          >: Safari SDK, Apache-2.0, and the README's own two disclaimers.
+        </li>
+        <li>
+          <a href="https://github.com/google-deepmind/mujoco"
+            >google-deepmind/mujoco</a
+          >: the physics engine and its documentation.
+        </li>
+        <li>
+          <a href="https://github.com/google-deepmind/mujoco_menagerie"
+            >google-deepmind/mujoco_menagerie</a
+          >: the models, and the per-model licence note.
+        </li>
+        <li>
+          <a href="https://github.com/google-deepmind/mujoco_playground"
+            >google-deepmind/mujoco_playground</a
+          >: environments, tasks and the sim-to-hardware workflows.
+        </li>
+        <li>
+          <a href="https://github.com/google-deepmind/mujoco_warp"
+            >google-deepmind/mujoco_warp</a
+          >: the GPU build for NVIDIA hardware.
+        </li>
+        <li>
+          <a href="https://github.com/google-deepmind/dm_robotics"
+            >google-deepmind/dm_robotics</a
+          >: archived, with the "no longer maintained" line in its README.
+        </li>
+        <li>
+          <a href="https://github.com/google-research/robotics_transformer"
+            >google-research/robotics_transformer</a
+          >: RT-1, archived.
+        </li>
+        <li>
+          <a href="https://github.com/google-deepmind/open_x_embodiment"
+            >google-deepmind/open_x_embodiment</a
+          >: the dataset, its list and its colab.
+        </li>
+      </ul>
+
+      <footer>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
