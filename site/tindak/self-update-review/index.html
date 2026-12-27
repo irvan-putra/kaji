@@ -69,14 +69,15 @@
   <body>
     <nav><a href="../../">Kaji</a> / Tindak review</nav>
     <main>
-      <p class="tag">DESIGN REVIEW · NOT AN APP UPDATE</p>
+      <p class="tag">DECISION RECORD · 29 NOV 2026</p>
       <h1>Let each app update itself, the way Tindak does</h1>
       <p>
         Tindak already checks its own GitHub releases and offers to install a
         newer build, with the system installer asking for the final yes. The
         idea: give every other app the same ability, inside the app itself, with
-        no hub app involved. Two choices are open; nothing changes in any app
-        until they are picked.
+        no hub app involved. He picked both answers on 29 November 2026, then
+        cancelled the whole thing that morning, and the updater was removed from
+        every app.
       </p>
       <p class="note">
         The details below come from reading the public repositories: Tindak's
@@ -112,7 +113,7 @@
         </li>
       </ul>
       <h2 id="scope">
-        1. Which apps get self-update<button
+        1. Which apps would have got it<button
           type="button"
           class="permalink"
           data-section="scope"
@@ -121,64 +122,26 @@
           #
         </button>
       </h2>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="apps"
-            value="A. Start with Tuju, Tengok and Sanggup"
-          />A. Start with Tuju, Tengok and Sanggup
-          <span class="tag">RECOMMENDED START</span></label
+      <p>
+        <strong
+          >Decided 29 November 2026, then cancelled the same morning: no app
+          self-updates.</strong
         >
-        <p>
-          The three apps whose releases were checked end to end. Each gets the
-          updater in its next normal release.
-        </p>
-        <p>
-          <b>Why:</b> smallest first step, and these three are confirmed to have
-          consistent signing keys and checksum-carrying releases.
-        </p>
-        <p>
-          <b>Limits:</b> the updater only starts working from the release after
-          the one that adds it. Apps without a releases page cannot self-update
-          at all.
-        </p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="apps"
-            value="B. Every gallery app that publishes GitHub releases"
-          />B. Every gallery app that publishes GitHub releases</label
-        >
-        <p>
-          Each gallery Android app with a releases page gets the updater as its
-          own next release happens.
-        </p>
-        <p><b>Why:</b> one rule, no per-app picking.</p>
-        <p>
-          <b>Limits:</b> signing-key consistency is confirmed only for Tuju,
-          Tengok and Sanggup so far; every other app needs that check first, and
-          any app that fails it stays out until fixed.
-        </p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="apps"
-            value="C. Only the apps I name later"
-          />C. Only the apps I name later</label
-        >
-        <p>No default list; each app is added when asked for.</p>
-        <p>
-          <b>Limits:</b> nothing improves until named; the same per-app checks
-          still apply.
-        </p>
-      </section>
+        He first took B, every gallery app that publishes GitHub releases, in a
+        review sent back at 09:45 ("Apps in scope: B. Every gallery app that
+        publishes GitHub releases"). At 09:54 he cancelled it: "let's cancel
+        self update and remove them from all our apk, including tindak, remove
+        old releases too".
+      </p>
+      <p>
+        The reason was the one that came up between the two: an app that updates
+        itself needs the internet and permission to install packages, and the
+        apps he wanted kept offline are offline on purpose. Keeping them offline
+        won. A (start with Tuju, Tengok and Sanggup) and C (only the apps he
+        names later) were the other two on the page.
+      </p>
       <h2 id="sharing">
-        2. How the updater code is shared<button
+        2. How the updater code would have been shared<button
           type="button"
           class="permalink"
           data-section="sharing"
@@ -187,44 +150,20 @@
           #
         </button>
       </h2>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="share"
-            value="A. Copy the updater into each app repo"
-          />A. Copy the updater into each app repo
-          <span class="tag">RECOMMENDED START</span></label
+      <p>
+        <strong
+          >Decided 29 November 2026, and moot once self-update was cancelled: A.
+          Copy the updater into each app repo.</strong
         >
-        <p>
-          Five small classes plus the download helper, copied per repo; only
-          three text constants change per app (its repo address and asset name).
-        </p>
-        <p>
-          <b>Why:</b> matches how these repos are kept: standalone, no shared
-          build setup, each app buildable on its own.
-        </p>
-        <p>
-          <b>Limits:</b> a later fix to the updater must be ported to each repo
-          that has a copy.
-        </p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="share"
-            value="B. One shared Android library every app depends on"
-          />B. One shared Android library</label
-        >
-        <p>The updater lives in one repo and every app builds against it.</p>
-        <p><b>Why:</b> one fix lands everywhere at once.</p>
-        <p>
-          <b>Limits:</b> needs a published artifact or a git submodule in every
-          app repo, new build wiring in each, and a versioning rule for the
-          library itself. Heavier than the code it shares.
-        </p>
-      </section>
+        Same review, same sitting: "Updater sharing: A. Copy the updater into
+        each app repo". A shared Android library (B) was the alternative, and he
+        took the copy because these repos are standalone.
+      </p>
+      <p>
+        It was built that way and then reverted the same morning in nine apps,
+        with the old releases pruned and Tindak cut back to 0.5.26 without an
+        updater.
+      </p>
       <h2 id="nochange">
         What this does not change<button
           type="button"
@@ -236,10 +175,8 @@
         </button>
       </h2>
       <ul>
-        <li>No app code changes until both choices are returned.</li>
         <li>
-          Tindak's own updater stays as it is; this reuses it, it does not alter
-          it.
+          Tindak's own updater was removed with the rest; no app has one now.
         </li>
         <li>
           Unggun (the Obtainium fork) stays as it is; per-app self-update does
@@ -255,7 +192,7 @@
         </li>
       </ul>
       <h2 id="review">
-        3. Return your review<button
+        3. What came of it<button
           type="button"
           class="permalink"
           data-section="review"
@@ -264,95 +201,40 @@
           #
         </button>
       </h2>
-      <label for="notes">Anything to adjust</label
-      ><textarea id="notes" placeholder="Optional notes"></textarea>
       <p>
-        <button type="button" id="copy">Copy my review as text</button>
-        <span id="status" role="status"></span>
+        Nothing to send back. Both answers and the cancellation are recorded
+        above, with his words and times.
       </p>
-      <textarea
-        id="result"
-        readonly
-        aria-label="Review text ready to copy"
-      ></textarea>
-      <p class="muted">
-        Selections stay in this browser. Nothing is sent. Paste the review into
-        your conversation when ready. A choice covers only this design, not
-        unrelated changes.
+      <p>
+        Done on 29 November 2026: the updater was removed from every app
+        including Tindak, and 193 old releases were deleted across 22 repos with
+        the tags kept. Updates are now a direct APK link from the GitHub release
+        page or the Kaji gallery, and Unggun, the Obtainium fork, is the
+        separate updater app for anything that needs a hub.
       </p>
       <footer>
-        AI-written design review, 29 Nov 2026. Facts from the public
-        repositories.
+        AI-written design review, 29 Nov 2026; record written 27 Dec 2026. Facts
+        from the public repositories.
         <a
           href="https://github.com/irvan-putra/kaji/blob/main/docs/human-review-pages.md"
           >Review-page method</a
         >
       </footer>
       <script>
-        const inputs = [...document.querySelectorAll("input,#notes")];
-        try {
-          const saved = JSON.parse(
-            localStorage.getItem("tindak-selfupdate-review-v1") || "{}",
-          );
-          inputs.forEach((e, i) => {
-            if (e.type === "radio") e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
-        function pick(n) {
-          const s = document.querySelector("input[name=" + n + "]:checked");
-          return s ? s.value : "Not selected";
-        }
-        function text() {
-          return (
-            "Self-update for the apps (Tindak-style) review\nApps in scope: " +
-            pick("apps") +
-            "\nUpdater sharing: " +
-            pick("share") +
-            "\nNotes: " +
-            (document.querySelector("#notes").value || "None") +
-            "\nScope: design choice only; no app code changes."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              "tindak-selfupdate-review-v1",
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" ? e.checked : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
-        document.addEventListener("click", async (e) => {
-          const b = e.target.closest(".permalink");
-          if (!b) return;
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
           const url = new URL(location.href);
-          url.hash = b.dataset.section;
+          url.hash = button.dataset.section;
+          history.replaceState(null, "", url);
           try {
             await navigator.clipboard.writeText(url.href);
-            b.textContent = "Copied";
+            button.textContent = "Copied";
+            setTimeout(() => {
+              button.textContent = "#";
+            }, 1400);
           } catch {
-            location.hash = b.dataset.section;
+            button.textContent = "#";
           }
         });
       </script>
