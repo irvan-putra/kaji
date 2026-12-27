@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cheetah and its free relay, read</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Video &middot; 27 Dec 2026</nav>
+      <p class="tag">
+        VIDEO NOTE · PURRnet CHEETAH, 14:53, 25 DEC 2026 · THREE QUESTIONS
+        ANSWERED FROM THE VIDEO AND THE PROJECT'S OWN DOCS
+      </p>
+      <h1>
+        Cheetah runs the same match on every machine, and its relay is free:
+        what that means for Bendang, for Sahut, and for whoever pays
+      </h1>
+
+      <p>
+        Irvan sent <a href="https://youtu.be/K68FaBjMdlc">this video</a> on 27
+        December 2026 and asked three things about it: how the relay can be
+        free, whether the relay is open source so he could host one himself, and
+        what the company plans to make money from. In between, whether this
+        suits Bendang multiplayer and whether Sahut could use it if a bonfire
+        counted as a match.
+      </p>
+      <p>
+        Everything below comes from the video's own words, the project's
+        documentation and repository, or one interview with its founders, and
+        each claim links to its source. Where those do not settle something, the
+        page says so instead of filling it in.
+      </p>
+
+      <h2 id="what-the-video-is">
+        What the video is<button
+          class="permalink"
+          type="button"
+          data-section="what-the-video-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        "This Changes Multiplayer Game Dev Forever" runs 14 minutes 53 seconds,
+        was published on 25 December 2026, and its page credits it to "Bobsi
+        Tutorials and PurrNet". It is the first of a playlist on Cheetah; the
+        next video installs it and gets two players moving. The description
+        states the pitch: Cheetah gives client-side prediction, rollback and
+        determinism across your whole game, "there are no game servers to run,
+        and the relay is 100% free, for your released game too".
+      </p>
+      <p>
+        This is the makers describing their own product. The presenter
+        introduces himself as Bobsi, and
+        <a
+          href="https://gamesbeat.com/romer-joins-y-combinator-with-plans-to-make-open-source-multiplayer-purrnet-free-for-game-devs/"
+          >GamesBeat</a
+        >
+        names Martin "Bobsi" Skovrup as one of the four cofounders of Romer, the
+        company behind PurrNet.
+      </p>
+
+      <h2 id="what-it-does">
+        What it does, in the video's words<button
+          class="permalink"
+          type="button"
+          data-section="what-it-does"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Every machine runs the whole game.</b> "With Cheetah, every single
+          machine simulates the full match itself... They run the same code tick
+          by tick and end up with the exact same result bit for bit."
+        </li>
+        <li>
+          <b>Only input goes over the network.</b> "We just send the input", so
+          "your bandwidth depends on how many players you have and not how many
+          objects that you have".
+        </li>
+        <li>
+          <b>The relay decides what each tick contained.</b> "Everyone sends
+          their input to the relay. The relay then closes the tick and sends
+          that exact same set of inputs back to everyone. And once a tick is
+          closed, it's closed." The video is careful about what the relay is
+          not: "the relay isn't running your game. It just makes sure that
+          everyone agrees on what was pressed and when."
+        </li>
+        <li>
+          <b>No host.</b> "No player is the host. Every player is just a
+          client", so whoever opened the room can leave and the others keep
+          playing.
+        </li>
+        <li>
+          <b>Your own moves show at once.</b> Each machine runs ahead of the
+          relay's confirmed ticks and guesses what the other players did. When
+          the real input arrives and the guess was wrong, the whole match goes
+          back to the last tick known to be right and replays from there.
+        </li>
+        <li>
+          <b>Fixed ticks.</b> In Unity it uses the fixed time step, "by default,
+          that's 50 a second", whatever the frame rate.
+        </li>
+        <li>
+          <b>Engines.</b> The video names Godot, Unreal Engine and three.js with
+          the tutorial in Unity; the docs add Godot C#.
+        </li>
+        <li>
+          <b>Debugging.</b> Time travel in the editor, a profiler, and match
+          recordings that replay exactly on another machine.
+        </li>
+      </ul>
+      <p>
+        The video's performance claim rests on two choices the docs confirm: the
+        simulation is compiled to native code and stored in an ECS so a tick is
+        cheap enough to replay, and the compiler rejects code that would break
+        determinism, naming the line and what to use instead. Its own benchmark
+        takes 10,000 moving objects back 30 ticks and re-simulates every tick;
+        the auto-caption garbles the timing it gives, so this page does not
+        repeat a number.
+      </p>
+
+      <h2 id="one-why-the-relay-is-free">
+        One: why the relay is free, and whether he could host one<button
+          class="permalink"
+          type="button"
+          data-section="one-why-the-relay-is-free"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        It is not the DeltaChat arrangement of people relaying in good faith. It
+        is one company running a hosted service and paying for it. PurrNet's own
+        page says
+        <a href="https://purrnet.dev/free/relay">PurrRelay is free for
+        production</a>, with "unlimited players and relay traffic, under fair
+        use", for every linked project. The video says the same: "our relay is
+        100% free. That's not a trial... It's free for your released game as
+        well", with one condition, that you link a free project before you build
+        a released game. In the editor you do not even need that.
+      </p>
+      <p>
+        Their own account of who pays is on the
+        <a href="https://purrnet.dev/free">same site</a>: "PurrNet is backed by
+        Y Combinator, and that funding is what keeps the team going and these
+        services free", with AWS, Cloudflare, Backblaze, Fly.io and Google Cloud
+        also helping with credits. So the relay is free the way a funded
+        startup's product is free. Somebody is paying now, and the plan is that
+        something else pays later, which is question three.
+      </p>
+      <p>
+        <b>Open source, and yes, hostable.</b> The relay is PurrRelay, MIT
+        licensed, at
+        <a href="https://github.com/PurrNet/PurrRelay">github.com/PurrNet/PurrRelay</a>,
+        and the same FAQ says it "can run on your own servers". The repository
+        splits it in two: PurrBalancer, which registers rooms and tells players
+        where they are, and PurrLay, the relay that carries the connections. It
+        deploys as Fly.io Machines, one per region, and the balancer keeps a
+        durable 1 GB encrypted volume for the room directory. A browser gateway
+        is optional and, the repository says, stays off unless a public address
+        is configured for it.
+      </p>
+      <p>
+        What running one costs, I could not establish: the repository gives the
+        shape and no figure, and nothing on the project's site prices it. What
+        can be said is that the traffic is small by design, since it is inputs
+        only and, as the video puts it, adding thousands of physics objects adds
+        no bandwidth.
+      </p>
+
+      <h2 id="two-bendang-and-sahut">
+        Two: Bendang and Sahut<button
+          class="permalink"
+          type="button"
+          data-section="two-bendang-and-sahut"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>The limits, from the docs.</b> A room holds
+        <a href="https://purrnet.dev/docs/cheetah/multiplayer/consensus">2 to 64
+        players</a>, runs 1 to 120 ticks a second, accepts up to 254 bytes of
+        input from each player every tick, and wants players "up to about 400 ms
+        from the room's region". There is no stated cap on how many rooms or
+        matches a project can open, and no cap on players overall: "There's no
+        cap on your player base and no subscription or usage fees", with traffic
+        under fair use. The relay carries the traffic, so it is not a
+        discovery-only service. A direct peer-to-peer route exists as an option
+        in PurrTransport, which keeps the relay connection "for room membership
+        and control" and falls back to the relay if the direct attempt fails.
+      </p>
+      <p>
+        <b>Bendang: not a fit as it stands</b>, for three reasons that come from
+        the docs rather than from taste.
+      </p>
+      <ul>
+        <li>
+          Cheetah is a real-time model: every machine runs the whole match, tick
+          by tick, the entire time. Bendang is turn-based, and Cheetah's
+          <a href="https://purrnet.dev/docs/cheetah">own front page</a> sends
+          turn-based games elsewhere: "If your game is mostly menus and turns,
+          or players rarely affect each other, PurrNet Lion may be simpler. It
+          is for Unity only." That rules Lion out for a browser game.
+        </li>
+        <li>
+          A map game with fog of war hides information, and the default room
+          kind cannot do that. In a Consensus room "every player's machine has
+          the whole match, so a changed game could read what another player
+          should not see"; hiding needs a host or a dedicated server, and
+          <a href="https://purrnet.dev/docs/cheetah/multiplayer/hiding-state"
+            >the docs</a
+          >
+          say so directly. Endless worlds, hitting what a player saw, and your
+          own check of who joins also need a host.
+        </li>
+        <li>
+          The simulation has to be Cheetah's. On the web you write the match in
+          TypeScript against its own base classes, and bendang is a browser game
+          in plain JavaScript. Multiplayer through Cheetah would mean writing
+          the game's rules again as a simulated match, not adding a relay to
+          what is there.
+        </li>
+      </ul>
+      <p>
+        So the relay is not what stands in the way; the model is. If Bendang
+        ever wants two players, the cheaper shape is the one its design already
+        suggests: turns passed as files or through a small server, not a
+        lockstep room. If it ever wants real-time play, Cheetah is the honest
+        option, and the fog of war is what would decide the bill, because hidden
+        information needs a host, which means a server either way.
+      </p>
+      <p>
+        <b>Sahut: no.</b> A bonfire is asynchronous by design: local-first, no
+        server, no accounts, the bonfire travelling between two people as a file
+        they export and import, and, in
+        <a href="https://github.com/irvan-putra/sahut">its own words</a>,
+        "nothing is uploaded, and the page makes no network requests after it
+        loads". A Cheetah match is the opposite: everyone in a live room at the
+        same time, a relay closing ticks, every machine simulating. Treating a
+        bonfire as a match would put every participant online at once and add a
+        server to a design that exists to have neither.
+      </p>
+
+      <h2 id="three-what-they-plan-to-make-money-from">
+        Three: what they plan to make money from<button
+          class="permalink"
+          type="button"
+          data-section="three-what-they-plan-to-make-money-from"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Not from the relay, and not from the networking code, which is MIT with
+        no licence fee or revenue share. What is on sale today is a supporter
+        <a href="https://purrnet.dev/pricing">membership</a>: $20 a month
+        ("House Cat") and $100 a month ("Royal British", priority support for
+        your game).
+      </p>
+      <p>
+        The plan, from the founders' interview with
+        <a
+          href="https://gamesbeat.com/romer-joins-y-combinator-with-plans-to-make-open-source-multiplayer-purrnet-free-for-game-devs/"
+          >GamesBeat</a
+        >
+        on 25 December 2026, is AI-driven NPCs: bots that fill lobbies on launch
+        weekend and keep a game going as its human players leave. "Rather than
+        generate revenue primarily from networking services, Romer plans to
+        focus its business on machine-learning-powered non-player characters",
+        and Ethan Ma says that is "a lot more profitable part of our business,
+        and we'll be able to use those proceeds to subsidize all the other
+        services". Romer has four cofounders, Byron Ma, Ethan Ma, Martin "Bobsi"
+        Skovrup and Valentin Bordeianu, and starts Y Combinator's winter batch on
+        5 January 2027.
+      </p>
+      <p>
+        Two smaller notes for anyone leaning on the free tier. The site's
+        <a href="https://purrnet.dev/terms">terms of service</a>, last updated in
+        March 2026, still describe "premium networking packages" and
+        "subscription-based premium features", so a paid tier is contemplated
+        even though nothing beyond the memberships is listed now. And the free
+        service comes with no uptime promise: the terms do not guarantee
+        availability, while the FAQ commits to announcing at least six months
+        before any hosted service ends, with the code staying MIT and runnable
+        on your own servers.
+      </p>
+
+      <h2 id="what-this-leaves-out">
+        What this leaves out<button
+          class="permalink"
+          type="button"
+          data-section="what-this-leaves-out"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Four things the video and the project's own pages do not settle, and
+        that this page will not fill in from how similar services usually work:
+        what a self-hosted relay costs to run; how many rooms or matches one
+        project can open at once; what "fair use" means in practice, since no
+        number is given anywhere I read; and whether the free relay survives if
+        the NPC business does not, where the founders' plan is the only
+        statement, and it is a plan.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://youtu.be/K68FaBjMdlc">The video</a>: "This Changes
+          Multiplayer Game Dev Forever", Bobsi Tutorials and PurrNet, 25 December
+          2026, 14:53. Quotes above are from its English auto-captions, cleaned
+          of caption errors and filler.
+        </li>
+        <li>
+          <a href="https://purrnet.dev/docs/cheetah">Cheetah docs, front page</a
+          >: what Cheetah is, which games it suits, and the pointer to Lion for
+          turn-based games.
+        </li>
+        <li>
+          <a href="https://purrnet.dev/docs/cheetah/multiplayer/consensus"
+            >Consensus rooms: no host</a
+          >: the per-room limits, what needs a host, and what a room cannot do.
+        </li>
+        <li>
+          <a href="https://purrnet.dev/docs/cheetah/multiplayer/hiding-state"
+            >Hide information from players</a
+          >: hiding needs a host or a dedicated server and does not work in a
+          Consensus room.
+        </li>
+        <li>
+          <a
+            href="https://purrnet.dev/docs/cheetah/multiplayer/where-a-match-is-played/relay-rooms"
+            >Relay rooms</a
+          >: opening a room on the relay, and linking a project before release.
+        </li>
+        <li>
+          <a href="https://purrnet.dev/free">Free Stuff Fridays</a> and
+          <a href="https://purrnet.dev/free/relay">PurrRelay is free</a>: what is
+          free, the Y Combinator backing, the six-month notice, and where the
+          relay's source lives.
+        </li>
+        <li>
+          <a href="https://github.com/PurrNet/PurrRelay">PurrNet/PurrRelay</a>:
+          MIT, the balancer and relay split, the Fly.io deployment, and the
+          optional peer-to-peer route in PurrTransport.
+        </li>
+        <li>
+          <a href="https://github.com/PurrNet/Cheetah">PurrNet/Cheetah</a>: MIT,
+          created 25 December 2026, the languages the simulation is written in,
+          and the per-engine repositories.
+        </li>
+        <li>
+          <a href="https://purrnet.dev/pricing">Memberships</a> and
+          <a href="https://purrnet.dev/terms">terms of service</a>: the
+          supporter tiers, and the premium features the terms still describe.
+        </li>
+        <li>
+          <a
+            href="https://gamesbeat.com/romer-joins-y-combinator-with-plans-to-make-open-source-multiplayer-purrnet-free-for-game-devs/"
+            >GamesBeat, 25 December 2026</a
+          >: Romer, its four cofounders, the Y Combinator batch, and the plan to
+          pay for free infrastructure with AI-driven NPCs.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/sahut">sahut</a>: what a
+          bonfire is, and the promise that nothing is uploaded.
+        </li>
+      </ul>
+
+      <footer>
+        <p class="muted">
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>

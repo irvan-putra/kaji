@@ -12,6 +12,18 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 27 December 2026: <https://youtu.be/K68FaBjMdlc> - "This Changes Multiplayer Game Dev Forever", Bobsi Tutorials and PurrNet's 14:53 video on PurrNet Cheetah, published 25 December 2026. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://purrnet.dev/docs/cheetah> - Cheetah's docs front page: what it is, which games it suits, and the pointer to PurrNet Lion for turn-based games. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://purrnet.dev/docs/cheetah/multiplayer/consensus> - Consensus rooms: no host, with the per-room limits and what a room cannot do. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://purrnet.dev/docs/cheetah/multiplayer/hiding-state> - hiding information from players, which needs a host or a dedicated server. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://purrnet.dev/docs/cheetah/multiplayer/where-a-match-is-played/relay-rooms> - opening a room on PurrNet's relay, and linking a project before release. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://purrnet.dev/free> - Free Stuff Fridays: what is free, the Y Combinator backing, and the six-month notice before a hosted service ends. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://purrnet.dev/free/relay> - PurrRelay is free for production: unlimited players and traffic under fair use. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://github.com/PurrNet/PurrRelay> - the relay's source, MIT: the balancer and relay split, the Fly.io deployment, and the optional peer-to-peer route. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://github.com/PurrNet/Cheetah> - Cheetah's source, MIT, created 25 December 2026, with the languages the simulation is written in. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://purrnet.dev/pricing> - memberships: House Cat at $20 a month, Royal British at $100 a month. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://purrnet.dev/terms> - terms of service, last updated 23 March 2026, which still describe premium packages and subscription features. Used in `site/purrnet-cheetah/index.html`.
+- 27 December 2026: <https://gamesbeat.com/romer-joins-y-combinator-with-plans-to-make-open-source-multiplayer-purrnet-free-for-game-devs/> - GamesBeat on Romer, PurrNet's four cofounders, the Y Combinator batch and the plan to pay for free infrastructure with AI-driven NPCs, 25 December 2026. Used in `site/purrnet-cheetah/index.html`.
 - 27 December 2026: <https://youtube.com/shorts/oTkvOVP4YzI> - "You've Been Hanging Your Clothes Wrong This Whole Time", DuYgunsyv's 1:29 short with eight clothes-hanging tricks and no sources. Used in `site/clothes-hanging/index.html`.
 - 27 December 2026: <https://stryker-mutator.io> - Stryker Mutator, mutation testing for JavaScript/TypeScript, C# and Scala. Used in `site/stryker-and-parrot/index.html`.
 - 27 December 2026: <https://github.com/ghassan-gaidi/parrot> - ghassan-gaidi/parrot, a diff-scoped test audit and mutation CLI in Rust. Used in `site/stryker-and-parrot/index.html`.
