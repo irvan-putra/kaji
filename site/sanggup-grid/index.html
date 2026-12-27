@@ -552,13 +552,7 @@
             </tbody>
           </table>
         </div>
-        <label class="notelabel" for="note-a">Notes on A</label>
-        <textarea
-          id="note-a"
-          rows="2"
-          data-note="a"
-          placeholder="anything you would change in this arrangement"
-        ></textarea>
+        <span class="notelabel" for="note-a">Notes on A</span>
       </section>
 
       <h2 id="b">
@@ -650,13 +644,7 @@
             </tbody>
           </table>
         </div>
-        <label class="notelabel" for="note-b">Notes on B</label>
-        <textarea
-          id="note-b"
-          rows="2"
-          data-note="b"
-          placeholder="anything you would change in this arrangement"
-        ></textarea>
+        <span class="notelabel" for="note-b">Notes on B</span>
       </section>
 
       <h2 id="c">
@@ -840,13 +828,7 @@
             </tbody>
           </table>
         </div>
-        <label class="notelabel" for="note-c">Notes on C</label>
-        <textarea
-          id="note-c"
-          rows="2"
-          data-note="c"
-          placeholder="anything you would change in this arrangement"
-        ></textarea>
+        <span class="notelabel" for="note-c">Notes on C</span>
       </section>
 
       <h2 id="side-by-side">
@@ -1054,205 +1036,38 @@
         </button>
       </h2>
       <p>
-        This was answered on 13 December, and the box stays as the record of
-        what was asked. Pick one arrangement, add a note under any of them, and
-        the button copies every choice as text.
+        <strong
+          >Decided 13 December 2026: A. 5 by 5, 25 tiles, merging the two talk
+          paths.</strong
+        >
+        Public speaking and Presentation became one Speaking path, and 3D kept
+        its tile.
       </p>
-      <div class="choices">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="pick"
-            value="A"
-            data-fid="pick"
-            data-title="A: 5 by 5, 25 tiles, merge the two talk paths"
-          /><span
-            ><b>A. 5 by 5, merge the talk paths</b><br /><span class="detail"
-              >25 tiles, Public speaking and Presentation become Speaking, 3D
-              keeps its tile</span
-            ></span
-          ></label
-        >
-        <label class="choice"
-          ><input
-            type="radio"
-            name="pick"
-            value="B"
-            data-fid="pick"
-            data-title="B: 5 by 5, 25 tiles, fold 3D modelling into Projects"
-          /><span
-            ><b>B. 5 by 5, fold 3D into Projects</b><br /><span class="detail"
-              >25 tiles, the 3D path becomes the tail of a 22-stage
-              Projects</span
-            ></span
-          ></label
-        >
-        <label class="choice"
-          ><input
-            type="radio"
-            name="pick"
-            value="C"
-            data-fid="pick"
-            data-title="C: 5 across, 6 rows, 30 tiles, split four crowded paths"
-          /><span
-            ><b>C. 5 by 6, split four paths</b><span class="tag">MY PICK</span
-            ><br /><span class="detail"
-              >30 tiles, Career, Network, Branding and Safety each become
-              two</span
-            ></span
-          ></label
-        >
-        <label class="choice"
-          ><input
-            type="radio"
-            name="pick"
-            value="leave it at 26"
-            data-fid="pick"
-            data-title="Leave the grid at 26 tiles"
-          /><span
-            ><b>Leave it at 26</b><br /><span class="detail"
-              >the sixth row keeps one tile, nothing else changes</span
-            ></span
-          ></label
-        >
-      </div>
-      <label class="notelabel" for="notes">Notes for the whole page</label>
-      <textarea
-        id="notes"
-        rows="3"
-        placeholder="for example: C, but keep Safety whole and split Coding instead"
-      ></textarea>
       <p>
-        <button id="copy" type="button">Copy my ruling</button>
-        <span class="muted" id="status" role="status"></span>
-      </p>
-      <textarea
-        id="result"
-        readonly
-        aria-label="Review text ready to copy"
-      ></textarea>
-      <p class="muted">
-        Choices and notes stay in this browser and nothing is sent. The ruling
-        covers the grid only. No change to sanggup until it comes back.
+        His second instruction, same sitting (15:24): "3D skills also need to
+        have something to do with 3D printing, take it from Projects", so the 3D
+        printing stage moved out of Projects into 3D. He asked for splitting and
+        merging existing skills to be considered too, not only folding 3D in.
       </p>
 
-      <footer>
-        <p>
-          Counts read from <code>data.js</code> at <code>0d5db1b</code> on 13
-          December 2026. Sanggup itself:
-          <a href="https://vanipy.com/sanggup/">vanipy.com/sanggup</a>.
-        </p>
-        <p>
-          Built with AI assistance (Instinct and others). Not everything has
-          been reviewed by Irvan.
-        </p>
-      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const url = new URL(location.href);
+          url.hash = button.dataset.section;
+          history.replaceState(null, "", url);
+          try {
+            await navigator.clipboard.writeText(url.href);
+            button.textContent = "Copied";
+            setTimeout(() => {
+              button.textContent = "#";
+            }, 1400);
+          } catch {
+            button.textContent = "#";
+          }
+        });
+      </script>
     </main>
-    <script>
-      const key = "kaji-sanggup-grid-review-v1";
-      const radios = [
-        ...document.querySelectorAll("input[type=radio][data-fid]"),
-      ];
-      const notes = [...document.querySelectorAll("textarea[data-note]")];
-
-      function load() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(key) || "{}");
-          radios.forEach((r) => {
-            r.checked = saved.pick === r.value;
-          });
-          notes.forEach((t) => {
-            t.value = saved["note-" + t.dataset.note] || "";
-          });
-          document.getElementById("notes").value = saved.notes || "";
-        } catch (e) {}
-      }
-
-      function save() {
-        const state = {};
-        radios.forEach((r) => {
-          if (r.checked) state.pick = r.value;
-        });
-        notes.forEach((t) => {
-          if (t.value.trim()) state["note-" + t.dataset.note] = t.value;
-        });
-        const overall = document.getElementById("notes").value;
-        if (overall.trim()) state.notes = overall;
-        try {
-          localStorage.setItem(key, JSON.stringify(state));
-        } catch (e) {}
-      }
-
-      function reviewText() {
-        const lines = ["Sanggup grid review, 13 Dec 2026", ""];
-        const picked = radios.find((r) => r.checked);
-        lines.push(
-          picked
-            ? "- Pick: " + picked.value + " (" + picked.dataset.title + ")"
-            : "- Pick: not answered yet",
-        );
-        notes.forEach((t) => {
-          const note = t.value.trim();
-          if (note)
-            lines.push(
-              "- Note on " + t.dataset.note.toUpperCase() + ": " + note,
-            );
-        });
-        const overall = document.getElementById("notes").value.trim();
-        if (overall) lines.push("", "Notes for the whole page: " + overall);
-        lines.push(
-          "",
-          picked ? "Answered: 1 of 1 choices." : "Answered: 0 of 1 choices.",
-        );
-        lines.push(
-          "Scope: the grid only. Nothing in sanggup changes until this comes back.",
-        );
-        return lines.join("\n");
-      }
-
-      function update() {
-        document.getElementById("result").value = reviewText();
-        save();
-      }
-
-      load();
-      radios.forEach((r) => r.addEventListener("change", update));
-      notes.forEach((t) => t.addEventListener("input", update));
-      document.getElementById("notes").addEventListener("input", update);
-      update();
-
-      document.getElementById("copy").onclick = async () => {
-        update();
-        const text = reviewText();
-        try {
-          await navigator.clipboard.writeText(text);
-          document.getElementById("status").textContent =
-            "Copied. Paste it into the chat.";
-        } catch (e) {
-          const box = document.getElementById("result");
-          box.focus();
-          box.select();
-          document.getElementById("status").textContent =
-            "Select the text below and copy it.";
-        }
-      };
-
-      document.addEventListener("click", async (event) => {
-        const button = event.target.closest(".permalink");
-        if (!button) return;
-        const original = button.textContent;
-        const url =
-          location.origin + location.pathname + "#" + button.dataset.section;
-        try {
-          await navigator.clipboard.writeText(url);
-          button.textContent = "Copied";
-        } catch (e) {
-          button.textContent = "Copy failed";
-        }
-        window.setTimeout(() => {
-          button.textContent = original;
-        }, 1600);
-      });
-    </script>
   </body>
 </html>

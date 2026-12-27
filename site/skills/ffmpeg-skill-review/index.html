@@ -209,90 +209,22 @@
           #
         </button>
       </h2>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="placement" value="A" />A. Both pages, both
-          named</label
-        >
-        <p>
-          <b>How:</b> the movie page gains an &ldquo;Editing and
-          finishing&rdquo; section with the kajisho5 card (it is the
-          edit-and-finish step after clips exist). The motion page keeps
-          muhammaddadu and adds kajisho5 beside it, with the difference named in
-          one line. This is the parked patch, re-applied verbatim.
-        </p>
-        <p>
-          <b>Limits:</b> the motion card gets a little longer. Both projects
-          stay visible, so a visitor could still pick the stale one, though the
-          note says which is more active.
-        </p>
-        <p><b>Needs from you:</b> nothing.</p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="placement" value="B" />B. Movie page
-          only</label
-        >
-        <p>
-          <b>How:</b> kajisho5 goes on the movie page as in option A. The motion
-          page stays exactly as it is, linking only muhammaddadu.
-        </p>
-        <p>
-          <b>Limits:</b> the two pages then recommend different same-named
-          projects with no hint that the other exists.
-        </p>
-        <p><b>Needs from you:</b> nothing.</p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="placement" value="C" />C. Movie page, and
-          swap motion to kajisho5</label
-        >
-        <p>
-          <b>How:</b> kajisho5 goes on the movie page as in option A. On the
-          motion page, the muhammaddadu link is replaced by kajisho5 entirely.
-        </p>
-        <p>
-          <b>Limits:</b> muhammaddadu's story/composition pipeline guidance
-          disappears from the pages; kajisho5 does not cover that part.
-        </p>
-        <p><b>Needs from you:</b> nothing.</p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="placement" value="D" />D. Nothing
-          changes</label
-        >
-        <p>
-          <b>How:</b> both pages stay as they are; the parked patch is
-          discarded.
-        </p>
-        <p>
-          <b>Limits:</b> the movie page does not get the kajisho5 link you asked
-          for.
-        </p>
-        <p><b>Needs from you:</b> nothing.</p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="placement" value="E" />E. Both on the movie
-          page too <span class="tag">RECOMMENDED</span></label
-        >
-        <p>
-          <b>How:</b> everything in option A, plus muhammaddadu joins the movie
-          page&rsquo;s agent-skills section next to Take One, described
-          accurately: story beats to an assembled film from your own assets, no
-          AI generation, no API keys.
-        </p>
-        <p>
-          <b>Limits:</b> muhammaddadu then appears on both pages (motion and
-          movie), one more card to keep current; it has been stale since June,
-          so the entry may age faster than its neighbours.
-        </p>
-        <p><b>Needs from you:</b> nothing.</p>
-      </section>
+      <p>
+        <strong>Decided 9 December 2026: E. Both on the movie page too.</strong>
+        Everything in option A, plus muhammaddadu joins the movie page's
+        agent-skills section next to Take One, described as story beats to an
+        assembled film from his own assets, with no AI generation and no API
+        keys.
+      </p>
+      <p>
+        He picked it on this page between 06:10 and 06:33 that morning, after
+        comparing the two same-named repos. Applied the same day: the movie page
+        gained its "Editing and finishing" section with the kajisho5 card, and
+        the motion page keeps muhammaddadu with kajisho5 beside it and the
+        difference named in one line.
+      </p>
       <h2 id="review">
-        3. Return your review<button
+        3. What came of it<button
           type="button"
           class="permalink"
           data-section="review"
@@ -301,99 +233,26 @@
           #
         </button>
       </h2>
-      <label for="notes">Adjustments or your own idea</label
-      ><textarea
-        id="notes"
-        placeholder="Optional notes, or write your own placement here"
-      ></textarea>
       <p>
-        <button type="button" id="copy">Copy my review as text</button>
-        <span id="status" role="status"></span>
+        Nothing to send back. The placement was picked on 9 December 2026 and is
+        live on vanipy.com/skills.
       </p>
-      <textarea
-        id="result"
-        readonly
-        aria-label="Review text ready to copy"
-      ></textarea>
-      <p class="muted">
-        Selections stay in this browser. Nothing is sent. Paste the review into
-        your conversation when ready. A choice covers only this placement; the
-        skills pages change after the pick.
-      </p>
-      <footer>
-        AI-written design review, 9 Dec 2026. Based on both repos' READMEs and
-        the GitHub API, checked 9 Dec 2026; skills repo at commit 4e59319.
-        <a
-          href="https://github.com/irvan-putra/kaji/blob/main/docs/human-review-pages.md"
-          >Review-page method</a
-        >
-      </footer>
+
       <script>
-        const inputs = [...document.querySelectorAll("input,#notes")];
-        try {
-          const saved = JSON.parse(
-            localStorage.getItem("ffmpeg-skill-placement-review-v1") || "{}",
-          );
-          inputs.forEach((e, i) => {
-            if (e.type === "radio" || e.type === "checkbox")
-              e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
-        function pick(n) {
-          const s = document.querySelector("input[name=" + n + "]:checked");
-          return s ? s.value : "Not selected";
-        }
-        function text() {
-          return (
-            "ffmpeg-skill placement review\nPlacement: " +
-            pick("placement") +
-            "\nNotes: " +
-            (document.querySelector("#notes").value || "None") +
-            "\nScope: decision only; nothing changes until this comes back."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              "ffmpeg-skill-placement-review-v1",
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" || e.type === "checkbox"
-                      ? e.checked
-                      : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
-        document.addEventListener("click", async (e) => {
-          const b = e.target.closest(".permalink");
-          if (!b) return;
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
           const url = new URL(location.href);
-          url.hash = b.dataset.section;
+          url.hash = button.dataset.section;
+          history.replaceState(null, "", url);
           try {
             await navigator.clipboard.writeText(url.href);
-            b.textContent = "Copied";
+            button.textContent = "Copied";
+            setTimeout(() => {
+              button.textContent = "#";
+            }, 1400);
           } catch {
-            location.hash = b.dataset.section;
+            button.textContent = "#";
           }
         });
       </script>

@@ -70,22 +70,23 @@
   <body>
     <nav><a href="../../">Kaji</a> / Patuh review</nav>
     <main>
-      <p class="tag">DESIGN REVIEW · NOTHING CHANGED YET</p>
+      <p class="tag">DECISION RECORD · 30 NOV 2026</p>
       <h1>Keeping a private fork's upstream name out of Patuh</h1>
       <p>
         Patuh is public. Its new fork-name check (a fork must not share its
         upstream's repo name) needs to know each fork's upstream name. For
         public forks it asks GitHub. The private fork cannot be read that way
         from the public listing, so today its upstream name is written into the
-        public registry file and into one test. This page is about getting that
-        name out of the current files while the check stays fail-closed (an
-        unreadable upstream is a failure, never a skip). Nothing in Patuh
-        changes until your review comes back.
+        public registry file and into one test. This page recorded how to get
+        that name out of the current files while the check stayed fail-closed
+        (an unreadable upstream is a failure, never a skip). Both questions
+        below were answered on 30 November 2026 and the work was done the same
+        day.
       </p>
       <div class="note">
         <b>Where the name is now.</b> One registry line and one test assertion,
-        both added today. It is not in the published report page, the README or
-        the conventions file. It also remains in older public commits (diffs,
+        both added that day. It is not in the published report page, the README
+        or the conventions file. It also remains in older public commits (diffs,
         and two commit messages); that is the second question below.
       </div>
       <h2 id="approach">
@@ -98,83 +99,28 @@
           #
         </button>
       </h2>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="approach" value="A" />A. Read it live from
-          GitHub at run time <span class="tag">RECOMMENDED</span></label
+      <p class="decided">
+        <strong
+          >Decided 30 November 2026: A. Read the upstream live from GitHub at
+          run time.</strong
         >
-        <p>
-          <b>How:</b> for a registered private fork, the audit asks GitHub for
-          the fork's parent using the repo secret it already uses for private
-          reads, and compares names. The name is never stored in Patuh.
-        </p>
-        <p>
-          <b>Limits:</b> works only if that secret can read the private fork. If
-          it cannot, the check fails (still fail-closed) until the secret is
-          fixed. The weekly run needs the secret; a local run without it fails
-          for that fork.
-        </p>
-        <p>
-          <b>Needs from you:</b> nothing if the secret already covers the fork;
-          otherwise a token with read access to that one repo, added through a
-          secure link (never in chat). I would check this first and tell you.
-        </p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="approach" value="B" />B. Pin a hash of the
-          name</label
-        >
-        <p>
-          <b>How:</b> store a one-way hash of the lowercase upstream name in the
-          registry; the check hashes the fork's own name and requires it to be
-          different.
-        </p>
-        <p>
-          <b>Limits:</b> hides the name only casually. It is one short word, so
-          anyone can guess candidates and match the hash. It also cannot notice
-          if the upstream is later renamed or replaced. Works offline with no
-          token.
-        </p>
-        <p><b>Needs from you:</b> nothing.</p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="approach" value="C" />C. Keep the name in
-          an Actions secret</label
-        >
-        <p>
-          <b>How:</b> the name lives in a repository secret that only the audit
-          reads. Nothing in the files.
-        </p>
-        <p>
-          <b>Limits:</b> a secret nobody can see again is easy to lose or let go
-          stale; the check fails if it is missing, which is correct but noisy.
-          Local runs fail for that fork.
-        </p>
-        <p>
-          <b>Needs from you:</b> create the secret in the repo settings (or send
-          the name through a secure vault link).
-        </p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="approach" value="D" />D. Treat private
-          forks as "unverified" (not a pass, not a fail)
-          <span class="tag">NOT RECOMMENDED</span></label
-        >
-        <p>
-          <b>How:</b> private forks show REVIEW and the name check skips them.
-        </p>
-        <p>
-          <b>Limits:</b> hides everything, but it is not fail-closed, which
-          breaks the rule you set for Patuh. A private fork could share its
-          upstream's name and the audit would stay green.
-        </p>
-        <p>
-          <b>Needs from you:</b> an explicit exception to the fail-closed rule.
-        </p>
-      </section>
+        The name is never stored in Patuh.
+      </p>
+      <p>
+        The rule is his: "let's put it as Patuh checks that all forks name
+        should be different than its upstream name" (WhatsApp, 30 November 2026
+        13:13). He picked A on this page at 13:23, after catching that the first
+        version had pinned the name in the registry file, in a test and in the
+        commit history ("i guess with this, we don't have PythonID-bot visible
+        in Patuh files again?", 13:17).
+      </p>
+      <p>
+        Done the same day: the name is gone from the registry file, the test,
+        the report page, the commit messages and the diffs, and the check still
+        fails closed when an upstream cannot be read. 94 tests and all 7 forks
+        passed, and 29 app repos took a pin bump because their release gates pin
+        Patuh by commit id.
+      </p>
       <h2 id="history">
         2. Older public history<button
           type="button"
@@ -185,33 +131,19 @@
           #
         </button>
       </h2>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="history" value="leave" />Leave public
-          history as it is <span class="tag">RECOMMENDED</span></label
+      <p class="decided">
+        <strong
+          >Decided 30 November 2026: rewrite Patuh's public history.</strong
         >
-        <p>
-          Today's fix removes the name from the current files. Older commits
-          stay readable if someone digs through the history. Nothing is
-          rewritten, so every existing link, commit id and pin stays valid.
-        </p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="history" value="rewrite" />Rewrite Patuh's
-          public history to remove it</label
-        >
-        <p>
-          Removes the name from old commits and two commit messages. Changes
-          every commit id after the first affected one, so release-gate pins
-          that use a full commit id would break and need updating, and anyone
-          with a clone would have to re-clone. Copies already fetched or cached
-          elsewhere are not erased. You approve history rewrites case by case,
-          so this needs a clear yes.
-        </p>
-      </section>
+        He chose the rewrite over leaving the name in older commits.
+      </p>
+      <p>
+        Done at 13:29: every commit id after the first affected one changed and
+        the release-gate pins were updated to match. Copies already fetched or
+        cached elsewhere were not erased, as this page warned.
+      </p>
       <h2 id="review">
-        3. Return your review<button
+        3. What came of it<button
           type="button"
           class="permalink"
           data-section="review"
@@ -220,101 +152,27 @@
           #
         </button>
       </h2>
-      <label for="notes">Adjustments or your own idea</label
-      ><textarea
-        id="notes"
-        placeholder="Optional notes, or write your own candidate here"
-      ></textarea>
       <p>
-        <button type="button" id="copy">Copy my review as text</button>
-        <span id="status" role="status"></span>
+        Nothing to send back. This page is the record of two decisions he took
+        on 30 November 2026; the options that were weighed are in the repo's
+        history.
       </p>
-      <textarea
-        id="result"
-        readonly
-        aria-label="Review text ready to copy"
-      ></textarea>
-      <p class="muted">
-        Selections stay in this browser. Nothing is sent. Paste the review into
-        your conversation when ready. A choice covers only these two decisions;
-        Patuh changes after the pick.
-      </p>
-      <footer>
-        AI-written design review, 30 Nov 2026. Based on the Patuh repo at commit
-        c034353, checked 30 Nov 2026.
-        <a
-          href="https://github.com/irvan-putra/kaji/blob/main/docs/human-review-pages.md"
-          >Review-page method</a
-        >
-      </footer>
+
       <script>
-        const inputs = [...document.querySelectorAll("input,#notes")];
-        try {
-          const saved = JSON.parse(
-            localStorage.getItem("patuh-private-fork-review-v1") || "{}",
-          );
-          inputs.forEach((e, i) => {
-            if (e.type === "radio" || e.type === "checkbox")
-              e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
-        function pick(n) {
-          const s = document.querySelector("input[name=" + n + "]:checked");
-          return s ? s.value : "Not selected";
-        }
-        function text() {
-          return (
-            "Patuh private fork review\nApproach: " +
-            pick("approach") +
-            "\nHistory: " +
-            pick("history") +
-            "\nNotes: " +
-            (document.querySelector("#notes").value || "None") +
-            "\nScope: decision only; nothing changes until this comes back."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              "patuh-private-fork-review-v1",
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" || e.type === "checkbox"
-                      ? e.checked
-                      : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
-        document.addEventListener("click", async (e) => {
-          const b = e.target.closest(".permalink");
-          if (!b) return;
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
           const url = new URL(location.href);
-          url.hash = b.dataset.section;
+          url.hash = button.dataset.section;
+          history.replaceState(null, "", url);
           try {
             await navigator.clipboard.writeText(url.href);
-            b.textContent = "Copied";
+            button.textContent = "Copied";
+            setTimeout(() => {
+              button.textContent = "#";
+            }, 1400);
           } catch {
-            location.hash = b.dataset.section;
+            button.textContent = "#";
           }
         });
       </script>

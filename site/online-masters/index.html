@@ -584,90 +584,21 @@
           #
         </button>
       </h2>
-      <div class="card">
-        <label
-          ><input
-            type="checkbox"
-            data-t="Pay the RM 1,000 to INTI before 25 December and keep the January 2027 start"
-          />
-          Pay INTI's RM 1,000 before 25 December</label
-        >
-        <p>
-          Keeps the January 2027 start. Commits RM 36,540 plus SST over the
-          programme, and the SST and pre-requisite cost are still unanswered.
-        </p>
-      </div>
-      <div class="card">
-        <label
-          ><input
-            type="checkbox"
-            data-t="Ask INTI three things before paying: is RM 36,540 before or after SST, what does Fundamental of Computing cost, is the RM 1,000 refundable"
-          />
-          Ask INTI three things first, pay nothing yet</label
-        >
-        <p>
-          The SST question, the pre-requisite cost, and whether the RM 1,000
-          comes back if the offer is declined. Nothing else moves until those
-          are answered.
-        </p>
-      </div>
-      <div class="card">
-        <label
-          ><input
-            type="checkbox"
-            data-t="Let the 25 December letter lapse and ask INTI for a March 2027 intake offer instead"
-          />
-          Let the letter lapse, aim for the March intake</label
-        >
-        <p>
-          INTI runs January, March, June, August and October intakes, so the
-          cost of waiting is about two months, not a year. The price does not
-          change by waiting.
-        </p>
-      </div>
-      <div class="card">
-        <label
-          ><input
-            type="checkbox"
-            data-t="Price BINUS properly: online-track fee, the interview for a non-computing bachelor's, and whether the TPA applies"
-          />
-          Price BINUS properly before deciding</label
-        >
-        <p>
-          Indonesian, accredited Unggul, Jakarta base, no EMGS and no visa.
-          Needs three answers: the online-track fee, the interview, and the
-          entrance test.
-        </p>
-      </div>
-      <div class="card">
-        <label
-          ><input
-            type="checkbox"
-            data-t="Ask Amikom for a next-intake quote including the matrikulasi cost"
-          />
-          Get an Amikom quote for the next intake</label
-        >
-        <p>
-          Rp 30 million for the whole programme and fully online, but the grade
-          is Baik Sekali and the matrikulasi price is unknown.
-        </p>
-      </div>
-      <div class="card">
-        <label
-          ><input
-            type="checkbox"
-            data-t="Drop the Malaysian route for now and look only at Indonesian programmes"
-          />
-          Drop the Malaysian route for now</label
-        >
-        <p>
-          No EMGS, no SST, no ringgit. Costs rupiah only, and gives up the
-          one-year Malaysian master.
-        </p>
-      </div>
-
+      <p>
+        <strong>Settled 12 December 2026: he stayed with INTI.</strong> The
+        comparison below never became a choice: he had already applied to INTI's
+        Master of Information Technology for the January 2027 intake and paid
+        its application fee, and his answer when the alternatives came up was
+        "skip UUM, we already paid for INTI" (app, 12 December 2026).
+      </p>
+      <p>
+        So none of the options on this page were taken: BINUS was not priced
+        properly, Amikom was not quoted, and the Malaysian alternatives were not
+        pursued. The page stays as the price comparison that was read before
+        that.
+      </p>
       <h2 id="reply-to-me">
-        Reply to me<button
+        What came of it<button
           class="permalink"
           type="button"
           data-section="reply-to-me"
@@ -677,76 +608,27 @@
           #
         </button>
       </h2>
-      <button type="button" id="b">Copy my review as text</button>
       <p>
-        <textarea id="o" readonly aria-label="My review, as text"></textarea>
+        Nothing to send back. INTI was settled on 12 December 2026, and the
+        application work is in the INTI thread.
       </p>
-      <script>
-        var k = "online-masters-review-v1",
-          s = JSON.parse(localStorage.getItem(k) || "{}");
-        document.querySelectorAll("input[data-t]").forEach(function (i) {
-          i.checked = !!s[i.dataset.t];
-          i.onchange = function () {
-            s[i.dataset.t] = i.checked;
-            localStorage.setItem(k, JSON.stringify(s));
-            r();
-          };
-        });
-        function r() {
-          var a = [].filter
-            .call(document.querySelectorAll("input[data-t]"), function (i) {
-              return i.checked;
-            })
-            .map(function (i) {
-              return "- " + i.dataset.t;
-            });
-          document.getElementById("o").value =
-            "My review of the online master's options:\n" +
-            (a.length ? a.join("\n") : "- (nothing ticked)");
-        }
-        document.getElementById("b").onclick = function () {
-          var t = document.getElementById("o");
-          t.select();
-          (navigator.clipboard
-            ? navigator.clipboard.writeText(t.value)
-            : Promise.reject()
-          ).catch(function () {
-            document.execCommand("copy");
-          });
-        };
-        r();
-      </script>
-      <p
-        class="ai-disclosure"
-        style="
-          font:
-            12px/1.5 system-ui,
-            sans-serif;
-          text-align: center;
-          padding: 12px 16px;
-          margin: 20px auto;
-          max-width: 70ch;
-        "
-      >
-        Built with AI assistance (Instinct and others). Not everything has been
-        reviewed by Irvan.
-      </p>
+
       <script>
         document.addEventListener("click", async (event) => {
           const button = event.target.closest(".permalink");
           if (!button) return;
-          const original = button.textContent;
-          const url =
-            location.origin + location.pathname + "#" + button.dataset.section;
+          const url = new URL(location.href);
+          url.hash = button.dataset.section;
+          history.replaceState(null, "", url);
           try {
-            await navigator.clipboard.writeText(url);
+            await navigator.clipboard.writeText(url.href);
             button.textContent = "Copied";
+            setTimeout(() => {
+              button.textContent = "#";
+            }, 1400);
           } catch {
-            button.textContent = "Copy failed";
+            button.textContent = "#";
           }
-          window.setTimeout(() => {
-            button.textContent = original;
-          }, 1600);
         });
       </script>
     </main>
