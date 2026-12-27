@@ -71,7 +71,12 @@ def test_a_date_is_read_and_a_broken_one_sorts_first():
     assert "19 Dec 2026" in gallery._created_html("2026-12-19T10:00:00+00:00")
 
 
-def repo(tmp_path, monkeypatch, apps=None, web=None, docs=None):
+# The date a page was published lives in the manifest, not in the commit that added it, so the
+# fixture writes one: a page the build cannot date is a page the build refuses.
+PAGE_DATES = {"site/bend/index.html": "2026-11-02T09:00:00+00:00"}
+
+
+def repo(tmp_path, monkeypatch, apps=None, web=None, docs=None, page_dates=None):
     (tmp_path / "gallery").mkdir(exist_ok=True)
     (tmp_path / "site" / "bend").mkdir(parents=True, exist_ok=True)
     (tmp_path / "site" / "index.html").write_text(
@@ -92,6 +97,12 @@ def repo(tmp_path, monkeypatch, apps=None, web=None, docs=None):
     (tmp_path / "gallery" / "source-notes.json").write_text(
         json.dumps({"docs": docs or []}), encoding="utf-8"
     )
+    (tmp_path / "gallery" / "page-dates.json").write_text(
+        json.dumps(PAGE_DATES if page_dates is None else page_dates), encoding="utf-8"
+    )
+    # The build reads the manifest once and keeps it, so a test's own manifest is only read
+    # when the cache the previous test filled is dropped.
+    monkeypatch.setattr(gallery, "_page_dates", None)
     monkeypatch.setattr(gallery, "root", tmp_path)
     return tmp_path
 
@@ -152,24 +163,22 @@ def test_a_web_example_gets_its_three_buttons(tmp_path, monkeypatch):
 
 
 def test_the_index_lists_a_page_with_its_date_and_summary(tmp_path, monkeypatch):
+    # The date comes from gallery/page-dates.json, so git is never asked: no monkeypatch here.
     repo(tmp_path, monkeypatch)
-    monkeypatch.setattr(
-        gallery.subprocess, "run", git_says("2026-12-19T10:00:00+00:00\n")
-    )
     out = gallery.notes()
     assert 'href="bend/"' in out
     assert "a page about the bend" in out
-    assert "19 Dec 2026" in out
+    assert "2 Nov 2026, 09:00" in out
 
 
-def test_a_page_git_cannot_date_gets_no_date(tmp_path, monkeypatch):
-    repo(tmp_path, monkeypatch)
-
-    def boom(*a, **k):
-        raise OSError("git is not here")
-
-    monkeypatch.setattr(gallery.subprocess, "run", boom)
-    assert gallery.created("site/bend") == ""
+def test_a_page_with_no_entry_in_the_manifest_stops_the_build(tmp_path, monkeypatch):
+    repo(tmp_path, monkeypatch, page_dates={})
+    try:
+        gallery.created("site/bend/index.html")
+    except SystemExit as stop:
+        assert "no date for site/bend/index.html" in str(stop)
+    else:
+        raise AssertionError("expected the build to refuse a page it cannot date")
 
 
 def test_source_notes_are_listed_or_the_bendang_lead_stands_alone(
@@ -191,9 +200,6 @@ def test_source_notes_are_listed_or_the_bendang_lead_stands_alone(
 
 def test_the_home_page_carries_its_cards_and_the_index(tmp_path, monkeypatch):
     repo(tmp_path, monkeypatch)
-    monkeypatch.setattr(
-        gallery.subprocess, "run", git_says("2026-12-19T10:00:00+00:00\n")
-    )
     page = gallery.home()
     assert 'href="apk/"' in page and 'href="web/"' in page
     assert "Notes and pages" in page
