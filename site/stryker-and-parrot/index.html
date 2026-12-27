@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stryker and parrot: what they would add to the checks we run</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research · 27 Dec 2026</nav>
+      <h1>Stryker and parrot: what they would add to the checks we run</h1>
+      <p>
+        Two links arrived on 27 Dec 2026 with "Kaji these ... and see if they
+        are suitable to adopt for our repos":
+        <a href="https://stryker-mutator.io/">Stryker Mutator</a> and
+        <a href="https://github.com/ghassan-gaidi/parrot">parrot</a>. This note
+        says what each one is, what it would add to what
+        <a href="https://github.com/irvan-putra/bendang">bendang</a> and
+        <a href="https://github.com/irvan-putra/cetakan">cetakan</a> already
+        run, what it would cost to wire in, and what to pick. The short answer
+        is under "The short answer"; the options he can answer are under "What
+        to pick".
+      </p>
+      <div class="callout">
+        <b>Proven vs not.</b> Both tools were read on 27 Dec 2026: Stryker's own
+        site and the three Stryker repositories, and parrot's repository with
+        its source, its documentation and its 32-commit history, cloned and
+        read. Nothing was installed, and neither tool was run against any of our
+        repositories. Every number about our own repos was read from the repos
+        themselves on the same day. parrot's evaluation numbers are its author's
+        measurements, not ours. What we did not check is listed under
+        "Unverified".
+      </div>
+      <h2 id="short">
+        The short answer<button
+          class="permalink"
+          type="button"
+          data-section="short"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Stryker is already here.</b> bendang pins
+          <code>@stryker-mutator/core</code> 10.2.0 and runs it every Monday
+          over one module, with a 100% score. So the question is not whether to
+          adopt Stryker but how far to widen it, and the answer is limited by
+          two facts: it only speaks JavaScript/TypeScript, C# and Scala, and
+          most of our repos have no test script for it to drive.
+        </li>
+        <li>
+          <b>parrot is four weeks old.</b> One author, 32 commits, no forks, and
+          all three of its releases (1.0.0, 1.1.0, 1.2.0) were published on 27
+          Dec 2026 between 08:56 and 10:53 WIB. Its static half is genuinely new
+          to us and cheap to try. Its mutation half cannot drive the test runner
+          our JavaScript repos use.
+        </li>
+        <li>
+          <b>Neither does anything for the Android repos</b> (Java, Kotlin,
+          Flutter), which are most of the repos patuh has qualified.
+        </li>
+        <li>
+          <b>If one thing is picked:</b> widen Stryker inside bendang, and trial
+          parrot's static stage with <code>--report-only</code> on two repos.
+          Both are small; neither changes what a push runs.
+        </li>
+      </ul>
+      <h2 id="stryker">
+        What Stryker is<button
+          class="permalink"
+          type="button"
+          data-section="stryker"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Stryker is a mutation testing tool: it changes the source in small ways,
+        runs the tests against each change, and calls a change the tests did not
+        notice a survivor. Its own site says "more than 30 supported mutations".
+        Everything else below is from its repositories on 27 Dec 2026.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col">Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Question">Languages</td>
+              <td data-label="Answer">
+                Three platforms, one design:
+                <a href="https://github.com/stryker-mutator/stryker-js"
+                  >StrykerJS</a
+                >
+                (JavaScript and TypeScript, and its site names React, Angular,
+                Vue, Svelte and Node),
+                <a href="https://github.com/stryker-mutator/stryker-net"
+                  >Stryker.NET</a
+                >
+                (C# and .NET) and
+                <a href="https://github.com/stryker-mutator/stryker4s"
+                  >Stryker4s</a
+                >
+                (Scala). No Python, no Rust, no Java, no Kotlin, no Dart.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">Licence</td>
+              <td data-label="Answer">Apache-2.0 on all three repositories.</td>
+            </tr>
+            <tr>
+              <td data-label="Question">Activity</td>
+              <td data-label="Answer">
+                StrykerJS: 3,543 stars, 345 forks, last push 27 Dec 2026.
+                <code>@stryker-mutator/core</code> 10.2.0 was published 18 Dec
+                2026, and npm counted 9,591,371 downloads of it in the week of
+                19–25 Dec. Stryker.NET: 2,168 stars. Stryker4s: 219 stars.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">What it costs</td>
+              <td data-label="Answer">
+                No licence cost, and no hosted service. The cost is test runs:
+                by default every mutant re-runs the tests that cover it, so a
+                whole repository costs roughly (number of mutants) × (one test
+                run). Incremental mode, available since 6.2, reuses earlier
+                results for code that did not change, which is what makes a
+                whole-repo weekly run affordable. Public repos do not spend
+                Actions minutes.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">What wiring it in takes</td>
+              <td data-label="Answer">
+                A config file and a workflow. bendang's are
+                <code>stryker.config.json</code> and
+                <code>.github/workflows/mutation.yml</code>: the command runner
+                pointed at the module's own tests, the module list, thresholds,
+                and a job that turns the report into one tracking issue.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="already">
+        What we already run<button
+          class="permalink"
+          type="button"
+          data-section="already"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the part the two links have to be judged against, so it is read
+        from the repos rather than remembered.
+      </p>
+      <ul>
+        <li>
+          <b
+            >bendang runs two mutation checks that answer different
+            questions.</b
+          >
+          <code>tools/mutation_check.js</code> plants 6 hand-chosen faults one
+          at a time and requires the checker's own tests to notice; it runs on
+          every push inside <code>npm run check</code>, in seconds. Stryker runs
+          weekly and never on a push, over one module:
+          <code>site/save-text.js</code>, 69 lines, out of 79 JavaScript files
+          in <code>site/</code>. Its config has the command runner and
+          <code>coverageAnalysis: "off"</code>, and the workflow says the run
+          takes about 20 seconds and writes survivors into one issue that closes
+          itself when nothing survives.
+        </li>
+        <li>
+          <b>cetakan has the hand-planted kind only.</b>
+          <code>tools/mutants.json</code> lists 3 faults, planted by
+          <code>tools/mutation_check.js</code> inside
+          <code>npm run check</code>. There is no Stryker in the template, and
+          no workflow that generates its own mutants. The template does gate
+          coverage at 100% of lines, branches, functions and statements.
+        </li>
+        <li>
+          <b>kaji, patuh, himpun and masak</b> run pytest under a 100% coverage
+          gate, which is a measure of lines reached, not of what the tests
+          assert.
+        </li>
+        <li>
+          <b>patuh's two rules from 26 Dec</b> read test paths and one comment
+          line: <code>unit-tests-first</code> (a repo whose only tests drive a
+          browser or a device) and <code>fake-line</code> (that file must carry
+          a "Fake would miss:" line). Neither reads what a test asserts.
+        </li>
+        <li>
+          <b
+            >Nothing in the set generates its own mutants outside bendang's one
+            module,</b
+          >
+          and nothing reads a diff to ask whether the tests in it assert
+          anything. The closest we have is a hand audit,
+          <a href="../test-honesty/">the cetakan test-honesty page</a>.
+        </li>
+      </ul>
+      <h2 id="parrot">
+        What parrot is<button
+          class="permalink"
+          type="button"
+          data-section="parrot"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        parrot is a Rust CLI that reads a Git diff and reports on the tests the
+        diff touches. Its own description is "Diff-scoped AST linting and
+        mutation testing for tests written to pass rather than verify". Read
+        from the repository rather than the pitch:
+      </p>
+      <ul>
+        <li>
+          <b>Two halves.</b> A static audit, 11 rules PAR001–PAR011 (no
+          assertion, existence-only assertion, the changed function mocked, an
+          oracle that copies the implementation, generated output accepted
+          without a fixture, a tautology, a swallowed failure, a new skip or
+          focus, a test removed or weakened against the base revision,
+          mock-only, and production changed with no test change, that last one
+          off by default). And diff-scoped mutation: 7 operators on added lines
+          only, capped at 25 mutants by default, with test selection and an
+          incremental cache. The static half needs no test runner.
+        </li>
+        <li>
+          <b>Runners.</b> vitest or jest for TypeScript/JavaScript, pytest for
+          Python, <code>cargo test</code> for Rust. This is in
+          <code>src/runner.rs</code>: a JavaScript project with neither vitest
+          nor jest is reported as "no vitest or jest dependency detected" and
+          mutation is skipped.
+        </li>
+        <li>
+          <b>How young it is.</b> Created 30 Nov 2026, 32 commits, one
+          contributor, no forks, 27 stars, no open issues, 11,573 lines in
+          <code>src/</code> with 54 of its own tests. Almost all the activity is
+          two bursts: 30 Nov–1 Dec, then 26–27 Dec. crates.io shows 11 downloads
+          across 1.0.0, 1.1.0 and 1.2.0, all published on 27 Dec 2026 between
+          08:56 and 10:53 WIB.
+        </li>
+        <li>
+          <b>Its licence is MIT</b> (Copyright 2026 Ghassan Gaidi), crate name
+          <code>parrot-audit</code>.
+        </li>
+        <li>
+          <b>The author's own measurement</b>, which is not ours: 60 merged PRs
+          from 15 public repositories, 24 findings, 0 false positives after
+          triage, 51 of 60 PRs silent, median 103 ms per static run.
+        </li>
+        <li>
+          <b>Extras that matter for a CI decision:</b> SARIF, GitHub annotation,
+          Markdown, JSON and HTML reports; a pull-request action with a sticky
+          comment; a baseline file and inline ignores; an MCP server (<code
+            >parrot mcp</code
+          >); and <code>install-agent</code>, which writes skill files for
+          Claude Code, Codex and Cursor plus a Claude Code Stop hook.
+        </li>
+      </ul>
+      <h2 id="adds">
+        What each would add over what we run<button
+          class="permalink"
+          type="button"
+          data-section="adds"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col">Today</th>
+              <th scope="col">Stryker would add</th>
+              <th scope="col">parrot would add</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Question">
+                Does a test pin this changed behavior?
+              </td>
+              <td data-label="Today">
+                bendang: yes for one module weekly, plus 6 planted faults on
+                every push. cetakan: 3 planted faults. Everything else: not
+                asked.
+              </td>
+              <td data-label="Stryker would add">
+                Mutants nobody would think to write, on any module you point it
+                at. It is the tool for this question.
+              </td>
+              <td data-label="parrot would add">
+                The same question, but only about the diff, up to 25 mutants per
+                run, in seconds.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Does the test in this diff assert anything at all?
+              </td>
+              <td data-label="Today">
+                By hand: the test-honesty audit found six such cases in cetakan.
+                patuh's rules read paths and one comment, not assertions.
+              </td>
+              <td data-label="Stryker would add">
+                Nothing. A survivor says a behavior is unpinned, not why.
+              </td>
+              <td data-label="parrot would add">
+                11 static rules, no test run needed: this is the part nothing in
+                our set does.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Does it work on a repo whose tests are <code>node --test</code>?
+              </td>
+              <td data-label="Today">
+                That is kenong, monoton, sanggup, bendang and cetakan's own
+                runners. None of them use vitest or jest.
+              </td>
+              <td data-label="Stryker would add">
+                Yes, through the command runner, which is how bendang already
+                does it (with coverage analysis off, so every mutant runs the
+                whole command).
+              </td>
+              <td data-label="parrot would add">
+                Only the static half. Its mutation stage needs vitest or jest,
+                so it would refuse all five.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">Python, pytest</td>
+              <td data-label="Today">
+                kaji, patuh, himpun, masak: pytest at a 100% coverage gate.
+              </td>
+              <td data-label="Stryker would add">Nothing.</td>
+              <td data-label="parrot would add">
+                Both halves, if it can find the interpreter.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">Rust, cargo test</td>
+              <td data-label="Today">
+                cetakan's crate: fmt, clippy, tests, 100% of lines.
+              </td>
+              <td data-label="Stryker would add">Nothing.</td>
+              <td data-label="parrot would add">Both halves.</td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Java, Kotlin, Flutter (most of the qualified repos)
+              </td>
+              <td data-label="Today">
+                Unit tests, Android Lint, a coverage gate where it is on.
+              </td>
+              <td data-label="Stryker would add">Nothing.</td>
+              <td data-label="parrot would add">Nothing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="unverified">
+        Unverified<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>No run against our code.</b> Neither tool was installed or pointed
+          at a repo. Whether parrot's rules fire on tests an agent wrote for us
+          is unknown; its own 85%-silent result on mature public repos could
+          mean few problems or rules tuned to a narrow set.
+        </li>
+        <li>
+          <b>Stryker's cost at a wider scope is estimated, not measured.</b> The
+          20 seconds is one 69-line module. A whole <code>site/</code> would be
+          a different number, and incremental mode has not been tried here.
+        </li>
+        <li>
+          <b>parrot's numbers are its author's</b>, measured on 60 PRs he chose,
+          with his own triage of what counts as a false positive.
+        </li>
+        <li>
+          <b>A third-party binary in CI</b> would need a pin the way the other
+          tools are pinned (<code>mise.toml</code>, <code>ci/guards.pin</code>),
+          and <code>install-agent</code> writing a Stop hook into an agent's
+          settings is not something to switch on without deciding it on purpose.
+        </li>
+        <li>
+          <b>Stryker's other two platforms</b> (C# and Scala) were read from
+          their repository metadata only. Neither is in any of our repos, so
+          neither was looked at further.
+        </li>
+      </ul>
+      <h2 id="pick">
+        What to pick<button
+          class="permalink"
+          type="button"
+          data-section="pick"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Each line is one answer he can pick. The cost is what it takes from
+        here; the note says what the option does not do.
+      </p>
+      <h3>Stryker</h3>
+      <ul>
+        <li>
+          <b>S1 · Keep it where it is.</b> bendang's weekly run over one module,
+          unchanged. Cost: nothing.
+          <span class="muted"
+            >Does not do: nothing outside that one module.</span
+          >
+        </li>
+        <li>
+          <b>S2 · Widen bendang's module list.</b> Add more modules to
+          <code>mutate</code> in <code>stryker.config.json</code>, the list the
+          workflow's own note says is meant to grow; the weekly job, its issue
+          and its thresholds already exist. Cost: one config edit, and the run
+          grows with each module (20 seconds today).
+          <span class="muted">Does not do: anything for the other repos.</span>
+        </li>
+        <li>
+          <b>S3 · Put Stryker in cetakan too.</b> The template is where a check
+          becomes every repo's check. Weekly, command runner over its own tests,
+          reporting rather than failing at first. Cost: one config, one
+          workflow, a README and ROADMAP line, and a weekly job in every repo
+          stamped from it afterwards.
+          <span class="muted">Does not do: Python, Rust or Android.</span>
+        </li>
+        <li>
+          <b>S4 · Add Stryker to the JS repos that have a test suite.</b> That
+          is kenong, monoton, sanggup and fantasi; most repos have no test
+          script at all, so there is nothing to drive. Cost: a config and a
+          workflow per repo, each pointed at that repo's own test command.
+          <span class="muted"
+            >Does not do: the ~15 repos with no tests, or any Android
+            repo.</span
+          >
+        </li>
+      </ul>
+      <h3>parrot</h3>
+      <ul>
+        <li>
+          <b>P1 · Trial the static stage on two repos.</b> cetakan and bendang,
+          on pull requests, <code>--static-only --report-only</code> with the
+          version pinned. Cost: one workflow step per repo, about 100 ms a PR,
+          no test runs, and triage of whatever it finds.
+          <span class="muted"
+            >Does not do: no mutation, and its findings are opinions until
+            someone reads them.</span
+          >
+        </li>
+        <li>
+          <b>P2 · Static stage on every repo with JS, Python or Rust tests.</b>
+          About ten repos, through one reusable workflow. Cost: the pin, the
+          workflow, and triage; expect noise where the tests are smoke checks.
+          <span class="muted">Does not do: Android, and no mutation.</span>
+        </li>
+        <li>
+          <b>P3 · Full parrot on the Python tools and cetakan's Rust crate.</b>
+          kaji, patuh, himpun, masak and cetakan's crate are the places its
+          mutation stage can actually run. Cost: pytest or cargo per mutant, up
+          to 25 mutants a run, with a four-week-old tool in the path.
+          <span class="muted"
+            >Does not do: our JavaScript repos, which all use node --test.</span
+          >
+        </li>
+        <li>
+          <b>P4 · Adopt for some repos, not others.</b> The static stage in
+          cetakan, bendang, kaji and patuh, where the tests are ours and were
+          written with an agent; nothing in the Android repos and nothing that
+          runs its mutation stage. Cost: P1 plus two more workflow steps.
+          <span class="muted"
+            >Does not do: anything for the 32 repos patuh has qualified, which
+            are almost all Android and web sites.</span
+          >
+        </li>
+        <li>
+          <b>P5 · Don't adopt parrot yet.</b> Revisit when it has a release
+          older than a month and a contributor who is not its author. Cost:
+          nothing, and tests that assert nothing stay a thing we find by hand.
+          <span class="muted">Does not do: anything at all.</span>
+        </li>
+      </ul>
+      <p>
+        If one answer is wanted rather than a menu: <b>S2 and P1</b>. Widening
+        Stryker is the same tool on more of the code it already runs on, and a
+        static trial costs a workflow step and can be dropped without touching
+        what a push runs. Neither needs a decision about a dependency, which is
+        the part that would be hard to undo.
+      </p>
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Stryker, the site:</b>
+          <a href="https://stryker-mutator.io/">stryker-mutator.io</a>, and its
+          docs:
+          <a href="https://stryker-mutator.io/docs/">what mutation testing is</a
+          >,
+          <a href="https://stryker-mutator.io/docs/stryker-js/introduction/"
+            >the StrykerJS introduction</a
+          >,
+          <a href="https://stryker-mutator.io/docs/stryker-js/incremental/"
+            >incremental mode</a
+          >
+        </li>
+        <li>
+          <b>Stryker's repositories:</b>
+          <a href="https://github.com/stryker-mutator/stryker-js"
+            >stryker-mutator/stryker-js</a
+          >,
+          <a href="https://github.com/stryker-mutator/stryker-net"
+            >stryker-mutator/stryker-net</a
+          >,
+          <a href="https://github.com/stryker-mutator/stryker4s"
+            >stryker-mutator/stryker4s</a
+          >, read through the GitHub API on 27 Dec 2026 for stars, licence and
+          the last push; the npm registry for 10.2.0 and its weekly downloads.
+        </li>
+        <li>
+          <b>parrot, the repository:</b>
+          <a href="https://github.com/ghassan-gaidi/parrot"
+            >ghassan-gaidi/parrot</a
+          >, cloned on 27 Dec 2026, with <code>README.md</code>,
+          <code>Cargo.toml</code>, <code>src/runner.rs</code>,
+          <code>docs/RULES.md</code>, <code>docs/MUTATION.md</code>,
+          <code>docs/EVALUATION.md</code>, the releases and the crates.io
+          record.
+        </li>
+        <li>
+          <b>parrot's docs site:</b>
+          <a href="https://ghassan-gaidi.github.io/parrot/"
+            >ghassan-gaidi.github.io/parrot</a
+          >
+        </li>
+        <li>
+          <b>Our own repos, read on 27 Dec 2026:</b>
+          <a href="https://github.com/irvan-putra/bendang">bendang</a>
+          (<code>stryker.config.json</code>,
+          <code>.github/workflows/mutation.yml</code>,
+          <code>tools/mutation_check.js</code>, <code>tools/mutants.json</code>,
+          <code>package.json</code>),
+          <a href="https://github.com/irvan-putra/cetakan">cetakan</a>
+          (<code>tools/mutants.json</code>, <code>ROADMAP.md</code>,
+          <code>package.json</code>), and
+          <a href="https://github.com/irvan-putra/patuh">patuh</a>
+          (<code>patuh.py</code>, <code>conventions.json</code>,
+          <code>projects.json</code>).
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
