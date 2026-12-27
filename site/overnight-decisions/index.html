@@ -361,12 +361,82 @@
         interpreter whose <code>close()</code> throws, so covering it means
         faking a platform object, and the device run does not reach it either.
       </p>
+      <p></p>
+      <h3 id="the-repository-that-asked-why">
+        The repository that asked why it fell below 100<button
+          class="permalink"
+          type="button"
+          data-section="the-repository-that-asked-why"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h3>
       <p>
-        So it is one question with two cases, not two questions: what does a
+        bendang is the third case, and it is the one that answers the question
+        rather than adding to it. Its merged coverage report published for the
+        first time tonight, because until now it refused to publish while any
+        slice was missing, and with the whole tree visible the gate fails on
+        <b>60 files</b>. Most are short by one or two branches:
+      </p>
+      <div class="scroll">
+        <table class="tbl">
+          <tbody>
+            <tr>
+              <th>File</th>
+              <th>Short by</th>
+            </tr>
+            <tr>
+              <td><code>tools/unit_tests.js</code></td>
+              <td>395 of 397 branches</td>
+            </tr>
+            <tr>
+              <td><code>tools/test_count_check.mjs</code></td>
+              <td>31 of 36 branches</td>
+            </tr>
+            <tr>
+              <td><code>tools/turn_step_tests.js</code></td>
+              <td>24 of 26 branches</td>
+            </tr>
+            <tr>
+              <td><code>tools/visual_check.js</code></td>
+              <td>141 of 142 branches</td>
+            </tr>
+            <tr>
+              <td><code>site/page.js</code></td>
+              <td>4,988 of 4,989 lines</td>
+            </tr>
+            <tr>
+              <td><code>site/view-3d.js</code></td>
+              <td>1,847 of 1,872 lines</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        And one file is not short by a branch but was short by a whole feature
+        until last night: <code>site/status-notes.js</code> went from 67 of 79
+        statements to 100% of statements and lines, with seven branches still
+        open. Its companion, <code>site/data-status-notes.js</code>, is at 100
+        on every measure. The tree overall reads 99.67% of statements and 99.40%
+        of branches.
+      </p>
+      <p>
+        That also answers the question that started this: the figure looked
+        healthy and then looked broken because the merged report refused to
+        publish while any slice failed, so what the gate could see changed, not
+        the code. Nobody could have answered "why below 100" from the gate while
+        the gate could not print.
+      </p>
+      <p>
+        So it is one question with three cases, not three questions: what does a
         gate at 100 mean when a line cannot be reached by our means. On senyap
-        it is 91 files of a tree you did not write; on kokok it is one line that
-        needs a platform object that does not exist to be faked. The answer
-        probably should not depend on which repository is asking.
+        it is 91 files of a tree you did not write; on kokok it is one line
+        behind a platform object; on bendang it is 60 files that are each a
+        branch short. The answer should not depend on which repository is
+        asking, and it is not a per-repository problem: it is one rule meeting
+        three kinds of code a test cannot reach.
       </p>
 
       <section class="card">
