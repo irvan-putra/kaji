@@ -205,7 +205,7 @@ was fetched once on 21 December 2026.
 - 19 November 2026: <https://claude.ai/artifact/Cp9BuzUKan1wVYM7zwzaHN> - Claude artifact. Not used in this repo.
 - 14 November 2026: <https://github.com/irvan-putra/irvan-putra> - Irvan-putra/irvan-putra on GitHub. Used in `site/repo-request-audit/index.html`, `site/repo-request-audit/data/inventory.json`.
 - 12 November 2026: <https://files.instinct.com/5sht1mbzuaw5-your-links-pages-and-files> - Your links pages and files. Not used in this repo.
-- 31 October 2026: <https://github.com/irvan-putra/pythonid-10-2026> - Irvan-putra/pythonid-10-2026 on GitHub. Used in `gallery/honesty.json`, `site/honesty/index.html`, `site/repo-request-audit/index.html`.
+- 31 October 2026: <https://github.com/irvan-putra/genggam> - Irvan-putra/genggam on GitHub. Used in `gallery/honesty.json`, `site/honesty/index.html`, `site/repo-request-audit/index.html`.
 
 ## Events and community
 

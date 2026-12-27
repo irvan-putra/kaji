@@ -9,7 +9,7 @@ Repo Exchange is a self-described "curated view of the projects moving open sour
 What is on the public page at check time:
 
 - **Repository leaderboard** ranked by GitHub star growth, switchable between 24 hours, 7 days and
-  30 days. Each row shows category, language, total stars, 7-day star change and a trend sparkline, with search and a category filter (AI, Developer Tools, Data, Design). A scrolling ticker of 7-day star changes runs across the top. About 300 repositories were tracked at check time, from very large projects to brand-new repos with zero 7-day growth; the catalogue already includes at least one vanipy repo (irvan-putra/pythonid-10-2026, listed with 0 stars gained in 7 days).
+  30 days. Each row shows category, language, total stars, 7-day star change and a trend sparkline, with search and a category filter (AI, Developer Tools, Data, Design). A scrolling ticker of 7-day star changes runs across the top. About 300 repositories were tracked at check time, from very large projects to brand-new repos with zero 7-day growth; the catalogue already includes at least one vanipy repo (irvan-putra/genggam, listed with 0 stars gained in 7 days).
 - **Star growth chart** for the tracked set, e.g. "Total star change: +21,439 · 2026-11-20 to
   2026-11-21 (UTC)".
 - **Editor's picks**, described as "editorial starting points, not paid placements" (cli/cli was
