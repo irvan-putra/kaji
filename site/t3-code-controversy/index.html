@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The T3 Code controversy: what the code showed</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      table {
+        table-layout: auto;
+      }
+      th,
+      td {
+        vertical-align: top;
+      }
+      td code {
+        overflow-wrap: anywhere;
+      }
+      .timeline th:first-child,
+      .timeline td:first-child,
+      .claims td:last-child {
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research &middot; 27 Dec 2026</nav>
+      <h1>
+        The T3 Code controversy: what was alleged, and what the code showed
+      </h1>
+      <p>
+        On 23 November 2026 a user complained that a free MIT fork of T3 Code
+        looked bad, having mistaken it for the official app. Within 48 hours the
+        argument had become a source-code audit of the official project: 18
+        posts with file-and-line evidence, a data-protection complaint in
+        Germany, and an overnight run of privacy patches. This note separates
+        what the audit alleged from what the repository's own record shows, and
+        follows what the project did afterwards. Everything here was read on 27
+        December 2026.
+      </p>
+      <div class="callout">
+        <b>Mostly confirmed, and not because the audit was trusted.</b> The
+        strongest findings are in T3 Code's own pull requests between 24 and 26
+        November, which describe the behaviour the audit found and remove it.
+        What stays contested is intent, the business-and-conduct sections, and
+        the enforcement story around Google Antigravity, where the two clearest
+        suspension reports each had a different cause.
+      </div>
+
+      <h2 id="short-version">
+        The short version<button
+          class="permalink"
+          type="button"
+          data-section="short-version"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>Confirmed by the project's own record:</b> analytics on by default
+          since 6 March 2026 with no in-app switch; a first-party endpoint that
+          archived every raw event before forwarding a filtered set to PostHog;
+          code that read other tools' sign-in files and sent unsalted SHA-256
+          hashes of their account ids; relay spans carrying the caller's IP
+          address and User-Agent, about 2.2 million an hour, kept 30 days;
+          Antigravity quota read from Google's internal endpoint while
+          identifying as a different client; and a "permanently delete" that
+          deleted no rows.
+        </li>
+        <li>
+          <b
+            >Denied, and contradicted by that same record for the period before
+            24 November:</b
+          >
+          Theo's final statement says T3 Code never uploaded a file, prompt,
+          response, file path, email address or user ID, and tracked only token
+          and prompt counts. The pull requests that fixed the problems describe
+          hashed third-party account ids, absolute workspace paths and caller
+          IPs going out until 24&ndash;25 November.
+        </li>
+        <li>
+          <b>Not established:</b> intent, the business-and-conduct parts of the
+          audit, the claim that the audit caused Google's Antigravity
+          suspensions, and any regulator action. No public record of the German
+          complaint exists.
+        </li>
+        <li>
+          <b>What changed:</b> a run of privacy patches overnight on 24&ndash;25
+          November, the Antigravity probe deleted on 25 November (1,842 lines),
+          a settings toggle on 22 December (Off, Minimal, Full, with Minimal the
+          default), and Google's revised Antigravity terms on 1 December,
+          followed by Google's own guide naming T3 Code as a permitted client
+          over the official runtime.
+        </li>
+      </ul>
+
+      <h2 id="what-happened">
+        What happened, in order<button
+          class="permalink"
+          type="button"
+          data-section="what-happened"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <table class="timeline">
+        <thead>
+          <tr>
+            <th>Date (2026)</th>
+            <th>What happened</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>8 February</td>
+            <td><code>pingdotgg/t3code</code> is created.</td>
+          </tr>
+          <tr>
+            <td>6 March</td>
+            <td>
+              Pull request 174 merges PostHog analytics on by default, with
+              hashed identifiers and the Codex account id where available. No
+              consent screen, no settings switch.
+            </td>
+          </tr>
+          <tr>
+            <td>18 June</td>
+            <td>
+              The homepage's "No telemetry / Unless you opt in. Full stop."
+              lines are removed in a redesign. The audit gives this date and
+              commit <code>3bdaa6e1</code>; issue 4123 later quotes a 14 May
+              archived capture of the promise.
+            </td>
+          </tr>
+          <tr>
+            <td>23 June</td>
+            <td>
+              In issue 1397 a maintainer answers a request for an opt-out
+              switch: "We will not make this easier to opt out of, it is crucial
+              for us to know how many users we have."
+            </td>
+          </tr>
+          <tr>
+            <td>18 July</td>
+            <td>
+              Issue 4123 opens: "Why promise no opt-out telemetry while
+              telemetry has been on the whole time? Without even a button to
+              turn it off." It closes on 4 November.
+            </td>
+          </tr>
+          <tr>
+            <td>25 Sep &ndash; 17 Nov</td>
+            <td>
+              Four community pull requests that add a settings opt-out are
+              closed unmerged: 13458, 16763, 21248, 27077.
+            </td>
+          </tr>
+          <tr>
+            <td>10 October</td>
+            <td>
+              Issue 17845: the delete dialog says it "permanently clears
+              conversation history"; every row stays in
+              <code>statev2.sqlite</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>18 October</td>
+            <td>
+              Pull request 15028 sends telemetry through
+              <code>ingest.t3.codes</code>, which in the author's words
+              "archives every event, and forwards a filtered set to PostHog".
+            </td>
+          </tr>
+          <tr>
+            <td>20 October</td>
+            <td>
+              Pull request 21506 adds an install id and an owner event, reading
+              the Codex <code>user_id</code> claim from the CLI's
+              <code>id_token</code> and the Claude account uuid.
+            </td>
+          </tr>
+          <tr>
+            <td>22&ndash;23 November</td>
+            <td>
+              Issues 40713 and 41536 report Antigravity accounts suspended for a
+              terms violation while used through T3 Code.
+            </td>
+          </tr>
+          <tr>
+            <td>24 November</td>
+            <td>
+              The audit's first part is published. A developer in Germany says
+              he filed a complaint with the Saxony-Anhalt data protection
+              authority (his own account; no regulator record).
+            </td>
+          </tr>
+          <tr>
+            <td>24 November</td>
+            <td>
+              Pull requests 42299 and 42380 merge: analytics stops reading other
+              tools' sign-in files, and relay traces stop recording caller IP
+              and User-Agent.
+            </td>
+          </tr>
+          <tr>
+            <td>25 November</td>
+            <td>
+              The 18 parts are consolidated into one X Article, 03:46 UTC.
+            </td>
+          </tr>
+          <tr>
+            <td>25 November</td>
+            <td>
+              Pull request 43026 merges, 1,842 lines deleted: the Antigravity
+              quota probe is removed. The same day a maintainer writes in issue
+              40713 that "the one sketchy thing we did was reading usage limits
+              directly through their API, not ACP".
+            </td>
+          </tr>
+          <tr>
+            <td>26 November</td>
+            <td>
+              Pull request 43087: the Antigravity handshake identifies as T3
+              Code instead of "zed", and <code>agy</code> 1.5.0 is refused.
+            </td>
+          </tr>
+          <tr>
+            <td>1 December</td>
+            <td>
+              Google revises the Antigravity terms. Section 6 now permits
+              wrapping the unmodified harness over ACP, calling it as a subagent
+              or running the CLI headless, and limits a violation to Antigravity
+              access with an appeal.
+            </td>
+          </tr>
+          <tr>
+            <td>3&ndash;5 December</td>
+            <td>
+              A user reports a suspension two prompts into a T3 Code session;
+              Google's developer relations lifts it the next day; on 5 December
+              he says an OpenCode plugin he had installed months earlier,
+              polling in the background, was the likely trigger.
+            </td>
+          </tr>
+          <tr>
+            <td>9 December</td>
+            <td>
+              Google opens the AI Ultra pilot for seven named agents. The guide
+              carries a note, read on 27 December, that "You don't need this
+              pilot to use T3 Code", because it runs the official Antigravity
+              runtime over ACP.
+            </td>
+          </tr>
+          <tr>
+            <td>22 December</td>
+            <td>
+              Pull request 56412 merges: a telemetry level in settings, Off,
+              Minimal or Full, with Minimal the default.
+            </td>
+          </tr>
+          <tr>
+            <td>27 December</td>
+            <td>
+              The repository reads 113,506 stars, 18,653 forks, MIT licence.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="what-the-repo-confirmed">
+        What the repository confirmed<button
+          class="permalink"
+          type="button"
+          data-section="what-the-repo-confirmed"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        None of this rests on the audit's screenshots. Each row is a pull
+        request or an issue in the project's own repository, quoted from its own
+        description.
+      </p>
+      <table class="claims">
+        <thead>
+          <tr>
+            <th>What the audit said</th>
+            <th>What the repository's own record shows</th>
+            <th>Where</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Telemetry on by default, with no in-app way to turn it off</td>
+            <td>
+              Analytics shipped on by default in March; a maintainer refused to
+              make opting out easier in June; four pull requests adding a
+              settings switch were closed unmerged, the last on 17 November
+            </td>
+            <td>174, 1397, 27077</td>
+          </tr>
+          <tr>
+            <td>A first-party endpoint keeps a copy of every raw event</td>
+            <td>
+              The change that routed telemetry through
+              <code>ingest.t3.codes</code> says the endpoint "archives every
+              event, and forwards a filtered set to PostHog"
+            </td>
+            <td>15028</td>
+          </tr>
+          <tr>
+            <td>
+              Code read other tools' sign-in files and sent unsalted hashes of
+              their account ids
+            </td>
+            <td>
+              Pull request 21506 added it; 42299 removed it and says users "did
+              not sign in to those providers to be identified by T3 Code" and
+              that "the hashes were unsalted"
+            </td>
+            <td>21506, 42299</td>
+          </tr>
+          <tr>
+            <td>
+              Relay spans carried the caller's IP address and User-Agent, about
+              2.2M an hour, 30 days
+            </td>
+            <td>
+              "Every relay request span sent to Axiom carried
+              <code>client.address</code> (the caller's IP from
+              <code>cf-connecting-ip</code>) and
+              <code>user_agent.original</code>, next to <code>user.id</code>. In
+              prod that's about 2.2M spans an hour, kept for 30 days."
+            </td>
+            <td>42380</td>
+          </tr>
+          <tr>
+            <td>Webhook runs exported absolute paths to the same logger</td>
+            <td>
+              The fix says forked webhook runs "went to Axiom: thread launch,
+              worktree setup, branch naming, SQL and every git command. Git
+              spans carry <code>git.cwd</code>, the absolute workspace path,
+              which includes the user name and repo name."
+            </td>
+            <td>42450</td>
+          </tr>
+          <tr>
+            <td>
+              A background process scanner recorded what every program was
+              started with
+            </td>
+            <td>
+              The change that replaced it says Diagnostics "showed each process
+              with every argument it was started with"; the row now records an
+              executable label
+            </td>
+            <td>41889</td>
+          </tr>
+          <tr>
+            <td>
+              Deleting a thread promised permanent removal and deleted nothing
+            </td>
+            <td>
+              Issue 17845's reproduction counts the thread's rows before and
+              after: "Every row stays." The code path emitted a deletion event
+              and set <code>deleted_at</code>; nothing deleted rows. Closed 25
+              November, with follow-ups about deletion and database growth filed
+              into late December (42796, 45052, 46035, 46843, 65511)
+            </td>
+            <td>17845</td>
+          </tr>
+          <tr>
+            <td>
+              Antigravity quota was read from Google's internal API while posing
+              as another client
+            </td>
+            <td>
+              Pull request 43026 deletes
+              <code>antigravityUsageLimits.ts</code> with "the quota probe, the
+              OAuth refresh, the keyring/Windows credential reads and the fake
+              <code>antigravity/hub</code> user agent"; 43087 records that the
+              ACP handshake had been sending
+              <code>clientInfo: { name: "zed" }</code>
+            </td>
+            <td>43026, 43087</td>
+          </tr>
+          <tr>
+            <td>
+              Antigravity accounts were suspended for a terms violation while
+              used through T3 Code
+            </td>
+            <td>
+              Two reports, two different causes. The reporter of 40713 had run
+              CLIProxyAPI minutes earlier and wrote that the proxy was "most
+              likely the trigger, not T3". The reporter of 41536 said there was
+              no proxy and was suspended three minutes after a fresh install;
+              the issue was closed as a duplicate five minutes after it was
+              filed
+            </td>
+            <td>40713, 41536</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="what-was-denied">
+        What was denied<button
+          class="permalink"
+          type="button"
+          data-section="what-was-denied"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Theo's final statement, posted on 25 November, is a list of negatives:
+        T3 Code has never "sold data", "uploaded a file", "uploaded a prompt",
+        "uploaded a response", "uploaded any information about what is on your
+        computer", "uploaded an email address", "uploaded a user ID", "uploaded
+        a file path", "uploaded any inputs or outputs". It ends: "We only
+        tracked basic usage (# of tokens and prompts). That's it."
+      </p>
+      <p>
+        Read against the repository, the statement is accurate for the state
+        after 24 November and not for the three months before it. Until pull
+        request 42299 merged, events carried hashed ids derived from two other
+        vendors' account identifiers, which are user ids in hashed form. Until
+        42380 merged, relay spans carried the caller's IP address and User-Agent
+        next to <code>user.id</code>. Until 42450 merged, webhook runs exported
+        <code>git.cwd</code>, an absolute path containing the OS user name and
+        repository name. Each of those was fixed in the hours around the
+        statement, and each fix describes the old behaviour in its own words.
+      </p>
+      <p>
+        The narrower claim, "only basic usage", is also narrower than the
+        project's documentation. What the current Minimal level sends, in pull
+        request 56412's own summary, is "usage events with hashed IDs,
+        providers, catalog models, token counts, timings and tool outcomes";
+        Full adds custom model names, non-default setting names, tool counts by
+        name, the provider CLI version and error reports with source locations.
+        No level sends repository names, prompts, responses or file contents,
+        which is the part of the denial the code supports.
+      </p>
+      <p>
+        Two further denials are on the record. T3's maintainers said the
+        Antigravity integration drives Google's own CLI over ACP and does not
+        reuse the login token (22 November), then corrected that themselves on
+        25 November: the quota probe did exactly what the first answer denied.
+        And they said the Antigravity suspensions people reported came from
+        using the login somewhere else; the one suspension with no third-party
+        tool in it, issue 41536, was closed as a duplicate without an
+        explanation, and has none on the public record.
+      </p>
+
+      <h2 id="what-changed">
+        What changed<button
+          class="permalink"
+          type="button"
+          data-section="what-changed"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>24 November:</b> analytics stops opening other tools' sign-in files
+          (42299); relay traces stop recording caller IP and User-Agent (42380);
+          webhook runs stop exporting <code>git.cwd</code> to Axiom (42450);
+          process diagnostics stop recording full argument lists (41889).
+        </li>
+        <li>
+          <b>25 November:</b> the Antigravity quota probe is deleted, with the
+          keyring reads and the fake user agent (43026). Issue 17845 is closed.
+        </li>
+        <li>
+          <b>26 November:</b> the Antigravity handshake sends its own name and
+          refuses the CLI version that only served allowlisted editors (43087).
+        </li>
+        <li>
+          <b>22 December:</b> a telemetry level lands in settings. Off stops
+          usage events, error reports, connection diagnostics and agent feedback
+          delivery; Minimal is the default; Full is opt-in. A choice also
+          applies to connected computers, and environment variables and managed
+          policy still win (56412).
+        </li>
+      </ul>
+      <p>
+        The order matters for the record. The audit was published on 24
+        November; every fix above that touches its findings landed within 36
+        hours, and the one that changes the default for new users took four more
+        weeks.
+      </p>
+
+      <h2 id="how-it-came-through">
+        How the project came through<button
+          class="permalink"
+          type="button"
+          data-section="how-it-came-through"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        T3 Code did not close, and it did not close its source. On the night of
+        24 November Theo said he would take it closed-source because users
+        "didn't deserve open source", and reversed within minutes; the
+        repository is still MIT today, at 113,506 stars and 18,653 forks. The
+        audit puts the rise from about 30,000 stars in late October to 77,000 in
+        25 days, and attributes it to a star prompt. The pull requests behind
+        that prompt exist and are his own (27832 on 31 October, 29922 and 29987
+        on 3 November); the audit's claim that the one-click star used the host
+        server's GitHub credentials is not something I checked in the diff.
+      </p>
+      <p>
+        Google's side moved in the project's favour. The terms revision of 1
+        December turned the October forum answer into policy: a third-party UI
+        over ACP, a subagent call or headless CLI use are permitted, and a
+        violation suspends Antigravity access with an appeal rather than the
+        Google account. Google's AI Ultra guide then named T3 Code specifically,
+        and said it does not need the pilot because it runs the official runtime
+        over ACP. The account suspended on 3 December was restored, and its
+        owner attributed the suspension to an old plugin rather than to T3 Code.
+      </p>
+      <p>
+        The audit itself became an archive. The author's 18 posts are
+        consolidated in one article, and a separate repository
+        (<code>realchendahuang/temu3code</code>, created 25 November) holds the
+        dossiers, receipts and translations. The fork that started it was
+        renamed and stripped of T3 branding within half an hour, on the
+        accuser's account.
+      </p>
+      <p>
+        What did not happen: no regulator has published anything about the
+        German complaint, and no court or authority has ruled on whether the
+        telemetry broke EU law. The project's telemetry defaults and its
+        documentation were the only things that changed under pressure.
+      </p>
+
+      <h2 id="not-checked">
+        What was not checked<button
+          class="permalink"
+          type="button"
+          data-section="not-checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          I read pull request and issue text, not diffs. Where a pull request
+          says what the old behaviour was, I quote the pull request; where the
+          audit's claim needs the code itself (the star prompt's credential
+          path, the exact fields in a batch), I did not confirm it.
+        </li>
+        <li>
+          The commit that removed the homepage's "No telemetry" lines
+          (<code>3bdaa6e1</code>) was not opened. That date is the audit's, and
+          the promise's existence rests on issue 4123's archived capture.
+        </li>
+        <li>
+          The 100 MB telemetry export the audit analyses was not downloaded, so
+          its counts (264 Claude records, 4 machines) are the audit's
+          measurements.
+        </li>
+        <li>
+          Theo's posts about the fork ("Chinese knockoff", "Temu") were not read
+          directly. They come from the accuser's own posts and from the audit.
+        </li>
+        <li>
+          The business sections (the $800,000 spend, the token dashboard,
+          investor conflicts, the trademark record) rest on the accuser's
+          reading of public posts and filings. I checked none of them, and
+          nothing in this note depends on them.
+        </li>
+        <li>
+          No regulator record exists to check. The German complaint is the
+          complainant's own statement, and two write-ups that looked for a
+          docket in November found none.
+        </li>
+        <li>
+          The suspension reports are user reports. Google has not published a
+          cause for any of them, including the one in issue 41536 that had no
+          third-party tool in it.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The audit:
+          <a href="https://x.com/i/article/2125434009694113792"
+            >"Exposing T3 Code and Theo: 18 Parts of Code and Public Records
+            That Show Who He Really Is"</a
+          >, 25 November 2026, 03:46 UTC, and
+          <a href="https://x.com/realchendahuang/status/2125435964311171520"
+            >the post linking it</a
+          >. Read through a mirror of the article body; x.com itself blocks
+          fetching.
+        </li>
+        <li>
+          Theo's
+          <a href="https://x.com/theo/status/2125700717935841479"
+            >final statement</a
+          >, 25 November 2026.
+        </li>
+        <li>
+          T3 Code's own record:
+          <a href="https://github.com/pingdotgg/t3code/pull/174">174</a>,
+          <a href="https://github.com/pingdotgg/t3code/issues/1397">1397</a>,
+          <a href="https://github.com/pingdotgg/t3code/issues/4123">4123</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/13458">13458</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/16763">16763</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/21248">21248</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/27077">27077</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/15028">15028</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/21506">21506</a>,
+          <a href="https://github.com/pingdotgg/t3code/issues/17845">17845</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/41889">41889</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/42299">42299</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/42380">42380</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/42450">42450</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/43026">43026</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/43087">43087</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/56412">56412</a>,
+          <a href="https://github.com/pingdotgg/t3code/issues/40713">40713</a>,
+          <a href="https://github.com/pingdotgg/t3code/issues/41536">41536</a>.
+        </li>
+        <li>
+          The star prompt:
+          <a href="https://github.com/pingdotgg/t3code/pull/27832">27832</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/29922">29922</a>,
+          <a href="https://github.com/pingdotgg/t3code/pull/29987">29987</a>.
+        </li>
+        <li>
+          Google's side:
+          <a href="https://antigravity.google/terms/"
+            >the Antigravity Additional Terms of Service</a
+          >,
+          <a
+            href="https://discuss.ai.google.dev/t/tos-clarification-is-t3-code-official-antigravity-acp-agent-permitted-under-the-antigravity-terms-of-service/192027"
+            >the 26 October forum answer</a
+          >,
+          <a
+            href="https://github.com/google-antigravity/antigravity-cli/issues/2065"
+            >the 2 December answer confirming the 1 December revision</a
+          >, and
+          <a
+            href="https://aistudio.google.com/docs/google-ai-plan-in-other-apps"
+            >the AI Ultra pilot page naming T3 Code</a
+          >.
+        </li>
+        <li>
+          Coverage of the revision:
+          <a
+            href="https://thenewstack.io/google-antigravity-orchestration-terms/"
+            >The New Stack</a
+          >, 1 December, and
+          <a
+            href="https://www.infoworld.com/article/4255695/google-limits-antigravity-bans-to-the-coding-tool-spells-out-banned-agent-setups.html"
+            >InfoWorld</a
+          >, 2 December.
+        </li>
+        <li>
+          Dates and the suspension record, used only where marked:
+          <a href="https://antigravityban.com/timeline"
+            >antigravityban.com's timeline</a
+          >,
+          <a
+            href="https://tilt.now/news/story/2026-11-24-t3-code-creator-strips-out-invasive-telemetry-minutes-after-4ls2ruh0yz6z3509vll7snr53"
+            >tilt.now</a
+          >, and
+          <a
+            href="https://www.agentbeam.com/blog/t3-code-telemetry-claude-codex-auth-files-november-2026"
+            >agentbeam</a
+          >.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
