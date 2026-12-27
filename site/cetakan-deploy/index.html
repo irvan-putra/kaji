@@ -97,9 +97,7 @@
   <body>
     <nav><a href="../">Kaji</a> / cetakan deploy review</nav>
     <main>
-      <p class="tag">
-        DESIGN REVIEW · NOTHING CHANGES YET · VENDOR PAGES READ 9 DEC 2026
-      </p>
+      <p class="tag">DECISION RECORD · 9 DEC 2026</p>
       <h1>cetakan: a deploy for things that are not static files</h1>
 
       <p>
@@ -111,10 +109,10 @@
         costs, and where it locks you in.
       </p>
       <p>
-        Nothing is built yet. No account was created, no card added, nothing
-        deployed. Prices and free-tier rules are the vendor pages as read on 9
-        Dec 2026, in USD unless stated; the older vendor facts recorded for
-        other projects stay on
+        What he picked was built into cetakan the same evening. No account was
+        created, no card added, nothing deployed. Prices and free-tier rules are
+        the vendor pages as read on 9 Dec 2026, in USD unless stated; the older
+        vendor facts recorded for other projects stay on
         <a href="../free-hosting/">Free hosting and storage</a>, and this page
         only restates what it needs.
       </p>
@@ -753,466 +751,52 @@
           #
         </button>
       </h2>
-
-      <h3>1. What cetakan ships for "not static"</h3>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="ship" value="Container only" />A. A
-          container only</label
-        >
-        <p>
-          Dockerfile, compose.yaml, a tiny server, an image workflow that builds
-          it and curls /health, and a README section. One runtime, no vendor, no
-          account to prove it works. The minimal answer to the README line.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="ship"
-          data-opt="Container only"
-          placeholder="Your note for this option"
-          aria-label="Your note for container only"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="ship"
-            value="Container plus scheduled job"
-          />B. Container plus a scheduled Actions job
-          <span class="tag">RECOMMENDED</span></label
-        >
-        <p>
-          Option A plus a second example: a workflow with a cron schedule and a
-          small Node script, for work that is a clock rather than a server. Free
-          on a public repo, no inbound HTTP.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="ship"
-          data-opt="Container plus scheduled job"
-          placeholder="Your note for this option"
-          aria-label="Your note for container plus scheduled job"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="ship" value="Workers only" />C. A
-          Cloudflare Worker only</label
-        >
-        <p>
-          One deploy serves the site and the endpoints. Free inside 100,000
-          requests a day, but every user of the template needs a Cloudflare
-          account and token to deploy, and the site leaves GitHub Pages.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="ship"
-          data-opt="Workers only"
-          placeholder="Your note for this option"
-          aria-label="Your note for workers only"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="ship" value="Container plus Workers" />D.
-          Container plus a Worker</label
-        >
-        <p>
-          Both runtimes, both checked in CI. The most complete answer and the
-          most to keep green: two extra sets of code, one of them needing a
-          token before it can deploy.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="ship"
-          data-opt="Container plus Workers"
-          placeholder="Your note for this option"
-          aria-label="Your note for container plus workers"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="ship"
-            value="Docs only, nothing shipped"
-          />E. Docs only, nothing shipped</label
-        >
-        <p>
-          cetakan documents the paths and stays static. The README line becomes
-          "here is how, in your own repo", and the template carries no server
-          code at all.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="ship"
-          data-opt="Docs only, nothing shipped"
-          placeholder="Your note for this option"
-          aria-label="Your note for docs only"
-        />
-      </section>
-
-      <h3>2. How the paid hosts are covered</h3>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="hosts"
-            value="One deploy doc, no vendor files"
-          />A. One deploy doc with the recipes, no vendor files
-          <span class="tag">RECOMMENDED</span></label
-        >
-        <p>
-          Fly, Render, Railway, Cloud Run and a VPS, each with its commands,
-          price and what happens at the limit. Nothing vendor-specific in the
-          repo, so nothing to keep current.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="hosts"
-          data-opt="One deploy doc, no vendor files"
-          placeholder="Your note for this option"
-          aria-label="Your note for one deploy doc"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="hosts" value="Also ship fly.toml" />B. Also
-          ship a fly.toml</label
-        >
-        <p>
-          Fly is the closest to "docker push and it runs", and the file is
-          short. The user still edits the app name, and Fly needs a card.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="hosts"
-          data-opt="Also ship fly.toml"
-          placeholder="Your note for this option"
-          aria-label="Your note for fly.toml"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="hosts" value="Also ship render.yaml" />C.
-          Also ship a render.yaml</label
-        >
-        <p>
-          Render's blueprint is a readable YAML and its free instance needs no
-          card. The free instance sleeps after 15 minutes, so it is a demo, not
-          a service.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="hosts"
-          data-opt="Also ship render.yaml"
-          placeholder="Your note for this option"
-          aria-label="Your note for render.yaml"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="hosts" value="Leave paid hosts out" />D.
-          Leave paid hosts out entirely</label
-        >
-        <p>
-          Only free paths appear anywhere in the template. Fewer pages to keep
-          true, and less chance of someone following a recipe into a bill.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="hosts"
-          data-opt="Leave paid hosts out"
-          placeholder="Your note for this option"
-          aria-label="Your note for leaving paid hosts out"
-        />
-      </section>
-
-      <h3>3. What the shipped server does</h3>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="example"
-            value="Health and echo, stateless"
-          />A. /health and one JSON endpoint, stateless
-          <span class="tag">RECOMMENDED</span></label
-        >
-        <p>
-          Enough to prove a real server runs, with nothing to store and nothing
-          to migrate. The smallest thing that can be at 100% coverage.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="example"
-          data-opt="Health and echo, stateless"
-          placeholder="Your note for this option"
-          aria-label="Your note for health and echo"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="example"
-            value="Also a SQLite file on a volume"
-          />B. Also a SQLite file on a volume</label
-        >
-        <p>
-          Shows the data half too: a counter that survives a restart, one file
-          to back up. More moving parts, and the volume is the host's job.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="example"
-          data-opt="Also a SQLite file on a volume"
-          placeholder="Your note for this option"
-          aria-label="Your note for sqlite"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="example"
-            value="Also wire the demo page to it"
-          />C. Also wire the demo page to it</label
-        >
-        <p>
-          The page gets a button that calls the endpoint, so the published demo
-          shows the server working. Needs CORS and a second URL in the page.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="example"
-          data-opt="Also wire the demo page to it"
-          placeholder="Your note for this option"
-          aria-label="Your note for wiring the demo page"
-        />
-      </section>
-
-      <h3>4. Rules I would build into it</h3>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="checkbox"
-            data-t="Every shipped path must cost $0 and need no card to try"
-          />
-          Every shipped path must cost $0 and need no card to try</label
-        >
-        <p>
-          The template's promise is that a new repo works from the first push.
-          Anything that needs a card breaks that promise for someone who does
-          not have one.
-        </p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="checkbox"
-            data-t="No usage-billed service as the default path"
-          />
-          No usage-billed service as the default path</label
-        >
-        <p>
-          Usage billing is the shape that surprises people. It can be
-          documented, never defaulted to.
-        </p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="checkbox"
-            data-t="Every paid recipe states its price, what happens at the limit, and how to stop it"
-          />
-          Every paid recipe states its price, what happens at the limit, and how
-          to stop it</label
-        >
-        <p>
-          A price without the limit and the off switch is half a fact. The
-          deploy doc carries all three or the recipe does not go in.
-        </p>
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="checkbox"
-            data-t="Keep GitHub Pages for the static site by default"
-          />
-          Keep GitHub Pages for the static site by default</label
-        >
-        <p>
-          No second account for the part that already works, and the demo keeps
-          deploying the way it does now.
-        </p>
-      </section>
-
-      <h3>5. Anything else</h3>
       <p>
-        <textarea
-          id="notes"
-          placeholder="Anything you want to add, change or rule out"
-          aria-label="Overall notes"
-        ></textarea>
+        <strong
+          >Decided 9 December 2026, all of it, on the page at 20:27:</strong
+        >
       </p>
-
+      <ul>
+        <li>
+          <strong>B. Container plus a scheduled Actions job.</strong> The two
+          shapes that stay free and need no card.
+        </li>
+        <li>
+          <strong>D. Leave paid hosts out entirely.</strong> No fly.toml, no
+          render.yaml, no vendor files.
+        </li>
+        <li>
+          <strong>C. Also wire the demo page to it.</strong> The demo page calls
+          the container so a template user can see it answer.
+        </li>
+        <li>
+          <strong>All four cost rules:</strong> every shipped path costs $0 and
+          needs no card to try; no usage-billed service is the default; every
+          paid recipe states its price, what happens at the limit and how to
+          stop it; GitHub Pages stays the static default.
+        </li>
+      </ul>
       <p>
-        <button type="button" id="copy">Copy my review as text</button>
-        <span class="muted" id="status"></span>
+        Done: cetakan shipped with the container image and the scheduled Actions
+        job, the demo page wired to the server, and the four cost rules written
+        into its README. Paid hosts stayed out.
       </p>
-      <p>
-        <textarea
-          id="result"
-          readonly
-          aria-label="Your review as text"
-        ></textarea>
-      </p>
-
-      <footer>
-        <p>
-          Sources, read 9 Dec 2026:
-          <a href="https://developers.cloudflare.com/workers/platform/pricing/"
-            >Cloudflare Workers pricing</a
-          >,
-          <a href="https://developers.cloudflare.com/containers/pricing/"
-            >Cloudflare Containers pricing</a
-          >,
-          <a href="https://fly.io/docs/about/pricing/"
-            >Fly.io resource pricing</a
-          >, <a href="https://render.com/docs/free">Render free instances</a>,
-          <a href="https://railway.com/pricing">Railway pricing</a>,
-          <a href="https://deno.com/deploy/pricing">Deno Deploy pricing</a>,
-          <a href="https://cloud.google.com/run/pricing">Cloud Run pricing</a>,
-          <a href="https://docs.github.com/en/actions/reference/limits"
-            >GitHub Actions limits</a
-          >,
-          <a
-            href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
-            >GitHub Pages limits</a
-          >,
-          <a href="https://www.digitalocean.com/pricing/droplets"
-            >DigitalOcean Droplets</a
-          >,
-          <a href="https://www.oracle.com/cloud/free/">Oracle Always Free</a>,
-          <a href="https://neoapp.id/">NEO App</a>. The repository side is
-          <a href="https://github.com/irvan-putra/cetakan"
-            >irvan-putra/cetakan</a
-          >.
-        </p>
-        <p>
-          Built with AI assistance (Instinct and others). Not everything has
-          been reviewed by Irvan.
-        </p>
-      </footer>
 
       <script>
-        const inputs = [...document.querySelectorAll("input,textarea")];
-        const KEY = "cetakan-deploy-review-v1";
-        try {
-          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-          inputs.forEach((e, i) => {
-            if (e.type === "radio" || e.type === "checkbox")
-              e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
-
-        function pick(name) {
-          const s = document.querySelector("input[name=" + name + "]:checked");
-          return s ? s.value : "Not selected";
-        }
-        function noteFor(name) {
-          const sel = pick(name);
-          const e = document.querySelector(
-            'input.optnote[data-for="' +
-              name +
-              '"][data-opt="' +
-              sel.replace(/"/g, '\\"') +
-              '"]',
-          );
-          const v = e ? e.value.trim() : "";
-          return v ? "\n  note: " + v : "";
-        }
-        function rules() {
-          const on = [...document.querySelectorAll("input[data-t]")]
-            .filter((e) => e.checked)
-            .map((e) => "- " + e.dataset.t);
-          return on.length ? on.join("\n") : "- (none ticked)";
-        }
-        function text() {
-          const notes = document.querySelector("#notes").value.trim();
-          return (
-            "cetakan deploy review (9 Dec 2026)\n" +
-            "What ships: " +
-            pick("ship") +
-            noteFor("ship") +
-            "\nPaid hosts: " +
-            pick("hosts") +
-            noteFor("hosts") +
-            "\nServer example: " +
-            pick("example") +
-            noteFor("example") +
-            "\nRules:\n" +
-            rules() +
-            "\nNotes: " +
-            (notes || "None") +
-            "\nNothing changes until this comes back."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              KEY,
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" || e.type === "checkbox"
-                      ? e.checked
-                      : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
-        document.addEventListener("click", async (e) => {
-          const b = e.target.closest(".permalink");
-          if (!b) return;
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
           const url = new URL(location.href);
-          url.hash = b.dataset.section;
+          url.hash = button.dataset.section;
+          history.replaceState(null, "", url);
           try {
             await navigator.clipboard.writeText(url.href);
-            b.textContent = "Copied";
+            button.textContent = "Copied";
+            setTimeout(() => {
+              button.textContent = "#";
+            }, 1400);
           } catch {
-            location.hash = b.dataset.section;
+            button.textContent = "#";
           }
         });
       </script>
