@@ -2610,80 +2610,28 @@
       </ul>
 
       <h2 id="ruling">
-        Your ruling
+        His ruling
         <button type="button" class="permalink" data-section="ruling">#</button>
       </h2>
-      <div class="arrangement">
-        <div class="choices">
-          <label class="choice"
-            ><input type="radio" name="pick" data-pick="v2" value="v2" /><span
-              ><strong
-                >Ship variant 2: the landscape with the shared steps drawn
-                faintly</strong
-              ><br /><span class="detail"
-                >My pick. Distance still means relatedness, and every short hop
-                has a reason you can point at.</span
-              ></span
-            ></label
-          ><label class="choice"
-            ><input type="radio" name="pick" data-pick="v1" value="v1" /><span
-              ><strong>Ship variant 1: the landscape alone</strong><br /><span
-                class="detail"
-                >Calmer, but two chips can be close for two different reasons
-                and the page will not say which.</span
-              ></span
-            ></label
-          ><label class="choice"
-            ><input type="radio" name="pick" data-pick="tab" value="tab" /><span
-              ><strong
-                >Keep the net as the map, put this beside it as a second
-                view</strong
-              ><br /><span class="detail"
-                >Both survive, and the student picks. Costs a second control in
-                an app that has no tabs yet.</span
-              ></span
-            ></label
-          ><label class="choice"
-            ><input type="radio" name="pick" data-pick="net" value="net" /><span
-              ><strong>Keep the net, drop the landscape</strong><br /><span
-                class="detail"
-                >The net shows the acts. It does not answer "what next" unless
-                you already know which skill you are on.</span
-              ></span
-            ></label
-          ><label class="choice"
-            ><input
-              type="radio"
-              name="pick"
-              data-pick="list"
-              value="list"
-            /><span
-              ><strong
-                >Not this map: show a plain "nearest three" list instead</strong
-              ><br /><span class="detail"
-                >Cheapest and it cannot lie about distance, but it loses the
-                sense of a landscape you can wander.</span
-              ></span
-            ></label
-          >
-        </div>
-        <label class="notelabel" for="notes">Notes</label>
-        <textarea
-          id="notes"
-          rows="3"
-          placeholder="Anything you want changed, or a reason to rule one out"
-        ></textarea>
-        <p>
-          <button type="button" id="copy">Copy my ruling as text</button>
-          <span id="status" class="muted"></span>
-        </p>
-        <textarea
-          id="result"
-          rows="6"
-          readonly
-          aria-label="The result, as text"
-        ></textarea>
-      </div>
+      <p>
+        <strong
+          >Decided 13 December 2026: variant 2, the landscape with the shared
+          steps drawn faintly.</strong
+        >
+        Distance still means relatedness, and every short hop has a reason you
+        can point at.
+      </p>
+      <p>
+        His words, 20:25: "yeah let's do variant 2, and keep the numbers and
+        scripts ready inside sanggup so when we update skills, it can be
+        regenerated". The generator script and its data snapshot are committed
+        in sanggup for exactly that.
+      </p>
+      <p>
+        Variant 1 (the landscape alone), keeping the net and putting this beside
+        it as a second view, keeping the net and dropping the landscape, and a
+        plain "nearest three" list were the other four on the page.
+      </p>
 
       <h2 id="sources">
         Sources
@@ -2732,60 +2680,6 @@
       </footer>
     </main>
     <script>
-      const key = "kaji-sanggup-landscape-v1";
-      const picks = [...document.querySelectorAll("input[data-pick]")];
-      const notesEl = document.getElementById("notes");
-      const out = document.getElementById("result");
-      const status = document.getElementById("status");
-
-      function load() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(key) || "{}");
-          picks.forEach((p) => (p.checked = p.dataset.pick === saved.pick));
-          notesEl.value = saved.notes || "";
-        } catch (e) {}
-      }
-      function save() {
-        const picked = picks.find((p) => p.checked);
-        try {
-          localStorage.setItem(
-            key,
-            JSON.stringify({
-              pick: picked ? picked.dataset.pick : "",
-              notes: notesEl.value,
-            }),
-          );
-        } catch (e) {}
-        return picked ? picked.dataset.pick : "";
-      }
-
-      document.getElementById("copy").addEventListener("click", async () => {
-        const pick = save();
-        const label = pick
-          ? picks
-              .find((p) => p.dataset.pick === pick)
-              .parentElement.querySelector("strong").textContent
-          : "nothing picked";
-        const lines = [
-          "Sanggup skill landscape, 13 Dec 2026.",
-          "Ruling: " + label,
-        ];
-        if (notesEl.value.trim()) lines.push("Notes: " + notesEl.value.trim());
-        const text = lines.join("\n");
-        out.value = text;
-        try {
-          await navigator.clipboard.writeText(text);
-          status.textContent = "Copied";
-        } catch (e) {
-          status.textContent = "Copy failed, select the text below";
-        }
-        window.setTimeout(() => (status.textContent = ""), 1800);
-      });
-
-      picks.forEach((p) => p.addEventListener("change", save));
-      notesEl.addEventListener("input", save);
-      load();
-
       document.addEventListener("click", async (event) => {
         const button = event.target.closest(".permalink");
         if (!button) return;
