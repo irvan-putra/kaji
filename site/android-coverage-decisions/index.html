@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Five Android coverage decisions waiting on you</title>
+    <title>Five Android coverage decisions, settled</title>
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
@@ -98,18 +98,18 @@
     <nav><a href="../">Kaji</a> / Android coverage decisions</nav>
     <main>
       <p class="tag">
-        DECISION PAGE &middot; NOTHING IN THE REPOSITORIES CHANGES UNTIL YOU
-        PICK &middot; FACTS CHECKED 23 DEC 2026
+        DECISION RECORD &middot; ALL FIVE ANSWERED 23 DEC 2026 &middot; FACTS
+        CHECKED 23 DEC 2026
       </p>
-      <h1>Five Android coverage decisions waiting on you</h1>
+      <h1>Five Android coverage decisions, settled</h1>
 
       <p>
         Five questions came out of the coverage work on kemas, sapa and onda.
         Each one is a place where the rule "100%, no exclusions" meets something
         a JVM test cannot run: a camera on an emulator, a native model, a guard
-        nobody can reach. This page says what is true in each repository today,
-        what each answer costs, and what each one leaves unproven. Nothing in
-        any repository changes until you pick.
+        nobody can reach. This page says what was true in each repository on 23
+        December 2026, what each answer costs, and what each one leaves
+        unproven. He answered all five that day.
       </p>
       <p>
         Where the numbers come from: the JVM gate in each repository counts only
@@ -165,14 +165,6 @@
           counts, and the press you made lands on top of them. The smallest
           change, and the behaviour the listener was written for.
         </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="firsttap"
-          data-opt="Tick the box first, then apply the adjustment"
-          placeholder="Your note for this option"
-          aria-label="Your note for ticking the box first"
-        />
       </section>
       <section class="card">
         <label class="choice"
@@ -190,14 +182,6 @@
           programmatic tick is safe too. More code for a smaller behaviour
           change.
         </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="firsttap"
-          data-opt="Guard the listener while the code ticks the box"
-          placeholder="Your note for this option"
-          aria-label="Your note for guarding the listener"
-        />
       </section>
 
       <h3>
@@ -313,23 +297,8 @@
 
       <h3>6. Anything else</h3>
       <p>
-        <textarea
-          id="notes"
-          placeholder="Anything you want to add, change or rule out"
-          aria-label="Overall notes"
-        ></textarea>
-      </p>
-
-      <p>
-        <button type="button" id="copy">Copy my review as text</button>
-        <span class="muted" id="status"></span>
-      </p>
-      <p>
-        <textarea
-          id="result"
-          readonly
-          aria-label="Your review as text"
-        ></textarea>
+        Nothing to send back. All five answers are recorded above, with the date
+        he gave them.
       </p>
 
       <footer>
@@ -360,94 +329,21 @@
       </footer>
 
       <script>
-        const inputs = [...document.querySelectorAll("input,textarea")];
-        const KEY = "android-coverage-decisions-review-v1";
-        try {
-          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-          inputs.forEach((e, i) => {
-            if (e.type === "radio" || e.type === "checkbox")
-              e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
-
-        function pick(name) {
-          const s = document.querySelector("input[name=" + name + "]:checked");
-          return s ? s.value : "Not selected";
-        }
-        function noteFor(name) {
-          const sel = pick(name);
-          const e = document.querySelector(
-            'input.optnote[data-for="' +
-              name +
-              '"][data-opt="' +
-              sel.replace(/"/g, '\\"') +
-              '"]',
-          );
-          const v = e ? e.value.trim() : "";
-          return v ? "\n  note: " + v : "";
-        }
-        function text() {
-          const notes = document.querySelector("#notes").value.trim();
-          return (
-            "Android coverage decisions review (23 Dec 2026, all five decided)\n" +
-            "sapa's lost first tap: DECIDED - fix it the simple way, the box is ticked first and then the adjustment applies\n" +
-            "Device-only coverage: DECIDED - one number at 100% of what a JVM can reach, with the platform-call files named on every run\n" +
-            "Gate scope: DECIDED - main and debug source sets both count, no file excused for being debug-only\n" +
-            "kemas camera adapter: DECIDED - cover it by faking the camera binding; no red test as proof, no phone-only run, no dropped claim\n" +
-            "kemas session guard: DECIDED - mock the missing-session state and reach the guard; fix the cause if one turns up; delete the guard if it cannot be mocked\n" +
-            "How sapa closes: DECIDED - finish to 100% with the camera path covered through a fake, no exception\n" +
-            "Notes: " +
-            (notes || "None") +
-            "\nNothing changes in the repositories until this comes back."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              KEY,
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" || e.type === "checkbox"
-                      ? e.checked
-                      : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
         document.addEventListener("click", async (event) => {
           const button = event.target.closest(".permalink");
           if (!button) return;
-          const original = button.textContent;
-          const url =
-            location.origin + location.pathname + "#" + button.dataset.section;
+          const url = new URL(location.href);
+          url.hash = button.dataset.section;
+          history.replaceState(null, "", url);
           try {
-            await navigator.clipboard.writeText(url);
+            await navigator.clipboard.writeText(url.href);
             button.textContent = "Copied";
+            setTimeout(() => {
+              button.textContent = "#";
+            }, 1400);
           } catch {
-            button.textContent = "Copy failed";
+            button.textContent = "#";
           }
-          window.setTimeout(() => {
-            button.textContent = original;
-          }, 1600);
         });
       </script>
     </main>
