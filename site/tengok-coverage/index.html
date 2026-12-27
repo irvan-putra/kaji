@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Six tengok coverage decisions: the last 95 instructions</title>
+    <title>Six tengok coverage decisions, answered 27 December 2026</title>
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
@@ -98,18 +98,21 @@
     <nav><a href="../">Kaji</a> / tengok coverage review</nav>
     <main>
       <p class="tag">
-        DECISION PAGE · NOTHING IN THE REPOSITORY CHANGES UNTIL YOU PICK · FACTS
-        CHECKED 24 DEC 2026
+        DECISION RECORD · ALL EIGHT ANSWERED 27 DEC 2026 · FACTS CHECKED 24 DEC
+        2026
       </p>
-      <h1>Six tengok coverage decisions: the last 95 instructions</h1>
+      <h1>Six tengok coverage decisions, answered 27 December 2026</h1>
 
       <p>
-        Six decisions about the tengok repository are waiting on you. None is
+        This page is the record of six coverage decisions in the tengok
+        repository, answered on 27 December 2026, with the two kemas questions
+        that came out of the same sweep answered beside them. Each one says what
+        the code did, what he decided, and what that leaves to be done. None is
         about what the app does for a person opening a file. All six are lines
         that no test reaches as the code stands, in a repository whose rule is
-        100% on all four measures with no exclusions and no ignore list. This
-        page says what is true at commit <code>52e3ec0</code> on 24 December,
-        what each answer costs, and what each one leaves unmeasured.
+        100% on all four measures with no exclusions and no ignore list. The
+        figures are one run at commit <code>52e3ec0</code> on 24 December 2026,
+        and the answers were given on 27 December 2026.
       </p>
       <p>
         Nothing in the repository was changed to write this. The only thing
@@ -403,38 +406,23 @@
         two files are named in the ratchet's own source on every run.
       </p>
 
-      <h3>One decision, and it is yours</h3>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="kemas"
-            value="Merge the device coverage into the report the ratchet reads"
-          />Merge the device coverage into the report the ratchet reads</label
+      <h3>His decision</h3>
+      <p>
+        <strong
+          >Decided 27 December 2026: merge the device coverage into the report
+          the ratchet reads.</strong
         >
-        <p>
-          The instrumented run produces its own coverage file and the ratchet
-          reads both, so those two files are counted and covered by device data.
-          The cost is a coverage build for the emulator job, an uploaded file to
-          pair with the JVM one, and a ratchet that reads two reports instead of
-          one. A run where the emulator job failed also has to be told apart
-          from a run where the device code is genuinely uncovered, or a red
-          device job would read as uncovered code.
-        </p>
-        <p>
-          What it buys is one number that includes the device code, and two
-          files that stop being named as outside it. Nothing about this is
-          planned or started; the gate reads the JVM report today.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="kemas"
-          data-opt="Merge the device coverage into the report the ratchet reads"
-          placeholder="Your note for this option"
-          aria-label="Your note on merging the device coverage"
-        />
-      </section>
+        The instrumented run produces its own coverage file and the ratchet
+        reads both, so the two files the gate names as outside it are counted
+        and covered by device data. The cost is a coverage build for the
+        emulator job, an uploaded file to pair with the JVM one, and a ratchet
+        that reads two reports; a run where the emulator job failed has to be
+        told apart from a run where the device code is genuinely uncovered.
+      </p>
+      <p class="muted">
+        The page offered one option, this one. Nothing about it was planned or
+        started when the page was written; the gate read the JVM report alone.
+      </p>
 
       <h2 id="kemas-branch-coverage-on-the-compose-ui">
         kemas: 100% branch coverage on the Compose UI is not reachable by
@@ -664,94 +652,25 @@
         something.
       </p>
 
-      <h3>Two options, and the choice is yours</h3>
-
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="kemasbranches"
-            value="A. The branch measure stops counting bodies Compose and the standard library generate into our files"
-          />A. The branch measure stops counting bodies Compose and the standard
-          library generate into our files</label
-        >
-        <p>
-          This is a change to the gate, not to kemas. The file rule today is one
-          line, and it works because inlined library code lands under the
-          library's own file name. A body inlined into
-          <code>App.kt</code> carries <code>App.kt</code>'s name, so the rule
-          has to get finer than a file name: something per class or per member
-          that tells a generated body from a branch someone wrote. Whatever that
-          rule is, it is a judgement written into the gate, and the branch
-          number stops being a straight read of the report.
-        </p>
-        <p>
-          What it costs is that judgement, and every repository that takes this
-          gate inherits it, so the exception is written once and widens the gate
-          beyond the one repository that needed it. What it risks is the
-          direction that matters: a rule that is too broad hides a branch
-          someone did write, and then the gate passes a file whose own branch is
-          untested. Too narrow, and nothing moves at all.
-        </p>
-        <p>
-          What it buys is a branch measure that means "branches we wrote", which
-          is what the rule was for, and kemas at 100% on all four measures as
-          the code stands.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="kemasbranches"
-          data-opt="A. The branch measure stops counting bodies Compose and the standard library generate into our files"
-          placeholder="Your note on this option"
-          aria-label="Your note on changing the gate"
-        />
-      </section>
-
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="kemasbranches"
-            value="B. Accept the kemas UI below 100% on branches, with the reason written where the gate reads it"
-          />B. Accept the kemas UI below 100% on branches, with the reason
-          written where the gate reads it</label
-        >
-        <p>
-          This leaves the gate's rule alone and writes down what it cannot
-          measure. It costs the rule itself: kemas was 100% on instructions,
-          branches, functions and lines with no exclusions, and this makes the
-          branch measure the exception, permanently, on the Compose UI. It also
-          costs a second change to the ratchet, because the update path refuses
-          to record a baseline that is not fully covered today: it has to record
-          the shortfall for those files, name them, and let everything else stay
-          at 100%.
-        </p>
-        <p>
-          What it risks is that a measure below 100% stops catching new work.
-          The ratchet compares covered counts per file, so a branch added later
-          that no test takes leaves the covered number where it was and passes.
-          In that file, only a drop catches anything. The other three measures
-          are unaffected and can still be held at 100%.
-        </p>
-        <p>
-          What it buys is no new rule and nothing guessed at: the number is what
-          it is, written down where the gate and the next reader see it.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="kemasbranches"
-          data-opt="B. Accept the kemas UI below 100% on branches, with the reason written where the gate reads it"
-          placeholder="Your note on this option"
-          aria-label="Your note on accepting the shortfall"
-        />
-      </section>
+      <h3>His decision</h3>
 
       <p>
-        Neither is recommended here. The sweep can say what the gap is; it
-        cannot say which of the two is cheaper to live with, and both change
-        something that was set deliberately.
+        <strong
+          >Decided 27 December 2026: do not accept below 100 on branches until a
+          Compose test on the JVM has been measured.</strong
+        >
+        The gate stays at 100 on all four measures for kemas. Option B,
+        accepting the Compose UI below 100 with the reason written where the
+        gate reads it, is refused for now, and it is worth asking again only
+        once a Compose test running on the JVM has produced a number.
+      </p>
+      <p class="muted">
+        The two shapes weighed: A, make the branch measure stop counting bodies
+        Compose and the standard library generate into our files; B, accept the
+        kemas UI below 100 on branches with the reason written where the gate
+        reads it. Neither was taken: A changes the gate for every repository
+        that adopts it, and B gives up the measure before anything has tried to
+        produce it.
       </p>
 
       <h3>Where the sweep has no view</h3>
@@ -805,7 +724,7 @@
       </p>
 
       <h2 id="your-decisions">
-        Your decisions<button
+        His decisions<button
           type="button"
           class="permalink"
           data-section="your-decisions"
@@ -823,7 +742,7 @@
         last three: a path a test cannot reach gets rewritten so a test reaches
         it, mocked, or deleted if it guards nothing. What that rule cannot tell
         you is which of those a given line deserves, which is what each question
-        below is about.
+        below was about.
       </p>
 
       <h3>
@@ -841,103 +760,22 @@
         guard for a kind nobody has enumerated yet, so a new target added
         without a handler says so instead of failing silently.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="convert"
-            value="Delete the default arm"
-          />A. Delete the arm</label
+      <p>
+        <strong
+          >Decided 27 December 2026: C, change the design so the state is
+          enumerated.</strong
         >
-        <p>
-          The switch keeps its four handled kinds and nothing else. There is
-          less code and one fewer uncovered line, and a kind added later without
-          a handler does nothing at all instead of saying so. This is the option
-          the code's own comment argues against.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="convert"
-          data-opt="Delete the default arm"
-          placeholder="Your note for this option"
-          aria-label="Your note for deleting the arm"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="convert"
-            value="Keep the arm and record it as a decision in the exceptions file"
-          />B. Keep it, and record it as a decision</label
-        >
-        <p>
-          The arm stays, and an entry in
-          <code>tools/coverage-exceptions.json</code> names the line, the reason
-          and the date. The line stays in the count and the gate stays red on
-          it, so this records the decision without making the number 100. It is
-          what the code's comment describes as "recorded, not hidden".
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="convert"
-          data-opt="Keep the arm and record it as a decision in the exceptions file"
-          placeholder="Your note for this option"
-          aria-label="Your note for keeping and recording it"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="convert"
-            value="Change the design so a kind without targets cannot reach the arm"
-          />C. Change the design so the state is enumerated</label
-        >
-        <p>
-          Convert offers the kinds it can convert, and the panel switches over
-          that list rather than over all ten kinds, so a kind with no targets
-          cannot arrive here at all. The sentence moves to the place where it
-          can be said, which is the screen that decides whether to show a
-          convert button, and a test can reach it there. More code in the panel
-          and one fewer uncovered line.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="convert"
-          data-opt="Change the design so a kind without targets cannot reach the arm"
-          placeholder="Your note for this option"
-          aria-label="Your note for changing the design"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="convert"
-            value="Make the arm reachable from a test"
-          />D. Make the arm reachable in a test</label
-        >
-        <p>
-          A test calls <code>onDestination</code> with a pending target and a
-          kind that has none, through the same method the viewer calls, and
-          asserts the sentence. It costs a test that sets up a state the app
-          cannot produce by tapping, which is the kind of state you have said a
-          test should not invent.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="convert"
-          data-opt="Make the arm reachable from a test"
-          placeholder="Your note for this option"
-          aria-label="Your note for reaching it from a test"
-        />
-      </section>
-
+        Convert offers the kinds it can convert, and the panel switches over
+        that list rather than over all ten kinds, so a kind with no targets
+        cannot arrive at the arm. The sentence moves to the screen that decides
+        whether to show a convert button, which is where it can be said, and a
+        test reaches it there.
+      </p>
+      <p class="muted">
+        The four shapes weighed: A, delete the arm; B, keep it and record it in
+        the exceptions file; C, change the design so a kind without targets
+        cannot reach the arm; D, make the arm reachable from a test.
+      </p>
       <h3>
         2. ZipIndex's <code>p &gt;= 0</code> half of the entry offset check
       </h3>
@@ -949,98 +787,16 @@
         far below the point where the cast to <code>int</code> could turn
         negative. The half cannot be false for any archive the app accepts.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipoffset"
-            value="Delete the p >= 0 half"
-          />A. Delete the <code>p &gt;= 0</code> half</label
-        >
-        <p>
-          The bound check keeps the part that can fail, the offset plus 46
-          against the end of the archive. One operand fewer, and the guard no
-          longer claims to protect something the 32 MB limit already rules out.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipoffset"
-          data-opt="Delete the p >= 0 half"
-          placeholder="Your note for this option"
-          aria-label="Your note for deleting the half"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipoffset"
-            value="Keep the half and record it as a decision"
-          />B. Keep it, and record it as a decision</label
-        >
-        <p>
-          The half stays and an exceptions entry names it, with the 32 MB limit
-          as the reason. The line stays counted and the gate stays red on it. If
-          the 32 MB limit is ever raised, the entry is the place that says the
-          check matters again.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipoffset"
-          data-opt="Keep the half and record it as a decision"
-          placeholder="Your note for this option"
-          aria-label="Your note for keeping and recording it"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipoffset"
-            value="Change the design so the offset is read as a long"
-          />C. Change the design so there is no sign to check</label
-        >
-        <p>
-          The offset is kept as a <code>long</code> from the moment it is read,
-          as the local-header offset already is, and every bound is compared in
-          the same type against the archive length. There is then no cast that
-          can go negative, and nothing left to cover.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipoffset"
-          data-opt="Change the design so the offset is read as a long"
-          placeholder="Your note for this option"
-          aria-label="Your note for changing the design"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipoffset"
-            value="Make the half reachable from a test"
-          />D. Make the half reachable in a test</label
-        >
-        <p>
-          The only way to make it false is an offset past 2 GB, which needs an
-          archive the 32 MB limit refuses, so this option is really a decision
-          to raise that limit. It buys a covered line and a much larger reading
-          job for a file a phone opens.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipoffset"
-          data-opt="Make the half reachable from a test"
-          placeholder="Your note for this option"
-          aria-label="Your note for reaching it from a test"
-        />
-      </section>
-
+      <p>
+        <strong>Decided 27 December 2026: A, delete the p &gt;= 0 half.</strong>
+        The offset is read as a long, so the half cannot fail, and the check
+        keeps the half that can.
+      </p>
+      <p class="muted">
+        The four shapes weighed: A, delete the p &gt;= 0 half; B, keep it and
+        record it as a decision; C, change the design so the offset is read as a
+        long; D, make the half reachable from a test.
+      </p>
       <h3>3. ZipIndex's 16 MB half of the expansion check</h3>
       <p>
         The inflate loop requires
@@ -1052,98 +808,20 @@
         second operand can never be the one that trips: the first one stops at
         the declared size, and the declared size is already under 16 MB.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipbytes"
-            value="Delete the 16 MB half of the expansion check"
-          />A. Delete the second operand</label
+      <p>
+        <strong
+          >Decided 27 December 2026: A, delete the second operand of the
+          expansion check.</strong
         >
-        <p>
-          The loop keeps the check against the declared size, which is the one
-          that can fail. The 16 MB limit stays where it does its work, at open,
-          and the line stops claiming a second limit the first one already
-          enforces.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipbytes"
-          data-opt="Delete the 16 MB half of the expansion check"
-          placeholder="Your note for this option"
-          aria-label="Your note for deleting the operand"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipbytes"
-            value="Keep the operand and record it as a decision"
-          />B. Keep it, and record it as a decision</label
-        >
-        <p>
-          Both limits stay written at the point where the bytes are produced,
-          and an exceptions entry says why the second cannot trip today. The
-          line stays counted and the gate stays red on it. It is the defensive
-          reading: if the open-time limit is ever relaxed, this one still holds.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipbytes"
-          data-opt="Keep the operand and record it as a decision"
-          placeholder="Your note for this option"
-          aria-label="Your note for keeping and recording it"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipbytes"
-            value="Change the design so one limit enforces the size"
-          />C. Change the design so one limit does the work</label
-        >
-        <p>
-          One place enforces 16 MB, and the loop checks only the declared size.
-          The limit is then provable from one line and one test, and a change to
-          it happens in one place instead of two.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipbytes"
-          data-opt="Change the design so one limit enforces the size"
-          placeholder="Your note for this option"
-          aria-label="Your note for changing the design"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipbytes"
-            value="Make the operand reachable from a test"
-          />D. Make the operand reachable in a test</label
-        >
-        <p>
-          As the code stands this is not available. An entry that declares more
-          than 16 MB is refused before the loop, and one that declares less
-          stops at its own size first, so reaching the second operand means
-          removing the first. That is option A wearing a test.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipbytes"
-          data-opt="Make the operand reachable from a test"
-          placeholder="Your note for this option"
-          aria-label="Your note for reaching it from a test"
-        />
-      </section>
-
+        One limit enforces the size; the second operand adds a branch nothing
+        can take.
+      </p>
+      <p class="muted">
+        The four shapes weighed: A, delete the 16 MB half of the expansion
+        check; B, keep the operand and record it as a decision; C, change the
+        design so one limit enforces the size; D, make the operand reachable
+        from a test.
+      </p>
       <h3>4. ZipIndex's inflater-returns-nothing branch</h3>
       <p>
         Inside the loop, when the inflater returns no bytes the code requires
@@ -1152,100 +830,21 @@
         at the same time. The sweep tried three shapes and each one failed at an
         earlier guard, so no input it built arrives there.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipinflate"
-            value="Delete the truncated-or-invalid branch"
-          />A. Delete the branch</label
+      <p>
+        <strong
+          >Decided 27 December 2026: C, change the design so a test can hand the
+          inflater a stream. The alarm stays.</strong
         >
-        <p>
-          The alarm for a truncated entry goes. A stream that stops early then
-          ends the loop quietly with whatever it produced, which is the one
-          deletion on this page that removes a safety check rather than a
-          redundant one.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipinflate"
-          data-opt="Delete the truncated-or-invalid branch"
-          placeholder="Your note for this option"
-          aria-label="Your note for deleting the branch"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipinflate"
-            value="Keep the branch and record it as a decision"
-          />B. Keep it, and record it as a decision</label
-        >
-        <p>
-          The alarm stays, an exceptions entry names it, and the gate stays red
-          on it. The reason written down is the sweep's own: three attempts, and
-          each stopped at an earlier guard.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipinflate"
-          data-opt="Keep the branch and record it as a decision"
-          placeholder="Your note for this option"
-          aria-label="Your note for keeping and recording it"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipinflate"
-            value="Change the design so the inflater can be driven to that state"
-          />C. Change the design so the state can be driven</label
-        >
-        <p>
-          The inflater goes behind a small seam, so a test hands it a stream it
-          controls and asks for the no-bytes-not-finished case directly. The
-          alarm keeps its work and gains a test. It is more code in a reader
-          that parses untrusted files, which is exactly where more code has to
-          earn its place.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipinflate"
-          data-opt="Change the design so the inflater can be driven to that state"
-          placeholder="Your note for this option"
-          aria-label="Your note for changing the design"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="zipinflate"
-            value="Keep looking for a crafted stream that reaches it"
-          />D. Keep looking for a crafted stream</label
-        >
-        <p>
-          The fourth attempt at a real archive that inflates to nothing before
-          it finishes. If one exists it is the best answer here: no production
-          code changes and the alarm is proven with the input it was written
-          for. Three attempts have already failed, and the sweep cannot say a
-          fourth will work.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="zipinflate"
-          data-opt="Keep looking for a crafted stream that reaches it"
-          placeholder="Your note for this option"
-          aria-label="Your note for keeping looking"
-        />
-      </section>
-
+        The branch is a real guard against a truncated or invalid archive, so it
+        is not deleted and not merely recorded: the design changes until a test
+        can drive the state that fires it.
+      </p>
+      <p class="muted">
+        The four shapes weighed: A, delete the truncated-or-invalid branch; B,
+        keep the branch and record it as a decision; C, change the design so the
+        inflater can be driven to that state; D, keep looking for a crafted
+        stream that reaches it.
+      </p>
       <h3>5. MidiKeyboard's connected path</h3>
       <p>
         <code>onOpened</code> asks the device for output port 0 and, when it
@@ -1255,99 +854,20 @@
         through <code>MidiManager.openDevice</code>, which the test already
         fakes.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="midiport"
-            value="Delete the connected path"
-          />A. Delete it</label
+      <p>
+        <strong
+          >Decided 27 December 2026: D, the device fake hands back a
+          port.</strong
         >
-        <p>
-          The line that connects the port goes, and with it the feature: a
-          keyboard that is plugged in would be opened and never listened to.
-          This is the one place on this page where the delete option removes
-          working behaviour rather than dead code.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="midiport"
-          data-opt="Delete the connected path"
-          placeholder="Your note for this option"
-          aria-label="Your note for deleting the path"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="midiport"
-            value="Keep the path and record it as a decision"
-          />B. Keep it, and record it as a decision</label
-        >
-        <p>
-          The connect line stays and an exceptions entry says the fake never
-          hands back a port. The gate stays red on it, and the keyboard path
-          stays the one part of the MIDI input no test has ever run.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="midiport"
-          data-opt="Keep the path and record it as a decision"
-          placeholder="Your note for this option"
-          aria-label="Your note for keeping and recording it"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="midiport"
-            value="Change the design so the port comes from a seam"
-          />C. Change the design so the port comes from a seam</label
-        >
-        <p>
-          Opening the port moves behind a small function the test can replace,
-          so the connected path is driven with a port the test owns and asserts
-          the connect and the log. The device opening is already faked this way,
-          so it is the same shape one level down.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="midiport"
-          data-opt="Change the design so the port comes from a seam"
-          placeholder="Your note for this option"
-          aria-label="Your note for changing the design"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="midiport"
-            value="Make the fake return a port"
-          />D. Make the fake return a port</label
-        >
-        <p>
-          The Robolectric device fake is extended so
-          <code>openOutputPort(0)</code> returns a port the test can watch. No
-          production code changes, the connect line runs, and the port it
-          returns is a fake standing in for hardware the test does not have,
-          which is what the rest of this file's tests already do.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="midiport"
-          data-opt="Make the fake return a port"
-          placeholder="Your note for this option"
-          aria-label="Your note for extending the fake"
-        />
-      </section>
-
+        The connected path is real code for a real device, so it is covered
+        rather than deleted or excused: the fake returns a port and the path
+        runs in a test.
+      </p>
+      <p class="muted">
+        The four shapes weighed: A, delete the connected path; B, keep the path
+        and record it as a decision; C, change the design so the port comes from
+        a seam; D, make the fake return a port.
+      </p>
       <h3>6. OfficeText's sheet-past-the-budget cut</h3>
       <p>
         The sheet reader stops with <code>SafeXml.Stop</code> when it has read
@@ -1358,98 +878,21 @@
         those cells is not yet known, so this is the one decision here that
         starts with a measurement rather than an answer.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="officetext"
-            value="Delete the budget half"
-          />A. Delete the budget half</label
+      <p>
+        <strong
+          >Decided 27 December 2026: D, measure first, then bring the answer
+          back.</strong
         >
-        <p>
-          The row limit stays and the budget check goes. That is the wrong order
-          to decide in: the budget is what stops a sheet of a million short
-          cells from being read in full, and deleting it because no test reaches
-          it removes the limit that protects the phone.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="officetext"
-          data-opt="Delete the budget half"
-          placeholder="Your note for this option"
-          aria-label="Your note for deleting the half"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="officetext"
-            value="Keep it and record it as a decision"
-          />B. Keep it, and record it as a decision</label
-        >
-        <p>
-          The check stays and an exceptions entry says the sweep could not reach
-          it. The gate stays red on it. This is honest and it settles nothing:
-          the entry would say "not known yet", which is the one kind of reason
-          the file is not for.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="officetext"
-          data-opt="Keep it and record it as a decision"
-          placeholder="Your note for this option"
-          aria-label="Your note for keeping and recording it"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="officetext"
-            value="Change the design so one limit catches a big sheet"
-          />C. Change the design so one limit does the work</label
-        >
-        <p>
-          The cell reader and the sheet reader stop through the same check, so
-          there is one place that decides a document is too big and one place to
-          test. It also answers the question the sweep could not: with one
-          check, which limit caught the document stops being a question.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="officetext"
-          data-opt="Change the design so one limit catches a big sheet"
-          placeholder="Your note for this option"
-          aria-label="Your note for changing the design"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="officetext"
-            value="Measure first, then bring the answer back"
-          />D. Measure first</label
-        >
-        <p>
-          Find out which guard catches a cell that exhausts the budget and a
-          sheet of many large cells, then come back with the answer and the
-          options it leaves. It costs one sitting and it is the only route that
-          can end in a real test rather than a guess.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="officetext"
-          data-opt="Measure first, then bring the answer back"
-          placeholder="Your note for this option"
-          aria-label="Your note for measuring first"
-        />
-      </section>
+        This one is a decision to measure rather than a decision about the code.
+        Which limit actually catches a big sheet has not been measured, so
+        nothing is deleted, kept or redesigned yet; the measurement comes back
+        and the line is decided with a number in hand.
+      </p>
+      <p class="muted">
+        The four shapes weighed: A, delete the budget half; B, keep it and
+        record it as a decision; C, change the design so one limit catches a big
+        sheet; D, measure first, then bring the answer back.
+      </p>
 
       <p class="muted">
         What the sweep thinks, in one line each: on 1 the code's own comment
@@ -1460,24 +903,10 @@
         been measured.
       </p>
 
-      <h3>Notes for the whole page</h3>
+      <h3>Anything else</h3>
       <p>
-        <textarea
-          id="notes"
-          placeholder="Anything that applies to more than one decision"
-          aria-label="Notes for the whole page"
-        ></textarea>
-      </p>
-      <p>
-        <button type="button" id="copy">Copy my review as text</button>
-        <span class="muted" id="status"></span>
-      </p>
-      <p>
-        <textarea
-          id="result"
-          readonly
-          aria-label="Your review as text"
-        ></textarea>
+        Nothing to send back. All six decisions and the two kemas answers are
+        recorded above, with the date he gave them.
       </p>
 
       <footer>
@@ -1520,112 +949,21 @@
       </footer>
 
       <script>
-        const inputs = [...document.querySelectorAll("input,textarea")];
-        const KEY = "tengok-coverage-review-v1";
-        try {
-          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-          inputs.forEach((e, i) => {
-            if (e.type === "radio" || e.type === "checkbox")
-              e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
-
-        function pick(name) {
-          const s = document.querySelector("input[name=" + name + "]:checked");
-          return s ? s.value : "Not selected";
-        }
-        function noteFor(name) {
-          const sel = pick(name);
-          const e = document.querySelector(
-            'input.optnote[data-for="' +
-              name +
-              '"][data-opt="' +
-              sel.replace(/"/g, '\\"') +
-              '"]',
-          );
-          const v = e ? e.value.trim() : "";
-          return v ? "\n  note: " + v : "";
-        }
-        function text() {
-          const notes = document.querySelector("#notes").value.trim();
-          return (
-            "tengok coverage review (24 Dec 2026, commit 52e3ec0)\n" +
-            "1. ConvertPanel's default arm: " +
-            pick("convert") +
-            noteFor("convert") +
-            "\n2. ZipIndex's p >= 0 half: " +
-            pick("zipoffset") +
-            noteFor("zipoffset") +
-            "\n3. ZipIndex's 16 MB half: " +
-            pick("zipbytes") +
-            noteFor("zipbytes") +
-            "\n4. ZipIndex's inflater-returns-nothing branch: " +
-            pick("zipinflate") +
-            noteFor("zipinflate") +
-            "\n5. MidiKeyboard's connected path: " +
-            pick("midiport") +
-            noteFor("midiport") +
-            "\n6. OfficeText's sheet-past-the-budget cut: " +
-            pick("officetext") +
-            noteFor("officetext") +
-            "\nkemas, merging the device coverage into the gate: " +
-            pick("kemas") +
-            noteFor("kemas") +
-            "\nkemas, 100% branch coverage on the Compose UI: " +
-            pick("kemasbranches") +
-            noteFor("kemasbranches") +
-            "\nNotes: " +
-            (notes || "None") +
-            "\nNothing changes in the repository until this comes back."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              KEY,
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" || e.type === "checkbox"
-                      ? e.checked
-                      : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
         document.addEventListener("click", async (event) => {
           const button = event.target.closest(".permalink");
           if (!button) return;
-          const original = button.textContent;
-          const url =
-            location.origin + location.pathname + "#" + button.dataset.section;
+          const url = new URL(location.href);
+          url.hash = button.dataset.section;
+          history.replaceState(null, "", url);
           try {
-            await navigator.clipboard.writeText(url);
+            await navigator.clipboard.writeText(url.href);
             button.textContent = "Copied";
+            setTimeout(() => {
+              button.textContent = "#";
+            }, 1400);
           } catch {
-            button.textContent = "Copy failed";
+            button.textContent = "#";
           }
-          window.setTimeout(() => {
-            button.textContent = original;
-          }, 1600);
         });
       </script>
     </main>
