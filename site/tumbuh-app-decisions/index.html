@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Four small tumbuh app decisions</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #cbd8d1;
+        border-radius: 14px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+      .choice {
+        display: flex;
+        gap: 12px;
+        font-weight: 700;
+        align-items: start;
+      }
+      .choice input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+      button {
+        font: inherit;
+        padding: 10px 14px;
+        border: 1px solid #176b60;
+        border-radius: 8px;
+        background: #176b60;
+        color: white;
+        cursor: pointer;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+      }
+      .optnote {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 12px;
+        padding: 8px 10px;
+        border: 1px solid #cbd8d1;
+        border-radius: 8px;
+        font: inherit;
+        font-size: 0.9rem;
+        background: #fbfaf6;
+      }
+      textarea {
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        min-height: 130px;
+      }
+      #result {
+        min-height: 260px;
+      }
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        margin: 12px 0;
+        background: white;
+      }
+      .tbl th,
+      .tbl td {
+        border: 1px solid #cbd8d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .tbl th {
+        background: #eef4f0;
+      }
+      .muted {
+        font-size: 0.9rem;
+        color: #55605a;
+      }
+      code {
+        font-size: 0.9em;
+        background: #eef4f0;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / tumbuh app decisions</nav>
+    <main>
+      <p class="tag">
+        DECISION PAGE &middot; NOTHING IN THE REPOSITORIES CHANGES UNTIL YOU
+        PICK &middot; CODE READ 27 DEC 2026
+      </p>
+      <h1>Four small tumbuh app decisions</h1>
+
+      <p>
+        Four questions about the tumbuh Android app, all read against the code
+        on <code>main</code> at <code>9895f91</code> (27 Dec 2026). Each one
+        below says what the code does today, what each answer would change, and
+        what it would cost.
+      </p>
+      <p>
+        Two of the four are not fully open. The launcher icon is already settled
+        by a decision you made on 23 Nov, and the gate that enforces it lives in
+        Patuh, so the page says that instead of offering you a second variant
+        that would fail its own release. In the version question, going back to
+        0.2.1 is ruled out by what already shipped. Everything else is a real
+        choice with its tradeoff written next to it.
+      </p>
+
+      <div class="scroll">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>What the code says today</th>
+              <th>What is open</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Version label</td>
+              <td>
+                build says 0.2.2, <code>BuildInfo</code> says 0.2.1, icon badge
+                says 0.2.2
+              </td>
+              <td>how to fix the stale string, not which number is right</td>
+            </tr>
+            <tr>
+              <td>2. Restore order</td>
+              <td>
+                the loaded list is adopted before it is saved, so a failed save
+                leaves memory and file disagreeing
+              </td>
+              <td>where the save goes, and what the failure leaves behind</td>
+            </tr>
+            <tr>
+              <td>3. targetSdk</td>
+              <td>
+                34, with the lint warning switched off and the reason written
+                next to it
+              </td>
+              <td>stay one behind, or move and do the inset work</td>
+            </tr>
+            <tr>
+              <td>4. Launcher icon</td>
+              <td>one 192px drawable, no mipmap folders</td>
+              <td>
+                settled by your 23 Nov rule; only changing the rule is left
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="your-decisions">
+        Your decisions<button
+          type="button"
+          class="permalink"
+          data-section="your-decisions"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <h3>1. The build says 0.2.2 and the app says 0.2.1</h3>
+      <p>
+        <code>android/app/build.gradle.kts</code> line 7 sets
+        <code>val appVersionName = "0.2.2"</code>, and that is what the APK
+        reports. <code>BuildInfo.java</code> line 4 still holds
+        <code>static final String VERSION = "0.2.1"</code>. Three places read
+        that string: the About screen (<code>MainActivity</code> line 204,
+        "About tumbuh " + the version), the export filename (line 316, so a
+        backup lands as <code>tumbuh-v0.2.1-backup-....json</code>), and the
+        <code>appVersion</code> field written into every saved file (<code
+          >Storage</code
+        >
+        lines 60 and 74).
+      </p>
+      <p>
+        This already shipped. Release 0.2.2 went out on 19 Nov (pre-release, tag
+        <code>v0.2.2</code>, commit <code>150f0b1</code>), and the tree at that
+        tag had the same pair: build 0.2.2, <code>BuildInfo</code> 0.2.1. So the
+        installed app shows "About tumbuh 0.2.1" and names its backups after
+        0.2.1.
+      </p>
+      <div class="note">
+        <b>Two things this does not affect.</b> The saved-file format does not
+        depend on this string: compatibility is <code>Codec.VERSION = 1</code>,
+        and a file is refused only when its format version is newer than the app
+        knows. Moving the label to 0.2.2 opens no old backup and closes no new
+        one. And the launcher icon badge already reads 0.2.2 (checked in the
+        committed PNG), which Patuh reads and compares with the version on every
+        release, so the icon is not the thing that is behind.
+      </div>
+      <div class="note">
+        <b>Not an option: the build going back to 0.2.1.</b> Version 0.2.2 is
+        published, version code 5 has shipped, the tag exists, the badge on the
+        icon reads 0.2.2 and the qualification workflow asserts
+        <code>versionName='0.2.2'</code>. Going back would mean a second APK
+        called 0.2.1 with a higher version code than the first one. That is why
+        the choice below is only about how to fix the string.
+      </div>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="q1"
+            value="A. Type 0.2.2 into BuildInfo.java"
+          />A. Type 0.2.2 into BuildInfo.java</label
+        >
+        <p>
+          One line. The About screen, the backup filename and the saved file all
+          say 0.2.2 from the next build.
+        </p>
+        <p class="muted">
+          Does not do: it is still a second copy of the version, so the next
+          bump can leave it behind again and nothing would notice.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="q1"
+          data-opt="A. Type 0.2.2 into BuildInfo.java"
+          placeholder="Your note for this option"
+          aria-label="Your note for option A"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="q1"
+            value="B. Type 0.2.2 and add a test that fails when BuildInfo disagrees with the installed APK"
+          />B. Type 0.2.2 and add a test that fails when it drifts again</label
+        >
+        <p>
+          The string stays where it is, and a Robolectric test compares it with
+          the version the package manager reports for the installed app. The
+          suite already runs under Robolectric, so the merged manifest is there
+          to read. Next time a bump forgets the file, the build goes red instead
+          of shipping.
+        </p>
+        <p class="muted">
+          Does not do: it leaves the second copy in place on purpose, and the
+          test is one more thing to keep passing.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="q1"
+          data-opt="B. Type 0.2.2 and add a test that fails when BuildInfo disagrees with the installed APK"
+          placeholder="Your note for this option"
+          aria-label="Your note for option B"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="q1"
+            value="C. Delete BuildInfo and read BuildConfig.VERSION_NAME everywhere"
+          />C. Delete BuildInfo and read the build's own value</label
+        >
+        <p>
+          <code>BuildConfig.VERSION_NAME</code> is generated from the one
+          <code>appVersionName</code>, so the About screen, the backup filename
+          and the saved file all read the same value the APK carries. No second
+          copy exists, so nothing can drift. Three files and two tests change.
+        </p>
+        <p class="muted">
+          Does not do: it removes a small class rather than adding a guard, so
+          the check is the compiler instead of a test.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="q1"
+          data-opt="C. Delete BuildInfo and read BuildConfig.VERSION_NAME everywhere"
+          placeholder="Your note for this option"
+          aria-label="Your note for option C"
+        />
+      </section>
+
+      <h3>2. Restore adopts the loaded list before it saves it</h3>
+      <p>
+        The Restore button in <code>MainActivity</code> (lines 344 to 348) does
+        four things in this order:
+      </p>
+      <ul>
+        <li><code>Storage.keepCopy(this, items, "restore");</code></li>
+        <li><code>items = loaded;</code></li>
+        <li><code>Storage.save(this, items);</code></li>
+        <li><code>screen = 0; show(); toast("Restored");</code></li>
+      </ul>
+      <p>
+        and the catch around all four shows
+        <code>"Restore failed, nothing changed"</code>.
+      </p>
+      <p>
+        If the save throws, the field <code>items</code> already points at the
+        loaded list. The screen is not redrawn in the catch, so the old list is
+        still on screen, but the next save (any edit, or switching demo mode)
+        writes the restored list to disk, and the next redraw shows it. The
+        toast's "nothing changed" is true of the file and false of the app.
+      </p>
+      <p>
+        The failure is real and the existing test reaches it:
+        <code
+          >aRestoreThatCannotBeSavedSaysNothingChangedAndLeavesTheFileAlone</code
+        >
+        makes both file names directories so the atomic save cannot land, then
+        clicks Restore. It only reads the toast, so it passes today without
+        looking at what happened to the list in memory.
+      </p>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="q2"
+            value="A. Save the loaded list first, then adopt it"
+          />A. Save the loaded list first, then adopt it</label
+        >
+        <p>
+          The save goes first, into the file the app is showing, and
+          <code>items = loaded</code> comes after it. A failed save leaves the
+          list and the file exactly as they were, and the toast tells the truth
+          with no rollback code. The existing test grows one line: after the
+          failed restore, the saved list still holds the old item.
+        </p>
+        <p class="muted">
+          Does not do: nothing on screen changes until the write finishes, so
+          the tap after the confirm dialog waits for one file write.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="q2"
+          data-opt="A. Save the loaded list first, then adopt it"
+          placeholder="Your note for this option"
+          aria-label="Your note for option A"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="q2"
+            value="B. Adopt it, then put the old list back if the save fails"
+          />B. Adopt it, then put the old list back if the save fails</label
+        >
+        <p>
+          The order stays. A local variable holds the old list and the catch
+          restores it, so the field ends where it started when the write fails.
+          The same guard test applies.
+        </p>
+        <p class="muted">
+          Does not do: it keeps two places that must agree, and the code still
+          reads as if the list were already replaced during the write.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="q2"
+          data-opt="B. Adopt it, then put the old list back if the save fails"
+          placeholder="Your note for this option"
+          aria-label="Your note for option B"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="q2"
+            value="C. Keep the order and change the words"
+          />C. Keep the order and change the words</label
+        >
+        <p>
+          The toast becomes something the code can stand behind, for example
+          "Restore failed. The list on screen may not match the saved file."
+        </p>
+        <p class="muted">
+          Does not do: it leaves the app holding a list the file does not, which
+          is the state the backup exists to get you out of.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="q2"
+          data-opt="C. Keep the order and change the words"
+          placeholder="Your note for this option"
+          aria-label="Your note for option C"
+        />
+      </section>
+
+      <h3>3. targetSdk stays at 34</h3>
+      <p>
+        <code>build.gradle.kts</code> has <code>compileSdk = 35</code> (line 16)
+        and <code>targetSdk = 34</code> (line 21). Lint runs with
+        <code>warningsAsErrors = true</code>, and one of its two named
+        acceptances is <code>OldTargetApi</code>, switched off on line 67 with
+        the reason written above it: moving to 35 turns on edge-to-edge on
+        Android 15, which changes what the screens draw under the system bars,
+        and that needs a run on a real phone first. The comment ends "Remove the
+        line when that run has happened."
+      </p>
+      <p>
+        Nothing in the app handles insets. The root scroll view is padded a
+        fixed 36dp at the top and 28dp at the bottom (line 58), which is what
+        the bars used to give it. Under edge-to-edge the status bar and the
+        gesture bar draw over that padding.
+      </p>
+      <div class="note">
+        <b>What makes this checkable.</b> The repository already runs an
+        emulator smoke test that keeps screenshots, pinned to
+        <code>api-level: 34</code>
+        (<code>.github/workflows/android-emulator.yml</code> line 42). At 35 the
+        same workflow shows the edge-to-edge result on every run. And your
+        Galaxy A24 reads as Android 16 in the screenshots from 16 Nov 2026, so
+        your own phone would show the change too, rather than needing a device
+        you do not have.
+      </div>
+      <div class="note">
+        <b>No deadline is forcing this.</b> The app is distributed as an APK
+        from GitHub releases, not through Play, so no store rule requires 35.
+        The one thing that will push on it anyway is issue #1, the status-bar
+        pill for Android 16.
+      </div>
+      <section class="card">
+        <label class="choice"
+          ><input type="radio" name="q3" value="A. Stay at targetSdk 34" />A.
+          Stay at 34</label
+        >
+        <p>
+          Nothing on screen changes. The lint acceptance stays, with its reason
+          written next to it, and the release gate is untouched.
+        </p>
+        <p class="muted">
+          Does not do: the app stays one targetSdk behind, edge-to-edge stays
+          off, and the acceptance has to be argued again at the next lint
+          upgrade.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="q3"
+          data-opt="A. Stay at targetSdk 34"
+          placeholder="Your note for this option"
+          aria-label="Your note for option A"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="q3"
+            value="B. Move to 35 with inset handling, and check it on an API 35 emulator and on your phone"
+          />B. Move to 35 with the inset work</label
+        >
+        <p>
+          The screens pad themselves from the real insets instead of a fixed
+          36dp, <code>OldTargetApi</code> comes off the lint list, the emulator
+          workflow moves to 35, and the screenshots are compared before release.
+          Then a run on your phone.
+        </p>
+        <p class="muted">
+          Does not do: it does not change any behaviour the app promises, but it
+          does change how every screen sits on Android 15 and up, and any new
+          lint warning the move turns on fails the build, because warnings are
+          errors here.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="q3"
+          data-opt="B. Move to 35 with inset handling, and check it on an API 35 emulator and on your phone"
+          placeholder="Your note for this option"
+          aria-label="Your note for option B"
+        />
+      </section>
+      <div class="note">
+        <b>Not an option: 35 without the inset work.</b> That puts the header
+        under the status bar on Android 15 and up, which is the defect the
+        current comment exists to prevent, so it is not on this page.
+      </div>
+
+      <h3>4. The launcher icon is one 192px picture</h3>
+      <p>
+        The manifest points at <code>@drawable/ic_launcher</code>, and that is
+        one file: <code>res/drawable/ic_launcher.png</code>, 192 by 192. There
+        is no mipmap folder in the app at all.
+        <code>tools/badge_icon.py</code> writes exactly that file:
+        <code>write_densities()</code> (line 100) resizes the drawing to 192 and
+        saves it, and its own docstring says "without density variants". The
+        <code>DENSITIES</code> map on line 22 lists 48 to 192 and nothing reads
+        it.
+      </p>
+      <div class="note">
+        <b>Decided 23 Nov 2026.</b> The app family ships exactly one launcher
+        icon variant: a single 192px full colour drawable, no density ladder, no
+        adaptive icon XML, no monochrome layer, with simak 0.3.4 as the
+        reference. Patuh records that rule in
+        <code>conventions.json</code> under <code>single_variant</code> and its
+        release gate fails an APK that carries a second variant. So the single
+        picture is not a tumbuh choice today. The only real question is whether
+        that family rule still holds.
+      </div>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="q4"
+            value="A. Keep the single 192px picture"
+          />A. Keep the single picture</label
+        >
+        <p>
+          Nothing changes in the app. The lint acceptance stays with its reason,
+          and the dead <code>DENSITIES</code> map can go in the same commit so
+          the file stops advertising something it does not do.
+        </p>
+        <p class="muted">
+          Does not do: the launcher keeps scaling one bitmap, which is what
+          every app in the family already does, and nothing is drawn sharper at
+          any density than it is now.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="q4"
+          data-opt="A. Keep the single 192px picture"
+          placeholder="Your note for this option"
+          aria-label="Your note for option A"
+        />
+      </section>
+      <section class="card">
+        <label class="choice"
+          ><input
+            type="radio"
+            name="q4"
+            value="B. Change the family rule and emit density variants"
+          />B. Change the family rule</label
+        >
+        <p>
+          The generator writes 48, 72, 96, 144 and 192 into mipmap folders, and
+          Patuh's single-variant check is rewritten to expect them.
+        </p>
+        <p class="muted">
+          Does not do: it does not stop at tumbuh. It undoes a decision you made
+          on 23 Nov, touches Patuh, the gallery and about twenty copies of
+          <code>badge_icon.py</code> across the family, and makes every APK
+          bigger for a difference you cannot see at launcher size.
+        </p>
+        <input
+          type="text"
+          class="optnote"
+          data-for="q4"
+          data-opt="B. Change the family rule and emit density variants"
+          placeholder="Your note for this option"
+          aria-label="Your note for option B"
+        />
+      </section>
+
+      <h2 id="found-while-reading">
+        Found while reading, not offered as a choice<button
+          type="button"
+          class="permalink"
+          data-section="found-while-reading"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Restore writes to <code>tumbuh.json</code> even when demo mode is on:
+        line 346 calls <code>Storage.save(this, items)</code>, while every other
+        write in the app goes through <code>DemoMode.activeStore(this)</code>
+        (line 365). So a restore made while the made-up profile is showing
+        replaces your real file, and the screen keeps showing the demo items
+        until you switch demo off.
+      </p>
+      <p>
+        That is a bug rather than a decision, so it is not a question on this
+        page. It is fixed with whichever restore answer you pick: the save goes
+        to the file the app is showing, and the guard test covers demo mode too.
+      </p>
+
+      <h2 id="after-you-pick">
+        What happens after you pick<button
+          type="button"
+          class="permalink"
+          data-section="after-you-pick"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          Each answer goes into the tumbuh repository as its own issue first,
+          then as a change on a branch, with the tests above.
+        </li>
+        <li>
+          Nothing is released off the back of this page. The next release is its
+          own step, and the phone run in question 3 has to happen before it.
+        </li>
+        <li>
+          If an answer turns out to be blocked by something the code does, you
+          get that back as a note on the issue, not as a silent rewrite of what
+          you chose.
+        </li>
+      </ul>
+
+      <h3>Anything else</h3>
+      <p>
+        <textarea
+          id="notes"
+          placeholder="Anything you want to add, change or rule out"
+          aria-label="Overall notes"
+        ></textarea>
+      </p>
+
+      <p>
+        <button type="button" id="copy">Copy my review as text</button>
+        <span class="muted" id="status"></span>
+      </p>
+      <p>
+        <textarea
+          id="result"
+          readonly
+          aria-label="Your review as text"
+        ></textarea>
+      </p>
+
+      <footer>
+        <p>
+          Read 27 Dec 2026:
+          <a href="https://github.com/irvan-putra/tumbuh/tree/9895f91"
+            >tumbuh</a
+          >
+          at <code>9895f91</code>. Quoted code:
+          <code>android/app/build.gradle.kts</code> (lines 7, 16, 21, 58 to 68),
+          <code
+            >android/app/src/main/java/com/vanipy/tumbuh/BuildInfo.java</code
+          >
+          (line 4),
+          <code
+            >android/app/src/main/java/com/vanipy/tumbuh/MainActivity.java</code
+          >
+          (lines 58, 204, 316, 344 to 348, 365),
+          <code>android/app/src/main/java/com/vanipy/tumbuh/Storage.java</code>
+          (lines 60 and 74),
+          <code>android/app/src/main/java/com/vanipy/tumbuh/Codec.java</code>
+          (line 13),
+          <code>android/tools/badge_icon.py</code> (lines 22 and 100),
+          <code>android/app/src/main/AndroidManifest.xml</code> (line 8),
+          <code>.github/workflows/android-emulator.yml</code> (line 42) and
+          <code>.github/workflows/android-qualify.yml</code> (line 58). The
+          release is
+          <a href="https://github.com/irvan-putra/tumbuh/releases/tag/v0.2.2"
+            >v0.2.2, 19 Nov 2026</a
+          >. The family icon rule is
+          <a
+            href="https://github.com/irvan-putra/patuh/blob/main/conventions.json"
+            >patuh's conventions.json</a
+          >, <code>icon_family.single_variant</code>, and the gate that enforces
+          it is
+          <a
+            href="https://github.com/irvan-putra/patuh/blob/main/.github/workflows/release-gate.yml"
+            >release-gate.yml</a
+          >.
+        </p>
+        <p>
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+
+      <script>
+        const inputs = [...document.querySelectorAll("input,textarea")];
+        const KEY = "tumbuh-app-decisions-review-v1";
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+          inputs.forEach((e, i) => {
+            if (e.type === "radio" || e.type === "checkbox")
+              e.checked = saved[i] === true;
+            else e.value = saved[i] || "";
+          });
+        } catch {}
+
+        function pick(name) {
+          const s = document.querySelector("input[name=" + name + "]:checked");
+          return s ? s.value : "Not selected";
+        }
+        function noteFor(name) {
+          const sel = pick(name);
+          const e = document.querySelector(
+            'input.optnote[data-for="' +
+              name +
+              '"][data-opt="' +
+              sel.replace(/"/g, '\\"') +
+              '"]',
+          );
+          const v = e ? e.value.trim() : "";
+          return v ? "\n  note: " + v : "";
+        }
+        function text() {
+          const notes = document.querySelector("#notes").value.trim();
+          return (
+            "tumbuh app decisions review (27 Dec 2026)\n" +
+            "1. Version label: " +
+            pick("q1") +
+            noteFor("q1") +
+            "\n2. Restore order: " +
+            pick("q2") +
+            noteFor("q2") +
+            "\n3. targetSdk: " +
+            pick("q3") +
+            noteFor("q3") +
+            "\n4. Launcher icon: " +
+            pick("q4") +
+            noteFor("q4") +
+            "\nNotes: " +
+            (notes || "None") +
+            "\nNothing changes in the tumbuh repository until this comes back."
+          );
+        }
+        function update() {
+          document.querySelector("#result").value = text();
+          try {
+            localStorage.setItem(
+              KEY,
+              JSON.stringify(
+                Object.fromEntries(
+                  inputs.map((e, i) => [
+                    i,
+                    e.type === "radio" || e.type === "checkbox"
+                      ? e.checked
+                      : e.value,
+                  ]),
+                ),
+              ),
+            );
+          } catch {}
+        }
+        inputs.forEach((e) => e.addEventListener("input", update));
+        document
+          .querySelectorAll("input[type=radio]")
+          .forEach((e) => e.addEventListener("change", update));
+        update();
+        document.querySelector("#copy").onclick = async () => {
+          update();
+          try {
+            await navigator.clipboard.writeText(text());
+            document.querySelector("#status").textContent = "Copied.";
+          } catch {
+            document.querySelector("#result").select();
+            document.querySelector("#status").textContent =
+              "Select and copy the text below.";
+          }
+        };
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
