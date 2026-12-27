@@ -62,7 +62,7 @@ unggun is the Obtainium fork, bayang is a fork with an upstream PR open, senyap 
 
 ## Content, research and idea repos (19)
 
-kunjung, suaka, pustaka, kaji, kaca, gotong, mimpi, anyam, jejak, naga, kaidah, irvan, tapak, tangkai, onda, gasing, paper2repo, ajuk, genggam. These are notes, demos, proposals and presentation pages rather than reusable wheels, so no upstream comparison applies to them.
+kunjung, suaka, pustaka, kaji, kaca, gotong, mimpi, anyam, jejak, naga, kaidah, irvan, tapak, tangkai, onda, gasing, wujud, ajuk, genggam. These are notes, demos, proposals and presentation pages rather than reusable wheels, so no upstream comparison applies to them.
 
 ## Legacy forks and pre-2026 sites (7, not examined)
 
