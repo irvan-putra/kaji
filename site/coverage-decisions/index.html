@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Four coverage decisions no test can settle</title>
+    <title>Four coverage questions the rule settled, and what changed</title>
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       :root {
@@ -16,24 +16,6 @@
         max-width: 900px;
         margin: auto;
         padding: 24px;
-      }
-      .card {
-        background: white;
-        border: 1px solid #cbd8d1;
-        border-radius: 14px;
-        padding: 20px;
-        margin: 16px 0;
-      }
-      .choice {
-        display: flex;
-        gap: 12px;
-        font-weight: 700;
-        align-items: start;
-      }
-      .choice input {
-        width: 22px;
-        height: 22px;
-        flex: none;
       }
       button {
         font: inherit;
@@ -49,27 +31,6 @@
         padding: 0 7px;
         background: transparent;
         color: #176b60;
-      }
-      .optnote {
-        width: 100%;
-        box-sizing: border-box;
-        margin-top: 12px;
-        padding: 8px 10px;
-        border: 1px solid #cbd8d1;
-        border-radius: 8px;
-        font: inherit;
-        font-size: 0.9rem;
-        background: #fbfaf6;
-      }
-      textarea {
-        font: inherit;
-        width: 100%;
-        box-sizing: border-box;
-        padding: 10px;
-        min-height: 130px;
-      }
-      #result {
-        min-height: 260px;
       }
       .tbl {
         width: 100%;
@@ -107,30 +68,34 @@
     <nav><a href="../">Kaji</a> / Coverage decisions</nav>
     <main>
       <p class="tag">
-        DECISION PAGE &middot; NOTHING IN THE REPOSITORIES CHANGES UNTIL YOU
-        PICK &middot; CODE READ 27 DEC 2026
+        RECORD &middot; FOUR QUESTIONS SETTLED BY YOUR RULE &middot; CODE READ
+        AND CHANGED 27 DEC 2026
       </p>
-      <h1>Four coverage decisions no test can settle</h1>
+      <h1>Four coverage questions the rule settled, and what changed</h1>
 
       <p>
         Four questions came out of the coverage work in bendang, kokok and
-        sahut. Each one is a place where the rule "100%, no exclusions" meets
-        code an honest test cannot reach: fallbacks for tables that are always
-        loaded, branches only a hash collision can take, lines that depend on
-        whether Google's service answers on the machine, and functions the page
-        has no way to call. Each question below says what the code does today,
-        what each answer changes, and what it costs. Nothing in any repository
-        changes until you pick.
+        sahut. Each one was a place where the rule "100%, no exclusions" met
+        code a test could not reach: guards on tables the page always loads,
+        branches only a hash collision can take, lines that depended on whether
+        Google's service answered on the machine, and functions the page had no
+        way to call.
       </p>
       <p>
-        Where the numbers come from. bendang's figure is one c8 report over its
-        unit and data tests, three page-harness groups and a seeded sweep; the
-        fallback counts are the branch locations no boot of a real page can
-        take. kokok's gate is JaCoCo over the JVM unit tests plus the emulator
-        run: 996 of 1151 branches (86.53%) at <code>db7d3dc</code>, and the
-        eleven collision branches were measured by driving strings that collide.
-        sahut's browser figure is its real-browser harness: 201 of 373 ranges
-        across ten page files at <code>7b5cb9e</code>.
+        Your rule settles all four, and you restated it today: rewrite so a test
+        reaches the code, or mock the input that reaches it, and delete only
+        what is genuinely dead. No notes and no exclusions. So this page is a
+        record rather than a choice. For each question it says what the code did
+        before, what the rule decided, what changed in the repository, and what
+        proves it.
+      </p>
+      <p>
+        The shape of the answer is the same three times over: sixteen guards
+        deleted because the thing they guarded against cannot happen, eleven
+        branches and three provider calls driven by a test that supplies the
+        input, and five functions wired into the page instead of deleted. One
+        place keeps an arm that no test can reach, the world map's three skips,
+        and the reason is held by a test rather than written in a note.
       </p>
 
       <div class="scroll">
@@ -138,63 +103,56 @@
           <thead>
             <tr>
               <th>Question</th>
-              <th>What the code says today</th>
-              <th>What is open</th>
+              <th>What was decided</th>
+              <th>What proves it</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>1. bendang's page fallbacks</td>
-              <td data-label="What the code says today">
-                twelve fallback sites in <code>card-rebuild.js</code> and two in
-                <code>page.js</code>; every table they guard is loaded before
-                the file that guards it
+              <td>1. bendang's guards</td>
+              <td data-label="What was decided">
+                sixteen deleted, and the page's script order held by a test
               </td>
-              <td data-label="What is open">
-                delete the guards, boot a reduced page as a tested state, or
-                leave the gate red
+              <td data-label="What proves it">
+                <code>tools/page_edges_tests.js</code>, checked by breaking it
               </td>
             </tr>
             <tr>
               <td>1b. bendang's world map</td>
-              <td data-label="What the code says today">
-                three arms in <code>data-world.js</code> that the real geometry
-                never reaches
+              <td data-label="What was decided">
+                the three skips stay, and a test holds the geometry that makes
+                them dead
               </td>
-              <td data-label="What is open">
-                the same three answers, with a different fixture
+              <td data-label="What proves it">
+                the same file, checked by breaking it twice
               </td>
             </tr>
             <tr>
               <td>2. kokok's hash collisions</td>
-              <td data-label="What the code says today">
-                eleven branches in three receivers, reachable only by a string
-                whose Java hash collides with an action constant
+              <td data-label="What was decided">
+                mocked: strings that hash like the actions and differ from them
               </td>
-              <td data-label="What is open">
-                write the collision tests, a narrow named exclusion, or a red
-                branch gate
+              <td data-label="What proves it">
+                <code>ActionHashCollisionTest.kt</code>
               </td>
             </tr>
             <tr>
               <td>3. kokok's provider lines</td>
-              <td data-label="What the code says today">
-                sleep lines that come and go between runs with whether Google's
-                client answers
+              <td data-label="What was decided">
+                three named seams, with every answer supplied by a test
               </td>
-              <td data-label="What is open">
-                name them as a range, or accept a gate that flips
+              <td data-label="What proves it">
+                <code>SleepProviderAnswersTest.kt</code>,
+                <code>SleepEventsConversionTest.kt</code>
               </td>
             </tr>
             <tr>
               <td>4. sahut's five exports</td>
-              <td data-label="What the code says today">
-                five functions in <code>app/thread.js</code> only the Node test
-                calls
+              <td data-label="What was decided">
+                wired in: three controls, one field, two pieces of plumbing
               </td>
-              <td data-label="What is open">
-                delete them, wire rename back, or exclude them from the browser
-                figure
+              <td data-label="What proves it">
+                the browser harness, and a real bug found and fixed as issue 19
               </td>
             </tr>
           </tbody>
@@ -202,7 +160,7 @@
       </div>
 
       <h2 id="your-decisions">
-        Your decisions<button
+        What was decided<button
           type="button"
           class="permalink"
           data-section="your-decisions"
@@ -213,480 +171,180 @@
         </button>
       </h2>
 
-      <h3>1. bendang: the page code guards tables it always loads</h3>
+      <h3>1. bendang: the guards on tables the page always loads</h3>
       <p>
-        <code>site/card-rebuild.js</code> rebuilds a card a save is carrying,
-        from its id. Twelve places in it read a table through a fallback: ten
-        written like
+        <code>site/card-rebuild.js</code> rebuilt a card a save is carrying,
+        through twelve fallback reads: ten written like
         <code>(typeof MODERN_CARDS !== "undefined" ? MODERN_CARDS : [])</code>
         for <code>MODERN_CARDS</code>, <code>KINGDOMS</code> (twice),
         <code>REALM_CARDS</code>, <code>DIPLO_CARDS</code>,
         <code>REGIONAL_CARDS</code>, <code>RESIST</code>, <code>SHOCKS</code>,
         <code>CCARDS</code> and <code>BMOMENTS</code>, and two written
-        <code>(G.cities || [])</code> at lines 46 and 165.
-        <code>site/page.js</code> has two more: line 3787 opens
-        <code>typeof WR === "undefined" || !WR.agSlice</code> in
-        <code>archaeoNote</code>, and line 4668 reads
-        <code>typeof FIRST_VIEW !== "undefined" ? FIRST_VIEW[k.id] : null</code>
-        in <code>openFirstView</code>.
+        <code>(G.cities || [])</code>. <code>site/page.js</code> had two more: a
+        <code>typeof WR</code> check in <code>archaeoNote</code> and a
+        <code>typeof FIRST_VIEW</code> check in <code>openFirstView</code>.
+        <code>site/events-waiting.js</code> had two in <code>statusCard</code>,
+        on <code>K.succ</code> and <code>K.joins</code>.
       </p>
       <p>
-        Every one of those names is defined by a script
-        <code>index.html</code> loads before <code>card-rebuild.js</code>:
-        data-realms.js at line 742, data-first-view.js at 758, world-switch.js
-        at 767, sim-econ.js at 774, sim-time.js at 777, game-cards.js at 782 and
-        events-modern.js at 783, with card-rebuild.js itself at 790. On a real
-        page the absent side of each guard never runs, and no test reaches it
-        without booting a page that is missing its data.
+        None of them could fire. Every table is defined by a script
+        <code>index.html</code> loads before the file that read it, and the game
+        state carries its cities from the first turn, so <code>G.cities</code>
+        is never absent. Sixteen guards went: twelve in card-rebuild.js, two in
+        page.js and two in events-waiting.js.
       </p>
       <div class="note">
-        <b>What happens today if a table is missing.</b> The page does not get
-        as far as these guards. <code>data-realm-*.js</code> pushes into
-        <code>KINGDOMS</code> while it loads, and <code>KINGDOMS</code> is read
-        140 times across the site's files with no guard, so a page without
-        data-realms.js throws a ReferenceError at load. If a save still carried
-        a card when a table went missing, <code>cardLive</code> (card-rebuild.js
-        line 31) hands the saved card back unchanged, and pressing any of its
-        options runs <code>o[1]()</code> (events-choose.js line 252) on nothing,
-        so the tap throws a TypeError. Neither failure is an empty world; both
-        are a loud one, at a line nobody chose.
+        <b>What proves it.</b> Three tests in
+        <code>tools/page_edges_tests.js</code>. One reads the script order out
+        of <code>index.html</code>, finds the file that defines each of the nine
+        tables, and fails if any of them is loaded after the rebuild, or if a
+        second page ever loads the rebuild at all. The second does the same for
+        <code>WR</code> (world-switch.js) and
+        <code>FIRST_VIEW</code> (data-first-view.js), and checks that the world
+        rules still carry the land-use slice the archaeo note reads. The third
+        walks the realms and asserts that every status row naming an entry has
+        the list it names. Each was checked by breaking it: with the rebuild
+        moved above game-cards.js in <code>index.html</code>, the test fails
+        naming MODERN_CARDS.
       </div>
       <div class="note">
-        <b>The two <code>G.cities</code> guards guard nothing.</b>
-        <code>game-start.js</code> line 55 sets <code>G.cities = []</code> and
-        <code>sim-state.js</code> line 22 defaults <code>cities: []</code>, so
-        the array always exists. <code>(G.cities || [])</code> can only tell "no
-        towns yet" from "no array" by treating them as the same thing, which is
-        the conflation your rule about absent and empty names.
+        <b>Four more reads in card-rebuild.js were not guards at all.</b>
+        Four fallback-shaped reads there turned out to be real logic: a lookup
+        that can miss its match, a row that can be absent, and a table that can
+        have no row for an era (the <code>(tables[era] || [])</code> read in the
+        diplomatic rebuild). Those stay. What they need is the miss to happen in
+        a test rather than a fallback to stand in for it, which is what the
+        save-card tests now do: a status card rebuilt from the realm's own row,
+        a wonder card rebuilt only while the plan still names it, and a record's
+        status changes read from the entry they name.
       </div>
-      <div class="note">
-        <b>Which answer your rules already point at.</b> You have said no
-        coverage exceptions, that absent and empty should be modelled in types
-        rather than <code>|| []</code> at read sites, and that an error should
-        surface rather than be replaced by a plausible value. Option A is the
-        only one that satisfies all three: the guard goes, and a missing table
-        throws where it is read.
-      </div>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q1"
-            value="A. Delete the fourteen guards, and the page always loads its tables becomes the invariant"
-          />A. Delete the guards</label
-        >
-        <p>
-          Ten ternaries, two <code>|| []</code> reads and two
-          <code>typeof</code> checks come out. A table that is missing throws at
-          the line that reads it instead of quietly answering "no card". The
-          harness is unchanged: every boot it already makes loads the data, so
-          nothing it proves today is lost.
-        </p>
-        <p class="muted">
-          Does not do: it turns a dropped data script into a hard failure at
-          load rather than a sentence on screen, and no test proves the
-          invariant. The script order in <code>index.html</code> is the proof,
-          and the page-refs check already fails when a file a page loads is
-          gone.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q1"
-          data-opt="A. Delete the fourteen guards, and the page always loads its tables becomes the invariant"
-          placeholder="Your note for this option"
-          aria-label="Your note for option A"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q1"
-            value="B. Keep the guards and add a reduced-page boot to the harness"
-          />B. Keep the guards and boot a reduced page</label
-        >
-        <p>
-          A second boot in the page harness loads the page without one data
-          script, so the empty world becomes a real tested state and the
-          fallback side is covered. It costs a fixture that has to keep working
-          as the page grows, and one boot for each table it drops.
-        </p>
-        <p class="muted">
-          Does not do: it keeps <code>|| []</code> at the read sites, so absent
-          and empty stay the same thing, and the fixture is a page nobody can
-          play. It also does not reach question 1b's arms, which need a geometry
-          rather than a missing file.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q1"
-          data-opt="B. Keep the guards and add a reduced-page boot to the harness"
-          placeholder="Your note for this option"
-          aria-label="Your note for option B"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q1"
-            value="C. Leave card-rebuild red for ever"
-          />C. Leave the file red</label
-        >
-        <p>Nothing changes in the code.</p>
-        <p class="muted">
-          Does not do: it does not get the gate green, which is the point of the
-          work, and the red stays on every run from here.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q1"
-          data-opt="C. Leave card-rebuild red for ever"
-          placeholder="Your note for this option"
-          aria-label="Your note for option C"
-        />
-      </section>
 
-      <h4>1b. The same question in the world map's three arms</h4>
+      <h4>1b. bendang: the world map's three skips</h4>
       <p>
-        <code>site/data-world.js</code> has three more arms that no page this
-        repository can boot reaches, and these are dead in the real geometry
-        rather than merely untested. Line 79 skips a tile closer than the
-        60-unit minimum in <code>farNoLandTile</code>; the lower half of line 96
-        does the same in <code>farShoreTiles</code>; line 97 skips a tile with
-        no yield.
+        <code>site/data-world.js</code> has three arms no page this repository
+        can boot reaches, and they are dead in the real geometry rather than
+        merely untested: the skip for a tile closer than the 60-unit minimum in
+        <code>farNoLandTile</code>, the same skip in <code>farShoreTiles</code>,
+        and the skip for a tile with no yield.
       </p>
       <p>
         Measured on three realms at 1900 in the fictional world (Srivijaya,
         Majapahit, Gowa), from the capital the game starts on: the nearest world
-        tile sits 108.5, 219.1 and 170.7 units away, past the 60-unit minimum,
-        so line 79 and the lower half of 96 never run; the nearest water tile
-        sits 1,558.5, 1,462.6 and 1,520.3 units away, past the 1,400-unit
-        maximum, so every one of the 7,499 to 8,191 tiles inside the reach is
-        land with a yield and line 97 never runs.
+        tile sits 108.5, 219.1 and 170.7 units away, past the 60-unit minimum;
+        the nearest water tile sits 1,558.5, 1,462.6 and 1,520.3 units away,
+        past the 1,400-unit maximum, so every tile inside the reach is land with
+        a yield. For the arms to run, the game would have to produce a state it
+        does not: a capital or a founded town within 60 units of the world map,
+        or open water inside the reach.
       </p>
-      <p>
-        What would have to become true for them to run: a capital or a founded
-        town within 60 units of the world map, or open water inside the reach.
-        The game produces neither state, so a fixture could fake one, and that
-        fixture would be a world nobody plays. This is the difference from
-        question 1: there a fixture that drops a script is at least a page the
-        code could really meet; here the state is one the game cannot make.
-      </p>
-      <p class="muted">
-        These three arms take the same answer as question 1, so there is no
-        second set of choices. Under A they are deleted with the rest. Under B
-        they need a second fixture that moves a capital next to the world map,
-        on top of the reduced-page one. Under C they stay red. If you want them
-        handled differently from question 1, say so in that option's note.
-      </p>
+      <div class="note">
+        <b>What was decided here, and why it is the one arm left unreached.</b>
+        The skips stay, and a test holds the two facts that make them dead: it
+        walks every world tile out from the harbour and asserts that none sits
+        closer than the reach and that every tile inside it carries a yield. The
+        day the reach or the yields change and a tile does land inside the
+        minimum, the test fails and names it, instead of the skip quietly coming
+        alive in a place nobody is looking. Deleting the skip would take away
+        the only thing that would notice. It was checked by breaking it twice:
+        with the minimum reach set to 5000 the test fails on the count of tiles
+        closer than it, and with the yield lookup answering nothing it fails on
+        the tiles inside the reach that carry no yield.
+      </div>
 
-      <h3>2. kokok: eleven branches only a hash collision can take</h3>
+      <h3>2. kokok: the eleven branches only a hash collision can take</h3>
       <p>
         Kotlin compiles a <code>when</code> on strings into a switch on the
         string's hash, with an equality check behind each case. The branch
         JaCoCo counts and no action can take is the exit where the hash matched
-        and the text did not. Three receivers have eleven of them:
-        <code>BootReceiver.kt</code> line 15 (four actions),
-        <code>ReminderRestoreReceiver.kt</code> line 16 (five) and
-        <code>ReminderActionReceiver.kt</code> line 22 (two).
-      </p>
-      <p>
-        They are reachable, and that was proven rather than argued: strings
-        whose Java hash collides with each action constant, driven through the
-        receivers, took BootReceiver from 11 of 21 branches to 21 of 21. So a
-        test can cover them. What such a test proves is the JVM's string
-        hashing, not kokok.
+        and the text did not: four in <code>BootReceiver.kt</code>, five in
+        <code>ReminderRestoreReceiver.kt</code> and two in
+        <code>ReminderActionReceiver.kt</code>, eleven in all.
       </p>
       <div class="note">
-        <b>The control that makes this a shape question.</b> A plain four-arm
-        <code>when</code> on strings in a small file, with every arm driven,
-        read 7 of 7 branches covered, and its collision exits were not counted
-        at all. The same construct is counted in one file and not in another, so
-        an exclusion has to name the shape it excludes rather than the
-        construct, or it will take branches that are real with it.
+        <b>What was decided.</b> Mock the input rather than exclude the branch.
+        <code>ActionHashCollisionTest.kt</code> pairs each action constant with
+        a string that has the same Java hash and different text, asserts the
+        pairing first so a wrong string cannot pass as a proof, and hands it to
+        the receiver, so the exit runs for real. The file says in its own
+        comment that these are strings no phone sends, and why they exist.
       </div>
       <p>
-        kokok's gate stands at 996 of 1151 branches (86.53%) at
-        <code>db7d3dc</code>. Eleven of the 155 missed are these; the rest is
-        ordinary work, file by file.
+        What that proves is the negative a person cares about: an action that
+        only hashes like a boot, a reminder restore or a reminder action
+        reschedules nothing and changes nothing. Measured on BootReceiver, the
+        eleven-branch question read 11 of 21 before the collision strings and 21
+        of 21 with them.
       </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q2"
-            value="A. Write the collision tests"
-          />A. Write the collision tests</label
-        >
-        <p>
-          Eleven branches covered, the gate keeps its no-exceptions rule, and
-          the tests carry the colliding strings with a comment saying what they
-          are and why they exist.
-        </p>
-        <p class="muted">
-          Does not do: it does not test kokok. It tests that Java's
-          <code>String.hashCode</code> and Kotlin's switch behave as documented,
-          and it adds eleven strings nobody will recognise to a suite that has
-          to stay readable.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q2"
-          data-opt="A. Write the collision tests"
-          placeholder="Your note for this option"
-          aria-label="Your note for option A"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q2"
-            value="B. A narrow named exclusion for the three lines, with the collision proof written beside it"
-          />B. A narrow named exclusion</label
-        >
-        <p>
-          The gate names the three lines and the reason on every run, the way it
-          already names files it does not count, and the collision measurement
-          stays in the repository beside it so nobody has to take it on trust.
-        </p>
-        <p class="muted">
-          Does not do: it is an exception, which you have said you do not want.
-          The proof it cites is a measurement, not a test that runs on every
-          push, and the exclusion only holds while the <code>when</code> keeps
-          that shape.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q2"
-          data-opt="B. A narrow named exclusion for the three lines, with the collision proof written beside it"
-          placeholder="Your note for this option"
-          aria-label="Your note for option B"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q2"
-            value="C. Leave them and keep the branch gate red"
-          />C. Leave the branch gate red</label
-        >
-        <p>Nothing changes.</p>
-        <p class="muted">
-          Does not do: the gate stays red, and 100% on branches stays out of
-          reach for the whole repository because of eleven compiler-generated
-          branches.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q2"
-          data-opt="C. Leave them and keep the branch gate red"
-          placeholder="Your note for this option"
-          aria-label="Your note for option C"
-        />
-      </section>
 
-      <h3>3. kokok: the lines that swing with the machine</h3>
+      <h3>3. kokok: the lines that swung with the machine</h3>
       <p>
-        <code>SleepMonitoring.kt</code> asks Google's ActivityRecognition client
-        for sleep segment updates and writes a status in the success listener
-        (lines 44 to 47), the failure listener (49 to 51) and the catch (53 to
-        54). Whether that client answers at all on the machine running the tests
-        decides which of those lines run.
+        <code>SleepMonitoring.kt</code> asked Google's ActivityRecognition
+        client for sleep segment updates and wrote a status in the success
+        listener, the failure listener and the catch. Which of those ran was
+        decided by whichever answer the service gave on the machine that day, so
+        the same code and the same test read differently between runs: one head
+        reported a single line uncovered, the head before it reported six.
       </p>
-      <p>
-        The same code and the same test read differently between runs: one head
-        reported line 46 uncovered with the rest covered, the head before it
-        reported 44 to 47 and 53 to 54 uncovered, and a third reported 46 alone.
-        Nothing in the repository changed between them. So a gate that demands
-        100 on those lines will pass on some runs and fail on others.
-      </p>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q3"
-            value="A. Report those lines as a range and keep them out of the demand"
-          />A. Report them as a range</label
-        >
-        <p>
-          The gate prints the sleep lines it could not measure and the range
-          across runs next to the figure, so the number is honest and stable.
-          The rest of the file stays inside the demand.
-        </p>
-        <p class="muted">
-          Does not do: it leaves the provider's own path unmeasured on CI. What
-          it proves is the code up to the call, not what happens after it.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q3"
-          data-opt="A. Report those lines as a range and keep them out of the demand"
-          placeholder="Your note for this option"
-          aria-label="Your note for option A"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q3"
-            value="B. Leave the demand at 100 and accept the gate flipping"
-          />B. Leave the demand at 100</label
-        >
-        <p>
-          Nothing is excluded. A run where Google answers goes green, and a run
-          where it does not goes red.
-        </p>
-        <p class="muted">
-          Does not do: it makes the gate's colour depend on a third party, so a
-          red run stops meaning someone broke something.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q3"
-          data-opt="B. Leave the demand at 100 and accept the gate flipping"
-          placeholder="Your note for this option"
-          aria-label="Your note for option B"
-        />
-      </section>
       <div class="note">
-        <b>Not an option: a seam that fakes Google's answer.</b> You ruled that
-        out for this repository, and a fake would prove nothing about what your
-        phone does.
+        <b>What was decided.</b> Three named seams, and every answer supplied by
+        a test. <code>playCode</code>, <code>request</code> and
+        <code>remove</code> are the Play services check and the two provider
+        calls, and <code>SleepProviderAnswersTest.kt</code> drives each of them
+        both ways: accepted reports that it is waiting, refused promises
+        nothing, a throw says the alarms are unchanged, a subscription that
+        lands after the user stopped is removed again, and each removal outcome
+        has its own wording.
+      </div>
+      <div class="note">
+        <b>The two arms that were still left.</b> The conversions out of the
+        provider's event objects are now functions that take the events, so
+        <code>SleepEventsConversionTest.kt</code> builds them with Google's own
+        public constructors and reads what the app would read from a real
+        broadcast. Nothing private is encoded, no extras key and no wire format,
+        so a change on their side cannot leave the test green over a broken
+        path. The <code>hasEvents</code> guard went with it: the extract call
+        already answers an empty list for a broadcast that carries none.
       </div>
 
-      <h3>4. sahut: five functions the page cannot call</h3>
+      <h3>4. sahut: the five functions the page could not call</h3>
       <p>
-        sahut's browser figure counts the ranges a real browser run covers. Five
-        exported functions in <code>app/thread.js</code> have no path from the
-        page: <code>archiveThread</code> (line 365),
-        <code>restoreThread</code> (374), <code>renameThread</code> (385),
-        <code>flipAuthors</code> (326) and <code>addPerson</code> (94). Only
-        <code>tests/thread.test.js</code> calls them.
+        Five exported functions in <code>app/thread.js</code> had no path from
+        the page: <code>archiveThread</code>, <code>restoreThread</code>,
+        <code>renameThread</code>, <code>flipAuthors</code> and
+        <code>addPerson</code>. Only the Node test called them, because the
+        archive left the page on 23 Dec 2026 and <code>importInto</code> did its
+        own flipping and adding inside itself.
       </p>
-      <p>
-        This is a decision already taken, not an oversight.
-        <code>app/main.js</code> line 336 says "Archive left the page on 23 Dec
-        2026 (issue 12)", and a thread archived on a device before that date
-        comes back into the list inline, so the page offers no archive, no
-        restore and no rename. <code>importInto</code> (thread.js line 263) does
-        its own flipping ("the two sides swap, as they always did") and adds
-        people itself through <code>personFor</code>, so
-        <code>flipAuthors</code> and <code>addPerson</code> repeat work the page
-        already does inside <code>importInto</code>.
-      </p>
-      <p>
-        The same report reads 11 of 36 ranges for thread.js, and 5 of 11 for
-        both <code>app/player.js</code> and <code>app/capabilities.js</code>. In
-        player.js what is left is the defaults the page never takes (its own
-        play, wait, onTurn and stopped are always passed) and the stop path; in
-        capabilities.js it is the sentences for a browser with no camera, no
-        recorder or no database. So this is a pattern in this repository, not
-        one file.
-      </p>
+      <div class="note">
+        <b>What was decided.</b> Wire them in, not delete them. The page now has
+        three controls and a field: <b>Rename</b> in a row's actions, where the
+        title becomes a field and Enter or leaving it saves, Escape leaves it
+        and a blank name keeps the old one; <b>Archive and Restore</b> as one
+        control, where a live row says Archive and moves the bonfire under an
+        Archived heading and an archived row says Restore, with nothing deleted;
+        <b>Swap sides</b> in the thread view, which asks first because it
+        changes who said what; and <b>Who else is here?</b> under the reply
+        strip, which adds one more person so a reply can belong to someone other
+        than the two sides, with the side label left alone on purpose. Two
+        pieces of plumbing now use the functions they should have: the reload
+        builds the list through <code>upsertThread</code>, and the import unions
+        through <code>mergeTurns</code>.
+      </div>
       <div class="note">
         <b
-          >The product question under it, in plain words: does a bonfire ever
-          get renamed, or does it keep the day and minute it was made?</b
+          >The bug that came out of building it, fixed and closed as issue
+          19.</b
         >
-        Today it keeps them. A new bonfire is titled "Bonfire 27 Dec 2026 13:51"
-        by <code>defaultTitle</code> (thread.js line 35), and nothing on the
-        page changes that. Your answer decides whether <code>renameThread</code>
-        lives or dies.
+        A reply's promise resolved only on the stage video's ended or error
+        event, and stopping playback pauses that video. So pressing Stop during
+        a clip left the promise and its two listeners pending for the life of
+        the page, and the play-through never reached its next turn. Stopping now
+        settles the reply in flight, and the harness presses Stop inside a clip
+        to hold it: player.js reads 9 of 13 ranges.
       </div>
-      <section class="card">
-        <label class="choice"
-          ><input type="radio" name="q4" value="A. Delete all five" />A. Delete
-          all five</label
-        >
-        <p>
-          <code>archiveThread</code> and <code>restoreThread</code> go because
-          the archive is gone. <code>renameThread</code> goes if a bonfire keeps
-          its day and minute. <code>flipAuthors</code> and
-          <code>addPerson</code> go because <code>importInto</code> does both
-          inline. thread.js loses 25 ranges of code nothing on the page can
-          reach, and the browser figure stops carrying them.
-        </p>
-        <p class="muted">
-          Does not do: it leaves the page with no rename at all, and a group
-          bonfire can only arrive by import, which is how it works today.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q4"
-          data-opt="A. Delete all five"
-          placeholder="Your note for this option"
-          aria-label="Your note for option A"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q4"
-            value="B. Wire a rename action back, so the page can reach renameThread"
-          />B. Wire a rename action back</label
-        >
-        <p>
-          A name field on the open bonfire, saved through
-          <code>renameThread</code>. Archive stays out because it was removed on
-          purpose on 23 Dec, and the other four still need their own answer.
-        </p>
-        <p class="muted">
-          Does not do: it adds a screen for something nobody has asked for yet,
-          and it covers one of the five functions.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q4"
-          data-opt="B. Wire a rename action back, so the page can reach renameThread"
-          placeholder="Your note for this option"
-          aria-label="Your note for option B"
-        />
-      </section>
-      <section class="card">
-        <label class="choice"
-          ><input
-            type="radio"
-            name="q4"
-            value="C. Give the browser figure a rule that a function only a Node test can reach belongs to the Node figure"
-          />C. A rule that sends them to the Node figure</label
-        >
-        <p>
-          The browser report would count only what the page can enter, and the
-          five functions would be measured by the Node suite, which already
-          covers them at 100%.
-        </p>
-        <p class="muted">
-          Does not do: this is an exclusion by another name. It is the thing
-          your no-exclusions rule names directly, and it would hide the next
-          function that loses its page path the same way.
-        </p>
-        <input
-          type="text"
-          class="optnote"
-          data-for="q4"
-          data-opt="C. Give the browser figure a rule that a function only a Node test can reach belongs to the Node figure"
-          placeholder="Your note for this option"
-          aria-label="Your note for option C"
-        />
-      </section>
 
       <h2 id="after-you-pick">
-        What happens after you pick<button
+        What is left<button
           type="button"
           class="permalink"
           data-section="after-you-pick"
@@ -698,76 +356,55 @@
       </h2>
       <ul>
         <li>
-          Each answer goes into its own repository as its own issue first, then
-          as a change on a branch, with the check that keeps it honest.
+          bendang's JS gate read 99.32% of branches (14,860 of 14,962) and
+          99.94% of statements on its last recorded run. The world map's three
+          skips are among what is still uncovered, held by the geometry test
+          above.
         </li>
         <li>
-          bendang's answer covers the twelve card-rebuild sites, the two page.js
-          checks and the three world-map arms in one change, because they are
-          one question about the same kind of code.
+          kokok's last recorded run reads 1037 of 1149 branches (90.25%). The
+          collision and sleep commits came after that record, so the next one
+          moves it; the rest of the work is file by file.
         </li>
         <li>
-          kokok's two answers stay separate: question 2 is about the branch
-          measure, question 3 about lines that swing between runs.
+          sahut's browser harness reads 401 of 580 ranges at
+          <code>9fef60e</code>: thread.js 64 of 97, main.js 239 of 330,
+          player.js 9 of 13. The browser gate wants every range, so that job
+          stays red until the rest is driven.
         </li>
         <li>
-          sahut's answer decides whether five functions are deleted or one is
-          wired back, and a rename would be its own issue.
-        </li>
-        <li>
-          If an answer turns out to be blocked by something the code does, you
-          get that back as a note on the issue, not as a silent rewrite of what
-          you chose.
+          kokok's <code>docs/coverage-unreachable.md</code> still lists
+          <code>SleepMonitoring.kt</code> under "lines that need a device, not a
+          seam". The seams above have made that section out of date.
         </li>
       </ul>
 
-      <h3>Anything else</h3>
-      <p>
-        <textarea
-          id="notes"
-          placeholder="Anything you want to add, change or rule out"
-          aria-label="Overall notes"
-        ></textarea>
-      </p>
-
-      <p>
-        <button type="button" id="copy">Copy my review as text</button>
-        <span class="muted" id="status"></span>
-      </p>
-      <p>
-        <textarea
-          id="result"
-          readonly
-          aria-label="Your review as text"
-        ></textarea>
-      </p>
-
       <footer>
         <p>
-          Read 27 Dec 2026:
-          <a href="https://github.com/irvan-putra/bendang/tree/3f8fed8"
+          Read and changed 27 Dec 2026:
+          <a href="https://github.com/irvan-putra/bendang/tree/7153ab6"
             >bendang</a
           >
-          at <code>3f8fed8</code>. Quoted code:
-          <code>site/card-rebuild.js</code> (lines 31, 46, 59, 84, 95, 109, 122,
-          136, 165, 187, 199, 210, 240), <code>site/page.js</code> (lines 3787
-          and 4668), <code>site/data-world.js</code> (lines 60 and 67 to 100),
-          <code>site/events-choose.js</code> (line 252),
-          <code>site/game-start.js</code> (line 55),
-          <code>site/sim-state.js</code> (line 22) and the script order in
-          <code>site/index.html</code> (lines 742 to 790).
-          <a href="https://github.com/irvan-putra/kokok/tree/db7d3dc">kokok</a>
-          at <code>db7d3dc</code>: <code>BootReceiver.kt</code> (lines 13 to
-          21), <code>ReminderRestoreReceiver.kt</code> (14 to 27),
-          <code>ReminderActionReceiver.kt</code> (12 to 40),
-          <code>SleepMonitoring.kt</code> (33 to 70),
-          <code>docs/coverage-unreachable.md</code> and
+          at <code>7153ab6</code>, commits <code>97b5a5a</code> (twelve guards
+          out of <code>site/card-rebuild.js</code>), <code>17622fa</code> (two
+          out of <code>site/page.js</code>), <code>7153ab6</code> (two out of
+          <code>site/events-waiting.js</code>) and <code>3ca8dcd</code> (the
+          world map's geometry test), with
+          <code>tools/page_edges_tests.js</code> and
           <code>coverage-history.json</code>.
-          <a href="https://github.com/irvan-putra/sahut/tree/7b5cb9e">sahut</a>
-          at <code>7b5cb9e</code>: <code>app/thread.js</code> (lines 35, 94,
-          263, 326, 365, 374 and 385), <code>app/main.js</code> (lines 331 to
-          355), <code>app/player.js</code>, <code>app/capabilities.js</code> and
-          <code>tools/browser-coverage-gate.py</code>.
+          <a href="https://github.com/irvan-putra/kokok/tree/a7d248d">kokok</a>
+          at <code>a7d248d</code>, commits <code>6e99078</code> (the seams and
+          the collision strings) and <code>a7d248d</code> (the event
+          conversions), with
+          <code
+            >app/src/test/java/com/vanipy/kokok/ActionHashCollisionTest.kt</code
+          >, <code>SleepProviderAnswersTest.kt</code>,
+          <code>SleepEventsConversionTest.kt</code> and
+          <code>coverage-history.json</code>.
+          <a href="https://github.com/irvan-putra/sahut/tree/9fef60e">sahut</a>
+          at <code>9fef60e</code>, commits <code>6986d6e</code> (the controls)
+          and <code>4393217</code> (issue 19), with <code>app/main.js</code>,
+          <code>index.html</code> and <code>tools/browser-coverage.cjs</code>.
         </p>
         <p>
           Built with AI assistance (Instinct and others). Not everything has
@@ -776,88 +413,6 @@
       </footer>
 
       <script>
-        const inputs = [...document.querySelectorAll("input,textarea")];
-        const KEY = "coverage-decisions-review-v1";
-        try {
-          const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-          inputs.forEach((e, i) => {
-            if (e.type === "radio" || e.type === "checkbox")
-              e.checked = saved[i] === true;
-            else e.value = saved[i] || "";
-          });
-        } catch {}
-
-        function pick(name) {
-          const s = document.querySelector("input[name=" + name + "]:checked");
-          return s ? s.value : "Not selected";
-        }
-        function noteFor(name) {
-          const sel = pick(name);
-          const e = document.querySelector(
-            'input.optnote[data-for="' +
-              name +
-              '"][data-opt="' +
-              sel.replace(/"/g, '\\"') +
-              '"]',
-          );
-          const v = e ? e.value.trim() : "";
-          return v ? "\n  note: " + v : "";
-        }
-        function text() {
-          const notes = document.querySelector("#notes").value.trim();
-          return (
-            "Coverage decisions review (27 Dec 2026)\n" +
-            "1. bendang's page fallbacks, and the world map's three arms: " +
-            pick("q1") +
-            noteFor("q1") +
-            "\n2. kokok's hash-collision branches: " +
-            pick("q2") +
-            noteFor("q2") +
-            "\n3. kokok's provider lines: " +
-            pick("q3") +
-            noteFor("q3") +
-            "\n4. sahut's five exports: " +
-            pick("q4") +
-            noteFor("q4") +
-            "\nNotes: " +
-            (notes || "None") +
-            "\nNothing changes in bendang, kokok or sahut until this comes back."
-          );
-        }
-        function update() {
-          document.querySelector("#result").value = text();
-          try {
-            localStorage.setItem(
-              KEY,
-              JSON.stringify(
-                Object.fromEntries(
-                  inputs.map((e, i) => [
-                    i,
-                    e.type === "radio" || e.type === "checkbox"
-                      ? e.checked
-                      : e.value,
-                  ]),
-                ),
-              ),
-            );
-          } catch {}
-        }
-        inputs.forEach((e) => e.addEventListener("input", update));
-        document
-          .querySelectorAll("input[type=radio]")
-          .forEach((e) => e.addEventListener("change", update));
-        update();
-        document.querySelector("#copy").onclick = async () => {
-          update();
-          try {
-            await navigator.clipboard.writeText(text());
-            document.querySelector("#status").textContent = "Copied.";
-          } catch {
-            document.querySelector("#result").select();
-            document.querySelector("#status").textContent =
-              "Select and copy the text below.";
-          }
-        };
         document.addEventListener("click", async (event) => {
           const button = event.target.closest(".permalink");
           if (!button) return;
