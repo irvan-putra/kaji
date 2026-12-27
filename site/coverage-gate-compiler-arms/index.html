@@ -10,7 +10,7 @@
     <main>
       <nav><a href="../">Kaji</a> / Correction &middot; 26 Dec 2026</nav>
       <p class="tag">
-        CORRECTION &middot; TWO OPEN QUESTIONS &middot; AI-WRITTEN
+        CORRECTION &middot; THREE OPEN QUESTIONS &middot; AI-WRITTEN
       </p>
       <h1>A correction: what cacah counts, and the arm it does not</h1>
 
@@ -304,6 +304,49 @@
         when they can carry it. A gate that measures nothing is worse than no
         gate: it reports green over code no test has run, and its number stops
         meaning anything.
+      </p>
+      <h2 id="what-the-measured-set-contains">
+        What the measured set contains<button
+          class="permalink"
+          type="button"
+          data-section="what-the-measured-set-contains"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        senyap is Irvan's fork of Delta Chat's core. Its gate reads two figures
+        on every run: one over every file it tracks, tests included, and one
+        over the product alone, with the test files taken out.
+      </p>
+      <p>
+        On the run of 06:09 WIB the two figures disagree, and the disagreement
+        is the point. The total is 70.95 percent of statements and 76.45 percent
+        of branches. Product-only is 99.92 percent of statements and 98.28
+        percent of branches. The gap is not the fork's code: of the 4896
+        statements the total misses, 4892 sit in test files. Delta Chat's own
+        suites need a chatmail relay, and against a mocked one they fail or time
+        out, which contributes their statements at zero: the shared fixture
+        reads 0 of 146, the main suite 0 of 1019, and the securejoin suite 0 of
+        428. The fork's own test files are in the measured set too.
+      </p>
+      <p>
+        The question: does a gate like this measure product code only, with the
+        tests measured and reported beside it but not gated, or does it keep
+        counting test files toward the total and accept that a fork of somebody
+        else's project can never reach 100?
+      </p>
+      <p>
+        <b
+          >Recommendation: gate the product at 100, and report the tests beside
+          it.</b
+        >
+        A gate that can never pass stops being a gate and gets ignored, and the
+        tests' own coverage is worth reading without being worth failing a build
+        over, least of all when the reason they cannot run is a relay this fork
+        does not have.
       </p>
     </main>
     <script>
