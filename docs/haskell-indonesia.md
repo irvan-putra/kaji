@@ -53,7 +53,7 @@ the page's subject.
 - Neither states a licence, and neither does the home page listing them. Their
   text was searched for "licence", "license", "Creative Commons", "copyright"
   and "hak cipta" on 24 Dec 2026 with no hit.
-- These are not the decks in `irvan-putra/haskell-intro`, which preserves two
+- These are not the decks in `irvan-putra/tunda`, which preserves two
   other Dominikus decks after his original repository went away.
 
 ## The licence answer, part by part
