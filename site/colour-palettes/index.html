@@ -1,0 +1,3716 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Safe colour palettes for maps and charts</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .sw {
+        display: inline-block;
+        width: 26px;
+        height: 26px;
+        border-radius: 4px;
+        border: 1px solid #8d8d84;
+        vertical-align: middle;
+      }
+      .pal {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        margin: 2px 0 4px;
+      }
+      .hexlist {
+        font-size: 12px;
+        word-spacing: 0.2em;
+        overflow-wrap: anywhere;
+      }
+      table td.num,
+      table th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      td.low {
+        color: #9c1c1c;
+        font-weight: 700;
+      }
+      td.mid {
+        color: #8a5a00;
+      }
+      .pair {
+        font-size: 12px;
+        color: #5c5c55;
+      }
+      .meta {
+        font-size: 12.5px;
+        color: #5c5c55;
+      }
+      .callout {
+        padding: 20px 22px;
+        background: #e1ece6;
+        border-radius: 14px;
+        max-width: 950px;
+        margin: 24px 0;
+      }
+      .callout p {
+        margin: 0 0 10px;
+      }
+      .callout p:last-child {
+        margin-bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research &middot; 28 Dec 2026</nav>
+      <h1>Safe colour palettes for maps and charts</h1>
+      <p>
+        Eight categories on one pie chart is a hard case. On the patuh coverage
+        page Irvan rejected two palettes for the same reason, "too near hue":
+        two slices sat close enough that nobody could tell them apart, and on a
+        phone that reads as one category. The problem is measurable, so this
+        page measures it on the sets people have already published.
+      </p>
+      <p>
+        Below are ColorBrewer's eight qualitative schemes, Paul Tol's schemes,
+        Okabe and Ito's eight, CARTOColors' six qualitative sets, and viridis,
+        which is not categorical at all but gets used as one. For every set the
+        page gives the hex values in the source's own order, the number of
+        classes it was designed for, and the smallest pairwise CIEDE2000
+        distance between any two colours under normal vision and under simulated
+        protanopia, deuteranopia and tritanopia, plus the smallest lightness gap
+        that decides whether the set survives a greyscale print.
+      </p>
+      <div class="callout">
+        <p>
+          <b>The short version.</b> At eight categories, three published sets
+          keep every pair above a CIEDE2000 distance of 10 in all four visions
+          once the set is cut to eight: Tol's muted scheme, Okabe and Ito's
+          eight, and eight of CARTOColors' Safe. Tol's bright and vibrant reach
+          8.6 in the worst vision, and ColorBrewer's sets fall to between 0.9
+          and 3.1 at the class counts they are sold at.
+        </p>
+        <p>
+          Every distance on this page is computed here, not quoted: none of
+          these projects publishes the minimum pairwise distance of its own
+          palettes. The claims column quotes each project's own wording. How the
+          numbers were made, and what they do not cover, is in
+          <a href="#how-computed">How the numbers were computed</a>.
+        </p>
+      </div>
+
+      <h2 id="eight">
+        The short answer: eight categories<button
+          class="permalink"
+          type="button"
+          data-section="eight"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Eight is close to the limit of what a categorical palette can carry, so
+        the choice is narrow. Ranked by the worst pair in the worst of the four
+        visions, with the eight colours each set should use:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Set</th>
+            <th scope="col">The eight</th>
+            <th scope="col" class="num">Worst pair</th>
+            <th scope="col" class="num">Normal</th>
+            <th scope="col" class="num">Protan</th>
+            <th scope="col" class="num">Deutan</th>
+            <th scope="col" class="num">Tritan</th>
+            <th scope="col">Where it goes first</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Set">
+              CARTOColors Safe <span class="meta">(8 of 11)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #88ccee"
+                  title="#88CCEE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cc6677"
+                  title="#CC6677"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ddcc77"
+                  title="#DDCC77"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #117733"
+                  title="#117733"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #332288"
+                  title="#332288"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #44aa99"
+                  title="#44AA99"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #999933"
+                  title="#999933"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #661100"
+                  title="#661100"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#88CCEE #CC6677 #DDCC77 #117733 #332288 #44AA99 #999933
+                #661100</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">12.3</td>
+            <td class="num" data-label="normal">16.1</td>
+            <td class="num" data-label="protanopia">14.0</td>
+            <td class="num" data-label="deuteranopia">14.3</td>
+            <td class="num" data-label="tritanopia">12.3</td>
+            <td data-label="Where it goes first">
+              under tritanopia: #88CCEE vs #44AA99
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              Tol muted <span class="meta">(8 of 9)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #cc6677"
+                  title="#CC6677"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #332288"
+                  title="#332288"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ddcc77"
+                  title="#DDCC77"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #117733"
+                  title="#117733"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #88ccee"
+                  title="#88CCEE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #882255"
+                  title="#882255"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #44aa99"
+                  title="#44AA99"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #999933"
+                  title="#999933"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#CC6677 #332288 #DDCC77 #117733 #88CCEE #882255 #44AA99
+                #999933</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">11.8</td>
+            <td class="num" data-label="normal">16.1</td>
+            <td class="num" data-label="protanopia">11.8</td>
+            <td class="num" data-label="deuteranopia">14.3</td>
+            <td class="num" data-label="tritanopia">12.3</td>
+            <td data-label="Where it goes first">
+              under protanopia: #332288 vs #882255
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">Okabe and Ito</td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #000000"
+                  title="#000000"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e69f00"
+                  title="#E69F00"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #56b4e9"
+                  title="#56B4E9"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #009e73"
+                  title="#009E73"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f0e442"
+                  title="#F0E442"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #0072b2"
+                  title="#0072B2"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #d55e00"
+                  title="#D55E00"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cc79a7"
+                  title="#CC79A7"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#000000 #E69F00 #56B4E9 #009E73 #F0E442 #0072B2 #D55E00
+                #CC79A7</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">10.9</td>
+            <td class="num" data-label="normal">21.7</td>
+            <td class="num" data-label="protanopia">12.2</td>
+            <td class="num" data-label="deuteranopia">11.6</td>
+            <td class="num" data-label="tritanopia">10.9</td>
+            <td data-label="Where it goes first">
+              under tritanopia: #E69F00 vs #CC79A7
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              ColorBrewer Set3 <span class="meta">(8 of 12)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #8dd3c7"
+                  title="#8DD3C7"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffffb3"
+                  title="#FFFFB3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bebada"
+                  title="#BEBADA"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fb8072"
+                  title="#FB8072"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fdb462"
+                  title="#FDB462"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bc80bd"
+                  title="#BC80BD"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ccebc5"
+                  title="#CCEBC5"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffed6f"
+                  title="#FFED6F"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#8DD3C7 #FFFFB3 #BEBADA #FB8072 #FDB462 #BC80BD #CCEBC5
+                #FFED6F</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">8.4</td>
+            <td class="num mid" data-label="normal">9.5</td>
+            <td class="num" data-label="protanopia">10.1</td>
+            <td class="num mid" data-label="deuteranopia">8.4</td>
+            <td class="num mid" data-label="tritanopia">9.7</td>
+            <td data-label="Where it goes first">
+              under deuteranopia: #FDB462 vs #FFED6F
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              ColorBrewer Paired <span class="meta">(8 of 12)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #1f78b4"
+                  title="#1F78B4"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #b2df8a"
+                  title="#B2DF8A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fb9a99"
+                  title="#FB9A99"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e31a1c"
+                  title="#E31A1C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ff7f00"
+                  title="#FF7F00"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cab2d6"
+                  title="#CAB2D6"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #6a3d9a"
+                  title="#6A3D9A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffff99"
+                  title="#FFFF99"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#1F78B4 #B2DF8A #FB9A99 #E31A1C #FF7F00 #CAB2D6 #6A3D9A
+                #FFFF99</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">8.4</td>
+            <td class="num" data-label="normal">13.8</td>
+            <td class="num mid" data-label="protanopia">8.4</td>
+            <td class="num mid" data-label="deuteranopia">8.4</td>
+            <td class="num" data-label="tritanopia">10.1</td>
+            <td data-label="Where it goes first">
+              under deuteranopia: #B2DF8A vs #FB9A99
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              Tol light <span class="meta">(8 of 9)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #77aadd"
+                  title="#77AADD"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ee8866"
+                  title="#EE8866"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #eedd88"
+                  title="#EEDD88"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffaabb"
+                  title="#FFAABB"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #99ddff"
+                  title="#99DDFF"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bbcc33"
+                  title="#BBCC33"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #aaaa00"
+                  title="#AAAA00"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #dddddd"
+                  title="#DDDDDD"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#77AADD #EE8866 #EEDD88 #FFAABB #99DDFF #BBCC33 #AAAA00
+                #DDDDDD</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">7.9</td>
+            <td class="num mid" data-label="normal">9.3</td>
+            <td class="num mid" data-label="protanopia">8.8</td>
+            <td class="num mid" data-label="deuteranopia">7.9</td>
+            <td class="num" data-label="tritanopia">10.4</td>
+            <td data-label="Where it goes first">
+              under deuteranopia: #BBCC33 vs #AAAA00
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              CARTOColors Vivid <span class="meta">(8 of 11)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #e58606"
+                  title="#E58606"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #5d69b1"
+                  title="#5D69B1"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #52bca3"
+                  title="#52BCA3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #99c945"
+                  title="#99C945"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #2f8ac4"
+                  title="#2F8AC4"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #24796c"
+                  title="#24796C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cc2d7f"
+                  title="#CC2D7F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ed645a"
+                  title="#ED645A"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#E58606 #5D69B1 #52BCA3 #99C945 #2F8AC4 #24796C #CC2D7F
+                #ED645A</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">6.4</td>
+            <td class="num" data-label="normal">17.2</td>
+            <td class="num mid" data-label="protanopia">9.8</td>
+            <td class="num mid" data-label="deuteranopia">6.7</td>
+            <td class="num mid" data-label="tritanopia">6.4</td>
+            <td data-label="Where it goes first">
+              under tritanopia: #E58606 vs #ED645A
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              CARTOColors Prism <span class="meta">(8 of 11)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #edad08"
+                  title="#EDAD08"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #8e1966"
+                  title="#8E1966"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #1d6996"
+                  title="#1D6996"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #129c63"
+                  title="#129C63"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e17c05"
+                  title="#E17C05"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ba0040"
+                  title="#BA0040"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #73af48"
+                  title="#73AF48"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #dc1721"
+                  title="#DC1721"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#EDAD08 #8E1966 #1D6996 #129C63 #E17C05 #BA0040 #73AF48
+                #DC1721</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">6.4</td>
+            <td class="num" data-label="normal">14.3</td>
+            <td class="num mid" data-label="protanopia">6.4</td>
+            <td class="num mid" data-label="deuteranopia">7.4</td>
+            <td class="num mid" data-label="tritanopia">8.8</td>
+            <td data-label="Where it goes first">
+              under protanopia: #EDAD08 vs #73AF48
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              CARTOColors Antique <span class="meta">(8 of 11)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #75445c"
+                  title="#75445C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #d5a75b"
+                  title="#D5A75B"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #736f4c"
+                  title="#736F4C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #5b788e"
+                  title="#5B788E"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #4c4e8f"
+                  title="#4C4E8F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #af5878"
+                  title="#AF5878"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #5c4c73"
+                  title="#5C4C73"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #6c6d6f"
+                  title="#6C6D6F"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#75445C #D5A75B #736F4C #5B788E #4C4E8F #AF5878 #5C4C73
+                #6C6D6F</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">6.3</td>
+            <td class="num mid" data-label="normal">9.3</td>
+            <td class="num mid" data-label="protanopia">6.3</td>
+            <td class="num mid" data-label="deuteranopia">6.3</td>
+            <td class="num mid" data-label="tritanopia">8.4</td>
+            <td data-label="Where it goes first">
+              under protanopia: #5B788E vs #AF5878
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              CARTOColors Bold <span class="meta">(8 of 11)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #11a579"
+                  title="#11A579"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #3969ac"
+                  title="#3969AC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f2b701"
+                  title="#F2B701"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #80ba5a"
+                  title="#80BA5A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e68310"
+                  title="#E68310"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #008695"
+                  title="#008695"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cf1c90"
+                  title="#CF1C90"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #a5aa99"
+                  title="#A5AA99"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#11A579 #3969AC #F2B701 #80BA5A #E68310 #008695 #CF1C90
+                #A5AA99</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">6.0</td>
+            <td class="num" data-label="normal">16.7</td>
+            <td class="num mid" data-label="protanopia">7.0</td>
+            <td class="num mid" data-label="deuteranopia">6.0</td>
+            <td class="num mid" data-label="tritanopia">8.6</td>
+            <td data-label="Where it goes first">
+              under deuteranopia: #008695 vs #CF1C90
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">viridis (8 evenly spaced samples)</td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #440154"
+                  title="#440154"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #46327e"
+                  title="#46327E"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #365c8d"
+                  title="#365C8D"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #277f8e"
+                  title="#277F8E"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #1fa187"
+                  title="#1FA187"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #4ac16d"
+                  title="#4AC16D"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #a0da39"
+                  title="#A0DA39"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fde725"
+                  title="#FDE725"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#440154 #46327E #365C8D #277F8E #1FA187 #4AC16D #A0DA39
+                #FDE725</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">5.3</td>
+            <td class="num" data-label="normal">12.2</td>
+            <td class="num mid" data-label="protanopia">5.3</td>
+            <td class="num mid" data-label="deuteranopia">8.4</td>
+            <td class="num mid" data-label="tritanopia">8.0</td>
+            <td data-label="Where it goes first">
+              under protanopia: #A0DA39 vs #FDE725
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              ColorBrewer Set1 <span class="meta">(8 of 9)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #e41a1c"
+                  title="#E41A1C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #377eb8"
+                  title="#377EB8"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #4daf4a"
+                  title="#4DAF4A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #984ea3"
+                  title="#984EA3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ff7f00"
+                  title="#FF7F00"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffff33"
+                  title="#FFFF33"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f781bf"
+                  title="#F781BF"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #999999"
+                  title="#999999"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#E41A1C #377EB8 #4DAF4A #984EA3 #FF7F00 #FFFF33 #F781BF
+                #999999</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">4.2</td>
+            <td class="num" data-label="normal">23.2</td>
+            <td class="num mid" data-label="protanopia">6.2</td>
+            <td class="num low" data-label="deuteranopia">4.2</td>
+            <td class="num mid" data-label="tritanopia">9.2</td>
+            <td data-label="Where it goes first">
+              under deuteranopia: #377EB8 vs #984EA3
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              CARTOColors Pastel <span class="meta">(8 of 11)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #78bdc8"
+                  title="#78BDC8"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f4c34c"
+                  title="#F4C34C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #dcb0f2"
+                  title="#DCB0F2"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #87c55f"
+                  title="#87C55F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f89c74"
+                  title="#F89C74"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fe88b1"
+                  title="#FE88B1"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #c9db74"
+                  title="#C9DB74"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #8be0a4"
+                  title="#8BE0A4"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#78BDC8 #F4C34C #DCB0F2 #87C55F #F89C74 #FE88B1 #C9DB74
+                #8BE0A4</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">2.4</td>
+            <td class="num" data-label="normal">11.3</td>
+            <td class="num low" data-label="protanopia">4.9</td>
+            <td class="num low" data-label="deuteranopia">2.4</td>
+            <td class="num low" data-label="tritanopia">4.7</td>
+            <td data-label="Where it goes first">
+              under deuteranopia: #87C55F vs #F89C74
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Dark2</td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #1b9e77"
+                  title="#1B9E77"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #d95f02"
+                  title="#D95F02"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #7570b3"
+                  title="#7570B3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e7298a"
+                  title="#E7298A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #66a61e"
+                  title="#66A61E"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e6ab02"
+                  title="#E6AB02"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #a6761d"
+                  title="#A6761D"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #666666"
+                  title="#666666"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#1B9E77 #D95F02 #7570B3 #E7298A #66A61E #E6AB02 #A6761D
+                #666666</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">2.1</td>
+            <td class="num" data-label="normal">17.4</td>
+            <td class="num low" data-label="protanopia">2.1</td>
+            <td class="num low" data-label="deuteranopia">3.3</td>
+            <td class="num mid" data-label="tritanopia">5.8</td>
+            <td data-label="Where it goes first">
+              under protanopia: #D95F02 vs #A6761D
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Accent</td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #7fc97f"
+                  title="#7FC97F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #beaed4"
+                  title="#BEAED4"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fdc086"
+                  title="#FDC086"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffff99"
+                  title="#FFFF99"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #386cb0"
+                  title="#386CB0"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f0027f"
+                  title="#F0027F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bf5b17"
+                  title="#BF5B17"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #666666"
+                  title="#666666"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#7FC97F #BEAED4 #FDC086 #FFFF99 #386CB0 #F0027F #BF5B17
+                #666666</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">1.9</td>
+            <td class="num" data-label="normal">21.6</td>
+            <td class="num low" data-label="protanopia">1.9</td>
+            <td class="num mid" data-label="deuteranopia">8.7</td>
+            <td class="num mid" data-label="tritanopia">7.2</td>
+            <td data-label="Where it goes first">
+              under protanopia: #7FC97F vs #FDC086
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              ColorBrewer Pastel1 <span class="meta">(8 of 9)</span>
+            </td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #fbb4ae"
+                  title="#FBB4AE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #b3cde3"
+                  title="#B3CDE3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ccebc5"
+                  title="#CCEBC5"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fed9a6"
+                  title="#FED9A6"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffffcc"
+                  title="#FFFFCC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e5d8bd"
+                  title="#E5D8BD"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fddaec"
+                  title="#FDDAEC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f2f2f2"
+                  title="#F2F2F2"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#FBB4AE #B3CDE3 #CCEBC5 #FED9A6 #FFFFCC #E5D8BD #FDDAEC
+                #F2F2F2</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">1.7</td>
+            <td class="num mid" data-label="normal">8.8</td>
+            <td class="num low" data-label="protanopia">3.4</td>
+            <td class="num low" data-label="deuteranopia">1.7</td>
+            <td class="num low" data-label="tritanopia">4.4</td>
+            <td data-label="Where it goes first">
+              under deuteranopia: #CCEBC5 vs #E5D8BD
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Set2</td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #66c2a5"
+                  title="#66C2A5"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fc8d62"
+                  title="#FC8D62"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #8da0cb"
+                  title="#8DA0CB"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e78ac3"
+                  title="#E78AC3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #a6d854"
+                  title="#A6D854"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffd92f"
+                  title="#FFD92F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e5c494"
+                  title="#E5C494"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #b3b3b3"
+                  title="#B3B3B3"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#66C2A5 #FC8D62 #8DA0CB #E78AC3 #A6D854 #FFD92F #E5C494
+                #B3B3B3</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">1.6</td>
+            <td class="num" data-label="normal">16.8</td>
+            <td class="num low" data-label="protanopia">1.6</td>
+            <td class="num low" data-label="deuteranopia">3.6</td>
+            <td class="num low" data-label="tritanopia">4.6</td>
+            <td data-label="Where it goes first">
+              under protanopia: #8DA0CB vs #E78AC3
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Pastel2</td>
+            <td data-label="The eight">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #b3e2cd"
+                  title="#B3E2CD"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fdcdac"
+                  title="#FDCDAC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cbd5e8"
+                  title="#CBD5E8"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f4cae4"
+                  title="#F4CAE4"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e6f5c9"
+                  title="#E6F5C9"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fff2ae"
+                  title="#FFF2AE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f1e2cc"
+                  title="#F1E2CC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cccccc"
+                  title="#CCCCCC"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#B3E2CD #FDCDAC #CBD5E8 #F4CAE4 #E6F5C9 #FFF2AE #F1E2CC
+                #CCCCCC</code
+              >
+            </td>
+            <td class="num" data-label="Worst pair">0.9</td>
+            <td class="num mid" data-label="normal">8.7</td>
+            <td class="num low" data-label="protanopia">0.9</td>
+            <td class="num low" data-label="deuteranopia">4.0</td>
+            <td class="num low" data-label="tritanopia">4.1</td>
+            <td data-label="Where it goes first">
+              under protanopia: #CBD5E8 vs #F4CAE4
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Sets with fewer than eight colours are not in this table because they
+        cannot reach eight without an addition the source never made: Tol's
+        bright and vibrant have seven, medium-contrast six, high-contrast three,
+        and his pale and dark schemes are for marking text, not for lines or
+        maps.
+      </p>
+      <p>
+        For a set with more than eight colours the eight shown are the best
+        eight I could find: every combination was scored and the one whose worst
+        pair is largest kept. That is why ColorBrewer's Set3 and Paired look
+        better here than in the family tables below, where all twelve classes
+        are measured.
+      </p>
+      <p>The practical picks, in order:</p>
+      <ul>
+        <li>
+          <b>Tol muted, eight of its nine.</b> Drop the pale grey, which Tol
+          keeps for bad data. Worst pair 11.8, under protanopia.
+        </li>
+        <li>
+          <b>Okabe and Ito's eight.</b> The only set here designed as an
+          eight-colour set, by two authors who are themselves protanopes. Worst
+          pair 10.9, under tritanopia; every other pair is above 11.
+        </li>
+        <li>
+          <b>Eight of CARTOColors' Safe.</b> The highest worst pair in the
+          table, 12.3, but the set is Tol's muted with two colours added, and at
+          its full eleven classes those additions pull the worst pair down to
+          5.3. If you use it, use eight.
+        </li>
+      </ul>
+
+      <h2 id="criteria">
+        What makes a set safe<button
+          class="permalink"
+          type="button"
+          data-section="criteria"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Five things decide it, and the published palettes differ mostly in which
+        ones they optimise.
+      </p>
+      <h3>Pairwise distance in CIEDE2000</h3>
+      <p>
+        The distance between two colours in a perceptually uniform space, with
+        the 2000 revision of the CIE colour-difference formula. It is the
+        measure Paul Tol's schemes were built with, and the one Colorgorical
+        uses to score the palettes it generates. The formula's own authors put a
+        just-noticeable difference at about &Delta;E00 2.3: two colours that far
+        apart are distinguishable side by side, in good light, by someone
+        looking for the difference. A categorical palette needs far more than
+        that, because the reader is not comparing two swatches, they are
+        matching a slice to a legend across a screen.
+      </p>
+      <h3>The same distances without one cone type</h3>
+      <p>
+        Red-green colour blindness affects about 8% of men of northern European
+        descent and about 5% of Asian men, in Okabe and Ito's figures. A set
+        that only separates colours in the red-green direction collapses for
+        them. The test is to simulate protanopia (no long-wavelength cone),
+        deuteranopia (no medium-wavelength cone) and tritanopia (no short, much
+        rarer) and recompute every pairwise distance. A palette is safe when the
+        smallest distance stays large in all three simulations, not on average.
+      </p>
+      <h3>Lightness separation</h3>
+      <p>
+        Two colours can differ in hue and be identical in lightness, which means
+        they become the same grey in a printout, on a projector, or to a reader
+        with monochrome vision. The check is the smallest gap in L* between any
+        two colours in the set. Tol's high-contrast scheme is built around this
+        (minimum gap 20.3), and matplotlib's guidance for colormaps makes the
+        same point from the other direction: lightness is what people read as
+        magnitude, so a set that ignores it also implies an order that is not
+        there.
+      </p>
+      <h3>The cap on how many categories exist</h3>
+      <p>
+        ColorBrewer's qualitative schemes stop at 8, 9 or 12 classes and never
+        go further. The GeoTools documentation of the Brewer palettes gives the
+        reason in plain words: the point of the research is that the human eye
+        cannot tell very many colours apart, and you are free to make a map with
+        more than twelve, but should not be surprised when it is too complicated
+        to read. Tol puts his own limit at nine, and says that if more than nine
+        colours are really needed a sequential scheme can be misused instead.
+        Okabe and Ito publish eight. CARTOColors stops at eleven. The classic
+        number for how many categories a person holds at once is seven plus or
+        minus two, and the palette limits sit just above it, which is not a
+        coincidence: a legend is a memory task.
+      </p>
+      <h3>Colour is never the only channel</h3>
+      <p>
+        Okabe and Ito's second principle is that colour must be paired with
+        shape, position, line type or pattern, because some readers cannot
+        distinguish the colours whatever you choose. Direct labels on a pie, a
+        sorted order, and a second visual difference do more for readability
+        than any palette on this page.
+      </p>
+
+      <h2 id="how-computed">
+        How the numbers were computed<button
+          class="permalink"
+          type="button"
+          data-section="how-computed"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The colours are read from each project's own published data, not
+        retyped: ColorBrewer's <code>colorbrewer_schemes.js</code> from
+        colorbrewer2.org, the <code>cartocolor</code> package for CARTOColors,
+        the text of Paul Tol's notes for his schemes, the BIDS
+        <code>colormaps.py</code> for viridis, and Okabe and Ito's palette
+        figure, whose printed RGB values were read from the image.
+      </p>
+      <p>
+        Each hex value is converted from sRGB to CIE Lab under D65, and the
+        CIEDE2000 formula is applied to every pair. The implementation was
+        checked against the 14 test pairs published with the formula's
+        implementation notes; the largest disagreement is 0.00004.
+      </p>
+      <p>
+        The deficiency simulations use the severity 1.0 matrices from Machado,
+        Oliveira and Fernandes (2009), applied in linear RGB, with the result
+        converted back to sRGB and then to Lab before the distance is measured.
+        Severity 1.0 is dichromacy, the complete absence of one cone type; it is
+        the worst case, not the common one. Deuteranomaly, the common form, is a
+        partial loss, and a palette that fails at 1.0 may still be workable for
+        most readers.
+      </p>
+      <p>
+        <b>Computed versus quoted.</b> Every &Delta;E00 and every L* gap on this
+        page is computed by the script described here. The "source's own claim"
+        column is quoted: for ColorBrewer it is the flag the site stores for
+        each scheme at each class count (1 safe, 2 questionable, 0 not), which
+        its own JavaScript reads the same way; for Tol and for Okabe and Ito it
+        is their own statement that the scheme is colour-blind safe; for
+        CARTOColors no claim was found, so the column says so.
+      </p>
+      <p>What the numbers do not cover:</p>
+      <ul>
+        <li>
+          They are distances between flat colours. A 2 mm line on a phone and a
+          map region the size of a thumbnail behave differently, and a pale
+          yellow that fails as a line can work as a filled area.
+        </li>
+        <li>
+          Background contrast is not measured. Several of these sets contain a
+          very light colour that disappears on white, and the tables show it in
+          the L* range rather than as a pass or fail.
+        </li>
+        <li>
+          Only sRGB is modelled. Print on paper, projectors and wide-gamut
+          screens all shift these distances.
+        </li>
+        <li>
+          One number per set hides structure. Paired's distances are small
+          because it is built from lightness pairs on purpose; Set3's are small
+          because it holds twelve pale colours. The
+          <a href="#breaks">where each one breaks</a> table names the pair.
+        </li>
+      </ul>
+      <p>
+        A reading guide, which is my calibration rather than a published rule:
+        above 20 is comfortable at eight categories; 10 to 20 is usable with
+        labels; 5 to 10 is risky and needs the labels plus large marks; below 5
+        two categories will read as the same colour to someone in one of the
+        four visions. The sets that call themselves colour-blind safe land
+        between 7.5 and 14 in their worst vision. The ones above 10, Tol's muted
+        and medium-contrast, are the ones I would use for eight unlabelled
+        categories; Tol's light sits at 7.5, and his own note calls it only
+        reasonably distinct.
+      </p>
+
+      <h2 id="colorbrewer">
+        ColorBrewer<button
+          class="permalink"
+          type="button"
+          data-section="colorbrewer"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Cynthia Brewer's cartography palettes, served by colorbrewer2.org and
+        described in Harrower and Brewer (2003). Eight qualitative schemes, each
+        offered at every class count from three up to its maximum, and the site
+        stores a colour-blind flag for each count. The hex values below are the
+        maximum class count for each scheme.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Set</th>
+            <th scope="col">Classes</th>
+            <th scope="col">Colours, in the source's order</th>
+            <th scope="col" class="num">Normal</th>
+            <th scope="col" class="num">Protan</th>
+            <th scope="col" class="num">Deutan</th>
+            <th scope="col" class="num">Tritan</th>
+            <th scope="col" class="num">Min &Delta;L*</th>
+            <th scope="col">The source's own claim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Set"><a href="#cb-set1">ColorBrewer Set1</a></td>
+            <td data-label="Classes">9 (3&ndash;9)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #e41a1c"
+                  title="#E41A1C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #377eb8"
+                  title="#377EB8"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #4daf4a"
+                  title="#4DAF4A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #984ea3"
+                  title="#984EA3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ff7f00"
+                  title="#FF7F00"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffff33"
+                  title="#FFFF33"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #a65628"
+                  title="#A65628"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f781bf"
+                  title="#F781BF"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #999999"
+                  title="#999999"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#E41A1C #377EB8 #4DAF4A #984EA3 #FF7F00 #FFFF33 #A65628 #F781BF
+                #999999</code
+              >
+            </td>
+            <td class="num" data-label="normal">15.4</td>
+            <td class="num low" data-label="protanopia">3.1</td>
+            <td class="num low" data-label="deuteranopia">4.2</td>
+            <td class="num mid" data-label="tritanopia">9.2</td>
+            <td class="num" data-label="Min lightness gap">0.2</td>
+            <td data-label="The source's own claim">not safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set"><a href="#cb-set2">ColorBrewer Set2</a></td>
+            <td data-label="Classes">8 (3&ndash;8)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #66c2a5"
+                  title="#66C2A5"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fc8d62"
+                  title="#FC8D62"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #8da0cb"
+                  title="#8DA0CB"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e78ac3"
+                  title="#E78AC3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #a6d854"
+                  title="#A6D854"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffd92f"
+                  title="#FFD92F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e5c494"
+                  title="#E5C494"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #b3b3b3"
+                  title="#B3B3B3"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#66C2A5 #FC8D62 #8DA0CB #E78AC3 #A6D854 #FFD92F #E5C494
+                #B3B3B3</code
+              >
+            </td>
+            <td class="num" data-label="normal">16.8</td>
+            <td class="num low" data-label="protanopia">1.6</td>
+            <td class="num low" data-label="deuteranopia">3.6</td>
+            <td class="num low" data-label="tritanopia">4.6</td>
+            <td class="num" data-label="Min lightness gap">0.2</td>
+            <td data-label="The source's own claim">not safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set"><a href="#cb-set3">ColorBrewer Set3</a></td>
+            <td data-label="Classes">12 (3&ndash;12)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #8dd3c7"
+                  title="#8DD3C7"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffffb3"
+                  title="#FFFFB3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bebada"
+                  title="#BEBADA"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fb8072"
+                  title="#FB8072"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #80b1d3"
+                  title="#80B1D3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fdb462"
+                  title="#FDB462"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #b3de69"
+                  title="#B3DE69"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fccde5"
+                  title="#FCCDE5"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #d9d9d9"
+                  title="#D9D9D9"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bc80bd"
+                  title="#BC80BD"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ccebc5"
+                  title="#CCEBC5"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffed6f"
+                  title="#FFED6F"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#8DD3C7 #FFFFB3 #BEBADA #FB8072 #80B1D3 #FDB462 #B3DE69 #FCCDE5
+                #D9D9D9 #BC80BD #CCEBC5 #FFED6F</code
+              >
+            </td>
+            <td class="num mid" data-label="normal">9.5</td>
+            <td class="num low" data-label="protanopia">4.1</td>
+            <td class="num low" data-label="deuteranopia">1.7</td>
+            <td class="num mid" data-label="tritanopia">5.9</td>
+            <td class="num" data-label="Min lightness gap">0.3</td>
+            <td data-label="The source's own claim">not safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              <a href="#cb-paired">ColorBrewer Paired</a>
+            </td>
+            <td data-label="Classes">12 (3&ndash;12)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #a6cee3"
+                  title="#A6CEE3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #1f78b4"
+                  title="#1F78B4"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #b2df8a"
+                  title="#B2DF8A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #33a02c"
+                  title="#33A02C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fb9a99"
+                  title="#FB9A99"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e31a1c"
+                  title="#E31A1C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fdbf6f"
+                  title="#FDBF6F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ff7f00"
+                  title="#FF7F00"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cab2d6"
+                  title="#CAB2D6"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #6a3d9a"
+                  title="#6A3D9A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffff99"
+                  title="#FFFF99"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #b15928"
+                  title="#B15928"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#A6CEE3 #1F78B4 #B2DF8A #33A02C #FB9A99 #E31A1C #FDBF6F #FF7F00
+                #CAB2D6 #6A3D9A #FFFF99 #B15928</code
+              >
+            </td>
+            <td class="num" data-label="normal">13.8</td>
+            <td class="num low" data-label="protanopia">1.2</td>
+            <td class="num low" data-label="deuteranopia">2.9</td>
+            <td class="num mid" data-label="tritanopia">8.2</td>
+            <td class="num" data-label="Min lightness gap">0.2</td>
+            <td data-label="The source's own claim">not safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set"><a href="#cb-dark2">ColorBrewer Dark2</a></td>
+            <td data-label="Classes">8 (3&ndash;8)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #1b9e77"
+                  title="#1B9E77"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #d95f02"
+                  title="#D95F02"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #7570b3"
+                  title="#7570B3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e7298a"
+                  title="#E7298A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #66a61e"
+                  title="#66A61E"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e6ab02"
+                  title="#E6AB02"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #a6761d"
+                  title="#A6761D"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #666666"
+                  title="#666666"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#1B9E77 #D95F02 #7570B3 #E7298A #66A61E #E6AB02 #A6761D
+                #666666</code
+              >
+            </td>
+            <td class="num" data-label="normal">17.4</td>
+            <td class="num low" data-label="protanopia">2.1</td>
+            <td class="num low" data-label="deuteranopia">3.3</td>
+            <td class="num mid" data-label="tritanopia">5.8</td>
+            <td class="num" data-label="Min lightness gap">0.8</td>
+            <td data-label="The source's own claim">not safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              <a href="#cb-accent">ColorBrewer Accent</a>
+            </td>
+            <td data-label="Classes">8 (3&ndash;8)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #7fc97f"
+                  title="#7FC97F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #beaed4"
+                  title="#BEAED4"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fdc086"
+                  title="#FDC086"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffff99"
+                  title="#FFFF99"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #386cb0"
+                  title="#386CB0"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f0027f"
+                  title="#F0027F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bf5b17"
+                  title="#BF5B17"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #666666"
+                  title="#666666"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#7FC97F #BEAED4 #FDC086 #FFFF99 #386CB0 #F0027F #BF5B17
+                #666666</code
+              >
+            </td>
+            <td class="num" data-label="normal">21.6</td>
+            <td class="num low" data-label="protanopia">1.9</td>
+            <td class="num mid" data-label="deuteranopia">8.7</td>
+            <td class="num mid" data-label="tritanopia">7.2</td>
+            <td class="num" data-label="Min lightness gap">1.2</td>
+            <td data-label="The source's own claim">not safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              <a href="#cb-pastel1">ColorBrewer Pastel1</a>
+            </td>
+            <td data-label="Classes">9 (3&ndash;9)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #fbb4ae"
+                  title="#FBB4AE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #b3cde3"
+                  title="#B3CDE3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ccebc5"
+                  title="#CCEBC5"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #decbe4"
+                  title="#DECBE4"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fed9a6"
+                  title="#FED9A6"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffffcc"
+                  title="#FFFFCC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e5d8bd"
+                  title="#E5D8BD"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fddaec"
+                  title="#FDDAEC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f2f2f2"
+                  title="#F2F2F2"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#FBB4AE #B3CDE3 #CCEBC5 #DECBE4 #FED9A6 #FFFFCC #E5D8BD #FDDAEC
+                #F2F2F2</code
+              >
+            </td>
+            <td class="num mid" data-label="normal">6.8</td>
+            <td class="num low" data-label="protanopia">1.2</td>
+            <td class="num low" data-label="deuteranopia">1.7</td>
+            <td class="num low" data-label="tritanopia">4.4</td>
+            <td class="num" data-label="Min lightness gap">0.4</td>
+            <td data-label="The source's own claim">not safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              <a href="#cb-pastel2">ColorBrewer Pastel2</a>
+            </td>
+            <td data-label="Classes">8 (3&ndash;8)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #b3e2cd"
+                  title="#B3E2CD"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fdcdac"
+                  title="#FDCDAC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cbd5e8"
+                  title="#CBD5E8"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f4cae4"
+                  title="#F4CAE4"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e6f5c9"
+                  title="#E6F5C9"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fff2ae"
+                  title="#FFF2AE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f1e2cc"
+                  title="#F1E2CC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cccccc"
+                  title="#CCCCCC"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#B3E2CD #FDCDAC #CBD5E8 #F4CAE4 #E6F5C9 #FFF2AE #F1E2CC
+                #CCCCCC</code
+              >
+            </td>
+            <td class="num mid" data-label="normal">8.7</td>
+            <td class="num low" data-label="protanopia">0.9</td>
+            <td class="num low" data-label="deuteranopia">4.0</td>
+            <td class="num low" data-label="tritanopia">4.1</td>
+            <td class="num" data-label="Min lightness gap">0.2</td>
+            <td data-label="The source's own claim">not safe</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        ColorBrewer's own flags are the story here. Set2 is marked safe at three
+        classes and not safe from seven up; Set1 is marked questionable at every
+        count; Set3 is safe at three and four classes and not at five and above.
+        The measurements agree: at eight classes Set1's blue and purple sit 4.2
+        apart under deuteranopia, Set2's light blue and pink 1.6 apart under
+        protanopia, and Dark2's orange and brown 2.1 apart under protanopia.
+      </p>
+      <p>
+        Three of these sets are not meant for the same job, and that explains
+        most of their numbers. Paired is built from light and dark pairs of the
+        same hue, so a reader can see that two categories are related; the pairs
+        are close by design, which is why its worst protanopia pair is 1.2 at
+        twelve classes and 8.4 once it is cut to eight. Pastel1 and Pastel2 are
+        pale fills for light backgrounds: six of Pastel1's nine and seven of
+        Pastel2's eight colours sit above L* 85, and Pastel2's pale blue and
+        pink are 0.9 apart under protanopia. Accent is for pulling one small
+        area out of a map, not for eight equal categories, and its green and
+        peach are 1.9 apart under protanopia.
+      </p>
+      <p>
+        Set1's yellow (#FFFF33) is at L* 97, which is effectively white on a
+        white page. Set3 carries five colours above L* 85 out of twelve.
+      </p>
+
+      <h2 id="tol">
+        Paul Tol's schemes<button
+          class="permalink"
+          type="button"
+          data-section="tol"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Paul Tol's notes at SRON are the most explicit of the published sources
+        about what each scheme is for. He builds the schemes with a colour
+        difference model and simulations of red-blind and green-blind vision,
+        and labels each one: bright is his default for qualitative data; vibrant
+        is the same job for TensorBoard, built around its orange; high-contrast
+        is for greyscale and monochrome print; muted has more colours but no
+        clear red or medium blue; medium-contrast is for colour pairs that must
+        survive a monochrome printout; light and pale are for filling labelled
+        cells rather than drawing lines; dark is for text on white.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Set</th>
+            <th scope="col">Classes</th>
+            <th scope="col">Colours, in the source's order</th>
+            <th scope="col" class="num">Normal</th>
+            <th scope="col" class="num">Protan</th>
+            <th scope="col" class="num">Deutan</th>
+            <th scope="col" class="num">Tritan</th>
+            <th scope="col" class="num">Min &Delta;L*</th>
+            <th scope="col">The source's own claim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Set"><a href="#tol-bright">Tol bright</a></td>
+            <td data-label="Classes">7</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #4477aa"
+                  title="#4477AA"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ee6677"
+                  title="#EE6677"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #228833"
+                  title="#228833"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ccbb44"
+                  title="#CCBB44"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #66ccee"
+                  title="#66CCEE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #aa3377"
+                  title="#AA3377"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bbbbbb"
+                  title="#BBBBBB"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#4477AA #EE6677 #228833 #CCBB44 #66CCEE #AA3377 #BBBBBB</code
+              >
+            </td>
+            <td class="num" data-label="normal">20.5</td>
+            <td class="num" data-label="protanopia">14.2</td>
+            <td class="num" data-label="deuteranopia">14.8</td>
+            <td class="num mid" data-label="tritanopia">8.6</td>
+            <td class="num" data-label="Min lightness gap">0.6</td>
+            <td data-label="The source's own claim">colour-blind safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set"><a href="#tol-vibrant">Tol vibrant</a></td>
+            <td data-label="Classes">7</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #ee7733"
+                  title="#EE7733"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #0077bb"
+                  title="#0077BB"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #33bbee"
+                  title="#33BBEE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ee3377"
+                  title="#EE3377"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cc3311"
+                  title="#CC3311"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #009988"
+                  title="#009988"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bbbbbb"
+                  title="#BBBBBB"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#EE7733 #0077BB #33BBEE #EE3377 #CC3311 #009988 #BBBBBB</code
+              >
+            </td>
+            <td class="num" data-label="normal">18.3</td>
+            <td class="num" data-label="protanopia">13.7</td>
+            <td class="num" data-label="deuteranopia">14.4</td>
+            <td class="num mid" data-label="tritanopia">8.6</td>
+            <td class="num" data-label="Min lightness gap">2.0</td>
+            <td data-label="The source's own claim">colour-blind safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set"><a href="#tol-muted">Tol muted</a></td>
+            <td data-label="Classes">9</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #cc6677"
+                  title="#CC6677"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #332288"
+                  title="#332288"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ddcc77"
+                  title="#DDCC77"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #117733"
+                  title="#117733"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #88ccee"
+                  title="#88CCEE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #882255"
+                  title="#882255"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #44aa99"
+                  title="#44AA99"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #999933"
+                  title="#999933"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #aa4499"
+                  title="#AA4499"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#CC6677 #332288 #DDCC77 #117733 #88CCEE #882255 #44AA99 #999933
+                #AA4499</code
+              >
+            </td>
+            <td class="num" data-label="normal">15.0</td>
+            <td class="num" data-label="protanopia">11.8</td>
+            <td class="num" data-label="deuteranopia">14.3</td>
+            <td class="num" data-label="tritanopia">11.5</td>
+            <td class="num" data-label="Min lightness gap">2.0</td>
+            <td data-label="The source's own claim">colour-blind safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              <a href="#tol-high-contrast">Tol high-contrast</a>
+            </td>
+            <td data-label="Classes">3</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #004488"
+                  title="#004488"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ddaa33"
+                  title="#DDAA33"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bb5566"
+                  title="#BB5566"
+                ></span></span
+              ><br /><code class="hexlist">#004488 #DDAA33 #BB5566</code>
+            </td>
+            <td class="num" data-label="normal">38.9</td>
+            <td class="num" data-label="protanopia">26.0</td>
+            <td class="num" data-label="deuteranopia">25.3</td>
+            <td class="num" data-label="tritanopia">21.2</td>
+            <td class="num" data-label="Min lightness gap">20.3</td>
+            <td data-label="The source's own claim">colour-blind safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              <a href="#tol-medium-contrast">Tol medium-contrast</a>
+            </td>
+            <td data-label="Classes">6</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #6699cc"
+                  title="#6699CC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #004488"
+                  title="#004488"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #eecc66"
+                  title="#EECC66"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #994455"
+                  title="#994455"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #997700"
+                  title="#997700"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ee99aa"
+                  title="#EE99AA"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#6699CC #004488 #EECC66 #994455 #997700 #EE99AA</code
+              >
+            </td>
+            <td class="num" data-label="normal">25.1</td>
+            <td class="num" data-label="protanopia">16.8</td>
+            <td class="num" data-label="deuteranopia">20.3</td>
+            <td class="num" data-label="tritanopia">12.0</td>
+            <td class="num" data-label="Min lightness gap">9.8</td>
+            <td data-label="The source's own claim">colour-blind safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set"><a href="#tol-light">Tol light</a></td>
+            <td data-label="Classes">9</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #77aadd"
+                  title="#77AADD"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ee8866"
+                  title="#EE8866"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #eedd88"
+                  title="#EEDD88"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffaabb"
+                  title="#FFAABB"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #99ddff"
+                  title="#99DDFF"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #44bb99"
+                  title="#44BB99"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #bbcc33"
+                  title="#BBCC33"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #aaaa00"
+                  title="#AAAA00"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #dddddd"
+                  title="#DDDDDD"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#77AADD #EE8866 #EEDD88 #FFAABB #99DDFF #44BB99 #BBCC33 #AAAA00
+                #DDDDDD</code
+              >
+            </td>
+            <td class="num mid" data-label="normal">9.3</td>
+            <td class="num mid" data-label="protanopia">8.8</td>
+            <td class="num mid" data-label="deuteranopia">7.9</td>
+            <td class="num mid" data-label="tritanopia">7.5</td>
+            <td class="num" data-label="Min lightness gap">0.2</td>
+            <td data-label="The source's own claim">colour-blind safe</td>
+          </tr>
+          <tr>
+            <td data-label="Set"><a href="#tol-pale">Tol pale</a></td>
+            <td data-label="Classes">6</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #bbccee"
+                  title="#BBCCEE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cceeff"
+                  title="#CCEEFF"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ccddaa"
+                  title="#CCDDAA"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #eeeebb"
+                  title="#EEEEBB"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ffcccc"
+                  title="#FFCCCC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #dddddd"
+                  title="#DDDDDD"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#BBCCEE #CCEEFF #CCDDAA #EEEEBB #FFCCCC #DDDDDD</code
+              >
+            </td>
+            <td class="num mid" data-label="normal">6.7</td>
+            <td class="num low" data-label="protanopia">4.2</td>
+            <td class="num low" data-label="deuteranopia">4.9</td>
+            <td class="num mid" data-label="tritanopia">6.4</td>
+            <td class="num" data-label="Min lightness gap">0.7</td>
+            <td data-label="The source's own claim">not for lines or maps</td>
+          </tr>
+          <tr>
+            <td data-label="Set"><a href="#tol-dark">Tol dark</a></td>
+            <td data-label="Classes">6</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #222255"
+                  title="#222255"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #225555"
+                  title="#225555"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #225522"
+                  title="#225522"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #666633"
+                  title="#666633"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #663333"
+                  title="#663333"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #555555"
+                  title="#555555"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#222255 #225555 #225522 #666633 #663333 #555555</code
+              >
+            </td>
+            <td class="num" data-label="normal">15.7</td>
+            <td class="num low" data-label="protanopia">2.9</td>
+            <td class="num mid" data-label="deuteranopia">5.3</td>
+            <td class="num low" data-label="tritanopia">3.8</td>
+            <td class="num" data-label="Min lightness gap">1.2</td>
+            <td data-label="The source's own claim">not for lines or maps</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        His own warnings match the numbers. Bright and vibrant have seven
+        colours and hold above 13 under protanopia and deuteranopia, but drop to
+        8.6 under tritanopia, where blue and green converge. Muted is the one
+        that carries nine colours safely: 11.5 or better in every vision. The
+        pale and dark schemes measure at 4.2 and 2.9 under protanopia, which is
+        exactly why he says they are not for lines or maps.
+      </p>
+      <p>
+        His notes also record that the Netherlands Standardization Institute
+        published a code of practice with a recommended eight-colour scheme, and
+        that he did not adopt it: its colours differ much less in colour-blind
+        vision than his own schemes, two are not print-friendly, and it cannot
+        be quoted without infringing copyright.
+      </p>
+
+      <h2 id="okabe-ito">
+        Okabe and Ito<button
+          class="permalink"
+          type="button"
+          data-section="okabe-ito"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Masataka Okabe and Kei Ito published their palette as part of Color
+        Universal Design in 2002, revised in 2008. Both authors are strong
+        protanopes. The eight colours are chosen so that each pair stays
+        distinguishable in all three deficiencies: vermilion instead of red
+        because protanopes can still see it, bluish green instead of green so it
+        cannot be confused with red or brown, reddish purple instead of violet
+        because violet reads as blue, and sky blue against blue separated by
+        brightness and saturation. The hex values below are the RGB values
+        printed on their own figure.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Set</th>
+            <th scope="col">Classes</th>
+            <th scope="col">Colours, in the source's order</th>
+            <th scope="col" class="num">Normal</th>
+            <th scope="col" class="num">Protan</th>
+            <th scope="col" class="num">Deutan</th>
+            <th scope="col" class="num">Tritan</th>
+            <th scope="col" class="num">Min &Delta;L*</th>
+            <th scope="col">The source's own claim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Set"><a href="#okabe-ito">Okabe and Ito</a></td>
+            <td data-label="Classes">8</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #000000"
+                  title="#000000"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e69f00"
+                  title="#E69F00"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #56b4e9"
+                  title="#56B4E9"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #009e73"
+                  title="#009E73"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f0e442"
+                  title="#F0E442"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #0072b2"
+                  title="#0072B2"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #d55e00"
+                  title="#D55E00"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cc79a7"
+                  title="#CC79A7"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#000000 #E69F00 #56B4E9 #009E73 #F0E442 #0072B2 #D55E00
+                #CC79A7</code
+              >
+            </td>
+            <td class="num" data-label="normal">21.7</td>
+            <td class="num" data-label="protanopia">12.2</td>
+            <td class="num" data-label="deuteranopia">11.6</td>
+            <td class="num" data-label="tritanopia">10.9</td>
+            <td class="num" data-label="Min lightness gap">0.8</td>
+            <td data-label="The source's own claim">
+              designed colour-blind safe
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        It is the strongest eight-colour set here: 21.7 in normal vision, 12.2
+        under protanopia, 11.6 under deuteranopia and 10.9 under tritanopia. The
+        closest pair in normal vision is orange and yellow, which is a
+        consequence of the design rather than a flaw: they kept three colours of
+        different lightness between vermilion and yellow.
+      </p>
+
+      <h2 id="cartocolors">
+        CARTOColors<button
+          class="permalink"
+          type="button"
+          data-section="cartocolors"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        CARTO's palettes for maps, published as an open package and on their
+        site. Six qualitative sets, each offered at two to eleven classes. I
+        found no colour-blind claim for any of them, on the site or in the
+        package, so the claim column says none.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Set</th>
+            <th scope="col">Classes</th>
+            <th scope="col">Colours, in the source's order</th>
+            <th scope="col" class="num">Normal</th>
+            <th scope="col" class="num">Protan</th>
+            <th scope="col" class="num">Deutan</th>
+            <th scope="col" class="num">Tritan</th>
+            <th scope="col" class="num">Min &Delta;L*</th>
+            <th scope="col">The source's own claim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Set"><a href="#carto-bold">CARTOColors Bold</a></td>
+            <td data-label="Classes">11 (2&ndash;11)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #7f3c8d"
+                  title="#7F3C8D"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #11a579"
+                  title="#11A579"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #3969ac"
+                  title="#3969AC"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f2b701"
+                  title="#F2B701"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e73f74"
+                  title="#E73F74"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #80ba5a"
+                  title="#80BA5A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e68310"
+                  title="#E68310"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #008695"
+                  title="#008695"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cf1c90"
+                  title="#CF1C90"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f97b72"
+                  title="#F97B72"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #a5aa99"
+                  title="#A5AA99"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#7F3C8D #11A579 #3969AC #F2B701 #E73F74 #80BA5A #E68310 #008695
+                #CF1C90 #F97B72 #A5AA99</code
+              >
+            </td>
+            <td class="num" data-label="normal">12.9</td>
+            <td class="num low" data-label="protanopia">2.6</td>
+            <td class="num low" data-label="deuteranopia">2.7</td>
+            <td class="num low" data-label="tritanopia">3.6</td>
+            <td class="num" data-label="Min lightness gap">1.0</td>
+            <td data-label="The source's own claim">no claim found</td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              <a href="#carto-vivid">CARTOColors Vivid</a>
+            </td>
+            <td data-label="Classes">11 (2&ndash;11)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #e58606"
+                  title="#E58606"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #5d69b1"
+                  title="#5D69B1"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #52bca3"
+                  title="#52BCA3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #99c945"
+                  title="#99C945"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #2f8ac4"
+                  title="#2F8AC4"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #24796c"
+                  title="#24796C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cc2d7f"
+                  title="#CC2D7F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #764e9f"
+                  title="#764E9F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ed645a"
+                  title="#ED645A"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cc61b0"
+                  title="#CC61B0"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #a5aa99"
+                  title="#A5AA99"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#E58606 #5D69B1 #52BCA3 #99C945 #2F8AC4 #24796C #CC2D7F #764E9F
+                #ED645A #CC61B0 #A5AA99</code
+              >
+            </td>
+            <td class="num" data-label="normal">12.3</td>
+            <td class="num low" data-label="protanopia">2.7</td>
+            <td class="num low" data-label="deuteranopia">4.2</td>
+            <td class="num mid" data-label="tritanopia">6.4</td>
+            <td class="num" data-label="Min lightness gap">0.6</td>
+            <td data-label="The source's own claim">no claim found</td>
+          </tr>
+          <tr>
+            <td data-label="Set"><a href="#carto-safe">CARTOColors Safe</a></td>
+            <td data-label="Classes">11 (2&ndash;11)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #88ccee"
+                  title="#88CCEE"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #cc6677"
+                  title="#CC6677"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ddcc77"
+                  title="#DDCC77"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #117733"
+                  title="#117733"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #332288"
+                  title="#332288"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #aa4499"
+                  title="#AA4499"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #44aa99"
+                  title="#44AA99"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #999933"
+                  title="#999933"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #882255"
+                  title="#882255"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #661100"
+                  title="#661100"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #888888"
+                  title="#888888"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#88CCEE #CC6677 #DDCC77 #117733 #332288 #AA4499 #44AA99 #999933
+                #882255 #661100 #888888</code
+              >
+            </td>
+            <td class="num" data-label="normal">15.0</td>
+            <td class="num mid" data-label="protanopia">5.7</td>
+            <td class="num mid" data-label="deuteranopia">5.3</td>
+            <td class="num" data-label="tritanopia">10.3</td>
+            <td class="num" data-label="Min lightness gap">0.9</td>
+            <td data-label="The source's own claim">no claim found</td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              <a href="#carto-prism">CARTOColors Prism</a>
+            </td>
+            <td data-label="Classes">11 (2&ndash;11)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #edad08"
+                  title="#EDAD08"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #8e1966"
+                  title="#8E1966"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #1d6996"
+                  title="#1D6996"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #5b3f95"
+                  title="#5B3F95"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #129c63"
+                  title="#129C63"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #e17c05"
+                  title="#E17C05"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #ba0040"
+                  title="#BA0040"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #6f3072"
+                  title="#6F3072"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #73af48"
+                  title="#73AF48"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #dc1721"
+                  title="#DC1721"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #555555"
+                  title="#555555"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#EDAD08 #8E1966 #1D6996 #5B3F95 #129C63 #E17C05 #BA0040 #6F3072
+                #73AF48 #DC1721 #555555</code
+              >
+            </td>
+            <td class="num mid" data-label="normal">8.5</td>
+            <td class="num low" data-label="protanopia">2.5</td>
+            <td class="num mid" data-label="deuteranopia">6.3</td>
+            <td class="num mid" data-label="tritanopia">8.8</td>
+            <td class="num" data-label="Min lightness gap">1.2</td>
+            <td data-label="The source's own claim">no claim found</td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              <a href="#carto-antique">CARTOColors Antique</a>
+            </td>
+            <td data-label="Classes">11 (2&ndash;11)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #75445c"
+                  title="#75445C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #d5a75b"
+                  title="#D5A75B"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #af6458"
+                  title="#AF6458"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #736f4c"
+                  title="#736F4C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #5b788e"
+                  title="#5B788E"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #4c4e8f"
+                  title="#4C4E8F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #6c4c8f"
+                  title="#6C4C8F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #44755d"
+                  title="#44755D"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #af5878"
+                  title="#AF5878"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #5c4c73"
+                  title="#5C4C73"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #6c6d6f"
+                  title="#6C6D6F"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#75445C #D5A75B #AF6458 #736F4C #5B788E #4C4E8F #6C4C8F #44755D
+                #AF5878 #5C4C73 #6C6D6F</code
+              >
+            </td>
+            <td class="num mid" data-label="normal">7.3</td>
+            <td class="num low" data-label="protanopia">1.1</td>
+            <td class="num low" data-label="deuteranopia">3.6</td>
+            <td class="num low" data-label="tritanopia">3.1</td>
+            <td class="num" data-label="Min lightness gap">0.0</td>
+            <td data-label="The source's own claim">no claim found</td>
+          </tr>
+          <tr>
+            <td data-label="Set">
+              <a href="#carto-pastel">CARTOColors Pastel</a>
+            </td>
+            <td data-label="Classes">11 (2&ndash;11)</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #78bdc8"
+                  title="#78BDC8"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f4c34c"
+                  title="#F4C34C"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #dcb0f2"
+                  title="#DCB0F2"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #87c55f"
+                  title="#87C55F"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #9eb9f3"
+                  title="#9EB9F3"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #f89c74"
+                  title="#F89C74"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fe88b1"
+                  title="#FE88B1"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #48c1c0"
+                  title="#48C1C0"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #c9db74"
+                  title="#C9DB74"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #8be0a4"
+                  title="#8BE0A4"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #9db8c1"
+                  title="#9DB8C1"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#78BDC8 #F4C34C #DCB0F2 #87C55F #9EB9F3 #F89C74 #FE88B1 #48C1C0
+                #C9DB74 #8BE0A4 #9DB8C1</code
+              >
+            </td>
+            <td class="num mid" data-label="normal">8.0</td>
+            <td class="num low" data-label="protanopia">0.3</td>
+            <td class="num low" data-label="deuteranopia">1.6</td>
+            <td class="num low" data-label="tritanopia">4.0</td>
+            <td class="num" data-label="Min lightness gap">0.2</td>
+            <td data-label="The source's own claim">no claim found</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Safe is Tol's muted scheme with two colours added: all nine of Tol's
+        colours appear in it unchanged, plus #661100 and #888888. At eleven
+        classes the additions cost it: its worst pair is 5.3 under deuteranopia
+        and 5.7 under protanopia, against muted's 11.5 and 11.8 at nine. Cut
+        back to eight colours and it measures 12.3, the best eight in this page.
+      </p>
+      <p>
+        The other five are CARTO's own. Bold and Vivid hold up reasonably at
+        eight (worst pair 6.0 and 6.4), Antique and Pastel less so (6.3 and
+        2.4), and all of them at eleven classes have pairs below 4. Pastel's
+        pale purple and pale blue are 0.3 apart under protanopia, which is the
+        same colour.
+      </p>
+
+      <h2 id="viridis">
+        viridis, and why it is not a categorical palette<button
+          class="permalink"
+          type="button"
+          data-section="viridis"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        viridis was designed by Nathaniel Smith and Stefan van der Walt as a
+        perceptually uniform sequential colormap, presented at SciPy 2015 and
+        made matplotlib's default in 2.0. It runs from dark purple through blue
+        and green to yellow with lightness rising monotonically, which is what
+        makes it good for continuous data and what makes it wrong for
+        categories: adjacent steps in the ramp are close on purpose, so a reader
+        sees an order and a magnitude that the data may not have.
+      </p>
+      <p>
+        Sampled at eight evenly spaced steps it measures 12.2 in normal vision,
+        8.4 under deuteranopia, 8.0 under tritanopia and 5.3 under protanopia,
+        where the yellow end flattens. The lightness gap between neighbouring
+        steps is about 10, which is the property that makes it readable as a
+        gradient and useless as a set of eight labels.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Set</th>
+            <th scope="col">Classes</th>
+            <th scope="col">Colours, in the source's order</th>
+            <th scope="col" class="num">Normal</th>
+            <th scope="col" class="num">Protan</th>
+            <th scope="col" class="num">Deutan</th>
+            <th scope="col" class="num">Tritan</th>
+            <th scope="col" class="num">Min &Delta;L*</th>
+            <th scope="col">The source's own claim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Set">
+              <a href="#viridis">viridis (8 evenly spaced samples)</a>
+            </td>
+            <td data-label="Classes">continuous</td>
+            <td data-label="Colours">
+              <span class="pal"
+                ><span
+                  class="sw"
+                  style="background: #440154"
+                  title="#440154"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #46327e"
+                  title="#46327E"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #365c8d"
+                  title="#365C8D"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #277f8e"
+                  title="#277F8E"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #1fa187"
+                  title="#1FA187"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #4ac16d"
+                  title="#4AC16D"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #a0da39"
+                  title="#A0DA39"
+                ></span
+                ><span
+                  class="sw"
+                  style="background: #fde725"
+                  title="#FDE725"
+                ></span></span
+              ><br /><code class="hexlist"
+                >#440154 #46327E #365C8D #277F8E #1FA187 #4AC16D #A0DA39
+                #FDE725</code
+              >
+            </td>
+            <td class="num" data-label="normal">12.2</td>
+            <td class="num mid" data-label="protanopia">5.3</td>
+            <td class="num mid" data-label="deuteranopia">8.4</td>
+            <td class="num mid" data-label="tritanopia">8.0</td>
+            <td class="num" data-label="Min lightness gap">10.2</td>
+            <td data-label="The source's own claim">
+              sequential, not categorical
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Where it belongs: heatmaps, elevation, density, anything where the
+        colour encodes a number that runs in one direction. Crameri, Shephard
+        and Heron's 2020 review of colour in science communication is the
+        reference for the rest of that argument, including why the rainbow
+        family distorts data and why red-green maps fail for readers with
+        colour-vision deficiency.
+      </p>
+
+      <h2 id="breaks">
+        Where each one breaks<button
+          class="permalink"
+          type="button"
+          data-section="breaks"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The closest pair in each set, at the class count the set is sold at.
+        This is the table to read when a palette has already been chosen and the
+        question is which two categories will collide.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Set</th>
+            <th scope="col">Normal vision</th>
+            <th scope="col">Protanopia</th>
+            <th scope="col">Deuteranopia</th>
+            <th scope="col">Tritanopia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Set">ColorBrewer Set1</td>
+            <td data-label="normal">
+              15.4<br /><span class="pair">#E41A1C / #A65628</span>
+            </td>
+            <td data-label="protanopia">
+              3.1<br /><span class="pair">#E41A1C / #A65628</span>
+            </td>
+            <td data-label="deuteranopia">
+              4.2<br /><span class="pair">#377EB8 / #984EA3</span>
+            </td>
+            <td data-label="tritanopia">
+              9.2<br /><span class="pair">#FF7F00 / #F781BF</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Set2</td>
+            <td data-label="normal">
+              16.8<br /><span class="pair">#8DA0CB / #B3B3B3</span>
+            </td>
+            <td data-label="protanopia">
+              1.6<br /><span class="pair">#8DA0CB / #E78AC3</span>
+            </td>
+            <td data-label="deuteranopia">
+              3.6<br /><span class="pair">#66C2A5 / #B3B3B3</span>
+            </td>
+            <td data-label="tritanopia">
+              4.6<br /><span class="pair">#FFD92F / #E5C494</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Set3</td>
+            <td data-label="normal">
+              9.5<br /><span class="pair">#FFFFB3 / #FFED6F</span>
+            </td>
+            <td data-label="protanopia">
+              4.1<br /><span class="pair">#8DD3C7 / #D9D9D9</span>
+            </td>
+            <td data-label="deuteranopia">
+              1.7<br /><span class="pair">#FDB462 / #B3DE69</span>
+            </td>
+            <td data-label="tritanopia">
+              5.9<br /><span class="pair">#B3DE69 / #CCEBC5</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Paired</td>
+            <td data-label="normal">
+              13.8<br /><span class="pair">#B2DF8A / #FFFF99</span>
+            </td>
+            <td data-label="protanopia">
+              1.2<br /><span class="pair">#33A02C / #FF7F00</span>
+            </td>
+            <td data-label="deuteranopia">
+              2.9<br /><span class="pair">#A6CEE3 / #CAB2D6</span>
+            </td>
+            <td data-label="tritanopia">
+              8.2<br /><span class="pair">#A6CEE3 / #B2DF8A</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Dark2</td>
+            <td data-label="normal">
+              17.4<br /><span class="pair">#D95F02 / #A6761D</span>
+            </td>
+            <td data-label="protanopia">
+              2.1<br /><span class="pair">#D95F02 / #A6761D</span>
+            </td>
+            <td data-label="deuteranopia">
+              3.3<br /><span class="pair">#D95F02 / #66A61E</span>
+            </td>
+            <td data-label="tritanopia">
+              5.8<br /><span class="pair">#D95F02 / #E7298A</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Accent</td>
+            <td data-label="normal">
+              21.6<br /><span class="pair">#386CB0 / #666666</span>
+            </td>
+            <td data-label="protanopia">
+              1.9<br /><span class="pair">#7FC97F / #FDC086</span>
+            </td>
+            <td data-label="deuteranopia">
+              8.7<br /><span class="pair">#7FC97F / #FDC086</span>
+            </td>
+            <td data-label="tritanopia">
+              7.2<br /><span class="pair">#F0027F / #BF5B17</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Pastel1</td>
+            <td data-label="normal">
+              6.8<br /><span class="pair">#DECBE4 / #FDDAEC</span>
+            </td>
+            <td data-label="protanopia">
+              1.2<br /><span class="pair">#B3CDE3 / #DECBE4</span>
+            </td>
+            <td data-label="deuteranopia">
+              1.7<br /><span class="pair">#CCEBC5 / #E5D8BD</span>
+            </td>
+            <td data-label="tritanopia">
+              4.4<br /><span class="pair">#FFFFCC / #F2F2F2</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">ColorBrewer Pastel2</td>
+            <td data-label="normal">
+              8.7<br /><span class="pair">#CBD5E8 / #CCCCCC</span>
+            </td>
+            <td data-label="protanopia">
+              0.9<br /><span class="pair">#CBD5E8 / #F4CAE4</span>
+            </td>
+            <td data-label="deuteranopia">
+              4.0<br /><span class="pair">#E6F5C9 / #F1E2CC</span>
+            </td>
+            <td data-label="tritanopia">
+              4.1<br /><span class="pair">#FFF2AE / #F1E2CC</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">Tol bright</td>
+            <td data-label="normal">
+              20.5<br /><span class="pair">#66CCEE / #BBBBBB</span>
+            </td>
+            <td data-label="protanopia">
+              14.2<br /><span class="pair">#4477AA / #AA3377</span>
+            </td>
+            <td data-label="deuteranopia">
+              14.8<br /><span class="pair">#4477AA / #AA3377</span>
+            </td>
+            <td data-label="tritanopia">
+              8.6<br /><span class="pair">#4477AA / #228833</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">Tol vibrant</td>
+            <td data-label="normal">
+              18.3<br /><span class="pair">#EE7733 / #CC3311</span>
+            </td>
+            <td data-label="protanopia">
+              13.7<br /><span class="pair">#009988 / #BBBBBB</span>
+            </td>
+            <td data-label="deuteranopia">
+              14.4<br /><span class="pair">#EE7733 / #CC3311</span>
+            </td>
+            <td data-label="tritanopia">
+              8.6<br /><span class="pair">#EE7733 / #EE3377</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">Tol muted</td>
+            <td data-label="normal">
+              15.0<br /><span class="pair">#882255 / #AA4499</span>
+            </td>
+            <td data-label="protanopia">
+              11.8<br /><span class="pair">#332288 / #882255</span>
+            </td>
+            <td data-label="deuteranopia">
+              14.3<br /><span class="pair">#CC6677 / #44AA99</span>
+            </td>
+            <td data-label="tritanopia">
+              11.5<br /><span class="pair">#CC6677 / #AA4499</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">Tol high-contrast</td>
+            <td data-label="normal">
+              38.9<br /><span class="pair">#004488 / #BB5566</span>
+            </td>
+            <td data-label="protanopia">
+              26.0<br /><span class="pair">#004488 / #BB5566</span>
+            </td>
+            <td data-label="deuteranopia">
+              25.3<br /><span class="pair">#DDAA33 / #BB5566</span>
+            </td>
+            <td data-label="tritanopia">
+              21.2<br /><span class="pair">#DDAA33 / #BB5566</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">Tol medium-contrast</td>
+            <td data-label="normal">
+              25.1<br /><span class="pair">#EECC66 / #997700</span>
+            </td>
+            <td data-label="protanopia">
+              16.8<br /><span class="pair">#6699CC / #EE99AA</span>
+            </td>
+            <td data-label="deuteranopia">
+              20.3<br /><span class="pair">#994455 / #997700</span>
+            </td>
+            <td data-label="tritanopia">
+              12.0<br /><span class="pair">#EECC66 / #EE99AA</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">Tol light</td>
+            <td data-label="normal">
+              9.3<br /><span class="pair">#BBCC33 / #AAAA00</span>
+            </td>
+            <td data-label="protanopia">
+              8.8<br /><span class="pair">#BBCC33 / #AAAA00</span>
+            </td>
+            <td data-label="deuteranopia">
+              7.9<br /><span class="pair">#BBCC33 / #AAAA00</span>
+            </td>
+            <td data-label="tritanopia">
+              7.5<br /><span class="pair">#77AADD / #44BB99</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">Tol pale</td>
+            <td data-label="normal">
+              6.7<br /><span class="pair">#CCDDAA / #EEEEBB</span>
+            </td>
+            <td data-label="protanopia">
+              4.2<br /><span class="pair">#FFCCCC / #DDDDDD</span>
+            </td>
+            <td data-label="deuteranopia">
+              4.9<br /><span class="pair">#CCDDAA / #EEEEBB</span>
+            </td>
+            <td data-label="tritanopia">
+              6.4<br /><span class="pair">#CCDDAA / #DDDDDD</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">Tol dark</td>
+            <td data-label="normal">
+              15.7<br /><span class="pair">#225522 / #666633</span>
+            </td>
+            <td data-label="protanopia">
+              2.9<br /><span class="pair">#225555 / #555555</span>
+            </td>
+            <td data-label="deuteranopia">
+              5.3<br /><span class="pair">#225522 / #663333</span>
+            </td>
+            <td data-label="tritanopia">
+              3.8<br /><span class="pair">#225555 / #225522</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">Okabe and Ito</td>
+            <td data-label="normal">
+              21.7<br /><span class="pair">#E69F00 / #F0E442</span>
+            </td>
+            <td data-label="protanopia">
+              12.2<br /><span class="pair">#0072B2 / #CC79A7</span>
+            </td>
+            <td data-label="deuteranopia">
+              11.6<br /><span class="pair">#E69F00 / #F0E442</span>
+            </td>
+            <td data-label="tritanopia">
+              10.9<br /><span class="pair">#E69F00 / #CC79A7</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">CARTOColors Bold</td>
+            <td data-label="normal">
+              12.9<br /><span class="pair">#E73F74 / #CF1C90</span>
+            </td>
+            <td data-label="protanopia">
+              2.6<br /><span class="pair">#11A579 / #F97B72</span>
+            </td>
+            <td data-label="deuteranopia">
+              2.7<br /><span class="pair">#80BA5A / #F97B72</span>
+            </td>
+            <td data-label="tritanopia">
+              3.6<br /><span class="pair">#E68310 / #F97B72</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">CARTOColors Vivid</td>
+            <td data-label="normal">
+              12.3<br /><span class="pair">#CC2D7F / #CC61B0</span>
+            </td>
+            <td data-label="protanopia">
+              2.7<br /><span class="pair">#52BCA3 / #A5AA99</span>
+            </td>
+            <td data-label="deuteranopia">
+              4.2<br /><span class="pair">#5D69B1 / #764E9F</span>
+            </td>
+            <td data-label="tritanopia">
+              6.4<br /><span class="pair">#E58606 / #ED645A</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">CARTOColors Pastel</td>
+            <td data-label="normal">
+              8.0<br /><span class="pair">#78BDC8 / #48C1C0</span>
+            </td>
+            <td data-label="protanopia">
+              0.3<br /><span class="pair">#DCB0F2 / #9EB9F3</span>
+            </td>
+            <td data-label="deuteranopia">
+              1.6<br /><span class="pair">#78BDC8 / #48C1C0</span>
+            </td>
+            <td data-label="tritanopia">
+              4.0<br /><span class="pair">#78BDC8 / #48C1C0</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">CARTOColors Antique</td>
+            <td data-label="normal">
+              7.3<br /><span class="pair">#6C4C8F / #5C4C73</span>
+            </td>
+            <td data-label="protanopia">
+              1.1<br /><span class="pair">#4C4E8F / #6C4C8F</span>
+            </td>
+            <td data-label="deuteranopia">
+              3.6<br /><span class="pair">#4C4E8F / #6C4C8F</span>
+            </td>
+            <td data-label="tritanopia">
+              3.1<br /><span class="pair">#AF6458 / #AF5878</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">CARTOColors Safe</td>
+            <td data-label="normal">
+              15.0<br /><span class="pair">#AA4499 / #882255</span>
+            </td>
+            <td data-label="protanopia">
+              5.7<br /><span class="pair">#CC6677 / #888888</span>
+            </td>
+            <td data-label="deuteranopia">
+              5.3<br /><span class="pair">#44AA99 / #888888</span>
+            </td>
+            <td data-label="tritanopia">
+              10.3<br /><span class="pair">#999933 / #888888</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">CARTOColors Prism</td>
+            <td data-label="normal">
+              8.5<br /><span class="pair">#8E1966 / #6F3072</span>
+            </td>
+            <td data-label="protanopia">
+              2.5<br /><span class="pair">#8E1966 / #6F3072</span>
+            </td>
+            <td data-label="deuteranopia">
+              6.3<br /><span class="pair">#1D6996 / #5B3F95</span>
+            </td>
+            <td data-label="tritanopia">
+              8.8<br /><span class="pair">#BA0040 / #DC1721</span>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Set">viridis (8 evenly spaced samples)</td>
+            <td data-label="normal">
+              12.2<br /><span class="pair">#440154 / #46327E</span>
+            </td>
+            <td data-label="protanopia">
+              5.3<br /><span class="pair">#A0DA39 / #FDE725</span>
+            </td>
+            <td data-label="deuteranopia">
+              8.4<br /><span class="pair">#440154 / #46327E</span>
+            </td>
+            <td data-label="tritanopia">
+              8.0<br /><span class="pair">#1FA187 / #4AC16D</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="pie">
+        If it has to be a pie chart<button
+          class="permalink"
+          type="button"
+          data-section="pie"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Eight slices is at the edge of what a pie can carry even with a perfect
+        palette. Three things help more than the colours:
+      </p>
+      <ul>
+        <li>
+          Label the slices directly and drop the legend, so the reader never has
+          to match a colour across the page.
+        </li>
+        <li>
+          Sort the slices by size, largest first, so position carries the order
+          as well.
+        </li>
+        <li>
+          Print it in greyscale once and look at it. If two slices become the
+          same grey, the palette fails for that pair whatever the hue distance
+          says.
+        </li>
+      </ul>
+      <p>
+        If the categories are really a ranking, a bar chart removes the problem
+        entirely: one colour, position does the work, and the palette stops
+        being load-bearing.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <a href="https://colorbrewer2.org/">ColorBrewer 2.0</a>, Cynthia
+          Brewer and Mark Harrower, Pennsylvania State University. The hex
+          values used here are from the site's own
+          <a href="https://colorbrewer2.org/colorbrewer_schemes.js"
+            >colorbrewer_schemes.js</a
+          >, including the per-class colour-blind flags.
+        </li>
+        <li>
+          Mark Harrower and Cynthia A. Brewer, "ColorBrewer.org: An Online Tool
+          for Selecting Colour Schemes for Maps",
+          <i>The Cartographic Journal</i>
+          40(1), 2003, pages 27 to 37,
+          <a href="https://doi.org/10.1179/000870403235002042"
+            >doi:10.1179/000870403235002042</a
+          >.
+        </li>
+        <li>
+          <a href="https://colorbrewer2.org/learnmore/schemes_full.html"
+            >Color scheme types</a
+          >, ColorBrewer's own description of sequential, diverging and
+          qualitative schemes.
+        </li>
+        <li>
+          <a
+            href="https://docs.geotools.org/stable/userguide/extension/brewer/faq.html"
+            >Brewer FAQ</a
+          >, GeoTools, on why the palettes stop at twelve classes.
+        </li>
+        <li>
+          <a href="https://personal.sron.nl/~pault/"
+            >Paul Tol's notes: colour schemes and templates</a
+          >, SRON. The schemes, the hex values, his descriptions of what each is
+          for, and his own colour-blindness simulation.
+        </li>
+        <li>
+          <a href="https://jfly.uni-koeln.de/color/">Color Universal Design</a>,
+          Masataka Okabe and Kei Ito, 2002, revised 2008, with the palette
+          figure at
+          <a href="https://jfly.uni-koeln.de/color/image/pallete.jpg"
+            >pallete.jpg</a
+          >.
+        </li>
+        <li>
+          <a href="https://carto.com/carto-colors/">CARTOColors</a>, CARTO's
+          qualitative, sequential and diverging schemes, and the
+          <a href="https://www.npmjs.com/package/cartocolor">cartocolor</a>
+          package the hex values were read from.
+        </li>
+        <li>
+          <a href="https://bids.github.io/colormap/">New matplotlib colormaps</a
+          >, Nathaniel Smith and Stefan van der Walt, with the colormap data in
+          <a href="https://github.com/BIDS/colormap">BIDS/colormap</a> under
+          CC0.
+        </li>
+        <li>
+          <a
+            href="https://matplotlib.org/stable/users/explain/colors/colormaps.html"
+            >Choosing colormaps in matplotlib</a
+          >, on perceptual uniformity and on lightness as what readers interpret
+          as data change.
+        </li>
+        <li>
+          Gustavo M. Machado, Manuel M. Oliveira and Leandro A. F. Fernandes, "A
+          Physiologically-based Model for Simulation of Color Vision
+          Deficiency",
+          <i>IEEE Transactions on Visualization and Computer Graphics</i> 15(6),
+          2009, pages 1291 to 1298, with the
+          <a
+            href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html"
+            >severity matrices</a
+          >
+          used here.
+        </li>
+        <li>
+          Gaurav Sharma, Wencheng Wu and Edul N. Dalal, "The CIEDE2000
+          Color-Difference Formula: Implementation Notes, Supplementary Test
+          Data, and Mathematical Observations",
+          <i>Color Research and Application</i> 30(1), 2005, pages 21 to 30,
+          <a href="https://doi.org/10.1002/col.20070">doi:10.1002/col.20070</a>.
+        </li>
+        <li>
+          <a href="http://vrl.cs.brown.edu/color/">Colorgorical</a>, Connor
+          Gramazio and others, a palette generator scored on CIEDE2000
+          perceptual distance, name difference and pair preference;
+          <a href="https://ieeexplore.ieee.org/document/7539386/">the paper</a>
+          is in IEEE Transactions on Visualization and Computer Graphics, 2017.
+        </li>
+        <li>
+          Fabio Crameri, Grace E. Shephard and Philip J. Heron, "The misuse of
+          colour in science communication", <i>Nature Communications</i> 11,
+          5444, 2020,
+          <a href="https://www.nature.com/articles/s41467-020-19160-7"
+            >doi:10.1038/s41467-020-19160-7</a
+          >.
+        </li>
+        <li>
+          <a href="https://github.com/medialab/iwanthue">iWantHue</a>, a
+          generator that maximises the minimum distance in CIE Lab and can score
+          palettes under protanope, deuteranope and tritanope distance
+          functions.
+        </li>
+        <li>
+          George A. Miller, "The Magical Number Seven, Plus or Minus Two: Some
+          Limits on Our Capacity for Processing Information",
+          <i>Psychological Review</i> 63(2), 1956, pages 81 to 97,
+          <a href="https://psychclassics.yorku.ca/Miller/"
+            >the Classics edition</a
+          >.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
