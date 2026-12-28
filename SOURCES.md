@@ -12,6 +12,7 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 28 December 2026: <https://github.com/anomalyco/bloodshot> - Anomaly's code-first film studio written in Blood: the repository, its release manifest, and the Linux binary, which was downloaded here. Used in `site/bloodshot/index.html`.
 - 27 December 2026: <https://youtu.be/K68FaBjMdlc> - "This Changes Multiplayer Game Dev Forever", Bobsi Tutorials and PurrNet's 14:53 video on PurrNet Cheetah, published 25 December 2026. Used in `site/purrnet-cheetah/index.html`.
 - 27 December 2026: <https://purrnet.dev/docs/cheetah> - Cheetah's docs front page: what it is, which games it suits, and the pointer to PurrNet Lion for turn-based games. Used in `site/purrnet-cheetah/index.html`.
 - 27 December 2026: <https://purrnet.dev/docs/cheetah/multiplayer/consensus> - Consensus rooms: no host, with the per-room limits and what a room cannot do. Used in `site/purrnet-cheetah/index.html`.

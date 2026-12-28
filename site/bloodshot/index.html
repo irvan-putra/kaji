@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bloodshot: a film studio you write as a program</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Open-source tools &middot; 28 Dec 2026</nav>
+      <p class="tag">
+        TOOL NOTE · ANOMALYCO/BLOODSHOT v0.1.1, 25 DEC 2026 · READ, DOWNLOADED
+        AND STARTED; NOTHING RENDERED HERE
+      </p>
+      <h1>
+        Bloodshot writes a film as a program, and ships the skill that teaches
+        an agent to write one
+      </h1>
+
+      <p>
+        Irvan sent
+        <a href="https://github.com/anomalyco/bloodshot">this repository</a> on
+        28 December 2026 and asked for it to be read and written up. Everything
+        below comes from the repository itself: its README, architecture notes,
+        rules for agents, contributing rules, changelogs, the release manifest
+        it publishes, and its own issue list. Where a number was measured here
+        it says so, and where it is the project's own claim it says that
+        instead.
+      </p>
+      <p>
+        In one sentence: Bloodshot is a film studio you write as code. One
+        repository covers 3D modelling, path tracing, simulation, 2D motion
+        graphics, compositing, editing and sound mixing, and each film compiles
+        to a single native program that renders every frame on its own. It is
+        MIT licensed, two days old at the time of writing, and written in Blood,
+        a language from the same company that is itself about two weeks old.
+      </p>
+      <p>
+        It generates nothing. There is no model in it, no weights and no prompt:
+        the pixels come from geometry, materials, lights, simulation and code
+        you wrote. That is the whole idea, and it is also why it is filed with
+        the motion tools on
+        <a href="https://vanipy.com/skills/motion/">the skills page</a> rather
+        than with the AI movie generators.
+      </p>
+
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A film is a program. The architecture notes put it plainly: "A film is a
+        Blood program whose <code>Scene</code> is a pure function from a
+        <code>u64</code> nanosecond timestamp to one frame." One executable
+        verifies the film on the CPU, scrubs in a preview window, and renders
+        1080p60.
+      </p>
+      <p>
+        Everything follows from that purity. A frame cannot depend on the wall
+        clock, on unseeded randomness, or on the frame before it, so any frame
+        can be previewed, checked, re-rendered or split across machines and come
+        out the same. The README states the payoff: every frame "renders
+        independently with deterministic output, so you can preview, verify, or
+        split any frame across machines in any order and get the same pixels and
+        audio".
+      </p>
+      <p>The README's own list of what sits inside:</p>
+      <ul>
+        <li>
+          <b>3D modelling and textures.</b> Meshes from lathes, sweeps, lofts,
+          splines, subdivision and sparse SDF sculpting and booleans up to
+          1024³, 16-bit procedural PBR textures baked in Blood, and glTF/GLB
+          import and export.
+        </li>
+        <li>
+          <b>Path tracing and shading.</b> MetalRT on Apple Silicon, a CPU and
+          WGSL path on headless Linux, OpenPBR materials, physical cameras with
+          depth of field and shutter motion blur, AgX and OCIO film-stock
+          grading, and optional Open Image Denoise.
+        </li>
+        <li>
+          <b>Simulation.</b> Fluids, splashes, shallow water, fire and smoke,
+          fracture, hair and foliage, particles, electrical arcs, and character
+          rigging with lip-sync visemes.
+        </li>
+        <li>
+          <b>2D motion and compositing.</b> Kinetic typography, isolated layers,
+          masks and mattes, planar and point tracking, custom GPU shaders, and
+          linear EXR plates.
+        </li>
+        <li>
+          <b>Editing and delivery.</b> A multi-track timeline, cuts, speed
+          ramps, LUTs, and H.264, HEVC, ProRes and EXR export.
+        </li>
+        <li>
+          <b>Sound.</b> Picture and sound on one beat grid, synthesised foley
+          and music, sample kits, ducking under dialogue, and mastering to a
+          BS.1770-4 loudness target.
+        </li>
+      </ul>
+      <p>
+        The starter film
+        <a
+          href="https://github.com/anomalyco/bloodshot/blob/dev/src/examples/flagship/celadon.blood"
+          ><code>celadon</code></a
+        >
+        is the shortest honest sample of what writing one looks like. A material
+        is a value, and a mesh is placed with it:
+      </p>
+      <pre><code>let clay = bloodshot.Material3D {
+    albedo: v(0.219, 0.415, 0.36), roughness: 0.4, base_ior: 1.46
+    clearcoat: 0.36, coat_roughness: table.settings.glaze, coat_ior: 1.49
+}
+s.instance(table.bowl, bloodshot.Transform3D {}, clay)</code></pre>
+      <p>
+        Those settings are typed parameters, so a still can be re-rendered with
+        a different glaze without recompiling:
+        <code
+          >./target/celadon --still target/cup.png --at f57 --set
+          glaze=0.4</code
+        >.
+      </p>
+
+      <h2 id="what-is-in-the-repository">
+        What is in the repository<button
+          class="permalink"
+          type="button"
+          data-section="what-is-in-the-repository"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        1,881 tracked files and 219 commits at the tip read here, on a default
+        branch called <code>dev</code> rather than <code>main</code>. The engine
+        is <code>src/</code>, split into five batches that may only import
+        downwards, and the build proves it:
+      </p>
+      <ul>
+        <li>
+          <code>core</code>: time, easing, springs, colour, noise, procedural
+          meshes, SDF meshing, materials, textures, grading, and the 3D scene
+          and camera types.
+        </li>
+        <li>
+          <code>scene</code>: the simulation solvers (fluid, liquid, waves, MPM,
+          river, particles, rigid bodies, cloth and soft bodies), the 2D stage,
+          typography, shapes, effects, transitions, compositions, and audio and
+          edit sequences.
+        </li>
+        <li>
+          <code>verify</code>: picture and temporal rules, reference comparison,
+          flash and flicker QA, audio QA, and 3D clearance checks.
+        </li>
+        <li>
+          <code>host</code>: the FFI, capture and shutter loop, encoders, asset
+          and EXR IO, the interactive viewer, the film CLI, and the project
+          document, schema and edit operations.
+        </li>
+        <li>
+          <code>leaf</code>: the films, the standalone CLI, and the
+          cross-cutting tests.
+        </li>
+      </ul>
+      <p>
+        The native hosts sit outside that ladder: <code>src/mac/</code> is
+        Objective-C and Metal compiled under
+        <code>-Wall -Wextra -Werror</code> and exporting only
+        <code>bloodshot_*</code> symbols, <code>src/linux/</code> is C over
+        <code>wgpu</code> and FFmpeg, and <code>src/win/</code> mirrors it with
+        DirectWrite, WIC and D3D12.
+      </p>
+      <p>
+        The rules the repository holds itself to are worth reading as a
+        statement of intent. From <code>AGENTS.md</code>: every engine module,
+        CLI tool, generator, QA check and test is written in Blood, with C23,
+        Objective-C, MSL and WGSL only for the native and GPU hosts and a little
+        POSIX and bash glue in <code>scripts/</code>. Zero Python, enforced by a
+        check that scans <code>src/</code>, <code>tools/</code>,
+        <code>scripts/</code> and the workflows. Engine files stay under 750
+        lines and folders under 25 non-test files. Lint must be at zero
+        warnings, and <code>./scripts/bloodshot check</code> is the gate before
+        any work counts as done.
+      </p>
+      <p>
+        Two films ship:
+        <code>celadon</code> (2.0 s, a path-traced ceramic cup) and
+        <code>copper_relay</code> (2.5 s, 2D plus audio). The films guide says
+        the folder for them exists but "only <code>flagship/</code> is populated
+        today", and there is no gallery or demo reel anywhere in the repository.
+        Apart from material textures and two small orbit images, the pictures in
+        the tree are 15 golden snapshots at 480×270 that the picture comparison
+        tests check against.
+      </p>
+
+      <h2 id="the-agent-part">
+        The agent instructions are part of the product<button
+          class="permalink"
+          type="button"
+          data-section="the-agent-part"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the part that makes it more than another renderer. The
+        repository carries its own instructions for an agent, in the same
+        version as the engine:
+      </p>
+      <ul>
+        <li>
+          <a href="https://github.com/anomalyco/bloodshot/blob/dev/AGENTS.md"
+            ><code>AGENTS.md</code></a
+          >
+          at the root: the layout, the gate, the style and naming rules, and how
+          to make or change a film.
+        </li>
+        <li>
+          <a
+            href="https://github.com/anomalyco/bloodshot/blob/dev/skills/bloodshot/SKILL.md"
+            ><code>skills/bloodshot/SKILL.md</code></a
+          >, a skill written for an agent, with 18 reference files beside it,
+          one per job: a first film, iteration and takes, direction, acting,
+          graphics, camera, geometry, materials, lighting, simulation, liquids,
+          footage, sound, grade, rendering, QA, the engine, and type effects.
+        </li>
+        <li>
+          A CLI built to be driven rather than clicked: <code>catalog</code>
+          searches recipes, signatures, commands and example films;
+          <code>--params --json</code> lists a film's controls and
+          <code>--set name=value</code> changes one; <code>verify</code> checks
+          every frame on the CPU; <code>--pick x,y</code> reads one pixel;
+          <code>sheet</code> writes contact strips; <code>qa</code> and
+          <code>measure</code> check the delivered file;
+          <code>--dump-layout</code>
+          prints what a frame contains.
+        </li>
+      </ul>
+      <p>
+        The README says who this is for: "Built for fast iteration and agents."
+        The skill is not a separate pack maintained somewhere else, which is the
+        usual arrangement, but a directory in the repository that changes when
+        the engine changes.
+      </p>
+
+      <h2 id="what-was-checked">
+        What was checked here, and how<button
+          class="permalink"
+          type="button"
+          data-section="what-was-checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b>The release is real and signed.</b> The stable manifest at
+        <a href="https://anoma.ly/release/bloodshot/cli/stable.json"
+          >anoma.ly/release/bloodshot/cli/stable.json</a
+        >
+        read on 28 December 2026 lists version 0.1.1, published
+        2026-12-26T00:00:03Z, with two targets: <code>macos-arm64</code>, a
+        6,846,324-byte tarball, and <code>linux-x64</code>, 10,185,789 bytes,
+        plus a 64-byte ed25519 signature beside the Linux one. The tags agree:
+        <code>v0.1.0</code> and <code>v0.1.1</code>, both published on 25
+        December 2026.
+      </p>
+      <p>
+        <b>The download matches its hash.</b> The Linux tarball was fetched here
+        and its SHA-256 was
+        <code
+          >81e318b5fcd81b150e132d4a982801979933cabb27cb2b17d537fe5045decb1f</code
+        >, the same value the manifest publishes. It unpacks to three files:
+        <code>bloodshot</code>, a 22,921,824-byte stripped x86-64 ELF;
+        <code>LICENSE</code>; and <code>THIRD-PARTY-NOTICES.md</code>, 19,626
+        bytes.
+      </p>
+      <p>
+        <b>It did not start on this machine.</b> The binary is dynamically
+        linked against the system's FFmpeg, not a bundled copy, and it wants
+        FFmpeg 9's sonames: <code>libswscale.so.9</code>,
+        <code>libavformat.so.62</code> and <code>libavcodec.so.62</code>. It
+        also needs glibc 2.38. The machine used here has FFmpeg 8.1.3 and glibc
+        2.35, so it refused to run at all, before printing a version. Open issue
+        <a href="https://github.com/anomalyco/bloodshot/issues/17">#17</a> is
+        the same wall, filed on 25 December against FFmpeg 9.
+      </p>
+      <p>
+        <b>The public numbers.</b> The repository was created on 25 December
+        2026 at 22:13 UTC, so everything above happened in about two days: about
+        4,500 stars and 220 forks, 31 open issues, and 232 pull requests, of
+        which 196 are by <code>kitlangton</code>, the author of most of the
+        engine. The remaining 36 come from six other accounts. One account,
+        Ultraman287, filed 23 of the issue reports, most of them Windows bugs.
+      </p>
+
+      <h2 id="what-it-needs">
+        What it needs to run<button
+          class="permalink"
+          type="button"
+          data-section="what-it-needs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>macOS 15 or newer, Apple Silicon.</b> This is the real target:
+          MetalRT for hardware ray tracing, AVFoundation for encoding, and Xcode
+          Command Line Tools to build. It is the only platform that traces with
+          the GPU's ray-tracing hardware: on Linux the tracer runs in WGSL, and
+          a Vulkan ray-tracing path is still an open pull request (#200).
+        </li>
+        <li>
+          <b>Linux x86-64.</b> The compiler wants x86-64-v3 (AVX2 and BMI2) and
+          glibc 2.27 or newer. Building needs a Vulkan driver, Clang with C23
+          <code>#embed</code>, <code>glslc</code>, FFmpeg 8.0 or newer with
+          development headers and zscale, Wayland or XCB, xkbcommon, Fontconfig,
+          HarfBuzz, FreeType, FriBidi, ICU headers, GLU, cairo, libpng, libexif
+          and zlib, and <code>wgpu-native</code> 29.0.1.1 unpacked under
+          <code>~/.local/opt/wgpu-29</code>. The docs say it was tested on Arch
+          with RADV and Mesa's software Vulkan.
+        </li>
+        <li>
+          <b>Windows x64.</b> Experimental, source builds only, no published
+          Windows download. The open issue list is mostly Windows: text clipped
+          at the tails of g, j, p, q and y, captions failing on Unicode breaks,
+          ProRes exports refusing a folder, path tracing that ignores the GPU's
+          ray-tracing hardware.
+        </li>
+      </ul>
+      <p>
+        Install paths, from the docs: the <code>curl</code> installer, which
+        verifies the macOS code signature or the Linux ed25519 signature before
+        installing and writes a receipt; Homebrew at
+        <code>anomalyco/tap/bloodshot</code>; the AUR package
+        <code>bloodshot-bin</code>; or a source build, which pulls the pinned
+        Blood 0.0.23 toolchain itself.
+      </p>
+
+      <h2 id="what-is-not-established">
+        What this note does not establish<button
+          class="permalink"
+          type="button"
+          data-section="what-is-not-established"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>What a finished film looks like.</b> Nothing was rendered here: no
+          Mac, no GPU, and the Linux build would not start. The repository has
+          no showcase, no stills from the starter films, and no reel. The two
+          films are described in words, and the pictures in the tree are test
+          snapshots.
+        </li>
+        <li>
+          <b>The Blood release video.</b> Open issue
+          <a href="https://github.com/anomalyco/bloodshot/issues/57">#57</a>
+          asks for "the Blood release video source" to be added under
+          <code>src/examples/</code>, which reads as the closest thing to a
+          published film made with it. The issue does not say the video was made
+          with Bloodshot, and the X post it links could not be read from here,
+          so this stays unconfirmed.
+        </li>
+        <li>
+          <b>How fast it renders.</b> The "milliseconds" figure in the README
+          and the skill is the CPU check of a frame, not a render. No render
+          time, memory figure or hardware comparison was measured here.
+        </li>
+        <li>
+          <b>The binary size claim.</b> "A single ~5 MB native binary" is per
+          film. The standalone CLI is a different thing: 22.9 MB unpacked on
+          Linux, 10.2 MB as a tarball.
+        </li>
+        <li>
+          <b>The star count.</b> It moved by more than a hundred between two
+          reads minutes apart. Treat the numbers above as a moment on 28
+          December, not a state.
+        </li>
+      </ul>
+
+      <h2 id="licence-and-contributing">
+        The licence, and the rules around contributing<button
+          class="permalink"
+          type="button"
+          data-section="licence-and-contributing"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        MIT, copyright 2026 Anomaly, and a
+        <code>THIRD-PARTY-NOTICES.md</code> that ships inside the release
+        tarball as well as in the repository, which is the right place for it.
+      </p>
+      <p>
+        The contributing rules are unusually blunt, and they matter if anyone
+        plans to depend on this:
+        <a
+          href="https://github.com/anomalyco/bloodshot/blob/dev/CONTRIBUTING.md"
+          ><code>CONTRIBUTING.md</code></a
+        >
+        says Bloodshot does not accept external pull requests, that pull request
+        creation is restricted to collaborators, and that issues should not
+        carry patches, diffs or proposed code changes. "We only review reports,
+        reproductions, and feature suggestions, and we write fixes internally
+        from scratch." A bug you hit is a report, not a patch.
+      </p>
+      <p>
+        And the version: the README warns that Bloodshot is early and "will
+        change a lot, with no backward compatibility before 1.0". It pins Blood
+        0.0.23, and two open issues already ask to bump the toolchain to 0.0.24
+        and 0.0.25, so the ground under it moves with the language.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/anomalyco/bloodshot"
+            >anomalyco/bloodshot</a
+          >: the repository, its README, licence, tags and issue list, read on
+          28 December 2026.
+        </li>
+        <li>
+          <a
+            href="https://github.com/anomalyco/bloodshot/blob/dev/ARCHITECTURE.md"
+            >ARCHITECTURE.md</a
+          >: the pure-function frame model, the five-batch DAG, the frame
+          pipeline and the Metal passes.
+        </li>
+        <li>
+          <a href="https://github.com/anomalyco/bloodshot/blob/dev/AGENTS.md"
+            >AGENTS.md</a
+          >
+          and
+          <a
+            href="https://github.com/anomalyco/bloodshot/blob/dev/skills/bloodshot/SKILL.md"
+            >skills/bloodshot/SKILL.md</a
+          >: the rules for agents, the gate, and the job-by-job references.
+        </li>
+        <li>
+          <a
+            href="https://github.com/anomalyco/bloodshot/blob/dev/CONTRIBUTING.md"
+            >CONTRIBUTING.md</a
+          >
+          and
+          <a href="https://github.com/anomalyco/bloodshot/blob/dev/LICENSE"
+            >LICENSE</a
+          >: no external pull requests, and MIT.
+        </li>
+        <li>
+          <a
+            href="https://github.com/anomalyco/bloodshot/blob/dev/docs/setup.md"
+            >docs/setup.md</a
+          >
+          and
+          <a
+            href="https://github.com/anomalyco/bloodshot/blob/dev/docs/films.md"
+            >docs/films.md</a
+          >: platform requirements, the Linux dependency list, and the two
+          starter films.
+        </li>
+        <li>
+          <a
+            href="https://github.com/anomalyco/bloodshot/blob/dev/changelog/0.1.0.md"
+            >changelog/0.1.0.md</a
+          >
+          and
+          <a
+            href="https://github.com/anomalyco/bloodshot/blob/dev/changelog/0.1.1.md"
+            >changelog/0.1.1.md</a
+          >: what 0.1.0 shipped, and what 0.1.1 added (the Linux build, Homebrew
+          and the AUR package).
+        </li>
+        <li>
+          <a href="https://anoma.ly/release/bloodshot/cli/stable.json"
+            >the stable release manifest</a
+          >: version 0.1.1, both targets, their sizes and hashes, and the
+          published time. The Linux tarball itself was downloaded from it here.
+        </li>
+        <li>
+          <a href="https://github.com/anomalyco/bloodshot/issues/17">#17</a>,
+          <a href="https://github.com/anomalyco/bloodshot/issues/57">#57</a>,
+          <a href="https://github.com/anomalyco/bloodshot/issues/155">#155</a>
+          and
+          <a href="https://github.com/anomalyco/bloodshot/issues/231">#231</a>:
+          the FFmpeg 9 startup failure, the release-video request, and the two
+          toolchain bumps.
+        </li>
+        <li>
+          <a href="https://github.com/anomalyco/blood">anomalyco/blood</a> and
+          <a href="https://blood-lang.org">blood-lang.org</a>: the language
+          Bloodshot is written in, its own pre-alpha warning, and what it claims
+          about compilation, ownership and services.
+        </li>
+      </ul>
+
+      <footer>
+        <p class="muted">
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
