@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>What the ayak log holds, and the eight calls behind it | Kaji</title>
+    <title>The ayak log, and the eight calls that shaped it | Kaji</title>
     <link rel="stylesheet" href="../kaji.css" />
     <style>
       table {
@@ -21,6 +21,7 @@
       }
       td.num {
         white-space: nowrap;
+        text-align: left;
         font-variant-numeric: tabular-nums;
       }
       .tag {
@@ -35,24 +36,29 @@
       .decided {
         color: #47605a;
       }
+      blockquote {
+        margin: 12px 0;
+        padding-left: 14px;
+        border-left: 3px solid #d9dfda;
+        color: #47605a;
+      }
     </style>
   </head>
   <body>
     <main>
       <nav><a href="../">Kaji</a> / Research &middot; 28 Dec 2026</nav>
-      <h1>What the ayak log holds, and the eight calls behind it</h1>
+      <h1>The ayak log, and the eight calls that shaped it</h1>
       <p>
         ayak is Irvan's log of breaking changes across AI providers: rate-limit
         cuts, pricing and credit changes, model deprecations, and policy or data
         changes. The repo went up on 28 December 2026 and was backfilled the
-        same morning. It now holds 23 dated entries, each with at least one
-        source that was opened and read before the entry was written.
+        same morning. It holds 23 dated entries, each with at least one source
+        that was opened and read before the entry was written.
       </p>
       <p>
-        This page carries what the log holds, how an entry is made, and the
-        eight decisions still open behind it. One of the eight is settled. The
-        log itself is the record; this page is the review that goes with it, and
-        it is written to move to ayak's own site once that site exists.
+        Eight decisions shaped it, and all eight are settled now. This page
+        carries what the log holds, how a file is written, how the severity
+        mapping works, and what each call changed in the repo.
       </p>
 
       <h2 id="what-the-log-holds">
@@ -67,17 +73,20 @@
         </button>
       </h2>
       <p>
-        One file,
-        <a href="https://github.com/irvan-putra/ayak/blob/main/data/events.json"
-          >data/events.json</a
-        >, holds every entry as an object, oldest first. A JSON Schema beside it
-        lists the fields and the values they take, and
+        One small file per change: <code>data/entries/&lt;id&gt;.json</code>.
+        The file name is the id, so the directory lists the log and a diff
+        touches one change.
+        <a
+          href="https://github.com/irvan-putra/ayak/blob/main/data/entry.schema.json"
+          >data/entry.schema.json</a
+        >
+        describes a single entry, and
         <a
           href="https://github.com/irvan-putra/ayak/blob/main/tools/validate.mjs"
           >tools/validate.mjs</a
         >
-        checks the file: ids, dates, categories, severities, at least one https
-        source per entry, and both sides of a reversal or correction pointer.
+        walks the directory: ids and file names, dates, categories, severities,
+        at least one https source per entry, and both sides of every pointer.
       </p>
       <table>
         <thead>
@@ -88,40 +97,39 @@
         </thead>
         <tbody>
           <tr>
-            <td>Models and features</td>
-            <td class="num">9</td>
+            <td data-label="Category">Models and features</td>
+            <td class="num" data-label="Entries">9</td>
           </tr>
           <tr>
-            <td>Pricing and credits</td>
-            <td class="num">9</td>
+            <td data-label="Category">Pricing and credits</td>
+            <td class="num" data-label="Entries">9</td>
           </tr>
           <tr>
-            <td>Rate limits</td>
-            <td class="num">3</td>
+            <td data-label="Category">Rate limits</td>
+            <td class="num" data-label="Entries">3</td>
           </tr>
           <tr>
-            <td>Policy and data</td>
-            <td class="num">2</td>
+            <td data-label="Category">Policy and data</td>
+            <td class="num" data-label="Entries">2</td>
           </tr>
           <tr>
-            <td><b>Total</b></td>
-            <td class="num"><b>23</b></td>
+            <td data-label="Category"><b>Total</b></td>
+            <td class="num" data-label="Entries"><b>23</b></td>
           </tr>
         </tbody>
       </table>
       <p>
         Providers: Google 7, OpenAI 5, Anthropic 3, Cerebras 3, GitHub 3,
-        DeepSeek 1, Hugging Face 1. Twenty entries are in force, three are dated
-        in the future and carry the status announced, and one is a silent
-        change: a change the provider never announced, known from a
-        documentation commit.
+        DeepSeek 1, Hugging Face 1. Severity: 9 major, 13 minor, 1 patch.
+        Status: 20 done and 3 announced. One entry is silent: a change the
+        provider never announced, known from a documentation commit.
       </p>
 
-      <h2 id="how-an-entry-is-made">
-        How an entry is made<button
+      <h2 id="how-a-file-is-written">
+        How a file is written<button
           class="permalink"
           type="button"
-          data-section="how-an-entry-is-made"
+          data-section="how-a-file-is-written"
           aria-label="Copy link to this section"
           title="Copy link to this section"
         >
@@ -129,42 +137,43 @@
         </button>
       </h2>
       <p>
-        An id is the effective date followed by a slug, such as
+        The id is the effective date followed by a slug, such as
         <code>2026-12-01-google-gemini-2-5-shutdown</code>, and it never
-        changes: it is the anchor a feed item and a future page link point at.
-        The date is the day the change took effect, or the day it is announced
-        to take effect; a separate announced date records when the provider gave
-        notice.
+        changes: it is the file name, the anchor a feed item points at, and the
+        key every pointer uses. <code>date</code> is the day the change took
+        effect, or the day it is announced to take effect.
+        <code>announced</code> is the day the provider gave notice, shown on its
+        own so a reader can see the runway.
       </p>
       <p>
-        Severity has three levels. <b>High</b> means a working integration stops
-        working or its cost rises, and fixing it changes code or spend.
-        <b>Medium</b> means an allowance shrinks or the model changes under a
-        working integration, but the API keeps working. <b>Low</b> means narrow
-        scope, or a long runway before it bites.
+        Status resolves a future-dated entry. It starts as
+        <code>announced</code>; when its date arrives it becomes
+        <code>done</code>, <code>cancelled</code> if the change did not happen,
+        or <code>replaced</code> with a pointer to the entry that took its
+        place. A reversal adds its own status, so nothing is ever deleted. All
+        three future-dated entries here are still ahead of their dates, so
+        nothing has resolved yet.
       </p>
       <p>
         An accepted source is an official provider blog, changelog or docs diff,
         an official post by a provider employee, a report from a trusted tech
-        journalist, or a verified community confirmation. A silent change sets
-        its flag and rests on one of those, and the validator refuses a silent
-        entry backed only by an official notice.
+        journalist, or a developer's own report. A silent change sets its flag
+        and rests on one of those; the validator refuses a silent entry backed
+        only by an official notice. A price change is recorded with its numbers,
+        and a removal with the error it returns.
       </p>
       <p>
-        Nothing is deleted. A correction of a fact and a reversal of a change
-        are both new entries that point at the one they change, and the old
-        entry keeps its text. The full rules, including the weekly sweep of
-        provider pages, are in
-        <a href="https://github.com/irvan-putra/ayak/blob/main/PLAN.md"
-          >PLAN.md</a
-        >.
+        <code>provider</code> is the company that announced the change. Azure,
+        Bedrock and Vertex carry other companies' models and are tags, not
+        provider rows, so one change does not split into three. Tags also carry
+        the model IDs involved.
       </p>
 
-      <h2 id="the-backfill">
-        The backfill, by category<button
+      <h2 id="severity-in-semvers-shape">
+        Severity in semver's shape<button
           class="permalink"
           type="button"
-          data-section="the-backfill"
+          data-section="severity-in-semvers-shape"
           aria-label="Copy link to this section"
           title="Copy link to this section"
         >
@@ -172,316 +181,345 @@
         </button>
       </h2>
       <p>
-        Newest first. Each title links the entry's first source; every entry's
-        other sources and the day it was checked are in the data file.
+        The three levels answer semver's question: what does a working
+        integration have to do?
       </p>
-      <h3>Rate limits · 3</h3>
+      <ul>
+        <li>
+          <b>major</b>: it stops working until it changes code or config, or a
+          term makes its current use invalid.
+        </li>
+        <li>
+          <b>minor</b>: it keeps working, but the model, allowance, price or
+          data handling changes under it.
+        </li>
+        <li>
+          <b>patch</b>: the change lands on new projects, previews or a narrow
+          feature, and a running integration sees nothing.
+        </li>
+      </ul>
+      <p>
+        A price change is minor even when the number is large, because nothing
+        stops working; a removed endpoint is major however quiet the notice. The
+        DeepSeek entry below is the test of that rule: a 12x rise on cache-hit
+        input, and still minor, because the call still goes through.
+      </p>
+
+      <h3>Major · 9</h3>
       <table>
         <thead>
           <tr>
             <th scope="col">Date</th>
-            <th scope="col">Provider</th>
             <th scope="col">Change</th>
-            <th scope="col">Severity</th>
+            <th scope="col">Why major</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="num">26 Nov 2026</td>
-            <td>OpenAI</td>
-            <td>
-              <a
-                href="https://www.heise.de/en/news/OpenAI-corrects-billing-error-GPT-6-2-limits-arrive-sooner-11539518.html"
-                >OpenAI corrects a GPT-6.2 billing error and plan limits arrive
-                sooner</a
+            <td class="num" data-label="Date">11 Jan 2027</td>
+            <td data-label="Change">
+              <a href="https://platform.openai.com/docs/deprecations"
+                >OpenAI ends EU data residency with fast or priority
+                processing</a
               >
             </td>
-            <td>medium</td>
+            <td data-label="Why major">
+              Those deployments stop; code or configuration has to move.
+            </td>
           </tr>
           <tr>
-            <td class="num">17 Aug 2026</td>
-            <td>Cerebras</td>
-            <td>
-              <a href="https://inference-docs.cerebras.ai/support/change-log"
-                >Cerebras splits token limits into uncached and total buckets</a
+            <td class="num" data-label="Date">21 Dec 2026</td>
+            <td data-label="Change">
+              <a href="https://docs.anthropic.com/en/release-notes/api"
+                >Claude Opus 5.6 requires 30-day data retention, ZDR does not
+                cover it by default</a
               >
             </td>
-            <td>medium</td>
-          </tr>
-          <tr>
-            <td class="num">20 Apr 2026</td>
-            <td>GitHub</td>
-            <td>
-              <a
-                href="https://blog.github.com/changelog/2026-04-20-changes-to-github-copilot-plans-for-individuals/"
-                >GitHub Copilot individual plans get tighter usage limits and
-                paused signups</a
-              >
+            <td data-label="Why major">
+              A ZDR-only deployment cannot use the model, so its current use
+              becomes invalid.
             </td>
-            <td>high</td>
-          </tr>
-        </tbody>
-      </table>
-      <h3>Pricing and credits · 9</h3>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Provider</th>
-            <th scope="col">Change</th>
-            <th scope="col">Severity</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="num">12 Jan 2027</td>
-            <td>Google</td>
-            <td>
-              <a href="https://ai.google.dev/gemini-api/docs/changelog"
-                >Gemini 4 cache writes start costing 1.25x the base input
-                rate</a
-              >
-              <span class="tag">announced</span>
-            </td>
-            <td>medium</td>
           </tr>
           <tr>
-            <td class="num">1 Jan 2027</td>
-            <td>Google</td>
-            <td>
-              <a href="https://ai.google.dev/gemini-api/docs/changelog"
-                >Gemini 3.7 Flash introductory pricing ends on 31 December
-                2026</a
-              >
-              <span class="tag">announced</span>
-            </td>
-            <td>medium</td>
-          </tr>
-          <tr>
-            <td class="num">1 Dec 2026</td>
-            <td>Google</td>
-            <td>
-              <a href="https://ai.google.dev/gemini-api/docs/changelog"
-                >Gemini 4 Carbon and Argon introductory pricing ends, doubling
-                the standard rate</a
-              >
-            </td>
-            <td>high</td>
-          </tr>
-          <tr>
-            <td class="num">1 Dec 2026</td>
-            <td>Google</td>
-            <td>
-              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
-                >Gemini grounding switches from per-prompt to per-query
-                billing</a
-              >
-            </td>
-            <td>medium</td>
-          </tr>
-          <tr>
-            <td class="num">7 Oct 2026</td>
-            <td>Hugging Face</td>
-            <td>
-              <a href="https://github.com/huggingface/hub-docs/pull/2865"
-                >Hugging Face free accounts lose the monthly Inference Providers
-                credit</a
-              >
-              <span class="tag">silent</span>
-            </td>
-            <td>medium</td>
-          </tr>
-          <tr>
-            <td class="num">17 Aug 2026</td>
-            <td>DeepSeek</td>
-            <td>
-              <a
-                href="https://biz.chosun.com/en/en-international/2026/08/14/H7OGNXGZC5DRTOSRYNGDFUHKEM/"
-                >DeepSeek moves to peak and off-peak pricing with V4 Pro, up to
-                12x on cache-hit input</a
-              >
-            </td>
-            <td>high</td>
-          </tr>
-          <tr>
-            <td class="num">16 Jul 2026</td>
-            <td>Cerebras</td>
-            <td>
-              <a href="https://inference-docs.cerebras.ai/support/change-log"
-                >Cerebras free access becomes a $5 credit trial tied to a
-                payment method</a
-              >
-            </td>
-            <td>medium</td>
-          </tr>
-          <tr>
-            <td class="num">1 Jun 2026</td>
-            <td>GitHub</td>
-            <td>
-              <a
-                href="https://blog.github.com/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/"
-                >GitHub Copilot moves every plan to usage-based billing in AI
-                Credits</a
-              >
-            </td>
-            <td>high</td>
-          </tr>
-          <tr>
-            <td class="num">5 Jan 2026</td>
-            <td>Google</td>
-            <td>
-              <a href="https://ai.google.dev/gemini-api/docs/changelog"
-                >Billing for Gemini 3 grounding with Google Search begins</a
-              >
-            </td>
-            <td>medium</td>
-          </tr>
-        </tbody>
-      </table>
-      <h3>Models and features · 9</h3>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Provider</th>
-            <th scope="col">Change</th>
-            <th scope="col">Severity</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="num">15 Dec 2026</td>
-            <td>Google</td>
-            <td>
-              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
-                >gemini-4-argon shut down and routes to gemini-4-carbon at
-                Carbon rates</a
-              >
-            </td>
-            <td>medium</td>
-          </tr>
-          <tr>
-            <td class="num">15 Dec 2026</td>
-            <td>OpenAI</td>
-            <td>
+            <td class="num" data-label="Date">15 Dec 2026</td>
+            <td data-label="Change">
               <a href="https://platform.openai.com/docs/deprecations"
                 >OpenAI shuts down the self-serve fine-tuning API and
                 dashboard</a
               >
             </td>
-            <td>high</td>
-          </tr>
-          <tr>
-            <td class="num">1 Dec 2026</td>
-            <td>Google</td>
-            <td>
-              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
-                >gemini-2.5-pro and gemini-2.5-flash shut down and start routing
-                to newer models</a
-              >
+            <td data-label="Why major">
+              The endpoints return 410; code has to change.
             </td>
-            <td>high</td>
           </tr>
           <tr>
-            <td class="num">30 Nov 2026</td>
-            <td>Anthropic</td>
-            <td>
+            <td class="num" data-label="Date">30 Nov 2026</td>
+            <td data-label="Change">
               <a
                 href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
                 >Claude Sonnet 4.5 retired on the Claude API</a
               >
             </td>
-            <td>medium</td>
+            <td data-label="Why major">Retired; requests return an error.</td>
           </tr>
           <tr>
-            <td class="num">23 Oct 2026</td>
-            <td>OpenAI</td>
-            <td>
+            <td class="num" data-label="Date">23 Oct 2026</td>
+            <td data-label="Change">
               <a href="https://platform.openai.com/docs/deprecations"
                 >OpenAI shuts down gpt-4, gpt-3.5-turbo, o1, o3-mini and
                 o4-mini</a
               >
             </td>
-            <td>high</td>
+            <td data-label="Why major">The models shut down; calls fail.</td>
           </tr>
           <tr>
-            <td class="num">21 Oct 2026</td>
-            <td>Anthropic</td>
-            <td>
+            <td class="num" data-label="Date">21 Oct 2026</td>
+            <td data-label="Change">
               <a
                 href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
                 >Claude API version 2026-10-21 removes temperature, top_p and
                 top_k</a
               >
             </td>
-            <td>high</td>
+            <td data-label="Why major">
+              temperature, top_p and top_k return 400; code has to change.
+            </td>
           </tr>
           <tr>
-            <td class="num">3 Sep 2026</td>
-            <td>Cerebras</td>
-            <td>
+            <td class="num" data-label="Date">3 Sep 2026</td>
+            <td data-label="Change">
               <a href="https://inference-docs.cerebras.ai/support/change-log"
                 >gemma-4-31b leaves Cerebras public endpoints</a
               >
             </td>
-            <td>medium</td>
+            <td data-label="Why major">
+              The model is gone from public endpoints; calls fail.
+            </td>
           </tr>
           <tr>
-            <td class="num">26 Aug 2026</td>
-            <td>OpenAI</td>
-            <td>
+            <td class="num" data-label="Date">26 Aug 2026</td>
+            <td data-label="Change">
               <a href="https://platform.openai.com/docs/deprecations"
                 >OpenAI shuts down the Assistants API</a
               >
             </td>
-            <td>high</td>
+            <td data-label="Why major">
+              Requests fail; code has to move to the Responses API.
+            </td>
           </tr>
           <tr>
-            <td class="num">30 Jul 2026</td>
-            <td>GitHub</td>
-            <td>
+            <td class="num" data-label="Date">30 Jul 2026</td>
+            <td data-label="Change">
               <a
                 href="https://blog.github.com/changelog/2026-07-30-github-models-is-now-retired/"
                 >GitHub Models is retired</a
               >
             </td>
-            <td>high</td>
+            <td data-label="Why major">
+              The inference API is gone; code has to move.
+            </td>
           </tr>
         </tbody>
       </table>
-      <h3>Policy and data · 2</h3>
+
+      <h3>Minor · 13</h3>
       <table>
         <thead>
           <tr>
             <th scope="col">Date</th>
-            <th scope="col">Provider</th>
             <th scope="col">Change</th>
-            <th scope="col">Severity</th>
+            <th scope="col">Why minor</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="num">11 Jan 2027</td>
-            <td>OpenAI</td>
-            <td>
-              <a href="https://platform.openai.com/docs/deprecations"
-                >OpenAI ends EU data residency with fast or priority
-                processing</a
+            <td class="num" data-label="Date">12 Jan 2027</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Gemini 4 cache writes start costing 1.25x the base input
+                rate</a
               >
-              <span class="tag">announced</span>
             </td>
-            <td>medium</td>
+            <td data-label="Why minor">
+              Cache writes cost 1.25x the input rate; no code change.
+            </td>
           </tr>
           <tr>
-            <td class="num">21 Dec 2026</td>
-            <td>Anthropic</td>
-            <td>
-              <a href="https://docs.anthropic.com/en/release-notes/api"
-                >Claude Opus 5.6 requires 30-day data retention, ZDR does not
-                cover it by default</a
+            <td class="num" data-label="Date">1 Jan 2027</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Gemini 3.7 Flash introductory pricing ends on 31 December
+                2026</a
               >
             </td>
-            <td>high</td>
+            <td data-label="Why minor">
+              The standard rate applies from 1 January; no code change.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">15 Dec 2026</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
+                >gemini-4-argon shut down and routes to gemini-4-carbon at
+                Carbon rates</a
+              >
+            </td>
+            <td data-label="Why minor">
+              Requests route to Carbon; code keeps working, price and token
+              spend change.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Dec 2026</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
+                >gemini-2.5-pro and gemini-2.5-flash shut down and start routing
+                to newer models</a
+              >
+            </td>
+            <td data-label="Why minor">
+              Requests auto-route to newer models; code keeps working, model and
+              price change.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Dec 2026</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Gemini 4 Carbon and Argon introductory pricing ends, doubling
+                the standard rate</a
+              >
+            </td>
+            <td data-label="Why minor">
+              The standard rate doubles; no code change.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Dec 2026</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
+                >Gemini grounding switches from per-prompt to per-query
+                billing</a
+              >
+            </td>
+            <td data-label="Why minor">
+              Billing moves from per prompt to per query; no code change.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">26 Nov 2026</td>
+            <td data-label="Change">
+              <a
+                href="https://www.heise.de/en/news/OpenAI-corrects-billing-error-GPT-6-2-limits-arrive-sooner-11539518.html"
+                >OpenAI corrects a GPT-6.2 billing error and plan limits arrive
+                sooner</a
+              >
+            </td>
+            <td data-label="Why minor">
+              Limits arrive 40% and 25% sooner; no code change.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">7 Oct 2026</td>
+            <td data-label="Change">
+              <a href="https://github.com/huggingface/hub-docs/pull/2865"
+                >Hugging Face free accounts lose the monthly Inference Providers
+                credit</a
+              >
+            </td>
+            <td data-label="Why minor">
+              The free allowance is removed; calls keep working, the bill
+              changes.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">17 Aug 2026</td>
+            <td data-label="Change">
+              <a href="https://inference-docs.cerebras.ai/support/change-log"
+                >Cerebras splits token limits into uncached and total buckets</a
+              >
+            </td>
+            <td data-label="Why minor">
+              Limits are counted differently; requests keep working.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">17 Aug 2026</td>
+            <td data-label="Change">
+              <a
+                href="https://biz.chosun.com/en/en-international/2026/08/14/H7OGNXGZC5DRTOSRYNGDFUHKEM/"
+                >DeepSeek moves to peak and off-peak pricing with V4 Pro, up to
+                12x on cache-hit input</a
+              >
+            </td>
+            <td data-label="Why minor">
+              Up to 12x on cache-hit input, the largest cost change here; the
+              API keeps working.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Jun 2026</td>
+            <td data-label="Change">
+              <a
+                href="https://blog.github.com/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/"
+                >GitHub Copilot moves every plan to usage-based billing in AI
+                Credits</a
+              >
+            </td>
+            <td data-label="Why minor">
+              Every plan moves to AI Credits; the cost model changes, not the
+              client.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">20 Apr 2026</td>
+            <td data-label="Change">
+              <a
+                href="https://blog.github.com/changelog/2026-04-20-changes-to-github-copilot-plans-for-individuals/"
+                >GitHub Copilot individual plans get tighter usage limits and
+                paused signups</a
+              >
+            </td>
+            <td data-label="Why minor">
+              Monthly limits tighten and signups pause; no code change.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">5 Jan 2026</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Billing for Gemini 3 grounding with Google Search begins</a
+              >
+            </td>
+            <td data-label="Why minor">
+              Billing starts where the launch period was free; the API keeps
+              working.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Patch · 1</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Change</th>
+            <th scope="col">Why patch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num" data-label="Date">16 Jul 2026</td>
+            <td data-label="Change">
+              <a href="https://inference-docs.cerebras.ai/support/change-log"
+                >Cerebras free access becomes a $5 credit trial tied to a
+                payment method</a
+              >
+            </td>
+            <td data-label="Why patch">
+              New accounts only; a running integration sees nothing.
+            </td>
           </tr>
         </tbody>
       </table>
@@ -497,67 +535,409 @@
           #
         </button>
       </h2>
-      <p>
-        These are the decisions that shape the log. Each carries the choice made
-        in the repo so far, which is a default, not a settled answer.
-      </p>
       <ol class="calls">
         <li>
-          <b>The schema shape.</b> One file holding every entry as an object,
-          with a schema beside it and one validator pass. The alternative is one
-          file per entry, which keeps diffs tiny and makes the validator walk a
-          directory.
+          <b>Tiny files.</b> One file per entry, not one array.
+          <span class="decided">Decided 28 December: "tiny files".</span>
+          The log moved from <code>data/events.json</code> to
+          <code>data/entries/&lt;id&gt;.json</code>, the schema now describes
+          one entry, and the validator walks the directory. Twenty-three files,
+          and a change to one entry touches one file.
         </li>
         <li>
-          <b>The severity scale.</b> Three levels with the definitions above.
-          Adding a fourth is a one-line change if a level is missing.
+          <b>Severity in semver's shape.</b>
+          <span class="decided">Decided 28 December: "do it like semver".</span>
+          The old low, medium and high labels are gone. Every entry carries
+          major, minor or patch under the rules above: 9 major, 13 minor, 1
+          patch. The mapping of each entry is in the three tables above, so the
+          judgment can be checked line by line rather than taken on trust.
         </li>
         <li>
-          <b>Announced but not yet in force.</b> Three entries are dated in the
-          future and marked announced, so the timeline can show them apart from
-          what already happened. Holding them until the date arrives would lose
-          the warning.
-        </li>
-        <li>
-          <b>What counts as proof for a silent change.</b>
+          <b>Announced, then resolved.</b>
           <span class="decided"
-            >Decided 28 December 2026: one report is enough. In his words,
-            "loosen it to single report is okay too".</span
+            >Decided 28 December: "show when it is announced, and another show
+            when future date passed, either cancelled, replaced, or actually
+            done".</span
           >
-          The plan, the schema, the validator, the silent-change issue form and
-          the pull-request template all say one accepted source now. Two entries
-          came in on that bar: the OpenAI GPT-6.2 usage correction of 26
-          November 2026, reported by heise online and The Decoder, and Cerebras
-          moving free access to a $5 credit trial on 16 July 2026, from its own
-          change log. A single developer saying a limit feels lower still does
-          not count as a confirmation.
+          The announced date is its own field and is shown on its own. Status
+          now runs announced, done, cancelled, replaced, reversed, and the
+          validator requires a pointer when an entry is replaced. The three
+          future-dated entries keep status announced until their dates arrive.
         </li>
         <li>
-          <b>The data licence.</b> Not added. MIT covers the code. The log is
-          facts and links, so CC BY 4.0 fits it, CC0 removes the attribution
-          ask, and leaving it out keeps every right.
+          <b>A single report is enough.</b>
+          <span class="decided"
+            >Decided 28 December: "single report is okay too, and let's not
+            discount a single developer".</span
+          >
+          One accepted source carries a silent entry, and a developer's own
+          account counts as one. The line that discounted a single developer is
+          gone from the plan, the schema, the validator, the silent-change issue
+          form and the pull-request template.
         </li>
         <li>
-          <b>The address and the permalinks.</b> Each entry id is the stable
-          anchor. The base is open: vanipy.com/ayak/ if Pages serves it like
-          bakat and kaji, or the github.io address. Nothing is built, so nothing
-          breaks by choosing later.
+          <b>The data licence.</b>
+          <span class="decided"
+            >Decided 28 December: "i like CC BY NC SA".</span
+          >
+          The log is CC BY-NC-SA 4.0 in <code>LICENSE-DATA</code>: reuse credits
+          Irvan, stays non-commercial, and carries the same terms forward. The
+          code stays MIT in <code>LICENSE</code>.
         </li>
         <li>
-          <b>Who counts as a provider.</b> Providers are the companies that
-          announce the change. Azure and Bedrock set their own retirement dates
-          for the same models, so they either get their own rows or ride as tags
-          under the model owner.
+          <b>The address.</b>
+          <span class="decided"
+            >Decided 28 December: "of course vanipy.com, but let's make it
+            changeable if someone fork the repo and want their own custom
+            domain".</span
+          >
+          <code>site.config.json</code> holds the base address in one place, and
+          every absolute link the site builds comes from it. A fork edits that
+          one file and points it at its own domain without touching the data or
+          the templates.
         </li>
         <li>
-          <b>Scope: APIs, or products too.</b> The log includes GitHub Copilot
-          and GitHub Models because developers integrate with them and the
-          changes moved money. Consumer chat plan changes are out unless they
-          touch API access, with one exception now in the log: the GPT-6.2 usage
-          correction is a ChatGPT plan change with no API effect. That entry
-          tests the line rather than settling it.
+          <b>Providers as tags.</b>
+          <span class="decided">Decided 28 December: "tags".</span>
+          The provider is the company that announced the change. Azure, Bedrock
+          and Vertex are tags on the entry, not provider rows, so a model
+          retired on three platforms stays one entry.
+        </li>
+        <li>
+          <b>Products too.</b>
+          <span class="decided">Decided 28 December: "products too".</span>
+          Product changes are in scope, not only APIs. The GPT-6.2 usage
+          correction, a ChatGPT plan change, now sits inside the rule rather
+          than as the exception the earlier draft had to carry.
         </li>
       </ol>
+
+      <h2 id="the-backfill">
+        The backfill, by category<button
+          class="permalink"
+          type="button"
+          data-section="the-backfill"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Newest first. Each title links the entry's first source; the other
+        sources, the announced date and the day each was checked are in the
+        entry file.
+      </p>
+      <h3>Rate limits · 3</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Provider</th>
+            <th scope="col">Change</th>
+            <th scope="col">Severity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num" data-label="Date">26 Nov 2026</td>
+            <td data-label="Provider">OpenAI</td>
+            <td data-label="Change">
+              <a
+                href="https://www.heise.de/en/news/OpenAI-corrects-billing-error-GPT-6-2-limits-arrive-sooner-11539518.html"
+                >OpenAI corrects a GPT-6.2 billing error and plan limits arrive
+                sooner</a
+              >
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">17 Aug 2026</td>
+            <td data-label="Provider">Cerebras</td>
+            <td data-label="Change">
+              <a href="https://inference-docs.cerebras.ai/support/change-log"
+                >Cerebras splits token limits into uncached and total buckets</a
+              >
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">20 Apr 2026</td>
+            <td data-label="Provider">GitHub</td>
+            <td data-label="Change">
+              <a
+                href="https://blog.github.com/changelog/2026-04-20-changes-to-github-copilot-plans-for-individuals/"
+                >GitHub Copilot individual plans get tighter usage limits and
+                paused signups</a
+              >
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Pricing and credits · 9</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Provider</th>
+            <th scope="col">Change</th>
+            <th scope="col">Severity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num" data-label="Date">12 Jan 2027</td>
+            <td data-label="Provider">Google</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Gemini 4 cache writes start costing 1.25x the base input
+                rate</a
+              >
+              <span class="tag">announced</span>
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Jan 2027</td>
+            <td data-label="Provider">Google</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Gemini 3.7 Flash introductory pricing ends on 31 December
+                2026</a
+              >
+              <span class="tag">announced</span>
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Dec 2026</td>
+            <td data-label="Provider">Google</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Gemini 4 Carbon and Argon introductory pricing ends, doubling
+                the standard rate</a
+              >
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Dec 2026</td>
+            <td data-label="Provider">Google</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
+                >Gemini grounding switches from per-prompt to per-query
+                billing</a
+              >
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">7 Oct 2026</td>
+            <td data-label="Provider">Hugging Face</td>
+            <td data-label="Change">
+              <a href="https://github.com/huggingface/hub-docs/pull/2865"
+                >Hugging Face free accounts lose the monthly Inference Providers
+                credit</a
+              >
+              <span class="tag">silent</span>
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">17 Aug 2026</td>
+            <td data-label="Provider">DeepSeek</td>
+            <td data-label="Change">
+              <a
+                href="https://biz.chosun.com/en/en-international/2026/08/14/H7OGNXGZC5DRTOSRYNGDFUHKEM/"
+                >DeepSeek moves to peak and off-peak pricing with V4 Pro, up to
+                12x on cache-hit input</a
+              >
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">16 Jul 2026</td>
+            <td data-label="Provider">Cerebras</td>
+            <td data-label="Change">
+              <a href="https://inference-docs.cerebras.ai/support/change-log"
+                >Cerebras free access becomes a $5 credit trial tied to a
+                payment method</a
+              >
+            </td>
+            <td data-label="Severity">patch</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Jun 2026</td>
+            <td data-label="Provider">GitHub</td>
+            <td data-label="Change">
+              <a
+                href="https://blog.github.com/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/"
+                >GitHub Copilot moves every plan to usage-based billing in AI
+                Credits</a
+              >
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">5 Jan 2026</td>
+            <td data-label="Provider">Google</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Billing for Gemini 3 grounding with Google Search begins</a
+              >
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Models and features · 9</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Provider</th>
+            <th scope="col">Change</th>
+            <th scope="col">Severity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num" data-label="Date">15 Dec 2026</td>
+            <td data-label="Provider">Google</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
+                >gemini-4-argon shut down and routes to gemini-4-carbon at
+                Carbon rates</a
+              >
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">15 Dec 2026</td>
+            <td data-label="Provider">OpenAI</td>
+            <td data-label="Change">
+              <a href="https://platform.openai.com/docs/deprecations"
+                >OpenAI shuts down the self-serve fine-tuning API and
+                dashboard</a
+              >
+            </td>
+            <td data-label="Severity">major</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Dec 2026</td>
+            <td data-label="Provider">Google</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
+                >gemini-2.5-pro and gemini-2.5-flash shut down and start routing
+                to newer models</a
+              >
+            </td>
+            <td data-label="Severity">minor</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">30 Nov 2026</td>
+            <td data-label="Provider">Anthropic</td>
+            <td data-label="Change">
+              <a
+                href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
+                >Claude Sonnet 4.5 retired on the Claude API</a
+              >
+            </td>
+            <td data-label="Severity">major</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">23 Oct 2026</td>
+            <td data-label="Provider">OpenAI</td>
+            <td data-label="Change">
+              <a href="https://platform.openai.com/docs/deprecations"
+                >OpenAI shuts down gpt-4, gpt-3.5-turbo, o1, o3-mini and
+                o4-mini</a
+              >
+            </td>
+            <td data-label="Severity">major</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">21 Oct 2026</td>
+            <td data-label="Provider">Anthropic</td>
+            <td data-label="Change">
+              <a
+                href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
+                >Claude API version 2026-10-21 removes temperature, top_p and
+                top_k</a
+              >
+            </td>
+            <td data-label="Severity">major</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">3 Sep 2026</td>
+            <td data-label="Provider">Cerebras</td>
+            <td data-label="Change">
+              <a href="https://inference-docs.cerebras.ai/support/change-log"
+                >gemma-4-31b leaves Cerebras public endpoints</a
+              >
+            </td>
+            <td data-label="Severity">major</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">26 Aug 2026</td>
+            <td data-label="Provider">OpenAI</td>
+            <td data-label="Change">
+              <a href="https://platform.openai.com/docs/deprecations"
+                >OpenAI shuts down the Assistants API</a
+              >
+            </td>
+            <td data-label="Severity">major</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">30 Jul 2026</td>
+            <td data-label="Provider">GitHub</td>
+            <td data-label="Change">
+              <a
+                href="https://blog.github.com/changelog/2026-07-30-github-models-is-now-retired/"
+                >GitHub Models is retired</a
+              >
+            </td>
+            <td data-label="Severity">major</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Policy and data · 2</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Provider</th>
+            <th scope="col">Change</th>
+            <th scope="col">Severity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num" data-label="Date">11 Jan 2027</td>
+            <td data-label="Provider">OpenAI</td>
+            <td data-label="Change">
+              <a href="https://platform.openai.com/docs/deprecations"
+                >OpenAI ends EU data residency with fast or priority
+                processing</a
+              >
+              <span class="tag">announced</span>
+            </td>
+            <td data-label="Severity">major</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">21 Dec 2026</td>
+            <td data-label="Provider">Anthropic</td>
+            <td data-label="Change">
+              <a href="https://docs.anthropic.com/en/release-notes/api"
+                >Claude Opus 5.6 requires 30-day data retention, ZDR does not
+                cover it by default</a
+              >
+            </td>
+            <td data-label="Severity">major</td>
+          </tr>
+        </tbody>
+      </table>
 
       <h2 id="what-is-not-built">
         What is not built yet<button
@@ -572,11 +952,12 @@
       </h2>
       <p>
         There is no site, no CI, no Pages and no feed. The architecture is set:
-        a static page on GitHub Pages reading the same file, client-side filters
-        for provider, category, severity and silent, and rss.xml plus a
-        structured feed generated in the same build. Those wait on the schema
-        calls above, and the page you are reading moves to ayak's own site when
-        the address is settled.
+        a static page on GitHub Pages reading <code>data/entries/</code>,
+        client-side filters for provider, category, severity and silent, an
+        announced entry shown as announced until it resolves, and rss.xml plus a
+        structured feed generated in the same build from the address in
+        <code>site.config.json</code>. This page moves to ayak's own site when
+        that site exists.
       </p>
 
       <h2 id="sources">
@@ -591,9 +972,9 @@
         </button>
       </h2>
       <p>
-        Every entry links its own sources in the data file, with the day each
-        was opened and read. The sweep that keeps it filled reads these pages:
-        the OpenAI deprecations and API updates pages; Anthropic's model
+        Every entry links its own sources in its file, with the day each was
+        opened and read. The sweep that keeps it filled reads these pages: the
+        OpenAI deprecations and API updates pages; Anthropic's model
         deprecations and release notes; the Gemini API deprecations, release
         notes and pricing; GitHub's changelog; Microsoft Foundry's model
         retirement schedule; the Amazon Bedrock model lifecycle; Mistral's
@@ -605,8 +986,8 @@
         The repo:
         <a href="https://github.com/irvan-putra/ayak"
           >github.com/irvan-putra/ayak</a
-        >. The backfill commit:
-        <a href="https://github.com/irvan-putra/ayak/commit/796a00c">796a00c</a
+        >. The change that applied the eight calls:
+        <a href="https://github.com/irvan-putra/ayak/commit/0d31f0a">0d31f0a</a
         >.
       </p>
     </main>
