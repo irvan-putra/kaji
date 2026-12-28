@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Putting an agent on WhatsApp without risking your number</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .callout {
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-left: 4px solid #176b60;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 18px 0;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 10px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #3c4a44;
+        background: #fbfaf6;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        margin: 14px 0;
+        background: white;
+      }
+      .tbl th,
+      .tbl td {
+        border: 1px solid #cbd8d1;
+        padding: 7px 9px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .tbl th {
+        background: #eef4f1;
+      }
+      .mark {
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #176b60;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">Kaji</a> / WhatsApp number for an agent / 28 Dec 2026
+      </nav>
+      <p class="tag">
+        DECISION · OPENCLAW ON WHATSAPP · CHECKED 28 DEC 2026 · AI-WRITTEN
+      </p>
+      <h1>Putting an agent on WhatsApp without risking your number</h1>
+
+      <p>
+        Irvan spent twenty minutes on 28 December asking how to run OpenClaw on
+        WhatsApp without putting his own number at risk, then asked for it as a
+        page. This is the decision, not a survey: which number the agent should
+        live on, what each route costs, and what each one gives up.
+      </p>
+
+      <div class="callout">
+        <b>Short version.</b> The agent connects the way WhatsApp Web does, so
+        the account it uses is the thing that gets banned, not the software. The
+        only route that moves the ban off you is whasp, which brings its own
+        number and charges $49 per number per 30 days, and pays for it by
+        forbidding outbound-first messages and groups, which is most of a
+        personal assistant's job. So the practical answer is a second number you
+        own, kept out of your Meta Account, with the ban treated as a real cost
+        and a replacement plan. The hosted-session providers, Whapi.Cloud,
+        Green-API and Polymorfa, are reliability and tooling, not safety: the
+        number is still yours and the ban still lands on it.
+      </div>
+
+      <h2 id="why-the-risk-is-structural">
+        Why the risk is structural<button
+          type="button"
+          class="permalink"
+          data-section="why-the-risk-is-structural"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> OpenClaw's own documentation says it
+        "connects to WhatsApp as a linked device through WhatsApp Web
+        (Baileys)", and lists two deployment patterns: a dedicated number, which
+        it marks as recommended, and your personal number with self-chat mode.
+        Baileys, the library underneath, describes itself as a socket-based API
+        for the WhatsApp Web protocol and is built by reverse engineering it; it
+        is not Meta software and has no agreement with Meta.
+      </p>
+      <p>
+        <span class="mark">measured</span> WhatsApp's terms forbid the shape of
+        that use twice over: users must not reverse engineer or gain
+        unauthorised access to the service, and must not create software or APIs
+        that function substantially the same as the service and offer them to
+        third parties. Enforcement lands on the WhatsApp account that is linked,
+        because that is the account. The evidence for that on OpenClaw
+        specifically, including a gateway that crash-looped into 3,500 reconnect
+        attempts and had its account restricted for 72 hours, is on
+        <a href="../whatsapp-third-party-assistants/"
+          >the page about WhatsApp closing to other assistants</a
+        >, which also covers Meta's rule and the regulators that have ordered it
+        open. This page does not repeat that; it starts from the conclusion:
+        whichever number the agent uses, that number is what is at risk.
+      </p>
+
+      <h2 id="the-routes">
+        The routes, with what each costs and gives up<button
+          type="button"
+          class="permalink"
+          data-section="the-routes"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <div class="scroll">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>What it costs</th>
+              <th>Whose number</th>
+              <th>What you give up</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Your own second number, linked straight to OpenClaw</td>
+              <td>
+                The SIM or eSIM plan; no platform fee. OpenClaw's own WhatsApp
+                plugin is free.
+              </td>
+              <td>Yours, new</td>
+              <td>
+                Nothing on features. The ban lands on that number, so you lose
+                the number and re-pair.
+              </td>
+            </tr>
+            <tr>
+              <td>Whapi.Cloud (hosted session)</td>
+              <td>
+                $29 a month against a $40 list price with a 33% off badge, per
+                number, on the annual billing toggle; a free development tier
+                with 5 active conversations a month and 150 messages a day.
+              </td>
+              <td>Yours</td>
+              <td>
+                Nothing on features that matters here: groups, channels and
+                webhooks are included. The ban is still yours.
+              </td>
+            </tr>
+            <tr>
+              <td>Green-API (hosted session)</td>
+              <td>
+                A free Developer plan: one instance, three chats. Business,
+                Ultra and Boost are paid per instance; the tariff page lists
+                limits rather than prices.
+              </td>
+              <td>Yours</td>
+              <td>Same as Whapi: tooling and stability, not safety.</td>
+            </tr>
+            <tr>
+              <td>Polymorfa (hosted session)</td>
+              <td>
+                Free tier with one connection and 120+ actions; Standard at 25
+                credits per connection per online day; Pro at 36. Credits are
+                priced on their own calculator.
+              </td>
+              <td>Yours</td>
+              <td>
+                Same again. Note the conflict of interest: Polymorfa is
+                recommended in Baileys' own README by a Baileys maintainer who
+                co-founded it.
+              </td>
+            </tr>
+            <tr>
+              <td>whasp</td>
+              <td>$49 per number per 30 days, from a prepaid balance.</td>
+              <td>Theirs</td>
+              <td>
+                End users must write first, and there are no groups, no replies
+                to a specific message, no reactions, no typing or read receipts,
+                no voice notes. A ban is replaced free in about fifteen minutes.
+              </td>
+            </tr>
+            <tr>
+              <td>Renting a stranger's number</td>
+              <td>Whatever the marketplace charges.</td>
+              <td>Someone else's</td>
+              <td>
+                Your account is now their identity. Their number and their Meta
+                Account carry your ban.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="keeping-a-second-number-clean">
+        What keeping a second number out of your Meta Account takes<button
+          type="button"
+          class="permalink"
+          data-section="keeping-a-second-number-clean"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> WhatsApp's help centre is explicit:
+        adding WhatsApp to a Meta Account is optional, and it only happens if
+        you choose to add it, or if it was previously in the same Accounts
+        Center. A number bought for the agent and never added is therefore
+        outside it.
+      </p>
+      <p>
+        In practice that means: a fresh number, not one recycled from a phone
+        you have used; not added to your Meta Account, and not attached to your
+        Facebook or Instagram; and set up on its own, so nothing about the
+        registration matches your main account. If it was ever inside an
+        Accounts Center, adding it again is automatic, so a second-hand number
+        is a bad starting point.
+      </p>
+
+      <h2 id="the-meta-account-question">
+        The Meta Account question<button
+          type="button"
+          class="permalink"
+          data-section="the-meta-account-question"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <span class="mark">measured</span> WhatsApp joins your Meta Account only
+        if you add it; the help centre says so twice. Once added, WhatsApp and
+        Meta share information across profiles, and removing it stops that
+        sharing within 24 hours, with up to seven days for copies to clear from
+        Meta's systems.
+      </p>
+      <p>
+        <span class="mark">measured</span> Meta's Account Integrity policy says
+        it may restrict or disable accounts that are "owned by the same person
+        or entity as an account that has been disabled", and accounts "created
+        or repurposed to evade a previous account or entity removal". That is
+        the mechanism behind the worry: one profile's enforcement can reach the
+        others, because Meta is entitled to treat common ownership as the link.
+      </p>
+      <p>
+        <span class="mark">argued</span> What Meta does not publish is how it
+        decides that two accounts belong to the same person, or whether a
+        WhatsApp account inside a Meta Account is treated the same way as a
+        Facebook profile. So the accurate statement is: the policy allows it,
+        the linking rules are undisclosed, and the safe reading is that anything
+        inside your Meta Account shares your fate. That is the argument for a
+        number with no thread back to you. It is also the argument against
+        renting someone else's number, where the thread runs to a stranger.
+      </p>
+
+      <h2 id="what-the-limits-cost">
+        What the limits cost a personal assistant in Jakarta<button
+          type="button"
+          class="permalink"
+          data-section="what-the-limits-cost"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The job he described is a personal assistant: reminders that arrive on
+        their own, messages to people he knows, and being in the group chats
+        where plans get made. Two of whasp's limits cut straight through it.
+      </p>
+      <ul>
+        <li>
+          <b>No outbound-first</b> means the agent cannot start a conversation,
+          so a reminder, a nudge or a follow-up has to wait for him to write
+          first. A reminder that needs a prompt is not a reminder.
+        </li>
+        <li>
+          <b>No groups</b> removes the family, work and community chats where
+          most coordination in Jakarta actually happens, and with them any
+          ability to answer a question asked in a group.
+        </li>
+      </ul>
+      <p>
+        Neither limit applies to the routes where the number is yours. That is
+        the whole shape of the trade: the safety is bought with the two
+        capabilities the assistant exists for.
+      </p>
+
+      <h2 id="recommendation">
+        The recommendation, and its trade<button
+          type="button"
+          class="permalink"
+          data-section="recommendation"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <b
+          >Buy a second number, keep it out of the Meta Account, and link it to
+          OpenClaw directly.</b
+        >
+        It costs the SIM and nothing else, it keeps groups and outbound-first,
+        and the thing at risk is a number you can replace rather than an
+        identity. Accept that the ban is real and probable enough to plan for:
+        keep the number's recovery details, expect to re-pair, and do not put
+        anything on that number you cannot move.
+      </p>
+      <p>
+        <b>The trade</b>: a second number is still a number that can be lost,
+        and a lost number means re-registering and re-pairing, plus whatever
+        conversations were on it. If losing the channel for a day is worse than
+        losing groups, then whasp at $49 per 30 days is the only route that
+        removes the ban from you, and it is only suitable for inbound-first
+        support flows, not for the assistant he described.
+      </p>
+      <p>
+        <b>Do not rent a stranger's number.</b> It moves the ban onto their
+        identity and their Meta Account, which is worse than the problem it
+        solves, and it is the one route where the harm lands on someone who did
+        not choose it.
+      </p>
+      <p>
+        <b>Do not pay for a hosted session expecting safety.</b> Whapi.Cloud,
+        Green-API and Polymorfa host the connection and handle protocol changes,
+        which is worth money if reliability is the problem. None of them changes
+        whose number is linked, so none of them changes who gets banned.
+      </p>
+
+      <h2 id="verified-and-claimed">
+        What is verified, and what is vendor claim<button
+          type="button"
+          class="permalink"
+          data-section="verified-and-claimed"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <span class="mark">verified</span> The connection method, the
+          dedicated-number recommendation and the personal-number mode are
+          OpenClaw's own documentation; Baileys' unofficial status is its own
+          repository; the terms language is WhatsApp's; the Meta Account
+          optionality is WhatsApp's help centre; the enforcement wording is
+          Meta's Account Integrity policy. All read on 28 December 2026.
+        </li>
+        <li>
+          <span class="mark">vendor claim</span> Every price on this page is
+          what the vendor publishes today and can change without notice. Whapi's
+          $29 and $40 appear together with a 33% badge on its billing toggle, so
+          the split between annual and monthly is read from that display, not
+          stated in words. Polymorfa's credits are priced elsewhere on its site,
+          so the credit figures here are not a dollar amount.
+        </li>
+        <li>
+          <span class="mark">vendor claim</span> whasp's promise that "a ban
+          never lands on you" and its free replacement are its own words, not
+          something tested here.
+        </li>
+        <li>
+          <span class="mark">reports</span> That people rent other people's
+          numbers through marketplaces is reported practice, not something this
+          page could source to a policy or a vendor.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://docs.openclaw.ai/channels/whatsapp"
+            >WhatsApp - OpenClaw</a
+          >: the linked-device connection through WhatsApp Web and Baileys, the
+          QR-only login, and the dedicated-number and personal-number deployment
+          patterns.
+        </li>
+        <li>
+          <a href="https://github.com/WhiskeySockets/Baileys"
+            >WhiskeySockets/Baileys</a
+          >: the library, its own description, and the maintainer's
+          recommendation of Polymorfa.
+        </li>
+        <li>
+          <a href="https://www.whatsapp.com/legal/terms-of-service"
+            >WhatsApp Terms of Service</a
+          >: the acceptable-use section, including the bans on reverse
+          engineering, unauthorised access and software that functions
+          substantially the same as the service.
+        </li>
+        <li>
+          <a href="https://faq.whatsapp.com/2957533991082921"
+            >About managing WhatsApp info in your Meta Account</a
+          >: that adding WhatsApp is optional, and what happens on removal.
+        </li>
+        <li>
+          <a href="https://www.meta.com/help/meta-account/25751052077902049/"
+            >Adding WhatsApp to a Meta Account</a
+          >: what a Meta Account is and what adding WhatsApp shares.
+        </li>
+        <li>
+          <a
+            href="https://transparency.meta.com/policies/community-standards/account-integrity"
+            >Account Integrity</a
+          >: Meta's policy on restricting accounts owned by the same person as a
+          disabled account, and on accounts created to evade removal.
+        </li>
+        <li>
+          <a href="https://whapi.cloud/price">Whapi.Cloud pricing</a>: $29 a
+          month against a $40 list price with 33% off, per number, the free
+          development tier and its limits.
+        </li>
+        <li>
+          <a href="https://green-api.com/en/docs/about-tariffs/"
+            >GREEN-API plans</a
+          >: the free Developer plan, one instance, three chats, and the paid
+          plans priced per instance.
+        </li>
+        <li>
+          <a href="https://polymorfa.com/pricing">Polymorfa pricing</a>: the
+          free tier, Standard at 25 credits per connection per online day and
+          Pro at 36.
+        </li>
+        <li>
+          <a href="https://whasp.ai/pricing">whasp pricing</a>: $49 per number
+          every 30 days, the limits on outbound messages and groups, the free
+          replacement after a ban, and its statement that each number is a
+          personal account on a phone it runs.
+        </li>
+      </ul>
+
+      <footer>
+        Written 28 Dec 2026 from the pages above, all read that day. Prices are
+        the vendors' published figures and change without notice; the ban
+        mechanics are WhatsApp's terms and Meta's policies, not a test of what
+        happens in practice. Nothing here was run against a live number.
+        <br />
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </footer>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
