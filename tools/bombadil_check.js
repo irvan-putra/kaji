@@ -21,7 +21,7 @@
 const fs = require("fs"),
   path = require("path"),
   { spawn, spawnSync } = require("child_process"),
-  { server } = require("./a11y_check.js");
+  { pages, server } = require("./a11y_check.js");
 
 const ROOT = path.join(__dirname, "..");
 const BIN = path.join(ROOT, ".tools", "bin", "bombadil");
@@ -58,6 +58,8 @@ const MAX_BUFFER = 64 * 1024 * 1024;
  * @property {number} [states]
  * @property {[string, number][]} [actions]
  * @property {string[]} [locations]
+ * @property {{total: number, reached: string[], missed: string[]}} [pages] every page the site
+ *   has, which of them the run reached, and which it did not
  * @property {number} [seconds]
  * @property {Broken[]} [violations]
  * @property {string} [output] what bombadil itself said
@@ -195,6 +197,51 @@ function explored(json) {
 }
 
 /**
+ * Which of the site's pages the run reached. The page list is fixed, and it is the one the
+ * accessibility check walks, so a run that covered a corner of the site says so instead of passing
+ * as though it had seen all of it. A pass that cannot tell "all good" from "never got there" is
+ * not a pass (Irvan, 28 Dec 2026).
+ * @param {string[]} locations every URL the run reached
+ * @returns {{total: number, reached: string[], missed: string[]}}
+ */
+function coverage(locations) {
+  const seen = new Set(
+    locations.map((one) => {
+      try {
+        return new URL(one).pathname;
+      } catch {
+        return one;
+      }
+    }),
+  );
+  const all = pages().map((page) => page.url);
+  return {
+    total: all.length,
+    reached: all.filter((url) => seen.has(url)),
+    missed: all.filter((url) => !seen.has(url)),
+  };
+}
+
+/**
+ * The pages line: how much of the site this run actually drove, and which pages it never opened.
+ * @param {{total: number, reached: string[], missed: string[]}|undefined} walked
+ * @returns {string} one line, or nothing when there is no page list to compare against
+ */
+function walkedLine(walked) {
+  if (!walked || !walked.total) return "";
+  if (!walked.missed.length)
+    return "bombadil: every one of the " + walked.total + " pages was reached";
+  return (
+    "bombadil: reached " +
+    walked.reached.length +
+    " of " +
+    walked.total +
+    " pages in the time it had; not reached: " +
+    walked.missed.join(", ")
+  );
+}
+
+/**
  * The property violations a trace records, in the order the run found them.
  * @param {string} json
  * @returns {Broken[]}
@@ -286,6 +333,7 @@ async function main(seconds) {
     states: seen.states,
     actions: seen.actions,
     locations: seen.locations,
+    pages: coverage(seen.locations),
     seconds,
   };
 }
@@ -340,6 +388,7 @@ function report(r) {
           r.seconds || 0,
         ),
     );
+    console.log(walkedLine(r.pages));
     return 0;
   }
   const broken = r.violations || [];
@@ -404,6 +453,7 @@ module.exports = {
   DEFAULT_SECONDS,
   TRACE,
   chromeEnv,
+  coverage,
   entry,
   explored,
   flag,
@@ -414,4 +464,5 @@ module.exports = {
   serve,
   summary,
   violations,
+  walkedLine,
 };
