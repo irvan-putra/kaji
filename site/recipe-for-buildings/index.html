@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Recipe for buildings: a house an engineer can open</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      td.num,
+      th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      pre {
+        overflow-x: auto;
+        background: #fffdf8;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        padding: 16px 18px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      pre code {
+        font-size: inherit;
+      }
+      .verdict {
+        font-size: 14px;
+        color: #47605a;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Repo note &middot; 28 Dec 2026</nav>
+      <h1>Recipe for buildings: a house an engineer can open</h1>
+      <p>
+        Christoforus Yoga Haryanto published
+        <a href="https://github.com/cyharyanto/recipe-for-buildings"
+          >recipe-for-buildings</a
+        >
+        on 28 December 2026, at 10:38 WIB. It is a method for getting from "what
+        could we build on this plot" to a draft a licensed engineer can open,
+        measure, change and check, with an AI assistant doing the repeated
+        checking. MIT licence, one worked building, three commits on
+        <code>main</code>, two pull requests still open.
+      </p>
+      <p>
+        This is the recipe that
+        <a href="../house-you-can-age-in/">the earlier note</a> was waiting for.
+        That page was written six minutes before the repository appeared, and
+        said so: the pipeline was his report, and none of his files had been
+        seen. The files can be opened now.
+      </p>
+
+      <div class="callout">
+        <b>Short version.</b> A skill, nine guides, eleven tools, eight judging
+        rubrics and one complete building: a house on two 6 x 15 m plots that
+        can be split into two homes. From one set of data it produces a SketchUp
+        file of components, a second file holding every reinforcing bar, a GLB
+        for Blender, a 25-page drawing set in Indonesian, a quantities workbook,
+        and the calculation reports. A script gate stops the drawings from being
+        written until the checks pass, and nine of its 34 checks are proved by a
+        fault planted on purpose. I ran the tests, the check and the trial here:
+        they pass in 17 and 51 seconds. No engineer has looked at the house, and
+        the word IFC does not appear in the repository.
+        <b>Checked 28 Dec 2026</b> at commit <code>c37a6ab</code>.
+      </div>
+
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        An <a href="https://agentskills.io">agent skill</a> called
+        <code>design-buildings</code>, wrapped in the files of an agent recipe:
+        three agent definitions, five starting prompts, eight judges and a
+        <code>SYSTEM.md</code> of sixteen rules that hold on every run. The
+        recipe format is
+        <a href="https://github.com/introspection-org/recipes"
+          >introspection-org/recipes</a
+        >, the same shape as his
+        <a href="https://github.com/cyharyanto/recipe-for-unreal-engine"
+          >recipe-for-unreal-engine</a
+        >, which the README credits as the model.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">In the repository</th>
+              <th scope="col">What it holds</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="In the repository">
+                <code>skills/design-buildings/</code>
+              </td>
+              <td data-label="What it holds">
+                The method: <code>SKILL.md</code>, nine guides, eleven Python
+                tools, and one file of Indonesian numbers
+              </td>
+            </tr>
+            <tr>
+              <td data-label="In the repository">
+                <code>examples/twin-house/</code>
+              </td>
+              <td data-label="What it holds">
+                A whole building as data and code, with its checks, the faults
+                that test them, and everything that came out
+              </td>
+            </tr>
+            <tr>
+              <td data-label="In the repository">
+                <code>agents/</code>, <code>prompts/</code>,
+                <code>judges/</code>, <code>SYSTEM.md</code>
+              </td>
+              <td data-label="What it holds">
+                Who does what: a default agent, a developer, a room inspector;
+                starting points for a request, a change or a review; eight
+                rubrics with a pass condition each; the rules of every run
+              </td>
+            </tr>
+            <tr>
+              <td data-label="In the repository">
+                <code>scripts/check.sh</code>
+              </td>
+              <td data-label="What it holds">
+                Everything that can be checked without SketchUp or Blender, run
+                by CI on every pull request
+              </td>
+            </tr>
+            <tr>
+              <td data-label="In the repository">
+                <code>tests/</code>
+              </td>
+              <td data-label="What it holds">
+                Eight files, twenty assertions, run as plain Python with no
+                framework
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        It needs an assistant that runs programs: Python 3.10 or newer, and a
+        Windows machine or WSL for the SketchUp file, because SketchUp's own
+        library writes it. The cover picture needs Blender. The repository says
+        what it was tested on: WSL2, one house, one country's standards and
+        Claude Code.
+      </p>
+      <p>
+        The distinction the whole thing is built on is stated at the front and
+        tested in <code>test_house.py</code>: an <b>outcome</b> binds every
+        building, a <b>mechanism</b> is one way to reach it that may be
+        replaced, and an <b>example</b> is what this one house did. The twin
+        house's 75 mm gap to the side line is an example, and the test fails if
+        a guide starts treating it as a rule.
+      </p>
+
+      <h2 id="why-a-picture-is-not-a-plan">
+        Why a picture is not a plan<button
+          class="permalink"
+          type="button"
+          data-section="why-a-picture-is-not-a-plan"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The problem it names is the one in the earlier note: somebody asks an AI
+        for a picture of their dream house, brings it to an engineer, and the
+        engineer has to begin again, because the picture has no sizes, no
+        columns, no drains, and the next picture shows a different house.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">An AI picture</th>
+              <th scope="col">What this produces instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="An AI picture">looks like a wall</td>
+              <td data-label="What this produces instead">
+                a wall with a thickness, a named material and a door of a size
+                that is sold in that country
+              </td>
+            </tr>
+            <tr>
+              <td data-label="An AI picture">cannot be measured</td>
+              <td data-label="What this produces instead">
+                drawings to scale and a model in metres
+              </td>
+            </tr>
+            <tr>
+              <td data-label="An AI picture">
+                can only be made again, not changed
+              </td>
+              <td data-label="What this produces instead">
+                components and data, so one door changed is every door changed
+              </td>
+            </tr>
+            <tr>
+              <td data-label="An AI picture">hides what does not work</td>
+              <td data-label="What this produces instead">
+                says what fails, what sits close to its limit, and what nobody
+                has calculated
+              </td>
+            </tr>
+            <tr>
+              <td data-label="An AI picture">
+                ends the conversation with the engineer
+              </td>
+              <td data-label="What this produces instead">
+                starts it, with the calculation rule by rule
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The order of the work is the other half of the argument. Taste comes
+        first and is free: sketches, unchecked, named as sketches, because
+        nobody can say what they want before they see it. Then physics before
+        rooms, because in this very house the columns, the earthquake gap, the
+        pipe shafts and the storey height arrived after the rooms were agreed
+        and each of them moved doors and stairs. Then proof: from the working
+        draft on, every check runs again after every change.
+      </p>
+
+      <h2 id="the-gate">
+        The gate, and what stands outside it<button
+          class="permalink"
+          type="button"
+          data-section="the-gate"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        This is the part worth copying. Advice is forgotten under pressure, and
+        a plan that cannot be built looks as convincing as one that can, so good
+        practice stands in the way instead of on a page. In the example,
+        <code>build.py</code> writes the drawings, the quantities and the
+        SketchUp files only from a design that has just passed three things: the
+        programmed rules for the frame, the test for bars that share space, and
+        the checks of the house. When one fails, no file appears. A test proves
+        it: <code>test_a_design_that_fails_is_not_handed_over</code>.
+      </p>
+      <p>
+        A check counts fully only after it has noticed a planted fault. Nine
+        faults prove nine of the 34 checks of the house: an outdoor unit placed
+        beside a balcony rail as a step for a child, a roof hatch under a beam,
+        a missing piece of handrail at a turn, a sofa in the way of the front
+        door, a wall crossing the earthquake gap, a switch hanging in the air,
+        an outdoor unit come off its wall, a pipe through a column, a wall with
+        a skin and no thickness. The other 25 checks have not earned that trust
+        yet, and the repository says so rather than counting them as done.
+      </p>
+      <p>
+        Outside the gate, run by hand: the second solver, other soils and other
+        earthquakes, the planted faults, and an inspector for each room who is
+        told nothing about the work. The inspectors earned their place. Two
+        rounds found a pump with no pipe to its tank and a balcony rail a child
+        could climb over, both after every check had passed. That is the honest
+        shape of the claim: the gate catches what somebody thought to program,
+        and fresh eyes catch the rest, and neither is the engineer.
+      </p>
+
+      <h2 id="what-the-first-building-came-to">
+        What the first building came to<button
+          class="permalink"
+          type="button"
+          data-section="what-the-first-building-came-to"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One home across two 6 x 15 m plots, in Indonesia, that can later be
+        split on the border into two homes with nothing that carries cut. Each
+        half has its own frame, 75 mm from its side line, because the roof moves
+        72 mm in an earthquake. It took about three and a half hours: 58
+        messages, some 1,200 words in all, nineteen versions that could be
+        opened.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What came out</th>
+              <th scope="col">Size or count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="What came out">
+                <code>drawings.pdf</code>, in Indonesian
+              </td>
+              <td data-label="Size or count" class="num">
+                25 pages, 8.6 MB, cover plus 24 sheets
+              </td>
+            </tr>
+            <tr>
+              <td data-label="What came out">
+                <code>quantities.xlsx</code>
+              </td>
+              <td data-label="Size or count" class="num">
+                8 worksheets, live formulas
+              </td>
+            </tr>
+            <tr>
+              <td data-label="What came out">
+                <code>twin-house.skp</code> / <code>-structure.skp</code>
+              </td>
+              <td data-label="Size or count" class="num">4.4 MB / 18 MB</td>
+            </tr>
+            <tr>
+              <td data-label="What came out">
+                <code>twin-house.glb</code> for Blender
+              </td>
+              <td data-label="Size or count" class="num">1.8 MB</td>
+            </tr>
+            <tr>
+              <td data-label="What came out">
+                Reports: the rules, the bars, the second solver, other soils and
+                earthquakes, the checks, the planted faults
+              </td>
+              <td data-label="Size or count" class="num">7 files</td>
+            </tr>
+            <tr>
+              <td data-label="What came out">
+                The conversation, round by round, and what each remark was for
+              </td>
+              <td data-label="Size or count" class="num">
+                9 rounds, 149 lines of steering
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Every sheet carries the same line in its title block: a draft for
+        review, not for construction, not checked by an engineer.
+      </p>
+      <p>
+        The page for the example lists what sits close to its limit, and the
+        list is the most useful thing in the repository, because it is the part
+        that says where the numbers stop being comfortable: the hook of the
+        column bars needs 249 mm and has 250, the footing at A3 carries 99 % of
+        the soil's capacity on a soil nobody has tested, the strong-column rule
+        at the roof comes to 1.21 where 1.20 is asked, the bar overlap is 850 mm
+        where 832 are needed, the gap to the neighbour is at 96 % of what the
+        roof moves, the hoops in the roof beams are 65 mm apart where 68 is the
+        limit, the storey leans 95 % of what is allowed, and one footing could
+        be punched through at 95 %.
+      </p>
+      <p>
+        Open, and named: wind, the stiffness of walls, the stair, railings,
+        lintels, the canopy and yard walls are not calculated. The second solver
+        was given the same frame and the same loads, so it would repeat a
+        mistake in either. No inspector saw the last version. The plot is not
+        known: soil, earthquake value, street level and drain are assumptions
+        from a photograph. Beds are drawn as bare mattresses, and with a bed of
+        the size actually sold in Indonesia, all four bedrooms fail the 60 cm
+        way as drawn.
+      </p>
+
+      <h2 id="where-the-numbers-come-from">
+        Where the numbers come from<button
+          class="permalink"
+          type="button"
+          data-section="where-the-numbers-come-from"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One file of Indonesian numbers, and each one carries its clause and how
+        it is known. Seven documents, 39 values: 25 read in the text of the
+        standard, 9 quoted by papers that quote it, 4 taken from the family code
+        the standard belongs to (ACI 318-14), and 1 assumed.
+      </p>
+      <p>
+        SNI 1726:2019, the earthquake standard, was read in full. SNI 2847:2019,
+        concrete, was only seen through papers and a thesis, and the file says
+        which clause is still open (18.7.3.1, whether joints at roof level are
+        exempt from strong column, weak beam). The loads standard, SNI
+        1727:2020, was read through search results and papers only. The
+        electrical and plumbing standards, PUIL and SNI 8153, were not read at
+        all. A country whose codes belong to another family needs formulas of
+        its own, and until it has them the calculation stops instead of
+        returning a number; a test holds that.
+      </p>
+      <p>
+        <code>standards.py indonesia --weak</code> prints the list of what is
+        weak, and I ran it: the floor, balcony, stair and roof loads are quoted
+        or assumed, nine concrete limits are quoted, four are from the family
+        code, and the stair load is the one outright assumption, taken as the
+        balcony's and marked to be confirmed.
+      </p>
+
+      <h2 id="what-i-ran">
+        What I ran, and what I only read<button
+          class="permalink"
+          type="button"
+          data-section="what-i-ran"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        I cloned the repository (52 MB with history), read the README, the
+        skill, all nine guides, <code>SYSTEM.md</code>, <code>AGENTS.md</code>,
+        the roadmap, the eight judges, the standards file, the example's data
+        and every report, and the two pages that retell the conversation.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Run here, 28 Dec 2026</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Run here, 28 Dec 2026">
+                <code>build.py check</code>
+              </td>
+              <td data-label="Result">
+                All pass in 16.7 s: 2,436 solids, 123 components placed 428
+                times, 30 concrete rules with 0 broken, 5,692 bars (106 marks,
+                5,507 kg) with 0 pairs sharing space, coverage 55.4 % of the
+                plot against a 60 % limit
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Run here, 28 Dec 2026">
+                <code>build.py trial</code>
+              </td>
+              <td data-label="Result">
+                51 s; the clean baseline passes and all nine planted faults are
+                noticed, each printed with the check that caught it
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Run here, 28 Dec 2026">The eight test files</td>
+              <td data-label="Result">
+                Seven pass, 20 assertions. <code>test_sheet.py</code> fails on
+                its third case, a line drawn 0.8 mm below a label that should
+                count as through it
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Run here, 28 Dec 2026">
+                <code>standards.py indonesia --weak</code>
+              </td>
+              <td data-label="Result">
+                Prints the quoted, family and assumed numbers as described above
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The failing case is a reading, not a verdict: the box that the layout
+        test measures around a label comes from the rendered text, and this
+        machine has matplotlib 3.10.9 where the repository pins 3.11.2, so a 0.8
+        mm offset can land outside a box it lands inside on the pinned version.
+        I did not install the pinned version, so I cannot say whether CI would
+        see it. Everything else in that file passes.
+      </p>
+      <p>
+        What I did not do: open the SketchUp files (no SketchUp here), render
+        the cover picture (no Blender), rebuild the drawings, or ask an engineer
+        anything. So the models and the drawings are as the repository reports
+        them, and the geometry behind them is the part I did run. One thing an
+        engineer would notice before any number: the concrete-rules report
+        prints Python reprs in places, <code>np.float64(1.16)</code> rather than
+        1.16, which is machine output rather than a document.
+      </p>
+
+      <h2 id="where-it-sits">
+        Where it sits<button
+          class="permalink"
+          type="button"
+          data-section="where-it-sits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Beside <a href="https://vanipy.com/ambang/">ambang</a>, the two point in
+        opposite directions. ambang is a specification to measure a house that
+        already exists against, 42 scored requirements from the ADA, Approved
+        Document M and the annexes of Permen PUPR 14/2017, with a form that
+        turns what you measured into pass or fail, a fix class for each failure,
+        and the money across a purchase and a modification. This recipe designs
+        a building that does not exist yet, and ends with a draft for an
+        engineer. Neither does the other's job: nothing in ambang calculates a
+        frame, and nothing in the recipe asks whether a house you can buy is fit
+        to grow old in.
+      </p>
+      <p>
+        They meet on one principle, and it is the same one in both: a number
+        carries its source or it is refused. ambang's checker rejects a
+        requirement without a clause and an https link; this repository's
+        standards file marks every value read, quoted, family or assumed, and a
+        test fails if a number claims to have been read when it was not.
+      </p>
+      <p>
+        The two also meet on one uncomfortable fact. The recipe's own example,
+        measured against the same Indonesian annexes that ambang takes as a
+        guide, fails them: steps of 182 mm where at most 180 are asked, 17 steps
+        without a landing where 12 is the limit, a front door of 860 mm clear
+        instead of 900, inner doors of 764 mm instead of 800, and a step at the
+        entrance with no ramp. The example's page says all of this itself. A
+        draft that passes this recipe is a draft an engineer can start from; it
+        is not yet a house you can grow old in, and the recipe does not claim it
+        is.
+      </p>
+      <p>
+        Against the earlier note, the open item can be narrowed. That note could
+        not say whether the pipeline produced what he described. The frame, the
+        bars, the house checks, the quantities and the reports are in the
+        repository and run here, so the arithmetic is real and reproducible.
+        What the note argued about formats still holds: the handover is SKP,
+        GLB, PDF and XLSX, the word IFC does not appear anywhere in the
+        repository, and an engineer with a different program has no neutral file
+        to take the model from. And what is general is still unproven: the frame
+        solver is written for this house, and a second, different building is on
+        the roadmap before any claim that the method travels.
+      </p>
+      <p>
+        The part I would take from it is not the house. It is the gate: a script
+        that refuses to write the deliverable until the checks pass, and a check
+        that counts fully once a fault planted on purpose has made it fail. That
+        is a cheap idea to steal, and it is the reason a reader can believe the
+        drawings rather than the prose.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/cyharyanto/recipe-for-buildings"
+            >https://github.com/cyharyanto/recipe-for-buildings</a
+          >
+          - read at <code>c37a6ab</code>: README, LICENSE, ROADMAP, SYSTEM.md,
+          AGENTS.md, the skill and its nine guides, the eleven tools, the eight
+          judges, the example's data, checks and reports, and the tests.
+        </li>
+        <li>
+          <a
+            href="https://github.com/cyharyanto/recipe-for-buildings/blob/main/skills/design-buildings/standards/indonesia.json"
+            ><code>standards/indonesia.json</code></a
+          >
+          - the 39 values, their clauses and how each is known.
+        </li>
+        <li>
+          <a
+            href="https://github.com/cyharyanto/recipe-for-buildings/blob/main/examples/twin-house/README.md"
+            >the example's page</a
+          >
+          - what is close to its limit, what is open, and the accessibility
+          numbers it fails.
+        </li>
+        <li>
+          <a
+            href="https://github.com/cyharyanto/recipe-for-buildings/blob/main/examples/twin-house/iterations.md"
+            ><code>iterations.md</code></a
+          >
+          - nine rounds, the 58 messages, the three and a half hours.
+        </li>
+        <li>
+          <a href="https://api.github.com/repos/cyharyanto/recipe-for-buildings"
+            >GitHub's API</a
+          >
+          - created 2026-12-28T03:38:03Z, three commits on <code>main</code>,
+          pull requests #1 and #2 merged, #3 and #4 open, 2 stars, MIT, Python
+          and Shell only.
+        </li>
+        <li>
+          <a href="https://github.com/introspection-org/recipes"
+            >the recipe format</a
+          >
+          and
+          <a href="https://github.com/cyharyanto/recipe-for-unreal-engine"
+            >recipe-for-unreal-engine</a
+          >
+          - the shape this repository follows, as its README says.
+        </li>
+        <li>
+          <a href="../house-you-can-age-in/"
+            >A house you can still live in at eighty</a
+          >
+          - the earlier note on the afternoon that produced the house, and on
+          what a design pipeline does not settle.
+        </li>
+        <li>
+          <a href="https://vanipy.com/ambang/">ambang</a> - the specification
+          and screening method for a house you can still live in when you are
+          old, which the comparison above is against.
+        </li>
+      </ul>
+      <footer>
+        Repo note, 28 Dec 2026. Read at <code>c37a6ab</code>; the test files,
+        <code>build.py check</code>, <code>build.py trial</code> and
+        <code>standards.py indonesia --weak</code> were run here on Python 3.10
+        with matplotlib 3.10.9 rather than the pinned 3.11.2, and the one test
+        failure is reported with that caveat. No SketchUp, no Blender, no
+        engineer. Not sponsored; no affiliate links.
+      </footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
