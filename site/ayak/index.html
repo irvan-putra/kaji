@@ -49,16 +49,19 @@
       <nav><a href="../">Kaji</a> / Research &middot; 28 Dec 2026</nav>
       <h1>The ayak log, and the eight calls that shaped it</h1>
       <p>
-        ayak is Irvan's log of breaking changes across AI providers: rate-limit
-        cuts, pricing and credit changes, model deprecations, and policy or data
-        changes. The repo went up on 28 December 2026 and was backfilled the
-        same morning. It holds 23 dated entries, each with at least one source
-        that was opened and read before the entry was written.
+        ayak is Irvan's log of changes across AI providers, in both directions:
+        rate-limit cuts and raises, price hikes and price cuts, models
+        deprecated and models restored, policy and data changes either way. The
+        repo went up on 28 December 2026, was backfilled the same morning, and
+        took on the upward direction that afternoon. It holds 32 dated entries,
+        23 downward and 9 upward, each with at least one source that was opened
+        and read before the entry was written.
       </p>
       <p>
         Eight decisions shaped it, and all eight are settled now. This page
         carries what the log holds, how a file is written, how the severity
-        mapping works, and what each call changed in the repo.
+        mapping works, what the upward direction added, and what each call
+        changed in the repo.
       </p>
 
       <h2 id="what-the-log-holds">
@@ -98,15 +101,15 @@
         <tbody>
           <tr>
             <td data-label="Category">Models and features</td>
-            <td class="num" data-label="Entries">9</td>
+            <td class="num" data-label="Entries">10</td>
           </tr>
           <tr>
             <td data-label="Category">Pricing and credits</td>
-            <td class="num" data-label="Entries">9</td>
+            <td class="num" data-label="Entries">15</td>
           </tr>
           <tr>
             <td data-label="Category">Rate limits</td>
-            <td class="num" data-label="Entries">3</td>
+            <td class="num" data-label="Entries">5</td>
           </tr>
           <tr>
             <td data-label="Category">Policy and data</td>
@@ -114,15 +117,203 @@
           </tr>
           <tr>
             <td data-label="Category"><b>Total</b></td>
-            <td class="num" data-label="Entries"><b>23</b></td>
+            <td class="num" data-label="Entries"><b>32</b></td>
           </tr>
         </tbody>
       </table>
       <p>
-        Providers: Google 7, OpenAI 5, Anthropic 3, Cerebras 3, GitHub 3,
-        DeepSeek 1, Hugging Face 1. Severity: 11 major, 11 minor, 1 patch.
-        Status: 20 done and 3 announced. One entry is silent: a change the
-        provider never announced, known from a documentation commit.
+        Providers: Google 10, OpenAI 6, GitHub 4, Cerebras 4, Anthropic 4,
+        DeepSeek 3, Hugging Face 1. Direction: 23 downward and 9 upward.
+        Severity: 15 major, 14 minor, 3 patch. Status: 29 done and 3 announced.
+        One entry is silent: a change the provider never announced, known from a
+        documentation commit.
+      </p>
+
+      <h2 id="both-directions">
+        Both directions<button
+          class="permalink"
+          type="button"
+          data-section="both-directions"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The log began as breaking changes only. On 28 December 2026 Irvan
+        widened it: &ldquo;rather than just negative, we should also include the
+        positive reset, that is people are added more quota.&rdquo; An upward
+        entry is a change in the user's favour &mdash; a quota or rate limit
+        raised, a price cut, credits granted, a feature or model brought back
+        &mdash; logged on the same terms as a cut: one file, at least one
+        accepted source, an announced date and an effect date.
+      </p>
+      <p>
+        Direction is stored in the file as <code>"direction": "up"</code> or
+        <code>"down"</code>, and the validator rejects an entry without it, so
+        nothing is inferred when the page renders. The panel has a Direction row
+        of chips that writes to the query string (<code>?direction=up</code>),
+        and the plain-words line above the list says it: &ldquo;9/32 &middot;
+        latest to take effect &middot; upward only &middot; sources
+        linked&rdquo;. Nine upward entries are sourced so far.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Change</th>
+            <th scope="col">Level</th>
+            <th scope="col">Why that level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num" data-label="Date">14 Dec 2026</td>
+            <td data-label="Change">
+              <a href="https://inference-docs.cerebras.ai/support/change-log"
+                >Cerebras raises the pay-as-you-go rate limits for Inkling 2
+                Small to 750 requests and 750K tokens a minute</a
+              >
+            </td>
+            <td data-label="Level">minor</td>
+            <td data-label="Why that level">
+              One model's limits on the paid tier; the free trial is untouched.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">10 Dec 2026</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Gemini Transcribe 1 prices audio transcription 37% below the
+                model it replaces</a
+              >
+            </td>
+            <td data-label="Level">patch</td>
+            <td data-label="Why that level">
+              Arrives with a new model, so a project that does not switch pays
+              what it paid.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">4 Dec 2026</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Gemini 4 keeps implicit cache entries on SSD for 12 hours at no
+                extra storage fee</a
+              >
+            </td>
+            <td data-label="Level">minor</td>
+            <td data-label="Why that level">
+              A real saving on cache-heavy work, but no price or limit itself
+              moves.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">5 Nov 2026</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/changelog"
+                >Gemini Omni 1.2 Flash arrives with 30% cheaper video output and
+                doubled paid-tier limits</a
+              >
+            </td>
+            <td data-label="Level">patch</td>
+            <td data-label="Why that level">
+              A new model's terms; every older model is unchanged.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">30 Jul 2026</td>
+            <td data-label="Change">
+              <a
+                href="https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/"
+                >GPT-5.6 Luna drops 80% and Terra 20% as OpenAI passes on its
+                efficiency gains</a
+              >
+            </td>
+            <td data-label="Level">major</td>
+            <td data-label="Why that level">
+              The terms move for everyone on those models, and nobody has to
+              change anything.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">26 Jun 2026</td>
+            <td data-label="Change">
+              <a href="https://claude.com/changelog/api-rate-limits-raised"
+                >Claude API limits raised, and Sonnet and Haiku get Opus-level
+                limits at every tier</a
+              >
+            </td>
+            <td data-label="Level">major</td>
+            <td data-label="Why that level">
+              Every tier moves, and no organization ends up with lower limits
+              than before.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Jun 2026</td>
+            <td data-label="Change">
+              <a
+                href="https://blog.github.com/news-insights/company-news/github-copilot-individual-plans-introducing-flex-allotments-in-pro-and-pro-and-a-new-max-plan/"
+                >Copilot Pro and Pro+ add a flex allotment on top of the base
+                credits</a
+              >
+            </td>
+            <td data-label="Level">minor</td>
+            <td data-label="Why that level">
+              More included usage at the same price, though the extra amount
+              varies over time.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">23 May 2026</td>
+            <td data-label="Change">
+              <a
+                href="https://www.engadget.com/2180062/deepseek-permanently-reduces-the-price-of-its-flagship-v4-model-by-75-percent/"
+                >DeepSeek makes the 75% V4 Pro price cut permanent</a
+              >
+            </td>
+            <td data-label="Level">major</td>
+            <td data-label="Why that level">
+              A quarter of the old list price becomes the price for everyone
+              using the model.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">27 Apr 2026</td>
+            <td data-label="Change">
+              <a
+                href="https://www.reuters.com/world/china/chinas-deepseek-slashes-prices-new-ai-model-2026-04-27/"
+                >DeepSeek cuts cache-hit input prices to a tenth and puts 75%
+                off V4 Pro</a
+              >
+            </td>
+            <td data-label="Level">major</td>
+            <td data-label="Why that level">
+              Every call that hits cache pays a tenth of what it paid before.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Why the two directions share one scale: severity answers how far the
+        ground moved under a working integration, not which way it moved. A
+        quota doubled and a quota halved are both major when they land on most
+        people, because both invalidate what someone had planned around. So the
+        level is set by reach &mdash; major when the terms move for most people,
+        such as a price cut of 20% or more across a model line, limits raised at
+        every tier, or a retired model brought back; minor when the gain is real
+        but bounded, such as one model's limits or one plan's included usage;
+        patch when it arrives with a new model or a preview and a project that
+        changes nothing keeps paying what it paid.
+      </p>
+      <p>
+        The source rule holds in this direction too. Logan Kilpatrick's post on
+        6 December saying he had asked the team to triple every Gemini API rate
+        limit is not in the log: the changelog never recorded it, and the only
+        coverage found was an aggregator quoting the post, so it waits for a
+        source that can be opened and read.
       </p>
 
       <h2 id="how-a-file-is-written">
@@ -206,8 +397,22 @@
         DeepSeek entry below is the test of that rule: a 12x rise on cache-hit
         input, and still minor, because the call still goes through.
       </p>
+      <p>
+        An upward change takes the same three levels, asked the other way round:
+        how much does what people already rely on move? A price cut of 20% or
+        more across a model line, limits raised at every tier, or a retired
+        model brought back is <b>major</b>; one model's limits or one plan's
+        included usage is <b>minor</b>; a new model's cheaper terms are
+        <b>patch</b>, because a project that changes nothing keeps paying what
+        it paid. Severity measures distance, not sign.
+      </p>
+      <p>
+        The three tables below list the 23 entries from the first backfill. The
+        nine upward entries and the level each one got are in
+        <a href="#both-directions">Both directions</a> above.
+      </p>
 
-      <h3>Major · 11</h3>
+      <h3>Major · 11, all downward</h3>
       <table>
         <thead>
           <tr>
@@ -350,7 +555,7 @@
         </tbody>
       </table>
 
-      <h3>Minor · 11</h3>
+      <h3>Minor · 11, all downward</h3>
       <table>
         <thead>
           <tr>
@@ -501,7 +706,7 @@
         </tbody>
       </table>
 
-      <h3>Patch · 1</h3>
+      <h3>Patch · 1, downward</h3>
       <table>
         <thead>
           <tr>
@@ -634,9 +839,10 @@
         </button>
       </h2>
       <p>
-        Newest first. Each title links the entry's first source; the other
-        sources, the announced date and the day each was checked are in the
-        entry file.
+        Newest first, and the 23 downward entries of the first backfill. Each
+        title links the entry's first source; the other sources, the announced
+        date and the day each was checked are in the entry file. The nine upward
+        entries are listed in <a href="#both-directions">Both directions</a>.
       </p>
       <h3>Rate limits · 3</h3>
       <table>
@@ -974,11 +1180,15 @@
         with the feeds at
         <a href="https://vanipy.com/ayak/rss.xml">/rss.xml</a> and
         <a href="https://vanipy.com/ayak/feed.json">/feed.json</a>. Filters for
-        provider, category, severity and silent live in the query string, so a
-        filtered view can be linked, and announced entries are listed apart from
-        what is in force. The address comes from <code>site.config.json</code>,
-        so a fork points the page and both feeds at its own domain by editing
-        that one file.
+        direction, provider, category, severity and silent live in the query
+        string, so a filtered view can be linked, and the sort order goes there
+        too. The list is one run, not two: an announced change sits among the
+        ones already in force, and every entry leads with both dates, announced
+        on and takes effect on. Six sorts cover both dates in both directions
+        and severity in both directions. Each feed item opens with the dates and
+        says which direction the change goes. The address comes from
+        <code>site.config.json</code>, so a fork points the page and both feeds
+        at its own domain by editing that one file.
       </p>
 
       <h2 id="sources">
