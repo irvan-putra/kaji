@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Every coverage gate, read from the file that holds it | Kaji</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Coverage &middot; 28 Dec 2026</nav>
+      <p class="tag">COVERAGE &middot; 96 REPOSITORIES &middot; AI-WRITTEN</p>
+      <h1>Every coverage gate, read from the file that holds it</h1>
+
+      <p>
+        Ninety-six repositories, one question: what does each repository's
+        coverage gate actually require? This page answers it from the gate
+        itself - the workflow step, the gate script, the Gradle verification
+        block, the c8 or coverage.py setting - and not from what a dashboard
+        says about it. Every repository was cloned at main on 28 December 2026
+        and read there. The two private ones, satpam and cadang, were read
+        through the GitHub connection instead.
+      </p>
+
+      <h2 id="the-count">
+        The count<button
+          class="permalink"
+          type="button"
+          data-section="the-count"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Fifty-five repositories have a coverage gate. Forty-nine of them hold
+        the whole figure at 100, with nothing allowed under it. Six do not, and
+        they are the next section. The other forty-one repositories have no gate
+        at all: nothing in them fails a run because a figure came in below 100.
+      </p>
+      <p>
+        A gate at 100 does not mean the repository is at 100. The figures in the
+        table are the newest point each repository recorded for itself, with its
+        date; several sit below their own gate, and the table shows that rather
+        than hiding it.
+      </p>
+
+      <h2 id="the-six">
+        Six gates that are not a flat 100<button
+          class="permalink"
+          type="button"
+          data-section="the-six"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <h3>denyut: the Android half is a ratchet</h3>
+      <p>
+        The Python side is a flat 100 in <code>tools/check.sh</code>. The
+        Android side is a ratchet: it records each file's covered lines and
+        fails when one drops, not when one is below 100. Its own header says so,
+        in <code>android/tools/coverage-ratchet.py</code>.
+      </p>
+      <pre><code>Why a ratchet and not a fixed number
+
+The target is 100% lines and branches, with no exclusions and no ignore list. That is
+where this ends. It is not where it starts
+
+A ratchet keeps the gate honest in the meantime: every file&#x27;s covered line count is
+recorded, and a run fails when any file covers fewer lines than its record or covers
+nothing at all.</code></pre>
+      <p>
+        It runs in <code>.github/workflows/coverage-device.yml</code>, under the
+        comment "The gate: a ratchet, not a fixed number", as
+        <code>run: python3 android/tools/coverage-ratchet.py</code>. The record
+        it holds is <code>android/tools/coverage-baseline.json</code>, fourteen
+        files.
+      </p>
+
+      <h3>denting: 20 ranges are credited as unreachable</h3>
+      <p>
+        The browser gate fails on any uncovered range except the ones listed in
+        its limits file. From <code>tools/browser-coverage-gate.py</code>:
+      </p>
+      <pre><code>A range the browser provably cannot reach is listed in
+tools/browser-coverage-limits.json with the reason and the call path that proves it.
+The rule that file states, and this gate enforces: a gap that is not listed is a
+failure, and an entry is deleted the moment its range becomes reachable</code></pre>
+      <p>
+        That file carries 18 entries and the line
+        <code>"rangesCreditedAsLimits": 20</code>. Each entry gives a reason,
+        the call path that reaches it and a proof that the code still runs when
+        it is called, and an entry fails as stale once its range starts
+        reporting a count. So the gate is 100 over everything except those 20
+        ranges.
+      </p>
+
+      <h3>daya: 7 ranges are credited the same way</h3>
+      <p>
+        <code>coverage-limits.json</code> says what it holds: "Ranges V8 reports
+        at zero although the code inside them runs. One entry per range, each
+        carrying its own proof".
+        <code>tools/browser-coverage-gate.py</code> reads it through
+        <code>LIMITS = pathlib.Path("coverage-limits.json")</code>, and a range
+        named there is printed with its proof instead of counted as a gap. Seven
+        ranges are listed. The gate's own header still says "No exclusions, no
+        threshold below the whole report", which is no longer literally true.
+      </p>
+
+      <h3>
+        senyap: 100 over the files in scope, and six prefixes out of scope
+      </h3>
+      <p>
+        <code>scripts/check-coverage.py</code> sums only the files it considers
+        in scope, so a crate listed as out of scope is not measured by the gate
+        at all. The list is <code>RUST_OUT_OF_SCOPE</code>, six prefixes, each
+        with its reason:
+      </p>
+      <pre><code>deltachat-ffi/           the C ABI: upstream exercises it from Python, and this job runs no C caller
+deltachat-jsonrpc/       the JSON-RPC server: upstream&#x27;s tests for it are the Python ones
+                         this fork disables, because they configure real accounts
+deltachat-repl/          a REPL binary: nothing in this run starts it
+deltachat-rpc-server/    the server binary: nothing in this run starts it
+benches/                 criterion benchmarks: never run in a test job
+fuzz/                    fuzz targets: never run in a test job</code></pre>
+
+      <h3>ambang: the gate can pass with the pages unmeasured</h3>
+      <p>
+        <code>tools/coverage-gate.mjs</code> passes when no file is short and
+        the statements figure is 100. The same run prints, in brackets, that the
+        pages were not measured when there was no browser to measure them with -
+        and still exits 0.
+      </p>
+      <pre><code>if (!short.length &amp;&amp; summary.statements === 100) {
+  ...
+  (summary.pages_measured ? &quot;&quot; : &quot; (the pages were not measured: no browser here)&quot;),</code></pre>
+
+      <h3>cetakan: the Rust gate is lines only</h3>
+      <p>
+        Its Python, c8 and both Gradle gates are a flat 100. The Rust one, in
+        <code>.github/workflows/rust.yml</code>, counts lines and nothing else:
+      </p>
+      <pre><code>run: cargo llvm-cov --locked --fail-under-lines 100 --summary-only</code></pre>
+      <p>
+        Regions and functions are measured in the step above it and are not
+        gated.
+      </p>
+
+      <p>
+        One more thing belongs here even though it is not a gap: bidik's gate
+        file is named
+        <code>tools/coverage-ratchet.py</code> and its header still argues for a
+        ratchet, but the code gates every counter of every file at 100 in both
+        of its modes and never reads the baselines it names. The gate is 100;
+        the name and the header will mislead whoever reads it next.
+      </p>
+
+      <h2 id="the-table">
+        Every repository, one row each<button
+          class="permalink"
+          type="button"
+          data-section="the-table"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The gate is the kind of check the repository runs; the bar is what it
+        enforces; the path is the file the gate lives in, and where a repository
+        has more than one gate each file is named. The four figure columns are
+        the newest point the repository recorded for itself, and the last column
+        is the day it was recorded. A dash means the repository has no gate, or
+        that the measure was not recorded in that point.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Every repository, its gate, the bar it holds, and the newest figure
+            it recorded.
+          </caption>
+          <thead>
+            <tr>
+              <th>Repository</th>
+              <th>Gate</th>
+              <th>Bar</th>
+              <th>Where the gate lives</th>
+              <th class="num">Statements</th>
+              <th class="num">Branches</th>
+              <th class="num">Functions</th>
+              <th class="num">Lines</th>
+              <th>Measured</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>adaptek</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>ajuk</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>ambang</td>
+              <td>V8 range gate</td>
+              <td>100, and a pass when the pages were not measured</td>
+              <td><code>tools/coverage-gate.mjs</code></td>
+              <td class="num" data-label="Statements">85.36</td>
+              <td class="num" data-label="Branches">85.36</td>
+              <td class="num" data-label="Functions">85.36</td>
+              <td class="num" data-label="Lines">85.36</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>anyam</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>ayak</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>bakat</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>bayang</td>
+              <td>istanbul report gate</td>
+              <td>100</td>
+              <td><code>ci/check-coverage.py</code></td>
+              <td class="num" data-label="Statements">73.57</td>
+              <td class="num" data-label="Branches">78.22</td>
+              <td class="num" data-label="Functions">92.45</td>
+              <td class="num" data-label="Lines">73.57</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>bedah</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>bendang</td>
+              <td>two-runner gate, c8 and coverage.py</td>
+              <td>100</td>
+              <td><code>tools/coverage_gate.py</code></td>
+              <td class="num" data-label="Statements">99.97</td>
+              <td class="num" data-label="Branches">99.65</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">99.97</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>bidik</td>
+              <td>JaCoCo gate, JVM and merged</td>
+              <td>100</td>
+              <td>
+                <code>tools/coverage-ratchet.py</code><br /><code
+                  >app/build.gradle</code
+                >
+              </td>
+              <td class="num" data-label="Statements">76.08</td>
+              <td class="num" data-label="Branches">65.04</td>
+              <td class="num" data-label="Functions">87.42</td>
+              <td class="num" data-label="Lines">73.30</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>bingkai</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>buat</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>cabang</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">90.98</td>
+              <td class="num" data-label="Branches">80</td>
+              <td class="num" data-label="Functions">89.47</td>
+              <td class="num" data-label="Lines">91.84</td>
+              <td data-label="Measured">2026-12-26</td>
+            </tr>
+            <tr>
+              <td>cacah</td>
+              <td>JaCoCo class-counter gate</td>
+              <td>100</td>
+              <td><code>ci/check-coverage.py</code></td>
+              <td class="num" data-label="Statements">94.93</td>
+              <td class="num" data-label="Branches">89.05</td>
+              <td class="num" data-label="Functions">95.80</td>
+              <td class="num" data-label="Lines">94</td>
+              <td data-label="Measured">2026-12-27</td>
+            </tr>
+            <tr>
+              <td>cadang</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>cangkang</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>cetakan</td>
+              <td>c8, coverage.py, JaCoCo verification, cargo llvm-cov</td>
+              <td>100, except Rust at 100 lines only</td>
+              <td>
+                <code>.c8rc.json</code><br /><code>.coveragerc</code><br /><code
+                  >android/java/app/build.gradle.kts</code
+                ><br /><code>android/kotlin/app/build.gradle.kts</code
+                ><br /><code>.github/workflows/rust.yml</code>
+              </td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>code4nation.id</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>daya</td>
+              <td>browser range gate, JaCoCo verification</td>
+              <td>100 except 7 credited ranges</td>
+              <td>
+                <code>tools/browser-coverage-gate.py</code><br /><code
+                  >coverage-limits.json</code
+                ><br /><code>android/app/build.gradle.kts</code>
+              </td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>denting</td>
+              <td>browser range gate, c8</td>
+              <td>100 except 20 credited ranges</td>
+              <td>
+                <code>tools/browser-coverage-gate.py</code><br /><code
+                  >tools/browser-coverage-limits.json</code
+                ><br /><code>ci/coverage.sh</code>
+              </td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>denyut</td>
+              <td>coverage.py, Android ratchet</td>
+              <td>100 on Python, a ratchet on Android</td>
+              <td>
+                <code>tools/check.sh</code><br /><code
+                  >android/tools/coverage-ratchet.py</code
+                >
+              </td>
+              <td class="num" data-label="Statements">99.84</td>
+              <td class="num" data-label="Branches">99.68</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>dinding</td>
+              <td>c8, all four measures</td>
+              <td>100</td>
+              <td><code>.c8rc.json</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">98.22</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>endus</td>
+              <td>coverage.py</td>
+              <td>100</td>
+              <td><code>ci/coverage.sh</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>fantasi</td>
+              <td>c8, all four measures</td>
+              <td>100</td>
+              <td><code>.c8rc.json</code></td>
+              <td class="num" data-label="Statements">98.73</td>
+              <td class="num" data-label="Branches">98.84</td>
+              <td class="num" data-label="Functions">76.47</td>
+              <td class="num" data-label="Lines">98.73</td>
+              <td data-label="Measured">2026-12-26</td>
+            </tr>
+            <tr>
+              <td>gasing</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>genggam</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>gotong</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>hackathonmerdeka.id</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>himpun</td>
+              <td>coverage.py</td>
+              <td>100</td>
+              <td><code>package.json</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>irvan-putra</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>irvan-putra.github.io</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>jasa</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>jejak</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>jin</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>jumpa</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>kaca</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>kaidah</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>kaji</td>
+              <td>coverage.py</td>
+              <td>100</td>
+              <td><code>package.json</code></td>
+              <td class="num" data-label="Statements">99.69</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">99.69</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>kapan</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>kawung</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>kemas</td>
+              <td>JaCoCo merged report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">96.77</td>
+              <td class="num" data-label="Branches">81.14</td>
+              <td class="num" data-label="Functions">99.26</td>
+              <td class="num" data-label="Lines">99.66</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>kembang</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>kenong</td>
+              <td>c8, all four measures</td>
+              <td>100</td>
+              <td><code>.c8rc.json</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>kokok</td>
+              <td>JaCoCo merged report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>kostum</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>kunjung</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>masak</td>
+              <td>coverage.py</td>
+              <td>100</td>
+              <td><code>tools/check.sh</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>menit</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>mimpi</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>monoton</td>
+              <td>istanbul report gate</td>
+              <td>100</td>
+              <td><code>ci/check-coverage.py</code></td>
+              <td class="num" data-label="Statements">48.09</td>
+              <td class="num" data-label="Branches">50</td>
+              <td class="num" data-label="Functions">0</td>
+              <td class="num" data-label="Lines">48.09</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>munyuk</td>
+              <td>JaCoCo verification, browser range gate</td>
+              <td>100</td>
+              <td>
+                <code>app/build.gradle.kts</code><br /><code
+                  >tools/browser-coverage-gate.py</code
+                >
+              </td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>nada</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>android/tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>naga</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>naung</td>
+              <td>Node&#x27;s own test coverage</td>
+              <td>100 on lines, branches and functions</td>
+              <td><code>.github/workflows/tests.yml</code></td>
+              <td class="num" data-label="Statements">99.91</td>
+              <td class="num" data-label="Branches">99.93</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">99.91</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>onda</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">97.97</td>
+              <td class="num" data-label="Branches">94.41</td>
+              <td class="num" data-label="Functions">95.27</td>
+              <td class="num" data-label="Lines">97.82</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>pangkas</td>
+              <td>JaCoCo verification</td>
+              <td>100</td>
+              <td><code>app/build.gradle.kts</code></td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>pantau</td>
+              <td>JaCoCo, Rust and istanbul report gate</td>
+              <td>100</td>
+              <td><code>ci/check-coverage.py</code></td>
+              <td class="num" data-label="Statements">62.09</td>
+              <td class="num" data-label="Branches">53.44</td>
+              <td class="num" data-label="Functions">72.29</td>
+              <td class="num" data-label="Lines">78.51</td>
+              <td data-label="Measured">2026-12-26</td>
+            </tr>
+            <tr>
+              <td>patuh</td>
+              <td>coverage.py</td>
+              <td>100</td>
+              <td><code>ci/coverage.sh</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>petak</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>picu</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>pustaka</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>sabet</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>sahut</td>
+              <td>c8, browser range gate</td>
+              <td>100</td>
+              <td>
+                <code>.c8rc.json</code><br /><code
+                  >tools/browser-coverage-gate.py</code
+                >
+              </td>
+              <td class="num" data-label="Statements">96.62</td>
+              <td class="num" data-label="Branches">99.31</td>
+              <td class="num" data-label="Functions">96.89</td>
+              <td class="num" data-label="Lines">96.62</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>saku</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">67.69</td>
+              <td class="num" data-label="Branches">61.88</td>
+              <td class="num" data-label="Functions">68.37</td>
+              <td class="num" data-label="Lines">67.46</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>sambung</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>android/tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>sanggup</td>
+              <td>browser range gate, JaCoCo report gate</td>
+              <td>100</td>
+              <td>
+                <code>tools/browser-coverage-gate.py</code><br /><code
+                  >android/tools/coverage-gate.py</code
+                >
+              </td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>sapa</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>satpam</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>semestanya</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>android/tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>senyap</td>
+              <td>Rust report gate</td>
+              <td>100 over the files in scope</td>
+              <td><code>scripts/check-coverage.py</code></td>
+              <td class="num" data-label="Statements">83.44</td>
+              <td class="num" data-label="Branches">74.41</td>
+              <td class="num" data-label="Functions">84.79</td>
+              <td class="num" data-label="Lines">83.44</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>simak</td>
+              <td>JaCoCo report gate, browser range gate</td>
+              <td>100</td>
+              <td>
+                <code>tools/coverage-gate.py</code><br /><code
+                  >tools/browser-coverage-gate.py</code
+                >
+              </td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>singgah</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>singkap</td>
+              <td>c8, all four measures</td>
+              <td>100</td>
+              <td><code>.c8rc.json</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-26</td>
+            </tr>
+            <tr>
+              <td>skills</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>suaka</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>suguh</td>
+              <td>coverage.py report gate</td>
+              <td>100</td>
+              <td><code>ci/check-coverage.py</code></td>
+              <td class="num" data-label="Statements">41.99</td>
+              <td class="num" data-label="Branches">25.81</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">41.99</td>
+              <td data-label="Measured">2026-12-27</td>
+            </tr>
+            <tr>
+              <td>sumo</td>
+              <td>Go block gate</td>
+              <td>100</td>
+              <td><code>ci/coverage.sh</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>tagih</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>android/tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>tampung</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>android/tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>tanah</td>
+              <td>every-line tracer</td>
+              <td>100</td>
+              <td><code>tools/check.sh</code></td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>tangkai</td>
+              <td>JaCoCo verification, browser range gate</td>
+              <td>100</td>
+              <td>
+                <code>app/build.gradle</code><br /><code
+                  >tools/browser-coverage-gate.py</code
+                >
+              </td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>tapak</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>tayang</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>tembung</td>
+              <td>Go statement gate</td>
+              <td>100</td>
+              <td><code>ci/check-coverage.py</code></td>
+              <td class="num" data-label="Statements">29.96</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">69.62</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>tengok</td>
+              <td>JaCoCo report gate, browser range gate</td>
+              <td>100</td>
+              <td>
+                <code>tools/coverage-gate.py</code><br /><code
+                  >tools/browser-coverage-gate.py</code
+                >
+              </td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>tindak</td>
+              <td>JaCoCo verification</td>
+              <td>100</td>
+              <td><code>app/build.gradle</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>tuju</td>
+              <td>coverage.py, JaCoCo verification</td>
+              <td>100</td>
+              <td>
+                <code>tools/check.sh</code><br /><code
+                  >android/app/build.gradle.kts</code
+                >
+              </td>
+              <td class="num" data-label="Statements">99.72</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">99.72</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>tumbuh</td>
+              <td>coverage.py, JaCoCo verification</td>
+              <td>100</td>
+              <td>
+                <code>.coveragerc</code><br /><code
+                  >android/app/build.gradle.kts</code
+                >
+              </td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>tumpuk</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>tunda</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>unggah</td>
+              <td>JaCoCo report gate</td>
+              <td>100</td>
+              <td><code>tools/coverage-gate.py</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>unggun</td>
+              <td>JaCoCo class-counter gate</td>
+              <td>100</td>
+              <td><code>ci/check-coverage.py</code></td>
+              <td class="num" data-label="Statements">16.35</td>
+              <td class="num" data-label="Branches">21.10</td>
+              <td class="num" data-label="Functions">12.30</td>
+              <td class="num" data-label="Lines">12.09</td>
+              <td data-label="Measured">2026-12-26</td>
+            </tr>
+            <tr>
+              <td>utak</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>vnproject.id</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+            <tr>
+              <td>wanda</td>
+              <td>coverage.py</td>
+              <td>100</td>
+              <td><code>ci/coverage.sh</code></td>
+              <td class="num" data-label="Statements">100</td>
+              <td class="num" data-label="Branches">100</td>
+              <td class="num" data-label="Functions">100</td>
+              <td class="num" data-label="Lines">100</td>
+              <td data-label="Measured">2026-12-28</td>
+            </tr>
+            <tr>
+              <td>wujud</td>
+              <td>none</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num" data-label="Statements">—</td>
+              <td class="num" data-label="Branches">—</td>
+              <td class="num" data-label="Functions">—</td>
+              <td class="num" data-label="Lines">—</td>
+              <td data-label="Measured">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="no-gate">
+        The forty-one with no gate<button
+          class="permalink"
+          type="button"
+          data-section="no-gate"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Grouped by why. The first group measures coverage and has nothing that
+        fails a run over it; the second runs tests and never puts them under a
+        coverage measure; the third is private; the fourth has nothing to cover
+        beyond a check script or two.
+      </p>
+      <h3>measure but nothing gates them</h3>
+      <p>bakat, buat, gasing, genggam, naga, singgah.</p>
+      <h3>test but never under coverage</h3>
+      <p>kaidah, petak.</p>
+      <h3>private, read through the API</h3>
+      <p>satpam, cadang.</p>
+      <h3>no source beyond a few check scripts, or none</h3>
+      <p>
+        adaptek, anyam, ayak, bedah, bingkai, cangkang, code4nation.id, gotong,
+        hackathonmerdeka.id, irvan-putra, irvan-putra.github.io, jasa, jejak,
+        kaca, kawung, kembang, kostum, kunjung, mimpi, picu, pustaka, sabet,
+        skills, suaka, tapak, tayang, tumpuk, tunda, utak, vnproject.id, wujud.
+      </p>
+
+      <h2 id="patuh-record">
+        Two things patuh's own record had wrong<button
+          class="permalink"
+          type="button"
+          data-section="patuh-record"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Both were found while reading the gates, and both are fixed in the same
+        change as this page. The coverage page's own data said 54 of 96
+        repositories have a gate; it is 55. ambang has a gate -
+        <code>tools/coverage-gate.mjs</code>, run at
+        <code>.github/workflows/coverage.yml:37</code> - and the record filed it
+        as never asked. The record's list of repositories with no gate also
+        named seven that do have one: denting, naung, pangkas, patuh, sumo,
+        tangkai and wanda.
+      </p>
+
+      <h2 id="limits">
+        What this page does not say<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        It does not say a repository is green. It says what its gate asks for
+        and what it last recorded. Whether the gate passes today is the run's
+        answer, not this page's.
+      </p>
+      <p>
+        It also cannot say whether satpam runs its tests under coverage in CI.
+        Its
+        <code>pyproject.toml</code> carries pytest-cov and a
+        <code>[tool.coverage.report]</code> with no <code>fail_under</code>, and
+        its workflow files could not be listed through the connection, so no
+        gate was found rather than shown absent.
+      </p>
+      <p>
+        The figures are the newest point each repository recorded for itself.
+        Where a repository records more than one figure per run - cetakan
+        records a Java, a Kotlin, a JavaScript, a Python and a Rust point - the
+        newest point is the one shown, so the row describes one surface of that
+        repository rather than all of them.
+      </p>
+    </main>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
