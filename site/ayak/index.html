@@ -939,11 +939,11 @@
         </tbody>
       </table>
 
-      <h2 id="what-is-not-built">
-        What is not built yet<button
+      <h2 id="the-site-and-feeds">
+        The site and the feeds<button
           class="permalink"
           type="button"
-          data-section="what-is-not-built"
+          data-section="the-site-and-feeds"
           aria-label="Copy link to this section"
           title="Copy link to this section"
         >
@@ -951,13 +951,24 @@
         </button>
       </h2>
       <p>
-        There is no site, no CI, no Pages and no feed. The architecture is set:
-        a static page on GitHub Pages reading <code>data/entries/</code>,
-        client-side filters for provider, category, severity and silent, an
-        announced entry shown as announced until it resolves, and rss.xml plus a
-        structured feed generated in the same build from the address in
-        <code>site.config.json</code>. This page moves to ayak's own site when
-        that site exists.
+        Built.
+        <code>tools/build_site.mjs</code> reads <code>data/entries/</code> and
+        <code>site.config.json</code> and writes the timeline page,
+        <code>rss.xml</code> and <code>feed.json</code>. A GitHub Actions
+        workflow runs the validator and the build on every push to
+        <code>main</code> and deploys the result to Pages, so the repo is the
+        store and a push is the publish.
+      </p>
+      <p>
+        The page is at <a href="https://vanipy.com/ayak/">vanipy.com/ayak</a>,
+        with the feeds at
+        <a href="https://vanipy.com/ayak/rss.xml">/rss.xml</a> and
+        <a href="https://vanipy.com/ayak/feed.json">/feed.json</a>. Filters for
+        provider, category, severity and silent live in the query string, so a
+        filtered view can be linked, and announced entries are listed apart from
+        what is in force. The address comes from <code>site.config.json</code>,
+        so a fork points the page and both feeds at its own domain by editing
+        that one file.
       </p>
 
       <h2 id="sources">
