@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A house you can still live in at eighty</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      .gate {
+        font-weight: 600;
+      }
+      td.num,
+      th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      td.q {
+        font-weight: 600;
+      }
+      .verdict {
+        font-size: 14px;
+        color: #47605a;
+      }
+      ol.steps > li {
+        margin: 12px 0;
+      }
+      figure svg {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research &middot; 28 Dec 2026</nav>
+      <h1>A house you can still live in at eighty</h1>
+      <p>
+        A friend of Irvan's produced a house design from nothing in an afternoon
+        with an AI model, and is about to publish the recipe along with the
+        computation, the simulation, the spreadsheet and the model files. That
+        is a real change in what one person can attempt alone. It does not
+        change what a house has to satisfy before anyone can live in it.
+      </p>
+      <p>
+        This page is about where three things meet: what an AI-assisted design
+        pipeline can actually produce and where it stops, what universal design
+        asks of a house in numbers rather than in adjectives, and the goal that
+        gives the whole exercise a direction. The thing it points at, a way to
+        screen houses on the market against those numbers, Irvan has named
+        ambang, a threshold. The last part is the one that makes it a plan
+        rather than a hobby, and it is Irvan's argument, not a finding from a
+        study.
+      </p>
+
+      <h2 id="what-this-is">
+        What this is, and where it came from<button
+          class="permalink"
+          type="button"
+          data-section="what-this-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Irvan sent Instinct a group thread on 28 December 2026 with one line:
+        "Let's Kaji this... this might be similar to Tumbuh but more directed".
+        The thread had two parts.
+      </p>
+      <p>
+        <b>The post.</b> Christoforus Yoga Haryanto wrote that he had gone from
+        nothing to a rendered house design in about four and a half hours using
+        Opus 5.6, that he was writing the recipe up for publication, and that
+        this time he would publish the results too: all the computation, the
+        simulation, the spreadsheet, and the SKP files that open in SketchUp and
+        render in Blender. As of this page, the recipe is not public and none of
+        those files have been inspected here. Everything said about that
+        pipeline below is either his report, marked as such, or a fact about the
+        tools he named, checked against the tools' own documentation.
+      </p>
+      <p>
+        <b>The reply.</b> Irvan wrote that it reminded him of working at
+        Pashouses, a marketplace for preloved houses, with a colleague. He
+        wanted a house he could live in until old age, which meant universal
+        design: friendly to every age and ability. Two things were very hard.
+        One was expressing the details. The other was working out which houses
+        actually on the market were the best candidates to modify, which
+        mattered because Pashouses also sold the modification work. He linked
+        the Wikipedia article on
+        <a href="https://en.wikipedia.org/wiki/Universal_design"
+          >universal design</a
+        >. Then he added that combined with a life goal such as FIRE, financial
+        independence and retiring early, it fits well for people who feel their
+        life lacks direction, and linked the
+        <a href="https://en.wikipedia.org/wiki/FIRE_movement">FIRE movement</a>
+        article.
+      </p>
+      <p>
+        <b>The relationship to Tumbuh, once.</b> Tumbuh sorts a life that has
+        too many commitments. This is the opposite shape: one concrete goal that
+        does the sorting, and a house you can still live in at eighty is a good
+        goal for that because it forces the details. Tumbuh's own pages are at
+        <a href="https://vanipy.com/tumbuh/">vanipy.com/tumbuh</a>, and this
+        page is not about Tumbuh.
+      </p>
+
+      <h2 id="what-a-pipeline-produces">
+        What an AI-assisted pipeline can produce in an afternoon<button
+          class="permalink"
+          type="button"
+          data-section="what-a-pipeline-produces"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        An afternoon of an AI model's work produces three different kinds of
+        thing, and it helps to keep them apart, because they have different
+        standing.
+      </p>
+      <ul>
+        <li>
+          <b>A picture.</b> A render shows what a design might look like. It
+          carries no measurements and nothing downstream can be built from it.
+        </li>
+        <li>
+          <b>A model.</b> Geometry with names, sizes and relationships: walls,
+          doors, rooms, storeys. This is the useful output, and it is only
+          useful in a format that keeps the names and the relationships.
+        </li>
+        <li>
+          <b>Documents.</b> A quantity take-off, a cost spreadsheet, a
+          simulation report, a drawing set. These are the part that makes the
+          exercise more than a render.
+        </li>
+      </ul>
+      <p>
+        Four and a half hours is plausible for the same reason a language model
+        can do anything at all here: the tools are programmable. Blender ships a
+        Python API, documented at version 5.3 (<a
+          href="https://docs.blender.org/api/current/index.html"
+          >docs.blender.org</a
+        >), and a model that writes code can build geometry through it. SketchUp
+        imports and exports IFC itself, and since SketchUp 2026 it does both
+        IFC2x3 and IFC4 on both platforms (<a
+          href="https://help.sketchup.com/en/importing-and-exporting-ifc-files"
+          >Trimble's help page</a
+        >). IFC is a published data model rather than a picture format (<a
+          href="https://technical.buildingsmart.org/standards/ifc/"
+          >buildingSMART's introduction</a
+        >). None of that requires the model to understand a house; it requires
+        it to write a script that satisfies a schema.
+      </p>
+      <p>
+        Text-to-CAD agents already exist as products, for parts rather than
+        buildings: Zoo's Zookeeper takes a prompt such as "a 320mm vented brake
+        rotor with 5 M12 holes on 114.3mm PCD" and its vendor describes the
+        output as production-ready CAD (<a href="https://zoo.dev/text-to-cad"
+          >zoo.dev</a
+        >). That is the vendor's claim, for mechanical parts whose dimensions
+        fit in one sentence. A house is a different problem, because most of
+        what decides it is not in the sentence.
+      </p>
+      <p>
+        The honest summary of the afternoon: a design hypothesis, in a form
+        other software can read, with the arithmetic done. That is worth a great
+        deal when the alternative is a sketch and a guess, and it is still a
+        hypothesis.
+      </p>
+
+      <h2 id="formats">
+        The formats that carry information, and the ones that only carry
+        surfaces<button
+          class="permalink"
+          type="button"
+          data-section="formats"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A file is only worth what survives it. The difference that matters is
+        whether the file says "this is a door, 815 mm clear, in this wall, on
+        this storey, with this fire rating" or only "here is a surface that
+        looks like a door".
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Format</th>
+            <th scope="col">What it is</th>
+            <th scope="col">What survives downstream</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q">.ifc</td>
+            <td>
+              Industry Foundation Classes, an open international standard, ISO
+              16739-1:2024, with IFC 4.3 published as that standard in 2024 (<a
+                href="https://www.iso.org/standard/84123.html"
+                >ISO</a
+              >,
+              <a
+                href="https://www.buildingsmart.org/ifc-4-3-formally-approved-and-published-as-an-iso-standard/"
+                >buildingSMART</a
+              >).
+            </td>
+            <td>
+              Objects with identity, attributes such as material and thermal
+              properties, and relationships such as location, connection and
+              ownership (<a
+                href="https://technical.buildingsmart.org/standards/ifc/"
+                >buildingSMART</a
+              >). This is the one that carries the facts a schedule, a cost
+              model or a simulation can read.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">.skp</td>
+            <td>
+              SketchUp's own model file. It imports and exports IFC, with IFC2x3
+              and IFC4 available on both platforms from SketchUp 2026 (<a
+                href="https://help.sketchup.com/en/importing-and-exporting-ifc-files"
+                >Trimble</a
+              >).
+            </td>
+            <td>
+              Geometry and SketchUp's own components and attributes. Trimble
+              warns that some entities may not export and recommends checking
+              the file immediately after export, so what survives is what the
+              exporter understood.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">.blend</td>
+            <td>
+              A Blender scene. Blender alone is a modelling and rendering
+              program; with the Bonsai add-on, formerly BlenderBIM, it becomes a
+              native IFC authoring tool (<a
+                href="https://extensions.blender.org/add-ons/bonsai/"
+                >Blender Extensions</a
+              >).
+            </td>
+            <td>
+              Whatever the scene holds. Bonsai's own documentation makes the
+              point that BIM data is not a 3D format: geometry is optional and
+              most of the data is non-geometric, so a mesh imported into Blender
+              and rendered is a picture of a model, not the model.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">.xlsx</td>
+            <td>The spreadsheet: quantities, unit prices, a total.</td>
+            <td>
+              Numbers a person can audit and a bank can read. No link back to
+              the model, so it goes stale the moment the design changes.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">mesh (.obj, .glb, .fbx)</td>
+            <td>Surface geometry for viewing, rendering or a game engine.</td>
+            <td>
+              Shape only. Nothing knows that a given surface is a door, so
+              nothing can count it, price it or check it against a rule.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">drawings (.pdf, .dwg)</td>
+            <td>What a builder reads on site.</td>
+            <td>
+              The instruction, in the end, and the least data of all. Useful
+              because a person acts on it, not because software can.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The practical rule: if a pipeline's output is to be worth anything past
+        the render, the IFC is the artefact to keep, and every other file is
+        either a view of it or a picture of it. Publishing SKP files and a
+        spreadsheet, as Yoga plans to, is publishing the picture and the
+        arithmetic; publishing the IFC would be publishing the thing a
+        consultant could actually take over.
+      </p>
+
+      <h2 id="where-it-stops">
+        Where the pipeline stops<button
+          class="permalink"
+          type="button"
+          data-section="where-it-stops"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Five things stand between a model and a house someone can live in. A
+        model can help with all five and can decide none of them, because each
+        one needs something that is not in the prompt: the ground, a signature,
+        an office, a quote, or a name.
+      </p>
+      <figure>
+        <svg
+          viewBox="0 0 900 512"
+          role="img"
+          aria-label="A pipeline drawn top to bottom. A prompt and a model that writes code produce geometry, quantities, a simulation and a spreadsheet. After that, five gates in a row, each one a decision no model can make: the site, with its levels, soil, drainage and access; structure, meaning spans, loads and foundation; permission, meaning the building permit and the rules behind it; cost and buildability, meaning materials, labour and a quote; and liability, meaning a person's name on the drawing. Only past all five is there a house someone can build."
+          font-family="system-ui, sans-serif"
+        >
+          <rect x="0" y="0" width="900" height="512" fill="#fffdf8" />
+          <defs>
+            <marker
+              id="ar"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M0,0 L10,5 L0,10 z" fill="#47605a" />
+            </marker>
+          </defs>
+          <rect
+            x="140"
+            y="16"
+            width="480"
+            height="44"
+            rx="8"
+            fill="#f4f1eb"
+            stroke="#c3d2ca"
+          />
+          <text
+            x="380"
+            y="35"
+            text-anchor="middle"
+            font-size="14"
+            fill="#202b29"
+          >
+            A prompt, and a model that writes code
+          </text>
+          <text
+            x="380"
+            y="51"
+            text-anchor="middle"
+            font-size="11.5"
+            fill="#47605a"
+          >
+            an afternoon's work
+          </text>
+          <line
+            x1="380"
+            y1="60"
+            x2="380"
+            y2="86"
+            stroke="#47605a"
+            stroke-width="1.6"
+            marker-end="url(#ar)"
+          />
+          <rect
+            x="140"
+            y="92"
+            width="480"
+            height="58"
+            rx="8"
+            fill="#dfece6"
+            stroke="#9db5a9"
+          />
+          <text
+            x="380"
+            y="114"
+            text-anchor="middle"
+            font-size="14"
+            fill="#202b29"
+          >
+            Geometry with names, quantities, a simulation, a spreadsheet
+          </text>
+          <text
+            x="380"
+            y="134"
+            text-anchor="middle"
+            font-size="11.5"
+            fill="#35544b"
+          >
+            a design hypothesis, in a form other software can read
+          </text>
+          <line
+            x1="380"
+            y1="150"
+            x2="380"
+            y2="172"
+            stroke="#47605a"
+            stroke-width="1.6"
+            marker-end="url(#ar)"
+          />
+          <g fill="#fffdf8" stroke="#b9c6bf">
+            <rect x="140" y="178" width="480" height="42" rx="6" />
+            <rect x="140" y="230" width="480" height="42" rx="6" />
+            <rect x="140" y="282" width="480" height="42" rx="6" />
+            <rect x="140" y="334" width="480" height="42" rx="6" />
+            <rect x="140" y="386" width="480" height="42" rx="6" />
+          </g>
+          <g fill="#156c60" font-size="12" font-weight="700">
+            <text x="156" y="203">1</text>
+            <text x="156" y="255">2</text>
+            <text x="156" y="307">3</text>
+            <text x="156" y="359">4</text>
+            <text x="156" y="411">5</text>
+          </g>
+          <g fill="#202b29" font-size="13">
+            <text x="176" y="203">
+              The site: levels, soil, drainage, access
+            </text>
+            <text x="176" y="255">Structure: spans, loads, foundation</text>
+            <text x="176" y="307">
+              Permission: the permit, and the rules behind it
+            </text>
+            <text x="176" y="359">
+              Cost and buildability: materials, labour, a quote
+            </text>
+            <text x="176" y="411">Liability: a name on the drawing</text>
+          </g>
+          <g fill="#605f58" font-size="11">
+            <text x="640" y="203">nobody's prompt knows the plot</text>
+            <text x="640" y="255">an engineer signs it</text>
+            <text x="640" y="307">an office issues it</text>
+            <text x="640" y="359">a builder quotes it</text>
+            <text x="640" y="411">someone answers for it</text>
+          </g>
+          <line
+            x1="380"
+            y1="428"
+            x2="380"
+            y2="450"
+            stroke="#47605a"
+            stroke-width="1.6"
+            marker-end="url(#ar)"
+          />
+          <rect
+            x="140"
+            y="456"
+            width="480"
+            height="44"
+            rx="8"
+            fill="#dfece6"
+            stroke="#156c60"
+          />
+          <text
+            x="380"
+            y="483"
+            text-anchor="middle"
+            font-size="14"
+            fill="#123f37"
+          >
+            A house someone can build, and someone can live in
+          </text>
+        </svg>
+        <figcaption>
+          The five gates. A model can draft what is needed at each one, and each
+          one is decided by a person with a responsibility the model does not
+          carry. Drawn for this page, not a measurement.
+        </figcaption>
+      </figure>
+      <p>
+        <b>Simulation is not a sixth gate, it is a multiplier.</b> EnergyPlus is
+        a whole-building simulation program that engineers, architects and
+        researchers use for energy and water use, and it solves the thermal
+        zones and the HVAC response together (<a href="https://energyplus.net/"
+          >energyplus.net</a
+        >). It will compute a wrong house exactly as faithfully as a right one.
+        The climate file, the constructions, the glazing and the internal loads
+        are the work, and a simulation is only as good as those inputs.
+      </p>
+      <p>
+        <b>Permission, in Indonesia, is a process with a name.</b> A building
+        needs a PBG, the Persetujuan Bangunan Gedung that replaced the old
+        building permit, and the national system for applying is SIMBG (<a
+          href="https://simbg.pu.go.id/"
+          >simbg.pu.go.id</a
+        >). The government regulation behind it, PP 16/2021, requires every
+        building, according to its function and classification, to meet the
+        "aspek kemudahan", which covers movement to, from and inside the
+        building: doors, corridors, pedestrian ways, guiding paths, stairs,
+        ramps and lifts (Pasal 46 to 49). A design that has not been checked
+        against those is not yet a design anyone can build legally.
+      </p>
+
+      <h2 id="universal-design-as-specification">
+        Universal design is a specification, not a style<button
+          class="permalink"
+          type="button"
+          data-section="universal-design-as-specification"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Universal design gets talked about as a look: wide corridors, grab bars,
+        a ramp by the door. It is not a look. It is a set of requirements with
+        numbers attached, and the numbers are the whole point, because they are
+        what turn "friendly to every age and ability" from an intention into
+        something you can check a house against.
+      </p>
+      <p>
+        The seven principles, from the Center for Universal Design's 1997 list
+        (<a
+          href="https://design.ncsu.edu/wp-content/uploads/2022/11/principles-of-universal-design.pdf"
+          >principles of universal design, version 2.0</a
+        >), read in a house:
+      </p>
+      <ol>
+        <li>
+          <b>Equitable use.</b> The same entrance for everyone, not a step at
+          the front and a ramp round the back.
+        </li>
+        <li>
+          <b>Flexibility in use.</b> A bathroom that works standing or seated; a
+          kitchen with a work surface at more than one height.
+        </li>
+        <li>
+          <b>Simple and intuitive use.</b> A guest finds the toilet and the
+          light switch without being told.
+        </li>
+        <li>
+          <b>Perceptible information.</b> Light where the steps are, contrast on
+          the edges, a doorbell you can hear and see.
+        </li>
+        <li>
+          <b>Tolerance for error.</b> No level change hidden in a dark corner;
+          grab bars where a hand reaches for one anyway.
+        </li>
+        <li>
+          <b>Low physical effort.</b> A door that opens with a push, not a
+          shoulder.
+        </li>
+        <li>
+          <b>Size and space for approach and use.</b> Room to turn, reach and
+          pass, whatever you are standing on.
+        </li>
+      </ol>
+      <p>
+        Principles guide; standards measure. Four standards do the measuring,
+        and they are not interchangeable:
+      </p>
+      <table>
+        <colgroup>
+          <col style="width: 20%" />
+          <col style="width: 50%" />
+          <col style="width: 30%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Standard</th>
+            <th scope="col">What it covers</th>
+            <th scope="col">Whether it binds a private house</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q">ISO 21542:2021</td>
+            <td>
+              Accessibility and usability of the built environment: access to
+              buildings, circulation inside, egress in normal conditions and
+              evacuation in a fire. Applies to new buildings and to new work in
+              existing ones, covers the common spaces of multi-unit housing, and
+              puts recommendations for the dwellings themselves in an annex (<a
+                href="https://www.iso.org/standard/71860.html"
+                >ISO</a
+              >).
+            </td>
+            <td class="verdict">
+              Not by itself. It is the international reference to adopt when
+              writing a brief.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">ADA 2010 Standards</td>
+            <td>
+              The United States standard for places of public accommodation and
+              commercial facilities, with the dimensional numbers most other
+              standards were built from (<a
+                href="https://www.access-board.gov/ada/chapter/ch03/"
+                >chapters 3</a
+              >
+              and
+              <a href="https://www.access-board.gov/ada/chapter/ch04/">4</a>).
+            </td>
+            <td class="verdict">
+              No. It applies to public buildings in the US, not to a private
+              house anywhere.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">Approved Document M, volume 1</td>
+            <td>
+              England's dwelling standard, in three categories: M4(1) visitable
+              dwellings, mandatory for all new dwellings; M4(2) accessible and
+              adaptable, and M4(3) wheelchair user dwellings, both optional
+              requirements applied by condition on a development (<a
+                href="https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf"
+                >Approved Document M</a
+              >). M4(1) asks for a WC on the entrance storey, and doors and
+              halls wide enough to reach the habitable rooms and that WC.
+            </td>
+            <td class="verdict">
+              No, but it is the best short specification of the three levels a
+              house can be built to.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">Visitability</td>
+            <td>
+              The minimum below which a house cannot receive a wheelchair
+              visitor at all: one zero-step entrance, 32 inches of clear passage
+              through interior doors, and a bathroom on the main floor you can
+              get into in a wheelchair (<a
+                href="https://ncil.org/visitability/about-visitability/"
+                >National Council on Independent Living</a
+              >).
+            </td>
+            <td class="verdict">
+              No. It is a policy model for new build, and the cheapest thing on
+              this table to adopt.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The useful move is to pick one as the specification and adopt it whole.
+        A house that takes the door width from one standard, the ramp slope from
+        another and the bathroom from a third usually satisfies none of them,
+        because the numbers are set together on purpose.
+      </p>
+
+      <h2 id="the-numbers">
+        The numbers a house has to hit<button
+          class="permalink"
+          type="button"
+          data-section="the-numbers"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        These are the measurements worth carrying to a viewing. The first nine
+        are from the 2010 ADA Standards, which publish the numbers most clearly;
+        the last row is the visitability minimum, which is lower and is the
+        floor rather than the target.
+      </p>
+      <table>
+        <colgroup>
+          <col style="width: 24%" />
+          <col style="width: 11%" />
+          <col style="width: 65%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">What</th>
+            <th scope="col" class="num">Number</th>
+            <th scope="col">
+              Where it comes from, and how to read it at a house
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q">Route clear width</td>
+            <td class="num">915 mm</td>
+            <td>
+              36 inches, the minimum clear width of a walking surface on an
+              accessible route (403.5.1). Measure the narrowest point: a
+              corridor with a shoe rack in it is narrower than the corridor.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">Door clear opening</td>
+            <td class="num">815 mm</td>
+            <td>
+              32 inches, measured with the door open 90 degrees, between the
+              face of the door and the stop (404.2.3). A 900 mm door frame is
+              not an 815 mm opening once the leaf is in it.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">Change in level</td>
+            <td class="num">6.4 mm</td>
+            <td>
+              A quarter inch may be vertical; up to 13 mm must be bevelled no
+              steeper than 1:2 (303.2, 303.3). Anything above 13 mm needs a
+              ramp.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">Ramp slope</td>
+            <td class="num">1:12</td>
+            <td>
+              One unit of rise for twelve of run, with a 760 mm maximum rise per
+              run and 1525 mm landings top and bottom (405.2, 405.6, 405.7). A
+              600 mm step therefore needs 7.2 m of run, which is why the ramp is
+              usually the expensive part.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">Floor slope</td>
+            <td class="num">1:20 / 1:48</td>
+            <td>
+              Running slope and cross slope on a walking surface (403.3). A
+              floor that slopes more than 1:20 is a ramp and needs the ramp's
+              numbers.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">Turning space</td>
+            <td class="num">1525 mm</td>
+            <td>
+              A circle 60 inches in diameter (304.3.1). In practice, the
+              bathroom floor in front of the basin is where a house fails this.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">Clear floor space at a fixture</td>
+            <td class="num">760 × 1220 mm</td>
+            <td>
+              30 by 48 inches (305.3). In front of the WC, the basin, the
+              kitchen counter, the wardrobe.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">Reach range</td>
+            <td class="num">380 to 1220 mm</td>
+            <td>
+              15 to 48 inches above the floor for an unobstructed forward reach
+              (308.2.1): switches, sockets, the door handle, the shelf that
+              matters.
+            </td>
+          </tr>
+          <tr>
+            <td class="q">Visitability minimum</td>
+            <td class="num">3 features</td>
+            <td>
+              One zero-step entrance, 32 inch clear doors, one bathroom you can
+              get into on the main floor. The cheapest version of the whole
+              idea, and the one worth insisting on in a new house.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">
+        A checklist is not an assessment of a person. Universal design keeps a
+        house usable across a wide range of bodies and changes; it does not
+        replace an occupational therapist looking at one person's needs, and
+        nothing on this page should be used as if it did.
+      </p>
+
+      <h2 id="indonesia">
+        What Indonesia actually requires, and what it does not<button
+          class="permalink"
+          type="button"
+          data-section="indonesia"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Indonesia has the standard and the law, and then exempts exactly the
+        building Irvan wanted.
+      </p>
+      <p>
+        <b>The standard exists.</b> Permen PUPR 14/2017 on the requirements of
+        building convenience (Persyaratan Kemudahan Bangunan Gedung) replaced
+        the 2006 accessibility guideline, which the legal database records as
+        revoked by it (<a
+          href="https://peraturan.bpk.go.id/Details/104488/permen-pupr-no-30prtm2006-tahun-2006"
+          >Permen PU 30/2006, status</a
+        >). The 2017 regulation states that every building and its environment,
+        open space included, must meet the convenience requirements, and that
+        the principles of universal design and the basic space dimensions are in
+        its first annex, with the accessibility requirements in its second (<a
+          href="https://peraturan.bpk.go.id/Details/104477/permen-pupr-no-14prtm2017-tahun-2017"
+          >Permen PUPR 14/2017</a
+        >). The dimensional detail lives in those annexes, not in the articles.
+      </p>
+      <p>
+        <b>The obligation exists, framed by function.</b> PP 16/2021 requires
+        every building, according to its function and classification, to meet
+        the convenience requirements, and requires multi-storey buildings to
+        provide vertical circulation: stairs, ramps, lifts, stair lifts or
+        escalators (Pasal 46 to 49,
+        <a href="https://peraturan.bpk.go.id/Details/161846/pp-no-16-tahun-2021"
+          >PP 16/2021</a
+        >). Note the words "according to its function and classification": the
+        regulation's force depends on what the building is for.
+      </p>
+      <p>
+        <b>And then the exemption.</b> The elucidation of the disability law
+        says what the residential requirement covers: buildings whose main
+        function is dwelling, such as apartments, dormitories, flats and walk-up
+        flats (rumah susun), must be easy for persons with disabilities to
+        access, "namun tidak diwajibkan untuk rumah tinggal tunggal dan rumah
+        deret sederhana", but it is not required for a single detached house or
+        a simple row house (<a
+          href="https://www.peraturan.go.id/files/uu8-2016pjl.pdf"
+          >Penjelasan UU 8/2016, Pasal 98 ayat (1) huruf a</a
+        >; the law itself is
+        <a
+          href="https://peraturan.bpk.go.id/Download/26352/UU%20Nomor%208%20Tahun%202016.pdf"
+          >UU 8/2016</a
+        >). The evacuation provisions in Permen PUPR 14/2017 draw the same line:
+        every building except a single detached house and a simple row house
+        must provide evacuation means.
+      </p>
+      <p>
+        So for the house in this page's title, accessibility is voluntary. What
+        exists is a national standard worth borrowing, a permit process that can
+        ask about convenience requirements, and no rule anywhere that the house
+        you are buying was ever measured against either. The buyer is the
+        enforcement, which is the same conclusion the rest of this page arrives
+        at from the other direction.
+      </p>
+      <p class="note">
+        Two things this section does not establish. Whether a given local
+        government's PBG process actually checks the convenience requirements in
+        practice, and how a modification to an existing house is treated when
+        the original was never permitted. Both are worth asking at the one-stop
+        office before buying, and neither could be settled from published
+        sources here.
+      </p>
+
+      <h2 id="screening">
+        Screening a house you might buy, which was the hard part<button
+          class="permalink"
+          type="button"
+          data-section="screening"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Irvan's second difficulty was not designing the house, it was working
+        out which of the houses actually for sale were the best candidates to
+        modify. That is a different problem, and it is a data problem before it
+        is a design problem: a listing gives photographs and a price, and the
+        checklist above needs eight numbers and a plan. Most listings have
+        neither.
+      </p>
+      <p>
+        A screening method that works on what a listing and one visit can give
+        you:
+      </p>
+      <ol class="steps">
+        <li>
+          <b>Eliminate on the site first.</b> Slope, access from the road, plot
+          width, and the flood level. These are the things a modification cannot
+          change, and they remove most candidates before anything else matters.
+        </li>
+        <li>
+          <b>Measure the eight numbers.</b> Door clear openings with the door
+          open, the narrowest corridor, every change in level at every entrance,
+          the bathroom's floor area and door, the stair riser and tread, switch
+          and socket heights.
+        </li>
+        <li>
+          <b>Sort each miss into four classes.</b> Passes; fixed cheaply (a
+          threshold, a grab bar, a lever handle, a light); fixed expensively (a
+          widened opening in a load-bearing wall, a rebuilt bathroom, a ramp
+          with the run it needs); cannot be fixed (the site, the storey count,
+          the plot width).
+        </li>
+        <li>
+          <b>Price the classes, not the house.</b> A cheap house with an
+          unfixable entry and a cheap house with a bathroom that can grow are
+          not the same purchase, and the second is usually the better one even
+          at a higher price.
+        </li>
+        <li>
+          <b>Prefer what can be staged.</b> A house you can make visitable now,
+          adaptable in five years and wheelchair-usable in twenty is a better
+          buy than one that needs the whole conversion at once, because the
+          money and the need arrive at different times.
+        </li>
+      </ol>
+      <p>
+        What a good candidate looks like, in the same numbers: single storey, or
+        room for a lift shaft later; a bathroom that can be enlarged to take a
+        1525 mm turning circle; a level entry, or a garden that can carry a 1:12
+        ramp; corridors already near 900 mm. What a bad candidate looks like: a
+        house entered up a flight of external steps with no run for a ramp, a
+        bathroom too narrow to widen, and a stair too steep to rebuild.
+      </p>
+      <p>
+        This is the part an AI pipeline genuinely changes, and not by designing
+        the house. Once the eight numbers are recorded, a model can price the
+        modification classes, compare twenty candidates and write the shortlist
+        in an afternoon. That is the job ambang is meant to do: take the numbers
+        for houses that are actually for sale, sort each miss into those four
+        classes, and keep the shortlist in the order the numbers put it in. The
+        bottleneck was never the drawing; it was that nobody had ever written
+        the numbers down for houses for sale.
+      </p>
+
+      <h2 id="fire">
+        FIRE is what gives it a direction<button
+          class="permalink"
+          type="button"
+          data-section="fire"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        FIRE is usually argued as a number, so start with the number. Bengen's
+        1994 paper set out a first-year withdrawal of 4 percent of the
+        portfolio, adjusted for inflation afterwards, for a minimum of 30 years
+        of portfolio longevity (<a
+          href="https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf"
+          >Journal of Financial Planning</a
+        >). Morningstar's current edition puts the highest safe starting rate
+        for a 30-year horizon at 90 percent success at 3.9 percent, up from 3.7
+        percent the year before and down from 4.0 percent the year before that
+        (<a
+          href="https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026"
+          >Morningstar, December 2025</a
+        >). The same research finds that flexible spending rules allow a higher
+        starting rate than a fixed inflation-adjusted one.
+      </p>
+      <p>
+        The house enters that arithmetic directly. At 3.9 percent, every
+        Rp1,000,000 a month of rent you no longer pay is Rp12,000,000 a year,
+        which is the withdrawal on about Rp308,000,000 of portfolio. A paid-off
+        house is not a separate achievement from financial independence; it is a
+        position in the same portfolio, bought once instead of funded forever.
+        (That is arithmetic on Morningstar's published rate, not advice, and it
+        leaves out everything a house costs to keep.)
+      </p>
+      <p>The cautions are part of the argument, not against it:</p>
+      <ul>
+        <li>
+          <b>The horizon is longer than the studies.</b> A 30-year horizon fits
+          a retirement at 65. Someone leaving work at 45 needs the money to last
+          40 or 50 years, and the same research shows the safe rate falling as
+          the horizon lengthens.
+        </li>
+        <li>
+          <b>Sequence matters more than average.</b> A bad first decade hurts a
+          fixed withdrawal far more than a bad last one, which is why the
+          flexible rules above exist.
+        </li>
+        <li>
+          <b>A house is illiquid and it costs.</b> Maintenance, taxes, insurance
+          and the fact that you cannot sell a bathroom to cover a bad year.
+        </li>
+        <li>
+          <b>In Indonesia the state pension starts late.</b> The retirement age
+          for the pension programme is 59 in 2025, rising a year every three
+          years under PP 45/2015 (<a
+            href="https://kemnaker.go.id/news/detail/kemnaker-tegaskan-usia-pensiun-pekerja-telah-diatur-dalam-peraturan-perundang-undangan"
+            >Kemnaker</a
+          >), and the pension programme is built around formal employment. The
+          years between leaving work and that age are yours to fund.
+        </li>
+        <li>
+          <b>Stopping work has its own cost.</b> Rohwedder and Willis found
+          retirement associated with lower cognitive performance across
+          countries, through a less stimulating daily environment and a reduced
+          incentive to keep exercising the mind (<a
+            href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2958696/"
+            >Mental Retirement, 2010</a
+          >). It is correlational, and it is about retirement, not about having
+          a project. It is the reason the goal matters more than the exit.
+        </li>
+      </ul>
+      <p>
+        Which is where the direction comes in, and this part is Irvan's
+        argument, stated as his:
+      </p>
+      <p class="callout">
+        A single concrete goal sorts a life that feels undirected, because it
+        decides which of the other things matter. A house you can still live in
+        at eighty is a good candidate for that goal because it is measurable (a
+        doorway is 815 mm or it is not), dated (you can say when you want to be
+        in it), and it forces exactly the details that a vague intention lets
+        you avoid. FIRE supplies the constraint that makes it a plan: a number
+        you have to reach, and a date by which the house has to be the one you
+        stay in.
+      </p>
+      <p>
+        What I could not find is a study that tests that claim: that a specific,
+        measurable goal improves outcomes for someone who feels aimless, in the
+        FIRE setting or outside it. The withdrawal-rate research above is about
+        money lasting, and the retirement research is about cognition; neither
+        is evidence for the sorting effect. It remains an argument, and a
+        plausible one, and it is his.
+      </p>
+
+      <h2 id="limits">
+        What this page establishes, and what it does not<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p><b>Established, from the sources linked above:</b></p>
+      <ul>
+        <li>
+          IFC is an open, published data model (ISO 16739-1:2024), and the tools
+          named here read and write it.
+        </li>
+        <li>
+          The dimensional requirements of universal design are published
+          numbers, and a house can be checked against them with a tape measure.
+        </li>
+        <li>
+          Indonesia has a national standard for building convenience and a
+          permit process that can ask about it, and its disability law
+          explicitly does not require accessibility of a single detached house.
+        </li>
+        <li>
+          The withdrawal rates FIRE is built on are published, have moved
+          between 3.3 and 4.0 percent in the last few years of Morningstar's
+          estimates, and depend on the horizon.
+        </li>
+      </ul>
+      <p><b>Not established here:</b></p>
+      <ul>
+        <li>
+          That Yoga's pipeline produces what he describes. His recipe was not
+          published when this page was written, and none of his files were
+          inspected.
+        </li>
+        <li>
+          What any particular model can or cannot do with a house. The claims
+          about capability on this page are about the tools' published
+          interfaces, not about a model's performance.
+        </li>
+        <li>
+          What a modification costs in Indonesia. No quotes were collected, and
+          the four classes in the screening section are a method, not prices.
+        </li>
+        <li>
+          Whether a local PBG process checks the convenience requirements in
+          practice, or what ambang will look like as software. Here it is a name
+          for the thing this page argues is worth building, and nothing more.
+        </li>
+        <li>
+          That a goal gives direction. That is Irvan's argument, marked as his,
+          and no study was found for it.
+        </li>
+      </ul>
+      <p>
+        The claim this page does make is narrower and, I think, harder to argue
+        with: an AI pipeline lowers the cost of producing a design, universal
+        design turns "a house I can grow old in" into a checklist, and a goal
+        such as FIRE is what makes anyone run the checklist before they have to.
+      </p>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p class="muted">
+        Every link was opened on 28 December 2026. Where a page states a number,
+        the number in this page is that page's.
+      </p>
+      <ul>
+        <li>
+          <a href="https://www.iso.org/standard/84123.html"
+            >ISO 16739-1:2024, Industry Foundation Classes, part 1: data
+            schema</a
+          >: the standard, its abstract, and the scope covering buildings and
+          infrastructure over their life cycle.
+        </li>
+        <li>
+          <a
+            href="https://www.buildingsmart.org/ifc-4-3-formally-approved-and-published-as-an-iso-standard/"
+            >buildingSMART, IFC 4.3 published as an ISO standard</a
+          >, April 2024.
+        </li>
+        <li>
+          <a href="https://technical.buildingsmart.org/standards/ifc/"
+            >buildingSMART, an introduction to IFC</a
+          >: what the schema describes, including identity, attributes and
+          relationships.
+        </li>
+        <li>
+          <a
+            href="https://help.sketchup.com/en/importing-and-exporting-ifc-files"
+            >Trimble, importing and exporting IFC files</a
+          >: IFC2x3 and IFC4 on both platforms from SketchUp 2026, the export
+          options, and the warning that some entities may not export.
+        </li>
+        <li>
+          <a href="https://extensions.blender.org/add-ons/bonsai/"
+            >Bonsai, native IFC authoring in Blender</a
+          >: formerly the BlenderBIM add-on, and its explanation that BIM data
+          is not a 3D format.
+        </li>
+        <li>
+          <a href="https://docs.blender.org/api/current/index.html"
+            >Blender Python API documentation</a
+          >, version 5.3.
+        </li>
+        <li>
+          <a href="https://zoo.dev/text-to-cad"
+            >Zoo, Zookeeper and Text-to-CAD</a
+          >: a conversational CAD agent and its vendor's claim of
+          production-ready output for mechanical parts.
+        </li>
+        <li>
+          <a href="https://energyplus.net/">EnergyPlus</a>: whole-building
+          energy and water simulation, and what it solves.
+        </li>
+        <li>
+          <a
+            href="https://design.ncsu.edu/wp-content/uploads/2022/11/principles-of-universal-design.pdf"
+            >The Principles of Universal Design, version 2.0</a
+          >, Center for Universal Design, 1997.
+        </li>
+        <li>
+          <a href="https://www.iso.org/standard/71860.html">ISO 21542:2021</a>:
+          accessibility and usability of the built environment, its scope and
+          its annex on residential units.
+        </li>
+        <li>
+          <a href="https://www.access-board.gov/ada/chapter/ch03/"
+            >2010 ADA Standards, chapter 3: building blocks</a
+          >
+          and
+          <a href="https://www.access-board.gov/ada/chapter/ch04/"
+            >chapter 4: accessible routes</a
+          >: the clear widths, slopes, turning space, clear floor space and
+          reach ranges quoted here.
+        </li>
+        <li>
+          <a
+            href="https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf"
+            >Approved Document M, volume 1: dwellings</a
+          >: M4(1) mandatory for new dwellings, M4(2) and M4(3) as optional
+          requirements, and what M4(1) asks for.
+        </li>
+        <li>
+          <a href="https://ncil.org/visitability/about-visitability/"
+            >National Council on Independent Living, about visitability</a
+          >: the three features, and the claim that their cost is close to zero.
+        </li>
+        <li>
+          <a
+            href="https://peraturan.bpk.go.id/Download/26352/UU%20Nomor%208%20Tahun%202016.pdf"
+            >UU 8/2016 on persons with disabilities</a
+          >, and its
+          <a href="https://www.peraturan.go.id/files/uu8-2016pjl.pdf"
+            >elucidation</a
+          >: the residential accessibility requirement and the exemption for
+          single detached houses and simple row houses.
+        </li>
+        <li>
+          <a
+            href="https://peraturan.bpk.go.id/Details/161846/pp-no-16-tahun-2021"
+            >PP 16/2021</a
+          >, Pasal 46 to 49: convenience requirements by function and
+          classification, and vertical circulation in multi-storey buildings.
+        </li>
+        <li>
+          <a
+            href="https://peraturan.bpk.go.id/Details/104477/permen-pupr-no-14prtm2017-tahun-2017"
+            >Permen PUPR 14/2017 on building convenience requirements</a
+          >, and
+          <a
+            href="https://peraturan.bpk.go.id/Details/104488/permen-pupr-no-30prtm2006-tahun-2006"
+            >Permen PU 30/2006</a
+          >, recorded there as revoked by it.
+        </li>
+        <li>
+          <a href="https://simbg.pu.go.id/">SIMBG</a>, the national building
+          permit system.
+        </li>
+        <li>
+          <a
+            href="https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf"
+            >William P. Bengen, determining withdrawal rates using historical
+            data</a
+          >, Journal of Financial Planning, October 1994, reprinted 2004.
+        </li>
+        <li>
+          <a
+            href="https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026"
+            >Morningstar, what's a safe retirement withdrawal rate for 2026</a
+          >, December 2025: 3.9 percent at 90 percent success over 30 years, and
+          the earlier years' estimates.
+        </li>
+        <li>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2958696/"
+            >Rohwedder and Willis, Mental Retirement</a
+          >, Journal of Economic Perspectives 24(1), 2010.
+        </li>
+        <li>
+          <a
+            href="https://kemnaker.go.id/news/detail/kemnaker-tegaskan-usia-pensiun-pekerja-telah-diatur-dalam-peraturan-perundang-undangan"
+            >Kemnaker on the retirement age</a
+          >, January 2025: 59 in 2025 under PP 45/2015, rising a year every
+          three years.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+    <script src="../diagram-zoom.js" defer></script>
+  </body>
+</html>

@@ -57,7 +57,10 @@ def make_dates(root):
         )
 
     out = root / "gallery" / "page-dates.json"
-    out.write_text(json.dumps(dict(sorted(dates.items())), indent=1) + "\n")
+    # indent=2, because `npm run format` runs Prettier over this file and Prettier
+    # indents JSON by two spaces: at indent=1 every regeneration turned the Format
+    # step red until the file was rewritten by hand.
+    out.write_text(json.dumps(dict(sorted(dates.items())), indent=2) + "\n")
     print(f"wrote {out} with {len(dates)} entries")
     return len(dates)
 
