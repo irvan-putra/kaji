@@ -12,6 +12,11 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 25 December 2026: <https://www.heise.de/en/news/Asahi-Linux-changes-license-to-stop-forks-from-taking-its-code-11519257.html> - heise's report that Asahi Linux is moving to GPLv2+ to stop forks taking its code: the stated reasons, Asahi's history, Omarchy and Aurora Silicon, Omacom's funding, the BSD objection and Scott Chacon's comment. Used in `site/asahi-omarchy/index.html`.
+- 25 December 2026: <https://drewdevault.com/weird-guys/> - Drew DeVault's list of people in free software whose public politics he judges harmful, with its three criteria and its answer to "but that guy does good work". Used in `site/asahi-omarchy/index.html`.
+- 25 December 2026: <https://medium.com/@violetblue/but-he-does-good-work-6710df9d9029> - Violet Blue's 16 June 2016 essay on Jacob Appelbaum leaving the Tor Project, and the friend who defended him with that phrase. Used in `site/asahi-omarchy/index.html`.
+- 25 December 2026: <https://jakelazaroff.com/words/dhh-is-way-worse-than-i-thought/> - Jake Lazaroff's 2 October 2025 reading of Hansson's own posts, including the London demographics entry. Used in `site/asahi-omarchy/index.html`.
+- 25 December 2026: <https://en.wikipedia.org/wiki/Green-beard_effect> - the green-beard effect: Hamilton's 1964 proposal, Dawkins's name for it, and the three traits an allele must produce. Used in `site/asahi-omarchy/index.html`.
 - 28 December 2026: <https://github.com/anomalyco/bloodshot> - Anomaly's code-first film studio written in Blood: the repository, its release manifest, and the Linux binary, which was downloaded here. Used in `site/bloodshot/index.html`.
 - 27 December 2026: <https://youtu.be/K68FaBjMdlc> - "This Changes Multiplayer Game Dev Forever", Bobsi Tutorials and PurrNet's 14:53 video on PurrNet Cheetah, published 25 December 2026. Used in `site/purrnet-cheetah/index.html`.
 - 27 December 2026: <https://purrnet.dev/docs/cheetah> - Cheetah's docs front page: what it is, which games it suits, and the pointer to PurrNet Lion for turn-based games. Used in `site/purrnet-cheetah/index.html`.
