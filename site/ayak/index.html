@@ -120,7 +120,7 @@
       </table>
       <p>
         Providers: Google 7, OpenAI 5, Anthropic 3, Cerebras 3, GitHub 3,
-        DeepSeek 1, Hugging Face 1. Severity: 9 major, 13 minor, 1 patch.
+        DeepSeek 1, Hugging Face 1. Severity: 11 major, 11 minor, 1 patch.
         Status: 20 done and 3 announced. One entry is silent: a change the
         provider never announced, known from a documentation commit.
       </p>
@@ -187,7 +187,9 @@
       <ul>
         <li>
           <b>major</b>: it stops working until it changes code or config, or a
-          term makes its current use invalid.
+          term makes its current use invalid. A shutdown, retirement or removal
+          of a model, endpoint, product or plan is major on its own, even when
+          requests auto-route to a replacement.
         </li>
         <li>
           <b>minor</b>: it keeps working, but the model, allowance, price or
@@ -205,7 +207,7 @@
         input, and still minor, because the call still goes through.
       </p>
 
-      <h3>Major · 9</h3>
+      <h3>Major · 11</h3>
       <table>
         <thead>
           <tr>
@@ -243,6 +245,19 @@
           <tr>
             <td class="num" data-label="Date">15 Dec 2026</td>
             <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
+                >gemini-4-argon shut down and routes to gemini-4-carbon at
+                Carbon rates</a
+              >
+            </td>
+            <td data-label="Why major">
+              Argon is shut down and requests route to Carbon, at Carbon's rates
+              and its token spend.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">15 Dec 2026</td>
+            <td data-label="Change">
               <a href="https://platform.openai.com/docs/deprecations"
                 >OpenAI shuts down the self-serve fine-tuning API and
                 dashboard</a
@@ -250,6 +265,19 @@
             </td>
             <td data-label="Why major">
               The endpoints return 410; code has to change.
+            </td>
+          </tr>
+          <tr>
+            <td class="num" data-label="Date">1 Dec 2026</td>
+            <td data-label="Change">
+              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
+                >gemini-2.5-pro and gemini-2.5-flash shut down and start routing
+                to newer models</a
+              >
+            </td>
+            <td data-label="Why major">
+              The model is shut down; requests route to Gemini 3.8 Flash at its
+              rates, so the model the integration was built on is gone.
             </td>
           </tr>
           <tr>
@@ -322,7 +350,7 @@
         </tbody>
       </table>
 
-      <h3>Minor · 13</h3>
+      <h3>Minor · 11</h3>
       <table>
         <thead>
           <tr>
@@ -354,32 +382,6 @@
             </td>
             <td data-label="Why minor">
               The standard rate applies from 1 January; no code change.
-            </td>
-          </tr>
-          <tr>
-            <td class="num" data-label="Date">15 Dec 2026</td>
-            <td data-label="Change">
-              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
-                >gemini-4-argon shut down and routes to gemini-4-carbon at
-                Carbon rates</a
-              >
-            </td>
-            <td data-label="Why minor">
-              Requests route to Carbon; code keeps working, price and token
-              spend change.
-            </td>
-          </tr>
-          <tr>
-            <td class="num" data-label="Date">1 Dec 2026</td>
-            <td data-label="Change">
-              <a href="https://ai.google.dev/gemini-api/docs/deprecations"
-                >gemini-2.5-pro and gemini-2.5-flash shut down and start routing
-                to newer models</a
-              >
-            </td>
-            <td data-label="Why minor">
-              Requests auto-route to newer models; code keeps working, model and
-              price change.
             </td>
           </tr>
           <tr>
@@ -548,9 +550,17 @@
           <b>Severity in semver's shape.</b>
           <span class="decided">Decided 28 December: "do it like semver".</span>
           The old low, medium and high labels are gone. Every entry carries
-          major, minor or patch under the rules above: 9 major, 13 minor, 1
-          patch. The mapping of each entry is in the three tables above, so the
-          judgment can be checked line by line rather than taken on trust.
+          major, minor or patch under the rules above, and the mapping of each
+          entry is in the three tables, so the judgment can be checked line by
+          line rather than taken on trust.
+          <span class="decided"
+            >Corrected the same day: "shutdown is major".</span
+          >
+          A shutdown, retirement or removal is major on its own, whether or not
+          requests auto-route somewhere else, because auto-routing is a
+          consolation rather than a substitute. That moved Gemini 2.5 Pro and
+          2.5 Flash and Gemini 4 Argon from minor to major, so the split is now
+          11 major, 11 minor and 1 patch.
         </li>
         <li>
           <b>Announced, then resolved.</b>
