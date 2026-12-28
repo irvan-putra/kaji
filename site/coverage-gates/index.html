@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Every coverage gate, read from the file that holds it | Kaji</title>
     <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      /* Nine columns do not fit the width this site gives a page, and a repository name is a
+         word that may not be broken. This one table gets smaller padding and its own font size
+         so every column fits; on a phone it keeps the site's rule and becomes one block per
+         record. */
+      .gates-table {
+        font-size: 14px;
+      }
+      .gates-table th,
+      .gates-table td {
+        padding: 10px 8px;
+      }
+    </style>
   </head>
   <body>
     <main>
@@ -57,14 +70,14 @@
           #
         </button>
       </h2>
-      <h3>denyut: the Android half is a ratchet</h3>
+      <h3>denyut: the Android half is a ratchet, and it is going</h3>
       <p>
         The Python side is a flat 100 in <code>tools/check.sh</code>. The
-        Android side is a ratchet: it records each file's covered lines and
-        fails when one drops, not when one is below 100. Its own header says so,
-        in <code>android/tools/coverage-ratchet.py</code>.
+        Android side is a ratchet today: it records each file's covered lines
+        and fails when one drops, not when one is below 100. Its own header says
+        so, in <code>android/tools/coverage-ratchet.py</code>.
       </p>
-      <pre><code>Why a ratchet and not a fixed number
+      <pre tabindex="0"><code>Why a ratchet and not a fixed number
 
 The target is 100% lines and branches, with no exclusions and no ignore list. That is
 where this ends. It is not where it starts
@@ -79,13 +92,22 @@ nothing at all.</code></pre>
         it holds is <code>android/tools/coverage-baseline.json</code>, fourteen
         files.
       </p>
+      <p>
+        <b>Decided on 28 December 2026: it does not stay.</b> Irvan's words were
+        "no rachet please". The device gate becomes a flat 100 like every other
+        gate here, red until the coverage is raised rather than green at a lower
+        bar, and the ratchet and its baseline are removed. The lines above
+        describe the gate as it runs today; the decision is what replaces them.
+      </p>
 
       <h3>denting: 20 ranges are credited as unreachable</h3>
       <p>
         The browser gate fails on any uncovered range except the ones listed in
         its limits file. From <code>tools/browser-coverage-gate.py</code>:
       </p>
-      <pre><code>A range the browser provably cannot reach is listed in
+      <pre
+        tabindex="0"
+      ><code>A range the browser provably cannot reach is listed in
 tools/browser-coverage-limits.json with the reason and the call path that proves it.
 The rule that file states, and this gate enforces: a gap that is not listed is a
 failure, and an entry is deleted the moment its range becomes reachable</code></pre>
@@ -119,7 +141,9 @@ failure, and an entry is deleted the moment its range becomes reachable</code></
         at all. The list is <code>RUST_OUT_OF_SCOPE</code>, six prefixes, each
         with its reason:
       </p>
-      <pre><code>deltachat-ffi/           the C ABI: upstream exercises it from Python, and this job runs no C caller
+      <pre
+        tabindex="0"
+      ><code>deltachat-ffi/           the C ABI: upstream exercises it from Python, and this job runs no C caller
 deltachat-jsonrpc/       the JSON-RPC server: upstream&#x27;s tests for it are the Python ones
                          this fork disables, because they configure real accounts
 deltachat-repl/          a REPL binary: nothing in this run starts it
@@ -134,7 +158,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
         pages were not measured when there was no browser to measure them with -
         and still exits 0.
       </p>
-      <pre><code>if (!short.length &amp;&amp; summary.statements === 100) {
+      <pre
+        tabindex="0"
+      ><code>if (!short.length &amp;&amp; summary.statements === 100) {
   ...
   (summary.pages_measured ? &quot;&quot; : &quot; (the pages were not measured: no browser here)&quot;),</code></pre>
 
@@ -143,7 +169,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
         Its Python, c8 and both Gradle gates are a flat 100. The Rust one, in
         <code>.github/workflows/rust.yml</code>, counts lines and nothing else:
       </p>
-      <pre><code>run: cargo llvm-cov --locked --fail-under-lines 100 --summary-only</code></pre>
+      <pre
+        tabindex="0"
+      ><code>run: cargo llvm-cov --locked --fail-under-lines 100 --summary-only</code></pre>
       <p>
         Regions and functions are measured in the step above it and are not
         gated.
@@ -177,12 +205,23 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
         is the day it was recorded. A dash means the repository has no gate, or
         that the measure was not recorded in that point.
       </p>
-      <div class="table-scroll">
-        <table>
+      <div class="table-scroll" tabindex="0">
+        <table class="gates-table">
           <caption>
             Every repository, its gate, the bar it holds, and the newest figure
             it recorded.
           </caption>
+          <colgroup>
+            <col style="width: 170px" />
+            <col style="width: 165px" />
+            <col style="width: 135px" />
+            <col style="width: 185px" />
+            <col style="width: 48px" />
+            <col style="width: 48px" />
+            <col style="width: 48px" />
+            <col style="width: 48px" />
+            <col style="width: 88px" />
+          </colgroup>
           <thead>
             <tr>
               <th>Repository</th>
@@ -199,9 +238,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
           <tbody>
             <tr>
               <td>adaptek</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -210,9 +249,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>ajuk</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -221,9 +262,13 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>ambang</td>
-              <td>V8 range gate</td>
-              <td>100, and a pass when the pages were not measured</td>
-              <td><code>tools/coverage-gate.mjs</code></td>
+              <td data-label="Gate">V8 range gate</td>
+              <td data-label="Bar">
+                100, and a pass when the pages were not measured
+              </td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.mjs</code>
+              </td>
               <td class="num" data-label="Statements">85.36</td>
               <td class="num" data-label="Branches">85.36</td>
               <td class="num" data-label="Functions">85.36</td>
@@ -232,9 +277,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>anyam</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -243,9 +288,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>ayak</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -254,9 +299,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>bakat</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -265,9 +310,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>bayang</td>
-              <td>istanbul report gate</td>
-              <td>100</td>
-              <td><code>ci/check-coverage.py</code></td>
+              <td data-label="Gate">istanbul report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />check-coverage.py</code>
+              </td>
               <td class="num" data-label="Statements">73.57</td>
               <td class="num" data-label="Branches">78.22</td>
               <td class="num" data-label="Functions">92.45</td>
@@ -276,9 +323,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>bedah</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -287,9 +334,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>bendang</td>
-              <td>two-runner gate, c8 and coverage.py</td>
-              <td>100</td>
-              <td><code>tools/coverage_gate.py</code></td>
+              <td data-label="Gate">two-runner gate, c8 and coverage.py</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage_gate.py</code>
+              </td>
               <td class="num" data-label="Statements">99.97</td>
               <td class="num" data-label="Branches">99.65</td>
               <td class="num" data-label="Functions">100</td>
@@ -298,11 +347,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>bidik</td>
-              <td>JaCoCo gate, JVM and merged</td>
-              <td>100</td>
-              <td>
-                <code>tools/coverage-ratchet.py</code><br /><code
-                  >app/build.gradle</code
+              <td data-label="Gate">JaCoCo gate, JVM and merged</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-ratchet.py</code><br /><code
+                  >app/<wbr />build.gradle</code
                 >
               </td>
               <td class="num" data-label="Statements">76.08</td>
@@ -313,9 +362,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>bingkai</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -324,9 +373,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>buat</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -335,9 +384,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>cabang</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">90.98</td>
               <td class="num" data-label="Branches">80</td>
               <td class="num" data-label="Functions">89.47</td>
@@ -346,9 +397,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>cacah</td>
-              <td>JaCoCo class-counter gate</td>
-              <td>100</td>
-              <td><code>ci/check-coverage.py</code></td>
+              <td data-label="Gate">JaCoCo class-counter gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />check-coverage.py</code>
+              </td>
               <td class="num" data-label="Statements">94.93</td>
               <td class="num" data-label="Branches">89.05</td>
               <td class="num" data-label="Functions">95.80</td>
@@ -357,9 +410,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>cadang</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -368,9 +421,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>cangkang</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -379,13 +432,16 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>cetakan</td>
-              <td>c8, coverage.py, JaCoCo verification, cargo llvm-cov</td>
-              <td>100, except Rust at 100 lines only</td>
-              <td>
+              <td data-label="Gate">
+                c8, coverage.py, JaCoCo verification, cargo llvm-cov
+              </td>
+              <td data-label="Bar">100, except Rust at 100 lines only</td>
+              <td data-label="Where the gate lives">
                 <code>.c8rc.json</code><br /><code>.coveragerc</code><br /><code
-                  >android/java/app/build.gradle.kts</code
-                ><br /><code>android/kotlin/app/build.gradle.kts</code
-                ><br /><code>.github/workflows/rust.yml</code>
+                  >android/<wbr />java/<wbr />app/<wbr />build.gradle.kts</code
+                ><br /><code
+                  >android/<wbr />kotlin/<wbr />app/<wbr />build.gradle.kts</code
+                ><br /><code>.github/<wbr />workflows/<wbr />rust.yml</code>
               </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">—</td>
@@ -395,9 +451,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>code4nation.id</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -406,12 +462,12 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>daya</td>
-              <td>browser range gate, JaCoCo verification</td>
-              <td>100 except 7 credited ranges</td>
-              <td>
-                <code>tools/browser-coverage-gate.py</code><br /><code
+              <td data-label="Gate">browser range gate, JaCoCo verification</td>
+              <td data-label="Bar">100 except 7 credited ranges</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />browser-coverage-gate.py</code><br /><code
                   >coverage-limits.json</code
-                ><br /><code>android/app/build.gradle.kts</code>
+                ><br /><code>android/<wbr />app/<wbr />build.gradle.kts</code>
               </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">—</td>
@@ -421,12 +477,12 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>denting</td>
-              <td>browser range gate, c8</td>
-              <td>100 except 20 credited ranges</td>
-              <td>
-                <code>tools/browser-coverage-gate.py</code><br /><code
-                  >tools/browser-coverage-limits.json</code
-                ><br /><code>ci/coverage.sh</code>
+              <td data-label="Gate">browser range gate, c8</td>
+              <td data-label="Bar">100 except 20 credited ranges</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />browser-coverage-gate.py</code><br /><code
+                  >tools/<wbr />browser-coverage-limits.json</code
+                ><br /><code>ci/<wbr />coverage.sh</code>
               </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
@@ -436,11 +492,14 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>denyut</td>
-              <td>coverage.py, Android ratchet</td>
-              <td>100 on Python, a ratchet on Android</td>
-              <td>
-                <code>tools/check.sh</code><br /><code
-                  >android/tools/coverage-ratchet.py</code
+              <td data-label="Gate">coverage.py, Android ratchet</td>
+              <td data-label="Bar">
+                100 on Python; a ratchet on Android today, decided to become a
+                flat 100
+              </td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />check.sh</code><br /><code
+                  >android/<wbr />tools/<wbr />coverage-ratchet.py</code
                 >
               </td>
               <td class="num" data-label="Statements">99.84</td>
@@ -451,9 +510,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>dinding</td>
-              <td>c8, all four measures</td>
-              <td>100</td>
-              <td><code>.c8rc.json</code></td>
+              <td data-label="Gate">c8, all four measures</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives"><code>.c8rc.json</code></td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">98.22</td>
               <td class="num" data-label="Functions">100</td>
@@ -462,9 +521,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>endus</td>
-              <td>coverage.py</td>
-              <td>100</td>
-              <td><code>ci/coverage.sh</code></td>
+              <td data-label="Gate">coverage.py</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />coverage.sh</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -473,9 +534,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>fantasi</td>
-              <td>c8, all four measures</td>
-              <td>100</td>
-              <td><code>.c8rc.json</code></td>
+              <td data-label="Gate">c8, all four measures</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives"><code>.c8rc.json</code></td>
               <td class="num" data-label="Statements">98.73</td>
               <td class="num" data-label="Branches">98.84</td>
               <td class="num" data-label="Functions">76.47</td>
@@ -484,9 +545,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>gasing</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -495,9 +556,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>genggam</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -506,9 +567,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>gotong</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -517,9 +578,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>hackathonmerdeka.id</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -528,9 +589,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>himpun</td>
-              <td>coverage.py</td>
-              <td>100</td>
-              <td><code>package.json</code></td>
+              <td data-label="Gate">coverage.py</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>package.json</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -539,9 +602,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>irvan-putra</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -550,9 +613,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>irvan-putra.github.io</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -561,9 +624,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>jasa</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -572,9 +635,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>jejak</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -583,9 +646,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>jin</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -594,9 +659,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>jumpa</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -605,9 +672,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kaca</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -616,9 +683,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kaidah</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -627,9 +694,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kaji</td>
-              <td>coverage.py</td>
-              <td>100</td>
-              <td><code>package.json</code></td>
+              <td data-label="Gate">coverage.py</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>package.json</code>
+              </td>
               <td class="num" data-label="Statements">99.69</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -638,9 +707,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kapan</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -649,9 +720,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kawung</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -660,9 +731,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kemas</td>
-              <td>JaCoCo merged report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo merged report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">96.77</td>
               <td class="num" data-label="Branches">81.14</td>
               <td class="num" data-label="Functions">99.26</td>
@@ -671,9 +744,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kembang</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -682,9 +755,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kenong</td>
-              <td>c8, all four measures</td>
-              <td>100</td>
-              <td><code>.c8rc.json</code></td>
+              <td data-label="Gate">c8, all four measures</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives"><code>.c8rc.json</code></td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -693,9 +766,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kokok</td>
-              <td>JaCoCo merged report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo merged report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -704,9 +779,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kostum</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -715,9 +790,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>kunjung</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -726,9 +801,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>masak</td>
-              <td>coverage.py</td>
-              <td>100</td>
-              <td><code>tools/check.sh</code></td>
+              <td data-label="Gate">coverage.py</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />check.sh</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -737,9 +814,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>menit</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -748,9 +827,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>mimpi</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -759,9 +838,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>monoton</td>
-              <td>istanbul report gate</td>
-              <td>100</td>
-              <td><code>ci/check-coverage.py</code></td>
+              <td data-label="Gate">istanbul report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />check-coverage.py</code>
+              </td>
               <td class="num" data-label="Statements">48.09</td>
               <td class="num" data-label="Branches">50</td>
               <td class="num" data-label="Functions">0</td>
@@ -770,11 +851,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>munyuk</td>
-              <td>JaCoCo verification, browser range gate</td>
-              <td>100</td>
-              <td>
-                <code>app/build.gradle.kts</code><br /><code
-                  >tools/browser-coverage-gate.py</code
+              <td data-label="Gate">JaCoCo verification, browser range gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>app/<wbr />build.gradle.kts</code><br /><code
+                  >tools/<wbr />browser-coverage-gate.py</code
                 >
               </td>
               <td class="num" data-label="Statements">100</td>
@@ -785,9 +866,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>nada</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>android/tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>android/<wbr />tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -796,9 +879,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>naga</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -807,9 +890,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>naung</td>
-              <td>Node&#x27;s own test coverage</td>
-              <td>100 on lines, branches and functions</td>
-              <td><code>.github/workflows/tests.yml</code></td>
+              <td data-label="Gate">Node&#x27;s own test coverage</td>
+              <td data-label="Bar">100 on lines, branches and functions</td>
+              <td data-label="Where the gate lives">
+                <code>.github/<wbr />workflows/<wbr />tests.yml</code>
+              </td>
               <td class="num" data-label="Statements">99.91</td>
               <td class="num" data-label="Branches">99.93</td>
               <td class="num" data-label="Functions">100</td>
@@ -818,9 +903,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>onda</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">97.97</td>
               <td class="num" data-label="Branches">94.41</td>
               <td class="num" data-label="Functions">95.27</td>
@@ -829,9 +916,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>pangkas</td>
-              <td>JaCoCo verification</td>
-              <td>100</td>
-              <td><code>app/build.gradle.kts</code></td>
+              <td data-label="Gate">JaCoCo verification</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>app/<wbr />build.gradle.kts</code>
+              </td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -840,9 +929,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>pantau</td>
-              <td>JaCoCo, Rust and istanbul report gate</td>
-              <td>100</td>
-              <td><code>ci/check-coverage.py</code></td>
+              <td data-label="Gate">JaCoCo, Rust and istanbul report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />check-coverage.py</code>
+              </td>
               <td class="num" data-label="Statements">62.09</td>
               <td class="num" data-label="Branches">53.44</td>
               <td class="num" data-label="Functions">72.29</td>
@@ -851,9 +942,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>patuh</td>
-              <td>coverage.py</td>
-              <td>100</td>
-              <td><code>ci/coverage.sh</code></td>
+              <td data-label="Gate">coverage.py</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />coverage.sh</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -862,9 +955,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>petak</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -873,9 +966,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>picu</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -884,9 +977,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>pustaka</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -895,9 +988,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>sabet</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -906,11 +999,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>sahut</td>
-              <td>c8, browser range gate</td>
-              <td>100</td>
-              <td>
+              <td data-label="Gate">c8, browser range gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
                 <code>.c8rc.json</code><br /><code
-                  >tools/browser-coverage-gate.py</code
+                  >tools/<wbr />browser-coverage-gate.py</code
                 >
               </td>
               <td class="num" data-label="Statements">96.62</td>
@@ -921,9 +1014,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>saku</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">67.69</td>
               <td class="num" data-label="Branches">61.88</td>
               <td class="num" data-label="Functions">68.37</td>
@@ -932,9 +1027,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>sambung</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>android/tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>android/<wbr />tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -943,11 +1040,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>sanggup</td>
-              <td>browser range gate, JaCoCo report gate</td>
-              <td>100</td>
-              <td>
-                <code>tools/browser-coverage-gate.py</code><br /><code
-                  >android/tools/coverage-gate.py</code
+              <td data-label="Gate">browser range gate, JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />browser-coverage-gate.py</code><br /><code
+                  >android/<wbr />tools/<wbr />coverage-gate.py</code
                 >
               </td>
               <td class="num" data-label="Statements">100</td>
@@ -958,9 +1055,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>sapa</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -969,9 +1068,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>satpam</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -980,9 +1079,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>semestanya</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>android/tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>android/<wbr />tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -991,9 +1092,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>senyap</td>
-              <td>Rust report gate</td>
-              <td>100 over the files in scope</td>
-              <td><code>scripts/check-coverage.py</code></td>
+              <td data-label="Gate">Rust report gate</td>
+              <td data-label="Bar">100 over the files in scope</td>
+              <td data-label="Where the gate lives">
+                <code>scripts/<wbr />check-coverage.py</code>
+              </td>
               <td class="num" data-label="Statements">83.44</td>
               <td class="num" data-label="Branches">74.41</td>
               <td class="num" data-label="Functions">84.79</td>
@@ -1002,11 +1105,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>simak</td>
-              <td>JaCoCo report gate, browser range gate</td>
-              <td>100</td>
-              <td>
-                <code>tools/coverage-gate.py</code><br /><code
-                  >tools/browser-coverage-gate.py</code
+              <td data-label="Gate">JaCoCo report gate, browser range gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code><br /><code
+                  >tools/<wbr />browser-coverage-gate.py</code
                 >
               </td>
               <td class="num" data-label="Statements">100</td>
@@ -1017,9 +1120,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>singgah</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1028,9 +1131,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>singkap</td>
-              <td>c8, all four measures</td>
-              <td>100</td>
-              <td><code>.c8rc.json</code></td>
+              <td data-label="Gate">c8, all four measures</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives"><code>.c8rc.json</code></td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -1039,9 +1142,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>skills</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1050,9 +1153,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>suaka</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1061,9 +1164,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>suguh</td>
-              <td>coverage.py report gate</td>
-              <td>100</td>
-              <td><code>ci/check-coverage.py</code></td>
+              <td data-label="Gate">coverage.py report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />check-coverage.py</code>
+              </td>
               <td class="num" data-label="Statements">41.99</td>
               <td class="num" data-label="Branches">25.81</td>
               <td class="num" data-label="Functions">—</td>
@@ -1072,9 +1177,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>sumo</td>
-              <td>Go block gate</td>
-              <td>100</td>
-              <td><code>ci/coverage.sh</code></td>
+              <td data-label="Gate">Go block gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />coverage.sh</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1083,9 +1190,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tagih</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>android/tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>android/<wbr />tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -1094,9 +1203,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tampung</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>android/tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>android/<wbr />tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -1105,9 +1216,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tanah</td>
-              <td>every-line tracer</td>
-              <td>100</td>
-              <td><code>tools/check.sh</code></td>
+              <td data-label="Gate">every-line tracer</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />check.sh</code>
+              </td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1116,11 +1229,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tangkai</td>
-              <td>JaCoCo verification, browser range gate</td>
-              <td>100</td>
-              <td>
-                <code>app/build.gradle</code><br /><code
-                  >tools/browser-coverage-gate.py</code
+              <td data-label="Gate">JaCoCo verification, browser range gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>app/<wbr />build.gradle</code><br /><code
+                  >tools/<wbr />browser-coverage-gate.py</code
                 >
               </td>
               <td class="num" data-label="Statements">—</td>
@@ -1131,9 +1244,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tapak</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1142,9 +1255,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tayang</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1153,9 +1266,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tembung</td>
-              <td>Go statement gate</td>
-              <td>100</td>
-              <td><code>ci/check-coverage.py</code></td>
+              <td data-label="Gate">Go statement gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />check-coverage.py</code>
+              </td>
               <td class="num" data-label="Statements">29.96</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1164,11 +1279,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tengok</td>
-              <td>JaCoCo report gate, browser range gate</td>
-              <td>100</td>
-              <td>
-                <code>tools/coverage-gate.py</code><br /><code
-                  >tools/browser-coverage-gate.py</code
+              <td data-label="Gate">JaCoCo report gate, browser range gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code><br /><code
+                  >tools/<wbr />browser-coverage-gate.py</code
                 >
               </td>
               <td class="num" data-label="Statements">100</td>
@@ -1179,9 +1294,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tindak</td>
-              <td>JaCoCo verification</td>
-              <td>100</td>
-              <td><code>app/build.gradle</code></td>
+              <td data-label="Gate">JaCoCo verification</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>app/<wbr />build.gradle</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -1190,11 +1307,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tuju</td>
-              <td>coverage.py, JaCoCo verification</td>
-              <td>100</td>
-              <td>
-                <code>tools/check.sh</code><br /><code
-                  >android/app/build.gradle.kts</code
+              <td data-label="Gate">coverage.py, JaCoCo verification</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />check.sh</code><br /><code
+                  >android/<wbr />app/<wbr />build.gradle.kts</code
                 >
               </td>
               <td class="num" data-label="Statements">99.72</td>
@@ -1205,11 +1322,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tumbuh</td>
-              <td>coverage.py, JaCoCo verification</td>
-              <td>100</td>
-              <td>
+              <td data-label="Gate">coverage.py, JaCoCo verification</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
                 <code>.coveragerc</code><br /><code
-                  >android/app/build.gradle.kts</code
+                  >android/<wbr />app/<wbr />build.gradle.kts</code
                 >
               </td>
               <td class="num" data-label="Statements">100</td>
@@ -1220,9 +1337,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tumpuk</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1231,9 +1348,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>tunda</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1242,9 +1359,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>unggah</td>
-              <td>JaCoCo report gate</td>
-              <td>100</td>
-              <td><code>tools/coverage-gate.py</code></td>
+              <td data-label="Gate">JaCoCo report gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>tools/<wbr />coverage-gate.py</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -1253,9 +1372,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>unggun</td>
-              <td>JaCoCo class-counter gate</td>
-              <td>100</td>
-              <td><code>ci/check-coverage.py</code></td>
+              <td data-label="Gate">JaCoCo class-counter gate</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />check-coverage.py</code>
+              </td>
               <td class="num" data-label="Statements">16.35</td>
               <td class="num" data-label="Branches">21.10</td>
               <td class="num" data-label="Functions">12.30</td>
@@ -1264,9 +1385,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>utak</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1275,9 +1396,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>vnproject.id</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1286,9 +1407,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>wanda</td>
-              <td>coverage.py</td>
-              <td>100</td>
-              <td><code>ci/coverage.sh</code></td>
+              <td data-label="Gate">coverage.py</td>
+              <td data-label="Bar">100</td>
+              <td data-label="Where the gate lives">
+                <code>ci/<wbr />coverage.sh</code>
+              </td>
               <td class="num" data-label="Statements">100</td>
               <td class="num" data-label="Branches">100</td>
               <td class="num" data-label="Functions">100</td>
@@ -1297,9 +1420,9 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>wujud</td>
-              <td>none</td>
-              <td>—</td>
-              <td>—</td>
+              <td data-label="Gate">none</td>
+              <td data-label="Bar">—</td>
+              <td data-label="Where the gate lives">—</td>
               <td class="num" data-label="Statements">—</td>
               <td class="num" data-label="Branches">—</td>
               <td class="num" data-label="Functions">—</td>
@@ -1359,10 +1482,10 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
         repository into the no-gate list. The coverage page's own data said 54
         of 96 repositories have a gate; it is 55. ambang has a gate -
         <code>tools/coverage-gate.mjs</code>, run at
-        <code>.github/workflows/coverage.yml:37</code> - and the record filed it
-        as never asked. The record's list of repositories with no gate also
-        named seven that do have one: denting, naung, pangkas, patuh, sumo,
-        tangkai and wanda.
+        <code>.github/workflows/coverage.yml:37</code>
+        - and the record filed it as never asked. The record's list of
+        repositories with no gate also named seven that do have one: denting,
+        naung, pangkas, patuh, sumo, tangkai and wanda.
       </p>
 
       <h2 id="limits">
