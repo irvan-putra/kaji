@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sonata: the spec author's own build of music from a story</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 29 Dec 2026</nav>
+    <main>
+      <p class="tag">RESEARCH NOTE</p>
+      <h1>Sonata: the spec author's own build of music from a story</h1>
+      <p>
+        You sent
+        <a href="https://sonata.cyharyanto.com/">sonata.cyharyanto.com</a>
+        with "Kaji this" (29 Dec 2026). It is a web page that writes short
+        instrumental music from a description in words, and it is built to
+        <em>Tell Your Story With Music</em>, the spec written by
+        <a href="https://github.com/cyharyanto">Christoforus Yoga Haryanto</a>,
+        who wrote this implementation as well. This page says what it does, what
+        it is built on, what I could check by using it and reading its source,
+        and what stays unverified.
+      </p>
+      <div class="note">
+        <b>Proven vs not.</b> The repository was read at commit a1e9c9d (13 Dec
+        2026): the README, the rules for agents working on it, the spec PDF in
+        <code>docs/</code>, and the 4,474 lines of JavaScript. The deployed page
+        was compared with that commit: <code>js/app.js</code> is byte-identical
+        (sha256 c03f1244&hellip;), so what is being served is the code in the
+        tree. The page was then opened in a browser: the example was played, the
+        checks were read, and the About table, the hand-over pack and Every
+        state were opened. Not run: any request to a model, which needs an API
+        key and money, so nothing here is about the music a model writes; no
+        arranger listened to anything; and the <code>.mid</code> was not opened
+        in music software.
+      </div>
+
+      <h2 id="what-it-is">
+        1. What it is<button
+          type="button"
+          class="permalink"
+          data-section="what-it-is"
+          aria-label="Copy link to what it is"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Sonata is a static page: one HTML file, a stylesheet and seven
+        JavaScript files, with no build step, no JavaScript dependencies and no
+        server of its own. The repository is
+        <a href="https://github.com/cyharyanto/sonata">cyharyanto/sonata</a>,
+        AGPL-3.0, created on 12 December 2026 and last pushed on 13 December,
+        269 KB. It is two commits: the licence, then the page itself in one
+        merged pull request (<a
+          href="https://github.com/cyharyanto/sonata/pull/1"
+          >#1</a
+        >, 5,022 added lines across 13 files). The address you were given is
+        served by Cloudflare; the repository does not use GitHub Pages, and the
+        README documents deploying it to Cloudflare Pages with no build command.
+      </p>
+      <p>
+        You describe what should happen in whatever words you have, and the page
+        asks an AI model to write the notes. You hear them in the browser, you
+        can point at one instrument or a stretch of beats and say what should
+        change there, every change can be heard beside the one before it and
+        kept or dropped, and the music leaves as a MIDI file with a note in
+        words for whoever finishes it.
+      </p>
+      <p>
+        The page opens on an example, "Awards night: the walk and the turn":
+        five instruments over forty seconds, the turn at 0:22 and the end at
+        0:40, 324 notes, eight checks of the written notes passing. The page
+        says of it, in its own words, that it was written by hand for this page
+        and not by a live request.
+      </p>
+
+      <h2 id="the-spec">
+        2. The spec it is built from<button
+          type="button"
+          class="permalink"
+          data-section="the-spec"
+          aria-label="Copy link to the spec"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The
+        <a
+          href="https://raw.githubusercontent.com/cyharyanto/sonata/main/docs/Tell-Your-Story-With-Music-Customer-Stories-and-Product-Spec.pdf"
+          >spec</a
+        >
+        is dated 19 November 2026, ten pages, and licensed CC BY-SA 4.0. It is
+        written for whoever implements it rather than for one product: "Anyone
+        may adopt it. Whoever does becomes its product owner and decides what to
+        keep, what to change and what to build first."
+      </p>
+      <p>
+        Inside: five premises (the music is written notes, never recorded sound;
+        MIDI comes in and goes out; an AI model does the musical work; the
+        person directs it in words; it still takes direction from people who
+        know music). Six customer stories, each a persona with quoted requests,
+        from an event organiser with a run sheet timed to the second to a
+        composer who gave up on AI tools because they regenerate everything. Two
+        tensions: the storyteller and the composer want opposite amounts of
+        control, and the person who makes the music and the person who finishes
+        it never meet. Sixteen promises, each with a column saying how you would
+        find out whether it is true. Limits: spend only on the person's own
+        action, apply a change completely or not at all, keep the work safe,
+        describe checks truthfully. Four platform questions to settle before
+        designing, and considerations on how professional software reads a MIDI
+        file (Ableton and Dorico named), DAWproject, MIDI 2.0, General MIDI,
+        MusicXML, and who owns music generated by AI.
+      </p>
+      <p>
+        Sonata's About table is those sixteen promises, in the same order, with
+        a third column of what is not shown yet.
+      </p>
+
+      <h2 id="without-a-key">
+        3. What works without a key, checked<button
+          type="button"
+          class="permalink"
+          data-section="without-a-key"
+          aria-label="Copy link to what works without a key"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Everything except asking the model, and the page says so under the
+        composer: "Add an API key and a model under Model connection at the top
+        to send requests. Listening, moving moments, your library and the
+        handover pack work without one." Checked in a browser: the example plays
+        (the clock ran 0:00.0 to 0:02.8 to 0:05.8 while I watched), the checks
+        panel reads "Checks of the written notes, 8 fine", Every state lists the
+        one state the example has, and Hand over opens and offers to save the
+        pack.
+      </p>
+      <p>
+        The pack is a <code>.zip</code> holding the MIDI file and a note in
+        words. In the dialog Sonata says it read the file back and found the
+        same 324 notes in the same five parts, and labels that as a check by the
+        page and not a test in a musician's software. The note states what the
+        music is for, its length and shape, where each moment falls, and what
+        each instrument is doing. The <code>.zip</code> is not decoration: the
+        page says the platform cannot save a <code>.mid</code> file directly,
+        which is the spec's third platform question answered in public rather
+        than in a design note.
+      </p>
+
+      <h2 id="with-a-key">
+        4. What needs a key, and what it costs<button
+          type="button"
+          class="permalink"
+          data-section="with-a-key"
+          aria-label="Copy link to what needs a key"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Model connection takes a provider (Anthropic Messages API, or any
+        OpenAI-compatible endpoint such as OpenAI, OpenRouter or an Anthropic
+        endpoint on Bedrock), an endpoint, a key and a model. The key lives in
+        the tab's memory only: not in storage, a cookie, the URL or the page's
+        markup, and Clear key forgets it at once. Every request is billed to
+        that key, and because the model keeps no memory, each request carries
+        the whole piece and the recent conversation.
+      </p>
+      <p>
+        The model field suggests IDs (Claude Opus and Sonnet, GPT Sol and Terra,
+        several Nemotron entries) and takes any ID typed into it. The README
+        notes the endpoint has to accept requests from a web page, which
+        Anthropic and OpenRouter do and some gateways do not.
+      </p>
+      <p>
+        None of this was exercised. I sent no request, so what the page says
+        about the music a model writes is the author's account and not something
+        I saw.
+      </p>
+
+      <h2 id="what-it-says">
+        5. What it says about itself, and what is not shown yet<button
+          type="button"
+          class="permalink"
+          data-section="what-it-says"
+          aria-label="Copy link to what it says about itself"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Under About, the sixteen promises are laid out with how the page keeps
+        each one and what is not shown yet. Most of the third column is a real
+        gap rather than a blank: no one has run the spec's quoted customer
+        requests and judged the results by ear; no arranger has reviewed results
+        blind; the file has not been opened in Ableton Live, Dorico or other
+        professional software; the second-device and second-person tests have
+        not been run; a third piece against a first has not been timed; the
+        page's own lines are English only.
+      </p>
+      <p>
+        One row makes a claim I could not check. The promise that everything
+        outside an aim stays exactly as it was is "covered by the page's own
+        engine tests". No test file is in the repository, so those tests are not
+        in the tree and I could not run them. What the code does show is the
+        mechanism: after a change, every note outside the aim is compared with
+        what was there before, and if one differs the whole change is refused
+        and the music stays as it was (<code>core.js</code>, lines 1009 to
+        1018). That is the check running, which is not the same as evidence that
+        the tests exist or pass.
+      </p>
+
+      <h2 id="how-it-is-made">
+        6. How it is made<button
+          type="button"
+          class="permalink"
+          data-section="how-it-is-made"
+          aria-label="Copy link to how it is made"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Seven JavaScript files, 4,474 lines, loaded as plain scripts.
+        <code>core.js</code> holds the written-notes model, the MIDI reader and
+        writer, the aimed edits, the checks and the hand-over text;
+        <code>ai.js</code> what is sent to the model and how the reply is read;
+        <code>connection.js</code> the endpoint and the key;
+        <code>synth.js</code> a small Web Audio synthesiser for the sketch
+        sound; <code>store.js</code> the browser's local storage, with one
+        person's work filed under their own id; <code>material.js</code> the
+        example, the library clips and the starter phrasings; and
+        <code>app.js</code> the page.
+      </p>
+      <p>
+        The repository also carries a file of rules for agents working on it:
+        never write the key anywhere, keep it a static site, send every change
+        through a pull request, reproduce a failure before fixing it, and report
+        what was verified and what was not. The history is two commits, so how
+        it was tested before it landed is not in the repository.
+      </p>
+
+      <h2 id="not-checked">
+        7. Not checked<button
+          type="button"
+          class="permalink"
+          data-section="not-checked"
+          aria-label="Copy link to what was not checked"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        In one list: any request to a model and the music it produces; whether
+        the MIDI file opens in Ableton, Dorico, Logic or anything else; a second
+        browser, a second person or a phone; OpenRouter or Bedrock as the
+        endpoint; the library beyond seeing its button; and the engine tests the
+        About table mentions, which are not in the repository.
+      </p>
+
+      <h2 id="sources">
+        8. Sources<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to sources"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The page:
+          <a href="https://sonata.cyharyanto.com/">sonata.cyharyanto.com</a>
+          (read 29 Dec 2026).
+        </li>
+        <li>
+          The source:
+          <a href="https://github.com/cyharyanto/sonata">cyharyanto/sonata</a>
+          at commit a1e9c9d, and
+          <a href="https://github.com/cyharyanto/sonata/pull/1"
+            >pull request #1</a
+          >.
+        </li>
+        <li>
+          The spec:
+          <a
+            href="https://raw.githubusercontent.com/cyharyanto/sonata/main/docs/Tell-Your-Story-With-Music-Customer-Stories-and-Product-Spec.pdf"
+            >Tell Your Story With Music: Customer Stories and Product Spec</a
+          >, 19 Nov 2026,
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+            >CC BY-SA 4.0</a
+          >.
+        </li>
+        <li>
+          The author:
+          <a href="https://github.com/cyharyanto">github.com/cyharyanto</a>,
+          <a href="https://www.cyharyanto.com">cyharyanto.com</a>.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
