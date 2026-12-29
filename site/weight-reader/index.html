@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The weight reader: a ledger's scale and PhotoScan</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research &middot; 29 Dec 2026</nav>
+      <h1>
+        The weight reader: a scale a ledger designed, and a phone that measures
+        body fat
+      </h1>
+
+      <p>
+        Two things sit ten years apart and are the same idea: an assistant that
+        knows too little about your body to help you well, and a way to fill the
+        gap. The first is a nine-minute film made inside Google in late 2016 and
+        published by The Verge in May 2018, in which a record of a person's data
+        notices it does not know its user's weight and has a bathroom scale
+        designed for them. The second is PhotoScan, a Google Research result
+        from August 2026 that estimates body fat from smartphone photos closely
+        enough to predict insulin resistance at close to the accuracy of a DXA
+        scan. Neither is a product, and the film was never meant to be one.
+      </p>
+
+      <h2 id="the-film">
+        The film<button
+          class="permalink"
+          type="button"
+          data-section="the-film"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <em>The Selfish Ledger</em> was made in late 2016 by Nick Foster,
+        described by The Verge as the head of design at X (formerly Google X)
+        and a co-founder of the Near Future Laboratory. In his own account of
+        the project, written in 2021, he led it while at Google. The Verge
+        obtained the video and published it on 17 May 2018, with X's statement
+        that it is a thought experiment by the design team using a technique
+        called speculative design, made to "explore uncomfortable ideas and
+        concepts in order to provoke discussion and debate", and "not related to
+        any current or future products".
+      </p>
+
+      <p>
+        It runs nine minutes (a transcript hosted at aibrt.org calls it eight)
+        and is built like a short documentary about a theory. It opens with
+        Lamarck's idea that experiences acquired in a life are passed on,
+        concedes that the biology does not hold, and borrows it as a metaphor
+        for user data: "a constantly evolving representation of who we are", a
+        ledger of actions, decisions, preferences, movement and relationships.
+        The title nods to Richard Dawkins's <em>The Selfish Gene</em>, and the
+        film borrows that book's move as well, treating the individual as a
+        transient carrier for something that outlives them.
+      </p>
+
+      <h2 id="the-scale">
+        The scale<button
+          class="permalink"
+          type="button"
+          data-section="the-scale"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The film has three chapters, each named after something borrowed from a
+        story: Pinocchio's conscience, the quill in Harry Potter that writes by
+        itself, and the musketeers' motto. The first is Resolutions, a system
+        setting where a person picks a goal, such as eating better, protecting
+        the environment or supporting local business, and the phone steers each
+        choice toward it. The goals are Google's to offer, and the film says
+        they would "reflect Google's values as an organization".
+      </p>
+
+      <p>
+        The second chapter is where the scale appears. At 04:24 in the
+        transcript the ledger is missing a key data source. It starts searching
+        for a device that delivers the data when used, sorts the options by what
+        is most likely to appeal to this particular person, and where no
+        suitable product exists works up a bespoke design from what it can infer
+        about taste and aesthetic sensibility. CNC milling and 3D printing then
+        make a custom object "to trigger this user's interest". The scale is the
+        example, not the point. The point is the ledger acting on its own gap,
+        with the person as the thing that gets measured.
+      </p>
+
+      <p>
+        The third chapter takes the metaphor to its end: data as
+        multigenerational, new users compared against the mass of earlier ones,
+        and "a species level understanding of complex issues such as depression,
+        health and poverty". Privacy and negative side effects are not mentioned
+        anywhere in the film.
+      </p>
+
+      <h2 id="what-the-film-is-and-is-not">
+        What the film is, and is not<button
+          class="permalink"
+          type="button"
+          data-section="what-the-film-is-and-is-not"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Plainly: it is a thought experiment by a designer, shown inside Google,
+        and it leaked. It was never a product, a roadmap or a proposal to ship,
+        and X said so the day it was reported. What it is evidence of is a
+        conversation inside Google about how far a system that already knows a
+        lot might go to know more. The part that has aged into something
+        concrete is the mechanism rather than the scale: a system that can name
+        what it does not know is also a system that can ask for it, or can go
+        and get it.
+      </p>
+
+      <p>
+        Foster's own account is worth keeping beside the coverage. He writes
+        that the project leaked "without any of the context that this was a
+        piece of Speculative Design intended to provoke strong opinions", and
+        that it was read as a product vision instead, which he calls
+        understandable. He also dates the project to 2017 and to Google, where
+        The Verge dates the film to late 2016 and to X. This page keeps both and
+        does not settle it.
+      </p>
+
+      <h2 id="photoscan">
+        PhotoScan<button
+          class="permalink"
+          type="button"
+          data-section="photoscan"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Google Research published PhotoScan on 17 August 2026, by Cassie Zhou
+        and Ahmed Metwally. It takes standard smartphone photos, a frontal and a
+        lateral view, and estimates three things a tape measure cannot: body fat
+        percentage, the ratio of fat at the trunk to fat at the hips and thighs
+        (A/G), and the ratio of visceral fat to subcutaneous fat (V/S). Both
+        ratios are the ones that track insulin resistance, and the reference
+        measurement for them is a DXA scan, which is precise, expensive and not
+        a screening tool.
+      </p>
+
+      <p>
+        The model was built in three stages. It was pre-trained on 35,323 UK
+        Biobank records, learning from 2D frontal and lateral projections
+        generated from 3D MRI scans with DXA as ground truth, on a ResNet-50
+        backbone started from ImageNet weights and fused with sex, height,
+        weight and BMI. It was then fine-tuned on 677 adults photographed on
+        Pixel phones, paired with DXA, using five-fold cross-validation and
+        frames chosen from 360-degree videos by an automated landmark step. It
+        was validated on a separate cohort of 132 people from a 30-week trial in
+        San Francisco.
+      </p>
+
+      <table>
+        <caption>
+          What the paper reports, for the fine-tuned model and for the things it
+          was compared with. Error is mean absolute error.
+        </caption>
+        <thead>
+          <tr>
+            <th>Measure</th>
+            <th>PhotoScan</th>
+            <th>Beside it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Measure">Body fat percentage, error in points</td>
+            <td data-label="PhotoScan">2.15</td>
+            <td data-label="Beside it">
+              2.91 for a smartwatch's bioelectrical impedance sensor (BIA)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Measure">A/G ratio, error</td>
+            <td data-label="PhotoScan">0.107</td>
+            <td data-label="Beside it">BIA cannot estimate it at all</td>
+          </tr>
+          <tr>
+            <td data-label="Measure">V/S ratio, error</td>
+            <td data-label="PhotoScan">0.094</td>
+            <td data-label="Beside it">BIA cannot estimate it at all</td>
+          </tr>
+          <tr>
+            <td data-label="Measure">
+              The same three on the independent cohort
+            </td>
+            <td data-label="PhotoScan">2.13, 0.085, 0.085</td>
+            <td data-label="Beside it">No refitting on that cohort</td>
+          </tr>
+          <tr>
+            <td data-label="Measure">
+              Insulin resistance, AUROC, where 0.5 is a coin toss
+            </td>
+            <td data-label="PhotoScan">0.760</td>
+            <td data-label="Beside it">
+              0.692 for age, sex and BMI alone; 0.773 with DXA; adding BIA
+              changed nothing
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Measure">
+              Insulin resistance, net reclassification index
+            </td>
+            <td data-label="PhotoScan">0.593</td>
+            <td data-label="Beside it">0.748 with DXA</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Insulin resistance here means a HOMA-IR score above 2.9, worked out from
+        12-hour fasting glucose and insulin. The classifier was gradient
+        boosting, and each test group was balanced by BMI and by insulin
+        resistance status so that neither could carry the result on its own.
+      </p>
+
+      <h2 id="what-the-numbers-do-not-say">
+        What the numbers do not say<button
+          class="permalink"
+          type="button"
+          data-section="what-the-numbers-do-not-say"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          It is a research prototype. The post calls the approach
+          investigational and says it "suggests a path toward" screening; no
+          product, app or service is offered.
+        </li>
+        <li>
+          The photos were taken for a study, on Pixel phones, with the best
+          frames picked out of videos. A selfie in a bathroom is not the input
+          that was measured, and the post does not test one.
+        </li>
+        <li>
+          132 people in one city is a small independent cohort, and the claim is
+          near-DXA accuracy rather than equal accuracy: on the same task DXA
+          scored 0.773 and the photos 0.760.
+        </li>
+        <li>
+          Beating a watch's BIA is a low bar, since BIA reports body fat and
+          nothing else. The interesting part is the two ratios it cannot
+          produce.
+        </li>
+        <li>
+          Nothing in the post covers what happens to the photographs, who
+          consents to them being kept, or what a real deployment would store.
+          Those are the questions the film raises and this paper does not
+          answer.
+        </li>
+        <li>
+          The name is not the print-scanning app. PhotoScan by Google Photos
+          scans paper photographs; same name, unrelated work.
+        </li>
+      </ul>
+
+      <h2 id="where-they-differ">
+        Where they differ<button
+          class="permalink"
+          type="button"
+          data-section="where-they-differ"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        This part is the reading, not the record. Set side by side, the two are
+        the same sensor logic with the beneficiary swapped. The ledger designs
+        the scale so the model can see; nobody asks the person whether they want
+        to be weighed, and the film treats that question as settled. PhotoScan
+        measures so a person can learn something about their own risk, and its
+        case rests on the measurement otherwise being out of reach.
+      </p>
+
+      <p>
+        That difference decides what a good version of each looks like. The
+        defensible half of the ledger scene is not the 3D-printed scale; it is a
+        system that can tell that it does not know something, and asks once
+        instead of guessing. The defensible half of PhotoScan is the reason
+        stated next to the request: this is being measured because it changes
+        what can be said about your heart and your blood sugar, not because a
+        model wants another column. Which is also where a phone camera stops
+        being neutral. A photograph of a body is the most personal input an
+        assistant can ask for, and a clinical study with an ethics approval is
+        exactly the condition that makes it acceptable.
+      </p>
+
+      <p>
+        There is a second inversion, and it decides whether either of these is a
+        favour. The ledger picks the offer and asks nothing. The same mechanic
+        with the question put back is an assistant that asks what the thing is
+        worth to the person before it does it, so the budget is theirs and the
+        work is visible before any of it happens. One measures the person to
+        fill a gap in the system's knowledge; the other asks the person what
+        closing that gap is worth.
+      </p>
+
+      <h2 id="in-the-projects">
+        In our projects<button
+          class="permalink"
+          type="button"
+          data-section="in-the-projects"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Four roadmap items came out of this page, all of them about the asking
+        rather than the measuring:
+      </p>
+
+      <ul>
+        <li>
+          <a href="https://github.com/irvan-putra/denyut/issues/45"
+            >denyut #45</a
+          >: notice a fact the store does not hold and ask once for it, with the
+          reason, instead of guessing. Denyut keeps facts as free text added by
+          hand and sends them to the model, so nothing today knows which fact an
+          answer depends on.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/daya/issues/40">daya #40</a>:
+          a one-field ask page, so a chatbot can request the one measurement it
+          is missing, with the reason printed beside the field. It waits on
+          <a href="https://github.com/irvan-putra/daya/issues/1">daya #1</a>,
+          the channel that carries a page's answer back to the chatbot.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/denyut/issues/46"
+            >denyut #46</a
+          >: ask what a thing is worth before doing it, and never spend without
+          a budget the person set. That is the second inversion above, and it
+          differs from
+          <a href="https://github.com/irvan-putra/denyut/issues/19"
+            >denyut #19</a
+          >, which sets a ceiling per period and then spends inside it without
+          asking: this one asks per thing, before any work.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/tumbuh/issues/15"
+            >tumbuh #15</a
+          >: the same rule as a dated line on the seven-model economics page,
+          where the money questions already live, beside prices the seller would
+          otherwise set alone.
+        </li>
+      </ul>
+
+      <p>
+        This page has
+        <a href="https://github.com/irvan-putra/kaji/issues/36">issue #36</a>
+        behind it.
+      </p>
+
+      <h2 id="checked">
+        What was checked<button
+          class="permalink"
+          type="button"
+          data-section="checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Everything here was read on 29 December 2026: The Verge's report and the
+        statement it quotes from X; a transcript of the film hosted by the
+        AIBRT, which is where the timestamps and the narration come from; Nick
+        Foster's 2021 post on X's blog; the Google Research post and its
+        figures; and the Play Store listing for the unrelated PhotoScan app.
+      </p>
+
+      <p>
+        Not checked: the film itself was not watched, only read in transcript,
+        so anything it carries in images is missing here; the PhotoScan post
+        links no paper to read, and no independent replication of it was found;
+        and nobody was measured for this page.
+      </p>
+
+      <h2 id="links">
+        Links<button
+          class="permalink"
+          type="button"
+          data-section="links"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          The report and the statement:
+          <a
+            href="https://www.theverge.com/2018/5/17/17344250/google-x-selfish-ledger-video-data-privacy"
+            >Google's Selfish Ledger is an unsettling vision of Silicon Valley
+            social engineering</a
+          >, Vlad Savov, The Verge, 17 May 2018
+        </li>
+        <li>
+          The film in transcript:
+          <a
+            href="https://aibrt.org/downloads/GOOGLE-Selfish_Ledger-TRANSCRIPT.pdf"
+            >The Selfish Ledger, transcript with timestamps</a
+          >, AIBRT
+        </li>
+        <li>
+          The designer's own account:
+          <a href="https://x.company/blog/posts/designing-for-the-unknown/"
+            >Designing for the Unknown</a
+          >, Nick Foster, X, 15 June 2021
+        </li>
+        <li>
+          The research:
+          <a
+            href="https://research.google/blog/seeing-beyond-bmi-estimating-cardiometabolic-risk-with-smartphone-imagery/"
+            >Seeing beyond BMI: Estimating cardiometabolic risk with smartphone
+            imagery</a
+          >, Cassie Zhou and Ahmed Metwally, Google Research, 17 August 2026
+        </li>
+        <li>
+          The other PhotoScan:
+          <a
+            href="https://play.google.com/store/apps/details?id=com.google.android.apps.photos.scanner"
+            >PhotoScan by Google Photos</a
+          >
+          on Google Play, a scanner for printed photographs
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
