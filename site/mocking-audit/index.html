@@ -1179,85 +1179,74 @@
       </ul>
 
       <h2 id="gate">
-        The gate is on 36 of the 85 repos
+        The gate is on 61 of the 96 repos, and the other 35 are a choice
         <button
           type="button"
           class="permalink"
           data-section="gate"
           aria-label="Copy link to this section"
+          title="Copy link to this section"
         >
           #
         </button>
       </h2>
       <p>
-        Counted from GitHub's own data on 24 December, by workflow path rather
-        than by display name: 36 repos carry an active patuh workflow, 35 of
-        them
-        <code>.github/workflows/patuh-gate.yml</code> and patuh itself
-        <code>.github/workflows/patuh.yml</code>. The other 49 carry none. Of
-        the 36, 34 are green on their latest run and 2 are red.
+        Counted from the repositories themselves on 29 December 2026, by reading
+        every workflow file in all 96 registered repositories and looking for a
+        call to patuh's release gate. <strong>61 run it, 35 do not.</strong>
+        Every one of the 61 pins the same ref. (The 24 December count on this
+        page was 36 of 85; the fleet round after it wired the rest of the apps.)
       </p>
       <ul>
         <li>
-          <strong>unggun</strong> has been red since 22 December on the
-          push-guard check, which asks every repo for patuh's own guard files.
-          unggun is a fork, and the check is written to skip forks, but the
-          pre-publish path handed it a one-entry list with no fork flag, so the
-          skip never applied. That was a bug in the gate, not in unggun, and it
-          is fixed: the flag now reaches both checks, the pin moved in the 36
-          repos that call the gate, and unggun is green for the first time since
-          22 December.
+          <strong>61 run the gate:</strong> 26 Android apps, 30 inventory
+          repositories, 5 web sites. So every app but one already has it.
         </li>
         <li>
-          <strong>patuh's own run</strong> is the whole-family gate, and it is
-          red with 16 findings across the family, none of them in patuh itself.
-          They are 81 commits carrying <code>agent@instinct.com</code> in
-          bendang (8), kemas (36) and sahut (37); one GitHub Actions Bot commit
-          on a branch in kembang; six guard files missing from tanah; the two
-          test paths in denyut, fixed on 24 December; one <code>/tmp</code> path
-          in pantau's tests; and munyuk's published release with no gallery
-          card.
+          <strong>35 do not:</strong> 34 inventory repositories and one Android
+          app, <strong>munyuk</strong>. Two of the 35 are private (cadang,
+          satpam), and two are the tooling repositories themselves (patuh,
+          skills).
         </li>
       </ul>
-      <h3>The 49 with no gate</h3>
       <p>
-        Grouped by what they are, because that is what decides whether the gate
-        would mean anything there.
+        Nothing is structurally blocked. The inventory repositories are
+        registered but not qualified: no approved package, icon or license
+        baseline, so the app half of the gate has nothing to judge there. The
+        family half does apply to any repository - identity, guard copies,
+        commit kind - which is why 30 inventory repositories already run the
+        gate and pass.
       </p>
+      <h3>What each choice costs</h3>
       <ul>
         <li>
-          <strong>5 forks:</strong> bayang, monoton, pantau, senyap, tembung.
-          Their tests and workflows are upstream's.
-        </li>
-        <li><strong>2 templates:</strong> cetakan and cangkang.</li>
-        <li>
-          <strong>13 apps with code and tests:</strong> bidik, munyuk, jin,
-          fantasi, kenong, denting, kaidah, sumo, wanda, endus, tanah, wujud,
-          dinding. These are the ones where the gate would catch something
-          today; several have hundreds of tests and no consistency check on how
-          they are released or committed.
+          <strong>Wire munyuk only.</strong> 1 repository, 1 push, 1 gate run,
+          minutes of work. This is the only app without a gate.
         </li>
         <li>
-          <strong>29 sites, notes, lists and idea repos with no tests:</strong>
-          kaca, adaptek, pustaka, tapak, kembang, tunda, irvan-putra,
-          vnproject.id, bingkai, jasa, bakat, kostum, hackathonmerdeka.id,
-          code4nation.id, skills, himpun, irvan-putra.github.io, gotong, mimpi,
-          genggam, picu, jejak, anyam, suaka, tayang, utak, bedah, naga, gasing.
+          <strong>Wire munyuk and the 32 public inventory repositories.</strong>
+          33 repositories, 33 pushes, 33 gate runs. It batches into three
+          batches of about eleven, roughly ten minutes of runs each, so the
+          family checks reach every repository that has no app baseline to
+          check.
+        </li>
+        <li>
+          <strong>Leave it as it is.</strong> 61 of 96, with munyuk the one app
+          that goes unchecked.
         </li>
       </ul>
-      <h3>The structural cause</h3>
       <p>
-        cetakan, the template new repos are stamped from, ships ten workflows
-        (android, code-checks, codeql, contributors, image, lighthouse, pages,
-        release, rust, scheduled) and no patuh gate, although its own
-        <code>android/APP-CONVENTIONS.md</code> has a checklist item that says
-        <code>patuh-gate.yml</code> is added. So every repo created from it
-        starts unchecked, and nothing in the template notices. The other
-        template, cangkang, is a 2012 course scaffold and is not a source of new
-        repos. Adding the workflow to cetakan is one change and would fix the
-        next repo, not the 13 above.
+        <strong>What I would take:</strong> munyuk now, and the inventory
+        repositories only if he wants the family checks on repositories that
+        have no app to gate - the app half of the gate has nothing to say about
+        them, and 32 pushes to prove that is a real cost for a small return.
       </p>
-      <p>Adding the gate anywhere is Irvan's call. Nothing was added.</p>
+      <p>
+        Two structural notes that still stand from 24 December: cetakan, the
+        template new repositories are stamped from, ships ten workflows and no
+        patuh gate, so every repository created from it starts unchecked; and
+        the gate is Irvan's call, so nothing was added.
+      </p>
 
       <h2 id="clean">
         Repos with tests and nothing to report
