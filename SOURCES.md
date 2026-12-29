@@ -12,6 +12,7 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 29 December 2026: <https://x.com/jayair/status/2137697551172170158> - Jay (@jayair), a satirical post about certifying compilers, sent by Irvan with a friend's link. The post and its replies were read from a mirror because x.com returned nothing to the fetcher: <https://teapawt.org/jayair/status/2137697551172170158>. Used in `site/compiler-joke-crypto-wars-neighbourhood-net/index.html`.
 - 28 December 2026: <https://colorbrewer2.org/> - ColorBrewer 2.0, Cynthia Brewer and Mark Harrower: the qualitative schemes and the site that serves them. Used in `site/colour-palettes/index.html`.
 - 28 December 2026: <https://colorbrewer2.org/colorbrewer_schemes.js> - ColorBrewer's own data file: the hex values for every scheme at every class count, and the per-class colour-blind flag this page quotes. Used in `site/colour-palettes/index.html`.
 - 28 December 2026: <https://doi.org/10.1179/000870403235002042> - Harrower and Brewer, "ColorBrewer.org: An Online Tool for Selecting Colour Schemes for Maps", The Cartographic Journal 40(1), 2003, pages 27 to 37. Used in `site/colour-palettes/index.html`.
