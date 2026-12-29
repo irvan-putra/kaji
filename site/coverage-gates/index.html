@@ -70,34 +70,32 @@
           #
         </button>
       </h2>
-      <h3>denyut: the Android half is a ratchet, and it is going</h3>
+      <h3>denyut: a flat 100 on both halves, and one file short of it</h3>
       <p>
-        The Python side is a flat 100 in <code>tools/check.sh</code>. The
-        Android side is a ratchet today: it records each file's covered lines
-        and fails when one drops, not when one is below 100. Its own header says
-        so, in <code>android/tools/coverage-ratchet.py</code>.
+        Both halves are a flat 100. The Python half is
+        <code>coverage report --show-missing --fail-under=100</code> in
+        <code>tools/check.sh</code>. The Android half is
+        <code>android/tools/coverage-gate.py</code>, and its own header carries
+        his words and the rule that replaced the ratchet:
       </p>
-      <pre tabindex="0"><code>Why a ratchet and not a fixed number
-
-The target is 100% lines and branches, with no exclusions and no ignore list. That is
-where this ends. It is not where it starts
-
-A ratchet keeps the gate honest in the meantime: every file&#x27;s covered line count is
-recorded, and a run fails when any file covers fewer lines than its record or covers
-nothing at all.</code></pre>
+      <pre tabindex="0"><code>Irvan, 28 December 2026: &quot;no rachet please&quot;. So this is a fixed number, not a ratchet and not a
+baseline: instructions, branches, functions and lines, all at 100, over the report this job builds
+from the unit tests plus the instrumented classes. Nothing is excluded and there is no ignore list.</code></pre>
       <p>
-        It runs in <code>.github/workflows/coverage-device.yml</code>, under the
-        comment "The gate: a ratchet, not a fixed number", as
-        <code>run: python3 android/tools/coverage-ratchet.py</code>. The record
-        it holds is <code>android/tools/coverage-baseline.json</code>, fourteen
-        files.
+        The ratchet and its baseline are gone from the repository; there is no
+        threshold below 100 anywhere in it. What is red there is not a gate
+        setting but a file that is short of 100. From the newest run of
+        <code>.github/workflows/coverage-device.yml</code> (29 December 2026):
       </p>
+      <pre tabindex="0"><code>all sources (14 files): 3214/3219 instructions (99.84%), 311/312 branches (99.68%),
+                        135/135 functions (100.00%), 748/748 lines (100.00%)
+coverage gate FAILED: 1 file(s) below 100
+  com.vanipy.denyut.LocalModelWork.java: instructions 5 of 280 not covered; branches 1 of 40 not covered</code></pre>
       <p>
-        <b>Decided on 28 December 2026: it does not stay.</b> Irvan's words were
-        "no rachet please". The device gate becomes a flat 100 like every other
-        gate here, red until the coverage is raised rather than green at a lower
-        bar, and the ratchet and its baseline are removed. The lines above
-        describe the gate as it runs today; the decision is what replaces them.
+        So the one gap is tests, not a bar set lower: five instructions and one
+        branch in <code>LocalModelWork.java</code>, everything else at 100. The
+        gate says what to do about it in the same breath: write the test, or
+        delete the code a test cannot reach.
       </p>
 
       <h3>denting: 20 ranges are credited as unreachable</h3>
@@ -492,14 +490,11 @@ fuzz/                    fuzz targets: never run in a test job</code></pre>
             </tr>
             <tr>
               <td>denyut</td>
-              <td data-label="Gate">coverage.py, Android ratchet</td>
-              <td data-label="Bar">
-                100 on Python; a ratchet on Android today, decided to become a
-                flat 100
-              </td>
+              <td data-label="Gate">coverage.py, Android JaCoCo</td>
+              <td data-label="Bar">100 on all four measures, both halves</td>
               <td data-label="Where the gate lives">
                 <code>tools/<wbr />check.sh</code><br /><code
-                  >android/<wbr />tools/<wbr />coverage-ratchet.py</code
+                  >android/<wbr />tools/<wbr />coverage-gate.py</code
                 >
               </td>
               <td class="num" data-label="Statements">99.84</td>
