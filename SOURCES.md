@@ -12,6 +12,9 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 29 December 2026: <https://x.com/poteto/status/2137630422595231887> - Lauren Tan (@poteto), a post naming the three skills she uses in her new project (/design-principles, /project-goals, /empirical-research) and predicting they are all an agent needs in 2027. The post and its replies were read from a mirror because x.com returned nothing to the fetcher: <https://teapawt.org/poteto/status/2137630422595231887>. Used in `site/software-factory/index.html`.
+- 29 December 2026: <https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code/skills> - the pstack harness's skill list in cursor/plugins, read to check whether the three skills are published; it holds poteto-mode and the principle-* leaf skills but none of the three. Used in `site/software-factory/index.html`.
+- 29 December 2026: <https://github.com/poteto?tab=repositories> - Lauren Tan's public repositories, eleven at reading time, checked for a published copy of the three skills; none found. Used in `site/software-factory/index.html`.
 - 29 December 2026: <https://x.com/jayair/status/2137697551172170158> - Jay (@jayair), a satirical post about certifying compilers, sent by Irvan with a friend's link. The post and its replies were read from a mirror because x.com returned nothing to the fetcher: <https://teapawt.org/jayair/status/2137697551172170158>. Used in `site/compiler-joke-crypto-wars-neighbourhood-net/index.html`.
 - 28 December 2026: <https://colorbrewer2.org/> - ColorBrewer 2.0, Cynthia Brewer and Mark Harrower: the qualitative schemes and the site that serves them. Used in `site/colour-palettes/index.html`.
 - 28 December 2026: <https://colorbrewer2.org/colorbrewer_schemes.js> - ColorBrewer's own data file: the hex values for every scheme at every class count, and the per-class colour-blind flag this page quotes. Used in `site/colour-palettes/index.html`.
