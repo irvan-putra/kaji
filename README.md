@@ -4,6 +4,8 @@ Research notes from building personal software, written up so they are useful be
 
 Each note states when its facts were checked, links the official pages it relied on, and separates what is verified from what is still a proposal. Free tiers, platform rules and fees change without notice, so treat the check dates as part of the content.
 
+The planned pages are in the [Roadmap](#roadmap): one line per item, each pointing at its issue.
+
 ## What is in this repository
 
 - `docs/`: the source notes in Markdown, for the pages that have one. Some notes never became a page; some pages have no source note.
@@ -12,6 +14,13 @@ Each note states when its facts were checked, links the official pages it relied
 - `examples/`: standalone source examples that belong to no project. One conflict-resolution concept today; its screens are invented, not built UI.
 
 Pages that belong to a project live in that project's own repo, and a kaji page carries no material about another project, not even a section on what that project could take from it: the recipe boxes and the Indomie card are in [masak](https://vanipy.com/masak/), and the Tumbuh workshop landing-page copy, illustration included, is in [tumbuh](https://vanipy.com/tumbuh/workshop-proposal/), where its controls stay disabled. The game's notes are in [bendang](https://vanipy.com/bendang/notes/): the historitory page moved there on 21 Dec 2026, address and all, because its last section was about what bendang could take from it.
+
+## Roadmap
+
+Planned pages, one line per item, each pointing at its issue.
+
+- **A page for the colleague who is afraid.** Starts from "this might take my job", names what is true today with the date it was checked, separates what is known from what is speculation, and links the existing AI notes rather than restating them. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#curiosity-about-ai-instead-of-fear) page. Issue #34.
+- **A devlog: what moved this week, what did not, what is next.** One page of dated weekly entries, each linking the issues and commits it is about, with where it lives still open: here, or one entry per project. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#show-the-work-while-it-is-unfinished) page. Issue #35.
 
 ## Checks
 
