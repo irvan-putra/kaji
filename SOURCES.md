@@ -12,6 +12,13 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 29 December 2026: <https://youtu.be/_6RCYcquiK0> - Introducing Skyline Map, a 48-second promo on the channel Skyline Map, published 28 December 2026, for a browser map viewer of Cities: Skylines cities; the video page, its description and its captions were read on 29 December 2026. Used in `site/skyline-map/index.html`.
+- 29 December 2026: <https://skylinemap.app/> - Skyline Map itself: the landing screen, its FAQ (what it needs, whether a city is uploaded, what it costs, Cities: Skylines II support, sharing) and the map's own controls, read in a browser on 29 December 2026. Used in `site/skyline-map/index.html`.
+- 29 December 2026: <https://skylinemap.app/?sample> - the sample city the app offers, opened on 29 December 2026 to check the map, its controls and the transit map. Used in `site/skyline-map/index.html`.
+- 29 December 2026: <https://github.com/hjun1052/skyline-map> - the source of Skyline Map: its README (the file types it reads, the features, the checks, the credits) and its AGPL-3.0 licence. Used in `site/skyline-map/index.html`.
+- 29 December 2026: <https://steamcommunity.com/sharedfiles/filedetails/?id=845665815> - CSL Map View on the Steam Workshop, the mod that writes the `.cslmap` export the app opens. Used in `site/skyline-map/index.html`.
+- 29 December 2026: <https://maplibre.org/> - MapLibre GL JS, the open-source renderer the app draws its map with. Used in `site/skyline-map/index.html`.
+- 29 December 2026: <https://github.com/CitiesSkylinesMods/TMPE> - Traffic Manager: President Edition, the traffic mod whose lane rules the app follows. Used in `site/skyline-map/index.html`.
 - 29 December 2026: <https://x.com/poteto/status/2137630422595231887> - Lauren Tan (@poteto), a post naming the three skills she uses in her new project (/design-principles, /project-goals, /empirical-research) and predicting they are all an agent needs in 2027. The post and its replies were read from a mirror because x.com returned nothing to the fetcher: <https://teapawt.org/poteto/status/2137630422595231887>. Used in `site/software-factory/index.html`.
 - 29 December 2026: <https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code/skills> - the pstack harness's skill list in cursor/plugins, read to check whether the three skills are published; it holds poteto-mode and the principle-* leaf skills but none of the three. Used in `site/software-factory/index.html`.
 - 29 December 2026: <https://github.com/poteto?tab=repositories> - Lauren Tan's public repositories, eleven at reading time, checked for a published copy of the three skills; none found. Used in `site/software-factory/index.html`.

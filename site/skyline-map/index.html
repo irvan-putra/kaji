@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Skyline Map: a Cities: Skylines city as a real map</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research &middot; 29 Dec 2026</nav>
+      <h1>Skyline Map: a Cities: Skylines city as a real map</h1>
+
+      <p>
+        Skyline Map opens a saved city from Cities: Skylines in the browser and
+        treats it as a map app: search, directions by car, transit, foot and
+        bike, a transit schematic drawn from the city's own lines, travel-time
+        areas, and a test of what breaks when a road or a station closes. The
+        city file is read on the visitor's own computer, and nothing is uploaded
+        unless its owner shares it. The video announcing it runs 48 seconds and
+        explains nothing, so this note is built from the project's README and
+        from opening its sample city.
+      </p>
+
+      <h2 id="the-video">
+        The video<button
+          class="permalink"
+          type="button"
+          data-section="the-video"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        It was published on 28 December 2026 on a channel named Skyline Map. It
+        is 48 seconds long, has no spoken explanation (its auto-captions carry
+        only music markers), and shows the map, the transit schematic and a few
+        labels. The description carries the only sentences there are: the tool
+        began as something the author made for his own cities and turned into
+        more than that, there is still work to fix, and the motion graphics were
+        made with Claude after learning After Effects had stalled.
+      </p>
+
+      <p>
+        A 48-second promo is a poor place to learn what a tool does. The rest of
+        this note comes from the project's README, from the app's own FAQ, and
+        from opening the sample city on 29 December 2026.
+      </p>
+
+      <h2 id="what-it-does">
+        What it does<button
+          class="permalink"
+          type="button"
+          data-section="what-it-does"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Two files the visitor already has can open a city: the map export a mod
+        writes, or the game's own save, which opens on its own as an experiment.
+        The export carries the city's shape. The save carries what was happening
+        in it: traffic, ridership, who lives where, and the lane rules the
+        traffic mod set.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>What it needs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="What">
+              A map: roads at their drawn width, buildings and lots, water,
+              forests, terrain and labels, in Default, Terrain and Night styles,
+              with 3D buildings
+            </td>
+            <td data-label="What it needs">
+              A city file: the export, or a save alone
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              Search and info panels for stations, districts, roads, buildings
+              and lines
+            </td>
+            <td data-label="What it needs">
+              A city file: the export, or a save alone
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              Directions by car, transit, walking and bike, with alternatives,
+              turn-by-turn steps, transfers, tolls and fares
+            </td>
+            <td data-label="What it needs">
+              A city file; the save adds the real one-way streets, speed limits
+              and lane arrows
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              A drive-through: a tilted follow camera, a turn-by-turn banner,
+              voice guidance in a language the device has a voice for, and
+              playback controls
+            </td>
+            <td data-label="What it needs">
+              A city file; the save adds traffic colours, time added by traffic,
+              and the signs at each junction
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              A transit map: a metro-style schematic drawn from the city's
+              lines, with several game lines groupable into the one line they
+              really are
+            </td>
+            <td data-label="What it needs">
+              A city file: the export, or a save alone
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              Travel range: the areas reachable in 15, 30, 45 and 60 minutes
+            </td>
+            <td data-label="What it needs">
+              A city file: the export, or a save alone
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              Close a road, a bridge or a station, and see which trips and lines
+              break
+            </td>
+            <td data-label="What it needs">
+              A city file: the export, or a save alone
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              A time-lapse of the city across older exports of it
+            </td>
+            <td data-label="What it needs">Several map exports</td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              Traffic, line ridership, land value, noise, crime and pollution;
+              where people live and work; who was on the move when the city was
+              saved
+            </td>
+            <td data-label="What it needs">The save file</td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              Compare saves: population, jobs, happiness, transit and more
+              across several saves of one city
+            </td>
+            <td data-label="What it needs">Several saves</td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              Street view and satellite pictures, drawn from the game's own
+              building and vehicle models on the visitor's machine
+            </td>
+            <td data-label="What it needs">
+              The save, plus the game's files dropped on the page once
+            </td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              A city shared by link, which anyone can open without the game or
+              an account, in a public gallery
+            </td>
+            <td data-label="What it needs">A Google sign-in, to share</td>
+          </tr>
+          <tr>
+            <td data-label="What">
+              A Cities: Skylines II save opened directly, without a mod
+            </td>
+            <td data-label="What it needs">A .cok save (experimental)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="the-files">
+        The files it reads<button
+          class="permalink"
+          type="button"
+          data-section="the-files"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Five file types come in, and what each one leaves unknown decides what
+        the map can answer. This is the part worth reading if you have ever
+        wondered how far a save file gets you.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Written by</th>
+            <th>What it carries</th>
+            <th>What it leaves estimated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="File"><code>.cslmap</code></td>
+            <td data-label="Written by">The CSLMapView mod</td>
+            <td data-label="What it carries">
+              The map: roads, buildings, lots, terrain, water, transit lines and
+              stations
+            </td>
+            <td data-label="What it leaves estimated">
+              Nothing about traffic, ridership or who lives where
+            </td>
+          </tr>
+          <tr>
+            <td data-label="File"><code>.crp</code></td>
+            <td data-label="Written by">The game</td>
+            <td data-label="What it carries">
+              The city as it stood when saved: traffic, ridership, land value,
+              noise, crime, pollution, and the one-ways, speed limits and lane
+              arrows the traffic mod set
+            </td>
+            <td data-label="What it leaves estimated">
+              Names the game made up are not in the file, and items from the
+              Workshop that the app does not know are estimated and counted
+            </td>
+          </tr>
+          <tr>
+            <td data-label="File"><code>.cmm</code>, <code>.cmm.gz</code></td>
+            <td data-label="Written by">CSLModernMap</td>
+            <td data-label="What it carries">
+              Lanes, exact one-way streets and speed limits, the game's district
+              boundaries and directions
+            </td>
+            <td data-label="What it leaves estimated">
+              Transit paths the file leaves out are rebuilt and marked as
+              estimated; ship and plane lines are not drawn
+            </td>
+          </tr>
+          <tr>
+            <td data-label="File"><code>.vellummap</code></td>
+            <td data-label="Written by">Vellum Bridge</td>
+            <td data-label="What it carries">
+              The map, with approximate directions
+            </td>
+            <td data-label="What it leaves estimated">
+              No lane data at all, so speeds and one-ways come from each road's
+              type and every route is labelled approximate
+            </td>
+          </tr>
+          <tr>
+            <td data-label="File"><code>.cok</code></td>
+            <td data-label="Written by">Cities: Skylines II</td>
+            <td data-label="What it carries">
+              Roads, tracks and paths with their lanes, one-ways and speed
+              limits, buildings with their real heights, districts, terrain,
+              water, and the city data that goes with them
+            </td>
+            <td data-label="What it leaves estimated">
+              Experimental: tested with seven saves made between November 2023
+              and February 2026, and a save from a newer game version may not
+              open
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        The app also writes one file of its own: a <code>.skysave</code> of
+        about one percent of the save's size, holding the fares and tolls it
+        worked out, so a city can be reopened or sent on beside the map export.
+      </p>
+
+      <h2 id="limits">
+        What it cannot know<button
+          class="permalink"
+          type="button"
+          data-section="limits"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          The names the game invented for streets and places are not stored in a
+          save, so a city opened from a save alone loses them.
+        </li>
+        <li>
+          An estimate is labelled where it is shown, not in a footnote: routes
+          from a Vellum file are marked approximate, and transit paths rebuilt
+          from a CSLModernMap file are marked estimated.
+        </li>
+        <li>
+          Cities: Skylines II support is an experiment, and satellite view,
+          street view and the time-lapse are for the first game only.
+        </li>
+        <li>
+          Street view needs the save and the game's own files, and it keeps what
+          it needs of them in the browser, 1.3 GB for a city full of Workshop
+          items. The start screen says how much it is holding and can drop it.
+        </li>
+        <li>
+          Satellite pictures are rendered on the visitor's machine, seconds for
+          one street and about a minute and a half for a whole map on a recent
+          Mac, so the feature is bounded by the visitor's hardware.
+        </li>
+      </ul>
+
+      <h2 id="how-built">
+        How it is built<button
+          class="permalink"
+          type="button"
+          data-section="how-built"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        One static site. MapLibre GL JS draws the map, and the parsing, map
+        building and routing run in a Web Worker so the page keeps answering
+        while a city loads. The same code runs as a desktop trial for Windows
+        and macOS, which finds the game's folders by itself, picks up a new
+        export as it appears, and works without the internet.
+      </p>
+
+      <p>
+        The project checks its own work: one command for geometry, transit
+        times, pricing and the file finder, another for eleven data checks over
+        the sample city, and a third for the four translations and their
+        placeholders. The interface is in English, Korean, Russian and
+        Simplified Chinese, with metric or imperial units and layouts for
+        desktop and phone. The licence is AGPL-3.0, which for a website means a
+        modified version served publicly has to publish its source too.
+      </p>
+
+      <h2 id="worth-studying">
+        What is worth studying<button
+          class="permalink"
+          type="button"
+          data-section="worth-studying"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          <strong>The input is a file the visitor already has.</strong> There is
+          no server in the loop and no account until a city is shared, and the
+          expensive work, parsing, routing and even rendering satellite
+          pictures, happens on the visitor's machine. That is what makes the
+          privacy promise cheap to keep rather than a policy to trust.
+        </li>
+        <li>
+          <strong>One graph answers three questions.</strong> Directions, travel
+          range and the closure test are the same road network read three ways:
+          shortest path, how far in N minutes, and what fails when a node is
+          removed. The third one costs almost nothing once routing exists, and
+          it is the one people ask about a city they cannot change.
+        </li>
+        <li>
+          <strong>A schematic drawn from the data.</strong> The transit map is
+          not drawn by hand; it is laid out from the lines, and a reader can
+          group several game lines into the one line they represent. The map
+          designer's job is done by the grouping, which is also how a real
+          transit map is made.
+        </li>
+        <li>
+          <strong>Limits travel with the feature.</strong> The experiment is
+          named as an experiment where it is offered, and the missing lane data
+          is what labels a route approximate. A reader never has to find the
+          footnote to learn how much to trust what they are looking at.
+        </li>
+      </ul>
+
+      <h2 id="checked">
+        What I checked<button
+          class="permalink"
+          type="button"
+          data-section="checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>Checked on 29 December 2026.</p>
+
+      <ul>
+        <li>
+          <strong>Opened the app and its sample city.</strong> The first screen
+          offers the visitor's Steam folder, a map file, the sample city, and
+          the steps for getting a file out of the game. The sample city draws
+          terrain, water, a road hierarchy, district and station labels, and
+          transit lines. The controls on the map are City data, Transit map,
+          City records, Tools, Gallery and Sign in, with Directions, map type,
+          street view, tilt, 3D and zoom.
+        </li>
+        <li>
+          <strong>Opened the transit map.</strong> It is a schematic per mode
+          (train, metro, ferry, bus), with a badge at each line's end, station
+          names at the stops, and dashed segments where a link is not drawn
+          solid.
+        </li>
+        <li>
+          <strong>Read the README and the app's FAQ.</strong> The file types,
+          the feature list, the checks and the licence above are the project's
+          own account, read on the same day.
+        </li>
+        <li>
+          <strong>Not checked:</strong> I have no copy of the game and no save
+          of my own, so the save-file features, street view, satellite pictures,
+          the time-lapse and the sharing flow were not run. What this note says
+          about them is what the project says about them, and it is marked that
+          way.
+        </li>
+      </ul>
+
+      <h2 id="links">
+        Links<button
+          class="permalink"
+          type="button"
+          data-section="links"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          The video:
+          <a href="https://youtu.be/_6RCYcquiK0">Introducing Skyline Map</a>, 48
+          seconds, 28 December 2026
+        </li>
+        <li>
+          The app: <a href="https://skylinemap.app/">skylinemap.app</a>, and its
+          sample city at <a href="https://skylinemap.app/?sample">?sample</a>
+        </li>
+        <li>
+          The source:
+          <a href="https://github.com/hjun1052/skyline-map"
+            >github.com/hjun1052/skyline-map</a
+          >, AGPL-3.0
+        </li>
+        <li>
+          The mod that writes the map export:
+          <a
+            href="https://steamcommunity.com/sharedfiles/filedetails/?id=845665815"
+            >CSLMapView on the Steam Workshop</a
+          >
+        </li>
+        <li>
+          The renderer: <a href="https://maplibre.org/">MapLibre GL JS</a>
+        </li>
+        <li>
+          The traffic mod whose lane rules it follows:
+          <a href="https://github.com/CitiesSkylinesMods/TMPE">TM:PE</a>
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
