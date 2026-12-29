@@ -1699,14 +1699,13 @@ repository README; no separate weights license file ships with the project.
           make();
         });
         $("save").addEventListener("click", () => {
+          const box = page.getAttribute("viewBox");
+          if (!box) return; // nothing is drawn yet, so there is nothing to save
           const css =
             "line{stroke:#bccadb;stroke-width:.008}path{fill:none;stroke:" +
             ink(hand.value) +
             ";stroke-width:.0135;stroke-linecap:round;stroke-linejoin:round}";
-          const [, , w, h] = page
-            .getAttribute("viewBox")
-            .split(" ")
-            .map(Number);
+          const [, , w, h] = box.split(" ").map(Number);
           const out = page.outerHTML.replace(
             ">",
             ` width="${Math.round(w * 160)}" height="${Math.round(h * 160)}"><style>
