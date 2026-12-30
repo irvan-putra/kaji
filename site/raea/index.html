@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      raea: films, ads and games written as code, drawn on your own GPU
+    </title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 30 Dec 2026</nav>
+    <main>
+      <p class="tag">RESEARCH NOTE</p>
+      <h1>raea: films, ads and games written as code, drawn on your own GPU</h1>
+      <p>
+        You sent
+        <a href="https://github.com/shinyobjectz/raea">shinyobjectz/raea</a>
+        with "Kaji this and possibly add it into Denyut, Daya, Bayang, etc.
+        roadmap" (30 Dec 2026). This page says what it is, how a scene and its
+        versions work, what it costs to run, what its benchmark measures and
+        how, what the licence bars, and where it stops.
+      </p>
+      <div class="note">
+        <b>Proven vs not.</b> Read at commit 0c91183 (30 Dec 2026, "Agents make
+        things in fewer tries: a shorter skill, scenes that are seen to, and a
+        benchmark (#1001)"): the README, the licence, <code>package.json</code>,
+        <code>sdk/README.md</code>, the agent skill in
+        <code>skills/raea/</code>, <code>zoo/models.ts</code>,
+        <code>zoo/prices.ts</code>, <code>deploy/README.md</code>,
+        <code>tests/evals/README.md</code>, and the repository record, release
+        assets and open issues from the GitHub API. Also read: the project's
+        benchmark page, its docs page and its home page. <b>Not run.</b> raea
+        was not installed or rendered with here, so every speed number below is
+        the project's own, and the quality of what it makes is not something
+        this page can say anything about.
+      </div>
+
+      <h2 id="what-it-is">
+        1. What it is<button
+          type="button"
+          class="permalink"
+          data-section="what-it-is"
+          aria-label="Copy link to what it is"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        raea is a rendering engine, and the name of the command that drives it.
+        A film, an ad, a motion graphic or a game is one <code>.tsx</code> file
+        written in <a href="https://www.solidjs.com">Solid</a> and
+        <a href="https://threejs.org">Three.js</a>, and raea draws it to an MP4,
+        a PNG or a window. The README's one-line version: "A film is code." It
+        is a product of shinyobjectz, published at
+        <a href="https://renderanything.ai">renderanything.ai</a>, with the
+        engine itself in this repository.
+      </p>
+      <p>
+        The repository was created on 18 October 2026 and had 8,361 stars, 623
+        forks and 14 open issues when read on 30 December 2026. Version 0.3.0
+        was released the same day: 55.1 MB for macOS on Apple silicon, 63.4 MB
+        for Linux x86_64 and 76.1 MB for Windows x86_64. The previous line,
+        0.2.0, shipped 328 to 372 MB downloads, which is the claim the README
+        leads with: "0.3 is written again from the start, and it's smaller and
+        faster".
+      </p>
+      <p>
+        Three ways in, all the same engine. An agent with a shell runs the
+        <code>raea</code> command and reads the skill that ships with it (<code
+          >skills/raea/SKILL.md</code
+        >
+        plus twelve pages beside it, one per job). An agent that speaks MCP adds
+        it with <code>raea mcp</code>. A person opens
+        <code>raea serve</code> and gets a browser interface over the same
+        workspace, which is also what the hosted version runs.
+      </p>
+      <p>
+        It is not a web app and does not need a browser. The README says it
+        "draws with your graphics chip and needs no browser"; on a Mac, and on
+        Linux with Intel graphics, a frame goes from the video decoder to the
+        encoder without leaving the chip.
+      </p>
+
+      <h2 id="how-it-works">
+        2. A scene, a cut, and the versions of it<button
+          type="button"
+          class="permalink"
+          data-section="how-it-works"
+          aria-label="Copy link to how it works"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <code>sdk/README.md</code> is the map, and the design it describes is
+        the interesting part, because it is what makes the benchmark numbers
+        possible.
+      </p>
+      <ul>
+        <li>
+          <b>A cut is calculated, never stored.</b> <code>raea add</code> reads
+          a file once into a space's library; <code>raea keep 212-240</code> and
+          the other commands append edits to a log that is never rewritten; and
+          where everything falls in the finished video is worked out from those
+          two each time. Nothing stores a timeline, so nothing can drift from
+          it.
+        </li>
+        <li>
+          <b>Cutting by words.</b> raea hears who says what, so an edit names
+          lines rather than timecodes, and captions follow when the cut changes.
+        </li>
+        <li>
+          <b>A factor is a name with any value</b> (<code>opening=price</code>,
+          <code>size=1080x1080</code>), and every edit can be for some versions
+          only. A video is what is for it plus what is for all of them, so ten
+          videos are one list of picks. <code>raea render --all</code> makes
+          every version; <code>--in opening=price</code> makes one.
+        </li>
+        <li>
+          <b>Pieces.</b> A film is split into pieces, each is drawn once, and
+          two pieces with the same effect are known to be the same. The finished
+          video goes into every file that shares it without being encoded again.
+          This is the whole of the campaign claim below.
+        </li>
+        <li>
+          <b>A space is a folder</b> with a <code>raea.db</code> and a
+          <code>space.md</code> saying who it is for; each folder in it with a
+          <code>brief.md</code> is a project. An identity is a brand or product
+          file a scene reads with <code>useIdentity()</code>.
+        </li>
+        <li>
+          <b>What draws it.</b> Solid compiles to one Three.js scene
+          (<code>sdk/scene.ts</code>); text, boxes and pictures become pixels
+          through Takumi, a Rust renderer; sound is Tone.js with a mixer and a
+          loudness stage; physics is Rapier; shaders are written in TSL. The ray
+          tracer is written once in Slang and compiled to Metal for a Mac's own
+          ray tracing hardware and to WGSL for everything else.
+        </li>
+        <li>
+          <b>The agent's loop.</b> The skill asks for a <code>brief.md</code>
+          with a "Has to be so" list (a size, a length, words to be shown), then
+          <code>raea check</code> holds the film to that list, and
+          <code>raea render scene.tsx look.png --at 0:01,0:03</code> puts
+          moments side by side before anything is animated properly.
+        </li>
+      </ul>
+      <p>
+        What it is made of, from GitHub's language bytes at reading: TypeScript
+        1.47 MB, JavaScript 385 KB, CSS 126 KB, Python 44 KB (the evals), Slang
+        24 KB, shell 24 KB, C++ 21 KB, Objective-C++ 6.6 KB, Rust under 1 KB. It
+        runs on <a href="https://bun.sh">Bun</a> 1.4.2 or newer, and the npm
+        package is marked private, so it is not installed from npm: the binary
+        comes from the installer or a release. Fourteen runtime dependencies are
+        pinned to exact versions, among them Solid 2.0.6, Three.js 0.185.0,
+        Takumi 2.24.1, Rapier, mediabunny, Tone.js, onnxruntime-web and two
+        native bindings for GPU and SDL. FFmpeg is the system's.
+      </p>
+
+      <h2 id="cost">
+        3. What it costs to run<button
+          type="button"
+          class="permalink"
+          data-section="cost"
+          aria-label="Copy link to what it costs to run"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Nothing, for local work. The README says it "is free and needs no
+        account", and the docs page says you can "run Render Anything locally
+        for free for internal work". Teams who want the hosted version ask for
+        access; no price is published, so the paid side cannot be costed from
+        anything public.
+      </p>
+      <p>The costs that are real are disk, GPU and the models:</p>
+      <ul>
+        <li>
+          <b>The download.</b> 55.1 MB on an Apple silicon Mac, 63.4 MB on Linux
+          x86_64, 76.1 MB on Windows x86_64 (0.3.0 release assets). Linux also
+          needs the system FFmpeg, <code>libasound2t64</code> and
+          <code>libpipewire-0.3-0</code>; an Intel server that reads and writes
+          video on the chip needs
+          <code>intel-media-va-driver-non-free</code> and
+          <code>libmfx-gen1.2</code>.
+        </li>
+        <li>
+          <b>The models, fetched the first time they are needed</b> into
+          <code>~/.cache/raea/models</code> (or <code>RAEA_MODELS</code>), each
+          refused unless its SHA-256 is the file named in the code. The sizes
+          written in <code>zoo/models.ts</code>: Parakeet TDT 0.6B v3 for speech
+          in 25 languages, 660 MB, CC-BY-4.0; Meta's Omnilingual CTC 300M as a
+          forced aligner, 367 MB, Apache-2.0. Beside them and smaller, with no
+          size in the code: RTMO-t for people and their joints, Mirage (Cactus)
+          for what a picture shows and says, CAM++ for a voice as 192 numbers,
+          Beat This small for a song's beats, and YAMNet for 521 kinds of sound.
+          A first run on real footage is therefore a few hundred megabytes to a
+          gigabyte of downloads, once.
+        </li>
+        <li>
+          <b>The graphics chip.</b> Ray tracing is the expensive option: a scene
+          at 0.01 seconds a frame becomes about 0.2 on an M5 Pro on its own ray
+          tracing hardware, about 0.5 there through WebGPU, and "several" on a
+          server's Intel chip, per the README.
+        </li>
+        <li>
+          <b>Cloud calls, all off unless a key is set.</b> Groq for speech
+          instead of Parakeet, Cartesia for voice, Made for generation,
+          OpenRouter for a model, Turbopuffer for an index, Resend for mail,
+          Composio and Zernio for posting to apps and networks, WorkOS for
+          sign-in on a hosted workspace. Each is one environment variable, and
+          each is somebody's paid service.
+        </li>
+        <li>
+          <b>The agent's own bill.</b> <code>zoo/prices.ts</code> holds token
+          prices read from Anthropic's and OpenAI's lists on 27 December 2026,
+          but the comment is careful: "An agent's on a subscription, so nobody
+          is sent this bill; it's what makes one run comparable with another,
+          and a budget something that can be kept." A product can carry
+          <code>budget: 20</code> dollars a project.
+        </li>
+      </ul>
+
+      <h2 id="measures">
+        4. What it measures, and how<button
+          type="button"
+          class="permalink"
+          data-section="measures"
+          aria-label="Copy link to what it measures and how"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Three different things get measured here, and it is worth keeping them
+        apart: the campaign benchmark on the site, the check an agent runs on
+        its own scene, and the eval that asks whether an agent makes anything
+        good with the skill.
+      </p>
+      <p>
+        <b>The campaign benchmark.</b> Twelve ads (three openings, two middles,
+        two endings, 31 to 37 seconds each) made from real 4K footage, exported
+        at 2160 by 3840, 30 fps, 20 Mb/s H.264 with sound, by each tool's own
+        render command, on one Apple M5 Pro running macOS 27.0.1, with the
+        newest build of each tool on 29 December 2026. Each run starts as a new
+        process; the raea figures are medians of three runs, the other two are
+        single runs.
+      </p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Renderer</th>
+              <th scope="col">One ad</th>
+              <th scope="col">All 12 ads</th>
+              <th scope="col">A new price in all 12</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Renderer">raea 0.3</td>
+              <td data-label="One ad">15.5 s</td>
+              <td data-label="All 12 ads">36.5 s</td>
+              <td data-label="A new price in all 12">7.9 s</td>
+            </tr>
+            <tr>
+              <td data-label="Renderer">Remotion 4.0.552</td>
+              <td data-label="One ad">58.9 s</td>
+              <td data-label="All 12 ads">12 min 8 s</td>
+              <td data-label="A new price in all 12">12 min 9 s</td>
+            </tr>
+            <tr>
+              <td data-label="Renderer">HyperFrames 0.10.81</td>
+              <td data-label="One ad">1 min 16 s</td>
+              <td data-label="All 12 ads">14 min 22 s</td>
+              <td data-label="A new price in all 12">13 min 33 s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The reason given is arithmetic rather than a faster renderer: the twelve
+        ads come to 12,084 frames but only 2,062 of them are different, and raea
+        draws those 2,062. The other two commands draw and encode all 12,084. A
+        price change touches the end card and the caption where it is said, so
+        the second round costs what those moments cost. The page also counts
+        bytes: one 4K frame is 33.2 MB as RGBA and 12.4 MB as NV12, which is
+        42.8 GB across the frames drawn.
+      </p>
+      <p>
+        The page states its own limits, which is more than most benchmark pages
+        do: one campaign on one machine; the other tools' commands could be
+        scripted to share shots too, which would close the gap; if every frame
+        of every version is different, raea has to draw them all; and the
+        footage belongs to a client, so the timings are published and the ads
+        are not.
+      </p>
+      <p>
+        <b>The check an agent runs.</b> <code>raea check</code> holds a scene to
+        the "Has to be so" list in its brief: a size, a length, a line of text
+        that has to appear. That is a pass or fail an agent can act on without a
+        person looking, which is the part of this that transfers to any agent
+        workflow.
+      </p>
+      <p>
+        <b>The eval.</b> <code>tests/evals/</code> puts agents on twelve made-up
+        jobs with only the skill, and measures three things: whether what was
+        handed in matches what was asked (files, size, length, frame rate); how
+        good it is, by two judges, one from each model maker, who see both
+        results as sheets of frames without knowing which is which, in each
+        order, and say which they would send to a client; and whether the
+        process was followed (a brief, a look and a check before the last
+        render). A skill over 700 words loses points for its length. The README
+        is honest that agents never do the same job twice the same way, so a win
+        is reported with the range chance alone could produce, and "0.62 (0.48
+        to 0.75) isn't a win yet".
+      </p>
+
+      <h2 id="licence">
+        5. The licence, and what it bars<button
+          type="button"
+          class="permalink"
+          data-section="licence"
+          aria-label="Copy link to the licence and what it bars"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <a href="https://github.com/shinyobjectz/raea/blob/main/LICENSE"
+          >FSL-1.1-ALv2</a
+        >, copyright 2026 Shane Murphy. GitHub reports it as "Other", and it is
+        not an OSI open-source licence: it is source-available with a bar on one
+        kind of use.
+      </p>
+      <p>
+        A permitted purpose is anything except a "Competing Use", which is
+        making the software available to others in a commercial product or
+        service that substitutes for it, substitutes for another product the
+        maker offers with it, or offers the same or substantially similar
+        functionality. Named as permitted: internal use and access,
+        non-commercial education, non-commercial research, and professional
+        services delivered to a licensee. Redistribution has to carry the terms
+        and the notices, patents are included and are lost by suing, and every
+        version becomes Apache 2.0 on the second anniversary of its release.
+      </p>
+      <p>
+        In practice: fine to run for your own work, for teaching and for
+        research, and fine to call from your own scripts. Not fine to ship as,
+        or inside, a product that does the same job for other people. That is a
+        different posture from the MIT and AGPL repositories this one sits
+        beside, and it is the first thing to check before any of its code goes
+        into a project of yours.
+      </p>
+
+      <h2 id="limits">
+        6. What it does not do<button
+          type="button"
+          class="permalink"
+          data-section="limits"
+          aria-label="Copy link to what it does not do"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>0.3 cannot open a 0.2 project.</b> 0.3 was written again from the
+          start and scenes are Solid now, not React. The installer replaces 0.2
+          and leaves your projects alone; going back is
+          <code>RAEA_VERSION=0.2.0</code>. Some things exist only in 0.2: the
+          desktop app, moving parts of a 3D scene by hand, the drag-and-drop
+          timeline, Bevy plugins and Blender, playable ad exports, and searching
+          your own folders and Apple Photos by picture. That code is on the
+          <code>raea-0.2</code> branch.
+        </li>
+        <li>
+          <b>Three platforms.</b> macOS on Apple silicon, Linux x86_64, Windows
+          x86_64. No Linux on ARM, and no Android: issue #1002 asks for Linux
+          ARM64 on a Pixel 6 through Droidspaces.
+        </li>
+        <li>
+          <b>No browser, by design.</b> A scene has no <code>document</code>, no
+          <code>window</code> and no canvas, CSS animations do not run, and
+          everything moves by the frame number. It also means nothing that needs
+          a DOM works.
+        </li>
+        <li>
+          <b>Ray tracing is slow where it is not native.</b> 0.01 seconds a
+          frame becomes 0.2 on a Mac with ray tracing hardware, 0.5 through
+          WebGPU on the same machine, and several seconds a frame on a server's
+          Intel chip.
+        </li>
+        <li>
+          <b>Windows has a real one open.</b> Issue #221, open since 23 November
+          2026: the unsigned <code>raea_bundle.dll</code> is blocked by Smart
+          App Control. Also open at reading: #990, a render that exits 1 after a
+          successful apply because it cannot find a <code>react</code> package,
+          and #996, the model picked for a project being ignored by the local
+          box.
+        </li>
+        <li>
+          <b>The desktop app is a candidate, not an offer.</b> A 2.0.0-rc1
+          release exists (29 December 2026) with AppImage, deb and signed
+          assets; its notes say "Nobody is offered it."
+        </li>
+        <li>
+          <b>Two small inconsistencies.</b> The docs page's "Behind this page"
+          section points at a <code>raea-mini</code> checkout, and the public
+          repository is <code>raea</code> with no mention of that name anywhere
+          in it. The README's banner claims "180 frames in 0.8 seconds", which
+          is a fraction of a second of video in under a second, and nothing on
+          the page says on what machine.
+        </li>
+        <li>
+          <b>What this page cannot say.</b> Whether the output looks good.
+          Whether an agent really writes a scene in fewer tries with the skill
+          than without it, which is the claim the eval exists to test and which
+          only the project's own numbers address. What the hosted version costs.
+        </li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          type="button"
+          class="permalink"
+          data-section="sources"
+          aria-label="Copy link to sources"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/shinyobjectz/raea">The repository</a>
+          (commit 0c91183, read 30 December 2026), and its
+          <a href="https://github.com/shinyobjectz/raea/blob/main/README.md"
+            >README</a
+          >,
+          <a href="https://github.com/shinyobjectz/raea/blob/main/LICENSE"
+            >LICENSE</a
+          >,
+          <a href="https://github.com/shinyobjectz/raea/blob/main/package.json"
+            >package.json</a
+          >,
+          <a href="https://github.com/shinyobjectz/raea/blob/main/sdk/README.md"
+            >how raea is made</a
+          >,
+          <a
+            href="https://github.com/shinyobjectz/raea/blob/main/skills/raea/SKILL.md"
+            >the agent skill</a
+          >,
+          <a href="https://github.com/shinyobjectz/raea/blob/main/zoo/models.ts"
+            >the model list</a
+          >,
+          <a href="https://github.com/shinyobjectz/raea/blob/main/zoo/prices.ts"
+            >the token prices</a
+          >,
+          <a
+            href="https://github.com/shinyobjectz/raea/blob/main/deploy/README.md"
+            >a server of your own</a
+          >
+          and
+          <a
+            href="https://github.com/shinyobjectz/raea/blob/main/tests/evals/README.md"
+            >the eval</a
+          >.
+        </li>
+        <li>
+          <a href="https://renderanything.ai/4k-render-benchmark"
+            >The 4K render benchmark</a
+          >: the twelve-ad campaign, the three tools, the medians, the frame
+          counts, the pixel formats, how it was kept even, and where it will not
+          help.
+        </li>
+        <li>
+          <a href="https://renderanything.ai/docs">The docs page</a>: what to
+          tell an agent, how versions are compared, and the line about running
+          it locally for free for internal work.
+        </li>
+        <li>
+          <a href="https://renderanything.ai">The home page</a>, for what the
+          product is offered as and where the cloud version is asked for.
+        </li>
+        <li>
+          <a href="https://api.github.com/repos/shinyobjectz/raea"
+            >The GitHub record</a
+          >: created 18 October 2026, 8,361 stars, 623 forks, 14 open issues,
+          163,673 KB, licence "Other".
+        </li>
+        <li>
+          <a href="https://api.github.com/repos/shinyobjectz/raea/releases"
+            >The release records</a
+          >: 0.3.0 on 30 December 2026 with its three asset sizes, 0.2.0 on 13
+          December 2026 at 328 to 372 MB, and 2.0.0-rc1 on 29 December 2026.
+        </li>
+        <li>
+          <a href="https://api.github.com/repos/shinyobjectz/raea/languages"
+            >The language bytes</a
+          >, as GitHub counts them on 30 December 2026.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
