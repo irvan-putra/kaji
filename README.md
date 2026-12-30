@@ -30,6 +30,8 @@ Planned pages, one line per item, each pointing at its issue.
 - **python** - `types`, `test`: `tools/*.py` and `tests/` under pyright, then the tests under coverage, which fails below 100%.
 - **page** - `titles`, `links`, `a11y`: the pages as they ship. Every page has a title; every local link and fragment resolves (external links are counted and left alone); and axe-core, in headless Chrome, reads each page for what a screen reader would miss.
 
+A page's `<title>` has 61 characters to work with, not 70. html-validate's `long-title` rule allows 70 characters of the element's raw text, which counts the newlines and indentation once the element is broken across lines, and Prettier breaks the element onto three lines once the whole line passes 80 characters; with the four-space indent and the tags themselves, 61 characters is what passes both. Every page here sits at or under 61 for that reason, and a title written longer fails `html` before it ever reaches a reader.
+
 CI runs the three groups as three jobs in **Code checks**; **Check section permalinks** rebuilds the generated pages and fails if the committed ones are stale, then confirms every section heading carries its copy-permalink button; **sync cards from releases** refreshes the app cards every six hours and deploys.
 
 ## Research index illustration
