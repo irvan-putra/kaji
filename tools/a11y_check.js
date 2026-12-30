@@ -10,6 +10,12 @@
 // The site is static, so it is served from site/ over a local HTTP server and each page is opened
 // at the URL it will have on Pages: site/<name>/index.html is /<name>/.
 //
+// It also listens for uncaught exceptions while each page loads. A page whose script throws is
+// broken for its reader whatever axe says about it, and nothing else here executes the script:
+// html-validate reads markup, eslint lints .js files and not inline scripts, and the rest of the
+// page checks are static text. Only uncaught exceptions count; console warnings and network
+// chatter are not findings, because a check that reports noise is turned off within a week.
+//
 //   node tools/a11y_check.js               every page
 //   node tools/a11y_check.js --page bend/  one page
 // Exit code 1 on a violation, or when no page could be read at all.
@@ -27,6 +33,12 @@ const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome";
 // One page is not ours to redesign: site/pengpt/demo is greydanus/pengpt vendored as it shipped,
 // with its own palette. It is named here rather than silently passing, and the issue says so.
 const VENDORED = new Set(["site/pengpt/demo/app.html"]);
+
+// Pages that may throw while loading, each with the reason it is allowed to. Empty, and it should
+// stay that way: a page that throws is a page to fix, and this exists only for one that legitimately
+// throws and recovers, so that the exception can be named here with its reason instead of the rule
+// being widened for everyone.
+const THROWS_ANYWAY = new Map([]);
 
 /**
  * Every page under the site, as the URL path it is served at.
@@ -119,7 +131,7 @@ async function axeInPage(cdp, axeSource) {
 /**
  * Audit every page in one browser.
  * @param {{file: string, url: string}[]} list
- * @returns {Promise<{file: string, violations: object[], error: string|null}[]>}
+ * @returns {Promise<{file: string, violations: object[], thrown: string[], error: string|null}[]>}
  */
 async function auditAll(list) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "kaji-a11y-"));
@@ -152,6 +164,7 @@ async function auditAll(list) {
   const socket = new WebSocket(url);
   const pending = new Map();
   let loaded = null;
+  let thrown = null;
   let id = 0;
   socket.addEventListener("message", (event) => {
     const message = JSON.parse(event.data);
@@ -163,6 +176,12 @@ async function auditAll(list) {
       const done = loaded;
       loaded = null;
       done();
+    }
+    if (message.method === "Runtime.exceptionThrown" && thrown) {
+      const details = message.params.exceptionDetails;
+      const description =
+        (details.exception && details.exception.description) || details.text;
+      thrown.push(String(description || "an exception").split("\n")[0]);
     }
   });
   const send = (method, params, sessionId) =>
@@ -183,12 +202,15 @@ async function auditAll(list) {
     })
   ).result.sessionId;
   await send("Page.enable", {}, sessionId);
+  await send("Runtime.enable", {}, sessionId);
   const results = [];
   try {
     for (const page of list) {
       const navigated = new Promise((resolve) => {
         loaded = () => resolve(undefined);
       });
+      const pageThrown = [];
+      thrown = pageThrown;
       const cdp = {
         send: (method, params) => send(method, params, sessionId),
         navigate: async () => {
@@ -200,10 +222,16 @@ async function auditAll(list) {
         results.push({
           file: page.file,
           violations: await axeInPage(cdp, axeSource),
+          thrown: pageThrown,
           error: null,
         });
       } catch (error) {
-        results.push({ file: page.file, violations: [], error: error.message });
+        results.push({
+          file: page.file,
+          violations: [],
+          thrown: pageThrown,
+          error: error.message,
+        });
       }
     }
   } finally {
@@ -221,12 +249,18 @@ async function auditAll(list) {
 
 /**
  * Print what the audit found, grouped by rule, and set the exit code.
- * @param {{file: string, violations: object[], error: string|null}[]} results
+ * @param {{file: string, violations: object[], thrown: string[], error: string|null}[]} results
  * @returns {number}
  */
 function report(results) {
   const errors = results.filter((result) => result.error);
   const findings = results.filter((result) => result.violations.length);
+  const throwing = results.filter(
+    (result) =>
+      result.thrown &&
+      result.thrown.length &&
+      !THROWS_ANYWAY.has(path.relative(ROOT, result.file)),
+  );
   const byRule = new Map();
   for (const result of findings) {
     for (const violation of result.violations) {
@@ -246,6 +280,11 @@ function report(results) {
   )) {
     console.log(rule + " (" + entry.impact + "): " + entry.help);
     for (const page of entry.pages) console.log("  " + page);
+  }
+  for (const result of throwing) {
+    for (const message of result.thrown) {
+      console.log(path.relative(ROOT, result.file) + ": uncaught " + message);
+    }
   }
   for (const error of errors) console.log(error.file + ": " + error.error);
   if (errors.length) {
@@ -267,9 +306,12 @@ function report(results) {
       findings.length +
       " with violations, " +
       byRule.size +
-      " rule(s) broken",
+      " rule(s) broken" +
+      (throwing.length
+        ? ", " + throwing.length + " with uncaught exceptions"
+        : ""),
   );
-  return findings.length ? 1 : 0;
+  return findings.length || throwing.length ? 1 : 0;
 }
 
 async function main(argv) {
