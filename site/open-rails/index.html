@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Open Rails: a train simulator for someone else's content</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research &middot; 30 Dec 2026</nav>
+      <h1>
+        Open Rails: a train simulator built to keep Microsoft Train Simulator's
+        file set alive
+      </h1>
+
+      <p>
+        A free, open-source train simulator in C#, under GPL-3.0, that ships
+        with no route, no train and no scenery of its own. What it runs is other
+        people's: the routes, trains, consists and activities built for
+        Microsoft Train Simulator, read out of the folders that simulator used
+        and left untouched. Its own additions go beside them as parameters with
+        an
+        <code>ORTS</code> prefix in the same files, so one route can serve both
+        programs.
+      </p>
+
+      <p>
+        That decision sets the rest of the project. The manual's statement of
+        purpose puts compatibility first and a platform free of MSTS constraints
+        second: "first, compatible with routes, activities, consists,
+        locomotives, and rolling stock created for Microsoft Train Simulator
+        (MSTS); and secondly, a platform for future content creation freed of
+        the constraints of MSTS". The route editor is still the one from the old
+        program; what Open Rails has spent its years on is reading another
+        program's binary files and making them behave.
+      </p>
+
+      <p>
+        9,714 commits on <code>master</code>, 372 of them in the last twelve
+        months, 80 contributors, 356 stars and 43 open issues, with the last
+        push on the day this page was written. It is not a finished platform and
+        does not present itself as one; it is a large, working, still-moving
+        reader of a file set from 2001.
+      </p>
+
+      <h2 id="what-it-runs">
+        What it runs, and what it had to write to run it<button
+          class="permalink"
+          type="button"
+          data-section="what-it-runs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The manual's chapter on MSTS files lists what the program reads out of a
+        route folder: the route file (<code>.trk</code>) for level crossings and
+        overhead wire, the track database (<code>.tdb</code>), the signal
+        configuration and signal scripts (<code>sigcfg.dat</code>,
+        <code>sigscr.dat</code>), the speed posts, the car spawners in the route
+        database (<code>.rdb</code>), and the reference file
+        (<code>.ref</code>). Of that last one the manual says "a Route Editor is
+        well under way", so for now a route is still built in the old tools and
+        Open Rails reads the result.
+      </p>
+
+      <p>
+        Each of those formats has a parser of its own under
+        <code>Source/Orts.Formats.Msts</code>:
+        <code>TrackDatabaseFile.cs</code>, <code>TrackSectionsFile.cs</code>,
+        <code>TrackTypesFile.cs</code>, <code>SignalConfigurationFile.cs</code>,
+        <code>SignalScripts.cs</code>, <code>ShapeDescriptorFile.cs</code>. The
+        track database parser is the one worth opening. It reads a table of
+        track nodes, each of which is a junction, a vector section or an end
+        node, pins that join them, and the track items sitting on them, and from
+        that the simulator has a graph it can drive and signal over without ever
+        having the route's geometry as anything but the original binary.
+      </p>
+
+      <p>
+        The parser also repairs. The manual says it locates errors the old
+        program missed, ignores most of them and runs anyway, logging what it
+        found to a file on the desktop, and that a missing texture is replaced
+        with a neutral grey one rather than an error. A reader of somebody
+        else's format has no way to reject a bad file, because the file is the
+        user's content and not the program's data.
+      </p>
+
+      <h2 id="the-stack">
+        The stack<button
+          class="permalink"
+          type="button"
+          data-section="the-stack"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        C# on .NET 6 for Windows, drawing through MonoGame's DirectX build. The
+        simulator project targets <code>net6-windows</code> and references
+        <code>MonoGame.Framework.WindowsDX</code> 3.8.1.303, which is why the
+        shaders in the tree are HLSL, 77 KB of them. Alongside it the simulation
+        project references <code>Microsoft.CodeAnalysis</code> and
+        <code>Microsoft.CodeAnalysis.CSharp</code> 4.4.0, which is Roslyn, and
+        that reference is not for the build: it is how the signals work.
+      </p>
+
+      <p>
+        664 C# files across 36 projects, about 15.3 MB of C# by GitHub's count,
+        and 1,853 files in the tree. The projects are split the way the formats
+        are: <code>Orts.Formats.Msts</code> and
+        <code>Orts.Parsers.Msts</code> for the inherited formats,
+        <code>Orts.Formats.OR</code> and <code>Orts.Parsers.OR</code> for its
+        own, <code>Orts.Simulation</code> for the model,
+        <code>RunActivity</code> for the driving loop,
+        <code>MultiPlayerServer</code> for the dedicated server, and
+        <code>ContentChecker</code> for looking at a route before running it.
+        <code>Source/Contrib</code> holds the small tools, among them a
+        <code>TrackViewer</code> and a timetable editor.
+      </p>
+
+      <p>
+        The manual describes two clocks, a game clock that moves trains and
+        signals and an internal clock that paces the process, and says the team
+        treats the first as vital so that a train covers the right distance in
+        the right time on every machine. That is the sentence of a simulator
+        that expects to be compared against a timetable rather than watched.
+      </p>
+
+      <h2 id="the-physics">
+        The physics, down to the brake pipe<button
+          class="permalink"
+          type="button"
+          data-section="the-physics"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Rolling stock is described in the old <code>.eng</code> and
+        <code>.wag</code> files, with the Open Rails parameters added under
+        <code>ORTS</code> names such as <code>ORTSMaxTractiveForceCurves</code>.
+        Resistance is computed per car from gravity, mass, wind, rolling
+        resistance and curve resistance, and the manual is unusually candid
+        about where the numbers come from: for older content it looks at the
+        friction values the FCalc utility wrote into the file and tries to
+        recover the Davis coefficients behind them, falling back to the legacy
+        friction parameters for content that never had them.
+      </p>
+
+      <p>
+        The brake work is where the depth shows. Under
+        <code>SubSystems/Brakes/MSTS</code> there are nine files, among them
+        <code>AirSinglePipe.cs</code>, <code>AirTwinPipe.cs</code>,
+        <code>StraightVacuumSinglePipe.cs</code>,
+        <code>VacuumSinglePipe.cs</code>, <code>SingleTransferPipe.cs</code>,
+        <code>EPBrakeSystem.cs</code>, <code>SMEBrakeSystem.cs</code> and
+        <code>ManualBraking.cs</code>: a train made of a locomotive and forty
+        wagons has to charge and release along its length rather than brake as
+        one object. Steam gets its own locomotive model and a steam table.
+        Wheelslip has a protection model with its own threshold, which the
+        interface shows when it intervenes.
+      </p>
+
+      <h2 id="the-scripts">
+        Signals and train control are C# compiled while the program runs<button
+          class="permalink"
+          type="button"
+          data-section="the-scripts"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The most interesting thing in the repository is
+        <code>Source/Orts.Simulation/Common/Scripting/ScriptManager.cs</code>.
+        It reads the script files with <code>CSharpSyntaxTree.ParseText</code>,
+        builds them with <code>CSharpCompilation.Create</code> against a set of
+        referenced assemblies, and loads the result with
+        <code>Assembly.Load</code>. The signal and train-control logic of a
+        route is C# that is compiled when the route is opened, and it can be
+        edited without rebuilding the simulator.
+      </p>
+
+      <p>
+        That is a deliberate answer to a problem the old format had. MSTS signal
+        scripts were a small language of functions, and the manual's appendices
+        are a catalogue of them: approach control, call-on, functions to check
+        whether a route is clear in full or in part, timing, speed signalling,
+        and the Open Rails additions to the same file. Rather than extend a
+        bespoke interpreter, the project compiles the scripts as C# and gives
+        them an API. The cost is that a route's behaviour is code, with all that
+        implies for reading and debugging it, and a route that a user installs
+        is a program the simulator will compile and run.
+      </p>
+
+      <h2 id="the-timetable">
+        A timetable where any train can be the one you drive<button
+          class="permalink"
+          type="button"
+          data-section="the-timetable"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        An activity is the old way of defining a run: one player train, the
+        computer trains in a traffic file, the static ones separately. Timetable
+        mode, added later and still marked work in progress, defines every train
+        the same way in one spreadsheet saved as CSV and renamed
+        <code>.timetable-or</code>, in an <code>OpenRails</code> folder inside
+        the route's activities folder. On starting a run you pick which of the
+        defined trains to drive, and the rest run as computer trains. The manual
+        puts the consequence plainly: the number of different activities a
+        timetable file can give you is the number of trains in it, minus the
+        static ones.
+      </p>
+
+      <p>
+        It is a small design idea with a wide effect. The same data describes
+        every actor, the player is a choice made at the start rather than a
+        property of the file, and the computer needs no separate authoring path
+        for the trains it drives.
+      </p>
+
+      <h2 id="how-big-and-how-alive">
+        How big, and how alive<button
+          class="permalink"
+          type="button"
+          data-section="how-big-and-how-alive"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        GitHub's API on 30 December 2026: repository created 15 January 2018,
+        last push that morning, 905,909 KB, 356 stars, 137 forks, 43 open
+        issues, 80 contributors counting anonymous ones. The site's own footer
+        dates the project from 2009, so the repository is a later home for older
+        work. The latest release is 1.6.1, published 14 January 2026, and the
+        site lists what it changed: self-installing content, an auto-save
+        option, a standalone multi-player server, better superelevation, and a
+        more detailed menu for controlling cars and brakes. glTF import is
+        listed as added in March 2026 for content creators, so it is in the
+        development builds rather than in 1.6.1.
+      </p>
+
+      <p>
+        The work is spread rather than concentrated. Of the last 100 commits,
+        the busiest author has 26, the next 25, the next 22, and six more names
+        follow, and the ten most recent are seven direct commits and three
+        pull-request merges across five names, all of them in one corner of the
+        code: replaying a run's recorded commands, and wheel slip. The open
+        issues number 43, which is a count of what is tracked on GitHub and not
+        a count of everything the users know.
+      </p>
+
+      <h2 id="against-openbve">
+        Against OpenBVE<button
+          class="permalink"
+          type="button"
+          data-section="against-openbve"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <a href="../open-bve/">OpenBVE</a> is the other free train simulator in
+        C#, and the two are near neighbours, so the differences that matter are
+        worth naming.
+      </p>
+
+      <p>
+        Open Rails inherits a commercial content library and its binary formats,
+        which is why it has a track database parser and no route editor.
+        OpenBVE's native route is a text file of commands that a person writes,
+        which is why it can be authored in a text editor and diffed. Open Rails
+        targets Windows only, through MonoGame's DirectX build; OpenBVE draws
+        with OpenTK over OpenGL and builds on Linux as well. Open Rails is
+        GPL-3.0, so a modified version distributed to others has to be
+        published; OpenBVE is public domain in intent with BSD-2 on newer code,
+        and GitHub reports no licence for it at all. Open Rails has releases and
+        a manual of 23 chapters; OpenBVE has nightlies, a documentation site,
+        and 335 open issues. On the same day, Open Rails had 372 commits in the
+        last year and OpenBVE 852.
+      </p>
+
+      <p>
+        Where they meet: both simulate brakes per car, both have a viewer for
+        looking at a route without driving it, and OpenBVE reads Microsoft Train
+        Simulator trains and objects in part, so the two ecosystems touch at the
+        edges. Where they part is the bet each made. One kept a library alive;
+        the other made the format something a person can type.
+      </p>
+
+      <h2 id="what-i-checked">
+        What I checked<button
+          class="permalink"
+          type="button"
+          data-section="what-i-checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Read on 30 December 2026: the repository tree, <code>LICENSE</code>,
+        <code>RunActivity.csproj</code>, <code>Orts.Simulation.csproj</code>,
+        <code>TrackDatabaseFile.cs</code>, <code>ScriptManager.cs</code>, the
+        <code>Brakes</code> and <code>AIs</code> file lists, the manual's
+        introduction, its chapter on MSTS files, physics, timetable mode,
+        software platform and route features, the project site's front page, and
+        GitHub's API for dates, size, languages, contributors, releases and
+        commit counts.
+      </p>
+
+      <p>
+        Not checked: nothing was built or run. No route was opened, so the
+        parsers and the physics are read and not exercised, and the commit
+        history was read through the API rather than cloned and read commit by
+        commit. The 43 open issues were not read, the manual's roadmap chapter
+        was not read, and the commercial routes on the site were not looked at.
+        The contributor figure counts anonymous entries. Nothing here is a
+        measurement of how well it simulates: every figure above is either the
+        repository's structure, the project's own claim, or GitHub's count.
+      </p>
+
+      <h2 id="links">
+        Links<button
+          class="permalink"
+          type="button"
+          data-section="links"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          The project:
+          <a href="https://github.com/openrails/openrails"
+            >openrails/openrails</a
+          >
+          on GitHub
+        </li>
+        <li>The site: <a href="https://openrails.org/">openrails.org</a></li>
+        <li>
+          The manual:
+          <a href="https://open-rails.readthedocs.io/en/latest/"
+            >Open Rails Manual</a
+          >
+        </li>
+        <li>
+          The sibling page:
+          <a href="../open-bve/"
+            >OpenBVE, a railway line written as a list of commands</a
+          >
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>

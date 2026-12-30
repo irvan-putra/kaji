@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpenBVE: a railway line written as a list of commands</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research &middot; 30 Dec 2026</nav>
+      <h1>OpenBVE: a railway line written as a list of commands</h1>
+
+      <p>
+        A free train driving simulator in C#, drawing through OpenTK over
+        OpenGL, with builds for Windows and Linux and a disk-image script for
+        macOS in the tree. Its native route is a plain text file of commands,
+        read top to bottom, that curves and pitches a track and then places
+        objects, stations, signals and speed limits along it. The project calls
+        itself "license-free, open source, free of charge", and says its focus
+        is realism rather than friendliness: you are expected to read the manual
+        for the train you drive.
+      </p>
+
+      <p>
+        Latest stable is 1.14.1.4, published on 12 November 2026, and the
+        release notes for it are about BVE5 and BVE6 content handling: object
+        placement with spans, cant accepted in millimetres or metres, a legacy
+        curve rule corrected. That is the shape of the work. This is a simulator
+        whose recent releases are compatibility fixes for other people's content
+        files, which puts it in the same business as its neighbour
+        <a href="../open-rails/">Open Rails</a> and, as it happens, in the same
+        language.
+      </p>
+
+      <p>
+        5,692 commits, 852 of them in the last twelve months, 30 contributors,
+        401 stars and 335 open issues, with the last push on 28 December 2026.
+        Two people write most of it.
+      </p>
+
+      <h2 id="the-route-is-a-list-of-commands">
+        The route is a list of commands<button
+          class="permalink"
+          type="button"
+          data-section="the-route-is-a-list-of-commands"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The format's own documentation explains the idea better than a summary
+        can. A CSV route is "a series of commands" in a text file, "interpreted
+        on a per-line basis, from top to bottom". There is an implicit rail 0,
+        which "cannot be explicitly started or ended" and runs from the
+        beginning of the route to its end; it is the rail the player's train
+        drives on. Other rails are defined relative to it and follow it into
+        curves and pitch changes. Unless overridden, the file is built around a
+        fixed block size of 25 metres, and some commands may only be used on a
+        block boundary.
+      </p>
+
+      <p>
+        So a route is not a scene. It is a program that advances along a
+        distance axis: curve here, pitch there, put a wall from this position to
+        that one, put a station here, set a speed limit, place a signal. The
+        Track namespace in the documentation is divided into exactly that:
+        rails, geometry, objects, stations, signalling and speed limits, safety
+        systems, and miscellaneous. Objects are placed assuming a coordinate
+        system that joins blocks in straight lines, which is the compromise the
+        format makes to stay writable by hand.
+      </p>
+
+      <p>
+        The consequence is worth stating plainly, because it is the opposite of
+        how most 3D games describe a world: a railway here is diffable text. You
+        can open a route in an editor, read it, and argue with a line. The cost
+        is that the geometry is coarse, 25 metres at a time, and that the same
+        file mixes scenery, timetable and safety equipment in one stream of
+        statements.
+      </p>
+
+      <h2 id="every-format-is-a-plugin">
+        Every format is a plugin against one API<button
+          class="permalink"
+          type="button"
+          data-section="every-format-is-a-plugin"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        <code>source/OpenBveApi</code> is 227 files of published interface, and
+        everything that reads a file sits behind it as a separate library under
+        <code>source/Plugins</code>: 66 files for the CSV and RW routes, 34 for
+        BVE5, 19 for Mechanik routes, 32 for Microsoft Train Simulator trains,
+        27 for the project's own train format, 12 for DirectX objects, 10 for
+        its B3D and CSV objects, 10 for MSTS objects, 9 for LokSim3D objects,
+        plus texture and sound readers for BMP, GIF, JPEG, PNG, TIFF, DDS, RIFF
+        WAVE and FLAC.
+      </p>
+
+      <p>
+        The same API is what third-party train equipment plugs into. A route can
+        carry its own safety system, ATS or ATC, as a plugin, and the project
+        documents that interface for people writing them. A simulator whose
+        formats are plugins can grow a format without touching the simulator,
+        and it also means the boundary between "the simulator" and "somebody's
+        add-on" is a versioned contract rather than a convention.
+      </p>
+
+      <h2 id="the-feel-of-the-car">
+        The feel of the car<button
+          class="permalink"
+          type="button"
+          data-section="the-feel-of-the-car"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The project's own description promises "detailed per-car simulation of
+        the brake systems, friction, air resistance, toppling and more", and the
+        code backs the adjectives.
+        <code>TrainManager/Car/Physics.cs</code> holds a perceived speed that
+        accounts for wheel lock, jerk on power up and power down, roll from
+        toppling, roll from cant, roll and pitch from shaking and acceleration,
+        exposed and unexposed frontal area, a centre of gravity height and a
+        critical toppling angle. The car has a body that leans, and the 3D cab
+        shakes with it.
+      </p>
+
+      <p>
+        Braking is per car and per system: an air brake with reservoirs and a
+        compressor, an automatic air brake, a straight air pipe, an
+        electromagnetic straight air brake, an electric command brake and a
+        vacuum brake, each in its own file, with an adhesion device, a constant
+        speed device and a hold brake beside them. This is the same depth Open
+        Rails reaches from the other direction, and both of them got there for
+        the same reason: a train is a chain of vehicles that has to be charged
+        and released along its length.
+      </p>
+
+      <h2 id="the-tools">
+        The tools around it<button
+          class="permalink"
+          type="button"
+          data-section="the-tools"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Four programs ship with it, each with its own documentation page: a
+        Route Viewer that renders a route without a train, an Object Viewer, a
+        Train Editor, and an Object Bender for bending objects along a curve.
+        The viewer is a real surface rather than a leftover: one of the last
+        week's commits fixes a Route Viewer freeze on routes with more than 255
+        tracks.
+      </p>
+
+      <p>
+        The same week's commits also carry stop information into
+        <code>Accessibility_Next_Station</code> and improve
+        <code>Accessibility_Next_Limit</code>, which are the values a screen
+        reader reads out while driving. A simulator whose interface is a 3D cab
+        and a handful of gauges needs somebody to decide what a blind player
+        hears instead, and that work is in the main tree.
+      </p>
+
+      <h2 id="how-big-and-how-alive">
+        How big, and how alive<button
+          class="permalink"
+          type="button"
+          data-section="how-big-and-how-alive"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        GitHub's API on 30 December 2026: repository created 29 October 2015,
+        last push 28 December, 62,994 KB, 401 stars, 77 forks, 335 open issues,
+        30 contributors. 1,216 C# files, 8.3 MB of C# and 36 KB of GLSL by
+        GitHub's count. No GitHub releases at all: the project publishes a
+        stable version on its own site and points at a nightly build server for
+        everything else.
+      </p>
+
+      <p>
+        The commits are concentrated. Of the last 100, 60 are by one name, 32 by
+        the long-standing maintainer, 6 by a third and 2 by a fourth, and the
+        last ten commits are all the maintainer's. Against that, 335 open issues
+        is a large queue for two active authors, and the project's answer has
+        been to make the format work pluggable so that content and equipment
+        arrive as other people's libraries.
+      </p>
+
+      <h2 id="the-licence">
+        The licence is two licences and a caveat<button
+          class="permalink"
+          type="button"
+          data-section="the-licence"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        GitHub reports no licence for the repository, and that is accurate
+        rather than a metadata slip. The Readme explains it: the original author
+        intended the program to be in the public domain, and after more than ten
+        years of maintenance the current maintainer writes that "having no
+        recognised licence and attempting to disclaim copyright tends to produce
+        many of it's own challenges". New code is therefore BSD-2 or similar, as
+        the source headers say, and "at some point, the project will probably
+        have to re-licence entirely".
+      </p>
+
+      <p>
+        For anyone reusing the code the practical reading is: the newer parts
+        are permissive, the older parts rest on a public-domain intention rather
+        than a licence, and there is a discussion issue about it in the
+        repository. That is a different posture from Open Rails, which is
+        GPL-3.0 and therefore obliges anyone distributing a modified version to
+        publish it.
+      </p>
+
+      <h2 id="against-open-rails">
+        Against Open Rails<button
+          class="permalink"
+          type="button"
+          data-section="against-open-rails"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        The two are the free train simulators in C#, and a reader who finds one
+        will want to know which is which.
+      </p>
+
+      <p>
+        OpenBVE's route is a text file a person writes; Open Rails' route is
+        built in Microsoft Train Simulator's editors and read out of a binary
+        track database, because Open Rails chose to inherit that content
+        library. OpenBVE draws with OpenTK over OpenGL and builds on Linux and
+        macOS; Open Rails targets Windows through MonoGame's DirectX build.
+        OpenBVE is permissive with a public-domain caveat; Open Rails is
+        GPL-3.0. OpenBVE's work in the last year is heavier, 852 commits against
+        372, but it is two people against a spread of eight or more, and it
+        carries 335 open issues against 43. Open Rails has releases and a
+        23-chapter manual; OpenBVE has nightlies and a documentation site with
+        two pages still marked under construction.
+      </p>
+
+      <p>
+        They overlap at the edges: OpenBVE reads Microsoft Train Simulator
+        trains and objects in part, so content made for one can sometimes be
+        loaded by the other. What separates them is the bet. Open Rails kept a
+        library alive. OpenBVE made the line something a person can type, and
+        pushed everything else, including the safety systems, out to plugins.
+      </p>
+
+      <h2 id="what-i-checked">
+        What I checked<button
+          class="permalink"
+          type="button"
+          data-section="what-i-checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Read on 30 December 2026: the Readme, <code>Building.md</code>, the
+        <code>licenses</code> folder, the repository tree and file counts,
+        <code>TrainManager/Car/Physics.cs</code>, the CSV route documentation
+        page and the documentation index, the project site and its 1.14.1.4
+        release note, and GitHub's API for dates, size, languages, contributors,
+        releases and commit counts.
+      </p>
+
+      <p>
+        Not checked: nothing was built or run, so no route was opened and no
+        train driven; the physics is read from one file and the project's
+        description, not exercised. The 335 open issues were not read, the
+        object and BVE5 map documentation pages are marked under construction
+        and were not relied on, and the third-party content the releases are
+        about was not downloaded. The contributor count is GitHub's, and two of
+        the four recent names look like the same person, which the API cannot
+        settle.
+      </p>
+
+      <h2 id="links">
+        Links<button
+          class="permalink"
+          type="button"
+          data-section="links"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          The project:
+          <a href="https://github.com/leezer3/OpenBVE">leezer3/OpenBVE</a> on
+          GitHub
+        </li>
+        <li>
+          The site:
+          <a href="https://openbve-project.net/">openbve-project.net</a>
+        </li>
+        <li>
+          The route format:
+          <a
+            href="https://openbve-project.net/documentation_hugo/en/routes/csv.html"
+            >The .csv route</a
+          >
+        </li>
+        <li>
+          The sibling page:
+          <a href="../open-rails/"
+            >Open Rails, a simulator built to keep an older file set alive</a
+          >
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
