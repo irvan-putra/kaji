@@ -390,4 +390,3 @@ was fetched once on 21 December 2026.
 - 28 December 2026: <https://github.com/cyharyanto/recipe-for-unreal-engine> - recipe-for-unreal-engine, by the same author, which the recipe's README credits as the shape it follows. Used in `site/recipe-for-buildings/index.html`.
 - 28 December 2026: <https://github.com/introspection-org/recipes> - the recipe format documentation: agents, prompts and judges as files, which is how this repository is laid out. Used in `site/recipe-for-buildings/index.html`.
 - 28 December 2026: <https://agentskills.io> - Agent Skills, the format the design-buildings skill is written to. Used in `site/recipe-for-buildings/index.html`.
-
