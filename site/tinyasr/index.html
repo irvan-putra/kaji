@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>tinyasr: 30 MB of speech recognition, and its own numbers</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Research &middot; 30 Dec 2026</nav>
+      <h1>
+        tinyasr: 75 languages of speech recognition in about 30 MB, and the
+        numbers its own benchmark rests on
+      </h1>
+
+      <p>
+        A Rust library and 38 quantised model files that turn audio into words
+        with times, on a phone, a desktop or in a browser, with no server and no
+        account. The Indonesian file is 29.9 MiB and the smallest is 28.7 MiB.
+        The code and the weights are Apache-2.0. Dmytro Karaush published the
+        repository on 9 November 2026, the models are also on Hugging Face under
+        the Telegram Messenger organisation, and the project's own benchmark
+        column calls it "Telegram (tinyasr)".
+      </p>
+
+      <p>
+        It matters because of what it is being compared against. Whisper tiny is
+        78 MB in the same table and scores an average 100.4% word error rate
+        across 197 benchmarks; this scores 12.3% across 209. On Indonesian it
+        comes within a quarter of a point of Whisper large v3 at roughly a
+        fiftieth of the parameters. All of those figures are the project's own,
+        which is the first thing this page has to say about them.
+      </p>
+
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Four pieces, three of them optional. The recogniser is one
+        <code>.tzf</code> file per language group: an INT4 Zipformer2 transducer
+        with an end-of-turn head, so a sentence ends when the model says the
+        speaker finished rather than only after a fixed silence. Voice activity
+        is Silero VAD, supplied as ONNX and shipped in the repository.
+        <code>tinylid</code> is a 4-bit Whisper-tiny encoder that identifies the
+        spoken language in 78 languages before recognition starts.
+        <code>tinypar</code> inserts line and paragraph breaks once text passes
+        300 characters.
+      </p>
+
+      <p>
+        There are two ways in. A <code>Session</code> takes live audio: a
+        streaming pass gives text as you speak, the open sentence is re-decoded
+        with full context at each pause, and the words of a finished sentence
+        become final. A <code>Transcription</code> takes a finished recording
+        and runs only that full-context pass, over sentence-sized pieces,
+        handing back words one at a time. Output carries punctuation,
+        capitalisation, word timestamps and paired quotes.
+      </p>
+
+      <p>
+        The code has no dependencies at all: the <code>Cargo.toml</code>
+        <code>[dependencies]</code> section is empty, which is why the whole
+        library compiles to a 0.84 MiB WebAssembly build and can also build
+        without the standard library. It ships a C API in
+        <code>include/tinyasr.h</code> and hand-written SIMD kernels for ARM
+        (NEON, dot product, i8mm), x86-64 (AVX2 up to AVX-512 VNNI) and
+        WebAssembly (SIMD128 and relaxed SIMD).
+      </p>
+
+      <h2 id="what-one-model-costs">
+        What one model costs<button
+          class="permalink"
+          type="button"
+          data-section="what-one-model-costs"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Sizes below are the files in <code>models/</code> as committed, measured
+        on 30 December 2026, gzipped, which is what a person downloads.
+      </p>
+
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Part</th>
+              <th scope="col">Size</th>
+              <th scope="col">Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Part">Indonesian and Malay recogniser</td>
+              <td data-label="Size">29.9 MiB</td>
+              <td data-label="Note">
+                <code>id-ms.tzf.gz</code>, 31,307,751 bytes. One file, both
+                languages, recognised one at a time.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">All 38 recognisers</td>
+              <td data-label="Size">1.27 GiB</td>
+              <td data-label="Note">
+                You ship only the languages you need. A language can appear in
+                more than one file: English is in four.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">Smallest and largest</td>
+              <td data-label="Size">28.7 / 37.9 MiB</td>
+              <td data-label="Note">
+                <code>en-fa</code> and <code>en-km</code> at the bottom,
+                <code>yue</code> (Cantonese) at the top.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">Voice activity</td>
+              <td data-label="Size">1.8 MiB</td>
+              <td data-label="Note">
+                Silero VAD as ONNX, in <code>models/</code>.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">Language identification</td>
+              <td data-label="Size">3.7 MiB</td>
+              <td data-label="Note">
+                <code>tinylid</code>, 78 languages, optional if you already know
+                the language.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">Paragraphing</td>
+              <td data-label="Size">0.7 MiB</td>
+              <td data-label="Note"><code>tinypar</code>, optional.</td>
+            </tr>
+            <tr>
+              <td data-label="Part">Memory</td>
+              <td data-label="Size">about 120 MiB</td>
+              <td data-label="Note">
+                The README's figure; the Hugging Face card says about 100 MiB.
+                The model is decompressed in memory, so the download is not the
+                footprint.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">Speed</td>
+              <td data-label="Size">38.7x realtime</td>
+              <td data-label="Note">
+                On a Galaxy Z Fold7 in the benchmark page's table, full-context
+                pass at beam 4. The README says 48x on the same phone, and 155x
+                on an M5 Pro with four threads where the table says 120x.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">Money</td>
+              <td data-label="Size">nothing</td>
+              <td data-label="Note">
+                No key, no account, no network after the download.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Part">A clone of the repository</td>
+              <td data-label="Size">about 2 GB</td>
+              <td data-label="Note">
+                GitHub reports 2,023,610 KB, because every model is committed
+                rather than attached to a release. There are no releases.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="what-it-measures">
+        What it measures, and on what<button
+          class="permalink"
+          type="button"
+          data-section="what-it-measures"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Word error rate and character error rate, per language, per test set:
+        FLEURS and Common Voice 17 and 27 for most languages, plus whichever
+        sets exist for that language, among them AMI, LibriSpeech, VoxPopuli,
+        MLS, AISHELL-1, WenetSpeech Meet, GOLOS, RuLibriSpeech, Kathbath,
+        GramVaani, SASpeech, Hebrew KAN and IndicVoices. The page counts 73
+        languages and 209 benchmarks, up to 400 clips each, with the model run
+        in full-context mode at beam 4. The README says 75 languages; the
+        difference is languages with no benchmark row.
+      </p>
+
+      <p>
+        The average column, with the number of benchmarks each figure covers,
+        reads: tinyasr 12.3 over 209; Google MLKit Basic 16.5 over 80; Apple
+        Dictation 17.4 over 114; Apple Speech 29.5 over 70; Whisper tiny 100.4
+        over 197, base 81.2, small 60.2, large v3 33.8 over 197; Qwen3-ASR 1.7B
+        14.1 over 105; Google Chirp 3 11.9 over 193; Cohere Transcribe 2 6.0
+        over 60; GigaAM Multi v2 5.5 over 66.
+      </p>
+
+      <p>
+        Indonesian on FLEURS is the row that made this page worth writing: 5.89%
+        for tinyasr against 66.65% for Whisper tiny, 10.25% for MLKit, 7.51% for
+        Apple Dictation and 5.65% for Whisper large v3. A 30 MB file within a
+        quarter of a point of a 1.55B-parameter model, and far ahead of the
+        other on-device options.
+      </p>
+
+      <p>
+        It is not uniformly best, and the page should not pretend otherwise. On
+        English FLEURS it scores 7.77 where Apple Speech gets 7.43, Whisper
+        small 6.69 and Whisper large v3 4.09. On Thai Common Voice 17 it is 4.7
+        against Apple Dictation's 3.8. On Norwegian Bokmål FLEURS it is 9.5
+        against MLKit's 8.9, and on Dutch Common Voice 17 7.2 against MLKit's
+        6.9. The pattern is that it wins on the languages the big vendors treat
+        badly and loses by a little on the ones they have spent years on.
+      </p>
+
+      <p>
+        Two things about that table are worth stating plainly. Every model's
+        average is taken over a different number of benchmarks, so the column
+        ranks them on different mixes of languages rather than one test. And the
+        page says nothing about how the competing systems were run: what audio,
+        what hardware, what beam or prompt settings, or what the superscript
+        <code>r</code> on many of their cells means. "Up to 400 clips per
+        benchmark" is the whole of the method note. The numbers are the
+        project's own measurement of its own model, and the shape of the result
+        is consistent with the per-language table in the README, but nobody
+        outside the project has checked them.
+      </p>
+
+      <h2 id="what-it-does-not-do">
+        What it does not do<button
+          class="permalink"
+          type="button"
+          data-section="what-it-does-not-do"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        One language per recognition, chosen before it starts. There is no
+        code-switching, and the library never guesses: pass a language the model
+        does not carry and it refuses with the list of ones it does. Indonesian
+        and Malay share a single file and are not told apart from each other.
+      </p>
+
+      <p>
+        Audio in is 16 kHz mono float only. The recogniser does no resampling;
+        the host converts before handing over samples, which on a phone means
+        writing that step yourself. Nothing normalises the text either: the text
+        layer adds sentence ends, capitals and paired quotes, and there is no
+        step that turns a spoken number into digits, so "twenty five" stays
+        words. There are no speaker labels and no diarisation, and no confidence
+        figure per word.
+      </p>
+
+      <p>
+        The 30 MB is per file, not for the set. Shipping all 75 languages means
+        about 1.27 GiB of models inside your app, so the realistic use is one or
+        two files and a download on first run. The accuracy figures above are
+        for the INT4 files; the Hugging Face card says float32 checkpoints are
+        published alongside them, which is what you would fine-tune or
+        re-quantise from, and this page did not check those files.
+      </p>
+
+      <p>
+        It is also new and moving. The model-file format is at version 10, and a
+        file and a library of different versions refuse each other rather than
+        misbehave, which is the right choice but does mean an upgrade is a
+        re-download. There are 51 open issues and no tagged release; the
+        published crate is 0.1.0.
+      </p>
+
+      <h2 id="the-licence">
+        The licence, and the one file in models/ that is not tinyasr's<button
+          class="permalink"
+          type="button"
+          data-section="the-licence"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Apache-2.0 for the code and, the README says, "including the model files
+        in <code>models/</code>". That is the permissive licence a company can
+        actually ship, which is rarer for ASR weights than for ASR code: Whisper
+        is MIT, but several of the small on-device alternatives are
+        non-commercial. The models were trained mainly on YODAS v3, a corpus of
+        Creative Commons licensed YouTube audio, under CC BY 3.0, so attribution
+        follows the dataset card. The Uzbek model was trained with kotib.ai.
+      </p>
+
+      <p>
+        The sentence about <code>models/</code> does not quite hold. That
+        directory also contains <code>silero_vad.onnx.gz</code>, which is
+        Silero's voice activity model, not this project's, and Silero's own
+        README gives two answers at once: its licence badge says CC BY-NC 4.0
+        and links to an MIT licence file, while its prose says "published under
+        permissive license (MIT)". tinyasr's README lists Silero VAD as MIT.
+        Read narrowly, the recognisers are Apache-2.0 and the VAD is whatever
+        Silero's terms turn out to be. Anyone shipping this commercially should
+        settle that one file rather than rely on the summary.
+      </p>
+
+      <h2 id="how-someone-runs-it">
+        How someone runs it<button
+          class="permalink"
+          type="button"
+          data-section="how-someone-runs-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        From source, one command builds the static library with the C headers:
+        <code>cargo build --release --features c-api</code>, giving
+        <code>target/release/libtinyasr.a</code> and
+        <code>include/tinyasr.h</code>. The crate is also on crates.io as 0.1.0,
+        published on 16 December 2026 and downloaded about 2,400 times by the
+        time this page was written.
+      </p>
+
+      <p>
+        The C shape is small. Load the recogniser and the VAD together, ask
+        <code>tinylid_detect</code> to choose among the languages you ship,
+        create a session for live audio or a file transcription for a recording,
+        then push samples and read words back as UTF-8 JSON owned by the object.
+        Model files are gzipped, so the host unzips them and hands over bytes.
+      </p>
+
+      <p>
+        In a browser the repository already carries four WebAssembly builds, at
+        0.84 MiB each: plain SIMD, relaxed SIMD, and both again with threads.
+        The threaded pair needs nightly Rust with <code>build-std</code> and
+        imports shared memory from the page, 64 MiB at start and up to 1 GiB,
+        which is the part to look at before putting this in a tab on a phone.
+        The project's demo page runs the same files.
+      </p>
+
+      <h2 id="what-i-checked">
+        What I checked, and what I did not<button
+          class="permalink"
+          type="button"
+          data-section="what-i-checked"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <p>
+        Read on 30 December 2026: the README, the LICENSE file, Cargo.toml,
+        <code>src/lib.rs</code> and <code>include/tinyasr.h</code>, the file
+        list and byte sizes of <code>models/</code>, the rendered benchmark
+        page, the Hugging Face model card, the crates.io record, Silero VAD's
+        README, and GitHub's API for the repository's dates and size.
+      </p>
+
+      <p>
+        Not checked: nothing was built or run. No <code>cargo build</code>, no
+        inference on any clip, no phone, so the speed figures are the project's
+        and the word error rates were not re-measured. The 51 open issues were
+        not read, the commit history was read one commit deep, the float32
+        checkpoints were not opened, and the competing systems' numbers have no
+        stated method to check against. Where the README and the benchmark page
+        disagree on speed, this page reports both rather than picking one.
+      </p>
+
+      <h2 id="links">
+        Links<button
+          class="permalink"
+          type="button"
+          data-section="links"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+
+      <ul>
+        <li>
+          The project:
+          <a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a>,
+          its README, Cargo.toml, headers and <code>models/</code>
+        </li>
+        <li>
+          The demo:
+          <a href="https://dkaraush.github.io/tinyasr/web/"
+            >tinyasr on device</a
+          >
+          in the browser
+        </li>
+        <li>
+          The benchmark:
+          <a href="https://dkaraush.github.io/tinyasr/benchmark.html"
+            >tinyasr multilingual ASR benchmark</a
+          >
+        </li>
+        <li>
+          The weights:
+          <a href="https://huggingface.co/TelegramMessenger/TinyASR"
+            >TelegramMessenger/TinyASR</a
+          >
+          on Hugging Face
+        </li>
+        <li>
+          The crate:
+          <a href="https://crates.io/crates/tinyasr">tinyasr 0.1.0</a> on
+          crates.io
+        </li>
+        <li>
+          The training data:
+          <a href="https://huggingface.co/datasets/espnet/yodas3">YODAS v3</a>,
+          CC BY 3.0
+        </li>
+        <li>
+          The voice activity model:
+          <a href="https://github.com/snakers4/silero-vad">Silero VAD</a>
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
