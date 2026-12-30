@@ -12,6 +12,7 @@ import base64
 import io
 import json
 import runpy
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -270,3 +271,29 @@ def test_the_script_runs_as_a_script(
         runpy.run_path(str(SCRIPT), run_name="__main__")
     assert stop.value.code == 0
     assert "uploaded no point" in capsys.readouterr().out
+
+
+def test_a_prettier_that_will_not_run_keeps_the_plain_form(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The point is committed as json.dumps wrote it, with the reason on stderr."""
+
+    def refuse(*args: object, **kwargs: object) -> None:
+        raise subprocess.CalledProcessError(1, "npx")
+
+    monkeypatch.setattr(recorder.subprocess, "run", refuse)
+    assert recorder.through_prettier('{"points": []}') == '{"points": []}'
+    assert "prettier unavailable" in capsys.readouterr().err
+
+
+def test_a_prettier_that_is_not_installed_keeps_the_plain_form(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A missing binary is an OSError, and it takes the same path as a failure."""
+
+    def missing(*args: object, **kwargs: object) -> None:
+        raise FileNotFoundError("npx")
+
+    monkeypatch.setattr(recorder.subprocess, "run", missing)
+    assert recorder.through_prettier("{}") == "{}"
+    assert "prettier unavailable" in capsys.readouterr().err
