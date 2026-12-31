@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>An AirPod as a 3D mouse: what it does for the standup ball</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">Kaji</a> /
+        <a href="../hardware-ideas/">Hardware ideas</a> / Research · 31 Dec 2026
+      </nav>
+      <h1>An AirPod as a 3D mouse: what it does for the standup ball</h1>
+      <p>
+        Aaron Rau, a product designer, published a 4:21 video on 26 Dec 2026
+        about turning one AirPod into a 3D controller: tilt the earbud and the
+        part on screen copies its orientation. Then he printed a ball to hold it
+        in, and a base to rest the ball in, and found a second way to use it
+        with the earbud in his ear. This note reads it for one thing, as asked:
+        the
+        <a href="../standup-ball/">standup ball</a>, the soft throwable that
+        gives the floor to whoever holds it, and the hardware work in
+        <a href="https://vanipy.com/sanggup/">Sanggup</a>'s Craft path.
+      </p>
+      <div class="callout">
+        <b>Short version.</b> The sensor does not have to be in the ball. An
+        earbud already carries the motion sensor, so the first buildable version
+        of the ball is a passive shell and a base, with the object you already
+        own doing the sensing. Rotation is the one motion the sensor carries
+        well; zoom and pan are not, and he keeps a hand on the trackpad. The
+        base solves putting the object down and keeping the model still, which
+        for a standup is the time between passes, but a base is not a throw and
+        nothing here tests a pass. <b>Proven vs not:</b> nothing was built or
+        thrown for this note. The audio was not heard in a player; the words
+        below come from the video page's own transcript, and the pictures from
+        eight paused frames captured in a browser on 31 Dec 2026. The claim that
+        an AirPod holds a six-axis IMU is his, not checked against Apple's
+        documentation here.
+      </div>
+
+      <h2 id="what-the-video-shows">
+        What the video shows<button
+          class="permalink"
+          type="button"
+          data-section="what-the-video-shows"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <b>The claim (0:00).</b> Rotate the AirPod and the digital part copies
+          its orientation; put it back in the ear and the head moves the part
+          instead. His framing question is whether this makes sense in a normal
+          workflow or is a party trick.
+        </li>
+        <li>
+          <b>The two conventional tools (0:18).</b> A mouse is 2D input for a 3D
+          space, which he calls unintuitive. A SpaceMouse, a knob moved in six
+          axes, is the fastest and smoothest way to steer, and also unintuitive
+          to learn. The frame at 25 seconds sets a mouse captioned "2D input"
+          beside his own device captioned "3D rotation".
+        </li>
+        <li>
+          <b>The idea (0:49).</b> A device that represents the part: turn it and
+          you see the back, move it closer to your face and it gets bigger. He
+          had started designing a PCB for it, then realised the AirPods already
+          contain a six-axis IMU that reports linear acceleration and rotation,
+          so only the software was left.
+        </li>
+        <li>
+          <b>What worked and what did not (1:05).</b> Rotation tracks smoothly.
+          Zoom and pan do not work at all: the accelerometer's readings are too
+          small for those movements, though big enough to count steps. His
+          workaround is the AirPod in the left hand and the right hand left on
+          the trackpad, which the frame at 1:52 shows.
+        </li>
+        <li>
+          <b>The problem that led to the ball (1:31).</b> He cannot put the
+          AirPod down without losing the orientation of the part.
+        </li>
+        <li>
+          <b>The printed ball and the base (1:54).</b> A two-part design: the
+          bottom half takes the stem of the AirPods, the top part screws on. A
+          base then takes the ball "in every orientation" and the rotation of
+          the part stays as it was. The frame at 2:15 shows the clear ball with
+          the earbud inside, held in two hands; he compares it to ball mice
+          where you can take the ball out, and the frame at 2:30 draws a
+          trackball beside a cursor.
+        </li>
+        <li>
+          <b>Head control (2:30).</b> With the earbud in his ear, a tilt starts
+          a rotation in that direction and straightening the head stops it. He
+          says it works surprisingly well and feels a little like telepathy, and
+          that the flaw is that the part rotates when he looks at the menu bar.
+        </li>
+        <li>
+          <b>His conclusion (3:05).</b> Three options. The bare AirPods are the
+          most intuitive rotation there is, but cannot be put down, which makes
+          them unusable for himself; their one clear win is handing the object
+          to another person who does not navigate 3D software, because then that
+          person drives the model themselves. The AirPods in the ball solve
+          putting it down, but on the table it is "more like having a second
+          mouse", another 2D input method. In the ear, the hands are free and it
+          is surprisingly convenient, with the menu-bar flaw to test over the
+          following weeks.
+        </li>
+        <li>
+          <b>The channel.</b> Aaron Rau, 5,620 subscribers, 49,142 views and 744
+          likes when the page was read on 31 Dec 2026. The description points to
+          rau-studio.com, where he sells his designs.
+        </li>
+      </ul>
+
+      <h2 id="for-the-standup-ball">
+        What it changes for the standup ball<button
+          class="permalink"
+          type="button"
+          data-section="for-the-standup-ball"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The ball's own page keeps the idea and the prices: a plain soft ball at
+        Rp35,000 to Rp50,000 with a phone doing the listening, or about
+        Rp300,000 to Rp450,000 in parts for an ESP32, microphone, motion sensor,
+        battery and speaker, whose hard core is not safe to throw. This video
+        touches the second half of that.
+      </p>
+      <h3>What gets cheaper or simpler</h3>
+      <ul>
+        <li>
+          <b>The sensor can be borrowed.</b> The expensive, unsafe part of the
+          electronics version is a board, a sensor and a battery inside
+          something people throw. Here the sensing is done by a thing the person
+          already owns and already carries, so the first build is a passive
+          shell, not a circuit. Nothing in the ball has to be powered to test
+          whether the ball's idea works.
+        </li>
+        <li>
+          <b>The build is one modelling job.</b> A two-part holder with the
+          object's stem in the bottom half and a lid that screws on is a
+          measured socket, a lid and a thread: exactly the acts the Craft path
+          already teaches, and printable on an ordinary machine.
+        </li>
+        <li>
+          <b>The base is the between-passes state.</b> A standup is mostly the
+          ball sitting still while somebody talks. His base holds the ball in
+          any orientation and keeps the part where it was, so the model does not
+          spin while the ball is down. That is a cheap, unpowered answer to a
+          problem the ball page lists as unverified.
+        </li>
+        <li>
+          <b>Rotation is intuitive enough to hold while talking.</b> The point
+          of the ball is that the person holding it is talking, not operating
+          software. A single motion that needs no learning fits that better than
+          a knob with six axes.
+        </li>
+        <li>
+          <b>The hand-off gets a cheap test.</b> His clearest win for the bare
+          earbud is giving it to someone who does not use 3D software. That is
+          the ball's own claim, that whoever holds it has the floor, and it can
+          be tested with a printed part and two people before any electronics
+          exist.
+        </li>
+      </ul>
+      <h3>What it makes harder</h3>
+      <ul>
+        <li>
+          <b>The socket has to hold the object rigidly.</b> Any play between the
+          object and the shell becomes a rotation error on screen. The video
+          shows the ball but never measures how well the stem is captured, so
+          how tight is tight enough is an open question.
+        </li>
+        <li>
+          <b>One motion only.</b> Rotation comes from the sensor; zoom and pan
+          do not. A ball that senses tilt can turn a model and pass the turn,
+          but it cannot navigate a scene, and the video's own answer is a second
+          input in the other hand, which a thrown ball cannot have.
+        </li>
+        <li>
+          <b>A throw is not a rest.</b> The base solves putting the ball down. A
+          pass is a throw and a catch, and during a throw the sensor is in free
+          fall; the model then has to recover an orientation after the catch,
+          which is a different problem from resting in a socket. Nothing in the
+          video tests it, and it is the exact motion the ball exists for.
+        </li>
+        <li>
+          <b>The room cannot see what the holder sees.</b> The earbud in the
+          hand drives a screen. For a standup, the interesting question is what
+          the other people see while one person turns the ball, and the video
+          does not go near it.
+        </li>
+      </ul>
+      <h3>What it leaves unanswered for the ball</h3>
+      <ul>
+        <li>
+          <b
+            >Whether the earbud's motion data is available to software he can
+            write.</b
+          >
+          He says he modified the software and never says what reads the AirPods
+          or on which system. If the sensor only talks to the vendor's own
+          frameworks on one platform, a ball paired with a cheap Android phone
+          cannot borrow an earbud this way, and the whole borrowing argument
+          collapses to that one fact. This note did not check it, and it is the
+          first thing to check before any of the above is planned.
+        </li>
+        <li>
+          <b>Whether a printed clear shell is needed and what it costs.</b> His
+          ball reads clear in the frames, and the Craft path already has a stage
+          on printing a window that stays clear; whether a clear shell is worth
+          its print time for a ball that gets thrown is not settled here.
+        </li>
+        <li>
+          <b>Whether a pass can be sensed at all.</b> Turn-taking needs the ball
+          to know it changed hands. The video's sensor reports orientation, not
+          who is holding it.
+        </li>
+      </ul>
+
+      <h2 id="for-sanggup">
+        What a person would build in Sanggup's Craft path<button
+          class="permalink"
+          type="button"
+          data-section="for-sanggup"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Craft holds five sub-skills: 3D modelling, digital facades,
+        post-processing, hand craft and computer input. This video puts one
+        stage in 3D modelling and two in computer input, and touches nothing
+        else. The reason for the split is what the learner's hands are doing:
+        one stage is modelling a socket and a base, and the other two are about
+        whether a held object can drive a screen and whether a person can use
+        it. Both are the same family as the existing computer input stages,
+        which are about how a body drives a screen rather than about what is on
+        it.
+      </p>
+      <ul>
+        <li>
+          <b
+            >3D modelling: a two-part holder that puts a thing back the same
+            way.</b
+          >
+          Measure an object you own, model a bottom half with a socket for it
+          and a top half that closes over it, then check five returns to the
+          socket and mark the drift. This is the video's ball without the
+          electronics, and it is the part of the build that has to be right
+          before any sensing matters.
+        </li>
+        <li>
+          <b>Computer input: record what a tilt sensor can measure.</b> Record
+          the three motions a task needs (turn, move closer, slide sideways)
+          with a phone's sensors and compare them against the readings when the
+          phone is still. The video's finding is that rotation is usable and
+          translation is not; this stage asks the learner to get that answer
+          from their own numbers rather than from his.
+        </li>
+        <li>
+          <b
+            >Computer input: hand the object to someone who does not use 3D
+            software.</b
+          >
+          Give a person who does not navigate 3D a printed part and one feature
+          to find, and let them talk while you drive the model to follow. The
+          video's clearest win is exactly this, and it is the ball's claim
+          tested with two people and no electronics.
+        </li>
+      </ul>
+      <p>
+        No stage was removed, and the shared-step list that draws the map was
+        not touched, so no joint moved. The three stages are additions in the
+        same shape as the rest of the path: something a person does, with what
+        they need to write down to know it is done.
+      </p>
+
+      <h2 id="unverified">
+        Unverified and open<button
+          class="permalink"
+          type="button"
+          data-section="unverified"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The audio was not heard in a media player. The transcript above is the
+          text the video's own page publishes, read on 31 Dec 2026, so a
+          mis-transcribed word is possible; the timestamps in brackets are the
+          video's own chapters, and the frame times are the ones captured.
+        </li>
+        <li>
+          The download failed on this machine (the video host rate-limited the
+          request), so the frames came from eight paused screenshots taken in a
+          browser rather than from a file. The screw thread, the print material
+          and settings, and the software are never shown close enough to copy.
+        </li>
+        <li>
+          The six-axis IMU inside an AirPod is his claim. It was not checked
+          against Apple's documentation for this note.
+        </li>
+        <li>
+          Whether his software runs on anything other than the platform he used
+          is not said, and it decides whether the ball can borrow an earbud at
+          all.
+        </li>
+        <li>
+          Nothing was bought, printed, built or thrown. The ball's prices stay
+          the 24 Oct estimates and the 6 Dec rechecks on its own page; this
+          video adds no prices.
+        </li>
+        <li>Whether to start the ball is Irvan's call.</li>
+      </ul>
+
+      <h2 id="sources">
+        Sources<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://youtu.be/KT8e_IUYDF0"
+            >Aaron Rau: I Turned an AirPod Into a 3D Controller</a
+          >, 4:21, published 26 Dec 2026. Read 31 Dec 2026: the page's own
+          transcript, its seven chapters, and eight paused frames.
+        </li>
+        <li>
+          <a href="https://rau-studio.com">rau-studio.com</a>, the designer's
+          own shop, named in the video description. Not read for this note.
+        </li>
+        <li>
+          <a href="../standup-ball/">Kaji: the standup ball</a>, the idea, the
+          two price options and the open safety questions.
+        </li>
+        <li>
+          <a href="../hardware-ideas/">Kaji: Irvan's hardware ideas</a>, the
+          ball beside the Kokok egg.
+        </li>
+        <li>
+          <a href="../clear-3d-prints/">Kaji: a clear 3D print</a>, the two
+          changes that make a printed window clear, which a clear shell for the
+          ball would need.
+        </li>
+        <li>
+          <a href="https://phyphox.org/">phyphox</a>, the free phone sensor
+          recorder the new Craft stage uses to record the three motions.
+        </li>
+        <li>
+          Sanggup's <code>data.js</code>, the Craft path's five sub-skills and
+          its stage conventions.
+        </li>
+      </ul>
+      <footer>
+        Desk notes, 31 Dec 2026. Not sponsored; no affiliate links.
+      </footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
