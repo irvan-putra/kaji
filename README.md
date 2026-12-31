@@ -21,6 +21,10 @@ Planned pages, one line per item, each pointing at its issue.
 
 - **A page for the colleague who is afraid.** Starts from "this might take my job", names what is true today with the date it was checked, separates what is known from what is speculation, and links the existing AI notes rather than restating them. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#curiosity-about-ai-instead-of-fear) page. Issue #34.
 - **A devlog: what moved this week, what did not, what is next.** One page of dated weekly entries, each linking the issues and commits it is about, with where it lives still open: here, or one entry per project. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#show-the-work-while-it-is-unfinished) page. Issue #35.
+- **The checks are red.** The format and page checks have failed on every head since ad825f61 (#25), and the Python step and the coverage gate fail on main (#44).
+- **Pages still to write.** A page for the colleague who is afraid, starting from "this might take my job" (#34); a devlog of what moved this week, what did not and what is next (#35); the semat plan page for the 16:29 direction (#53).
+- **How a page is made.** The 61-character ceiling on a page title, written down where a page author will read it (#46).
+- **The release sync.** Scheduled six-hourly, but the scheduler here delivers about daily (#48).
 
 ## Checks
 
