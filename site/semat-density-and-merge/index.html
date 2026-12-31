@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>semat: a dense list, and merging two entries</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202c30;
+        background: #f6f5ef;
+        line-height: 1.55;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      .permalink {
+        margin-left: 8px;
+        padding: 0 7px;
+        background: transparent;
+        color: #176b60;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .permalink:hover,
+      .permalink:focus-visible {
+        border-color: #176b60;
+      }
+      blockquote {
+        margin: 14px 0;
+        padding: 2px 16px;
+        border-left: 3px solid #cbd8d1;
+        color: #41504e;
+      }
+      table {
+        border-collapse: collapse;
+        margin: 14px 0;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 4px 12px 4px 0;
+        border-bottom: 1px solid #d8d4c8;
+        vertical-align: top;
+      }
+      .picked {
+        border-left: 3px solid #176b60;
+        padding-left: 12px;
+        margin: 12px 0;
+      }
+      code {
+        font-size: 0.92em;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Kaji</a> / Research &middot; 31 Dec 2026</nav>
+    <main>
+      <p class="tag">PLAN AND FIRST SLICE</p>
+      <h1>semat: a dense list, and merging two entries</h1>
+      <p>
+        You said on 31 Dec 2026: "I would like Semat to be like Cabang on sense
+        of capabilities (can merge and unmerge) and news.ycombinator.com on
+        sense of information density". This page reads both of those properly,
+        says what each would change in
+        <a href="https://vanipy.com/semat/">semat</a>, and describes the first
+        slice: one patch that moves the board toward both without deciding the
+        rest.
+      </p>
+
+      <h2 id="what-cabang-means">
+        What Cabang means by merge and unmerge<button
+          type="button"
+          class="permalink"
+          data-section="what-cabang-means"
+          aria-label="Copy link to what Cabang means by merge and unmerge"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Read from <a href="https://github.com/irvan-putra/cabang">cabang</a>, in
+        <code>overlay.js</code>, its tests, and issue #7, on 31 Dec 2026. Cabang
+        has two layers. The reply tree is built from quotes the sender chose and
+        is never changed by anything a person does. On top of it sits a link
+        layer, and merging lives there.
+      </p>
+      <ul>
+        <li>
+          A merge is a record between two messages, not a change to either. It
+          has a status: active, archived, or dismissed.
+        </li>
+        <li>
+          A group is worked out from the records when the panel is drawn: an
+          active link joins the topic of one message to the topic of the other,
+          and three topics can end up in one group through two links. Nothing
+          stores the group.
+        </li>
+        <li>
+          Unmerge is archiving that one record. It is hidden, it can be brought
+          back, and the other records in the group are untouched. Undo reverses
+          the last change. Nothing is ever deleted.
+        </li>
+        <li>
+          A suggestion is keyword overlap between two topics. It is labelled as
+          a guess, it needs a tap, and a dismissed pair is never suggested
+          again.
+        </li>
+        <li>
+          Records are saved per account identity, keyed by each message's
+          portable Message-ID rather than its local number, and they carry no
+          message text. A link can only attach to the identical message.
+        </li>
+      </ul>
+      <p>
+        So the capability is not "join these two things into one thing". It is:
+        record that two things belong together, draw them as one, keep the
+        record separate from the data, and let one record be taken back without
+        disturbing the others. That last part is the whole capability. A merge
+        you cannot undo exactly is a deletion with extra steps.
+      </p>
+
+      <h2 id="what-hacker-news-means">
+        What Hacker News means by density<button
+          type="button"
+          class="permalink"
+          data-section="what-hacker-news-means"
+          aria-label="Copy link to what Hacker News means by density"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Measured on 31 Dec 2026 from the live page and its own stylesheet,
+        rendered in headless Chrome at two widths.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>Measured, 1440 wide then 390 wide</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>One item, top to bottom</td>
+            <td>34px, then 50.6px on average</td>
+          </tr>
+          <tr>
+            <td>Title row</td>
+            <td>19px, then 22px, or 38px when the title wraps</td>
+          </tr>
+          <tr>
+            <td>Metadata row</td>
+            <td>10px, then 12px</td>
+          </tr>
+          <tr>
+            <td>Gap between items</td>
+            <td>5px, empty, no rule at either width</td>
+          </tr>
+          <tr>
+            <td>Title type</td>
+            <td>13.33px Verdana, then 14.67px</td>
+          </tr>
+          <tr>
+            <td>Metadata type</td>
+            <td>9.33px, then 12px</td>
+          </tr>
+          <tr>
+            <td>Items above the fold</td>
+            <td>25 of 30, then 16 of 30</td>
+          </tr>
+          <tr>
+            <td>Column</td>
+            <td>1210px, then the full width</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>What one row holds, and nothing else:</p>
+      <ul>
+        <li>
+          The title, as a link, with the site's domain in brackets after it.
+        </li>
+        <li>
+          Under it: points, who posted it, how long ago, and the number of
+          comments.
+        </li>
+      </ul>
+      <p>What is deliberately absent:</p>
+      <ul>
+        <li>A description or an excerpt. The title is the whole invitation.</li>
+        <li>A thumbnail, an icon, an avatar.</li>
+        <li>A card: no border, no radius, no shadow, no background.</li>
+        <li>A date. Only a relative age, which is shorter.</li>
+        <li>Tags, a category, a sort control, a page count.</li>
+        <li>
+          A visited link turns grey rather than staying blue, so a row already
+          read costs the eye less.
+        </li>
+      </ul>
+      <p>
+        That is the whole trick, and it is not a style: 30 links on one screen
+        is what makes the front page scannable, and every element left out is
+        height not spent.
+      </p>
+
+      <h2 id="what-semat-is-today">
+        What semat is today<button
+          type="button"
+          class="permalink"
+          data-section="what-semat-is-today"
+          aria-label="Copy link to what semat is today"
+        >
+          #
+        </button>
+      </h2>
+      <p>The same measurement, on the live board.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>Measured, 1440 wide then 390 wide</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>One entry</td>
+            <td>128.6px, then 196px, and 220px with a thumbnail</td>
+          </tr>
+          <tr>
+            <td>Title type</td>
+            <td>17px at both widths</td>
+          </tr>
+          <tr>
+            <td>Description type</td>
+            <td>16px, four lines, then four to five lines</td>
+          </tr>
+          <tr>
+            <td>Metadata</td>
+            <td>13px, one line, then two lines</td>
+          </tr>
+          <tr>
+            <td>Where the first row starts</td>
+            <td>about 380px down, then about 570px down</td>
+          </tr>
+          <tr>
+            <td>Entries above the fold</td>
+            <td>4, then 1</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        An entry is a card: a 96 by 64 thumbnail, a title, four lines of
+        description, and a metadata line carrying five things (site, person,
+        category, date, and a feedback link) which wraps to two lines on a
+        phone. Above the list there is a bordered counters panel and an "Add an
+        entry" section whose explainer runs to four lines. One link is visible
+        when the page opens on a phone. Hacker News shows 16.
+      </p>
+
+      <h2 id="what-changes">
+        What changes, item by item<button
+          type="button"
+          class="permalink"
+          data-section="what-changes"
+          aria-label="Copy link to what changes, item by item"
+        >
+          #
+        </button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Today</th>
+            <th>After, and why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Thumbnail on every row</td>
+            <td>
+              Icon only, 16px, beside the title, and the thumbnail moves to the
+              entry's own page. A 64px image in the row is what forced the
+              description to wrap to four lines, and it costs a request per row.
+            </td>
+          </tr>
+          <tr>
+            <td>Four to five lines of description</td>
+            <td>
+              One line, cut with an ellipsis, and the whole sentence stays on
+              the entry page. The row is a way in; the page is where the
+              sentence is read.
+            </td>
+          </tr>
+          <tr>
+            <td>Title 17px, description 16px</td>
+            <td>
+              15px, 13px and 11px. Three sizes close together, like Hacker News,
+              instead of two big ones.
+            </td>
+          </tr>
+          <tr>
+            <td>Five things in the metadata line</td>
+            <td>
+              Person, date, and the way into the entry page. The site moves up
+              beside the title, the category is the heading the row already sits
+              under, and the feedback link is the way into the entry's own page.
+            </td>
+          </tr>
+          <tr>
+            <td>Bordered counters panel</td>
+            <td>
+              One line of text. A box around three numbers costs a row of height
+              and adds nothing.
+            </td>
+          </tr>
+          <tr>
+            <td>An "Add an entry" section with a four-line explainer</td>
+            <td>
+              The button, on the same line as the counters. The footer already
+              says an entry is a pull request and the review is the approval.
+            </td>
+          </tr>
+          <tr>
+            <td>A category description on the board</td>
+            <td>
+              Gone from the board, kept on the category's own page. It cost 40px
+              above every section.
+            </td>
+          </tr>
+          <tr>
+            <td>Nothing between entries</td>
+            <td>
+              A hairline. The one place I did not follow Hacker News: it
+              separates items with five empty pixels, but its rows are two lines
+              and these are three, so the descriptions would run together.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The result, on a test board of 13 links: a row is 65px at both widths,
+        against 34px for a Hacker News item on a desktop screen and 51px on a
+        phone. Nine rows fit above the fold on a phone, against one today. The
+        extra height is the description, which Hacker News does not have and
+        semat exists to carry.
+      </p>
+
+      <h2 id="what-a-merge-joins">
+        What a merge would join in semat<button
+          type="button"
+          class="permalink"
+          data-section="what-a-merge-joins"
+          aria-label="Copy link to what a merge would join in semat"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Semat has four kinds of thing, and a merge could mean something
+        different for each. Here is what I would do with each, and why.
+      </p>
+      <div class="picked">
+        <p>
+          <strong>Entries, now.</strong> Two entries that are the same thing: a
+          project and its live site, or the same link posted twice from two
+          addresses. This is the case that exists today; the entry check already
+          names the pairs that share a link.
+        </p>
+      </div>
+      <p>
+        A merge is one record in a new file, <code>data/merges.json</code>,
+        added by a pull request exactly like an entry. It names two entries, who
+        recorded it, and when. It does not name a head, a group, or a display
+        name, because those are worked out at build time from the records. That
+        is the piece copied from Cabang: the record is the data, the group is a
+        drawing of it.
+      </p>
+      <p>
+        What a merge changes on the board: a list shows one row for the newest
+        of the two entries it holds, and that row says "+1 more" and links to
+        the entry page that lists both. Two records that share an entry put
+        three entries in one row, the same way two links join three topics in
+        Cabang.
+      </p>
+      <p>What a merge cannot change:</p>
+      <ul>
+        <li>
+          <strong>The permalinks.</strong> Every entry keeps its file, so the
+          build keeps writing <code>e/&lt;slug&gt;/</code> for it, whether it is
+          the row or the "+1 more" behind it. A merge that lost a permalink
+          would not be a capability, so this is the first thing the patch tests.
+        </li>
+        <li>
+          <strong>The counts.</strong> "13 links" is the number of entry files,
+          and a merge does not change that number. The merged row says how many
+          links it stands for, so the number is accounted for on the board
+          itself. A category page keeps listing what is filed under it.
+        </li>
+        <li>
+          <strong>The counter.</strong> GoatCounter keys a count by the entry's
+          own path, so a merge moves no numbers.
+        </li>
+      </ul>
+      <p>
+        Two entries in two different categories merge too: each category keeps
+        its row, and each row counts the other. The alternative, one row only,
+        would quietly empty one category page while its count said otherwise.
+      </p>
+      <div class="picked">
+        <p>
+          <strong>People, next.</strong> A handle with no profile is invented
+          from whatever an entry typed: a typo makes a person with one link and
+          a page of their own. Merging two handles is the same record with two
+          handles instead of two entries, and the same rule: both pages stay,
+          the ghost page says who it became. What has to be decided first is
+          whether the ghost still counts in "N people".
+        </p>
+      </div>
+      <div class="picked">
+        <p>
+          <strong>Categories, not now.</strong> Merging two categories would
+          mean rewriting the category field in every entry file, which is the
+          one thing this design avoids: the data stays as it was written and the
+          drawing changes. If it is ever wanted, it is an alias at render time,
+          not a rewrite.
+        </p>
+      </div>
+      <p>
+        The other way to record a merge, named so you can redirect it: put
+        <code>"mergedWith"</code> on the entry file itself. That is one field
+        instead of a file, but it makes the merge live inside the thing it
+        merges, so unmerging edits an entry, and two people editing two entries
+        can disagree. A record of its own can be archived without touching
+        either.
+      </p>
+
+      <h2 id="what-unmerge-restores">
+        What unmerge restores<button
+          type="button"
+          class="permalink"
+          data-section="what-unmerge-restores"
+          aria-label="Copy link to what unmerge restores"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Nothing, and that is the point. Nothing was overwritten, so nothing has
+        to be rebuilt: the entries, their pages, their addresses and their
+        counts were never touched. Unmerging is setting
+        <code>"status": "archived"</code> on the record, which puts both rows
+        back and leaves the record in the file so the reason for the merge is
+        still readable. Deleting the record does the same thing with less
+        history. That is Cabang's archive, in a file a reviewer can read.
+      </p>
+      <p>
+        What it does not restore, because it never changed it: the order of the
+        rows (newest first, unchanged), the counters, and the two entry pages,
+        which kept pointing at each other all along and stop saying they are
+        merged.
+      </p>
+
+      <h2 id="the-first-slice">
+        The first slice<button
+          type="button"
+          class="permalink"
+          data-section="the-first-slice"
+          aria-label="Copy link to the first slice"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One patch, one commit, and it can be reverted in one. It touches the row
+        markup, the stylesheet, the merge records, the tests and the README.
+      </p>
+      <p>What it changes:</p>
+      <ul>
+        <li>
+          The row: title with the site beside it, one line of description, one
+          line of metadata, no thumbnail, no card.
+        </li>
+        <li>
+          The top of the board: the counters as a line of text, the Add an entry
+          button beside them, no explainer and no category descriptions.
+        </li>
+        <li>
+          A merge record in <code>data/merges.json</code>, with the checks that
+          keep it honest: both entries exist, the pair is named once, the id is
+          unique, the date is a date, and the status is active or archived.
+        </li>
+        <li>
+          One row for a merged pair, "+1 more" on it, and both entry pages
+          naming each other.
+        </li>
+      </ul>
+      <p>What it leaves alone:</p>
+      <ul>
+        <li>
+          The data. No entry file changes shape, no field is added to one, and
+          nothing is migrated. <code>data/merges.json</code> ships as an empty
+          list.
+        </li>
+        <li>
+          People, categories, the comment box, the counter, the Add an entry
+          flow and the way an entry arrives as a pull request.
+        </li>
+        <li>
+          The entry page's layout, except that it gains the thumbnail and the
+          line that names a merge.
+        </li>
+        <li>
+          Search, the JSON export and the other open issues: the dense list
+          makes them cheaper, not different.
+        </li>
+      </ul>
+      <p>
+        The board ships with no merge in it, because there is no honest pair to
+        merge yet: both entries on it are different things. The screenshots with
+        this plan use a test board of 13 links and one merge, built from the
+        same code, so the row and the merge can be seen before either is real.
+      </p>
+
+      <h2 id="next">
+        What I would do next<button
+          type="button"
+          class="permalink"
+          data-section="next"
+          aria-label="Copy link to what I would do next"
+        >
+          #
+        </button>
+      </h2>
+      <ol>
+        <li>
+          Land the slice, and open the issue the README roadmap line points at
+          once the repository can take one.
+        </li>
+        <li>
+          Merge a real pair when one arrives, which is the only way to find out
+          whether "+1 more" reads right on a board with two entries.
+        </li>
+        <li>
+          Two lines on a wide screen: at 48rem and up, the description and the
+          metadata share a line, which takes a row from 65px to about 48px. A
+          media query and one wrapper, nothing else.
+        </li>
+        <li>People merge, with the count question decided first.</li>
+        <li>
+          Cabang's suggestion step: two entries whose titles share two or more
+          words, offered as a tentative merge that needs a tap, dismissable, and
+          never offered again once dismissed.
+        </li>
+      </ol>
+
+      <h2 id="not-checked">
+        What is not checked<button
+          type="button"
+          class="permalink"
+          data-section="not-checked"
+          aria-label="Copy link to what is not checked"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          The Hacker News numbers are one reading of the front page and one
+          stylesheet on 31 Dec 2026. The site can change them; the sizes are in
+          its <code>news.css</code>, not in a design document.
+        </li>
+        <li>
+          Both boards were rendered in headless Chrome at 390 by 844 and 1440 by
+          900, and measured there. No phone, no Safari, no reader mode.
+        </li>
+        <li>
+          Semat's own checks ran over the patch: lint, format, markdown, CSS,
+          HTML, the data checks, the link check, the build and 100% coverage of
+          the tools and the page scripts. Nothing was pushed, so CI has not run
+          it.
+        </li>
+        <li>
+          The patch to this repository was written but not checked by Kaji's own
+          tools, which were not installed here.
+        </li>
+      </ul>
+
+      <footer>
+        <p
+          style="
+            font-family:
+              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+              sans-serif;
+            text-align: center;
+            padding: 12px 16px;
+            margin: 20px auto;
+            max-width: 70ch;
+          "
+        >
+          Built with AI assistance (Instinct and others). Not everything has
+          been reviewed by Irvan.
+        </p>
+      </footer>
+      <script>
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest(".permalink");
+          if (!button) return;
+          const original = button.textContent;
+          const url =
+            location.origin + location.pathname + "#" + button.dataset.section;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        });
+      </script>
+    </main>
+  </body>
+</html>
