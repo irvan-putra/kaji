@@ -1,0 +1,12 @@
+# Hands are just three triangles, from Mallow's Art Tricks
+
+Checked 1 January 2027. Public pages only; page: <https://vanipy.com/kaji/hand-three-triangles/>
+
+Saved by Irvan (app, 31 December 2026, "Kaji and Sanggup Art (Craft) skill") from a short he sent: <https://youtube.com/shorts/rViaMRAO9DI>, Mallow's Art Tricks, "Hands Are Just Three Triangles", 1:06, published 26 June 2026. The description reads "these triangle shapes make that anatomy much easier to understand! here's a trick to help you draw hands", and credits the music to @adaraplayslaguitarra.
+
+- How it was read: the video was not downloaded, because YouTube refused the download from this side. The words are the video page's own auto-captions and description, and three storyboard frames YouTube serves for the video were looked at. The diagram on the page is our drawing, not a frame from the video.
+- The construction, in the presenter's words. Triangle 1, the biggest: "goes along with the width of the wrist and then comes down to this point at the beginning of the index finger", and it "doesn't really move". Triangle 2 "shares an edge with the first and then goes along the beginning of the remaining three fingers"; its top edge is the line the other three fingers sit on, and "this line with the fingers on it is flexible and curves down". Triangle 3 is the thumb: "a little flexible and can curve as the bone of the thumb, which we're representing with this line of the triangle, moves around".
+- The shared edge is the claim. "In a lot of poses, the hand scrunches up like this with the curve starting from the line between the two triangles", and drawn from the other side "this line then becomes a great guideline for the fold that appears on the palm". One edge, two jobs: the axis the hand bends around from the back, and the palm crease from the front.
+- The closing claim is a judgement, not a measurement: after practice, these triangles are "the best balance of flexibility, simplicity, and expressiveness". The captions drop a word ("I personally find to be the best balance"), the one gap filled on the page.
+- Not covered: the palm as a view, any proportion or measurement, perspective and foreshortening, nails and skin, and whether the fold line matches a named crease on a real hand. We did not compare it against a hand anatomy reference.
+- Sanggup: the same short is a Craft drawing stage, dw4, at <https://github.com/irvan-putra/sanggup> (issue 69).
