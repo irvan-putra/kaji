@@ -67,3 +67,7 @@ Every commit here is authored and committed by `irvan-putra <irvan.putra@gmail.c
 A fresh clone sets the repository's own identity before the first commit: `git config user.name irvan-putra` and `git config user.email irvan.putra@gmail.com`, in that clone, once. A machine-wide default is not an answer and is how a wrong committer gets in: on 31 December 2026 the working box carried a system-wide git config that supplied the agent's own identity, and every commit made without a repository-local identity took it. Read the author and the committer back before every push, not only after a rebase.
 
 <!-- patuh:conventions end -->
+
+## Page titles
+
+A page title has 61 characters at most, counted the way the page check counts it, including the visible heading. The check fails a longer title rather than trimming it, so a title is written to fit when the page is made, not shortened after.
