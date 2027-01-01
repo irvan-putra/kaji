@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A voice agent that clicks and types on your desktop</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Tool &middot; 1 Jan 2027</nav>
+      <h1>A voice agent that clicks and types on your desktop</h1>
+      <div class="callout">
+        <b>Short version.</b> Kalino is an Apache-2.0 voice agent for a desktop:
+        you speak, it works the machine through the accessibility layer, it
+        listens while it works so you can change the request halfway, and it
+        asks before it sends, deletes or pays. It is released, not sketched:
+        seven versions on PyPI between 21 and 30 December 2026, Rust under the
+        hood, wheels for macOS, Linux and Windows, 15 issues of which 12 are
+        open, and most of those are platform gaps rather than broken promises.
+        It calls itself the open-source Skydive, and Skydive is the commercial
+        product whose leaderboard it is quoting. <b>Checked 1 Jan 2027:</b> the
+        repository is real, active and buildable in the sense that it ships; I
+        did not run it, because it needs a desktop and a microphone and this
+        machine has neither. On the question he asked, it belongs to neither
+        Denyut nor Daya, and the reason is that both roadmaps already say so in
+        their own words.
+      </div>
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        You install one program, Kalino, and talk to it. It clicks, types and
+        opens things in whatever is on screen, reading the desktop's own
+        accessibility tree rather than a picture of the screen, and it shows its
+        work in a small window or an island at the top of the screen. The
+        behaviour that matters is the interruption: it keeps listening while it
+        acts, so &quot;wait&quot; stops it at once and a change of mind re-plans
+        mid-request. It asks before sending, deleting or paying, and those three
+        are the only actions it will not take on its own.
+      </p>
+      <p>
+        It runs on Linux in an X11 session, on GNOME Wayland as a preview, on
+        macOS 15 and later, and on Windows x64. It needs a desktop, a microphone
+        and, on a Mac, four permissions granted by hand. The voice half is
+        local: the recogniser, the voice-activity detector and the end-of-turn
+        model are downloaded once, about 1 GB, and run on the machine. The
+        thinking half is not: you sign in with a ChatGPT plan, paste an API key
+        for Claude or DeepSeek, or point it at your own server running Qwen4.
+      </p>
+      <p>
+        That sign-in with a plan rather than a key is the detail worth keeping.
+        It is the difference between paying per token and using a subscription
+        already paid for, which is the boundary this house has drawn around
+        automatic model use before.
+      </p>
+      <h2 id="what-it-is-built-with">
+        What it is built with<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is-built-with"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        A Rust workspace of nine crates, with thin clients per platform. The
+        interesting split is in the judge crate, which is the part I would read
+        first if I were building anything that acts:
+      </p>
+      <ul>
+        <li>
+          <strong>gate</strong>: the last check before an action touches the
+          screen, and it sits beside the executor rather than in the model's
+          loop, so a stop never waits for the model to answer. Escape and the
+          pause button flip it locally, and nothing the core sent before it saw
+          that stop can lift it. If the link between the core and the desktop
+          drops, the lease is revoked, and everything sent under the old lease
+          is void.
+        </li>
+        <li>
+          <strong>safety</strong>: the checks on a proposed step. Sending,
+          deleting and paying happen only as a step the person was asked about
+          and said yes to, and the check reads the control's own label and value
+          rather than trusting the model's description of what it is clicking.
+        </li>
+        <li>
+          <strong>aim</strong>: where a click lands when it names its target. If
+          the point misses, the name is looked for on the things near it, and
+          only taken where it is the one thing of that name in the window.
+        </li>
+        <li><strong>watch</strong>: a watcher beside the planner.</li>
+      </ul>
+      <p>
+        Beside the judge there is a planner, an engine, a voice crate, a desktop
+        layer, a wire format, and a protocol between the core and its windows
+        that is defined once in a JSON schema with a sample file per message.
+        The tests directory carries Rust and UI tests. This is a built
+        application, not a research prototype: the shape of a real one, with the
+        unglamorous parts (leases, revocation, per-platform clients) present.
+      </p>
+      <h2 id="how-active-it-is">
+        How active it is<button
+          class="permalink"
+          type="button"
+          data-section="how-active-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Very. Version 0.1.0 went to PyPI on 21 December 2026 and 0.2.5 on 30
+        December, with 0.2.0 through 0.2.4 in between, and the commits run to 31
+        December with pull requests merged from outside the core team. Wheels
+        exist for macOS on Apple silicon and Intel, Linux on x86_64 and arm64,
+        and Windows on x64. The project's own claim is that it ranks first among
+        open-source agents of this kind on SkyBench, a third-party leaderboard,
+        on both macOS and Linux, with the figures it screenshots: five of five
+        forms right in 47 seconds for $0.35 each on Linux, three of three in 68
+        seconds for $0.54 on macOS. That is the project quoting a leaderboard,
+        not an audit, and the leaderboard is somebody else's.
+      </p>
+      <p>
+        The open issues are the honest part. The 0.2.5 notes list several
+        displays, and issue #7 still reports that only the primary display is
+        captured. Wayland is a preview and its input path is still being built.
+        Intel Macs are a preview. Windows wants element references from UI
+        Automation instead of whatever it does now. There are requests for
+        hotkeys, for switching reasoning effort in the tray, and for other
+        speech backends. Those are the issues of a program people are using, not
+        of a sketch.
+      </p>
+      <h2 id="what-it-does-not-settle">
+        What it does not settle<button
+          class="permalink"
+          type="button"
+          data-section="what-it-does-not-settle"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <strong>No phone, and no path to one.</strong> Every client is a
+          desktop client, and the whole method depends on a desktop
+          accessibility layer that Android does not have in that form.
+        </li>
+        <li>
+          <strong>The safety checks are rules, not a guarantee.</strong> Reading
+          the control's label is better than trusting the model, and it is still
+          a pattern match on text. A mislabelled button, a canvas, or a game is
+          acted on by point.
+        </li>
+        <li>
+          <strong>The local voice is heavy.</strong> The recogniser is
+          Qwen3-ASR-0.6B at int8: about 1 GB of weights before anything else
+          runs, which is a desktop-sized download and a desktop-sized job.
+        </li>
+        <li>
+          <strong>Its own words are written in two languages.</strong> The
+          recogniser is told the language and Qwen3-ASR covers 52 of them,
+          Indonesian included, but the words Kalino acts on are a file with
+          English and Chinese in it: the stop and resume words, and the patterns
+          that mark a step as sending, deleting or paying. Speech in another
+          language is transcribed and then not read for those words, so the
+          spoken stop and the label check are covered for two languages out of
+          the 52 the model knows. The stop key and the pause button are not
+          affected.
+        </li>
+        <li>
+          <strong>No security review that I could find.</strong> It holds API
+          keys and a ChatGPT sign-in in two files beside its settings,
+          <code>keys.json</code> and <code>chatgpt.json</code>, each written
+          whole in one step and readable by the user alone, which is how Codex
+          keeps its own sign-in; and it can click anything the user can. The
+          repository says where those files live and who can read them, and does
+          not claim an audit.
+        </li>
+        <li>
+          <strong>One benchmark, quoted by the project.</strong> SkyBench is the
+          only number, and it measures forms filled in, not trust.
+        </li>
+      </ul>
+      <h2 id="denyut-and-daya">
+        Denyut and Daya: the verdicts<button
+          class="permalink"
+          type="button"
+          data-section="denyut-and-daya"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        He asked which roadmap this belongs to. The answer is neither, and the
+        useful part is why, because both repositories already carry the idea in
+        their own words and a new line would be the third copy.
+      </p>
+      <p>
+        <strong>Denyut: no line.</strong> Denyut's surface is a chat on a phone
+        over DeltaChat, with a local model and no cloud fallback. Kalino is a
+        desktop program whose whole method is clicking and typing in a graphical
+        session, so there is nothing here to depend on. The two ideas that would
+        transfer are already Denyut's own. Hearing is issue #18, which weighs
+        the routes and sizes whisper.cpp for a phone at 273 or 388 MB, against
+        Kalino's 1 GB recogniser on a desktop. The stop is issue #33, which
+        already holds the rule that matters here, taken from Troupe: a stop that
+        refuses rather than pauses. What Kalino would have to become first is an
+        Android client with an accessibility service and a local model route,
+        and neither is on the table. The one thing it shows that Denyut cannot
+        use is the subscription sign-in, because Denyut's rule is a local model
+        with no cloud fallback, and that rule is doing its job.
+      </p>
+      <p>
+        <strong>Daya: no line.</strong> Daya compiles a recipe into a page and
+        keeps the model outside the guarantee. Its issue #23 is a line about
+        exactly this family of program, NVIDIA's NOCA, and it ends in the same
+        verdict: the computer-use premise is the opposite of compiling a fixed
+        page from a recipe, and the part worth taking is the model-free control
+        path where every request is validated and recorded. Kalino's judge is a
+        second worked example of that part, the way Eling was a worked example
+        for the closed-set decision route in #5. That makes it a comment on #23,
+        not a new roadmap line, and the thing it would have to become to be more
+        than a reference is a recipe with a deterministic validator and a
+        compiled page, which is what #23 already describes.
+      </p>
+      <p>
+        The one place Kalino says something new to this house is outside both
+        repositories: a model route that uses a subscription already paid for
+        instead of an API key. That is the blocker written into sambung's
+        boundary, and it is worth a look there rather than here.
+      </p>
+      <h2 id="sources">
+        Sources and scope<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/anycua/kalino">anycua/kalino</a>,
+          Apache-2.0, read on 1 January 2027: the README, the crate layout, the
+          judge crate's four modules, the voice crate's model list, the protocol
+          schema, and the issue list. 391 files, commits to 31 December 2026.
+        </li>
+        <li>
+          <a href="https://pypi.org/project/kalino/">Kalino on PyPI</a>: version
+          0.2.5, uploaded 30 December 2026, with wheels for macOS arm64 and
+          Intel, manylinux x86_64 and aarch64, and Windows x64; 0.1.0 was
+          uploaded on 21 December 2026.
+        </li>
+        <li>
+          <a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B">Qwen3-ASR-0.6B</a
+          >, the recogniser Kalino's voice crate pins, for the language list
+          that includes Indonesian and the streaming mode.
+        </li>
+        <li>
+          <a href="https://github.com/irvan-putra/denyut">Denyut</a> issues #18
+          and #33, and <a href="https://github.com/irvan-putra/daya">Daya</a>
+          issue #23, read on 1 January 2027 for the verdicts above.
+        </li>
+      </ul>
+      <p>
+        Checked 1 January 2027. I did not install or run Kalino: it needs a
+        desktop session, a microphone and, on a Mac, four permissions, none of
+        which this machine has, so every claim about how it behaves is the
+        project's own, read from its code and documentation. The SkyBench
+        figures are the project's quotation of a third party's leaderboard. The
+        two verdicts are mine, and they are arguments from the two roadmaps' own
+        text rather than from running anything.
+      </p>
+      <footer><a href="../">Back to Kaji</a> · Public sources only.</footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
