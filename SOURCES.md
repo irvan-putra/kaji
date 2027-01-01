@@ -12,6 +12,9 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 1 January 2027: <https://github.com/Companion-Inc/feynman> - Companion-Inc/feynman, MIT: an open-source research agent for a terminal, read at 7377bb1 for the eleven prompt files, the four agent definitions and their integrity rules, the twelve-question eval scored against arXiv, Crossref and doi.org, the eleven literature sources, the local-provider setup, the telemetry disclosure and the 191 release entries. Used in `site/feynman/index.html`.
+- 1 January 2027: <https://feynman.is/> - The project's site and documentation: install routes, the source list, and the telemetry page. Read on 1 January 2027. Used in `site/feynman/index.html`.
+- 1 January 2027: <https://github.com/earendil-works/pi> - Pi, the agent runtime Feynman runs on stock, and the subject of the earlier Roam note. Used in `site/feynman/index.html`.
 - 1 January 2027: <https://github.com/irvan-putra/bedah> - irvan-putra/bedah, AGPL-3.0: the review canvas itself, read at 6c54b21 for the five zoom bands, the ship and refresh trails, the relationship switch, the single browser-local storage key, the generated content files, the naming page under `pages/`, and the five research notes. Used in `site/bedah/index.html`.
 - 1 January 2027: <https://vanipy.com/bedah/> - The live canvas, read on 1 January 2027 for what it serves today. Used in `site/bedah/index.html`.
 - 1 January 2027: <https://github.com/irvan-putra/bedah/issues/1> - Bedah issue #1, the only open roadmap item: whether a review mark attaches to a place or to a piece of code, and whether a review can be a spatial arrangement rather than a document. Used in `site/bedah/index.html`.
