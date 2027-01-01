@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A remote desktop written in Blood, with C underneath</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Tool &middot; 1 Jan 2027</nav>
+      <h1>A remote desktop written in Blood, with C underneath</h1>
+      <div class="callout">
+        <b>Short version.</b> BloodDesk is a remote desktop by
+        <a href="https://github.com/Dafenxz0">Dafenxz0</a>, MIT licensed and six
+        days old: a host you run on a PC, a viewer in a browser, a native
+        viewer, or a 197 KiB Android app, with the engine, the TLS, the WebRTC
+        stack and the file transfer written in Blood, the two-week-old language
+        from Anomaly, and the capture, GPU encode, audio and windows written in
+        C. It ships: 48 releases between 26 and 31 December 2026, 957 stars,
+        eight contributors, 62 issues of which 14 are open, and the open ones
+        are specific failures rather than promises.
+        <b>Checked 1 Jan 2027:</b> read from the repository, its release assets
+        and its CI, not from the README alone. The README's sizes and its own
+        test count do not match what the repository and the shipped files say,
+        and both are noted below. I did not install or run it, because building
+        it needs the Blood toolchain and running a host needs a desktop session.
+      </div>
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One program on the machine you want to reach, and nothing to install on
+        the machine you are at. The host listens on port 21118 and serves a
+        browser viewer over its own TLS, so the other side can be a tab; or the
+        same binary's <code>view</code> command opens a native window; or the
+        Android app scans the host's QR code. Pairing is a six-digit PIN. There
+        is no account and no cloud in the middle: for a connection across
+        networks you run <code>blooddesk server</code> on your own machine as a
+        rendezvous and relay, or point it at a relay key.
+      </p>
+      <p>
+        What it does once connected is the usual list, done at unusual speed:
+        H.265 with 10-bit HDR10 or H.264, 60 or 120 frames a second, encrypted
+        mouse and keyboard over UDP, clipboard, file transfer up to 4 GiB,
+        drag-and-drop upload, audio, session takeover, Wake-on-LAN, a headless
+        shell, and access limits that can be set per host: view only, no
+        keyboard, no clipboard, no files, no shell, or ask before anyone
+        connects.
+      </p>
+      <p>
+        The author is Dafenxz0, whose commits are authored as Lucas Daponte and
+        whose profile calls him Dafenx. The repository was created on 26
+        December 2026 and its newest commit is 31 December, which makes the
+        whole thing six days old at the time of writing, with 48 releases in
+        those six days.
+      </p>
+      <h2 id="what-blood-is">
+        What Blood is, and what this uses it for<button
+          class="permalink"
+          type="button"
+          data-section="what-blood-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        <a href="https://blood-lang.org">Blood</a> is Anomaly's language: memory
+        safe with typed effects, no garbage collector, a native UI library, a
+        compile-time derive system, and a model checker that explores the states
+        a design can reach. Its own front page says early pre-alpha and that
+        cryptography and TLS are unaudited, and asks people not to use them in
+        production. This is a program that uses them anyway, and says so in its
+        own footer.
+      </p>
+      <p>
+        The split is legible in the tree. 17,420 lines of Blood, 1,772 of them
+        in test files, hold the parts a language with typed effects is good at:
+        the WebRTC server (a DTLS 1.2 and SRTP-GCM stack in Blood, with no
+        libwebrtc, no pion and no OpenSSL anywhere in the manifest or the C
+        sources), the LAN TLS, the wire protocols, the FEC, the crypto, the HTTP
+        file transfer, the session logic, the CLI and the terminal UI. 23,650
+        lines of C hold what needs the operating system: DXGI capture and NVENC
+        on Windows, X11 and the Wayland portal on Linux, CoreGraphics and
+        VideoToolbox on macOS, the audio loops, the windows and the viewers.
+        9,608 lines of Java are the Android app, built without Gradle or
+        AndroidX.
+      </p>
+      <p>
+        The package manifest is where the dependency claim becomes checkable.
+        <code>package.blood</code> declares exactly one dependency, a
+        Blood-source package named <code>tls</code> with the
+        <code>Fs</code> capability, and one test dependency named
+        <code>verify</code>. It declares 59 FFI symbols and, per platform, the C
+        files to compile and the libraries to link: eighteen Windows system
+        libraries, and on Linux and macOS only <code>dl</code>,
+        <code>m</code> and <code>pthread</code>. The C sources include nothing
+        but OS headers. So the "zero dependencies" claim holds at the manifest
+        level, which is the level where it means something.
+      </p>
+      <h2 id="how-you-run-it">
+        How you run it<button
+          class="permalink"
+          type="button"
+          data-section="how-you-run-it"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The documented route is a one-line install, which downloads a release
+        asset for the platform: <code>irm ... | iex</code> on Windows, or
+        <code>curl ... | sh</code> on Linux, with <code>--full</code> for the
+        GUI and native viewer and the CLI edition as the default. Downloads are
+        also published per platform, including a <code>.deb</code>, an Arch
+        package, a macOS disk image, and the APK. Then
+        <code>blooddesk host</code> on the machine to share, and a browser,
+        <code>blooddesk view</code>, or the phone to connect.
+      </p>
+      <p>
+        Building from source is a different matter: it wants the Blood compiler
+        at 0.0.28, installed by the language's own installer, and then
+        <code>blood check --all-errors</code>, <code>blood lint</code>,
+        <code>blood test</code> and
+        <code>blood build --release --opt z --lto full</code>. Linux binaries
+        target glibc 2.35 and later, so Ubuntu 22.04 or Debian 12 and newer. The
+        macOS app is built on Apple's CI machines, ad-hoc signed, and the README
+        asks for testers because it has not been run interactively on a physical
+        Mac.
+      </p>
+      <h2 id="what-the-files-say">
+        What the files say that the README does not<button
+          class="permalink"
+          type="button"
+          data-section="what-the-files-say"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The README is a marketing page and a good one, and it is a little ahead
+        of its own repository in three places. All three are small, and all
+        three are the kind of thing that is worth knowing before quoting a
+        number.
+      </p>
+      <ul>
+        <li>
+          <strong>The sizes are stale.</strong> The badges say 1.36 MiB for the
+          Windows binary and 1.28 MiB for the CLI edition, and the body says 185
+          KB for the Android app. The v3.5.0 assets measure 1,602,048 bytes
+          (1.53 MiB), 1,481,216 bytes (1.41 MiB) and 202,060 bytes (197 KiB).
+          The shipped files are about ten percent larger than the badge.
+        </li>
+        <li>
+          <strong>Two test counts in one README.</strong> The build section says
+          66 of 66 Blood tests pass; the footer says 57 of 57. The repository
+          has 66 <code>test</code> blocks across its twelve test files, so 66 is
+          the figure that matches the tree.
+        </li>
+        <li>
+          <strong
+            >The repository's own description has a third set of numbers</strong
+          >
+          (a 1.2 MB binary and 5.4 MiB of RAM) that match neither the badges nor
+          the assets. It is the oldest text on the page and reads like the first
+          evening's headline.
+        </li>
+      </ul>
+      <p>
+        Everything else I checked held: the Blood 0.0.28 pin is in every CI job
+        that builds Blood, the eight UI languages are in the Android source
+        (German, English, Spanish, French, Italian, Japanese, Portuguese,
+        Chinese), the ZXing jar is vendored as the README says, and the
+        benchmark table is presented as the project's own measurements on one
+        machine, with its own note that there has been no external
+        glass-to-glass test.
+      </p>
+      <h2 id="what-does-not-work-yet">
+        What does not work yet<button
+          class="permalink"
+          type="button"
+          data-section="what-does-not-work-yet"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The open issues are the most useful part of the repository, because they
+        are specific and they are about the features the README leads with.
+      </p>
+      <ul>
+        <li>
+          <strong
+            >Asking before someone connects is broken on two platforms.</strong
+          >
+          On macOS and Linux hosts, <code>--ask</code> refuses every viewer
+          without asking anyone (#152); on Windows, if the answer takes more
+          than about ten seconds, yes does not connect (#151).
+        </li>
+        <li>
+          <strong>The web viewer falls back more than it used to.</strong> When
+          WebRTC cannot connect there is no picture for four seconds and then
+          JPEG instead of H.264 (#150), which is a regression against 3.4.
+        </li>
+        <li>
+          <strong>The log can misdescribe the session.</strong> A host running
+          view only still prints "full control" (#160), which is the kind of
+          line somebody reads later and believes.
+        </li>
+        <li>
+          <strong>Hardware encoding has a real defect on Windows:</strong>
+          severe blurring and macroblocking when a window is moved rapidly
+          (#158), and Quick Sync stalling after one frame (#73).
+        </li>
+      </ul>
+      <p>
+        Beyond the issues, three limits are worth stating plainly. The host
+        binds to every interface, so the PIN or the unattended password is the
+        only thing between the network and the desktop; there is no account
+        system behind it. The cryptography is the author's own, written in a
+        language whose authors call it unaudited. And the release binaries are
+        unsigned, because there is no paid code-signing certificate.
+      </p>
+      <h2 id="bloodshot">
+        The same language, a different author<button
+          class="permalink"
+          type="button"
+          data-section="bloodshot"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The other Blood program written up here is
+        <a href="../bloodshot/">Bloodshot</a>, the film studio you write as a
+        program. That one is Anomaly's own, which makes it a demonstration of
+        what the language can do in its authors' hands. BloodDesk is somebody
+        else's, built six days into the language's public life, and it is
+        therefore the more interesting evidence: a remote desktop is a pile of
+        sockets, timers, buffers and platform calls, exactly the shape that
+        exposes whether typed effects and a capability list are enough to keep a
+        program honest when it is 15,000 lines of Blood and 23,000 lines of C.
+        What it shows so far is that the language is usable for that, and that
+        the parts which broke were the platform edges rather than the core.
+      </p>
+      <h2 id="sources">
+        Sources and scope<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/Dafenxz0/blooddesk">Dafenxz0/blooddesk</a
+          >, MIT: read on 1 January 2027 at commit 1099ad9, 154 files. The
+          README, <code>package.blood</code>, <code>src/</code> and its test
+          files, <code>native/</code>, the Android sources and their eight
+          languages, the five CI jobs, the licence, and the open and closed
+          issue list.
+        </li>
+        <li>
+          <a
+            href="https://api.github.com/repos/Dafenxz0/blooddesk/releases/latest"
+            >The v3.5.0 release assets</a
+          >, for the measured byte sizes above rather than the README's badges.
+        </li>
+        <li>
+          <a href="https://blood-lang.org/">blood-lang.org</a> and
+          <a href="https://github.com/anomalyco/blood">anomalyco/blood</a>: what
+          Blood is, its typed effects and model checking, and its own warning
+          about unaudited cryptography. Read on 1 January 2027.
+        </li>
+        <li>
+          <a href="https://github.com/Dafenxz0">github.com/Dafenxz0</a>, the
+          author's profile, for the name he goes by.
+        </li>
+      </ul>
+      <p>
+        Checked 1 January 2027. I did not install, build or run BloodDesk:
+        building it needs the Blood 0.0.28 toolchain and running a host needs a
+        desktop session with a display, and this machine has neither. Every
+        behavioural claim is read from the source, the manifest and the CI
+        configuration. The benchmark figures in the README are the project's own
+        measurements on one RTX 5080 machine, and its own trade-offs note says
+        there has been no external glass-to-glass test; I have not reproduced
+        any of them. The "formal model checking" is a named step in CI and a
+        test dependency, and I did not read the models it checks.
+      </p>
+      <footer><a href="../">Back to Kaji</a> · Public sources only.</footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
