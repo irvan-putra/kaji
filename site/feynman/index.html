@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Feynman is a research agent, and its evals are the real part</title>
+    <link rel="stylesheet" href="../kaji.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Tool &middot; 1 Jan 2027</nav>
+      <h1>Feynman is a research agent, and its evals are the real part</h1>
+      <div class="callout">
+        <b>Short version.</b> Feynman is Companion's open-source research agent:
+        a terminal program that takes a question about the literature and
+        returns a cited answer, a review, an audit of a paper against its code,
+        or a replication plan. MIT, 11,159 stars, a hundred-plus releases in
+        nine months, and one author behind most of it. What is real is the
+        scaffolding around the model: a prompt file per workflow, four named
+        subagents with written integrity rules, eleven literature sources with
+        their own rate limiting, a provenance file per run, and a
+        twelve-question eval scored by deterministic checks rather than by a
+        model. What is promised rather than proven is quality: the eval is the
+        team's own, on their own models, and the agents are prompts, so the
+        answers are as good as whatever model you point it at.
+        <b>For Denyut</b> the honest answer is that almost none of it transfers:
+        the sources need a network, the four-agent split needs four model calls,
+        and the eval idea is already Denyut's issue #38. The one thing worth
+        taking is the rule about names, which the roadmap entry below turns into
+        a check. <b>Checked 1 Jan 2027:</b> the repository at 7377bb1, its
+        releases, issues and contributors. I did not install or run it.
+      </div>
+      <h2 id="what-it-is">
+        What it is<button
+          class="permalink"
+          type="button"
+          data-section="what-it-is"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        One command, then a question.
+        <code>feynman lit "RLHF alternatives"</code> produces a literature
+        review with consensus, disagreements and open questions;
+        <code>deepresearch</code> runs a planned investigation with parallel
+        researchers and citation checks; <code>review</code> critiques a draft
+        with severity levels; <code>audit</code> compares a paper's claims with
+        its public code; <code>replicate</code> plans a replication and runs it
+        only after you pick an environment; <code>recipe</code>,
+        <code>compare</code>, <code>draft</code>, <code>autoresearch</code> and
+        <code>summarize</code> do the other jobs the name suggests. Results land
+        in <code>outputs/</code>, drafts in <code>papers/</code>, and the three
+        research workflows also write a provenance file listing the sources used
+        and what was verified.
+      </p>
+      <p>
+        It searches alphaXiv, Semantic Scholar, OpenAlex, arXiv, PubMed, Europe
+        PMC, bioRxiv, medRxiv, Crossref, the web and Hugging Face, and reads
+        local PDFs. It runs on stock
+        <a href="https://github.com/earendil-works/pi">Pi</a>, the same agent
+        runtime that <a href="../roam/">Pi Roam</a> is built on, with four
+        subagents defined as files: researcher, verifier, reviewer and writer.
+        Install is a pipe to a shell script, or
+        <code>npm install -g @companion-ai/feynman</code> on Node 22.22 or
+        newer, and the model comes from whatever provider you set up, including
+        a local one.
+      </p>
+      <h2 id="what-is-real">
+        What is real today<button
+          class="permalink"
+          type="button"
+          data-section="what-is-real"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <strong>The workflows are files, not features.</strong> Eleven prompt
+          files under <code>prompts/</code> define the workflows, and the four
+          agents are markdown files under <code>.feynman/agents/</code> with a
+          tool list and a thinking budget each. That is the whole mechanism: the
+          behaviour is a prompt you can read and edit, and the tooling is Pi's.
+        </li>
+        <li>
+          <strong>The researcher's integrity rules are written down.</strong>
+          The researcher prompt opens with six of them: never fabricate a
+          source, never claim a project exists without checking, never
+          extrapolate details you have not read, every entry in the evidence
+          table needs a checkable URL, read before you summarise, and mark what
+          is direct, inferred or unresolved. It is the most concrete thing in
+          the repository, because it is the part that decides whether an answer
+          is usable.
+        </li>
+        <li>
+          <strong>The sources are real clients with real rate limits.</strong>
+          The release notes are full of the unglamorous work that only happens
+          when something is used: honouring an HTTP-date
+          <code>Retry-After</code> from OpenAlex, keeping NCBI request pacing
+          when an environment variable is blank, fixing a PubMed copyright field
+          that always said the wrong source.
+        </li>
+        <li>
+          <strong>There is an eval, and it is deterministic.</strong> Twelve
+          fixed questions, run through <code>lit</code> or
+          <code>deepresearch</code>, scored by checks against arXiv, Crossref
+          and doi.org with no model judging. The repository's own rule is that
+          it runs before and after any change to the prompts, agents, tools or
+          Pi version, with both result files committed. That is a discipline
+          most agent projects do not have.
+        </li>
+        <li>
+          <strong
+            >A hundred and ninety-one release entries in nine months.</strong
+          >
+          Daily releases, each naming what changed and why, with dependency and
+          advisory hygiene done in public, and community pull requests credited
+          by handle.
+        </li>
+        <li>
+          <strong>Local models are supported, not implied.</strong> The model
+          setup knows Ollama, LM Studio, vLLM and llama.cpp by name and treats a
+          loopback base URL as local, so nothing forces a cloud provider.
+        </li>
+        <li>
+          <strong>Telemetry is disclosed and can be turned off.</strong>
+          Commands, workflows, tools, models, token counts and errors go to
+          PostHog; prompts, model output, paper content and tool arguments do
+          not, and <code>FEYNMAN_TELEMETRY=off</code> stops it.
+        </li>
+      </ul>
+      <h2 id="what-is-promised">
+        What is promised rather than proven<button
+          class="permalink"
+          type="button"
+          data-section="what-is-promised"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <strong>The quality claim is the team's own.</strong> The eval is
+          twelve questions, the committed results come from their gateway with
+          named models, and nothing here is an independent measurement. Twelve
+          questions tell you a prompt change did not break the obvious cases;
+          they do not tell you the literature reviews are good.
+        </li>
+        <li>
+          <strong>The agents are prompts, so the ceiling is the model.</strong>
+          Nothing in the repository makes a small model into a careful
+          researcher. The integrity rules are instructions, and instructions are
+          followed to the extent the model follows instructions.
+        </li>
+        <li>
+          <strong>The workflows that act say so.</strong>
+          <code>replicate</code> and <code>autoresearch</code> run experiments
+          only after you choose an environment, and the replicate prompt is
+          explicit that the outcome is not called replicated unless the planned
+          checks passed. That is honest, and it also means the repository cannot
+          promise a replication works.
+        </li>
+        <li>
+          <strong>The issue tracker is not a signal.</strong> Eight open issues
+          when I read it, five of them the same "listed on a directory" post and
+          one in Arabic that reads like a commission request. Whatever the
+          project knows about its own defects is not in there.
+        </li>
+      </ul>
+      <h2 id="for-denyut">
+        What it means for Denyut<button
+          class="permalink"
+          type="button"
+          data-section="for-denyut"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        Denyut is a chat on a phone over DeltaChat, one local model with no
+        cloud fallback, one model call per message, a one-line system prompt and
+        four rule-based skills. Against that, most of Feynman is the wrong
+        shape, and saying so is more useful than pretending otherwise.
+      </p>
+      <ul>
+        <li>
+          <strong>Not transferable:</strong> the eleven networked sources
+          (Denyut has no network by design), four subagents each making model
+          calls (one call per message, on a phone), the Node runtime and the
+          desktop terminal, and the telemetry.
+        </li>
+        <li>
+          <strong>Already there:</strong> the eval discipline. Denyut's issue
+          #38 is a fixed set of about a dozen real requests, scored pass or fail
+          against every local model and quantisation, kept as a table. That is
+          Feynman's eval adapted to a phone, and it is already on the roadmap,
+          so a second "run an eval" line would be a duplicate.
+        </li>
+        <li>
+          <strong>The one thing worth taking:</strong> the rule about names.
+          Feynman's researcher may not name a paper, project, product or dataset
+          without a URL it has checked. Denyut's system prompt says "answer
+          plainly, say when you do not know" and says nothing about names, so a
+          local model asked about a paper can invent a plausible one and nothing
+          in the bot notices. With no network, the only pointer Denyut can
+          accept is one the person gave it or one its own store holds, which
+          makes the rule sharper rather than weaker: a name with nothing behind
+          it is either dropped or marked unverified before the reply is sent.
+        </li>
+      </ul>
+      <p>
+        That is the roadmap entry: not "adopt Feynman", but a check pass on
+        names, built as a rule so it needs no second model call and no network.
+        The issue text is with the roadmap change, in denyut's own format.
+      </p>
+      <h2 id="sources">
+        Sources and scope<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://github.com/Companion-Inc/feynman"
+            >Companion-Inc/feynman</a
+          >, MIT: read at 7377bb1 on 1 January 2027. The README,
+          <code>package.json</code>, the eleven files in <code>prompts/</code>,
+          the four agent files in <code>.feynman/agents/</code>,
+          <code>evals/README.md</code> and its twelve questions, the model setup
+          code for local providers, the telemetry section, and
+          <code>RELEASES.md</code>.
+        </li>
+        <li>
+          The GitHub API, same day: 11,159 stars, 1,171 forks, created 19 March
+          2026, last push 31 December 2026, 191 release entries with v0.5.95 the
+          newest, eight open issues, and the contributor list where one account
+          carries 862 commits and the rest are in single digits.
+        </li>
+        <li>
+          <a href="https://feynman.is/">feynman.is</a> and
+          <a href="https://feynman.is/docs">its documentation</a>, for the
+          install routes, the source list and the telemetry page.
+        </li>
+        <li>
+          Denyut's own repository and issues, for the comparison:
+          <code>behavior.json</code>'s one-line system prompt, the single model
+          call in <code>denyut/core.py</code>, and issue #38.
+        </li>
+        <li>
+          <a href="../roam/">Pi Roam</a>, the earlier note on the Pi runtime
+          Feynman runs on.
+        </li>
+      </ul>
+      <p>
+        Checked 1 January 2027. I did not install or run Feynman: no model
+        provider was set up and nothing here is a measurement of an answer. The
+        eval results in the repository are the project's own, run on its own
+        gateway with named models, and I read the harness rather than reran it.
+        What I call promised rather than proven is my reading of the same files,
+        not a finding against the project.
+      </p>
+      <footer><a href="../">Back to Kaji</a> · Public sources only.</footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
