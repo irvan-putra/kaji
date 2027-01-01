@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Animal Crossing's rolling drum keeps the sky in frame</title>
+    <link rel="stylesheet" href="../kaji.css" />
+    <style>
+      figure {
+        margin: 26px 0;
+      }
+      figure svg {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d9dfda;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      figcaption {
+        color: #55605a;
+        font-size: 0.9rem;
+        margin-top: 8px;
+      }
+      blockquote {
+        margin: 22px 0;
+        padding: 4px 0 4px 20px;
+        border-left: 3px solid #b9cdc3;
+        color: #33443f;
+        max-width: 900px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Kaji</a> / Video · 1 Jan 2027</nav>
+      <h1>Animal Crossing's rolling drum keeps the sky in frame</h1>
+      <div class="callout">
+        <b>Short version.</b> The world in Animal Crossing is not a globe. It
+        bends front to back only, like a drum, and the video below finds out why
+        by flattening it: flatten the ground and the sky leaves the frame, tilt
+        up to get the sky back and the trees block the village. The bend is what
+        keeps both in the picture. The video traces that reason to a 2008 Iwata
+        Asks interview with the series' design director, Ryuji Kobayashi.
+        <b>Checked 1 Jan 2027:</b> the interview does say the TV game kept the
+        drum so the sky would show, and it does not say the drum was invented
+        for that. The drum itself is confirmed from outside the video by a 2026
+        free-camera mod of New Leaf.
+      </div>
+      <p>
+        Kirill Makes published &quot;Why Animal Crossing Looks Like a Tiny
+        Planet&quot; on 30 December 2026: 3:12, with the village shader rebuilt
+        from scratch in WebGL. It is a build, not a documentary. The author
+        bends a village himself, breaks it in four places, fixes each one, and
+        then asks why anyone would bend it at all. This note follows that
+        argument, checks its one historical source, and separates what the video
+        shows from what it assumes. It was read from the video page's own
+        transcript and description; the video was not downloaded, so there are
+        no frames from it here.
+      </p>
+      <h2 id="the-drum-is-not-a-globe">
+        The drum is not a globe<button
+          class="permalink"
+          type="button"
+          data-section="the-drum-is-not-a-globe"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The test is a side street. Walk forward and the cottage rolls up over
+        the horizon, which is what a small planet would do. Turn onto the side
+        street and nothing curves at all. The video's line for it: the world
+        &quot;only bends front to back&quot;, like a giant rolling drum. Its own
+        question, asked first, is the right one: if this were a real globe, the
+        road should curve sideways too, and it does not.
+      </p>
+      <p>
+        That shape is not the video's guess. On 22 May 2026, 80.lv reported a
+        free-camera mod by the modder RLG that brings New Leaf save files into
+        noclip, a site for walking through game maps: with the camera freed, the
+        town is a cylinder, a rolling log. The same piece says the log design
+        arrived with Wild World on the DS, to make the world feel like a tiny
+        planet and to avoid drawing distant background. Players have called it
+        the rolling log since; the video does not use that name.
+      </p>
+      <h2 id="four-things-that-break-when-you-bend-at-draw-time">
+        Four things that break when you bend at draw time<button
+          class="permalink"
+          type="button"
+          data-section="four-things-that-break-when-you-bend-at-draw-time"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The video's first try pushes everything straight down by how far ahead
+        it is. From the front it looks fine. Rotate the camera and the back of
+        each house drops while its walls stay upright, so &quot;the whole house
+        leans in italics&quot;. The fix is to lock each building to its base and
+        tilt it as one solid piece instead of dropping its corners one by one.
+      </p>
+      <p>
+        The second failure is the interesting one. One step backward and the
+        house disappears; step forward and it comes back. The bend is applied
+        only at draw time, so the code still believes the house stands at its
+        flat position, decides it is off screen, and skips it. The fix is to
+        tell the culling where the house lands after the bend.
+      </p>
+      <p>
+        Third, the shadows keep floating where the house used to be, because
+        they were never bent. Fourth, looking straight down breaks the picture
+        differently: front and back drop away into a narrow tube. That one is
+        answered by turning the curve down as the camera comes overhead, until
+        the ground is almost flat again.
+      </p>
+      <p>
+        Our reading: three of the four are one mistake in three places. The bend
+        was applied to the thing being drawn but not to the things that decide
+        what to draw, which are the culling test, the shadows and the camera.
+        Every fix in the video is the same move, applying the bend where the
+        decision is made rather than only at the end.
+      </p>
+      <h2 id="why-bend-it-at-all-the-sky">
+        Why bend it at all: the sky<button
+          class="permalink"
+          type="button"
+          data-section="why-bend-it-at-all-the-sky"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The video answers its own question with three frames. Lock the camera,
+        look at the sky above the roof, then flatten the ground: &quot;We just
+        lost the entire sky.&quot; Tilt up to get the sky back and the trees
+        block the village. Look down instead and the street is there, but the
+        clouds and the gift balloons are gone. Flattened, the far ground fills
+        the top of the screen. Bent, it drops away and leaves room for sky.
+      </p>
+      <figure>
+        <svg
+          viewBox="0 0 700 340"
+          width="700"
+          height="340"
+          role="img"
+          aria-label="Two screens side by side. On the left, flat ground fills the whole frame and the sky is above the top edge. On the right, the ground bends away below the middle of the frame and a band of sky with clouds and the sun fills the top."
+        >
+          <text
+            x="24"
+            y="20"
+            font-family="system-ui, sans-serif"
+            font-size="13"
+            fill="#55605a"
+          >
+            flat ground
+          </text>
+          <text
+            x="376"
+            y="20"
+            font-family="system-ui, sans-serif"
+            font-size="13"
+            fill="#55605a"
+          >
+            the drum
+          </text>
+          <rect
+            x="24"
+            y="30"
+            width="300"
+            height="250"
+            fill="#e6ecdf"
+            stroke="#b9cdc3"
+          />
+          <path
+            d="M150 250 v-70 h70 v70"
+            fill="#f3efe6"
+            stroke="#33443f"
+            stroke-width="2"
+          />
+          <path
+            d="M140 180 l45 -32 l45 32 z"
+            fill="#c9d3c2"
+            stroke="#33443f"
+            stroke-width="2"
+          />
+          <text
+            x="174"
+            y="308"
+            font-family="system-ui, sans-serif"
+            font-size="13"
+            fill="#55605a"
+          >
+            the sky is above the frame
+          </text>
+          <path
+            d="M174 44 v-14"
+            stroke="#55605a"
+            stroke-width="1.5"
+            marker-end="url(#arrow)"
+          />
+          <rect x="376" y="30" width="300" height="120" fill="#d7e9f2" />
+          <ellipse cx="452" cy="80" rx="26" ry="11" fill="#fffdf8" />
+          <ellipse cx="500" cy="98" rx="18" ry="8" fill="#fffdf8" />
+          <circle cx="628" cy="70" r="12" fill="#f3d9a4" />
+          <path
+            d="M376 150 q150 26 300 0 v130 h-300 z"
+            fill="#e6ecdf"
+            stroke="#b9cdc3"
+          />
+          <path
+            d="M502 250 v-70 h70 v70"
+            fill="#f3efe6"
+            stroke="#33443f"
+            stroke-width="2"
+          />
+          <path
+            d="M492 180 l45 -32 l45 32 z"
+            fill="#c9d3c2"
+            stroke="#33443f"
+            stroke-width="2"
+          />
+          <text
+            x="394"
+            y="140"
+            font-family="system-ui, sans-serif"
+            font-size="13"
+            fill="#55605a"
+          >
+            sky in the top of the frame
+          </text>
+          <text
+            x="526"
+            y="308"
+            font-family="system-ui, sans-serif"
+            font-size="13"
+            fill="#55605a"
+          >
+            the far ground bends away
+          </text>
+          <defs>
+            <marker
+              id="arrow"
+              markerWidth="8"
+              markerHeight="8"
+              refX="4"
+              refY="4"
+              orient="auto"
+            >
+              <path d="M0 0 L8 4 L0 8 z" fill="#55605a" />
+            </marker>
+          </defs>
+        </svg>
+        <figcaption>
+          Our drawing, not a frame from the video: the same house on the same
+          street, flat on the left and on the drum on the right, with the sky
+          band that the bend opens at the top.
+        </figcaption>
+      </figure>
+      <p>
+        The video's closing line is the summary of all of it: all that math,
+        just to keep the sky in frame.
+      </p>
+      <h2 id="what-the-interview-actually-says">
+        What the interview actually says<button
+          class="permalink"
+          type="button"
+          data-section="what-the-interview-actually-says"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <p>
+        The source is Iwata Asks: Animal Crossing: City Folk, 2008, volume 1,
+        page 5, in the closing messages. Ryuji Kobayashi, the design director,
+        asks players to &quot;pay attention to the way the sky changes while you
+        play&quot;, then explains the drum in his own words:
+      </p>
+      <blockquote>
+        On the DS, the two screens meant that you were always able to see the
+        sky. Creating that sky was totally a process of trial and error. Now
+        that I didn't have two screens to work with, I really felt strongly that
+        there was something lacking when the player couldn't see the sky. Making
+        the terrain drum-shaped in the same way as the DS version allowed the
+        sky to be visible at the top part of the screen. I really wanted to make
+        it so that you could see the sky changing in different places.
+      </blockquote>
+      <p>
+        That supports the video's main claim, and it does it better than the
+        video does: the drum on a single screen was kept for the sky, in the
+        designer's own words, and the sky is worth keeping because it changes
+        while you play.
+      </p>
+      <p>
+        It does not support the video's version of the DS. The video says the
+        ground was first curved on the two-screen DS &quot;to fill the top
+        screen with sky&quot;. The interview says the two screens meant the sky
+        was always visible, and calls the drum &quot;the same as the DS
+        version&quot;, which puts the curve on the DS already. The 80.lv piece
+        gives the DS a different reason: the tiny-planet feel, and skipping the
+        distant background. Our reading is that the sky is why the drum survived
+        a single screen, not why it was invented. That is a small shift and it
+        changes the moral of the story: the look came first, and the sky is what
+        it turned out to be good for.
+      </p>
+      <h2 id="where-the-video-is-thin">
+        Where the video is thin<button
+          class="permalink"
+          type="button"
+          data-section="where-the-video-is-thin"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <strong>No numbers.</strong> Nothing is measured: not the radius of
+          the bend, not the distance at which the ground starts to drop, not how
+          much sky the drum buys. The frames are judged by eye, which is fair
+          for a look and thin for a technique.
+        </li>
+        <li>
+          <strong>The four bugs are the author's own.</strong> They come from
+          one WebGL rebuild written for the video. They are a good account of
+          what a bend applied at draw time runs into, and they say nothing about
+          how Nintendo's engine is built. The video does not claim otherwise,
+          but it is easy to read the fixes as the way the games do it.
+        </li>
+        <li>
+          <strong>One page of one interview.</strong> The historical claim rests
+          on a single closing message in a 2008 interview, and the DS half of
+          the video's version is an inference from it, as above.
+        </li>
+        <li>
+          <strong>The series is wider than the claim.</strong> The interview is
+          about City Folk on the Wii. New Leaf's cylinder is confirmed by the
+          2026 mod. Nothing here checks New Horizons, and the video does not
+          either.
+        </li>
+        <li>
+          <strong>Two reasons, not weighed.</strong> The video's title is the
+          tiny planet; the designer's words are about the sky. Both are true and
+          the video does not say which one the bend is for.
+        </li>
+      </ul>
+      <h2 id="sources">
+        Sources and scope<button
+          class="permalink"
+          type="button"
+          data-section="sources"
+          aria-label="Copy link to this section"
+          title="Copy link to this section"
+        >
+          #
+        </button>
+      </h2>
+      <ul>
+        <li>
+          <a href="https://youtu.be/j96nyAxkJAQ"
+            >Kirill Makes: Why Animal Crossing Looks Like a Tiny Planet</a
+          >, 3:12, published 30 December 2026. Read from its own transcript and
+          description on 1 January 2027; not downloaded.
+        </li>
+        <li>
+          <a href="https://iwataasks.nintendo.com/interviews/wii/accf/0/4/"
+            >Iwata Asks: Animal Crossing: City Folk, volume 1, page 5</a
+          >, 2008. Ryuji Kobayashi's closing message, quoted above.
+        </li>
+        <li>
+          <a
+            href="https://80.lv/articles/this-is-your-reminder-that-animal-crossing-new-leaf-s-world-is-a-cylinder"
+            >80.lv: This Is Your Reminder That Animal Crossing: New Leaf's World
+            Is A Cylinder</a
+          >, 22 May 2026, on RLG's free-camera mod.
+        </li>
+      </ul>
+      <p>
+        Checked 1 January 2027. Public pages only. Quoted lines are the video's
+        transcript and the interview's text, kept as they read.
+      </p>
+      <footer><a href="../">Back to Kaji</a> · Public sources only.</footer>
+    </main>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
