@@ -261,7 +261,7 @@
         pilot cost five traps, all written down on
         <a href="../patuh-local-binary/">the patuh binary note</a>: hk runs the
         hook from outside the worktree, it stashes untracked files before the
-        hook runs, sourcing <code>ci/git-identity.sh</code> hides a deliberate
+        hook runs, sourcing the old shared identity file hides a deliberate
         identity mistake, <code>mise.toml</code> and <code>hk.pkl</code> have to
         sit at the repository root, and a fresh clone needs
         <code>mise trust</code> once. No money.
@@ -271,7 +271,11 @@
         environment agents run in sets <code>core.hooksPath=/dev/null</code> on
         the command line, which beats whatever a clone configures, so hk is the
         local gate for a person at a terminal and CI is still the gate for a
-        push an agent makes. That is why the identity check also runs in CI.
+        push an agent makes. That is why the identity check also runs in CI: a
+        workflow calls cetakan's reusable <code>identity-guard</code> at a
+        pinned commit, which fetches the guard and runs it over the pushed
+        commits, so a missing or stale local hook cannot let a wrong identity
+        through.
       </p>
       <p>
         <b>Where the table is.</b> <code>hk.pkl</code> in each repository, one

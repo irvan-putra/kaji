@@ -110,8 +110,9 @@
             <td data-label="Checks in it">
               Registry coverage, default branch, fork names, the AI declaration
               read through the API, idle workflows, commit identity across
-              repositories, push-guard copies, hook pins, branch drift, the
-              daily commit-day check, release assets and the gallery cards
+              repositories, the push-guard files every repository still carries,
+              hook pins, branch drift, the daily commit-day check, release
+              assets and the gallery cards
             </td>
             <td data-label="What it needs">
               The GitHub API and a token for anything private or rate-limited;
@@ -256,8 +257,8 @@
             </td>
             <td data-label="Why">
               The thing no off-the-shelf tool does: which address a commit
-              carries, whether the guard copies match patuh's, and whether every
-              repo's pin names the same cetakan commit
+              carries, whether the push-guard files match patuh's, and whether
+              every repo's pin names the same cetakan commit
             </td>
           </tr>
           <tr>
@@ -665,7 +666,9 @@
           commit carries the right one and passes. The check reads
           <code>git var</code>
           and catches it; the pilot's first bad commit passed for exactly this
-          reason.
+          reason. That file is gone now: the rules live in the guard cetakan
+          publishes, and a clone installs it with
+          <code>sh ci/install-push-guard.sh</code>.
         </li>
         <li>
           <b
@@ -693,8 +696,8 @@
           fetched patuh's copies from raw.githubusercontent.com and compared
           them; a 503 turned three green repositories red in one afternoon. The
           reference belongs in the repository: <code>ci/guards.pin</code> holds
-          the two sha256s and the hook line, the check reads it, and only a real
-          mismatch fails.
+          a sha256 for each file a repository still carries, and the hook line;
+          the check reads it, and only a real mismatch fails.
         </li>
       </ul>
 
@@ -713,8 +716,8 @@
         <b>The pilot settled it: no binary is needed for the local group.</b> In
         daya and then denyut, three files and a workflow give one command,
         <code>hk run check</code>, that runs patuh's local rules over changed
-        files: identity, guard copies, pins and the disclosure files. mise pins
-        hk, hk installs the hook, and the CI job runs the same command with
+        files: identity, the guard files, pins and the disclosure files. mise
+        pins hk, hk installs the hook, and the CI job runs the same command with
         nothing written twice. In daya it is green on the branch and on main,
         and a commit carrying the wrong address turned it red at the identity
         step, which is the test that matters. The local run takes about half a
